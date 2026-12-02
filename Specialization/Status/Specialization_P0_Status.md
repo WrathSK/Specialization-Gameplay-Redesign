@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1173
-Implementation Build: develop B553.580 / modinfo580. Installed temporary B552.579 / modinfo579. Stable B528.555 / modinfo555.
+Status Revision: S1174
+Implementation Build: develop B553.580 / modinfo580. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0067
 Latest Accepted Design Revision: D0067
@@ -13,16 +13,20 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机仍是[已临时安装的 B552.579](#diagnostic-display-path-installed--s1171)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 安装 B553.580 后短测：时代对话报告标题显示“华盛顿”等本地化城市名。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | B553.580 已临时安装，待 Owner 短测：时代对话报告标题显示“华盛顿”等本地化城市名。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Report city names installed — S1174
+
+B553.580 / modinfo580 temporary, 304/304 MATCH at 715deb5d2a08b4b037b7303f66eaffa009f75bead01a00889519b361d1551aa3. Receipt B553.580-7a3cde4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified. 安装源码 7a3cde4e6721fb0f1a9edfe1c7885f7e6011dc41。先按 B552 回执还原 B528.555 原包，再安装 B553；已退役开发版路径按既有清单移除，包文件仍为 304 个，事务标记已清除。实机短测待 Owner（`USER_GAME_TEST_REQUIRED`）。
 
 ### Report city names localized — S1173
 
