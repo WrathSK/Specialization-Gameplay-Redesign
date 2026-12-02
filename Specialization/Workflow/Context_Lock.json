@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1171 D0067 A0192. Diagnostic display path retired and installed; native smoke pending.",
+  "review_basis": "S1172 D0067 A0192. Diagnostic display path native smoke passed on B552.579.",
   "files": {
     "AGENTS.md": "4f6d8f8e14c70b8a8fc50c90e92e23635c822d3353f3a7adf93b5559ca4973ab",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -549,7 +549,7 @@
     "Specialization/Reports/Technical/Specialization_Expedition_Training_Preflight.md": "9bfc03c85d8d840e0d2b69df8122d02d1e89510dc51bc49f3dfe7994f5e268d1",
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Status/Playtest_Backlog.md": "6c8981edea944278e2012f7d3ac3f9284500f7e53faaad978976d3efe4eb986c",
-    "Specialization/Status/Specialization_P0_Status.md": "84bf3dccafcc7bb18119de6dfc7418cefdd96c0630996ec61447da4d95de4041",
+    "Specialization/Status/Specialization_P0_Status.md": "69ec33b779345b17467fc3b088bd41310bfb1d760cc3fa8c295684fdae287bb9",
     "Specialization/Status/Validation/Results/Specialization_B087_U1_User_Pass.md": "4689fac78a148916db9b15488cd20a0aa52033d9f453764d5e7feff80d996910",
     "Specialization/Status/Validation/Results/Specialization_B104_E2_Two_City_Pass.md": "c53c7df390079815966319a47513c00b2527e4a8dc67fdda3b8ee83e85170d08",
     "Specialization/Status/Validation/Results/Specialization_B105_E2_Event_Boundary.md": "57f99ed55556c1fb02964aed93e4112243f12e0f12e628da13eadb4887cd9d8b",
@@ -652,8 +652,8 @@
     "Specialization/Status/Validation/Results/Specialization_B251_Institution_UI.md": "9beb7cdd3bd6ebb9812c2d89e3678b798ece8e68bd97c896da723e8202384f76",
     "Specialization/Status/Validation/Results/Specialization_B267_Preplaytest_Diagnostics.md": "ff15124b7e1ba8a3ae03429e8dfba2b02877a5bcd7169782c2df32a9b81317ed",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "e66931041aba0f6a5f56e3dd72d60f3f800d2538b7c8e46d3413b99bd5a329ca",
-    "Specialization/Workflow/P0-H.json": "3b353094738d0125ff9c07a5a2b68379724c9299eab5ee5db8b1313a8df81ddf",
+    "Specialization/Workflow/Authority.json": "d78e4dd8393d3fba07e389ddd01f8c5314ab5a9a064cff13e974e791543018fa",
+    "Specialization/Workflow/P0-H.json": "7d422c988dc9774fb7eb6e5b14e8c7ea0fe7bd3443cec4f1198b472eeb14c1cb",
     "Specialization/Workflow/README.md": "d712ac877957a894bce6f3d5d8ea1105220b2b62470d0edeedb7ec754e1c6258",
     "Specialization/Workflow/Runtime_Index.json": "5338d59d52f9f5e4220e3ddc1c833f390f5f44975d6adfaf73be2de75eb294c3",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",

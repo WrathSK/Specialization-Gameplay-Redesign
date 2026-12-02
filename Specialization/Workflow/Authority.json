@@ -10,7 +10,7 @@
     "shared": "D0067",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1171",
+    "status": "S1172",
     "runtime": "B552.579 / modinfo579",
     "military": "D0037",
     "harbor": "D0037",
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "629fe914575621e5a900781a9155e3d7d15bfc85",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "Owner short native smoke on B552.579: the Dialogue Project report no longer ends with the old Great Work experiment block, and the Culture Meaning report still shows.",
+  "next_batch": "The Owner decides the next step: remaining contract audit decisions (CA-A06, C07, C08, B04, D08) or the raw city-name key in the Era Dialogue report header.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B552.579 / modinfo579 temporary, 304/304 MATCH at 46ba9592ebe939750f81c95f999f22ecab78c64985f1d543dad6895c98d299a7. Receipt B552.579-629fe91-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1171 D0067 A0192. Diagnostic display path retired and installed; native smoke pending.",
+  "context_review_status": "S1172 D0067 A0192. Diagnostic display path native smoke passed on B552.579.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

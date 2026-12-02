@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1171
+Status Revision: S1172
 Implementation Build: develop B552.579 / modinfo579. Installed temporary B552.579 / modinfo579. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0067
@@ -15,14 +15,26 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 |---|---|
 | Source and installation | Develop B552.579 / modinfo579 [诊断显示路径退役](#diagnostic-display-path-retired--s1170)（夹具替身迁移见 [S1168](#fixture-double-migration--s1168)，契约审计第 2–5 批见 [S1159](#contract-audit-batch-2-legacy-compatibility-retired--s1159)–[S1165](#contract-audit-batch-5-own-payloads-not-re-validated--s1165)）。本机[已临时安装 B552.579](#diagnostic-display-path-installed--s1171)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B550.577 实机短测通过（[S1167](#contract-audit-batches-2-5-native-smoke--s1167)）：建城、投资、存档读档后专业与潜力一致，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B552.579 已临时安装，待 Owner 短测：点“对话项目”，报告末尾不再出现旧的巨作实验段、正文不变；点“意义延展”，报告正常显示。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | 待 Owner 决定下一步：契约审计剩余决定项（CA-A06、C07、C08、B04、D08），或修正时代对话报告标题的城市名原始键。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Diagnostic display path native smoke — S1172
+
+Owner 2026-12-01 在已安装的 B552.579 上完成短测：新开一局，进行到第 6 回合，存档读档一次；华盛顿先为非文化城，后经测试面板升到文化 ACTIVE 4 并放入两件巨作。FireTuner 采集会话 `local/diagnostics/B205/session-20261202T014538Z-6c9f57`，运行版本 `P0-B-552.579`；截图 5 张已归档到 `local/legacy-workspace/Specialization/Status/Validation/Evidence/B552_Diagnostic_Display_Retirement_20261201/`（manifest 含 SHA256）。
+
+- **时代对话报告**：非文化 ACTIVE 0、文化 ACTIVE 4 无馆藏、ACTIVE 4 一个馆藏时代三种状态下，报告正文正常，末尾不再出现旧巨作实验段。
+- **意义延展报告**：0 件和 2 件合格巨作时均正常显示；本城没有已映射领域设施，各项追加为 0，符合设计。
+- **无错误日志**：`error_prints: 0`，没有 `[SPC][ERR]`。
+- **已知瞬时状态，均已恢复**：新城登记前一次 `GPP_FAILED`（`FOUNDATION_EVIDENCE_PENDING`），随后 `GPP_APPLIED`；一次 `INDUSTRY_TEMPLATES_HELD`。`READINESS_NOT_READY modules=TPR|DP` 与 S1167 相同。
+- **旧显示缺陷（非本次引入）**：时代对话报告标题的城市名显示原始键 `LOC_CITY_NAME_WASHINGTON`，来自 B175 起 `DialogueProjects.lua` 直接拼接 `GetName()`。
+
+结论：`USER_GAME_TEST_PASS`，范围限于本次短测（单城、两份报告、一次存档读档）。
 
 ### Diagnostic display path installed — S1171
 
