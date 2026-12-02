@@ -6,7 +6,7 @@ Status: Stable
 
 Maintainer: Primary, by explicit Owner handoff on 2026-11-27.
 
-Revision 2026-12-01: rule 7 withdrawn by Owner decision; Prepared consumption order, capacity and loss, opportunity duration, project template and manuscript requirement decided; sections 4, state and Handoff updated.
+Revision 2026-12-01: Owner decisions replace the first draft's player choice with an automatic trigger on a waiting Prepared state, withdraw rule 7 and settle Prepared order, capacity, loss, project and manuscript. The current candidate rules are listed after the first draft; sections 4, 5, state and Handoff follow them.
 
 Scope: native support for the Owner's first-draft rules (below). Excluded: final gameplay design, project cost, usage limits, the manuscript requirement, implementation, prototypes and native tests.
 
@@ -29,9 +29,9 @@ Evidence labels: STATIC_CONFIRMED means code or database evidence. USER_GAME_TES
 |---|---|---|
 | Detect tech completion | Yes: `Events.ResearchCompleted` | The payload carries no completion source |
 | Query prerequisites and Eureka state | Yes: `TechnologyPrereqs`, `HasBoostBeenTriggered`, `HasTech`, `CanResearch` | None found |
-| Complete the chosen tech immediately | Yes: `SetResearchProgress(tech, GetResearchCost(tech))`, which HD's free tech uses | Timing and event order not yet seen in game |
+| Complete the qualifying tech immediately | Yes: `SetResearchProgress(tech, GetResearchCost(tech))`, which HD's free tech uses | Timing and event order not yet seen in game |
 | One breakthrough per Prepared | Yes: our own code starts the completion, so it consumes Prepared first | Consume before the completion call |
-| Player selection | Yes: our own window plus the existing request path | Do not replace the HD tech tree |
+| Player selection | No longer needed: completion is automatic (2026-12-01) | A notification only; see section 5 |
 
 Three facts need one short native check (see the last section). The open design questions are listed under Handoff.
 
@@ -51,23 +51,20 @@ As the Owner supplied it on 2026-11-27 (not Design):
 6. With no candidate, the Prepared state stays.
 7. ~~A tech completed by a breakthrough cannot trigger another breakthrough.~~ Withdrawn 2026-12-01 (see below).
 
-The original candidate also needed one unredeemed Great Scientist manuscript per breakthrough. Whether that stays is open.
+The original candidate also needed one unredeemed Great Scientist manuscript per breakthrough.
 
 **Owner decision, 2026-11-27:** the prerequisite check does not distinguish how a technology was completed.
 
-**Owner decision, 2026-12-01:** rule 7 is withdrawn. A technology completed by a breakthrough is an ordinary A. What the Owner rules out is one Prepared state yielding more than one breakthrough. Consecutive breakthroughs are acceptable when each one consumes its own Prepared state: a player who has two cities Prepared and a matching tech tree may break through B, then use B as A and break through C at once.
+## Current candidate rules (Owner decisions to 2026-12-01; not Design)
 
-**Owner decisions, 2026-12-01, on Prepared:**
-
-- Consumption order is FIFO: the city that became Prepared earliest is consumed first.
-- A city holds at most one Prepared state.
-- A city's Prepared state is lost when the city is lost or drops below ACTIVE IV.
-
-**Owner decisions, 2026-12-01, on opportunity and cost:**
-
-- An unused opportunity is kept until it is used.
-- The preparation project uses the standard one-turn project template.
-- Each preparation consumes one Great Scientist manuscript. The player gains one manuscript each time a Great Scientist is consumed. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
+1. **Manuscripts.** The player gains one Great Scientist manuscript each time a Great Scientist is consumed. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
+2. **Preparation.** A Research ACTIVE IV city runs a standard one-turn project. When the project resolves, one manuscript is spent and the city becomes Prepared. A city holds at most one Prepared state.
+3. **Waiting trigger.** Prepared is a waiting state. Only technology completions after the city became Prepared matter; earlier completions are irrelevant.
+4. **Check on every completion.** Each time the civilization completes a technology A, by any means, the game checks A's direct successors against first-draft rule 3 (A is a direct prerequisite; B's other prerequisites complete by any means; B's Eureka triggered; B incomplete and researchable).
+5. **Automatic completion.** If a successor qualifies, it completes automatically and one Prepared state is consumed. There is no selection window. With no qualifying successor, Prepared stays and waits.
+6. **Consumption order.** With several Prepared cities, the earliest-Prepared city is consumed first (FIFO).
+7. **Consecutive breakthroughs.** A breakthrough-completed technology is an ordinary A (first-draft rule 7 withdrawn). Each breakthrough consumes its own Prepared state, so one Prepared state never yields more than one breakthrough, but several Prepared cities can break through B and then C at once.
+8. **Loss.** A city's Prepared state is lost when the city is lost or drops below ACTIVE IV.
 
 ## Confirmed facts and evidence
 
@@ -93,7 +90,7 @@ The original candidate also needed one unredeemed Great Scientist manuscript per
   `CanResearch` runs in a Gameplay script at `<Workshop 2772516161>/Gameplay/OverflowBugFixGameplay.lua:9`.
 - **Eureka coverage** (STATIC_CONFIRMED). 104 technologies; 99 have a `Boosts` row, all at `Boost=34`. The five without one are `TECH_ANIMAL_HUSBANDRY`, `TECH_MINING`, `TECH_POTTERY`, `TECH_FUTURE_TECH` and `TECH_FAKE_TECH`. Under rule 3 these five can never be candidates. That is a property of the rule, not a defect.
 
-### 3. Completing a selected technology
+### 3. Completing a qualifying technology
 
 - **Recommended: set progress to full cost** (STATIC_CONFIRMED precedent). `<HD>/Gameplay/Misc.lua:172–180` implements HD's free tech. A tech-tree click calls `GameEvents.HD_FreeTechSwitch`. The Gameplay handler decrements the `HD_FREE_TECH` player property and calls `SetResearchProgress(techId, GetResearchCost(techId))`. The base Napoleon scenario does the same in `<Civ6 Assets>/Base/Assets/Scenarios/NapoleonScenario/NapoleonScenario_StartScript.lua:15`.
 - **Not seen in our own game** (USER_GAME_TEST_REQUIRED):
@@ -114,20 +111,19 @@ Alternatives considered:
 | `TriggerBoost` | `<HD>/Gameplay/Boosts.lua:40` | Grants a Eureka, not a completion. Not applicable |
 | `MODIFIER_PLAYER_GRANT_RANDOM_TECHNOLOGY` | Goody huts, Oxford | Random choice, so the player cannot pick. Not applicable |
 
-### 4. One breakthrough per Prepared state
+### 4. Automatic completion and one breakthrough per Prepared state
 
-- **Consume before completing.** Our Gameplay code starts every breakthrough completion. It consumes the chosen city's Prepared state, then calls `SetResearchProgress`. The completion of B then behaves like any other completion: it may open a new opportunity, which needs another Prepared state.
-- **Why the order matters.** If `ResearchCompleted` fires synchronously inside the call, B's new opportunity must not see the Prepared state just spent on B. Consuming first rules that out without a marker.
-- **No in-progress marker is needed.** The earlier rule-7 marker existed only to exclude breakthrough-completed technologies as triggers. With rule 7 withdrawn, it is dropped.
-- **Double events.** If the native check shows the event can fire twice for one completion, the opportunity record should be keyed by A so a repeat does not open a second opportunity.
+- **Trigger point.** The `ResearchCompleted` handler is the whole trigger: no stored opportunity exists. If no city is Prepared, the handler returns at once.
+- **Consume before completing.** The handler consumes the oldest Prepared state, then calls `SetResearchProgress` on B. B's own completion then runs the same handler like any other completion and may consume the next Prepared state.
+- **Why the order matters.** If `ResearchCompleted` fires synchronously inside the call, the nested check must not see the Prepared state just spent on B. Consuming first rules that out without a marker. A synchronous chain is bounded by the number of Prepared cities.
+- **Double events.** If the native check shows the event can fire twice for one completion, the second check finds B already complete and A's successors unchanged; a repeat could still consume a second Prepared state on another qualifying successor. The native check decides whether a per-turn guard keyed by A is needed.
 
-### 5. Player selection
+### 5. Player-facing notice
 
-- **Request path** (STATIC_CONFIRMED in this mod). UI-to-Gameplay requests go through the existing script request (`UI.RequestPlayerOperation` with `EXECUTE_SCRIPT`). The Gameplay side re-checks everything before completing: B is still incomplete, still researchable and Eureka-triggered, the opportunity is still current, and Prepared is still held.
-- **UI shape.** A small dedicated window listing the current candidates.
-- **Do not replace the tech tree.** `<HD>/UI/Replacement/DL_TechTree.lua:16–31` already replaces `TechTree.lua`; a second replacement would conflict.
-- **HD's free-tech flow is a UX precedent only.** It calls Gameplay directly from UI through `ExposedMembers.GameEvents` (`<HD>/Gameplay/Misc.lua:4`) instead of a player operation, so we cannot reuse the code.
-- **Reusing the `HD_FREE_TECH` counter is not recommended.** HD's tech tree lets the player spend it on any researchable technology, so rule 3 cannot be enforced. It would also share a counter with HD's own grants (Oxford, Arecibo, Grace Hopper, an Aeronautical commemoration) and make the ability depend on HD.
+- **No selection window.** Automatic completion removes the request path, the candidate window and its re-check.
+- **A notice is still advisable.** The player should learn which city's preparation was spent and which technology completed. A standard notification or the existing report surface would do; the form is a presentation choice, not a feasibility question.
+- **Do not replace the tech tree.** `<HD>/UI/Replacement/DL_TechTree.lua:16–31` already replaces `TechTree.lua`. Not needed now in any case.
+- **Reusing the `HD_FREE_TECH` counter is not recommended.** It lets the player spend a free tech on any researchable technology, shares a counter with HD's own grants and would make the ability depend on HD.
 
 ### Prior native evidence about boosts
 
@@ -142,12 +138,12 @@ The display-only HD property `HD_Player_Extra_Tech_Boost` mirrors such bonuses i
 
 ## Minimal persistent state (inference)
 
-Two items; the third item of the original version (a breakthrough-in-progress marker) was dropped with rule 7.
+One stored item, plus the manuscript count. The original outline's opportunity record and in-progress marker are no longer needed under the current rules.
 
 | State | Scope | Why it must survive a save |
 |---|---|---|
 | Prepared | one entry per city, in the existing city progression Store, carrying its preparation order (for example the turn plus a per-player sequence number) | It is spent later, oldest first |
-| Open opportunity | per player, the triggering technology A (a list if opportunities accumulate; see Handoff) | Opportunities are kept until used, so they must survive reloads |
+| Manuscripts | one count per player | Gained on Great Scientist use, spent when a preparation resolves |
 
 Candidate lists are recomputed when the window opens and are never stored. The Prepared project can probably reuse the existing project infrastructure; that has not been checked in detail.
 
@@ -180,13 +176,9 @@ This answers the timing, event-order and overflow questions above. It is a sugge
 
 - **Completed scope:** the five feasibility questions, the alternative mechanisms and a minimal state outline.
 - **Key limits:** completion timing and event order are untested in game; the event carries no source.
-- **Owner decisions recorded.** Any completion of A opens the check, and any completed prerequisite of B satisfies it (2026-11-27). Breakthrough-completed technologies are ordinary triggers; each breakthrough consumes its own Prepared state, so consecutive breakthroughs from several Prepared cities are allowed (2026-12-01).
+- **Owner decisions recorded:** see Current candidate rules.
 - **Decisions for the Owner:**
-  1. Whether an opportunity opens when no city is Prepared at A's completion, and waits for a later preparation; or opens only when Prepared exists then.
-  2. Whether opportunities accumulate (one per triggering A) or a player holds at most one; and whether one opportunity allows exactly one breakthrough.
-  3. What happens to a kept opportunity whose candidates all become invalid (for example B researched normally): it is discarded, or it stays and is re-checked.
-  4. Whether the manuscript is spent when the project starts or when it completes; where manuscripts are stored (per player is the natural reading).
-  5. Usage limits beyond one Prepared per city, if any.
-
-  Decided 2026-12-01 and removed from this list: FIFO consumption, one Prepared per city, loss on city loss or drop below ACTIVE IV, opportunity kept until used, standard one-turn project, one manuscript per preparation, one manuscript gained per Great Scientist consumed.
+  1. When one completion makes several successors qualify (for example A completes and both B1 and B2 qualify), which one completes automatically with one Prepared state; and, with several Prepared cities, whether each qualifying successor consumes one.
+  2. How a Great Scientist is "consumed" for the manuscript: activation only, or also retirement or other expenditure.
+  3. Usage limits beyond one Prepared per city, if any.
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
