@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1177
-Implementation Build: develop B554.581 / modinfo581. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
+Status Revision: S1178
+Implementation Build: develop B554.581 / modinfo581. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0068
 Latest Accepted Design Revision: D0068
@@ -13,16 +13,20 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第一批（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）待临时安装与实机短测；通过后实施第二批（科技完成时自动突破与通知），再写入四级能力合并。B553.580 城市名修正随这次短测一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第一批（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）已临时安装，待 Owner 实机短测；通过后实施第二批（科技完成时自动突破与通知），再写入四级能力合并。B553.580 城市名修正随这次短测一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 1 installed — S1178
+
+B554.581 / modinfo581 temporary, 310/310 MATCH at 3d04814cc65270d97983118ecf0dc40eef3c0d678a159f7b27ea39e339027c25. Receipt B554.581-58775bb-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified. 安装源码 58775bb20400a27a67567828df06e844edc12bec。先按 B553 回执还原 B528.555 原包，再安装 B554；包文件 310 个，事务标记已清除。实机短测待 Owner（`USER_GAME_TEST_REQUIRED`）。
 
 ### Insight Breakthrough batch 1: manuscripts and preparation — S1177
 

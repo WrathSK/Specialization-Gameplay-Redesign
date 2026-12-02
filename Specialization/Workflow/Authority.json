@@ -10,7 +10,7 @@
     "shared": "D0067",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1177",
+    "status": "S1178",
     "runtime": "B554.581 / modinfo581",
     "military": "D0037",
     "harbor": "D0037",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "7a3cde4e6721fb0f1a9edfe1c7885f7e6011dc41",
+  "runtime_commit": "58775bb20400a27a67567828df06e844edc12bec",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "Install B554.581 temporarily and run one short native smoke: a Great Scientist activation adds a manuscript, one manuscript lets only one city start Research Manuscript, the city becomes Prepared after one turn and the state survives a reload. Batch 2 (automatic breakthrough and notification) follows.",
+  "next_batch": "Owner short native smoke on B554.581: a Great Scientist activation adds a manuscript, one manuscript lets only one city start Research Manuscript, the city becomes Prepared after one turn and the state survives a reload. Batch 2 (automatic breakthrough and notification) follows.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B553.580 / modinfo580 temporary, 304/304 MATCH at 715deb5d2a08b4b037b7303f66eaffa009f75bead01a00889519b361d1551aa3. Receipt B553.580-7a3cde4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B554.581 / modinfo581 temporary, 310/310 MATCH at 3d04814cc65270d97983118ecf0dc40eef3c0d678a159f7b27ea39e339027c25. Receipt B554.581-58775bb-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1177 D0068 A0192. Insight Breakthrough batch 1 source: manuscripts, Research Manuscript project, Prepared state and display.",
+  "context_review_status": "S1178 D0068 A0192. Insight Breakthrough batch 1 installed; native smoke pending.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177",
-  "source_status": "B554.581 / modinfo581 source adds Insight Breakthrough batch 1: Great Scientist manuscripts, the one-turn Research Manuscript project with reservation, and the Prepared state with its institution display. No breakthrough yet. B553.580 remains installed.",
+  "source_status": "B554.581 / modinfo581 source adds Insight Breakthrough batch 1: Great Scientist manuscripts, the one-turn Research Manuscript project with reservation, and the Prepared state with its institution display. No breakthrough yet. Temporarily installed; stable main B528.555.",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }
