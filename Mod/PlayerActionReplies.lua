@@ -107,7 +107,8 @@ function SPCPlayerActionReplies.New(epoch,version,scope)
   local sum=s.institutionSummary
   if sum~=nil then
    local v=copy(sum,{'revision','dialogue','engineering','insights','buildingTemplates','districtTemplates',
-    'known','reputationKnown','traditionKnown','dialogueKnown','engineeringKnown','insightsKnown','templatesKnown'},{token=256})
+    'known','reputationKnown','traditionKnown','dialogueKnown','engineeringKnown','insightsKnown','templatesKnown',
+    'manuscriptKnown','prepared','manuscripts','reserved'},{token=256})
    if sum.reference~=nil then v.reference=copy(sum.reference,{'owner','cityID','x','y'})end
    for _,k in ipairs({'tradition','reputation'})do
     local t=sum[k]

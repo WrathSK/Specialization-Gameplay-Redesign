@@ -30,6 +30,8 @@ BAD={
  'development':"n.developmentKnown=true;n.development='BROKEN'",
  'expeditionInsights':"n.expeditionInsights={version=1,records={WRONG={}}}",
  'claimTimer':"n.claimTimer={version=1,stage='ACTIVE'}"}
+# B554 added the 研究手稿 owner. Historical differentials keep the nine old owners.
+CURRENT_BAD=dict(BAD,manuscript="n.manuscriptKnown=true;n.manuscript='BROKEN'")
 
 SETUP="""
 function equal(a,b)
@@ -64,8 +66,8 @@ class ValidationRegistry(unittest.TestCase):
   self.assertLess(current.index('  if r.institutionTurns~=nil'),current.index("SPCStoreSubrecords.Validate(r,'EPISODES',same)"))
  def test_nine_independent_diagnostics_do_not_repair_write_or_assert_permanent_corruption(self):
   vm=actual_store();vm.execute(SETUP)
-  for key,inject in BAD.items():
-   vm.execute("local n=M.Copy(T.record(a));"+inject+";local before=T.encode(n);local writes=T.writes();local reports=SPCStoreSubrecords.Check(n,equal);local failures=0;for _,v in ipairs(reports)do if v.status=='CHECK_FAILED'then failures=failures+1;assert(v.key==... and v.reason and not v.permanent)end end;assert(failures==1 and #reports==9 and T.encode(n)==before and T.writes()==writes)",key)
+  for key,inject in CURRENT_BAD.items():
+   vm.execute("local n=M.Copy(T.record(a));"+inject+";local before=T.encode(n);local writes=T.writes();local reports=SPCStoreSubrecords.Check(n,equal);local failures=0;for _,v in ipairs(reports)do if v.status=='CHECK_FAILED'then failures=failures+1;assert(v.key==... and v.reason and not v.permanent)end end;assert(failures==1 and #reports==10 and T.encode(n)==before and T.writes()==writes)",key)
  def test_transient_model_exception_stays_unconfirmed_and_changes_no_record(self,expected_status="CHECK_UNKNOWN"):
   vm=actual_store();vm.execute("expectedStatus=...",expected_status);vm.execute(SETUP+"""
   local n=M.Copy(T.record(a));n.engineeringKnown=true;n.engineering=SPCEngineeringStudyModel.New()

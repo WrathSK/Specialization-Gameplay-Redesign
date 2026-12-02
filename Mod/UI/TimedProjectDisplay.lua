@@ -1,6 +1,7 @@
 include("ClaimProjectUI")
 include("DialogueProjectUI")
 include("EngineeringStudyUI")
+include("ResearchManuscriptUI")
 -- Shared cached timing text for independent UI contexts; never changes actual production.
 SPCTimedProjectDisplay={}
 -- Translate known player-facing notes here. Controllers and stored reasons keep their original values.
@@ -48,13 +49,14 @@ local function localizedStatus(turns,note)
  return turns,localizedNote(note)
 end
 function SPCTimedProjectDisplay.IsCurrent(c)
- if SPCEngineeringStudyUI.Current(c) or SPCDialogueProjectUI.Current(c) or SPCClaimProjectUI.Current(c) then return true end
+ if SPCEngineeringStudyUI.Current(c) or SPCResearchManuscriptUI.Current(c) or SPCDialogueProjectUI.Current(c) or SPCClaimProjectUI.Current(c) then return true end
  local row=GameInfo.Projects.PROJECT_SPC_OVERFLOW_SINK_TEST
  return c and c:GetOwner()==Game.GetLocalPlayer() and row and c:GetBuildQueue():GetCurrentProductionTypeHash()==row.Hash
 end
 function SPCTimedProjectDisplay.Text(pid,id)
  local c=Players[pid] and Players[pid]:GetCities():FindID(id)
  if SPCEngineeringStudyUI.Current(c)then return SPCEngineeringStudyUI.Text(pid,id)end
+ if SPCResearchManuscriptUI.Current(c)then return SPCResearchManuscriptUI.Text(pid,id)end
  if SPCDialogueProjectUI.Current(c)then return localizedStatus(SPCDialogueProjectUI.Text(pid,id))end
  local claim=SPCClaimProjectUI.Current(c)
  if claim then return localizedStatus(SPCClaimProjectUI.Text(pid,id,claim))end
@@ -76,6 +78,9 @@ function SPCTimedProjectDisplay.Items(data)
  for _,item in ipairs(data.ProjectItems or {})do
   if item.Type==SPCEngineeringStudyUI.PROJECT then
    local turns,note=SPCEngineeringStudyUI.Text(data.Owner,data.City:GetID())
+   item.TurnsLeft=turns;item.Progress=0;item.ToolTip=note.."[NEWLINE]"..(item.ToolTip or "")
+  elseif item.Type==SPCResearchManuscriptUI.PROJECT then
+   local turns,note=SPCResearchManuscriptUI.Text(data.Owner,data.City:GetID())
    item.TurnsLeft=turns;item.Progress=0;item.ToolTip=note.."[NEWLINE]"..(item.ToolTip or "")
   elseif item.Type==SPCDialogueProjectUI.PROJECT then
    local read=item.IsCurrentProduction==false and SPCDialogueProjectUI.Preview or SPCDialogueProjectUI.Text

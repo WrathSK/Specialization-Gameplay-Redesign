@@ -328,6 +328,7 @@ def frozen_sync_sources():
   # TimedProjectDisplay.Current() dependencies before Claim construction.
   for name in ('TimedProjectSelectionClient','DialogueProjectUI','EngineeringStudyUI'):
    case.runlua(originals[ROOT/'Mod/UI'/(name+'.lua')])
+  case.runlua(previous_read(ROOT/'Mod/UI/ResearchManuscriptUI.lua')) # B554 added this direct display dependency
  with profile(),patch.object(claim_base,'LuaRuntime',TrackedLua51),\
       patch.object(Path,'read_text',read),patch.object(TrackedLua51,'execute',execute),\
       patch.object(claim_base,'setup_timer',timer_with_explicit_dependency),\
@@ -470,20 +471,20 @@ class AdapterConnection(unittest.TestCase):
   local function api()return {
    Before=function()return true end,
    Connect=function()
-    assert(Events.CityProductionChanged.Count()==3)
-    assert(Events.CityProductionQueueChanged.Count()==3)
-    assert(Events.CityProductionUpdated.Count()==3)
-    assert(Events.LocalPlayerTurnBegin.Count()==3)
+    assert(Events.CityProductionChanged.Count()==4)
+    assert(Events.CityProductionQueueChanged.Count()==4)
+    assert(Events.CityProductionUpdated.Count()==4)
+    assert(Events.LocalPlayerTurnBegin.Count()==4)
     connects=connects+1
    end,
    WarmStart=function()warm=warm+1 end,
   }end
-  SPCClaimProjectUI.New=api;SPCDialogueProjectUI.New=api;SPCEngineeringStudyUI.New=api
+  SPCClaimProjectUI.New=api;SPCDialogueProjectUI.New=api;SPCEngineeringStudyUI.New=api;SPCResearchManuscriptUI.New=api -- B554 fourth timed-project adapter
   """)
   c.execute("""
-  assert(connects==3);Events.LocalPlayerTurnBegin.Fire();assert(warm==3)
-  Events.LoadScreenClose.Fire();assert(warm==6)
-  shutdown();Events.LocalPlayerTurnBegin.Fire();Events.LoadScreenClose.Fire();assert(warm==6)
+  assert(connects==4);Events.LocalPlayerTurnBegin.Fire();assert(warm==4)
+  Events.LoadScreenClose.Fire();assert(warm==8)
+  shutdown();Events.LocalPlayerTurnBegin.Fire();Events.LoadScreenClose.Fire();assert(warm==8)
   assert(Events.LocalPlayerTurnBegin.Count()==0 and Events.LoadScreenClose.Count()==0)
   """)
 

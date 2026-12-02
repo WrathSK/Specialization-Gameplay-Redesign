@@ -238,7 +238,7 @@ class FrozenPolling(unittest.TestCase):
             if h in hashes:SOURCES[h]=hashes[h]
             return execute(vm,text,*a,**kw)
         with profile(),patch.object(claim,'LuaRuntime',TrackedLua51),patch.object(Path,'read_text',read),patch.object(TrackedLua51,'execute',run),legacy_source_observation():
-            claim_case=claim.ClaimUI();claim_case.setUp();claim_case.runlua("local get=Players[0].GetCities;Players[0].GetCities=function()local cs=get();cs.Members=function()return ipairs({c})end;return cs end");claim_case.runlua(originals[ROOT/'Mod/UI/DialogueProjectUI.lua']);claim_case.runlua(originals[ROOT/'Mod/UI/EngineeringStudyUI.lua']);claim_case.test_claim_wait_single_request_and_display()
+            claim_case=claim.ClaimUI();claim_case.setUp();claim_case.runlua("local get=Players[0].GetCities;Players[0].GetCities=function()local cs=get();cs.Members=function()return ipairs({c})end;return cs end");claim_case.runlua(originals[ROOT/'Mod/UI/DialogueProjectUI.lua']);claim_case.runlua(originals[ROOT/'Mod/UI/EngineeringStudyUI.lua']);claim_case.runlua((ROOT/'Mod/UI/ResearchManuscriptUI.lua').read_text());claim_case.test_claim_wait_single_request_and_display()
             dialogue.DialogueUI().test_native_selection_confirms_once_with_fresh_completion_scan()
             study_case=study.StudyUI();study_case.setUp();study_case.test_selection_waits_for_native_queue_then_sends_once()
             before=[]

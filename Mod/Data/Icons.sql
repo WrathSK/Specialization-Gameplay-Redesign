@@ -46,6 +46,7 @@ INSERT OR REPLACE INTO IconDefinitions(Name,Atlas,"Index") SELECT 'ICON_PROJECT_
 
 -- B235: study uses the native Industrial Zone project artwork.
 INSERT OR REPLACE INTO IconDefinitions(Name,Atlas,"Index") SELECT 'ICON_PROJECT_SPC_ENGINEERING_STUDY',Atlas,"Index" FROM IconDefinitions WHERE Name='ICON_PROJECT_ENHANCE_DISTRICT_INDUSTRIAL_ZONE';
+INSERT OR REPLACE INTO IconDefinitions(Name,Atlas,"Index") SELECT 'ICON_PROJECT_SPC_RESEARCH_MANUSCRIPT',Atlas,"Index" FROM IconDefinitions WHERE Name='ICON_PROJECT_ENHANCE_DISTRICT_CAMPUS';
 
 -- B236: the same native artwork for each locked-price variant.
 INSERT OR REPLACE INTO IconDefinitions(Name,Atlas,"Index") SELECT 'ICON_PROJECT_SPC_CREW_250_P140',Atlas,"Index" FROM IconDefinitions WHERE Name='ICON_PROJECT_SPC_CREW_250';

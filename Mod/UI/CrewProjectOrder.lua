@@ -20,7 +20,7 @@ function CreateQueueInstance(...)
  if instance then pcall(function()LuaEvents.SPC_ClaimIconDecorate(instance.ProductionIcon,instance.iconTexture)end)end
  return instance
 end
-local claimSelection,dialogueSelection,trainingSelection,engineeringSelection,crewSelection,commerceSelection,capitalSelection,developmentSelection
+local claimSelection,dialogueSelection,trainingSelection,engineeringSelection,manuscriptSelection,crewSelection,commerceSelection,capitalSelection,developmentSelection
 local displaySelection=adapters.Add('TimedDisplay',function()return false end,{},function()return SPCTimedProjectDisplay end,{Render={100,'Items'}})
 local baseCurrent=RefreshCurrentProduction
 function RefreshCurrentProduction(parent,pid,id)
@@ -41,7 +41,7 @@ local function getProductionData(...)
  -- Both bases expose Disabled from CanProduce. Filter only our exact project IDs.
  local items={}
  for _,item in ipairs(data.ProjectItems)do
-  local owned=ranks[item.Type] or (item.Type=='PROJECT_SPC_CLAIM_RESEARCH' or item.Type=='PROJECT_SPC_CLAIM_CULTURE' or item.Type=='PROJECT_SPC_CLAIM_INDUSTRY' or item.Type=='PROJECT_SPC_CLAIM_COMMERCE') or item.Type=='PROJECT_SPC_ERA_DIALOGUE' or item.Type=='PROJECT_SPC_ENGINEERING_STUDY'
+  local owned=ranks[item.Type] or (item.Type=='PROJECT_SPC_CLAIM_RESEARCH' or item.Type=='PROJECT_SPC_CLAIM_CULTURE' or item.Type=='PROJECT_SPC_CLAIM_INDUSTRY' or item.Type=='PROJECT_SPC_CLAIM_COMMERCE') or item.Type=='PROJECT_SPC_ERA_DIALOGUE' or item.Type=='PROJECT_SPC_ENGINEERING_STUDY' or item.Type=='PROJECT_SPC_RESEARCH_MANUSCRIPT'
   if not owned or item.Disabled~=true or item.IsCurrentProduction==true or item.SPC_CrewRetained==true then items[#items+1]=item end
  end
  data.ProjectItems=items
@@ -131,6 +131,9 @@ end,{Render={80,'Sync'},Before={60,'Before',true},Pulse={30,'Pulse'},Warm={10,'W
 engineeringSelection=adapters.Add('EngineeringStudyUI',one('PROJECT_SPC_ENGINEERING_STUDY'),{'SPC_EngineeringStudyRead','SPC_EngineeringStudyQueueStatus'},function()
  include('EngineeringStudyUI');return SPCEngineeringStudyUI.New(SPCP0,send,notify)
 end,{Render={90,'Sync'},Before={50,'Before',true},Publish={50,'Publish'},Warm={30,'WarmStart'},Queue={30,'QueueEvent'},Connect={30,'Connect'}})
+manuscriptSelection=adapters.Add('ResearchManuscriptUI',one('PROJECT_SPC_RESEARCH_MANUSCRIPT'),{'SPC_ResearchManuscriptRead','SPC_ResearchManuscriptQueueStatus'},function()
+ include('ResearchManuscriptUI');return SPCResearchManuscriptUI.New(SPCP0,send,notify)
+end,{Render={95,'Sync'},Before={55,'Before',true},Publish={55,'Publish'},Warm={35,'WarmStart'},Queue={35,'QueueEvent'},Connect={35,'Connect'}})
 local baseAdvance=AdvanceProject
 capitalSelection=adapters.Add('CapitalInvestmentUI',one('PROJECT_SPC_CAPITAL_INVESTMENT'),{},function()
  include('CapitalInvestmentUI');return SPCCapitalInvestmentUI.New(SPCP0,notify,SPCSafeAdapters.NewViewObserver())
@@ -183,7 +186,7 @@ end
 local baseRemoveQueueItem=RemoveQueueItem
 function RemoveQueueItem(index)
  local c=UI.GetHeadSelectedCity()
- if index==0 then adapters.Call(dialogueSelection,'CancelSelection',c);adapters.Call(engineeringSelection,'CancelSelection',c)end
+ if index==0 then adapters.Call(dialogueSelection,'CancelSelection',c);adapters.Call(engineeringSelection,'CancelSelection',c);adapters.Call(manuscriptSelection,'CancelSelection',c)end
  adapters.Call(trainingSelection,'CancelQueue',c,index)
  return baseRemoveQueueItem(index)
 end
@@ -207,6 +210,9 @@ function GetBuildInsertMode(parameters)
   local engineering=GameInfo.Projects['PROJECT_SPC_ENGINEERING_STUDY']
   local selectingEngineering=engineering and parameters[CityOperationTypes.PARAM_PROJECT_TYPE]==engineering.Hash
   if index==0 and not selectingEngineering then adapters.Call(engineeringSelection,'CancelSelection',c)end
+  local manuscript=GameInfo.Projects['PROJECT_SPC_RESEARCH_MANUSCRIPT']
+  local selectingManuscript=manuscript and parameters[CityOperationTypes.PARAM_PROJECT_TYPE]==manuscript.Hash
+  if index==0 and not selectingManuscript then adapters.Call(manuscriptSelection,'CancelSelection',c)end
  end
  return result
 end

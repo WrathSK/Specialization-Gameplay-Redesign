@@ -7,11 +7,11 @@ local function cultureObserve(point,build)
  end)
 end
 include('RuntimeWork')
--- Fixed three-slot initialization handshake, not a discovery/event bus.
+-- Fixed four-slot initialization handshake, not a discovery/event bus.
 -- Wake callbacks mark UI work only; this service never reads cities or retries actions.
 SPCTimedProjectReaders={}
 function SPCTimedProjectReaders.New(P,shared)
- local keys={ClaimProjects='SPC_ClaimQueueRead',DialogueProjects='SPC_DialogueProjectRead',EngineeringStudy='SPC_EngineeringStudyRead'}
+ local keys={ClaimProjects='SPC_ClaimQueueRead',DialogueProjects='SPC_DialogueProjectRead',EngineeringStudy='SPC_EngineeringStudyRead',ResearchManuscript='SPC_ResearchManuscriptRead'}
  local d={epoch=0,errors={},readers={}};shared.TimedProjectReaders=d
  local sealed=false;local backends,registrations,delivered,serials={},{},{},{}
  local status

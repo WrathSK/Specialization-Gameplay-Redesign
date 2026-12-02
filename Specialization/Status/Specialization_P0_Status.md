@@ -1,28 +1,44 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1176
-Implementation Build: develop B553.580 / modinfo580. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
+Status Revision: S1177
+Implementation Build: develop B554.581 / modinfo581. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0068
 Latest Accepted Design Revision: D0068
-Design Sync State: D0068_INSIGHT_BREAKTHROUGH_DESIGN_ONLY
+Design Sync State: D0068_INSIGHT_BREAKTHROUGH_BATCH1_SOURCE
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | Owner 决定先实现洞见突破（[D0068](#insight-breakthrough-design-accepted--s1175)，[补充](#insight-breakthrough-supplementary-decisions--s1176)）；Primary 提交实施计划待审核，实施前后各需一次实机检查。之后再写入四级能力合并。B553.580 城市名修正随以后的实机测试一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第一批（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）待临时安装与实机短测；通过后实施第二批（科技完成时自动突破与通知），再写入四级能力合并。B553.580 城市名修正随这次短测一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 1: manuscripts and preparation — S1177
+
+Owner 2026-12-01 批准实施计划（含“探针与日志须与生产模块隔离、可直接删除”）。B554.581 / modinfo581 实现[洞见突破](../Design/Research.md#洞见突破)的准备部分；科技完成时的自动突破与通知留给第二批，本批不完成任何科技。
+
+- **手稿**：测试玩家每次大科学家激活（`UnitGreatPersonActivated`，大科学家类别）记 +1。手稿账本是玩家级 Game 属性 `SPC_RESEARCH_MANUSCRIPTS_V1_<玩家>`，只记获得数与已花数。
+- **研究手稿项目**：沿用工程研习的一回合项目框架（隐藏准入建筑、完整一回合、`FinishProgress`）。准入要求本城科研 ACTIVE 至少四级、尚未准备，且可预定手稿＞0；可预定＝获得数－已花数－正在进行项目的城市数。开始即预定，其他城的准入随之关闭；取消、改换生产或失去城市即释放。
+- **结算**：先扣账本，再把本城写为“已准备”；已花数即准备顺序号（FIFO，供第二批按先后消耗）。
+- **失效**：城市易主、身份退出由 Store 清除；ACTIVE 低于四级或失去科研身份时由本模块清除，不退还手稿。
+- **显示**：科研四级机构说明加入洞见突破全文；能力下方显示本城是否已准备、手稿数与已预定数。
+- **存储**：城市状态是 Store 新子记录 `manuscript`（隔离、易主取消、延迟恢复与校验码均按工程研习登记）。手稿账本的 Game 属性写入作为新的属性归属告警，已登记为审阅变更。
+- **诊断**：`ResearchManuscriptDiagnostics.lua` 只经 `pcall` 调用，生产代码不读回；删除该文件与 modinfo 两处条目即可移除。记录沿用 B205 采集行，角色为 `RESEARCH_MANUSCRIPT`。
+
+测试：新增 `test_research_manuscript.py`（10 项：获得、预定开关、FIFO、失效、读档、模型、诊断隔离、双语与显示槽位）。全量 495 个测试模块与 HEAD 逐项比较：除工作区未提交时 `git diff -- Mod/Data` 非空这一项外，没有新增失败。为新模块更新的历史固定断言：启动顺序链、Store 子记录数（九→十）、计时项目适配器数（三→四）、两个禁用 include 的界面夹具，以及容量预览中科研四级能力数（3→4，符合 D0068）。CurrentGameplay 42/42 `LOCAL_SIMULATION_PASS`（`local/refactor/CurrentGameplay-7dc08860912c44c9ba60fccfccef269f`，源码快照 `d188a201…`），无新告警；178 个 Lua 文件编译通过。
+
+实机待 Owner（`USER_GAME_TEST_REQUIRED`）：激活大科学家后手稿数增加；单份手稿时一城开始项目，另一城准入关闭；一回合后本城显示已准备；存档读档后状态不变。一次激活给几份、宾根的希尔德加德两次激活各记一份，均待实机确认。
 
 ### Insight Breakthrough supplementary decisions — S1176
 

@@ -11,8 +11,8 @@
     "shared": "D0067",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1176",
-    "runtime": "B553.580 / modinfo580",
+    "status": "S1177",
+    "runtime": "B554.581 / modinfo581",
     "military": "D0037",
     "harbor": "D0037",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B553.580 / modinfo580 source localizes the city name in the Era Dialogue and Industrial Standardization report headers. B552.579 remains installed.",
+      "source": "B554.581 / modinfo581 source adds Insight Breakthrough batch 1: Great Scientist manuscripts, the one-turn Research Manuscript project with reservation, and the Prepared state with its institution display. No breakthrough yet. B553.580 remains installed.",
       "installed": "B553.580 / modinfo580 temporary, 304/304 MATCH at 715deb5d2a08b4b037b7303f66eaffa009f75bead01a00889519b361d1551aa3. Receipt B553.580-7a3cde4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
@@ -105,9 +105,9 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#report-city-names-localized--s1173",
-      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0067--2026-11-22",
-      "accepted_design": "D0067",
+      "report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177",
+      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0068--2026-12-01",
+      "accepted_design": "D0068",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
       "deployment": "Specialization/Status/Specialization_P0_Status.md#report-city-names-installed--s1174"

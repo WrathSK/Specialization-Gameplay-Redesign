@@ -129,7 +129,7 @@ function adapter(name)
  IsProject=function()return false end,PROJECT='PROJECT_SPC_TEST',KIND='UNIT_SPC_TEST'}
 end
 """)
-    symbols=['TimedProjectSelection','ClaimProjectUI','DialogueProjectUI','EngineeringStudyUI','CapitalInvestmentUI','DevelopmentInvestmentUI','CommerceUI','CrewProjectUI','ExpeditionTrainingUI']
+    symbols=['TimedProjectSelection','ClaimProjectUI','DialogueProjectUI','EngineeringStudyUI','ResearchManuscriptUI','CapitalInvestmentUI','DevelopmentInvestmentUI','CommerceUI','CrewProjectUI','ExpeditionTrainingUI']
     for name in symbols:c.execute('_G[...]=adapter(select(2,...))','SPC'+name,name)
     def include(name):
         if name in ('SafeAdapters','UI/SafeAdapters'):return c.load('UI/SafeAdapters')

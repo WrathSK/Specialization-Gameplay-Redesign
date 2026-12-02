@@ -1,9 +1,9 @@
--- Pure optional recovery evidence for the existing nine ability owners.
+-- Pure optional recovery evidence for the existing ten ability owners.
 -- The Store supplies confirmed lifecycle facts; this model never reads the game,
 -- changes ability payloads, retries, writes Properties or proves native outcomes.
 SPCStoreDeferredLifecycle={}
 local M=SPCStoreDeferredLifecycle
-local keys={'expeditionInsights','researchTradition','dialogue','engineering','capital','development','claimTimer','commerce','templateLifecycle'}
+local keys={'expeditionInsights','researchTradition','dialogue','engineering','manuscript','capital','development','claimTimer','commerce','templateLifecycle'}
 local allowed={};for _,key in ipairs(keys)do allowed[key]=true end
 local function int(n)return type(n)=='number'and n==n and n>=0 and n<9007199254740991 and n%1==0 end
 local function plain(t)return type(t)=='table'and getmetatable(t)==nil end

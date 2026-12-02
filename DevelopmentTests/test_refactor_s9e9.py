@@ -10,10 +10,22 @@ from test_refactor_s9b1 import runtime as development
 import test_refactor_s8a as validation
 
 
+def with_manuscript_owner(text):
+ # B554 added the 研究手稿 subrecord owner, which the current Store requires.
+ # Splice only that owner into the historical registry; its rows stay unchanged.
+ current=(ROOT/'Mod/StoreSubrecords.lua').read_text()
+ a=current.index(" {key='manuscript',");b=current.index(" {key='commerce',",a)
+ code=current[current.index(" manuscript='RMS_"):];code=code[:code.index('\n')+1]
+ text=text.replace(" {key='commerce',",current[a:b]+" {key='commerce',",1)
+ return text.replace(" commerce='COMMERCE_",code+" commerce='COMMERCE_",1)
+
+
 @contextmanager
-def baseline(*names):
+def baseline(*names,extend=None):
  rows={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show','f8f5914:Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in names}
- read,execute=Path.read_text,TrackedLua51.execute;hashes={sha256(s.encode()).hexdigest():'historical/f8f5914/'+str(p.relative_to(ROOT))for p,s in rows.items()}
+ label='historical/f8f5914/'
+ if extend:rows={p:extend(s)for p,s in rows.items()};label='historical/f8f5914+B554-manuscript-owner/'
+ read,execute=Path.read_text,TrackedLua51.execute;hashes={sha256(s.encode()).hexdigest():label+str(p.relative_to(ROOT))for p,s in rows.items()}
  def run(vm,s,*a,**kw):
   h=sha256(s.encode()if isinstance(s,str)else s).hexdigest()
   if h in hashes:SOURCES[h]=hashes[h]
@@ -25,7 +37,7 @@ class Classifications(unittest.TestCase):
  def test_only_declared_record_assertions_are_CHECK_FAILED(self):
   v=fixture();v.execute("local n=seed();n.expeditionInsights="+BAD+";local c=SPCStoreSubrecords.CheckOne('expeditionInsights',n,M.Same);assert(c.status=='CHECK_FAILED'and not c.permanent);local original=SPCDevelopmentInvestmentModel.Decode;for _,why in ipairs({'TEMPORARY_READER_UNAVAILABLE','DEVELOPMENT_DEPENDENCY_UNAVAILABLE','CAPITAL_HISTORY_INVALID'})do SPCDevelopmentInvestmentModel.Decode=function()error(why)end;local c=SPCStoreSubrecords.CheckOne('development',n,M.Same);assert(c.status=='CHECK_UNKNOWN'and not c.permanent)end;SPCDevelopmentInvestmentModel.Decode=original")
  def test_unprintable_unknown_keeps_original_assertion_on_B381(self):
-  with baseline('StoreSubrecords'):validation.ValidationRegistry().test_transient_model_exception_stays_unconfirmed_and_changes_no_record(expected_status='CHECK_FAILED')
+  with baseline('StoreSubrecords',extend=with_manuscript_owner):validation.ValidationRegistry().test_transient_model_exception_stays_unconfirmed_and_changes_no_record(expected_status='CHECK_FAILED')
  def test_unavailable_decoder_is_scoped_unknown_not_permanent_or_reset(self):
   v=fixture();v.execute("local n=seed();frozen=install(n);local decode=SPCDevelopmentInvestmentModel.Decode;SPCDevelopmentInvestmentModel.Decode=function()error('DEVELOPMENT_DEPENDENCY_UNAVAILABLE')end;testReload();local s=shared.CityProgressionStore;assert(pcall(s.Base,0,ca)and pcall(s.CapitalState,0,ca)and not pcall(s.DevelopmentState,0,ca));assert(s.Status(ca).subrecordIsolation.development.status=='CHECK_UNKNOWN'and T.encode(T.record(ca))==frozen and T.writes()==beforeWrites);SPCDevelopmentInvestmentModel.Decode=decode;testReload();assert(pcall(shared.CityProgressionStore.DevelopmentState,0,ca)and T.writes()==beforeWrites)")
  def test_missing_validator_and_runtime_type_failure_do_not_claim_bad_record(self):
@@ -33,8 +45,8 @@ class Classifications(unittest.TestCase):
  def test_declared_codes_really_exist_and_other_owner_codes_are_unknown(self):
   s=(ROOT/'Mod/StoreSubrecords.lua').read_text();body=s.split('local validationCodes={',1)[1].split('\n}',1)[0]
   import re
-  rows=re.findall(r" (\w+)='([^']*)'",body);self.assertEqual(len(rows),9)
-  sources='\n'.join((ROOT/'Mod'/p).read_text()for p in ['StoreSubrecords.lua','ResearchTradition.lua','DialogueProjectModel.lua','EngineeringStudyModel.lua','CapitalInvestmentModel.lua','DevelopmentInvestmentModel.lua','CommerceModel.lua','RestructuringModel.lua','CityIdentityRead.lua'])
+  rows=re.findall(r" (\w+)='([^']*)'",body);self.assertEqual(len(rows),10) # B554 added manuscript
+  sources='\n'.join((ROOT/'Mod'/p).read_text()for p in ['StoreSubrecords.lua','ResearchTradition.lua','DialogueProjectModel.lua','EngineeringStudyModel.lua','ResearchManuscriptModel.lua','CapitalInvestmentModel.lua','DevelopmentInvestmentModel.lua','CommerceModel.lua','RestructuringModel.lua','CityIdentityRead.lua'])
   # Declared literals must also be owned by a validator outside this registry.
   sources=sources.replace(body,'')
   for _,words in rows:

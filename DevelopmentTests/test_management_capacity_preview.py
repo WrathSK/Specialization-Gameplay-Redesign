@@ -182,7 +182,7 @@ class CapacityPreview(unittest.TestCase):
           assert(not s3.Slot.tooltip:find("@SPC_METRIC@",1,true) and s3.Slot.tooltip:find("学术联合会",1,true)==1)
           local counts={}
           for _,row in ipairs(rows) do for _,slot in ipairs(row.slots) do counts[#counts+1]=#slot.abilities end end
-          assert(table.concat(counts,"")=="1123112311231123", table.concat(counts,""))
+          assert(table.concat(counts,"")=="1124112311231123", table.concat(counts,"")) -- D0068 added 洞见突破 to Research IV
           -- Washington: institution I established, 2 points arrived, 3 allocated.
           assert(slots(rows[1])=="4:ACTIVE:,3:UNBUILT:LOC_SPC_CAP_ARRIVED,3:UNBUILT:LOC_SPC_CAP_ARRIVES1,3:UNBUILT::fade", slots(rows[1]))
           assert(rows[1].slots[2].InstitutionIcon.alpha<1 and rows[1].slots[1].InstitutionIcon.alpha==1)

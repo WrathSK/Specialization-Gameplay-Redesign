@@ -5,6 +5,7 @@ if not SPCRestructuringModel then include('RestructuringModel') end
 if not SPCResearchTradition then include('ResearchTradition') end
 if not SPCDialogueProjectModel then include('DialogueProjectModel') end
 if not SPCEngineeringStudyModel then include('EngineeringStudyModel') end
+if not SPCResearchManuscriptModel then include('ResearchManuscriptModel') end
 if not SPCCommerceModel then include('CommerceModel') end
 if not SPCCapitalInvestmentModel then include('CapitalInvestmentModel') end
 if not SPCDevelopmentInvestmentModel then include('DevelopmentInvestmentModel') end
@@ -50,12 +51,12 @@ local function CreateProgressionRecord(P,shared,storage)
  local d={exitStatus="NOT_CONFIRMED",exitErrors={}}
  local isolated={} -- session-only observations; original ability bytes remain in root
  local partialReputation -- plain bounded observation, never a copy of the saved history
- local isolationKeys={'expeditionInsights','researchTradition','dialogue','engineering','capital','development','claimTimer','commerce','templateLifecycle'} -- fixed reviewed owner scope
+ local isolationKeys={'expeditionInsights','researchTradition','dialogue','engineering','manuscript','capital','development','claimTimer','commerce','templateLifecycle'} -- fixed reviewed owner scope
  local isolationFields={};for _,key in ipairs(isolationKeys)do isolationFields[key]=SPCStoreSubrecords.Fields(key)end
  local root,fault,busy;local ready=false;local committing=false
  -- A pending saved duty uses the same private API/write protection as an opaque
  -- payload. It is evidence of skipped work, never proof of permanent corruption.
- local lossDuties={researchTradition=true,dialogue=true,engineering=true,capital=true,development=true,claimTimer=true,commerce=true}
+ local lossDuties={researchTradition=true,dialogue=true,engineering=true,manuscript=true,capital=true,development=true,claimTimer=true,commerce=true}
  local function pendingProtection(r,failures,reputationFailure)
   for key,e in pairs(r.deferredLifecycle and r.deferredLifecycle.entries or {})do
    if key=='commerce'and e.scope=='REPUTATION'and not failures.commerce then
@@ -536,6 +537,19 @@ local function CreateProgressionRecord(P,shared,storage)
   local n=cp(r);n.engineeringKnown=true;n.engineering=cp(value);n.revision=n.revision+1;save(n)
   if value.L>(old and old.L or 0)then publishFact(shared,c,'ENGINEERING_COMMITTED',n,nil,'ENGINEERING')end
  end
+ -- D0068 研究手稿 attempt and Prepared state; same persistence/loss boundary.
+ function d.ManuscriptState(pid,c)
+  assert(not committing,'RMS_COMMIT_IN_PROGRESS')
+  local r=active(pid,c);assert(not isolated.manuscript,'RMS_RECORD_ISOLATED')
+  return cp({value=r.manuscript,token=r.base.token,reference=r.current or r.origin})
+ end
+ function d.WriteManuscript(pid,c,old,value)
+  assert(not committing,'RMS_COMMIT_IN_PROGRESS')
+  local r=active(pid,c);assert(not isolated.manuscript,'RMS_RECORD_ISOLATED');assert(same(r.manuscript,old),'RMS_RECORD_STALE')
+  assert(value~=nil,'RMS_RECORD_CANNOT_DELETE');SPCResearchManuscriptModel.Validate(value,r)
+  if same(old,value)then return end
+  local n=cp(r);n.manuscriptKnown=true;n.manuscript=cp(value);n.revision=n.revision+1;save(n)
+ end
  -- Commerce configuration shares the existing per-record failure boundary.
  -- Reputation is written only by proven P4 admission/turn/ownership transitions.
  function d.CommerceState(pid,c)
@@ -726,10 +740,11 @@ local function CreateProgressionRecord(P,shared,storage)
   local out={known=true,reputationKnown=not isolated.commerce and not partialReputation,traditionKnown=not isolated.researchTradition,token=r.base.token,reference=cp(r.current or r.origin),revision=r.revision,
    tradition=t and {age=t.age,state=t.state,cursor=t.cursor} or false,
    reputation=rep and {age=rep.age,state=rep.state} or false,
-   dialogueKnown=not isolated.dialogue,engineeringKnown=not isolated.engineering,
+   dialogueKnown=not isolated.dialogue,engineeringKnown=not isolated.engineering,manuscriptKnown=not isolated.manuscript,
    insightsKnown=not isolated.expeditionInsights,templatesKnown=false}
   if out.dialogueKnown then out.dialogue=r.dialogue and r.dialogue.total or 0 end
   if out.engineeringKnown then out.engineering=r.engineering and r.engineering.L or 0 end
+  if out.manuscriptKnown then out.prepared=r.manuscript and r.manuscript.prepared~=nil or false end
   if not out.traditionKnown then out.tradition=nil end
   if not out.reputationKnown then out.reputation=nil end
   if out.insightsKnown then
@@ -779,6 +794,7 @@ local function CreateProgressionRecord(P,shared,storage)
   if not isolated.capital and n.capital then n.capital=SPCCapitalInvestmentModel.Encode(SPCCapitalInvestmentModel.ResetProtection(SPCCapitalInvestmentModel.Decode(n.capital)))end
   if not isolated.dialogue and n.dialogue then n.dialogue=SPCDialogueProjectModel.Cancel(n.dialogue,'专业重组取消未完成对话；历史保留')end
   if not isolated.engineering and n.engineering then n.engineering=SPCEngineeringStudyModel.Cancel(n.engineering,'EST_IDENTITY_EXIT')end
+  if not isolated.manuscript and n.manuscript then n.manuscript=SPCResearchManuscriptModel.Cancel(n.manuscript,'RMS_IDENTITY_EXIT')end
   n.revision=n.revision+1;save(n,nil,exitPermit);publishIdentity(c);return cp(n.restructuring)
  end
  function d.ConfigureRestructuring(pid,c,team,kind,first)
@@ -986,7 +1002,7 @@ local function CreateProgressionRecord(P,shared,storage)
  local describeProgress=d.Describe
  function d.Describe(pid,c)
   local text=describeProgress(pid,c);local protected={}
-  local names={expeditionInsights='考察见闻',researchTradition='学术传统',dialogue='时代对话',engineering='工程研习',capital='资本投资',development='发展投资',claimTimer='认领计时',commerce='商业化',templateLifecycle='工业模板'}
+  local names={expeditionInsights='考察见闻',researchTradition='学术传统',dialogue='时代对话',engineering='工程研习',manuscript='研究手稿',capital='资本投资',development='发展投资',claimTimer='认领计时',commerce='商业化',templateLifecycle='工业模板'}
   for _,key in ipairs(isolationKeys)do if isolated[key]then
    protected[#protected+1]=names[key]..(isolated[key].status=='CHECK_UNKNOWN'and '（暂时无法验证）'or '')
   end end
@@ -1422,6 +1438,7 @@ local function CreateProgressionRecord(P,shared,storage)
     local n=cp(root);n.stage='HELD_TRANSFER';if not isolated.claimTimer then n.claimTimer=nil end;n.revision=n.revision+1
     if n.restructuring and (n.restructuring.phase=='REALLOCATING' or n.restructuring.phase=='CONSUMING')then n.restructuring=R.Discard(n.restructuring)end
     if not isolated.engineering and n.engineering then n.engineering=SPCEngineeringStudyModel.Cancel(n.engineering,'EST_OWNER_CHANGED')end
+    if not isolated.manuscript and n.manuscript then n.manuscript=SPCResearchManuscriptModel.Cancel(n.manuscript,'RMS_OWNER_CHANGED')end
     if not isolated.dialogue and n.dialogue then n.dialogue=SPCDialogueProjectModel.Cancel(n.dialogue,'易主取消未完成对话；已成功历史保留')end
     if not isolated.researchTradition and n.researchTradition then n.researchTradition.state='OWNER_POLICY_UNRESOLVED' end
     n.ownerChanges=(n.ownerChanges or 0)+1
@@ -1776,6 +1793,8 @@ function SPCCityProgressionStore.Start(P,shared)
  end
  function store.EngineeringState(pid,c)return requireCity(c).EngineeringState(pid,c)end
  function store.WriteEngineering(pid,c,old,value)return requireCity(c).WriteEngineering(pid,c,old,value)end
+ function store.ManuscriptState(pid,c)return requireCity(c).ManuscriptState(pid,c)end
+ function store.WriteManuscript(pid,c,old,value)return requireCity(c).WriteManuscript(pid,c,old,value)end
  function store.DialogueState(pid,c)return requireCity(c).DialogueState(pid,c)end
  function store.WriteDialogue(pid,c,old,value)return requireCity(c).WriteDialogue(pid,c,old,value)end
  function store.ReadTradition(pid,c)return requireCity(c).ReadTradition(pid,c)end

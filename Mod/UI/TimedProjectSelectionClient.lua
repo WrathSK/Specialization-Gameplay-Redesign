@@ -6,10 +6,11 @@ local function cultureObserve(point,build)
   if d and d.ENABLED then d.Emit('CULTURE_PROJECT_UI',point,build)end
  end)
 end
--- One explicit intent-read gate, shared by the three independent project UIs.
+-- One explicit intent-read gate, shared by the four independent project UIs.
 -- No native listeners, clock retries, save authority or project eligibility here.
 SPCTimedProjectSelectionClient={}
-local specs={ClaimProjects={'SPC_ClaimQueueRead','CLAIM_SYNC'},DialogueProjects={'SPC_DialogueProjectRead','DIALOGUE_PROJECT_SYNC'},EngineeringStudy={'SPC_EngineeringStudyRead','ENGINEERING_STUDY_SYNC'}}
+local specs={ClaimProjects={'SPC_ClaimQueueRead','CLAIM_SYNC'},DialogueProjects={'SPC_DialogueProjectRead','DIALOGUE_PROJECT_SYNC'},EngineeringStudy={'SPC_EngineeringStudyRead','ENGINEERING_STUDY_SYNC'},
+ ResearchManuscript={'SPC_ResearchManuscriptRead','RESEARCH_MANUSCRIPT_SYNC'}}
 function SPCTimedProjectSelectionClient.New(P,pending)
  local d={};local closed,draining=false,false;local queueIntent
  local config,registration,registeredService,available;local generation,warmed=0,0;local wakePending=false

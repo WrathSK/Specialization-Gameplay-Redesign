@@ -29,7 +29,7 @@ function M.Signature(v)
  local parts={tostring(v.specialization),tostring(v.potential),tostring(v.active),tostring(v.activeStatus),tostring(v.progression)}
  for _,kind in ipairs({'RESEARCH','CULTURE','INDUSTRY','COMMERCE'})do parts[#parts+1]=tostring(v.institutionArchive and v.institutionArchive[kind] or '')end
  local s=v.institutionSummary or {}
- for _,k in ipairs({'known','reputationKnown','traditionKnown','dialogueKnown','engineeringKnown','dialogue','engineering','insights','insightsKnown','templatesKnown','buildingTemplates','districtTemplates'})do parts[#parts+1]=tostring(s[k])end
+ for _,k in ipairs({'known','reputationKnown','traditionKnown','dialogueKnown','engineeringKnown','dialogue','engineering','insights','insightsKnown','templatesKnown','buildingTemplates','districtTemplates','manuscriptKnown','prepared','manuscripts','reserved'})do parts[#parts+1]=tostring(s[k])end
  for _,k in ipairs({'tradition','reputation'})do
   local t=s[k];parts[#parts+1]=tostring(type(t))
   for _,field in ipairs({'age','state','cursor','percent','nextAge'})do parts[#parts+1]=tostring(type(t)=='table' and t[field] or nil)end
@@ -70,7 +70,12 @@ local function metric(entry,v)
    if t.nextAge then value=value..'[NEWLINE]'..loc('TRADITION_NEXT',t.nextAge-t.age)end
    if t.state~='COUNTING' then value=value..'[NEWLINE]'..loc('ACCUMULATION_PAUSED')end
   end
-  return display('TRADITION',value)
+  local insight
+  if available and s.manuscriptKnown==true and type(s.manuscripts)=='number' and type(s.reserved)=='number' then
+   insight=loc(s.prepared and 'INSIGHT_PREPARED' or 'INSIGHT_NOT_PREPARED')..'[NEWLINE]'..loc('INSIGHT_MANUSCRIPTS',s.manuscripts,s.reserved)
+  end
+  local m=display('TRADITION',value);m.extra={display('INSIGHT',insight)};m.extra[1].slot='@SPC_METRIC_INSIGHT@'
+  return m
  elseif entry.kind=='COMMERCE' and entry.level==4 then
   local t=available and s.reputationKnown~=false and s.reputation;local value
   if available and s.reputationKnown~=false and t==false then value=loc('NOT_STARTED')
@@ -102,17 +107,22 @@ end
 local metricColors={RESEARCH='ResScienceLabelCS',CULTURE='ResCultureLabelCS',COMMERCE='ResGoldLabelCS',INDUSTRY='ResProductionLabelCS'}
 -- Place this marker after the relevant ability's localized description.
 local metricSlot='@SPC_METRIC@'
+local function place(text,kind,m,slot)
+ local extra='[NEWLINE][COLOR:'..metricColors[kind]..']'..m.text..'[ENDCOLOR]'
+ local first,last=text:find(slot,1,true)
+ if first then
+  local rest=text:sub(last+1):gsub(slot:gsub('%p','%%%0'),'')
+  return text:sub(1,first-1)..extra..rest
+ end
+ return text..'[NEWLINE][NEWLINE]'..m.title..'：'..extra
+end
 local function help(entry,v)
  local text=M.Label(entry,'text')
  local m=metric(entry,v)
  if not m then return text end
- local extra='[NEWLINE][COLOR:'..metricColors[entry.kind]..']'..m.text..'[ENDCOLOR]'
- local first,last=text:find(metricSlot,1,true)
- if first then
-  local rest=text:sub(last+1):gsub(metricSlot,'')
-  return text:sub(1,first-1)..extra..rest
- end
- return text..'[NEWLINE][NEWLINE]'..m.title..'：'..extra
+ -- Each metric fills its own slot; Research IV also shows Insight Breakthrough.
+ for _,x in ipairs(m.extra or {})do text=place(text,entry.kind,x,x.slot)end
+ return place(text,entry.kind,m,metricSlot)
 end
 function M.Tooltip(index,v)
  local entry=M.GetRows(v)[index];if not entry then return '' end

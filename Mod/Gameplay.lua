@@ -93,6 +93,12 @@ local function request(playerID,params)
       if params.Action=='ENGINEERING_STUDY_SYNC'then d.Sync(playerID,params.CityID,params.Token)else d.Request(playerID,params)end
     end;return
   end
+  if params.Action=='RESEARCH_MANUSCRIPT_BEGIN' or params.Action=='RESEARCH_MANUSCRIPT_SYNC' then
+    local d=shared.ResearchManuscript
+    if d and not d.startupError then
+      if params.Action=='RESEARCH_MANUSCRIPT_SYNC'then d.Sync(playerID,params.CityID,params.Token)else d.Request(playerID,params)end
+    end;return
+  end
   if params.Action=='DIALOGUE_PROJECT_BEGIN' or params.Action=='DIALOGUE_PROJECT_SYNC' or params.Action=='DIALOGUE_PROJECT_READ' then
     local ok,out=pcall(function()
       local d=assert(shared.DialogueProjects,'时代对话未初始化');assert(not d.startupError,d.startupError)
@@ -226,6 +232,10 @@ local function request(playerID,params)
          return SPCResearchTradition.Shadow(s.tradition.age,assert(speed and speed.CostMultiplier)/100)
         end)
         if ready then s.tradition.percent=percent;s.tradition.nextAge=nextAge end
+       end
+       if s.manuscriptKnown then
+        local m=shared.ResearchManuscript;local got,a=pcall(function()return m and m.Summary(playerID)end)
+        if got and a then s.manuscripts=a.earned-a.spent;s.reserved=a.reserved else s.manuscriptKnown=false end
        end
       else f.institutionSummary={known=false}end
       -- Bind to this same selected native city inside the protected read.
@@ -597,6 +607,7 @@ composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},
   {'CultureInspiration','CultureInspiration','CultureInspiration'},
   {'ClaimProjects','ClaimProjects'},
   {'EngineeringStudyProjects','EngineeringStudy','EngineeringStudy'},
+  {'ResearchManuscript','ResearchManuscript','ResearchManuscript'},
   {'IndustryWonderEffects','IndustryWonderEffects','IndustryWonderEffects'},
   {'Commerce','Commerce','Commerce'},
   {'CapitalInvestment','CapitalInvestment','CapitalInvestment'},
@@ -717,6 +728,8 @@ composition.Run('ClaimProjects',{'CityProgressionStore'},{'ClaimProjects'},funct
 composition.Run('IndustrySupportBind',{'IndustrySupport'},{},function() shared.IndustrySupport.BindPermanentWrites() end)
 
 composition.Run('EngineeringStudyProjects',{'CityProgressionStore','EffectiveFacts','IndustryHistory'},{'EngineeringStudy'},function() include('EngineeringStudyProjects');SPCEngineeringStudyProjects.Start(P,shared) end)
+
+composition.Run('ResearchManuscript',{'CityProgressionStore','EffectiveFacts'},{'ResearchManuscript'},function() include('ResearchManuscriptProjects');SPCResearchManuscriptProjects.Start(P,shared) end)
 
 composition.Run('IndustryWonderEffects',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'IndustryWonderEffects'},function() include('IndustryWonderEffects');SPCIndustryWonderEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 

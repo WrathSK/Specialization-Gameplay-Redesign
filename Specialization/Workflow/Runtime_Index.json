@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "d57e17d3e0d0c68983f7abc4aaf3e8b517912d5393952b6226f1f98220397ce1",
+      "sha256": "47630b9106194a7f431b564668a2f240a2fededaae4fd326853c34f2c5dbdc16",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -303,9 +303,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Data/Icons.sql": {
-      "sha256": "a48cc9ac2a5a1e8876ea93057039321f19cd2e13406585ae9753bdfa56865211",
+      "sha256": "5d27cb89359fa6a43f29bb694f03f1950c6c55d1a9e6983bf3cdbd880b8025a6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B545 capacity title badges and centring or build identity; S1155."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/Data/Identity.sql": {
       "sha256": "c8f22b04d2ab9eb8594ace4c30d8187e64a79675013ae76c59801a099b639342",
@@ -381,6 +381,11 @@
       "review_source": "Specialization/Historical/README.md",
       "provenance": "B081 P0-C reviewed implementation/cutover delta; local tests PASS, native pending",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_C_Research_Infrastructure.md"
+    },
+    "Mod/Data/ResearchManuscript.sql": {
+      "sha256": "97ee5d87a48f380ffb8f46a09b27880f778a757a9a70db4b8ff1c15d472138af",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/Data/ResearchSupport.sql": {
       "sha256": "fa06b82c35d28e4dc805cca7c6d84795fd4fadefb3bbdfe113524b95ecdce376",
@@ -531,9 +536,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "30be5aa9e3790574c067dcbc5953f772b6a7f056e1fb79052ed49747be7a3cbc",
+      "sha256": "397ee0a0e89c5bdbccdf1137bf7e020fb90274a4e05676387c5ebf41b30b19bf",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B552 diagnostic display path retired or build identity; S1170."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -568,9 +573,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B172_Inspiration_Automatic_Local.md"
     },
     "Mod/InstitutionPresentation.lua": {
-      "sha256": "757fa62c06ad7f0791f5acf833dcd63baf0a15fdcfffa23dac5dfd7847e807d0",
+      "sha256": "e098f3b0f5a1b1b9b025e61b9c5a5cf3fd5d3f69e1f2b0620d8f809ec18db4ed",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/InvestmentAction.lua": {
       "sha256": "97ff9019d597e650769ef5240ba67b117f8ba80554f8e748c7c590d8f7952b81",
@@ -624,9 +629,9 @@
       "provenance": "S1134 B534. Remove unused boost label."
     },
     "Mod/Probe.lua": {
-      "sha256": "057389a43f107f1dd02c6fc06e85f218d16d6559b050c96b1418578442b26f8e",
+      "sha256": "02f299bb08688044e8a5dc000ba3ad2d50ec4fe4aa81e2d2c23bae1384ac4fd4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B553 report city names localized or build identity; S1173."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -679,6 +684,21 @@
       "sha256": "a2520ff72fab9f2ebfee92b1ca0fecd281ae9ea7647d162eecb35dc0656c6ed6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B416.443 / S0910 effective loaded building Tier and D, both fixed profiles and selected consumers verified locally."
+    },
+    "Mod/ResearchManuscriptDiagnostics.lua": {
+      "sha256": "d470090627bc9ad52e2ebea39946a95b29ac9968a1ecbe3baf27b925b8e4525a",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+    },
+    "Mod/ResearchManuscriptModel.lua": {
+      "sha256": "d1aa45862892a74510f02a0aa6fac6e512c4321a4ea059c9464e7a1ba5d44d13",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+    },
+    "Mod/ResearchManuscriptProjects.lua": {
+      "sha256": "95198d0d92f1f5ef604caf7cdd01c8862eda6e8c70737b21339e411cac0c7eff",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -743,9 +763,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "a2060bbfce3b8efa4446a5cc32b6e870a4c1d2f2ffa4777a536aef1fdb4791a9",
+      "sha256": "523f6dbb7d37d0dffaafe2cd2e36c3ee958888e160ad38ebc16dc7b0ea9c34d3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B553 report city names localized or build identity; S1173."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -798,6 +818,11 @@
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "S1067/B506.533 Terra tooltip wording with explicit active, potential and pre-rounding context."
     },
+    "Mod/Text/ResearchManuscript.sql": {
+      "sha256": "bfe6b22936b750b0d56882e457ef503b79c552a7328868463579d026468b6f13",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+    },
     "Mod/Text/Restructuring.sql": {
       "sha256": "acb5638d7cd07677dab5cded899bb6baf4bda50bb39d68a454e42234bedb7a6b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
@@ -809,9 +834,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "d77430d814308ad6bd231fd76dac168e14ad3f26c4bec6ecbcaa24eebb04a4cf",
+      "sha256": "17cc1630dbf5111f373251a1a2c009fecd9237f3836e1f464a300f78740b58a5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1070/B509.536 Final Terra draft entries used by the Expedition window, Era Dialogue report and effect names."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1051,9 +1076,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B352_Refactor_S9a2.md"
     },
     "Mod/UI/CrewProjectOrder.lua": {
-      "sha256": "6bd40dd09ae8b5361dd4c18bf4f9ead69405187f133955f9f1e79be3a41e866d",
+      "sha256": "ffd5fbfb5d28970bcd1b1cad4182eb65584c90e8fd2b254b16054d9dc4915dbe",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1135 B535. Register and remove the training adapter’s two readers by identity."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/UI/CrewProjectUI.lua": {
       "sha256": "cd9e915db1b6b33ce67d2ac3fa4d74d836c82db32823d700c50e158315293e1b",
@@ -1252,6 +1277,11 @@
       "review_source": "Specialization/Architecture/v2/P0_D1_Research_Cross_Cutover.md",
       "provenance": "B084 P0-D1 reviewed formal cutover"
     },
+    "Mod/UI/ResearchManuscriptUI.lua": {
+      "sha256": "e12d033c2cff60cf089766256b411dd897200cec4c48d3d9a89f687b6dfdc7bb",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+    },
     "Mod/UI/RuntimeAudit.lua": {
       "sha256": "d33e2225094140b7b4edeb5504a4ff617a6da4be5722718e34f2f418a773989b",
       "review_source": "Specialization/Reports/Technical/Specialization_B129_Event_Memory_Investigation.md",
@@ -1268,9 +1298,9 @@
       "provenance": "S1061/B500.527 Terra queue and progress copy, plus locale keys for the city panel captions."
     },
     "Mod/UI/TimedProjectDisplay.lua": {
-      "sha256": "9e9411bf53b3d811177ddbd5f8da3e35e8a6585806e24781241eb7fcd9daff30",
+      "sha256": "35801446596c4895cf0ce19ad0d38b6f8519fb62657d7c8fbaebfca1447dc935",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1062/B501.528 read-only one-turn project tooltip translation of known reasons and numeric queue counts."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/UI/TimedProjectRead.lua": {
       "sha256": "33c374e58a90279ee72ac5afc34f306cc26deb22386a974f22c6cbbda8880b17",
@@ -1409,15 +1439,15 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B328_Refactor_S7d4.md"
     },
     "Mod/UI/TimedProjectSelectionClient.lua": {
-      "sha256": "1514311c341172f034f06663cfb7de38bb13b201bfe23badd830ab63f1b65ac3",
+      "sha256": "5997a6b871f151333bb6993ea8dfa1b15802c57ea6e33f9fe2d630bc73668081",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B398_Timed_Project_Queue_Recovery.md"
     },
     "Mod/TimedProjectReaders.lua": {
-      "sha256": "b55e09fad23abb6157b2118f1e753be0cbd492e30b8f98b8b854513caf4688ce",
+      "sha256": "41b580cb84f3d1aff05f7f474f61f1c20a660ff91ce721e3320090b3ec3370e7",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B394 optional diagnostic-only tap;native reads/writes and original business decisions preserved in scoped local tests;native collection pending.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B394_Culture_Diagnostics.md"
     },
     "Mod/Tombstones.lua": {
@@ -1433,9 +1463,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B331_Refactor_S7f.md"
     },
     "Mod/StoreSubrecords.lua": {
-      "sha256": "48e168d37183fa52b1f7247d47e24f9bbfa5faacd8a8502664588ce7bad440a6",
+      "sha256": "9489d9cc0746fc8dcaf7af862123d175f5ae4293e241b632d0cf88b6c4898f66",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B382_Refactor_S9e9.md"
     },
     "Mod/LegacyCleanupCatalog.lua": {
@@ -1461,21 +1491,21 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B355_Refactor_S9b3.md"
     },
     "Mod/PlayerActionReplies.lua": {
-      "sha256": "eca7c633828b7207f48befe10001dbcd354db9dab1c1b78b782c8da0b681c27a",
+      "sha256": "bef96cc69dd5192f408eb8f056e73026b421a67875377804cc1b659d39b2a3b0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B546 contract audit batch 1 (visible errors, reply format checks removed) or build identity; S1157.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B363_Refactor_S9c6a.md"
     },
     "Mod/StoreDeferredLifecycle.lua": {
-      "sha256": "7edf5a8675635b7b43d637dc32ab01a0798a052a99d9c091b17e1f8e77b466ac",
+      "sha256": "5445a6dedec6b54968112388c6cbe7ee94fc1183457ae219b8fa38dfb63e4e51",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B385_Refactor_S9f2.md"
     },
     "Mod/StoreLifecycleRecovery.lua": {
-      "sha256": "3631e0741d682fd476a57d2ea38598d1ed6e2fdbee33a9fc0c5b19a330be1e9e",
+      "sha256": "80dce7b9b3a84e2a0990382f576d5fef41dae7355f23773b5bbb45b9219a6843",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163.",
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B385_Refactor_S9f2.md"
     },
     "Mod/IdentityEqual.lua": {
@@ -1491,9 +1521,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/UI/TimedProjectQueueIntent.lua": {
-      "sha256": "2cad430da38d791707a47e054860900a0c3acd753cdea780e714b21f5edd391e",
+      "sha256": "8838fe5277886310efaf23ff6eb8f69beac04c26be0557c177fb1d0195e01062",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1054/B493.520 locale lookup on the existing queue status read and scoped timer and panel regression."
+      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/PlaytestBoundaryDiagnostics.lua": {
       "sha256": "e7b2512454f7dd52a7b21e952de67b7d3c8d9d253248c363058aa65ca9a5a5c1",
@@ -1634,5 +1664,5 @@
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
   "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "c8ed31397eb51dc128f4d929145c07b1969409e143d8ae8d9975fd2d3b65fe9a"
+  "tested_source_snapshot_sha256": "d188a201550a885e3d651b1868c1f5aaca54ef5b36e1529fff1c501657cfd2cd"
 }

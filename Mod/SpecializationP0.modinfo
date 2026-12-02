@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="580">
+<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="581">
   <Properties>
     <Name>LOC_SPC_MOD_TITLE</Name>
     <Description>LOC_SPC_MOD_DESCRIPTION</Description>
@@ -52,6 +52,8 @@
     <AddUserInterfaces id="SPC_B239_CommercePanel"><Properties><Context>InGame</Context></Properties><File>UI/CommercePanel.xml</File></AddUserInterfaces>
     <UpdateDatabase id="SPC_B235_EngineeringStudy"><Properties><LoadOrder>10003120</LoadOrder></Properties><File>Data/EngineeringStudy.sql</File></UpdateDatabase>
     <UpdateText id="SPC_B235_EngineeringStudyText"><File>Text/EngineeringStudy.sql</File></UpdateText>
+    <UpdateDatabase id="SPC_B554_ResearchManuscript"><Properties><LoadOrder>10003121</LoadOrder></Properties><File>Data/ResearchManuscript.sql</File></UpdateDatabase>
+    <UpdateText id="SPC_B554_ResearchManuscriptText"><File>Text/ResearchManuscript.sql</File></UpdateText>
     <UpdateDatabase id="SPC_B234_Standardization">
       <Properties><LoadOrder>10003110</LoadOrder></Properties>
       <File>Data/StandardizationEffects.sql</File>
@@ -141,6 +143,10 @@
       <File>EngineeringStudyProjects.lua</File>
       <File>IndustryWonderEffects.lua</File>
       <File>UI/EngineeringStudyUI.lua</File>
+      <File>ResearchManuscriptModel.lua</File>
+      <File>ResearchManuscriptProjects.lua</File>
+      <File>ResearchManuscriptDiagnostics.lua</File>
+      <File>UI/ResearchManuscriptUI.lua</File>
       <File>ExpeditionTraining.lua</File>
       <File>ExpeditionTrainingDiagnostics.lua</File>
       <File>ReadFailure.lua</File>
@@ -524,6 +530,12 @@
     <File>UI/EngineeringStudyUI.lua</File>
     <File>Data/EngineeringStudy.sql</File>
     <File>Text/EngineeringStudy.sql</File>
+    <File>ResearchManuscriptModel.lua</File>
+    <File>ResearchManuscriptProjects.lua</File>
+    <File>ResearchManuscriptDiagnostics.lua</File>
+    <File>UI/ResearchManuscriptUI.lua</File>
+    <File>Data/ResearchManuscript.sql</File>
+    <File>Text/ResearchManuscript.sql</File>
     <File>ExpeditionTraining.lua</File>
       <File>ExpeditionTrainingDiagnostics.lua</File>
       <File>ReadFailure.lua</File>

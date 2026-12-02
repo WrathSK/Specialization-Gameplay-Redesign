@@ -159,6 +159,8 @@ class Production(unittest.TestCase):
     self.assertEqual([n for n in start_order(retired_source('Gameplay.lua',B533)) if n!='SPCLegacyCleanup'],expected)
     expected.remove('SPCNetworkBoost')
    if not reply_service:expected.remove('SPCPlayerActionReplies')
+  if "composition.Run('ResearchManuscript'" in s: # B554 approved 研究手稿 owner
+   expected.insert(expected.index('SPCEngineeringStudyProjects')+1,'SPCResearchManuscriptProjects')
   self.assertEqual([n for n in names if n!='SPCLegacyCleanup'],expected)
   self.assertLess(s.index("composition.Run('CityProgressionStore'"),s.index("composition.Run('LegacyCleanup'"))
   next_owner='EffectiveFacts' if retired else 'BindingProbe'

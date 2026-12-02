@@ -27,6 +27,9 @@ function M.Plan(r,key,witness,turn)
  elseif key=='engineering'then
   local R=SPCEngineeringStudyModel;assert(r.engineering~=nil,'DEFERRED_PAYLOAD_UNAVAILABLE');R.Validate(r.engineering)
   out.set.engineering=R.Cancel(r.engineering,'EST_OWNER_CHANGED');out.set.engineeringKnown=true;out.topic='ENGINEERING'
+ elseif key=='manuscript'then
+  local R=SPCResearchManuscriptModel;assert(r.manuscript~=nil,'DEFERRED_PAYLOAD_UNAVAILABLE');R.Validate(r.manuscript)
+  out.set.manuscript=R.Cancel(r.manuscript,'RMS_OWNER_CHANGED');out.set.manuscriptKnown=true;out.topic='MANUSCRIPT'
  elseif key=='capital'or key=='development'then
   local R=key=='capital'and SPCCapitalInvestmentModel or SPCDevelopmentInvestmentModel
   local value=R.Decode(r[key]);assert(value~=nil,'DEFERRED_PAYLOAD_UNAVAILABLE')

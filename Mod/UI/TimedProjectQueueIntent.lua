@@ -2,7 +2,8 @@
 SPCTimedProjectQueueIntent={LIMIT=2048,QUEUE_LIMIT=100}
 local M=SPCTimedProjectQueueIntent
 local kinds={DialogueProjects={project='PROJECT_SPC_ERA_DIALOGUE',status='SPC_DialogueQueueStatus',action='DIALOGUE_PROJECT_BEGIN'},
- EngineeringStudy={project='PROJECT_SPC_ENGINEERING_STUDY',status='SPC_EngineeringStudyQueueStatus',action='ENGINEERING_STUDY_BEGIN'}}
+ EngineeringStudy={project='PROJECT_SPC_ENGINEERING_STUDY',status='SPC_EngineeringStudyQueueStatus',action='ENGINEERING_STUDY_BEGIN'},
+ ResearchManuscript={project='PROJECT_SPC_RESEARCH_MANUSCRIPT',status='SPC_ResearchManuscriptQueueStatus',action='RESEARCH_MANUSCRIPT_BEGIN'}}
 local function int(n)return type(n)=='number'and n>=0 and n%1==0 and n<9007199254740991 end
 local function key(pid,id)return tostring(pid)..':'..tostring(id)end
 local function reference(c)return key(c:GetOwner(),c:GetID())..':'..c:GetX()..':'..c:GetY()end
@@ -16,7 +17,7 @@ function M.New(P,client,kind,send,notify)
  local function view(k)local b=backend();return b and b.views and b.views[k]end
  local function reasonCode(v)
   if kind=='DialogueProjects'then return v.reasonCode end
-  return v.reason -- Engineering Study already publishes stable reason codes.
+  return v.reason -- Engineering Study and Research Manuscript publish stable reason codes.
  end
  local function viewKey(v)
   if not v then return 'UNKNOWN'end
@@ -146,6 +147,7 @@ function M.New(P,client,kind,send,notify)
    local why=reasonCode(v)
    if kind=='DialogueProjects'then return why=='DIALOGUE_RELATED_FACT_REQUIRED'end
    return why=='EST_SINGLE_PROJECT_REQUIRED'or why=='EST_RELATED_FACT_REQUIRED'or why=='EST_QUEUE_UNKNOWN'
+    or why=='RMS_SINGLE_PROJECT_REQUIRED'or why=='RMS_RELATED_FACT_REQUIRED'or why=='RMS_QUEUE_UNKNOWN'
   end
   return v.stage=='AVAILABLE'or v.stage=='ACTIVE'
  end
