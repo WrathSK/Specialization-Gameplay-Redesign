@@ -57,14 +57,16 @@ The original candidate also needed one unredeemed Great Scientist manuscript per
 
 ## Current candidate rules (Owner decisions to 2026-12-01; not Design)
 
-1. **Manuscripts.** The player gains one Great Scientist manuscript each time a Great Scientist is consumed. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
+1. **Manuscripts.** The player gains one Great Scientist manuscript each time the player loses a Great Scientist through any action: activation, retirement or any other action that removes it. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
 2. **Preparation.** A Research ACTIVE IV city runs a standard one-turn project. When the project resolves, one manuscript is spent and the city becomes Prepared. A city holds at most one Prepared state.
 3. **Waiting trigger.** Prepared is a waiting state. Only technology completions after the city became Prepared matter; earlier completions are irrelevant.
 4. **Check on every completion.** Each time the civilization completes a technology A, by any means, the game checks A's direct successors against first-draft rule 3 (A is a direct prerequisite; B's other prerequisites complete by any means; B's Eureka triggered; B incomplete and researchable).
-5. **Automatic completion.** If a successor qualifies, it completes automatically and one Prepared state is consumed. There is no selection window. With no qualifying successor, Prepared stays and waits.
+5. **Automatic completion.** If a successor qualifies, it completes automatically and one Prepared state is consumed. If several qualify, one is chosen at random (provisional). One completion triggers at most one breakthrough. There is no selection window. With no qualifying successor, Prepared stays and waits.
 6. **Consumption order.** With several Prepared cities, the earliest-Prepared city is consumed first (FIFO).
 7. **Consecutive breakthroughs.** A breakthrough-completed technology is an ordinary A (first-draft rule 7 withdrawn). Each breakthrough consumes its own Prepared state, so one Prepared state never yields more than one breakthrough, but several Prepared cities can break through B and then C at once.
 8. **Loss.** A city's Prepared state is lost when the city is lost or drops below ACTIVE IV.
+9. **Notice.** Each breakthrough raises a native notification bubble (the right-side stack used for goody huts, governor arrival or foreign wonders).
+10. **No further limits.** The manuscript and the one-turn project are the only costs.
 
 ## Confirmed facts and evidence
 
@@ -121,9 +123,37 @@ Alternatives considered:
 ### 5. Player-facing notice
 
 - **No selection window.** Automatic completion removes the request path, the candidate window and its re-check.
-- **A notice is still advisable.** The player should learn which city's preparation was spent and which technology completed. A standard notification or the existing report surface would do; the form is a presentation choice, not a feasibility question.
+- **Native notification bubble (Owner decision).** The notice uses the right-side notification stack. Not yet checked in this investigation: the Gameplay-side call (`NotificationManager.SendNotification` is the usual route in mods), the notification type to use and whether HD alters the stack. This mod has no existing notification call.
 - **Do not replace the tech tree.** `<HD>/UI/Replacement/DL_TechTree.lua:16–31` already replaces `TechTree.lua`. Not needed now in any case.
 - **Reusing the `HD_FREE_TECH` counter is not recommended.** It lets the player spend a free tech on any researchable technology, shares a counter with HD's own grants and would make the ability depend on HD.
+
+### 6. Several qualifying successors (STATIC_CONFIRMED, pinned database)
+
+Counting only successors with a Eureka (the others can never qualify), the 104 technologies split as follows when used as A:
+
+| Successors that can qualify | Technologies as A |
+|---|---|
+| 0 | 3 (`TECH_OFFWORLD_MISSION`, Future Tech, `TECH_FAKE_TECH`) |
+| 1 | 49 |
+| 2 | 40 |
+| 3 | 12 |
+
+So 52 technologies can, in principle, offer a random choice. Whether they do depends on the other prerequisites and Eureka state. Among those 52, 27 have no successor whose only prerequisite is A, so a tie needs other prerequisites already complete.
+
+Examples (HD Chinese names; bracketed names are the other prerequisites):
+
+- 采矿业 → 铸铜术 / 砌砖 / 轮子. All three need only 采矿业; three Eurekas triggered early means a three-way draw.
+- 制陶术 → 灌溉 / 写作. Both need only 制陶术.
+- 写作 → 历法 [+灌溉] / 货币 / 造纸术 [+轮子].
+- 军事工程学 → 火药 [+城堡、马镫] / 战术 / 印刷术 [+机械].
+- 卫生设备 → 生物 [+化学] / 化学 [+经济、地质学] / 钢铁 [+土木工程].
+- 复合材料 → 纳米技术 [+激光、隐形技术] / 核聚变 / 机器人技术 [+制导系统、卫星].
+
+The random choice should use the game's synchronized random source so a reload does not change it; which call to use is not yet checked.
+
+### 7. Detecting Great Scientist loss
+
+Not yet investigated. The manuscript rule needs an event or check that covers activation, retirement and any other removal, and must not count a unit that merely moves or is loaded. This is the main remaining technical question for the manuscript.
 
 ### Prior native evidence about boosts
 
@@ -177,8 +207,6 @@ This answers the timing, event-order and overflow questions above. It is a sugge
 - **Completed scope:** the five feasibility questions, the alternative mechanisms and a minimal state outline.
 - **Key limits:** completion timing and event order are untested in game; the event carries no source.
 - **Owner decisions recorded:** see Current candidate rules.
-- **Decisions for the Owner:**
-  1. When one completion makes several successors qualify (for example A completes and both B1 and B2 qualify), which one completes automatically with one Prepared state; and, with several Prepared cities, whether each qualifying successor consumes one.
-  2. How a Great Scientist is "consumed" for the manuscript: activation only, or also retirement or other expenditure.
-  3. Usage limits beyond one Prepared per city, if any.
+- **Decisions for the Owner:** none open on the core rules. The random tie-break is provisional.
+- **Technical questions left:** Great Scientist loss detection, the notification call, the random source, and the native completion check below.
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
