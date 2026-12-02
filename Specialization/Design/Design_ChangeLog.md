@@ -3,8 +3,16 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0067
+Latest Accepted Design Revision: D0068
 Document State: ACCEPTED
+
+## Accepted D0068 — 2026-12-01
+
+负责人确定科研四级第四项能力“洞见突破”。玩家每激活一次大科学家获得1份手稿，删除不给。ACTIVE四级科研城进行一回合准备项目，结算时消耗1份手稿并进入“已准备”，每城最多一份。此后每完成一项科技，检查其直接后续科技：其它前置已完成、尤里卡已触发、可以研究时，自动完成一项（多项随机，暂定）并消耗最早的一份准备。一次科技完成最多一次突破，突破完成的科技照常触发下一次检查。城市易主或ACTIVE低于四级时准备失效。每次突破发原生通知。项目名、手稿不足时的结算和显示位置待定。本修订不授权实施。[科研规则](Research.md#洞见突破)、[可行性调查](../Reports/Technical/Investigations/Insight_Breakthrough/Feasibility_Report.md)
+
+Accepted Spec SHA256: `17a7521875a662e2a37a8bdbe0b8b4e3e89d37b67db30335602fac264aecb410`
+[Research D0068](Content/Research_D0068.json) SHA256: `36fbfba07948dfc4dc809ac854e9af25adcbe774a5ef8ce28a1bf81d176b1ed5`
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/8b8a1dd7efa9149e9b152c602e534dc0a1d9411c/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0067 — 2026-11-22
 

@@ -1,12 +1,12 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1174
+Status Revision: S1175
 Implementation Build: develop B553.580 / modinfo580. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0067
-Latest Accepted Design Revision: D0067
-Design Sync State: D0067_MANAGEMENT_CAPACITY_DESIGN_ONLY
+Design Revision Reviewed: D0068
+Latest Accepted Design Revision: D0068
+Design Sync State: D0068_INSIGHT_BREAKTHROUGH_DESIGN_ONLY
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 ## CURRENT AUTHORITATIVE STATE
@@ -16,13 +16,19 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B553.580 已临时安装，待 Owner 短测：时代对话报告标题显示“华盛顿”等本地化城市名。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破已写入 Design（[D0068](#insight-breakthrough-design-accepted--s1175)），实施需 Owner 另行授权，实施前做一次实机检查（进度设满即完成的时机、每次激活一次事件）。B553.580 城市名修正随以后的实机测试一并查看。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough design accepted — S1175
+
+Owner 2026-12-01 要求把洞见突破写入 Design，记为 D0068（[接受记录](../Design/Design_ChangeLog.md#accepted-d0068--2026-12-01)，[科研规则](../Design/Research.md#洞见突破)，[Research D0068](../Design/Content/Research_D0068.json)）。科研四级新增第四项能力：大科学家每次激活给1份手稿；ACTIVE四级科研城以一回合项目消耗手稿进入“已准备”；之后每次科技完成检查直接后续科技，满足条件自动完成一项并按先准备先消耗。规则逐条来自 Owner 本轮决定；技术可行性见[调查报告](../Reports/Technical/Investigations/Insight_Breakthrough/Feasibility_Report.md)。
+
+仅文档：运行包不变，未授权实施。待定：准备项目名、多城共用最后一份手稿时的结算、手稿与已准备状态的显示位置；随机择一为暂定。B553.580 城市名修正按 Owner 决定随以后的实机测试一并查看。
 
 ### Report city names installed — S1174
 

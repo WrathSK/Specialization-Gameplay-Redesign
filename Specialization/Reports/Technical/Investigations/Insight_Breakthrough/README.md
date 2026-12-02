@@ -17,3 +17,5 @@ Excluded: gameplay design, project cost, usage limits, the manuscript requiremen
 - [Feasibility report](Feasibility_Report.md): findings, options, open decisions and the minimal native check. Stable, 2026-11-27; revised 2026-12-01 (automatic trigger, current candidate rules).
 
 Publication of a Stable report records evidence only. It does not accept a gameplay rule or authorize implementation.
+
+The Owner accepted the rules into Design as D0068 on 2026-12-01 ([Research](../../../../Design/Research.md#洞见突破)). The Design, not this report, is the rule authority; implementation still needs separate authorization.

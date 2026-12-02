@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0067
+Design Revision: D0068
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-11-22
-Acceptance Evidence: 负责人确定容量获取、跨城分配、逐级生效、立即撤回、无容量时零级，并确认允许超出当前潜力预配。
-Previous Accepted Revision: [D0066冻结原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Revisions/Specialization_Design_Spec_D0066.md)
-Latest Accepted Design Revision: D0067
+Acceptance Date: 2026-12-01
+Acceptance Evidence: 负责人逐条确定洞见突破的手稿来源、一回合准备、等待触发、自动完成、随机择一、每次完成最多一次突破、先准备先消耗、失效条件与原生通知，并要求写入Design。
+Previous Accepted Revision: [D0067原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/8b8a1dd7efa9149e9b152c602e534dc0a1d9411c/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0068
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0068）** 科研四级新增第四项能力洞见突破（RES_L4_INSIGHT）：大科学家每次激活给玩家1份手稿；ACTIVE四级科研城以一回合项目消耗手稿进入“已准备”；此后每次科技完成检查其直接后续科技，满足条件即自动完成一项并消耗最早的一份准备。原“大科学家留下手稿”未来候选由此吸收。其它科研能力、数值与生命周期不变；本修订不授权实施。[科研规则](Research.md#洞见突破)、[接受记录](Design_ChangeLog.md#accepted-d0068--2026-12-01)。
 
 **SCOPE-001（D0062）** 固定 HD 环境的渔业灯塔、渔市、离岸码头均属普通港口建筑。按当前环境的升级链取 Tier，完工且合格时贡献 D 并适用风雅熏陶。具体类型见[共同规则](Shared.md#普通建筑与当前资格)。
 
@@ -185,7 +187,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0059.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0068.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -193,6 +195,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 | RES-002 | RES_L2_TRAIN：RES_INST_2研修院的人才培养，引用SHARED住房/GPP合同 |
 | RES-003 | RES_L3_CROSS / RES_L3_APPLY：RES_INST_3学术联合会的跨学科研究/学以致用；替换旧人口Science与旧支持提升 |
 | RES-004 | RES_L4_INFRA / RES_L4_CHAIR / RES_L4_TRADITION：RES_INST_4学术总署；替换旧专家百分比和全区域Actual复制 |
+| RES-006 | RES_L4_INSIGHT：RES_INST_4学术总署的洞见突破（D0068）；手稿、一回合准备与自动突破 |
 
 SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPORT；其它专业的SHARED与Local规则不变。具体公式、映射及第一版Tooltip只在content维护，旧D0025正文见冻结快照，不将新设计视为B076.103已实现。
 
