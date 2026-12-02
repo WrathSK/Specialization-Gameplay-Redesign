@@ -57,7 +57,7 @@ The original candidate also needed one unredeemed Great Scientist manuscript per
 
 ## Current candidate rules (Owner decisions to 2026-12-01; not Design)
 
-1. **Manuscripts.** The player gains one Great Scientist manuscript each time the player loses a Great Scientist through any action: activation, retirement or any other action that removes it. Interpretation recorded here: a Great Scientist with charges left is not yet lost (see section 7). The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
+1. **Manuscripts.** The player gains one Great Scientist manuscript for each Great Scientist activation, retirement included (Owner, 2026-12-01). A Great Scientist with two charges (Hildegard of Bingen) therefore yields two. Deleting a Great Scientist yields none and needs no listener. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
 2. **Preparation.** A Research ACTIVE IV city runs a standard one-turn project. When the project resolves, one manuscript is spent and the city becomes Prepared. A city holds at most one Prepared state.
 3. **Waiting trigger.** Prepared is a waiting state. Only technology completions after the city became Prepared matter; earlier completions are irrelevant.
 4. **Check on every completion.** Each time the civilization completes a technology A, by any means, the game checks A's direct successors against first-draft rule 3 (A is a direct prerequisite; B's other prerequisites complete by any means; B's Eureka triggered; B incomplete and researchable).
@@ -162,8 +162,8 @@ The Sumeria code also completes technologies that are neither current research n
 - **Activation event** (STATIC_CONFIRMED in Gameplay context). `Events.UnitGreatPersonActivated(owner, unitID, classID, individualID)`; HD listens to it in Gameplay (`<HD>/Gameplay/Religions.lua:48`) and Workshop mods read the class argument (`<Workshop 3186591877>/Script/Yan_Script.lua:182–185`).
 - **"Fully consumed" check** (STATIC_CONFIRMED precedent). Inside that handler HD reads the unit; when its last charge is used, the unit is still readable but has been moved to negative coordinates, pending deletion (`<HD>/Gameplay/Religions.lua:7–12`, commented "has used up all the charges or has been removed"). This separates losing the unit from spending one charge of several.
 - **Retirement is an activation.** In this database "Retire" is the action name of 24 Admirals, 24 Generals, 10 Comandante Generals, 12 HD `KEQING` and one Great Scientist (`GREAT_PERSON_INDIVIDUAL_ABU_AL_QASIM_AL_ZAHRAWI`); it is their activation and raises the same event.
-- **Charges.** 26 Great Scientists: 25 have one charge; `GREAT_PERSON_INDIVIDUAL_HILDEGARD_OF_BINGEN` has two. Under the "fully consumed" reading she yields a manuscript only when her second charge is used.
-- **Deletion: unknown.** `UNITCOMMAND_DELETE` exists and the unit panel asks `UnitManager.CanStartCommand` whether it applies; whether the engine allows deleting a Great Person is not visible statically. If it does, deletion raises no activation event, and `Events.UnitRemovedFromMap` (already used by this mod, e.g. `Mod/CrewProjects.lua:424`) would be needed with a record of which unit IDs are Great Scientists. The native check below settles this.
+- **Charges.** 26 Great Scientists: 25 have one charge; `GREAT_PERSON_INDIVIDUAL_HILDEGARD_OF_BINGEN` (Medieval) has two. Each use grants 100 Faith and gives the Holy Site she stands in Science equal to its Faith adjacency bonus. The Owner chose one manuscript per activation, so she yields two, and the "fully consumed" check above is not needed.
+- **Deletion: excluded by the Owner.** The Owner recalls that Great People can be deleted; by story a deleted scientist leaves no manuscript, so no removal listener is needed.
 - **Class filter.** Compare `classID` with `GameInfo.GreatPersonClasses['GREAT_PERSON_CLASS_SCIENTIST'].Index`.
 
 ### Prior native evidence about boosts
@@ -202,10 +202,9 @@ One short session with the test panel:
 1. Choose a technology whose Eureka has triggered and that is not yet researched. Set its progress to full cost.
 2. Record whether it completes at once, how many times `ResearchCompleted` fires and when, and whether current research is affected.
 3. Save and reload, and confirm the result persists.
-4. Select a Great Scientist and see whether the unit panel offers Delete.
-5. Activate a Great Scientist and record the `UnitGreatPersonActivated` arguments and the unit's coordinates inside the handler.
+4. Activate a Great Scientist and record the `UnitGreatPersonActivated` arguments; if possible, use Hildegard of Bingen twice and confirm the event fires once per charge.
 
-This answers the timing, event-order, overflow and deletion questions above. It is a suggestion only and authorizes no implementation.
+This answers the timing, event-order, overflow and per-charge questions above. It is a suggestion only and authorizes no implementation.
 
 ## Read Ledger
 
@@ -222,6 +221,5 @@ This answers the timing, event-order, overflow and deletion questions above. It 
 - **Key limits:** completion timing and event order are untested in game; the event carries no source.
 - **Owner decisions recorded:** see Current candidate rules.
 - **Decisions for the Owner:** none open on the core rules. The random tie-break is provisional.
-- **Technical questions left:** only the native check (completion timing and event count, Great Person deletion, activation coordinates). Notification, random source and loss detection have static precedents.
-- **Interpretation to confirm:** a Great Scientist with charges left (Hildegard of Bingen after her first use) is not yet lost.
+- **Technical questions left:** only the native check (completion timing and event count, one activation event per charge). Notification, random source and activation detection have static precedents.
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
