@@ -14,6 +14,13 @@ Accepted Spec SHA256: `17a7521875a662e2a37a8bdbe0b8b4e3e89d37b67db30335602fac264
 [Research D0068](Content/Research_D0068.json) SHA256: `36fbfba07948dfc4dc809ac854e9af25adcbe774a5ef8ce28a1bf81d176b1ed5`
 [上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/8b8a1dd7efa9149e9b152c602e534dc0a1d9411c/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
+### 洞见突破补充决定 — 2026-12-01
+
+负责人补充三项决定，沿用 D0068 修订号：准备项目名为“研究手稿”；开始项目时预定1份手稿，没有可预定的手稿就不能开始，取消或失去城市时预定自动解除；状态显示在本城科研机构的该能力下方。原列的三项待定由此关闭。负责人另已决定合并科研基础设施与学术主持，待洞见突破实现无问题后再写入，见[合并候选](Candidates/Research_IV_Consolidation_Candidate.md)。
+
+- [Research D0068](Content/Research_D0068.json) SHA256 `d86ca979722d869f1b7cb791f1ad7276a411da2edd2ae573d9898aecb539c170`
+- 规范未变，SHA256 仍为上方所列。
+
 ## Accepted D0067 — 2026-11-22
 
 负责人确定“专业管理容量”（工作名）作为决定城市当前专业等级的全国资源。所有来源每授予一个总督点，就另给一点容量。每城可分 0～4 点，允许高于当前潜力预配并逐回合到位。调入从下一回合起每城每回合生效一点，撤回立即生效。当前等级取潜力与已到位容量的较低值，无点时为零级。界面形式待定。实施进度见[当前状态](../Status/Specialization_P0_Status.md#current-authoritative-state)。

@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1175
+Status Revision: S1176
 Implementation Build: develop B553.580 / modinfo580. Installed temporary B553.580 / modinfo580. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0068
@@ -16,13 +16,17 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机[已临时安装 B553.580](#report-city-names-installed--s1174)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破已写入 Design（[D0068](#insight-breakthrough-design-accepted--s1175)），实施需 Owner 另行授权，实施前做一次实机检查（进度设满即完成的时机、每次激活一次事件）。B553.580 城市名修正随以后的实机测试一并查看。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | Owner 决定先实现洞见突破（[D0068](#insight-breakthrough-design-accepted--s1175)，[补充](#insight-breakthrough-supplementary-decisions--s1176)）；Primary 提交实施计划待审核，实施前后各需一次实机检查。之后再写入四级能力合并。B553.580 城市名修正随以后的实机测试一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough supplementary decisions — S1176
+
+Owner 2026-12-01 补充：准备项目名“研究手稿”；开始时预定1份手稿，无可预定手稿不能开始；状态显示在本城科研机构的洞见突破下方（[科研规则](../Design/Research.md#洞见突破)）。沿用 D0068。Owner 决定先实现洞见突破；科研基础设施与学术主持的合并已决定、暂缓写入，存于[合并候选](../Design/Candidates/Research_IV_Consolidation_Candidate.md)。实施计划待 Owner 审核。
 
 ### Insight Breakthrough design accepted — S1175
 

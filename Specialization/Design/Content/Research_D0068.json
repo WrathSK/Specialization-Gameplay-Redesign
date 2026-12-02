@@ -343,10 +343,10 @@
         "en_US_reference": null
       },
       "tooltip": {
-        "zh_CN": "玩家每激活一次大科学家获得1份手稿。本城完成一回合准备项目时消耗1份手稿并进入“已准备”。此后每完成一项科技，若其直接后续科技的其它前置均已完成、尤里卡已触发且可以研究，便自动完成其中一项并消耗一份准备。",
+        "zh_CN": "玩家每激活一次大科学家获得1份手稿。本城可进行一回合项目“研究手稿”：开始时预定1份手稿，结算时消耗并进入“已准备”。此后每完成一项科技，若其直接后续科技的其它前置均已完成、尤里卡已触发且可以研究，便自动完成其中一项并消耗一份准备。",
         "en_US": null
       },
-      "mechanical_contract": "Manuscripts: player-owned count, +1 per Great Scientist activation (retirement-named activations included; per charge, so a two-charge scientist yields 2); deletion yields none. Preparation: Research ACTIVE IV city runs a standard one-turn city project; on resolution spend 1 manuscript and set the city Prepared; at most one Prepared per city. Trigger: on every technology completion A after the city became Prepared, by any source including breakthroughs, inspect direct successors B with A as a direct prerequisite, all other prerequisites complete by any source, Eureka triggered, not complete and currently researchable. If any qualify, complete one automatically (uniform random among qualifying B, provisional) and consume one Prepared state from the earliest-Prepared city (FIFO). One completion triggers at most one breakthrough; remaining Prepared states wait, and the breakthrough completion itself triggers the next check. No qualifying B: Prepared stays. Prepared is lost when the city changes owner, leaves Research identity or drops below ACTIVE IV. Each breakthrough raises a native notification naming the city and technology.",
+      "mechanical_contract": "Manuscripts: player-owned count, +1 per Great Scientist activation (retirement-named activations included; per charge, so a two-charge scientist yields 2); deletion yields none. Preparation: Research ACTIVE IV city runs the standard one-turn city project 研究手稿. Starting it reserves one manuscript; available = manuscripts - cities currently running 研究手稿, and the project cannot start when none is available. On resolution spend the reserved manuscript and set the city Prepared; cancelling, switching production or losing the city releases the reservation. At most one Prepared per city. Trigger: on every technology completion A after the city became Prepared, by any source including breakthroughs, inspect direct successors B with A as a direct prerequisite, all other prerequisites complete by any source, Eureka triggered, not complete and currently researchable. If any qualify, complete one automatically (uniform random among qualifying B, provisional) and consume one Prepared state from the earliest-Prepared city (FIFO). One completion triggers at most one breakthrough; remaining Prepared states wait, and the breakthrough completion itself triggers the next check. No qualifying B: Prepared stays. Prepared is lost when the city changes owner, leaves Research identity or drops below ACTIVE IV. Each breakthrough raises a native notification naming the city and technology. Display: under this ability in the city's Research institution view, like Culture abilities: whether the city is Prepared, and the player's manuscript total and reserved count.",
       "input_facts": [
         "Great Scientist activations",
         "manuscript count",
@@ -362,15 +362,13 @@
         "manuscript count",
         "city Prepared state",
         "technology completion",
-        "notification"
+        "notification",
+        "ability status display"
       ],
       "active_requirement": 4,
       "potential_requirement": 4,
       "status": "USER_CONFIRMED",
       "open_decisions": [
-        "Preparation project name.",
-        "Settlement when several cities resolve preparation but too few manuscripts remain.",
-        "Where manuscript count and Prepared cities are shown.",
         "Random tie-break among qualifying successors is provisional."
       ],
       "notes_compatibility": "Techs without Eureka (Animal Husbandry, Mining, Pottery, Future Tech) can trigger the check but never be completed by it. Feasibility and native checks: Specialization/Reports/Technical/Investigations/Insight_Breakthrough/Feasibility_Report.md."
@@ -470,7 +468,14 @@
     "Old RES-004 specialist city Science percent and non-Campus Actual yield copy replaced by three Lv4 abilities. No automatic addition of old effects.",
     "D0068: RES_FUTURE_MANUSCRIPTS future candidate replaced by the accepted manuscript rule inside RES_L4_INSIGHT."
   ],
-  "future_candidates": [],
+  "future_candidates": [
+    {
+      "id": "RES_L4_CONSOLIDATION",
+      "status": "OWNER_DECIDED_DEFERRED",
+      "description_zh_CN": "科研基础设施与学术主持合并为每名专家 4＋D 科技；待洞见突破实现无问题后写入。",
+      "ref": "../Candidates/Research_IV_Consolidation_Candidate.md"
+    }
+  ],
   "acceptance": "User Research freeze authorization plus explicit boundary decisions in this turn; implementation/balance validation pending.",
   "district_qualification": {
     "scope": "Listed yield_mapping types only; Campus excluded; unique replacement maps to base district type.",
