@@ -6,6 +6,8 @@ Status: Stable
 
 Maintainer: Primary, by explicit Owner handoff on 2026-11-27.
 
+Revision 2026-12-01: rule 7 withdrawn by Owner decision; sections 4, state and Handoff updated.
+
 Scope: native support for the Owner's first-draft rules (below). Excluded: final gameplay design, project cost, usage limits, the manuscript requirement, implementation, prototypes and native tests.
 
 Basis:
@@ -28,7 +30,7 @@ Evidence labels: STATIC_CONFIRMED means code or database evidence. USER_GAME_TES
 | Detect tech completion | Yes: `Events.ResearchCompleted` | The payload carries no completion source |
 | Query prerequisites and Eureka state | Yes: `TechnologyPrereqs`, `HasBoostBeenTriggered`, `HasTech`, `CanResearch` | None found |
 | Complete the chosen tech immediately | Yes: `SetResearchProgress(tech, GetResearchCost(tech))`, which HD's free tech uses | Timing and event order not yet seen in game |
-| Prevent chains | Yes: our own code starts the completion, so it can mark it | A short-lived marker should be saved |
+| One breakthrough per Prepared | Yes: our own code starts the completion, so it consumes Prepared first | Consume before the completion call |
 | Player selection | Yes: our own window plus the existing request path | Do not replace the HD tech tree |
 
 Three facts need one short native check (see the last section). The open design questions are listed under Handoff.
@@ -47,11 +49,13 @@ As the Owner supplied it on 2026-11-27 (not Design):
 4. If candidates exist, the player may pick one, and it completes immediately.
 5. A successful breakthrough consumes the Prepared state.
 6. With no candidate, the Prepared state stays.
-7. A tech completed by a breakthrough cannot trigger another breakthrough.
+7. ~~A tech completed by a breakthrough cannot trigger another breakthrough.~~ Withdrawn 2026-12-01 (see below).
 
 The original candidate also needed one unredeemed Great Scientist manuscript per breakthrough. Whether that stays is open.
 
 **Owner decision, 2026-11-27:** the prerequisite check does not distinguish how a technology was completed.
+
+**Owner decision, 2026-12-01:** rule 7 is withdrawn. A technology completed by a breakthrough is an ordinary A. What the Owner rules out is one Prepared state yielding more than one breakthrough. Consecutive breakthroughs are acceptable when each one consumes its own Prepared state: a player who has two cities Prepared and a matching tech tree may break through B, then use B as A and break through C at once.
 
 ## Confirmed facts and evidence
 
@@ -98,11 +102,12 @@ Alternatives considered:
 | `TriggerBoost` | `<HD>/Gameplay/Boosts.lua:40` | Grants a Eureka, not a completion. Not applicable |
 | `MODIFIER_PLAYER_GRANT_RANDOM_TECHNOLOGY` | Goody huts, Oxford | Random choice, so the player cannot pick. Not applicable |
 
-### 4. Preventing chains (rule 7)
+### 4. One breakthrough per Prepared state
 
-- **A marker set before completion.** Our Gameplay code starts every breakthrough completion. Before calling `SetResearchProgress`, it records "B is being completed by a breakthrough". When `ResearchCompleted(player, B)` arrives, it opens no new breakthrough opportunity and clears the marker.
-- **Save the marker.** If the event turns out to fire later, at turn processing, a save can fall between the call and the event. So the marker should be saved: one integer per player, cleared on use.
-- **Unaffected by the Owner decision.** That decision is about prerequisite checks. Rule 7 is about what counts as a trigger, and it stays.
+- **Consume before completing.** Our Gameplay code starts every breakthrough completion. It consumes the chosen city's Prepared state, then calls `SetResearchProgress`. The completion of B then behaves like any other completion: it may open a new opportunity, which needs another Prepared state.
+- **Why the order matters.** If `ResearchCompleted` fires synchronously inside the call, B's new opportunity must not see the Prepared state just spent on B. Consuming first rules that out without a marker.
+- **No in-progress marker is needed.** The earlier rule-7 marker existed only to exclude breakthrough-completed technologies as triggers. With rule 7 withdrawn, it is dropped.
+- **Double events.** If the native check shows the event can fire twice for one completion, the opportunity record should be keyed by A so a repeat does not open a second opportunity.
 
 ### 5. Player selection
 
@@ -125,11 +130,12 @@ The display-only HD property `HD_Player_Extra_Tech_Boost` mirrors such bonuses i
 
 ## Minimal persistent state (inference)
 
+Two items; the third item of the original version (a breakthrough-in-progress marker) was dropped with rule 7.
+
 | State | Scope | Why it must survive a save |
 |---|---|---|
 | Prepared | one flag per city, in the existing city progression Store | It is spent later |
 | Open opportunity | one record per player: the triggering technology A | Without it, a reload before the player chooses loses the opportunity |
-| Breakthrough in progress | one integer per player, cleared on use | Rule 7, in case the event is deferred |
 
 Candidate lists are recomputed when the window opens and are never stored. The Prepared project can probably reuse the existing project infrastructure; that has not been checked in detail.
 
@@ -162,9 +168,9 @@ This answers the timing, event-order and overflow questions above. It is a sugge
 
 - **Completed scope:** the five feasibility questions, the alternative mechanisms and a minimal state outline.
 - **Key limits:** completion timing and event order are untested in game; the event carries no source.
-- **Interpretation to confirm.** The Owner decision is read as covering both A and B's other prerequisites. Any completion of A opens the check, and any completed prerequisite of B satisfies it; only a breakthrough-completed technology is excluded as a trigger (rule 7).
+- **Owner decisions recorded.** Any completion of A opens the check, and any completed prerequisite of B satisfies it (2026-11-27). Breakthrough-completed technologies are ordinary triggers; each breakthrough consumes its own Prepared state, so consecutive breakthroughs from several Prepared cities are allowed (2026-12-01).
 - **Decisions for the Owner:**
   1. How long an unused opportunity lasts: the current turn only, until the next completion, or until used.
-  2. With several Prepared cities, which one is consumed; and what happens to Prepared when a city is lost or drops below ACTIVE IV.
+  2. With several Prepared cities, which one is consumed (the player's choice or a fixed order); whether a city may hold more than one Prepared state; and what happens to Prepared when a city is lost or drops below ACTIVE IV. With rule 7 withdrawn, these limits are the main control on consecutive breakthroughs.
   3. Project cost, usage limits and the manuscript requirement (already open).
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
