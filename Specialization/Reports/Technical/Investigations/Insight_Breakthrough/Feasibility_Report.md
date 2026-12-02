@@ -67,7 +67,7 @@ The original candidate also needed one unredeemed Great Scientist manuscript per
 
 - An unused opportunity is kept until it is used.
 - The preparation project uses the standard one-turn project template.
-- Each preparation consumes one Great Scientist manuscript. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
+- Each preparation consumes one Great Scientist manuscript. The player gains one manuscript each time a Great Scientist is consumed. The manuscript is not an existing mechanism: `Research.md` (D0067) lists it only as a future candidate, and no mod code implements it.
 
 ## Confirmed facts and evidence
 
@@ -185,8 +185,8 @@ This answers the timing, event-order and overflow questions above. It is a sugge
   1. Whether an opportunity opens when no city is Prepared at A's completion, and waits for a later preparation; or opens only when Prepared exists then.
   2. Whether opportunities accumulate (one per triggering A) or a player holds at most one; and whether one opportunity allows exactly one breakthrough.
   3. What happens to a kept opportunity whose candidates all become invalid (for example B researched normally): it is discarded, or it stays and is re-checked.
-  4. How a Great Scientist manuscript is obtained and stored, and whether it is spent when the project starts or when it completes.
+  4. Whether the manuscript is spent when the project starts or when it completes; where manuscripts are stored (per player is the natural reading).
   5. Usage limits beyond one Prepared per city, if any.
 
-  Decided 2026-12-01 and removed from this list: FIFO consumption, one Prepared per city, loss on city loss or drop below ACTIVE IV, opportunity kept until used, standard one-turn project, one manuscript per preparation.
+  Decided 2026-12-01 and removed from this list: FIFO consumption, one Prepared per city, loss on city loss or drop below ACTIVE IV, opportunity kept until used, standard one-turn project, one manuscript per preparation, one manuscript gained per Great Scientist consumed.
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
