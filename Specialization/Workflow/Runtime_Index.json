@@ -462,9 +462,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "b8d078211583df339fa60b44bef454314ca96c5ff19152f7d945d9aec91c52e5",
+      "sha256": "95fb3ebcf177d9e5c6312970563cc4d9bccf140a6ed7b84b0c83d40bf4db5441",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1049/B490.517 typed queue recovery and scoped local build validation."
+      "provenance": "B553 report city names localized or build identity; S1173."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
@@ -624,9 +624,9 @@
       "provenance": "S1134 B534. Remove unused boost label."
     },
     "Mod/Probe.lua": {
-      "sha256": "e7303414c682b5b0b0d0305eac0bc09cb84cfb1e6f0c749223d5eaebacf924ee",
+      "sha256": "057389a43f107f1dd02c6fc06e85f218d16d6559b050c96b1418578442b26f8e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B552 diagnostic display path retired or build identity; S1170."
+      "provenance": "B553 report city names localized or build identity; S1173."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -743,9 +743,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e01f45e4c0a2957412671ba21ff328944c3c667ad8e6a358e53863b63970144a",
+      "sha256": "a2060bbfce3b8efa4446a5cc32b6e870a4c1d2f2ffa4777a536aef1fdb4791a9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B552 diagnostic display path retired or build identity; S1170."
+      "provenance": "B553 report city names localized or build identity; S1173."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -759,9 +759,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "8453afefc9f6f294de5210e2d3f78bba2b589bdb61b0c8c9e5f3de0a0e4d2d03",
+      "sha256": "e7ae3a6d33b2d4be13a5f4e6f6dd2fff17eab77f9beca17d2e036599eb93dd5c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B553 report city names localized or build identity; S1173."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -1634,5 +1634,5 @@
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
   "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "e84cf0904ed922e9210e5056e8ab359be30f854404b5794b3690cd0895543b83"
+  "tested_source_snapshot_sha256": "c8ed31397eb51dc128f4d929145c07b1969409e143d8ae8d9975fd2d3b65fe9a"
 }

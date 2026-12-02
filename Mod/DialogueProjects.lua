@@ -286,7 +286,7 @@ function SPCDialogueProjects.Start(P,shared)
   local s=store.DialogueState(pid,c);local v=s.value;local p=v and v.pending;local e=era()
   local f=shared.EffectiveFacts.Read(pid,c)
   local row=d.views[key(pid,c:GetID())]
-  local lines={'时代对话｜'..c:GetName(),
+  local lines={'时代对话｜'..Locale.Lookup(c:GetName()),
    '文化资格：'..(f.specialization=='CULTURE' and '文化' or '非文化')..' ACTIVE '..tostring(f.active),
    '累计记录：+'..tostring(v and v.total or 0)..'%'..(shared.DialogueEffects and '' or '（本批尚未接入实际产出）'),
    '当前游戏时代：'..Locale.Lookup((P.Info('Eras',e) or {}).Name or e)..'｜机会：'..(v and v.used[e] and '已使用' or '未使用')}

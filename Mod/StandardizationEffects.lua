@@ -417,9 +417,9 @@ function SPCStandardizationEffects.Start(P,shared)
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]
   if not reason and b and b.effectAvailability=='PENDING'
    and b.revalidation=='NEEDS_REVALIDATION' and not b.continuityOnly then reason='STD_NETWORK_PENDING'end
-  if not r then return '工业标准化 | '..c:GetName()..'\n等待：'..tostring(reason or 'STD_NOT_READY')end
+  if not r then return '工业标准化 | '..Locale.Lookup(c:GetName())..'\n等待：'..tostring(reason or 'STD_NOT_READY')end
   local failed=r.writeUnconfirmed
-  if failed and not sameReceiver(c,r)then return '工业标准化 | '..c:GetName()..'\n载体配置读回：未知（城市绑定待确认）'end
+  if failed and not sameReceiver(c,r)then return '工业标准化 | '..Locale.Lookup(c:GetName())..'\n载体配置读回：未知（城市绑定待确认）'end
   local ids={}
   for t in pairs(r.applied)do ids[#ids+1]=t end
   for t in pairs(failed or {})do if not r.applied[t]then ids[#ids+1]=t end end
@@ -429,7 +429,7 @@ function SPCStandardizationEffects.Start(P,shared)
    local sourceCity=Players[pid]:GetCities():FindID(id)
    names[#names+1]=sourceCity and sourceCity:GetName() or tostring(id)
   end;table.sort(names)
-  local out={'工业标准化 | '..c:GetName(),'三级建造 +10% / 购买折扣 0%；四级持有者每层研习各 +2 个百分点',
+  local out={'工业标准化 | '..Locale.Lookup(c:GetName()),'三级建造 +10% / 购买折扣 0%；四级持有者每层研习各 +2 个百分点',
    (failed and '上次确认来源：' or '来源：')..(#names>0 and table.concat(names,'、') or '无合格模板来源'),
    '匹配目标 '..#ids..' | 页 '..page..'/'..pages}
   for i=(page-1)*5+1,math.min(page*5,#ids)do

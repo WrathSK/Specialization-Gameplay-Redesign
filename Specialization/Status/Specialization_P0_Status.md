@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1172
-Implementation Build: develop B552.579 / modinfo579. Installed temporary B552.579 / modinfo579. Stable B528.555 / modinfo555.
+Status Revision: S1173
+Implementation Build: develop B553.580 / modinfo580. Installed temporary B552.579 / modinfo579. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0067
 Latest Accepted Design Revision: D0067
@@ -13,16 +13,22 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B552.579 / modinfo579 [诊断显示路径退役](#diagnostic-display-path-retired--s1170)（夹具替身迁移见 [S1168](#fixture-double-migration--s1168)，契约审计第 2–5 批见 [S1159](#contract-audit-batch-2-legacy-compatibility-retired--s1159)–[S1165](#contract-audit-batch-5-own-payloads-not-re-validated--s1165)）。本机[已临时安装 B552.579](#diagnostic-display-path-installed--s1171)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B553.580 / modinfo580 [报告城市名本地化](#report-city-names-localized--s1173)（诊断显示路径退役见 [S1170](#diagnostic-display-path-retired--s1170)）。本机仍是[已临时安装的 B552.579](#diagnostic-display-path-installed--s1171)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 待 Owner 决定下一步：契约审计剩余决定项（CA-A06、C07、C08、B04、D08），或修正时代对话报告标题的城市名原始键。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 安装 B553.580 后短测：时代对话报告标题显示“华盛顿”等本地化城市名。之后待 Owner 决定：契约审计剩余决定项（CA-A06、C07、C08、B04、D08）。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Report city names localized — S1173
+
+Owner 2026-12-01 批准修正 S1172 短测发现的显示问题。B553.580 / modinfo580：时代对话报告标题和工业标准化报告的三处标题改为 `Locale.Lookup(c:GetName())`，城市名显示为本地化名称（如“华盛顿”），不再显示 `LOC_CITY_NAME_*` 原始键。玩法不变。
+
+测试：新增 `test_report_city_names.py`（静态）；对话项目与工业标准化相关 12 个测试模块与 HEAD 逐项比较，失败项完全相同；CurrentGameplay 42/42 `LOCAL_SIMULATION_PASS`（`local/refactor/CurrentGameplay-94d02374520a4492a908ce502627813e`，源码快照 `c8ed3139…`）；174 个 Lua 文件编译通过，modinfo 解析通过。实机待 Owner（`USER_GAME_TEST_REQUIRED`）。
 
 ### Diagnostic display path native smoke — S1172
 
