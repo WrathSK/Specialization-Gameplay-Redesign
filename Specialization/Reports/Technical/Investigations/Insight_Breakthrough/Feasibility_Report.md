@@ -6,7 +6,7 @@ Status: Stable
 
 Maintainer: Primary, by explicit Owner handoff on 2026-11-27.
 
-Revision 2026-12-01: rule 7 withdrawn by Owner decision; sections 4, state and Handoff updated.
+Revision 2026-12-01: rule 7 withdrawn by Owner decision; Prepared consumption order, capacity and loss decided; sections 4, state and Handoff updated.
 
 Scope: native support for the Owner's first-draft rules (below). Excluded: final gameplay design, project cost, usage limits, the manuscript requirement, implementation, prototypes and native tests.
 
@@ -56,6 +56,12 @@ The original candidate also needed one unredeemed Great Scientist manuscript per
 **Owner decision, 2026-11-27:** the prerequisite check does not distinguish how a technology was completed.
 
 **Owner decision, 2026-12-01:** rule 7 is withdrawn. A technology completed by a breakthrough is an ordinary A. What the Owner rules out is one Prepared state yielding more than one breakthrough. Consecutive breakthroughs are acceptable when each one consumes its own Prepared state: a player who has two cities Prepared and a matching tech tree may break through B, then use B as A and break through C at once.
+
+**Owner decisions, 2026-12-01, on Prepared:**
+
+- Consumption order is FIFO: the city that became Prepared earliest is consumed first.
+- A city holds at most one Prepared state.
+- A city's Prepared state is lost when the city is lost or drops below ACTIVE IV.
 
 ## Confirmed facts and evidence
 
@@ -134,7 +140,7 @@ Two items; the third item of the original version (a breakthrough-in-progress ma
 
 | State | Scope | Why it must survive a save |
 |---|---|---|
-| Prepared | one flag per city, in the existing city progression Store | It is spent later |
+| Prepared | one entry per city, in the existing city progression Store, carrying its preparation order (for example the turn plus a per-player sequence number) | It is spent later, oldest first |
 | Open opportunity | one record per player: the triggering technology A | Without it, a reload before the player chooses loses the opportunity |
 
 Candidate lists are recomputed when the window opens and are never stored. The Prepared project can probably reuse the existing project infrastructure; that has not been checked in detail.
@@ -171,6 +177,7 @@ This answers the timing, event-order and overflow questions above. It is a sugge
 - **Owner decisions recorded.** Any completion of A opens the check, and any completed prerequisite of B satisfies it (2026-11-27). Breakthrough-completed technologies are ordinary triggers; each breakthrough consumes its own Prepared state, so consecutive breakthroughs from several Prepared cities are allowed (2026-12-01).
 - **Decisions for the Owner:**
   1. How long an unused opportunity lasts: the current turn only, until the next completion, or until used.
-  2. With several Prepared cities, which one is consumed (the player's choice or a fixed order); whether a city may hold more than one Prepared state; and what happens to Prepared when a city is lost or drops below ACTIVE IV. With rule 7 withdrawn, these limits are the main control on consecutive breakthroughs.
-  3. Project cost, usage limits and the manuscript requirement (already open).
+  2. Project cost, usage limits and the manuscript requirement (already open).
+
+  Decided 2026-12-01 and removed from this list: FIFO consumption, one Prepared per city, loss on city loss or drop below ACTIVE IV.
 - **Continuation:** after the design decisions and the native check, Primary may plan Design and implementation under separate authorization.
