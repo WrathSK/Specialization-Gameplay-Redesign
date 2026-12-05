@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1181
-Implementation Build: develop B555.582 / modinfo582. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
+Status Revision: S1182
+Implementation Build: develop B555.582 / modinfo582. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0069
 Latest Accepted Design Revision: D0069
@@ -13,16 +13,20 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）待临时安装与实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）已临时安装，待 Owner 实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 2 installed — S1182
+
+B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified. 安装源码 5fc8707ca4b0c8c78c30cc3390d76ad42418bebd。先按 B554 回执还原 B528.555 原包，再安装 B555；包文件 310 个，事务标记已清除。实机短测待 Owner（`USER_GAME_TEST_REQUIRED`）。
 
 ### Insight Breakthrough batch 2: automatic breakthrough — S1181
 

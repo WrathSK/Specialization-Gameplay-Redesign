@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1181",
+    "status": "S1182",
     "runtime": "B555.582 / modinfo582",
     "military": "D0037",
     "harbor": "D0037",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B555.582 / modinfo582 source adds Insight Breakthrough batch 2: a completed technology completes one qualifying direct successor (random when several) and spends the earliest Prepared city, with a native notification. B554.581 remains installed.",
-      "installed": "B554.581 / modinfo581 temporary, 310/310 MATCH at 3d04814cc65270d97983118ecf0dc40eef3c0d678a159f7b27ea39e339027c25. Receipt B554.581-58775bb-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B555.582 / modinfo582 source adds Insight Breakthrough batch 2: a completed technology completes one qualifying direct successor (random when several) and spends the earliest Prepared city, with a native notification. Temporarily installed; stable main B528.555.",
+      "installed": "B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
@@ -110,7 +110,7 @@
       "accepted_design": "D0068",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-installed--s1178"
+      "deployment": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-installed--s1182"
     }
   }
 }
