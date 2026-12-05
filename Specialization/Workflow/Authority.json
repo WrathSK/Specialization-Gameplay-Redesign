@@ -10,7 +10,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1183",
+    "status": "S1184",
     "runtime": "B555.582 / modinfo582",
     "military": "D0070",
     "harbor": "D0070",
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "5fc8707ca4b0c8c78c30cc3390d76ad42418bebd",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "Owner short native smoke on B555.582 (old saves work): a Prepared city plus a triggered Eureka on a successor; completing the prerequisite completes it, shows the notification and clears Prepared; two Prepared cities chain in Prepared order. D0069 implementation needs separate authorization.",
+  "next_batch": "Owner badge check for the stacked chain breakthrough notification on B555.582. D0069 and D0070 implementation needs separate authorization.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1183 D0070 A0192. D0070 Commerce balance and housing for all specializations accepted into Design; runtime unchanged. Insight Breakthrough batch 2 installed; native smoke pending.",
+  "context_review_status": "S1184 D0070 A0192. Owner smoke of B555.582 passed except the chain notification, which logs show was sent twice and is judged native stacking pending a badge check. D0069/D0070 Design ahead of runtime.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

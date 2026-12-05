@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1183
+Status Revision: S1184
 Implementation Build: develop B555.582 / modinfo582. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0070
@@ -16,13 +16,21 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）已临时安装，待 Owner 实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0、科研四级合并，以及 [D0070](#commerce-balance-and-housing-for-all-specializations-design-accepted--s1183) 的商业化时代基础金币与资本投资基础利润率已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第二批 B555.582 Owner 短测主体通过（[S1184](#insight-breakthrough-batch-2-owner-smoke--s1184)）；连续突破只见第一条通知，判断为原生同类通知叠放，待 Owner 下次查看数字角标确认。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 与 [D0070](#commerce-balance-and-housing-for-all-specializations-design-accepted--s1183) 已写入 Design，实施需 Owner 另行授权。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 2 Owner smoke — S1184
+
+Owner 2026-12-05 在 B555.582 旧存档上短测（collector `session-20261205T183125Z-249029`）：
+
+- `USER_GAME_TEST_PASS`：取消研究手稿项目后手稿可再用；一份手稿两座城、一座已占用时使用大科学家后第二座城出现项目并可研究；砌砖触发后接连完成建造与马镫；前置已完成但尤里卡未触发、尤里卡已触发但其它前置未完成都不触发；突破后城市回到可准备状态，已准备时不能再开研究手稿项目；单次突破通知正常；科技立即完成，不等其它时机。
+- 连续突破 Owner 只看到第一条通知。日志第 10 回合两次 `RESEARCH_BREAKTHROUGH` 均为 `writeStatus=NOTIFIED`（科技 17 与 23，两座城），即两次都已发送。原生 `NotificationPanel.lua` 按通知类型合并为一个图标，数量≥2 时显示数字角标并点击轮换（`STATIC_CONFIRMED`）；因此判断第二条被叠放而非丢失，待 Owner 下次查看角标确认（`USER_GAME_TEST_REQUIRED`），不改代码。
+- Owner 确认商业化 E 取玩家自己的当前时代，与 D0070 现行文字一致，无需修订。
 
 ### Commerce balance and housing for all specializations design accepted — S1183
 
