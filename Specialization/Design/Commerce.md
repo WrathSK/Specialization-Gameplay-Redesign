@@ -95,7 +95,9 @@ D0055已取代“外部来源无专业身份限制”及“港口读取金币”
 
 每个开启领域按以下公式产生额外金币：
 
-`Gold_领域 = Floor(0.05 × D × X × M)`，其中 `M = 1 + 0.005 × R`。各领域分别向下取整后，再相加为本城商业化基础金币；不先合并同种金币。例如两个领域原始值各2.7，合计为2+2=4。
+`Gold_领域 = Floor((5 × E + 0.05 × D × X) × M)`，其中 `M = 1 + 0.005 × R`，E为玩家当前时代序号（远古＝1）。时代基础金币按每个合法开启的领域分别计入（D0070）。各领域分别向下取整后，再相加为本城商业化基础金币；不先合并同种金币。例如两个领域原始值各2.7，合计为2+2=4。
+
+时代基础金币让商业刚到ACTIVE三级、D和来源产出都还低时，商业化就有意义。例如中世纪（E＝3）开启三个领域，时代基础为3×5×3＝45金币／回合，另加D／X部分与信誉倍率。
 
 D是商业城**本地该领域**的绝对基础设施深度，最高10；X是当前合法候选中该领域**城市总产出**最高的一个来源，各领域分别择优、不求和（D0050起系数由0.1改为0.05，X按对应城市该领域总产出，不再拆分区域、建筑、专家、改良或修正来源）；R是0–40的商业信誉。信誉倍率仅在正常商业ACTIVE IV时生效；未达该当前门槛，倍率按无信誉加成处理，已保存信誉并不因此清零。R0没有额外加成，R40增加20%。 仅在独立信誉叶严重异常、父identity／reference／记录包及实际用途其它必要事实均可靠时，明示窄政策R0来源，只投影不覆盖权威信誉；错误及来源可见。适用于合法商业化与新风险投资条款；稳健投资不增加无关信誉依赖。缺依赖、父不一致、未决生命周期或一般CHECK_UNKNOWN不自动满足该例外；余额、网络证明、合同占位、付款／原生结果收据仍严格。正常已确认信誉及不适用当前信誉加成与此政策零分别表示；已签条款锁定，不追改。
 
@@ -133,7 +135,19 @@ D0050已确定聚合口径：X取对应城市该领域的**城市总产出**，�
 
 基本利润率：
 
-`r = 0.01 × max(1,D) × max(1,S) × C`
+`r = (0.25 + 0.01 × max(1,D) × max(1,S)) × C`
+
+D0070加入25%基础利润率，C同样作用于基础部分。r是10回合期限内的净利润率，经现有返还公式同时用于稳健与风险两种模式。C＝1.25时：
+
+| D | S | 原r | 新r |
+|---:|---:|---:|---:|
+| 1 | 1 | 1.25% | 32.50% |
+| 1 | 3 | 3.75% | 35.00% |
+| 3 | 3 | 11.25% | 42.50% |
+| 6 | 4 | 30.00% | 61.25% |
+| 10 | 4 | 50.00% | 81.25% |
+
+资本投资要与立即花钱竞争。参照10回合的购买回报（市场440金币约回100金币；水磨坊240金币、图书馆380金币各约回120金币等值，不计战略价值）：投资应有吸引力，但不自动压过发展。后期资本累积在初测中接受，此阶段不加上限、递减、财富税或反复利机制。
 
 存在合格S来源时，签约必须锁定**具体S来源城市**，不能只保存抽象S。多个合法候选同为最高S，选最早建立对应永久机构等级的城市（D0056），不按ACTIVE首次达到或总督就任时间；仍完全同序再用稳定City ID／stable key决定，保存读档不能随机换来源。没有合格S来源时，明确记录没有来源城市并按S=1计算，不虚构来源城市。
 
@@ -375,8 +389,8 @@ D按[Shared](Shared.md#区域基础设施深度)计算，普通建筑、Tier与�
 
 | 系统 | 已定的首版值／规则 | 只保留的精确剩余边界 |
 |---|---|---|
-| 商业化 | 五域、0.05DX逐领域Floor后相加（D0054）、对应身份外部来源＋本城、港口总粮食非余粮（D0055）、信誉0.005倍率、最高来源 | 无；与未来港口的相互作用暂缓 |
-| 资本 | 本金25%、10T、0.01DSC、D／S最低1、C1/1.25、成功利润3倍、失败50%起、成功率40%起／80%上限、连续失败n次 `P=0.8−(0.8−p_base)×0.75^n`；可投域为已实施专业领域（不含商业，未来专业实施后纳入）、不需本地区域、S取商路国内网络当前ACTIVE、每来源城每领域1笔 | 无（D0050已关闭） |
+| 商业化 | 五域、(5E＋0.05DX)×M逐领域Floor后相加（D0070；Floor见D0054）、对应身份外部来源＋本城、港口总粮食非余粮（D0055）、信誉0.005倍率、最高来源 | 无；与未来港口的相互作用暂缓 |
+| 资本 | 本金25%、10T、r＝(0.25＋0.01DS)×C（D0070）、D／S最低1、C1/1.25、成功利润3倍、失败50%起、成功率40%起／80%上限、连续失败n次 `P=0.8−(0.8−p_base)×0.75^n`；可投域为已实施专业领域（不含商业，未来专业实施后纳入）、不需本地区域、S取商路国内网络当前ACTIVE、每来源城每领域1笔 | 无（D0050已关闭） |
 | 发展 | D0050新机制：理论购买价15%、+50%所选区域建筑生产力、到下一座合格建筑完成为止、每目标城1份、专家1名额、标准化加算 | 剧院广场与社区建筑链的实施时检查 |
 | 重组 | 500P、至少5完整T、两项−75%、保护撤回／无删除、重组目标征服销毁 | 原生净余粮、购买封锁、撤回执行与事务安全的技术验证；来源变化不删除团队已定 |
 | 信誉 | 标准速度+1／完整身份回合、cap40、两项0.5%、ACTIVE IV效果、身份消失清零 | 其它速度积累暂缓（v0.1只支持标准速度）；Owner不清零／分账已定 |
@@ -413,7 +427,7 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 
 [返回Design导航](README.md)。本文是完整阅读呈现，不是独立Gameplay authority。用户Design Talk经确认后由Codex维护正式来源，并同步实际受影响的阅读章节。
 
-- [商业D0069正式内容](Content/Commerce_D0069.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
+- [商业D0070正式内容](Content/Commerce_D0070.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
 - [A–D生命周期接受审阅](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)及[D0039公式收口](../Historical/Design/Reviews/Commerce_D0039_Review.md)与[ChangeLog](Design_ChangeLog.md)：关闭项、代数解释和真实未决；不在Review另设公式权威。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
 - [Shared D0069](Content/Shared_D0069.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。

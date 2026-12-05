@@ -3,8 +3,25 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0069
+Latest Accepted Design Revision: D0070
 Document State: ACCEPTED
+
+## Accepted D0070 — 2026-12-05
+
+负责人以设计交接确定商业平衡调整，作为初测平衡参数而非最终结论；并决定所有专业都按新的二级住房规则处理。
+
+- **商业化**：每个合法开启领域 `Gold = Floor((5×E＋0.05×D×X)×M)`，E为玩家当前时代序号（远古＝1），M＝1＋0.005×有效信誉。时代基础按领域分别计入，仍在每领域Floor之内。领域映射与资格、外部来源身份、直接国内商路、最高来源、专家容量与开启顺序、K＝0.05及信誉资格与系数不变。
+- **资本投资**：`r = (0.25＋0.01×max(1,D)×max(1,S))×C`，是10回合期限的净利润率，经现有返还公式用于稳健与风险两种模式。本金25%、10回合、稳健返还、风险成功3倍利润、失败返还与信誉、基础成功率、连续失败保护、来源选择、并行、锁定、结算与生命周期不变。后期资本累积在初测中接受，不加上限、递减、财富税或反复利机制。
+- **住房**：D0069的逐座二级住房扩展到军事行伍编制、港口船员编制（数值仍待平衡）与宗教圣地阅读说明。
+
+专家基础支持、二级大商人点数、发展投资、资产重组、商业信誉经复核不变。本修订不授权实施或部署。[商业规则](Commerce.md)、[共同二级结构](Shared.md#二级的共同结构)
+
+Accepted Spec SHA256: `b3c0d56fefd9cda4546497358e958ee99a2e6edfebd1b3cbb9af703800ddd5ab`
+- [Commerce D0070](Content/Commerce_D0070.json) SHA256 `c275beba235e9ec1918509947d71565ba407aca04460732202862016c41221c3`
+- [Military D0070](Content/Military_D0070.json) SHA256 `7002641ab5c0f85bb51319d435c718661d8ca7f5fb549abd93bd91c12cc13be2`
+- [Harbor D0070](Content/Harbor_D0070.json) SHA256 `f523039f4cf61d868d2aae302774d007f54f52b3af65381d9367a63846a3a384`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36c115f91b1da22b4cd3538322efb47aa9557a51/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0069 — 2026-12-05
 

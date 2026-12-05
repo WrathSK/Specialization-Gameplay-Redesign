@@ -1,11 +1,11 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1182
+Status Revision: S1183
 Implementation Build: develop B555.582 / modinfo582. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0069
-Latest Accepted Design Revision: D0069
+Design Revision Reviewed: D0070
+Latest Accepted Design Revision: D0070
 Design Sync State: D0069_DESIGN_AHEAD_OF_RUNTIME
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
@@ -16,13 +16,23 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）已临时安装，待 Owner 实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）已临时安装，待 Owner 实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0、科研四级合并，以及 [D0070](#commerce-balance-and-housing-for-all-specializations-design-accepted--s1183) 的商业化时代基础金币与资本投资基础利润率已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Commerce balance and housing for all specializations design accepted — S1183
+
+Owner 2026-12-05 以设计交接确定商业平衡调整，并决定所有专业按新的二级住房规则处理，记为 D0070（[接受记录](../Design/Design_ChangeLog.md#accepted-d0070--2026-12-05)）：
+
+- 商业化每个合法开启领域 `Floor((5×E＋0.05×D×X)×M)`，E 为玩家当前时代序号（远古＝1）。
+- 资本投资 `r＝(0.25＋0.01×max(1,D)×max(1,S))×C`，同时用于稳健与风险两种模式。两项均为初测平衡值。
+- 逐座二级住房扩展到军事行伍编制、港口船员编制（数值仍待平衡）与宗教圣地阅读页。Commerce、Military、Harbor 内容更新为 D0070。
+
+仅文档：运行包仍是 B555.582 的旧商业公式与旧住房规则，未授权实施或部署。
 
 ### Insight Breakthrough batch 2 installed — S1182
 

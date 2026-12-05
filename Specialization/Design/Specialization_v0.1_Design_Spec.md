@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0069
+Design Revision: D0070
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
 Acceptance Date: 2026-12-05
-Acceptance Evidence: 负责人以设计交接确定共同二级住房按合格建筑逐座计算、学以致用K由0.5上调至1.0、科研四级合并科研基础设施与学术主持为S×(4＋D)，并要求同步Design。
-Previous Accepted Revision: [D0068原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/57982f9ee4fefdfe66f6b07d4450a0c43c9a1f1b/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0069
+Acceptance Evidence: 负责人以设计交接确定商业化每领域加5×E时代基础金币、资本投资加25%基础利润率，作为初测平衡值；并决定所有专业（含军事、港口、宗教）按逐座计算的二级住房处理。
+Previous Accepted Revision: [D0069原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36c115f91b1da22b4cd3538322efb47aa9557a51/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0070
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0070）** 商业化每个合法开启领域 `Floor((5×E＋0.05×D×X)×M)`，E为玩家当前时代序号（远古＝1）；资本投资 `r＝(0.25＋0.01×max(1,D)×max(1,S))×C`，同时用于两种模式。两项为初测平衡值，不加上限、递减或反复利机制；商业其它合同不变。共同二级逐座住房扩展到所有专业，军事行伍编制、港口船员编制与宗教圣地同步。本修订不授权实施。[商业规则](Commerce.md)、[接受记录](Design_ChangeLog.md#accepted-d0070--2026-12-05)。
 
 **SCOPE-001（D0069）** 共同二级住房改为区域本体+1、区域内每座合格普通建筑+1，同Tier多座分别计算，建筑资格与D不变（SHARED-001）。科研学以致用K由0.5上调至1.0。科研四级科研基础设施与学术主持合并为一项能力（RES_L4_INFRA，工作名科研基础设施，最终名称待定）：每名工作专家4＋D基础科技，学院建筑不再因专家获得额外科技；RES_L4_CHAIR退役，四级由四项变为三项。洞见突破（D0068）及其它合同不变；本修订不授权实施。[科研规则](Research.md)、[共同规则](Shared.md#二级的共同结构)、[接受记录](Design_ChangeLog.md#accepted-d0069--2026-12-05)。
 
@@ -279,7 +281,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **D0057: DESIGN_FROZEN；发展投资同阶合格候选取最低理论购买价并列明依据、不绑定报价建筑；最高S同级按最早建立对应机构等级优先，其它合同保留；外部来源身份过滤与Harbor→Food已接受，D0054逐领域Floor保留；在D0045基础上按2026-10-16用户交接修订商业化、资本投资资格、风险保护与发展投资，其余D0039–D0045合同保持；不等于实现／平衡验收／技术通过。**
 
-唯一机械合同：[Commerce D0069](Content/Commerce_D0069.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
+唯一机械合同：[Commerce D0070](Content/Commerce_D0070.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
 
 | Rule ID | 当前权威content |
 |---|---|
@@ -289,9 +291,9 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 | COM-004 | COM_L4_DEVELOP + COM_L4_RESTRUCTURE + COM_L4_REPUTATION |
 | COM-005至009 | SUPERSEDED：旧Convergence20%/Actual/floor/incoming-only不叠加 |
 
-商业化五域Campus→Science、Theater→Culture、Industrial→Production、Holy Site→Faith、Harbor→Food；排除Commercial Hub。商业城仍需对应本地区域；来源为本城及任意方向有效直接国内商路连接、持有对应专业身份的其它己方城市。外部不另要求ACTIVE／总督／Potential／对应区域，间接网络不算。X为合法来源该类型城市总产出最高值；港口为总粮食而非余粮。本地D、每域Floor(0.05×D×X×(1+0.005×有效信誉))后相加及信誉ACTIVE IV门槛不变。输出仍为金币，不扣来源产出。D0055消除旧金币输入的直接反馈，不保留为旧机制拆装carrier的路线，不改港口专业。
+商业化五域Campus→Science、Theater→Culture、Industrial→Production、Holy Site→Faith、Harbor→Food；排除Commercial Hub。商业城仍需对应本地区域；来源为本城及任意方向有效直接国内商路连接、持有对应专业身份的其它己方城市。外部不另要求ACTIVE／总督／Potential／对应区域，间接网络不算。X为合法来源该类型城市总产出最高值；港口为总粮食而非余粮。本地D、每域Floor((5×E＋0.05×D×X)×(1+0.005×有效信誉))后相加（D0070加时代基础，E为玩家当前时代序号、远古＝1）及信誉ACTIVE IV门槛不变。输出仍为金币，不扣来源产出。D0055消除旧金币输入的直接反馈，不保留为旧机制拆装carrier的路线，不改港口专业。
 
-资本投资仍一项两模式；可投领域为已实施专业领域但不含商业本身（v0.1：科研、文化、工业；未来专业实施后自动纳入），来源城不需该领域区域；D取max(1,D)，S取当前由商路连接形成的国内网络中该领域当前有效ACTIVE最高等级并取max(1,S)、无来源时S=1（D0050）。每次本金=确认瞬间剩余国库25%，标准速度10回合，r=0.01DSC（C为商业化时1.25，否则1）。稳健P(1+r)、风险成功P(1+3r)，失败P(0.5+0.005×有效信誉)；p_base=min(0.8,0.4+0.01DS)，C不改概率。失败保护同来源城跨域共享，只保存连续失败次数n，实际成功率P=0.8−(0.8−p_base)×0.75^n，换域或D／S变化保留n并按新p_base重算，成功或Commerce Identity消失清零；保护属于来源城及其主人，新主人不继承，原主人夺回时恢复（D0050）；确认时抽取/锁定/更新保护，到期只揭晓结算。UI显示总预期返还及扣本金后预期净收益，负净收益提示预期亏损但允许选择。每来源城每领域最多一笔未结算（D0050），不同来源城可各自持有同领域合同，不另设全国总数上限。D0040确认锁定具体S来源城与双方Owner关系；最高S相同选最早达到该等级，再稳定ID/key，存读档不随机换源。报价必须显示S城名／等级，保存P/D/S/C/r、mode/probability/outcome、maturity及settlement。
+资本投资仍一项两模式；可投领域为已实施专业领域但不含商业本身（v0.1：科研、文化、工业；未来专业实施后自动纳入），来源城不需该领域区域；D取max(1,D)，S取当前由商路连接形成的国内网络中该领域当前有效ACTIVE最高等级并取max(1,S)、无来源时S=1（D0050）。每次本金=确认瞬间剩余国库25%，标准速度10回合，r=(0.25+0.01DS)C（D0070；C为商业化时1.25，否则1）。稳健P(1+r)、风险成功P(1+3r)，失败P(0.5+0.005×有效信誉)；p_base=min(0.8,0.4+0.01DS)，C不改概率。失败保护同来源城跨域共享，只保存连续失败次数n，实际成功率P=0.8−(0.8−p_base)×0.75^n，换域或D／S变化保留n并按新p_base重算，成功或Commerce Identity消失清零；保护属于来源城及其主人，新主人不继承，原主人夺回时恢复（D0050）；确认时抽取/锁定/更新保护，到期只揭晓结算。UI显示总预期返还及扣本金后预期净收益，负净收益提示预期亏损但允许选择。每来源城每领域最多一笔未结算（D0050），不同来源城可各自持有同领域合同，不另设全国总数上限。D0040确认锁定具体S来源城与双方Owner关系；最高S相同选最早达到该等级，再稳定ID/key，存读档不随机换源。报价必须显示S城名／等级，保存P/D/S/C/r、mode/probability/outcome、maturity及settlement。
 
 发展投资（D0050重构）：签约仍要求ACTIVE IV来源→目标直接国内出发路线，之后断路不改投资；目标城须有所选类型合格区域且其下一级建筑当前可建。费用=15%×合格下一阶候选中的**最低理论金币购买价**（D0057：界面列明报价建筑和价格；不要求可用金币购买，不以生产力成本替代，不绑定报价建筑）；生效期间目标城该区域类型建筑+50%建造生产力，持续到完成该区域类型下一座合格建筑为止，无固定期限、无退款补偿；绑定目标城＋区域类型。每工作商业专家1名额，降容量不撤已生效投资；**每座目标城最多1份**，不分领域与来源。旧10回合、P_low／P_high／P_ref及按生产力报价退为历史。剧院广场（HD＋District Expansion）与社区建筑链为实施时检查。与标准化Production百分比加算。已签资本合同与生效中的发展投资不因Governor/ACTIVE/Identity、商路或专家容量等普通变化取消；发展目标Identity变而目标仍合法亦继续。D0040关键城市Owner变化异常终止：资本Commerce城或锁S城任一换主，不返本金／不maturity／不走风险失败或修改保护；发展Commerce城或目标任一换主，不退款、撤+50%、立刻释放slot，不转交新Owner。
 
@@ -367,7 +369,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 ### Military / Encampment — MIL
 
-**MIL-D0037 — DESIGN_FROZEN / NAMING_ONLY_AMENDMENT** 唯一当前内容正文：[Military D0037](Content/Military_D0037.json)。仅行伍制度→行伍编制、后勤编制→战地勤务，玩法合同保持D0034；[冻结机制审阅](../Historical/Design/Reviews/Military_D0034_Review.md)、[本轮接受与冲突登记](../Historical/Design/Reviews/Harbor_D0037_Review.md)。旧MIL-001至013原文保留于D0032及更早snapshot，不与新能力叠加。
+**MIL-D0037 — DESIGN_FROZEN / NAMING_ONLY_AMENDMENT** 唯一当前内容正文：[Military D0070](Content/Military_D0070.json)。D0070只把二级住房改为按合格建筑逐座计算。仅行伍制度→行伍编制、后勤编制→战地勤务，玩法合同保持D0034；[冻结机制审阅](../Historical/Design/Reviews/Military_D0034_Review.md)、[本轮接受与冲突登记](../Historical/Design/Reviews/Harbor_D0037_Review.md)。旧MIL-001至013原文保留于D0032及更早snapshot，不与新能力叠加。
 
 | Historical rule | Current authority |
 |---|---|
@@ -383,7 +385,7 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 
 ### Harbor：完整双线 — HARB
 
-**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0037](Content/Harbor_D0037.json)；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。
+**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0070](Content/Harbor_D0070.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。
 
 100%海运商业＋100%海军同时成长；Lv1/II共用机构，Lv3/IV商业与海军同级并存，非二选一。Lv1保留基础支持；II船员编制；III港际联运、通商万邦、综合训练、远洋勤务；IV集货出洋、舶来采长、久航成业、舰阵传授、怒海真知、海略传承。名称成熟度见content；不按其它专业0/1/2/3排列强行删减。
 

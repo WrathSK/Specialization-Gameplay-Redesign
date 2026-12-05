@@ -23,7 +23,9 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+<a id="current-accepted-content--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
+
+## Current accepted content — D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
@@ -32,10 +34,10 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 | 共同规则／容量／Tier／网络／恢复 | [Shared D0069](Shared_D0069.json) |
 | 科研 | [Research D0069](Research_D0069.json) |
 | 文化 | [Culture D0069](Culture_D0069.json) |
-| 商业 | [Commerce D0069](Commerce_D0069.json) |
+| 商业 | [Commerce D0070](Commerce_D0070.json) |
 | 工业 | [Industry D0069](Industry_D0069.json) |
 
-[当前Spec](../Specialization_v0.1_Design_Spec.md)与[接受记录](../Design_ChangeLog.md#accepted-d0069--2026-12-05)说明精确取代范围。D0069 把共同二级住房改为按合格建筑逐座计算，五份内容同步；科研学以致用K上调至1.0，四级科研基础设施与学术主持合并为每名专家4＋D科技。D0068 新增科研四级能力洞见突破及大科学家手稿。D0067 以可分配、逐回合生效的专业管理容量决定当前激活等级。各专业沿用自身的等级要求。D0066 从合同待办移除败局后的结算和无正常场景的目标永久失效。D0065 确定考察团重新选择归档城的行动入口。D0064 确认五个玩家边界及异常证据的适用范围。D0063 明确考察团在训练城易主后的空缺名额。D0062 确认三座 HD 港口建筑的资格。D0061记录城市转移与毁城，文化其余合同沿用D0059。代码与实机范围查Status。军事／港口D0037、市政D0047仍为未来设计，不扩当前运行范围。
+[当前Spec](../Specialization_v0.1_Design_Spec.md)与[接受记录](../Design_ChangeLog.md#accepted-d0070--2026-12-05)说明精确取代范围。D0070 给商业化每个开启领域加5×E时代基础金币、给资本投资加25%基础利润率，并把逐座住房扩展到军事、港口与宗教（[Military D0070](Military_D0070.json)、[Harbor D0070](Harbor_D0070.json)）。D0069 把共同二级住房改为按合格建筑逐座计算，五份内容同步；科研学以致用K上调至1.0，四级科研基础设施与学术主持合并为每名专家4＋D科技。D0068 新增科研四级能力洞见突破及大科学家手稿。D0067 以可分配、逐回合生效的专业管理容量决定当前激活等级。各专业沿用自身的等级要求。D0066 从合同待办移除败局后的结算和无正常场景的目标永久失效。D0065 确定考察团重新选择归档城的行动入口。D0064 确认五个玩家边界及异常证据的适用范围。D0063 明确考察团在训练城易主后的空缺名额。D0062 确认三座 HD 港口建筑的资格。D0061记录城市转移与毁城，文化其余合同沿用D0059。代码与实机范围查Status。军事／港口D0037、市政D0047仍为未来设计，不扩当前运行范围。
 
 <details>
 <summary>Historical acceptance provenance — on demand, not current routing</summary>
@@ -187,9 +189,9 @@ schema-v1复用institutions/abilities/base_effects/contracts/parameters；新增
 
 ## D0037 Harbor baseline / Military naming — current authority
 
-[Harbor D0037](Harbor_D0037.json)是港口当前结构化正文：完整双线、III/IV同级双机构、商业海运/出口/进口/经营积累，以及当前Military海军镜像；无独立Harbor Network或司令城。accepted机制与可冻结/强候选/暂定名字、占位机构、Balance/Technical/Legacy各自标示，不称全部细节冻结。未来范围，不扩大v0.1。
+[Harbor D0037](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36c115f91b1da22b4cd3538322efb47aa9557a51/Specialization/Design/Content/Harbor_D0037.json)是港口D0037时的结构化正文（现行为[Harbor D0070](Harbor_D0070.json)，只改二级住房）：完整双线、III/IV同级双机构、商业海运/出口/进口/经营积累，以及当前Military海军镜像；无独立Harbor Network或司令城。accepted机制与可冻结/强候选/暂定名字、占位机构、Balance/Technical/Legacy各自标示，不称全部细节冻结。未来范围，不扩大v0.1。
 
-[Military D0037](Military_D0037.json)取代D0034作为当前文件，仅正式名称行伍编制/战地勤务及Harbor明确镜像引用更新；其它Military机制逐对象保持。D0034及更早原件不改。[接受与旧条款冲突映射](../../Historical/Design/Reviews/Harbor_D0037_Review.md)；[港口阅读版](../Harbor.md)、[军事阅读版](../Military.md)。新内容不加入runtime或文化任务必读集合。
+[Military D0037](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36c115f91b1da22b4cd3538322efb47aa9557a51/Specialization/Design/Content/Military_D0037.json)当时取代D0034（现行为[Military D0070](Military_D0070.json)，只改二级住房），仅正式名称行伍编制/战地勤务及Harbor明确镜像引用更新；其它Military机制逐对象保持。D0034及更早原件不改。[接受与旧条款冲突映射](../../Historical/Design/Reviews/Harbor_D0037_Review.md)；[港口阅读版](../Harbor.md)、[军事阅读版](../Military.md)。新内容不加入runtime或文化任务必读集合。
 
 ## D0038 Culture Meaning Extension Floor — retained base
 

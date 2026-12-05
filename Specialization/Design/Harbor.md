@@ -25,7 +25,7 @@
 
 一级维持已有Harbor基础专业支持。当前来源没有补定一套新的支持数值，因此不从其它专业搬入3粮3生产力等公式。
 
-二级**船员编制**镜像军事的**行伍编制**：合格Harbor本体及普通建筑提供住房，实际工作的港口专家提供基础大海军统帅点数。住房沿Tier存在性的镜像思路，不按加权D计算；空专家槽不产生点数。具体Harbor住房与点数数值留待平衡，不把军事数值自动写成港口定值。
+二级**船员编制**镜像军事的**行伍编制**：合格Harbor本体及普通建筑提供住房，实际工作的港口专家提供基础大海军统帅点数。住房按合格建筑逐座计算（D0070沿用共同二级住房），不按加权D计算；空专家槽不产生点数。具体Harbor住房与点数数值留待平衡，不把军事数值自动写成港口定值。
 
 它表达港口开始形成正式舰员、船员和海军人才编制，而不再只有普通码头工人与水手。旧二级每专家+15%正常战斗经验已退出。
 
@@ -182,7 +182,7 @@ Harbor**不设额外独立Network Ability**。商业线已经包含海上连通�
 
 ## 来源与重要决定
 
-- [Harbor D0037正式内容](Content/Harbor_D0037.json)：本页全部当前机制、成熟度与未决边界。
-- [Military D0037](Content/Military_D0037.json)：军事机制仍沿D0034，本轮仅正式改名为行伍编制、战地勤务；[军事阅读版](Military.md)。
+- [Harbor D0070正式内容](Content/Harbor_D0070.json)：本页全部当前机制、成熟度与未决边界。
+- [Military D0070](Content/Military_D0070.json)：军事机制仍沿D0034，本轮仅正式改名为行伍编制、战地勤务；[军事阅读版](Military.md)。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)、[接受与冲突记录](../Historical/Design/Reviews/Harbor_D0037_Review.md)、[ChangeLog](Design_ChangeLog.md)。旧海军动员、二级+15%、三级领悟、驻扎训练和旧出口例外不与本页叠加；冻结旧稿留作追溯。
 - [Shared](Shared.md)、[Design导航](README.md)。阅读版不是第二套可独立修改的Gameplay权威。
