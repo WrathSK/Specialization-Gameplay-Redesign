@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1188",
+    "status": "S1189",
     "runtime": "B557.584 / modinfo584",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B557.584 / modinfo584 source implements D0069/D0072 Research Network: Research Infrastructure 4+D per specialist, Research Guidance (Tier<=L from the highest ACTIVE network source, replacing Academic Chair) and Academic Collaboration (floor(0.5 x receivers' Campus D) Great Scientist points per ACTIVE IV source), on top of B556.583 balance, housing and route direction. Not yet installed.",
-      "installed": "B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B557.584 / modinfo584 source implements D0069/D0072 Research Network: Research Infrastructure 4+D per specialist, Research Guidance (Tier<=L from the highest ACTIVE network source, replacing Academic Chair) and Academic Collaboration (floor(0.5 x receivers' Campus D) Great Scientist points per ACTIVE IV source), on top of B556.583 balance, housing and route direction. Temporarily installed; combined Owner smoke pending.",
+      "installed": "B557.584 / modinfo584 temporary, 312/312 MATCH at fc2a333e0efa9d3d91d05de3dc9afafaa4363878878e5da5d6f0239e67d444b9. Receipt B557.584-60e573c-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
@@ -110,7 +110,7 @@
       "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-installed--s1182"
+      "deployment": "Specialization/Status/Specialization_P0_Status.md#research-network-batch-installed--s1189"
     }
   }
 }
