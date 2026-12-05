@@ -31,7 +31,7 @@ ACTIVE至少一级，每名工作文化专家**额外+3食物、+3生产力**，
 
 ### 二级文艺赞助
 
-ACTIVE至少二级，剧院广场本体**+1住房**，每个存在合格普通建筑的Tier各再**+1住房**，同Tier不重复、不按D加权。每名工作文化专家同时**+2基础大作家、+2基础大艺术家、+2基础大音乐家点数**，正常接受其它GPP百分比修正。
+ACTIVE至少二级，剧院广场本体**+1住房**，区域内每座合格普通建筑各再**+1住房**，同Tier多座分别计算，不按D加权（D0069）。每名工作文化专家同时**+2基础大作家、+2基础大艺术家、+2基础大音乐家点数**，正常接受其它GPP百分比修正。
 
 稳定的资助、委托与社会支持使文学、艺术、音乐成为持续事业；住房和三类点数合为一个能力包。当前建筑资格及掠夺处理按Shared。
 
@@ -213,8 +213,8 @@ ACTIVE四级可以训练人文考察团，首测生产成本**沿用当前间谍
 
 [返回Design导航](README.md)。本页为阅读呈现，不新增独立权威或实现授权。
 
-- [文化正式内容](Content/Culture_D0065.json)：全部能力、作品池、领域、任务、城市历史及当前Owner过滤与网络并集。
-- [当前Spec](Specialization_v0.1_Design_Spec.md)：CUL及GW取代关系；[Shared](Content/Shared_D0067.json)解释D和产出份额。
+- [文化正式内容](Content/Culture_D0069.json)：全部能力、作品池、领域、任务、城市历史及当前Owner过滤与网络并集。
+- [当前Spec](Specialization_v0.1_Design_Spec.md)：CUL及GW取代关系；[Shared](Content/Shared_D0069.json)解释D和产出份额。
 - [A–D接受与替代](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：明确取代原Owner见闻分账，不改作品／意义延展规则。
 - [原冻结审阅](../Historical/Design/Reviews/Culture_D0028_Review.md)（只引用未被取代部分）、[边界接受审阅](../Historical/Design/Reviews/Culture_D0029_Review.md)、[Hybrid D正式方向](../Historical/Design/Records/Culture_Era_Presentation_D0032.md)、[接受记录](Design_ChangeLog.md)。
 

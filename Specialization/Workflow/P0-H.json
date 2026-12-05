@@ -3,15 +3,15 @@
   "batch": "P0-H",
   "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
-    "design": "D0068",
-    "research": "D0068",
-    "industry": "D0061",
-    "culture": "D0065",
-    "commerce": "D0066",
-    "shared": "D0067",
+    "design": "D0069",
+    "research": "D0069",
+    "industry": "D0069",
+    "culture": "D0069",
+    "commerce": "D0069",
+    "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1179",
+    "status": "S1180",
     "runtime": "B554.581 / modinfo581",
     "military": "D0037",
     "harbor": "D0037",
@@ -34,7 +34,7 @@
       "reason": "Player-facing allocation, withdrawal and Potential examples"
     },
     {
-      "path": "Specialization/Design/Content/Shared_D0067.json",
+      "path": "Specialization/Design/Content/Shared_D0069.json",
       "kind": "json",
       "selector": "/concepts/SPECIALIZATION_MANAGEMENT_CAPACITY",
       "reason": "Accepted shared rule and turn-by-turn examples"

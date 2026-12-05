@@ -41,7 +41,7 @@
 
 商业活动形成稳定职业共同体、行业制度和商业人才体系。当商业ACTIVE至少二级：
 
-- 对应商业专业区域本体提供 **+1住房**；该区域**每个实际存在合格普通建筑的等级**再各提供 **+1住房**。这是建筑等级存在性，不是把区域基础设施深度D换算成住房，同等级不按建筑数量重复加。
+- 对应商业专业区域本体提供 **+1住房**；该区域内**每座合格普通建筑**再各提供 **+1住房**，同等级多座分别计算（D0069取代原建筑等级存在性）；不是把区域基础设施深度D换算成住房。
 - 每名工作中的商业专家提供 **+2基础大商人点数**；这些基础点数正常接受其它大人物点数百分比加成，不改成绕过倍率的直接奖励。
 
 普通建筑、免费取得建筑、特色替代和掠夺资格按[共享建筑规则](Shared.md#普通建筑与当前资格)处理。机构本身不是一座用于计数或增加住房的普通建筑。ACTIVE降到二级以下时不再满足本阶段当前效果门槛；潜力与机构并不随之消失。
@@ -413,12 +413,12 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 
 [返回Design导航](README.md)。本文是完整阅读呈现，不是独立Gameplay authority。用户Design Talk经确认后由Codex维护正式来源，并同步实际受影响的阅读章节。
 
-- [商业D0066正式内容](Content/Commerce_D0066.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
+- [商业D0069正式内容](Content/Commerce_D0069.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
 - [A–D生命周期接受审阅](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)及[D0039公式收口](../Historical/Design/Reviews/Commerce_D0039_Review.md)与[ChangeLog](Design_ChangeLog.md)：关闭项、代数解释和真实未决；不在Review另设公式权威。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
-- [Shared D0067](Content/Shared_D0067.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
+- [Shared D0069](Content/Shared_D0069.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
 - [D0032历史冻结](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0032.json)及[历史审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)：主体接受与旧效果退出；其中本轮已关闭的TBD不再当前。
-- [工业当前内容](Content/Industry_D0061.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
+- [工业当前内容](Content/Industry_D0069.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
 
 实现、部署与验证统一见[Status](../Status/Specialization_P0_Status.md)。本轮仅Design同步，不授予Commercialization／投资／重组实现或新部署授权。
 

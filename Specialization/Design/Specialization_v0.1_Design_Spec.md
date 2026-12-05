@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0068
+Design Revision: D0069
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-01
-Acceptance Evidence: 负责人逐条确定洞见突破的手稿来源、一回合准备、等待触发、自动完成、随机择一、每次完成最多一次突破、先准备先消耗、失效条件与原生通知，并要求写入Design。
-Previous Accepted Revision: [D0067原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/8b8a1dd7efa9149e9b152c602e534dc0a1d9411c/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0068
+Acceptance Date: 2026-12-05
+Acceptance Evidence: 负责人以设计交接确定共同二级住房按合格建筑逐座计算、学以致用K由0.5上调至1.0、科研四级合并科研基础设施与学术主持为S×(4＋D)，并要求同步Design。
+Previous Accepted Revision: [D0068原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/57982f9ee4fefdfe66f6b07d4450a0c43c9a1f1b/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0069
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0069）** 共同二级住房改为区域本体+1、区域内每座合格普通建筑+1，同Tier多座分别计算，建筑资格与D不变（SHARED-001）。科研学以致用K由0.5上调至1.0。科研四级科研基础设施与学术主持合并为一项能力（RES_L4_INFRA，工作名科研基础设施，最终名称待定）：每名工作专家4＋D基础科技，学院建筑不再因专家获得额外科技；RES_L4_CHAIR退役，四级由四项变为三项。洞见突破（D0068）及其它合同不变；本修订不授权实施。[科研规则](Research.md)、[共同规则](Shared.md#二级的共同结构)、[接受记录](Design_ChangeLog.md#accepted-d0069--2026-12-05)。
 
 **SCOPE-001（D0068）** 科研四级新增第四项能力洞见突破（RES_L4_INSIGHT）：大科学家每次激活给玩家1份手稿；ACTIVE四级科研城以一回合项目消耗手稿进入“已准备”；此后每次科技完成检查其直接后续科技，满足条件即自动完成一项并消耗最早的一份准备。原“大科学家留下手稿”未来候选由此吸收。其它科研能力、数值与生命周期不变；本修订不授权实施。[科研规则](Research.md#洞见突破)、[接受记录](Design_ChangeLog.md#accepted-d0068--2026-12-01)。
 
@@ -96,7 +98,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 - 首次定专业须能确认首个合格完工属于哪座城。不得以猜测或后续完工顶替。无法定位时现有实现暂停的范围需由依赖和正常流程验证，人工反例不确立全国暂停玩法。[共同规则](Shared.md#参与资格与城市易主)
 - 市中心按当前最低可建档次的合格建筑最低理论金币价报价。玩家可以延建便宜建筑并承担延迟获得其收益的代价。合同仍绑定城市与区域。[商业定价](Commerce.md#效果与结束)
 
-异常待核时，开拓者消耗、潜力提升、扣本金、结算和专业单位发放只能按各自凭据执行一次。不得编造永久历史、身份或必要网络事实，也不得把未知视为不存在。缩小现有保护前须核对其真实依赖、证明上述约束并验证正常流程。[共享内容](Content/Shared_D0067.json)
+异常待核时，开拓者消耗、潜力提升、扣本金、结算和专业单位发放只能按各自凭据执行一次。不得编造永久历史、身份或必要网络事实，也不得把未知视为不存在。缩小现有保护前须核对其真实依赖、证明上述约束并验证正常流程。[共享内容](Content/Shared_D0069.json)
 
 ## 2. 测试文明与基本术语 — ID / TERMS
 
@@ -167,7 +169,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 4. v0.1共同Lv2规则 — SHARED
 
-**SHARED-001** ACTIVE Lv2起，对应专业区域本体及该区域每一级建筑各+1 Housing。
+**SHARED-001（D0069）** ACTIVE Lv2起，对应专业区域本体+1 Housing，该区域内每座合格普通建筑各+1 Housing；同Tier多座分别计算，不按Tier去重。
 
 **SHARED-002** 每名实际工作的对应专家增加+2基础GPP，之后正常接受其它GPP百分比加成：Research→Great Scientist；Industry→Great Engineer；Commerce→Great Merchant；Culture每名Theater专家同时获得Great Writer、Great Artist、Great Musician各+2。不能将基础GPP改为不受倍率影响的直接点数奖励。
 
@@ -175,7 +177,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ### Shared Mechanical Vocabulary — D0028
 
-唯一当前共享定义：[Shared D0067](Content/Shared_D0067.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
+唯一当前共享定义：[Shared D0069](Content/Shared_D0069.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
 
 **D0035语义及引用覆盖：** D正式中文名“区域基础设施深度”，即Absolute Infrastructure Depth。不是完成百分比，不要求建满=10；三层链D6、四层链D10均为允许的额外投资差异。当前不引入Relative Completeness。已有专业冻结文件中Shared_D0028引用及“区域完善度”用语，当前解释统一遵从Shared_D0045保留的D0035语义澄清；旧文件字节不变、历史解释保留。公式、稳定concept ID及其它Shared合同不变。[Consumer/目录/术语审阅](../Historical/Design/Reviews/Shared_D0035_Review.md)。
 
@@ -187,14 +189,14 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0068.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0069.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
 | RES-001 | RES_BASE_SUPPORT：各等级基础专家支持；RES_INST_1学者结社，无named ability |
 | RES-002 | RES_L2_TRAIN：RES_INST_2研修院的人才培养，引用SHARED住房/GPP合同 |
 | RES-003 | RES_L3_CROSS / RES_L3_APPLY：RES_INST_3学术联合会的跨学科研究/学以致用；替换旧人口Science与旧支持提升 |
-| RES-004 | RES_L4_INFRA / RES_L4_CHAIR / RES_L4_TRADITION：RES_INST_4学术总署；替换旧专家百分比和全区域Actual复制 |
+| RES-004 | RES_L4_INFRA（D0069合并原RES_L4_CHAIR，每专家4＋D）/ RES_L4_TRADITION：RES_INST_4学术总署；替换旧专家百分比和全区域Actual复制 |
 | RES-006 | RES_L4_INSIGHT：RES_INST_4学术总署的洞见突破（D0068）；手稿、一回合准备与自动突破 |
 
 SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPORT；其它专业的SHARED与Local规则不变。具体公式、映射及第一版Tooltip只在content维护，旧D0025正文见冻结快照，不将新设计视为B076.103已实现。
@@ -213,7 +215,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **人文考察团重新挂靠（D0065）。** 已成团后需要重新指定归档城时，单位行动栏显示“选择归档城市”，取代派遣和任务。列表显示己方具有文化身份的城市。确认后，新见闻按所选城市的历史和名额归档。
 
-文化能力及任务的完整设计与首版文案：[Culture D0065](Content/Culture_D0065.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
+文化能力及任务的完整设计与首版文案：[Culture D0069](Content/Culture_D0069.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
 
 | Rule ID | 当前content条目 |
 |---|---|
@@ -238,7 +240,7 @@ D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Cult
 
 **D0053: DESIGN_FROZEN — D0052一级260及成本保留，施工接受适用Production加成并留待未来实测平衡； 在D0044职责／首测值上追加每模板来源绑定、正式Gold/Faith、研习中断、专业单位保护与最终Floor；模板可靠性及历史合同保留，implementation / balance validation pending.**
 
-唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0061](Content/Industry_D0061.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
+唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0069](Content/Industry_D0069.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -277,7 +279,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **D0057: DESIGN_FROZEN；发展投资同阶合格候选取最低理论购买价并列明依据、不绑定报价建筑；最高S同级按最早建立对应机构等级优先，其它合同保留；外部来源身份过滤与Harbor→Food已接受，D0054逐领域Floor保留；在D0045基础上按2026-10-16用户交接修订商业化、资本投资资格、风险保护与发展投资，其余D0039–D0045合同保持；不等于实现／平衡验收／技术通过。**
 
-唯一机械合同：[Commerce D0066](Content/Commerce_D0066.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
+唯一机械合同：[Commerce D0069](Content/Commerce_D0069.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
 
 | Rule ID | 当前权威content |
 |---|---|

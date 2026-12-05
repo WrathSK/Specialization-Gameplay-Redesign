@@ -3,8 +3,26 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0068
+Latest Accepted Design Revision: D0069
 Document State: ACCEPTED
+
+## Accepted D0069 — 2026-12-05
+
+负责人以设计交接确定三项调整：
+- **共同二级住房**：对应专业区域本体+1住房，区域内每座合格普通建筑各+1住房，同Tier多座分别计算，取消按Tier去重。建筑资格、有效性和区域基础设施深度D不变。四个专业的内容同步。
+- **学以致用**：K由0.5上调至1.0，使D1领域即可产出。领域资格、产出映射、D、份额换算（金币3、其它1）、按工作专家计算及合并取整顺序不变。
+- **科研四级合并**：科研基础设施与学术主持合并为一项能力，每名工作科研专家4＋D基础科技（S×(4＋D)），学院建筑不再因专家获得额外科技，原生建筑产出不变。合并能力沿用RES_L4_INFRA，工作名“科研基础设施”，最终名称待定；RES_L4_CHAIR退役，四级为合并能力、学术传统、洞见突破三项。此前“待洞见突破实现无问题后再写入”的暂缓由本次交接取消。
+
+洞见突破仍按D0068，本修订不改。跨学科研究K=0.5、学术传统、专家基础支持、工业专家相邻支持及共同二级伟人点数经复核不变。本修订不授权实施或部署。[科研规则](Research.md)、[共同二级结构](Shared.md#二级的共同结构)、[合并候选（已吸收）](Candidates/Research_IV_Consolidation_Candidate.md)
+
+Accepted Spec SHA256: `90a05ad13fa5531b2909e5f067effa827b4788867116200f4e2ae111c0de6de2`
+- [Shared D0069](Content/Shared_D0069.json) SHA256 `90cbb737328fa10f824f12747229f44329a0f7d014fa03251a76e95efe60d647`
+- [Research D0069](Content/Research_D0069.json) SHA256 `a6f1aa817b2dfc30c4514d99856f9f69ebc2dd611ac1cd0390975739ddf5f701`
+- [Industry D0069](Content/Industry_D0069.json) SHA256 `193fe050cfe19f00c5fb7ce531468b6b6824112a6201292607d5804fe321180a`
+- [Culture D0069](Content/Culture_D0069.json) SHA256 `956240431d6be16d8c9c8b4ceeb96424d2b9e778c7f349d66aaf0164fb46dbbf`
+- [Commerce D0069](Content/Commerce_D0069.json) SHA256 `dffbbcee434565b23084b214926e64893724313dc9bc18627dd063c2242d172f`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/57982f9ee4fefdfe66f6b07d4450a0c43c9a1f1b/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0068 — 2026-12-01
 

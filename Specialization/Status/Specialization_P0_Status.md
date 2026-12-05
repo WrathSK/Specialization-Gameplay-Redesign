@@ -1,12 +1,12 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1179
+Status Revision: S1180
 Implementation Build: develop B554.581 / modinfo581. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0068
-Latest Accepted Design Revision: D0068
-Design Sync State: D0068_INSIGHT_BREAKTHROUGH_BATCH1_SOURCE
+Design Revision Reviewed: D0069
+Latest Accepted Design Revision: D0069
+Design Sync State: D0069_DESIGN_AHEAD_OF_RUNTIME
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 ## CURRENT AUTHORITATIVE STATE
@@ -16,13 +16,23 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 实施洞见突破第二批：科技完成时自动突破与原生通知（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177) 的后续），之后写入研究四级能力合并。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第二批（科技完成时自动突破与原生通知）已获批准，正在实施。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，运行包仍按旧规则，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Housing, Applied Research and Research IV design accepted — S1180
+
+Owner 2026-12-05 以设计交接确定三项调整，记为 D0069（[接受记录](../Design/Design_ChangeLog.md#accepted-d0069--2026-12-05)）：
+
+- 共同二级住房：区域本体+1，区域内每座合格普通建筑+1，同Tier多座分别计算，取消Tier去重；建筑资格与D不变。Shared、科研、工业、文化、商业内容同步为 D0069。
+- 学以致用 K 由 0.5 上调至 1.0，其余计算不变。
+- 科研四级合并科研基础设施与学术主持：每名工作专家 4＋D 基础科技，学院建筑不再因专家获得额外科技；沿用 RES_L4_INFRA，工作名“科研基础设施”，最终名称待定；RES_L4_CHAIR 退役。
+
+仅文档：运行包仍是 B554.581 的旧规则（Tier 存在性住房、K=0.5、两项分开的四级能力），Design 领先运行包，未授权实施或部署。洞见突破仍按 D0068，第二批实施不受影响。
 
 ### Insight Breakthrough batch 1 native smoke — S1179
 
