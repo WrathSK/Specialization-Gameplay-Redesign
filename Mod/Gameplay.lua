@@ -178,9 +178,10 @@ local function request(playerID,params)
     if not P.IsTestPlayer(playerID) then return end
     local ok,text=pcall(function()
       local c=assert(Players[playerID]:GetCities():FindID(params.CityID),'CHAIR_CITY_UNKNOWN')
-      return shared.ResearchChair.Describe(playerID,c,params.Action=='RESEARCH_CHAIR_DETAIL')
+      -- D0072 Research Network panel: Research Guidance, then Academic Collaboration.
+      return shared.ResearchChair.Describe(playerID,c,params.Action=='RESEARCH_CHAIR_DETAIL')..'\n\n'..shared.ResearchExchange.Describe(playerID,c)
     end)
-    shared.Snapshot=ok and text or '学术主持：城市暂不可读';shared.LastToken=params.Token;return
+    shared.Snapshot=ok and text or '科研网络：城市暂不可读';shared.LastToken=params.Token;return
   end
   if params.Action=='RESEARCH_APPLY_READ' or params.Action=='RESEARCH_APPLY_DETAIL' then
     if not P.IsTestPlayer(playerID) then return end
@@ -581,7 +582,7 @@ end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},{'CityProgressionStore'},function()
  include('CityProgressionStore');SPCCityProgressionStore.Start(P,shared)
- -- Current production duties only:29 exits,22 returns. Exact cleanup stays in
+ -- Current production duties only:30 exits,23 returns. Exact cleanup stays in
  -- each existing owner; retired positive writers/optional observers add no gate.
  for _,row in ipairs({
   {'LegacyCleanup','LegacyCleanup'},
@@ -598,6 +599,7 @@ composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},
   {'ResearchCross','ResearchCross'},
   {'ResearchApply','ResearchApply'},
   {'ResearchChair','ResearchChair'},
+  {'ResearchExchange','ResearchExchange'},
   {'Standardization',nil,'Standardization'},
   {'StandardizationEffects','StandardizationEffects','StandardizationEffects'},
   {'GreatWorkFacts','GreatWorkFacts','GreatWorkFacts'},
@@ -678,7 +680,9 @@ composition.Run('ResearchCross',{'RuntimeRetirement','EffectiveFacts','NativeFac
 
 composition.Run('ResearchApply',{'EffectiveFacts','DistrictCompleteness','NativeFacts'},{'ResearchApply'},function() include('ResearchApply');SPCResearchApply.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('ResearchChair',{'EffectiveFacts','DistrictCompleteness','NativeFacts'},{'ResearchChair'},function() include('ResearchChair');SPCResearchChair.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('ResearchChair',{'EffectiveFacts','DistrictCompleteness','NetworkBridge','NativeFacts'},{'ResearchChair'},function() include('ResearchChair');SPCResearchChair.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+
+composition.Run('ResearchExchange',{'EffectiveFacts','DistrictCompleteness','NetworkBridge','NativeFacts'},{'ResearchExchange'},function() include('ResearchExchange');SPCResearchExchange.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
 
 composition.Run('IndustryHistory',{'CityProgressionStore'},{'IndustryHistory'},function() include('IndustryHistory');SPCIndustryHistory.Start(P,shared) end)

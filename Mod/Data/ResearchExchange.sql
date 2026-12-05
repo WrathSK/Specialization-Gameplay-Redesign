@@ -1,0 +1,32 @@
+-- D0072 Academic Collaboration: 10 binary base Great Scientist point carriers.
+-- Loaded with Lv2GPP after HD GPP doubling so PointsPerTurn stays exact.
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_0','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_0','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_0','GREAT_PERSON_CLASS_SCIENTIST',1);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_1','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_1','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_1','GREAT_PERSON_CLASS_SCIENTIST',2);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_2','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_2','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_2','GREAT_PERSON_CLASS_SCIENTIST',4);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_3','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_3','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_3','GREAT_PERSON_CLASS_SCIENTIST',8);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_4','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_4','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_4','GREAT_PERSON_CLASS_SCIENTIST',16);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_5','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_5','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_5','GREAT_PERSON_CLASS_SCIENTIST',32);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_6','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_6','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_6','GREAT_PERSON_CLASS_SCIENTIST',64);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_7','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_7','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_7','GREAT_PERSON_CLASS_SCIENTIST',128);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_8','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_8','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_8','GREAT_PERSON_CLASS_SCIENTIST',256);
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_9','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_9','Academic Collaboration (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_GreatPersonPoints(BuildingType,GreatPersonClassType,PointsPerTurn) VALUES ('BUILDING_SPC_RESEARCH_EXCHANGE_9','GREAT_PERSON_CLASS_SCIENTIST',512);

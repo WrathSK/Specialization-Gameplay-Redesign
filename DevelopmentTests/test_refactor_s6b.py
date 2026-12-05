@@ -116,7 +116,8 @@ class Composition(unittest.TestCase):
             l=real_writers();l.globals().sharing=sharing
             l.execute("local w=writes;workerReads=0;if sharing then f.WithPhase('WRITERS',audits)else audits()end;assert(writes==w);result={};for id,yes in pairs(c.carriers)do if yes then result[id]=true end end")
             observations.append((l.eval('workerReads'),dict(l.globals().result)))
-        self.assertEqual(observations[0][0],3);self.assertEqual(observations[1][0],1);self.assertEqual(observations[0][1],observations[1][1])
+        # B557 D0072: Research Guidance reads no workers; Infrastructure and Apply still do.
+        self.assertEqual(observations[0][0],2);self.assertEqual(observations[1][0],1);self.assertEqual(observations[0][1],observations[1][1])
         measure('S6b_three_real_research_writers',{'before_worker_reads':3,'after_worker_reads':1,'same_carriers':True,'carrier_writes':0,'foundation':'explicit foundation/Stamp double; actual EF/DC/Infrastructure/Apply/Chair and SQL'})
     def test_real_writers_read_unknown_hold_then_new_cause_and_real_write_barrier(self):
         l=real_writers();l.execute("""
@@ -124,8 +125,8 @@ class Composition(unittest.TestCase):
         local function write(fn,...)local t=f.BeginWrite();local ok,why=pcall(fn,...);f.EndWrite(t);assert(ok,why)end
         P.CreateBuilding=function(...)return write(create,...)end;P.RemoveBuilding=function(...)return write(remove,...)end
         local p=Map.GetPlotByIndex;local unknown=false;Map.GetPlotByIndex=function(id)if unknown then return {GetWorkerCount=function()return nil end}end;return p(id)end
-        local w=writes;unknown=true;f.WithPhase('UNKNOWN',function()for _,name in ipairs({'ResearchInfrastructure','ResearchApply','ResearchChair'})do shared[name].Audit({player=0,city=1});assert(shared[name].errors[0][1])end end);assert(writes==w)
-        unknown=false;c.ds[1].workers=2;shared.FactChanges.InvalidateCommitted(0,1,{'WORKERS'});f.WithPhase('RECOVER',audits);assert(cc('BUILDING_LIBRARY')==2 and writes>w)
+        local w=writes;unknown=true;f.WithPhase('UNKNOWN',function()for _,name in ipairs({'ResearchInfrastructure','ResearchApply'})do shared[name].Audit({player=0,city=1});assert(shared[name].errors[0][1])end;shared.ResearchChair.Audit({player=0,city=1});assert(not shared.ResearchChair.errors[0][1])end);assert(writes==w)
+        unknown=false;c.ds[1].workers=0;shared.FactChanges.InvalidateCommitted(0,1,{'WORKERS'});f.WithPhase('RECOVER',audits);assert(coeff(c)==0 and cc('BUILDING_LIBRARY')==1 and writes>w)
         """)
 
 if __name__=='__main__':unittest.main()

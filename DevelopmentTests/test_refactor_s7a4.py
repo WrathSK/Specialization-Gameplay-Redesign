@@ -14,6 +14,12 @@ from test_refactor_s5d4c1 import actual
 def old_source():
     previous=Path.read_text;execute=TrackedLua51.execute
     originals={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show','55106b4:Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ('ResearchApply','ResearchInfrastructure','ResearchChair')}
+    # B557 accepted D0069/D0072 deltas: Infrastructure 4+D per specialist; the Chair
+    # was replaced wholesale by Research Guidance, so the current owner stands in.
+    infra=ROOT/'Mod'/'ResearchInfrastructure.lua'
+    assert originals[infra].count('local amount=p.workers>0 and p.d or 0')==1
+    originals[infra]=originals[infra].replace('local amount=p.workers>0 and p.d or 0','local amount=p.workers>0 and 4+p.d or 0')
+    originals.pop(ROOT/'Mod'/'ResearchChair.lua')
     digests={sha256(text.encode()).hexdigest():'historical/55106b4/'+str(p.relative_to(ROOT))for p,text in originals.items()}
     def read(p,*a,**kw):return originals[p]if p in originals else previous(p,*a,**kw)
     def run(vm,source,*a,**kw):

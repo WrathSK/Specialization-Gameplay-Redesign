@@ -14,6 +14,13 @@ BASE='84ac7ae'
 def old_source():
     previous=Path.read_text;execute=TrackedLua51.execute
     originals={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show',BASE+':Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ('CarrierSet','ResearchApply','ResearchInfrastructure','ResearchChair','IndustryWonderEffects')}
+    # B557 accepted D0069 delta: Infrastructure 4+D per specialist. D0072 replaced
+    # the Chair wholesale (Research Guidance) and it cannot run on this pre-registry
+    # CarrierSet, so the frozen Chair keeps its own frozen model and leaves the differential.
+    infra=ROOT/'Mod'/'ResearchInfrastructure.lua'
+    assert originals[infra].count('local amount=p.workers>0 and p.d or 0')==1
+    originals[infra]=originals[infra].replace('local amount=p.workers>0 and p.d or 0','local amount=p.workers>0 and 4+p.d or 0')
+    originals[ROOT/'Mod'/'ResearchChairModel.lua']=subprocess.check_output(['git','show',BASE+':Mod/ResearchChairModel.lua'],cwd=ROOT,text=True)
     digests={sha256(s.encode()).hexdigest():'historical/'+BASE+'/'+str(p.relative_to(ROOT))for p,s in originals.items()}
     def read(p,*a,**kw):return originals[p]if p in originals else previous(p,*a,**kw)
     def run(vm,s,*a,**kw):
@@ -35,16 +42,16 @@ class ActualOwners(unittest.TestCase):
         for old in (True,False):
             with old_source()if old else nullcontext():l=actual()
             l.execute("""
-            log={};local has,create,remove=P.HasBuilding,P.CreateBuilding,P.RemoveBuilding
+            log={};w0=writes;local has,create,remove=P.HasBuilding,P.CreateBuilding,P.RemoveBuilding
             P.HasBuilding=function(b,id)log[#log+1]='H:'..id;return has(b,id)end
             P.CreateBuilding=function(q,id)log[#log+1]='C:'..id;return create(q,id)end
             P.RemoveBuilding=function(b,id)log[#log+1]='R:'..id;return remove(b,id)end
-            function audits()for _,n in ipairs({'ResearchApply','ResearchInfrastructure','ResearchChair'})do shared[n].Audit({player=0,city=1});assert(not shared[n].definitionError and not shared[n].errors[0][1])end end
+            function audits()for _,n in ipairs({'ResearchApply','ResearchInfrastructure'})do shared[n].Audit({player=0,city=1});assert(not shared[n].definitionError and not shared[n].errors[0][1])end end
             local campus=cities[1].ds[1];local zone=addDistrict(cities[1],99,'DISTRICT_INDUSTRIAL_ZONE');setBuildings(zone,{'BUILDING_WORKSHOP','BUILDING_FACTORY'});shared.DistrictCompleteness.MarkDirty(0,1)
             audits();campus.workers=1;audits();cities[1].active=3;audits();cities[1].active=4;campus.workers=3;audits();local w=writes;audits();assert(writes==w)
             """)
-            results.append({'log':list(l.globals().log.values()),'writes':l.eval('writes'),'changes':[l.globals().shared[n]['changes']for n in ('ResearchApply','ResearchInfrastructure','ResearchChair')]})
-        self.assertEqual(*results);measure('S7a6_located_registry_differential',{'baseline':BASE,'same_native_calls_values_write_counts':True,'owners':3})
+            results.append({'log':list(l.globals().log.values()),'writes':l.eval('writes-w0'),'changes':[l.globals().shared[n]['changes']for n in ('ResearchApply','ResearchInfrastructure')]}) # setup Chair writes differ by D0072
+        self.assertEqual(*results);measure('S7a6_located_registry_differential',{'baseline':BASE,'same_native_calls_values_write_counts':True,'owners':2,'B557':'Chair replaced by D0072 Research Guidance; outside this frozen differential'})
     def test_failed_owner_revalidation_retains_last_good_health_ownership(self):
         for owner,bad,known in (('ResearchApply','BUILDING_SPC_RESEARCH_APPLY_FAITH_4','BUILDING_SPC_RESEARCH_APPLY_FOOD_0'),('ResearchInfrastructure','BUILDING_SPC_RESEARCH_INFRA_3','BUILDING_SPC_RESEARCH_INFRA_0'),('ResearchChair','BUILDING_SPC_RESEARCH_CHAIR_BUILDING_LIBRARY_7','BUILDING_SPC_RESEARCH_CHAIR_BUILDING_LIBRARY_0')):
             l=actual();l.globals().owner=owner;l.globals().badName=bad;l.globals().knownName=known

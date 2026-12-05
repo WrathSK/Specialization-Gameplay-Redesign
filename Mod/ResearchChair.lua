@@ -8,14 +8,15 @@ local function name(target,i) return 'BUILDING_SPC_RESEARCH_CHAIR_'..target..'_'
 local reasons={BUILDING_PILLAGED='已掠夺',UNDER_CONSTRUCTION='未完成',UNREVIEWED_BUILDING='未审建筑，暂不计入',
  WONDER='奇观',PALACE='宫殿',INTERNAL_OR_TECHNICAL='内部载体',ORDINARY_TIER_ZERO='不属于一至四级普通建筑',
  DISTRICT_PILLAGED='学院已掠夺',DISTRICT_UNFINISHED='学院未完成'}
-local errors={CHAIR_WORKERS_UNKNOWN='工作专家数暂不可读',CHAIR_BUILDINGS_UNKNOWN='学院建筑事实暂不可读',
- CHAIR_ACTIVE_UNKNOWN='专业启用等级暂不可读',CHAIR_FACT_UNKNOWN='当前专业事实暂不可读',
- CHAIR_ENCODING_RANGE='专家数超出当前承载范围；未截断或改写收益',CHAIR_TARGET_UNSUPPORTED='目标建筑尚无已审承载定义',
+local errors={CHAIR_NETWORK_PENDING='科研网络正在确认，保留上次配置',CHAIR_NETWORK_ROLE_PENDING='相关城市专业身份待确认',
+ CHAIR_SOURCE_LEVEL_UNKNOWN='来源启用等级暂不可读',CHAIR_LEVEL_UNKNOWN='来源启用等级暂不可读',CHAIR_BUILDINGS_UNKNOWN='学院建筑事实暂不可读',
+ CHAIR_ENCODING_RANGE='数值超出当前承载范围；未截断或改写收益',CHAIR_TARGET_UNSUPPORTED='目标建筑尚无已审承载定义',
  CHAIR_TIER_OR_LOCATION_UNKNOWN='建筑等级或位置尚未确认',CHAIR_REFERENCE_UNKNOWN='学院引用尚未确认'}
-local function explain(err) local code=tostring(err):match('CHAIR_[A-Z_]+');return errors[code] or code or '接口未就绪' end
+local function explain(err) local code=tostring(err):match('CHAIR_[A-Z_]+') or tostring(err):match('NETWORK_[A-Z_]+');return errors[code] or code and code:match('^NETWORK_') and '科研网络正在确认，保留上次配置' or code or '接口未就绪' end
 function M.Start(P,shared)
  local data={ready=false,busy=false,errors={},changes=0};shared.ResearchChair=data
  local ownedRegistry
+ local applied={} -- applied[pid][receiver]={[source]=true}; rebuilt by full audits after load
  local health=SPCRuntimeWork.NativeHealth(P,shared,data,function(index)return ownedRegistry~=nil and ownedRegistry.Owns(index) end,function(scope)data.MarkAudit(scope)end)
  local definitions,targets
  local function validate()
@@ -32,27 +33,56 @@ function M.Start(P,shared)
   end
   assert(#defs>0,'CHAIR_TARGET_TABLE_EMPTY');local registry=SPCCarrierSet.Registry(nextOwned);definitions=defs;targets=ts;ownedRegistry=registry
  end
+ -- One copied Research projection per audit; UNKNOWN/pending holds every carrier.
+ local batch
+ local function network(pid)
+  if batch and batch.pid==pid then return batch.value end
+  local bridge=assert(shared.NetworkBridge,'CHAIR_NETWORK_UNAVAILABLE')
+  local value
+  if bridge.Input(pid).validity=='CONFIRMED_INVALID' then value={recipients={},levels={}}
+  else
+   value=bridge.CurrentResearchBatch(pid)
+   assert(value.input.validity=='VERIFIED' and value.input.effectAvailability=='AVAILABLE' and not value.input.continuityOnly,'CHAIR_NETWORK_PENDING')
+  end
+  batch={pid=pid,value=value};return value
+ end
+ local function level(pid,c)
+  local v=network(pid);local id=c:GetID()
+  assert(not(v.rolesPending and v.rolesPending[id]),'CHAIR_NETWORK_ROLE_PENDING')
+  local L,sources=0,{}
+  for src in pairs(v.recipients[id] or {})do
+   local a=v.levels[src]
+   if a~=nil then
+    assert(type(a)=='number' and a%1==0 and a>=0 and a<=4,'CHAIR_SOURCE_LEVEL_UNKNOWN')
+    if a>=1 then sources[#sources+1]={city=src,active=a};if a>L then L=a end end
+   end
+  end
+  table.sort(sources,function(x,y)return x.city<y.city end)
+  return L,sources
+ end
  local function inspect(pid,c,detail)
   assert(c:GetOwner()==pid,'CHAIR_OWNER_CHANGED')
-  return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,readWorkers,anchors)
-  if f.identity=='RESEARCH' and SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)then
-   return SPCResearchChairModel.Plan({validity='VERIFIED',identity='NONE'},nil,nil,targets)
-  end
-  local p=SPCResearchChairModel.Plan(f,nil,nil,targets)
-  if p.status~='NEEDS_BUILDINGS' then return p end
   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadFacts
-  local v=reader(pid,c,f.token)
-  p=SPCResearchChairModel.Plan(f,v,nil,targets)
-  if p.status~='NEEDS_WORKERS' then return p end
-  local workers=readWorkers({id=f.first.districtID,type=f.first.type,plot=p.plot},function()
-   local n=assert(Map.GetPlotByIndex(p.plot),'CHAIR_PLOT_UNKNOWN'):GetWorkerCount()
-   assert(type(n)=='number'and n>=0 and n<math.huge and n%1==0,'CHAIR_WORKERS_UNKNOWN');return n
-  end)
-  p=SPCResearchChairModel.Plan(f,v,workers,targets)
-  -- Technical encoding bound, not gameplay cap; fail visibly, never truncate.
-  assert(p.workers<2^M.Bits,'CHAIR_ENCODING_RANGE')
-  return p
-  end,true)
+  local function buildings() return reader(pid,c,shared.EffectiveFacts.Read(pid,c).token) end
+  local ok,L,sources=pcall(level,pid,c)
+  if not ok then
+   -- An unknown network level cannot hide a confirmed missing Campus (PU04): the
+   -- Research anchor negative or verified buildings without a usable Campus.
+   if SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,_,anchors)
+    -- A Research city's anchor is its Campus; one fresh anchor sample decides it.
+    if f.identity=='RESEARCH' and f.active==nil and f.activeStatus=='UNKNOWN_GOVERNOR' then
+     return SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)
+    end
+    return SPCResearchChairModel.CampusMissing(reader(pid,c,f.token))
+   end,true) then
+    return {status='NO_CAMPUS',level=0,count=0,total=0,amounts={},rows={},sources={}}
+   end
+   error(L,0)
+  end
+  local p=SPCResearchChairModel.Plan(L,nil,targets)
+  if p.status=='NEEDS_BUILDINGS' then p=SPCResearchChairModel.Plan(L,buildings(),targets) end
+  for _,n in pairs(p.amounts)do assert(n<2^M.Bits,'CHAIR_ENCODING_RANGE')end
+  p.sources=sources;return p
  end
  local function installed(c)
   local b=c:GetBuildings();local rows,amounts={},{}
@@ -73,37 +103,62 @@ function M.Start(P,shared)
   for _,r in ipairs(rows)do r.want=math.floor((p.amounts[r.target] or 0)/2^r.bit)%2==1 end
   SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
    {observedRemoval=true,removeError='CHAIR_REMOVE_FAILED',createError='CHAIR_CREATE_FAILED'},function()data.changes=data.changes+1 end)
+  local set={};for _,v in ipairs(p.sources)do set[v.city]=true end
+  applied[pid]=applied[pid] or {};applied[pid][c:GetID()]=set
+ end
+ -- A source city's role/ACTIVE change also moves L for the cities receiving it:
+ -- previously applied receivers plus current network receivers, never the whole player.
+ local function dependents(pid,src)
+  local ids={}
+  for cid,set in pairs(applied[pid] or {})do if set[src] then ids[cid]=true end end
+  local ok,v=pcall(network,pid)
+  if ok then for cid,set in pairs(v.recipients)do if set[src] then ids[cid]=true end end end
+  ids[src]=nil;local out={};for cid in pairs(ids)do out[#out+1]=cid end
+  table.sort(out);return out
  end
  local function audit(scope,taking)
   local ok,accepted=pcall(function()
-   validate();data.definitionError=nil
-   return SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
+   validate();data.definitionError=nil;batch=nil
+   local accepted=SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
+   if type(scope)=='table' and scope.player~=nil and scope.city~=nil then
+    for _,cid in ipairs(dependents(scope.player,scope.city))do
+     accepted=SPCRuntimeWork.AuditCities(P,{player=scope.player,city=cid},data.errors,reconcile,taking) and accepted
+    end
+   end
+   return accepted
   end)
+  batch=nil
   if not ok then data.definitionError=tostring(accepted)end
   return ok and accepted
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchChair',audit,{receipts=true})
  function data.Describe(pid,c,detail)
   local ok,text=pcall(function()
-   assert(data.ready,'CHAIR_NOT_READY');validate();local p=inspect(pid,c,true);local rows,amounts=installed(c)
+   assert(data.ready,'CHAIR_NOT_READY');validate();batch=nil;local p=inspect(pid,c,true);batch=nil;local rows,amounts=installed(c)
    local total=0;local mismatch=false
    for k,n in pairs(amounts) do total=total+n;if n~=(p.amounts[k] or 0) then mismatch=true end end
    for k,n in pairs(p.amounts) do if n~=(amounts[k] or 0) then mismatch=true end end
-   local lines={'学术主持 | '..(p.status=='READY' and '科研IV生效' or '未生效'),
-    '工作科研专家 '..p.workers..'｜合格学院建筑 '..p.count,
-    '每栋 +'..p.workers..' 科技｜合计基础科技预期 +'..p.total,
+   local names={}
+   for _,v in ipairs(p.sources)do
+    local src=Players[pid]:GetCities():FindID(v.city)
+    names[#names+1]=(src and Locale.Lookup(src:GetName()) or ('#'..v.city))..' '..v.active..'级'
+   end
+   local lines={'科研指导 | '..(p.level>=1 and ('来源最高ACTIVE '..p.level..'级') or '未接收ACTIVE科研来源'),
+    '科研网络来源：'..(#names>0 and table.concat(names,'、') or '无'),
+    'Tier不超过'..p.level..'的合格学院建筑 '..p.count..' 座｜每座+Tier｜合计基础科技预期 +'..p.total,
     '已配置合计 +'..total..(mismatch and '（与当前预期不一致）' or '（与当前预期一致）'),
-    '逐栋计算，不按Tier加权，不受D上限限制。配置/预期不是原生实测。'}
+    '多个来源取最高，不叠加；接收不等于成为科研来源。配置/预期不是原生实测。'}
+   if p.status=='NO_CAMPUS' then lines[#lines+1]='本城没有完好的学院区域。' end
    local err=data.definitionError or data.errors[pid] and data.errors[pid][c:GetID()]
    if err then lines[#lines+1]='待确认：'..explain(err) end
    for _,b in ipairs(p.rows) do
     if detail or b.reason=='UNREVIEWED_BUILDING' then
-     lines[#lines+1]=Locale.Lookup(b.name or b.type)..'：Tier '..tostring(b.tier)..'；'..(b.eligible and ('预期+'..b.amount..'，配置+'..(amounts[b.type] or 0)) or ('不计入：'..(reasons[b.reason] or tostring(b.reason))))
+     lines[#lines+1]=Locale.Lookup(b.name or b.type)..'：Tier '..tostring(b.tier)..'；'..(b.eligible and (b.above and ('高于来源等级，不计入；配置+'..(amounts[b.type] or 0)) or ('预期+'..b.amount..'，配置+'..(amounts[b.type] or 0))) or ('不计入：'..(reasons[b.reason] or tostring(b.reason))))
     end
    end
    return table.concat(lines,'\n')
   end)
-  return ok and text or ('学术主持：暂不可确认，保留上次配置。\n'..explain(text))
+  return ok and text or ('科研指导：暂不可确认，保留上次配置。\n'..explain(text))
  end
  local function bind(src,n,f) local e=P.Field(src,n);if e and e.Add then e.Add(f) end end
  SPCRuntimeWork.StartReady(P,shared,'ResearchChair',function()definitions=nil;targets=nil;data.ready=true;data.errors={};data.Audit()end,true)

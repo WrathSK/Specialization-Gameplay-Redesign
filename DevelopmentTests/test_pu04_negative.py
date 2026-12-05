@@ -25,7 +25,7 @@ def research():
         function value(name)if name=='ResearchInfrastructure'then return coeff(c)elseif name=='ResearchChair'then return cc('BUILDING_LIBRARY')else return applyValue()end end
         function run(name)shared[name].Audit({player=0,city=1})end
         function change()svc.MarkDirty(0,1);shared.FactChanges.InvalidateCommitted(0,1,{'D'})end
-        assert(value('ResearchInfrastructure')==3 and value('ResearchChair')==3 and value('ResearchApply')>0)
+        assert(value('ResearchInfrastructure')==7 and value('ResearchChair')==1 and value('ResearchApply')>0)
         """);return l
 
 def cross():
@@ -73,7 +73,7 @@ class UnknownAndRecovery(unittest.TestCase):
     def test_cross_unknown_anchor_holds_and_later_explicit_recovery_withdraws(self):
         l=cross();l.execute("facts[1].active=nil;local get=districts[11].IsPillaged;districts[11].IsPillaged=function()error('ANCHOR_UNKNOWN')end;local old=value();d.Audit({player=0,city=1});assert(value()==old and d.errors[0][1]);districts[11].IsPillaged=get;districts[11].pillaged=true;f.Invalidate();d.Audit({player=0,city=1});assert(value()==0 and not d.errors[0][1])")
     def test_second_same_turn_repair_remains_unknown_until_level_is_reliable(self):
-        l=research();l.execute("c.active=nil;d.pillaged=true;change();for _,name in ipairs({'ResearchInfrastructure','ResearchApply','ResearchChair'})do run(name);assert(value(name)==0)end;d.pillaged=false;change();local w=writes;for _,name in ipairs({'ResearchInfrastructure','ResearchApply','ResearchChair'})do run(name);assert(value(name)==0 and shared[name].errors[0][1])end;assert(writes==w);c.active=4;change();audits();assert(coeff(c)==3 and cc('BUILDING_LIBRARY')==3 and applyValue()>0)")
+        l=research();l.execute("c.active=nil;d.pillaged=true;change();for _,name in ipairs({'ResearchInfrastructure','ResearchApply','ResearchChair'})do run(name);assert(value(name)==0)end;d.pillaged=false;change();local w=writes;for _,name in ipairs({'ResearchInfrastructure','ResearchApply','ResearchChair'})do run(name);assert(value(name)==0 and shared[name].errors[0][1])end;assert(writes==w);c.active=4;change();audits();assert(coeff(c)==7 and cc('BUILDING_LIBRARY')==1 and applyValue()>0)")
     def test_unknown_identity_or_ledger_stays_held_without_anchor_guess(self):
         for fault in ('c.factsError=true','c.GetProperty=function()error(\"LEDGER_UNAVAILABLE\")end'):
             with self.subTest(fault=fault):
@@ -110,7 +110,8 @@ class ActualAuthority(unittest.TestCase):
 
 class KnownMatrix(unittest.TestCase):
     def test_existing_eight_known_level_and_worker_outputs_are_unchanged(self):
+        # B557 D0072: Infrastructure 4+D (D3) and Guidance Tier 1 on the Library at any ACTIVE level.
         # B556 D0069: Applied Research K=1 turns the D3 Production share from floor(1.5)=1 into 3.
-        l=research();l.execute("for active=1,4 do for _,workers in ipairs({0,3})do c.active=active;d.workers=workers;change();audits();assert(coeff(c)==(active==4 and workers>0 and 3 or 0));assert(cc('BUILDING_LIBRARY')==(active==4 and workers or 0));assert(applyValue()==(active>=3 and 3 or 0))end end")
+        l=research();l.execute("for active=1,4 do for _,workers in ipairs({0,3})do c.active=active;d.workers=workers;change();audits();assert(coeff(c)==(active==4 and workers>0 and 7 or 0));assert(cc('BUILDING_LIBRARY')==1);assert(applyValue()==(active>=3 and 3 or 0))end end")
 
 if __name__=='__main__':unittest.main()

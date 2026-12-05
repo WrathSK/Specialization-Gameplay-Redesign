@@ -34,7 +34,7 @@ function M.Plan(f,d)
  local campus=d.value.domains.DISTRICT_CAMPUS
  if not campus then p.status='NO_ELIGIBLE_CAMPUS';p.science=0;return p end
  if campus.value==nil then p.status='HELD_COMPLETENESS';p.reason=campus.depthError;return p end
- p.status='READY';p.workers=f.workers;p.d=campus.value;p.selectedDistrict=campus.districtID;p.science=p.d*p.workers
+ p.status='READY';p.workers=f.workers;p.d=campus.value;p.selectedDistrict=campus.districtID;p.science=(4+p.d)*p.workers -- D0069: 4+D per working specialist
  return p
 end
 function M.Describe(P,shared,pid,city)
@@ -59,7 +59,7 @@ function M.Describe(P,shared,pid,city)
   end
   for _,b in ipairs(d.value.excluded) do lines[#lines+1]=b.type..' contribution=0 pillaged='..tostring(b.pillaged)..' reason='..b.reason end
  end
- lines[#lines+1]='科研基础设施影子：'..p.status..' | D='..tostring(p.d)..' × working specialists='..tostring(p.workers)..' → Science='..tostring(p.science)
+ lines[#lines+1]='科研基础设施影子：'..p.status..' | (4+D'..tostring(p.d)..') × working specialists='..tostring(p.workers)..' → Science='..tostring(p.science)
  lines[#lines+1]='这是D0031预期值，不是当前城市已获得的收益；旧Copy/百分比与新规则不同，不做数值相等断言。'
  return table.concat(lines,'\n')
 end

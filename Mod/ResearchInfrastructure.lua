@@ -7,6 +7,7 @@ include('Tombstones')
 SPCResearchInfrastructure={}
 local M=SPCResearchInfrastructure
 M.Retired=SPCTombstones.Names('ResearchInfrastructure')
+M.Base=4 -- D0069 merged Research Infrastructure: S x (4+D)
 local function name(i) return 'BUILDING_SPC_RESEARCH_INFRA_'..i end
 local function integer(n) return type(n)=='number' and n>=0 and n<math.huge and n%1==0 end
 function M.Start(P,shared)
@@ -58,7 +59,7 @@ function M.Start(P,shared)
   local input=SPCResearchInfrastructureShadow.WithWorkers(f,v,readWorkers)
   local plan=SPCResearchInfrastructureShadow.Plan(input,v)
   assert(plan.status=='READY' and integer(plan.d) and integer(plan.workers),'RI_WORKERS_OR_DEPTH_UNKNOWN')
-  assert(plan.d<2^4,'RI_ENCODING_RANGE')
+  assert(M.Base+plan.d<2^4,'RI_ENCODING_RANGE')
   p.status='READY';p.d=plan.d;p.workers=plan.workers;p.science=plan.science;p.plot=campus.plot;p.district=campus.id
   return p
   end,true)
@@ -99,7 +100,7 @@ function M.Start(P,shared)
    return 0
   end)
   local state=installed(c,true) -- current bits are always fresh before any write
-  local amount=p.workers>0 and p.d or 0
+  local amount=p.workers>0 and M.Base+p.d or 0 -- D0069: 4+D per working specialist
   local rows={};for i=0,3 do local r=state.bits[i];r.want=math.floor(amount/2^i)%2==1;rows[#rows+1]=r end
   SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
    {removeError='RI_REMOVE_UNCONFIRMED',createError='RI_CREATE_UNCONFIRMED'},function()data.changes=data.changes+1 end)
@@ -118,7 +119,7 @@ function M.Start(P,shared)
    local lines={P.VERSION..' | 科研基础设施',
     '科研资格：'..(p.status=='READY' and '满足' or '未生效')..' | Potential='..tostring(p.potential)..' / ACTIVE='..tostring(p.active),
     p.status=='READY' and ('基础设施深度 D='..p.d..'；工作科研专家='..p.workers) or '本项未生效；学院实际D组成可右键查看。',
-    '预期新增基础科技：'..p.science..'（每名 +'..p.d..'）',
+    '预期新增基础科技：'..p.science..'（每名 4+D = +'..(p.status=='READY' and M.Base+p.d or 0)..'）',
     '载体配置：每名 +'..s.coefficient..'；旧科研四残留：'..s.oldCount}
    local err=data.errors[pid] and (data.errors[pid][c:GetID()] or data.errors[pid].player)
    lines[#lines+1]=err and ('待处理：'..err) or '配置不是原生实测；请对照城市科技明细。'

@@ -1,28 +1,39 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1187
-Implementation Build: develop B556.583 / modinfo583. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
+Status Revision: S1188
+Implementation Build: develop B557.584 / modinfo584. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
-Design Sync State: D0072_RESEARCH_NETWORK_AHEAD_OF_RUNTIME
+Design Sync State: D0069_D0070_D0072_SYNCED_LOCAL
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B556.583 / modinfo583 [平衡、住房与商路方向批次](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机仍[临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B557.584 / modinfo584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机仍[临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | Owner 已批准合并实施计划。B556.583 本地验证完成；下一步 B557.584 科研网络（科研基础设施、科研指导、学术协作），之后一次安装与合并短测。 |
+| Next action | B556.583 与 B557.584 本地验证完成。下一步安装 B557.584 并由 Owner 做一次合并短测（`USER_GAME_TEST_REQUIRED`）。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Research network batch — S1188
+
+B557.584 按已批准计划（“批准，按推荐”）实现 D0069／D0072 科研网络：
+
+- 科研基础设施：每名工作科研专家 `4＋D` 基础科技（原 `D`），载体仍为 4 位（最大 4＋10＝14）。
+- 科研指导（取代学术主持，内部名 ResearchChair）：本城接收的科研网络来源中最高 ACTIVE 记为 L；学院中每座合格普通建筑若 Tier≤L 得 +Tier 基础科技。不再读取工人数或 D。来源城 ACTIVE／身份变化时，同时重算其接收城（按上次已配置来源与当前网络），不做全玩家扫描。网络待确认时保留上次配置；但本城学院已确认缺失、未完成或被掠夺时照常撤回。
+- 学术协作（新，内部名 ResearchExchange）：每个 ACTIVE 四级科研来源城获得 `floor(0.5×ΣD)` 基础大科学家点数，ΣD 为当前接收它网络的其他城市学院 D 之和；10 个二进制载体。原生基础点数只支持整数，半点向下取整。接收城不扣减。
+- 网络桥新增科研批量读取（接收关系、来源 ACTIVE、角色待确认城市）；面板按钮改为“科研网络”，说明合并显示两项。四级、一级帮助文本与二级住房（逐建筑）文本同步。
+
+验证 `LOCAL_SIMULATION_PASS`：新增 `test_b557_research_network`（15 项：指导表 +1/+3/+6/+10、协作表与取整、载体 SQL、4＋D 表、网络桥批量、来源→接收城重算）；全量 497 模块与 B556 基线比较无新增失败；CurrentGameplay 42/42。旧测试中按工人数计算学术主持的期望改为 Tier 规则；冻结基线回放套用已接受的 4＋D 差异，学术主持已整体替换，退出冻结对照。存档形状不变（只新增载体），旧存档可用。
 
 ### Balance, housing and route direction batch — S1187
 

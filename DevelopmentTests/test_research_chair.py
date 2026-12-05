@@ -14,9 +14,28 @@ ns['sql'].executescript((M/'Data/ResearchChair.sql').read_text())
 ns['cr']=[dict(r,Index=10000+i,IsWonder=False) for i,r in enumerate(ns['sql'].execute('select * from Buildings where InternalOnly=1'))]
 ns['yields']=[dict(r) for r in ns['sql'].execute('select * from Building_CitizenYieldChanges')]
 tr=[dict(r) for r in ns['sql'].execute('select * from SPC_ResearchChairTargets')]
+# B557 D0072 network double: each Research city receives its own Research network at
+# its current ACTIVE (capital-style self access), read from the raw fixture fields so
+# fact counters and native owner doubles stay untouched. Unreadable facts or ACTIVE make only that city pending.
+NETWORK_DOUBLE="""
+for _,city in pairs(cities)do city.GetName=city.GetName or function(self)return 'LOC_CITY_'..self:GetID()end end
+shared.NetworkBridge=shared.NetworkBridge or {}
+local nb=shared.NetworkBridge
+nb.Input=nb.Input or function()return {validity='VERIFIED'}end
+nb.CurrentResearchBatch=nb.CurrentResearchBatch or function(pid)
+ local recipients,levels,pending={},{},{}
+ for _,city in pairs(cities)do if city.owner==pid then
+  local id=city:GetID()
+  if city.factsError or (city.identity or 'RESEARCH')=='RESEARCH' and city.active==nil then pending[id]=true
+  elseif (city.identity or 'RESEARCH')=='RESEARCH' then recipients[id]={[id]=true};levels[id]=city.active end
+ end end
+ return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients=recipients,levels=levels,rolesPending=pending}
+end
+"""
 def runtime(n=1):
  l=ns['runtime'](n);l.globals().tr=ns['ns']['to_lua'](l,tr)
  l.execute("GameInfo.SPC_ResearchChairTargets=db(tr,'BuildingType')")
+ l.execute(NETWORK_DOUBLE)
  for name in ['ResearchApply','ResearchChair']:
   l.execute((M/(name+'.lua')).read_text());l.execute(f'SPC{name}.Start(P,shared);shared.{name}.ready=true')
  l.execute("chair=shared.ResearchChair;function ca() chair.Audit();assert(not chair.definitionError,chair.definitionError);for _,e in pairs(chair.errors) do for _,v in pairs(e) do error(v) end end end;function cc(target,c) c=c or cities[1];local n=0;for i=0,7 do if c.carriers[GameInfo.Buildings['BUILDING_SPC_RESEARCH_CHAIR_'..target..'_'..i].Index] then n=n+2^i end end;return n end")

@@ -59,7 +59,7 @@ end
 -- Fixed-schema callback counters; manual attribution plus B271 bounded automatic snapshots.
 local auditLabels={OTHER='其它',CultureAesthetic='审美',Lv3Support='三级支持',
  Lv2Housing='住房',Lv2GPP='GPP',ResearchInfrastructure='科研基建',ResearchCross='跨学科',
- ResearchApply='学以致用',ResearchChair='学术主持',ResearchSupport='专家支持',
+ ResearchApply='学以致用',ResearchChair='科研指导',ResearchExchange='学术协作',ResearchSupport='专家支持',
  IndustrySupport='工业支持',Lv3Effects='旧三级',Lv4Percent='旧四级',
  CommerceConvergence='旧商业汇聚',CopyYields='复制收益',StandardizationDiscount='工业折扣',
  Dialogue='对话'}

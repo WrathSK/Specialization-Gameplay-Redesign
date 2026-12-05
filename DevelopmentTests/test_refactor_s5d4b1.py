@@ -45,8 +45,9 @@ class ActualConsumers(unittest.TestCase):
         l.execute("""
         function rolepublish()shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete')end
         auditCounts={};P.Observe=function(kind,name)if kind=='audit'then auditCounts[name]=(auditCounts[name]or 0)+1 end end;cities[2].GetBuildings=function()error('UNRELATED_CITY_READ_FORBIDDEN')end;
-        counters={};cities[1].active=3;fire('GovernorEstablished',0,1,0);assert(cc('BUILDING_LIBRARY')==3);rolepublish();assert(cc('BUILDING_LIBRARY')==0 and cc('BUILDING_LIBRARY',cities[2])==3 and counters.city_scan==3 and auditCounts.ResearchApply==1 and auditCounts.ResearchChair==1 and auditCounts.ResearchInfrastructure==1)
-        cities[1].active=4;fire('GovernorEstablished',0,1,0);rolepublish();assert(cc('BUILDING_LIBRARY')==3 and cc('BUILDING_LIBRARY',cities[2])==3 and counters.city_scan==6 and auditCounts.ResearchApply==2 and auditCounts.ResearchChair==2 and auditCounts.ResearchInfrastructure==2)
+        -- B557 D0072: Guidance is Tier<=L, so ACTIVE 1 withdraws only the Tier-2 University share.
+        counters={};cities[1].active=1;fire('GovernorEstablished',0,1,0);assert(cc('BUILDING_UNIVERSITY')==2);rolepublish();assert(cc('BUILDING_UNIVERSITY')==0 and cc('BUILDING_LIBRARY')==1 and cc('BUILDING_UNIVERSITY',cities[2])==2 and counters.city_scan==3 and auditCounts.ResearchApply==1 and auditCounts.ResearchChair==1 and auditCounts.ResearchInfrastructure==1)
+        cities[1].active=4;fire('GovernorEstablished',0,1,0);rolepublish();assert(cc('BUILDING_UNIVERSITY')==2 and cc('BUILDING_UNIVERSITY',cities[2])==2 and counters.city_scan==6 and auditCounts.ResearchApply==2 and auditCounts.ResearchChair==2 and auditCounts.ResearchInfrastructure==2)
         local cap,readsBefore,writesBefore=counters.dc_capture,reads,writes;for i=1,1000 do rolepublish()end;assert(counters.dc_capture==cap and reads==readsBefore and writes==writesBefore)
         """)
     def test_real_industry_owner_governor_withdrawal_and_recovery_no_new_sample(self):

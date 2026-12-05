@@ -64,7 +64,7 @@ def pipeline():
           shared.DevelopmentInvestment={AcceptFact=outside,SourceChanged=function()end}
           shared.ResearchTraditionEffects={AcceptFact=outside}
           -- This proof/Commerce composition has no local effect projections.
-          for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair',
+          for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair','ResearchExchange',
            'CultureAesthetic','CultureMeaning','CultureInspiration','CultureInsightsTourism','DialogueEffects','ResearchCross','IndustrySupport','StandardizationEffects','CultureNetwork'})do
            shared[name]={AcceptFact=function()return true end}
           end
@@ -203,7 +203,7 @@ class ActualChain(unittest.TestCase):
         l=pipeline();l.execute("""
           local emit=fc.EmitDerived
           fc.EmitDerived=function(e)emit(e);error('AFTER_REGISTERING_SCOPE')end
-          proof();local rev=net.ProofRevision(0);assert(net.players[0].notificationIntent and fc.retained==5)
+          proof();local rev=net.ProofRevision(0);assert(net.players[0].notificationIntent and fc.retained==7) -- B557: +Research Guidance/Collaboration NETWORK receipts
           drain();local writes=com.writes;assert(fc.retained==0)
           fc.EmitDerived=emit;net.RefreshFacts(0);drain()
           assert(not net.players[0].notificationIntent and net.ProofRevision(0)==rev and com.writes==writes and fc.retained==0)
@@ -262,8 +262,9 @@ class ActualChain(unittest.TestCase):
         l=pipeline();l.execute('''
           local take=com.AcceptFact;local once=true;local calls=0
           com.AcceptFact=function(e)calls=calls+1;local receipt=take(e);if once then once=false;proof()end;return receipt end
-          -- The new proof still owns Commerce, both investment and both passive effect receipts.
-          proof();fc.Flush();bindings.Flush();assert(calls==1 and fc.retained==5)
+          -- The new proof still owns Commerce, both investment, both passive effect and
+          -- (B557 D0072) the Research Guidance/Collaboration NETWORK receipts.
+          proof();fc.Flush();bindings.Flush();assert(calls==1 and fc.retained==7)
           drain();assert(calls==2 and fc.retained==0)
         ''')
 

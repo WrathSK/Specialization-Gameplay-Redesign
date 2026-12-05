@@ -141,7 +141,7 @@ class Required(unittest.TestCase):
     RegisterReturn=function(n,f)assert(not requiredReturns[n]);requiredReturns[n]=f end}
   end
   SPCResearchTraditionEffects=module('HealthyResearchTraditionEffects','ResearchTraditionEffects')
-  """);c.load('Gameplay');c.execute("local e,r=0,0;for _ in pairs(requiredExits)do e=e+1 end;for _ in pairs(requiredReturns)do r=r+1 end;assert(e==29 and r==23);assert(not pcall(requiredExits.ResearchSupport)and not pcall(requiredExits.ExpeditionTraining)and not pcall(requiredReturns.Standardization))")
+  """);c.load('Gameplay');c.execute("local e,r=0,0;for _ in pairs(requiredExits)do e=e+1 end;for _ in pairs(requiredReturns)do r=r+1 end;assert(e==30 and r==23);assert(not pcall(requiredExits.ResearchSupport)and not pcall(requiredExits.ExpeditionTraining)and not pcall(requiredReturns.Standardization))")
  def test_entire_ordinary_start_order_matches_fixed_before_source(self):
   before=subprocess.check_output(['git','show',BASE+':Mod/Gameplay.lua'],cwd=ROOT,text=True)
   after=subprocess.check_output(['git','show',PU08_CUTOVER+':Mod/Gameplay.lua'],cwd=ROOT,text=True)

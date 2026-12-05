@@ -53,7 +53,7 @@ class Work(unittest.TestCase):
    with baseline()if old else nullcontext():
     g,u=composed()
     g.execute("turn=2;fire('PlayerTurnActivated',0);drainworker();counters={};reads=0;writes=0")
-    u.execute('turn=2;Events.PlayerTurnActivated.Fire(0)');g.execute('drainworker();assert(cc(\'BUILDING_LIBRARY\')==3 and cc(\'BUILDING_LIBRARY\',cities[2])==3)')
+    u.execute('turn=2;Events.PlayerTurnActivated.Fire(0)');g.execute('drainworker();assert(cc(\'BUILDING_LIBRARY\')==1 and cc(\'BUILDING_LIBRARY\',cities[2])==1)') # B557 D0072: Library Tier 1
     values.append(dict(D_captures=g.eval('counters.dc_capture or 0'),city_visits=g.eval('counters.city_scan or 0'),building_checks=g.eval('counters.building_check or 0'),native_double_reads=g.eval('reads'),writes=g.eval('writes')))
   self.assertEqual(values[0]['D_captures'],2);self.assertEqual(values[1]['D_captures'],0)
   self.assertGreater(values[0]['building_checks'],values[1]['building_checks'])
@@ -65,11 +65,13 @@ class Work(unittest.TestCase):
   for workers in (1,2):
    g.execute('cities[1].ds[1].workers=...;fire(\'CityWorkerChanged\',0,1)',workers)
    u.execute('Events.CityWorkerChanged.Fire(0,1);publish();assert(packets[sends].CityID==1 and packets[sends].WorkerOnly and not packets[sends].FactsChanged)')
-   g.execute("drainworker();assert(cc('BUILDING_LIBRARY')==... and cc('BUILDING_LIBRARY',cities[2])==3);assert(not chair.errors[0][2]and not shared.ResearchApply.errors[0][2])",workers)
+   # B557 D0072: Guidance has no worker input; Apply still carries the worker relay.
+   g.execute("drainworker();assert(cc('BUILDING_LIBRARY')==1 and cc('BUILDING_LIBRARY',cities[2])==1);assert(not chair.errors[0][2]and not shared.ResearchApply.errors[0][2])",workers)
   g.execute("local n=reads;local w=writes;for i=1,1000 do drainworker()end;assert(reads==n and writes==w)")
  def test_real_unknown_worker_recovers_from_new_scoped_UI_cause_only(self):
-  g,u=composed();g.execute("cities[1].ds[1].workers=nil;fire('CityWorkerChanged',0,1);drainworker();assert(chair.errors[0][1]and cc('BUILDING_LIBRARY')==3);cities[1].ds[1].workers=1;local r,w=reads,writes;for i=1,1000 do drainworker()end;assert(reads==r and writes==w)")
-  u.execute('Events.CityWorkerChanged.Fire(0,1);publish()');g.execute("drainworker();assert(cc('BUILDING_LIBRARY')==1 and not chair.errors[0][1])")
+  # B557 D0072: the worker-sensitive writer is Applied Research; Guidance stays settled.
+  g,u=composed();g.execute("apply=shared.ResearchApply;cities[1].ds[1].workers=nil;fire('CityWorkerChanged',0,1);drainworker();assert(apply.errors[0][1]and not chair.errors[0][1] and cc('BUILDING_LIBRARY')==1);cities[1].ds[1].workers=1;local r,w=reads,writes;for i=1,1000 do drainworker()end;assert(reads==r and writes==w)")
+  u.execute('Events.CityWorkerChanged.Fire(0,1);publish()');g.execute("drainworker();assert(cc('BUILDING_LIBRARY')==1 and not apply.errors[0][1] and not chair.errors[0][1])")
 
 
 class Scope(unittest.TestCase):

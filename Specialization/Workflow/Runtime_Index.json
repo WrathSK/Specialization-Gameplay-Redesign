@@ -328,6 +328,11 @@
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
+    "Mod/Data/ResearchExchange.sql": {
+      "sha256": "772c033be90ac827f3a02a027947dd6cc06105d0ff8e918d58e60ae758d74a47",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+    },
     "Mod/Data/Lv3Effects.sql": {
       "sha256": "5a19a7008b0b21d5f7b81471f1c0c08e7925ada55fe36983f7c92302802e59f3",
       "review_source": "Specialization/Architecture/v2/P0_L1_Aesthetic.md",
@@ -536,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "397ee0a0e89c5bdbccdf1137bf7e020fb90274a4e05676387c5ebf41b30b19bf",
+      "sha256": "045b870a1e813bd35112c11437aa5bc7d67b64250d592347f007d42776702f17",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -604,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "50992a6c45afdb1de7b157ebc058f503dcc7c145b4bd1086facdfae80653116e",
+      "sha256": "334843bbab38f35b6ee3c85619e052694c55f5c892c925c4e5be3f5424b2c1e5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "56e0a7622bdf189382e6eeb42a62391a1f6d5791fec71f45a11b67a722869677",
@@ -624,14 +629,14 @@
       "provenance": "S1133 B533. Admit three approved HD Harbor definitions as ordinary and depth eligible."
     },
     "Mod/PerformanceCounters.lua": {
-      "sha256": "af296b19cb3f9c866d9131bfb331f22a04b32ce65935b285955806c096241860",
+      "sha256": "a7f105d949c1beefb025cbf96dc0ca712b3705b113698c5bb14a4c0dc963ae62",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1134 B534. Remove unused boost label."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "f5d68ac8d2df5ae0c50d1eed9e14fca3f20057574646b464357941dfca924e05",
+      "sha256": "a6f0af66e11ddd5efc7b27b127f4f3c3562d9a760e37abb420e2a803ab7a2993",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -649,15 +654,20 @@
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "2d9bdb2806427c1c076ac5ca73531c828f0b727c65806872bd351184d17089d1",
+      "sha256": "a7a0a28551d049f9c96b81de96b7a2103739caeab83b526eb00b2496880077ce",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0921 B427.454 verifies independent Research Apply and Chair takeover and unchanged scoped write order."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/ResearchChairModel.lua": {
-      "sha256": "be4ca9495a29cd9dd7048972597ddaff11034580761e5132225d22c1ec43020f",
+      "sha256": "6eed6c8090d9836166c44250e585f45dda3368bcb0edd8380c716eaef5012485",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B086 P0-D3 owner-local ordinary Campus building Science; other effects preserved",
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
+    },
+    "Mod/ResearchExchange.lua": {
+      "sha256": "83f39e30db4f3a6dd0df43f308137a41661d79337759c667cd816b3f853ca914",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "8a4dea30198825fd205a1462464425bc6b7744808e39b502d28c69b534809f33",
@@ -676,14 +686,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B373_Refactor_S9e2.md"
     },
     "Mod/ResearchInfrastructure.lua": {
-      "sha256": "cffa8595cb7ca7247031ffbfeee46b1c30eb4d960cfcc0d3e79053610f45afee",
+      "sha256": "f45cc038c96f9589177ad295a3055018e5452316583872e73d93e4e194faf6be",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0919 B425.452 verifies basic specialist support ordered receipts, confirmed anchor changes and independent wakes."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/ResearchInfrastructureShadow.lua": {
-      "sha256": "a2520ff72fab9f2ebfee92b1ca0fecd281ae9ea7647d162eecb35dc0656c6ed6",
+      "sha256": "868635ee04efe5b6b202eaf75026901e79eb563a2224d0593b60f9bd4a49cc80",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B416.443 / S0910 effective loaded building Tier and D, both fixed profiles and selected consumers verified locally."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/ResearchManuscriptDiagnostics.lua": {
       "sha256": "d470090627bc9ad52e2ebea39946a95b29ac9968a1ecbe3baf27b925b8e4525a",
@@ -763,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "39ef05badb91f581d67097173880b96e80e2c72082bf866c1b92399cc595ea0a",
+      "sha256": "618224439d868a43379a8d085c9f3ba372afdd40c50a6d009db25bcbcbfc99f0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -824,9 +834,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/Text/Restructuring.sql": {
-      "sha256": "acb5638d7cd07677dab5cded899bb6baf4bda50bb39d68a454e42234bedb7a6b",
+      "sha256": "25612b42aa92d510ba26fdc5e604da9126b000bf35204a31b265ac9c12ecdd94",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1066/B505.532 Terra project and unit names, formation descriptions and restructuring tooltips checked against current owners."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Text/TestAmerica.sql": {
       "sha256": "6330038d5d0f04879a89bca428a142fca3c13ab5b263f00f8522c5829a6dc1cf",
@@ -834,9 +844,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "17cc1630dbf5111f373251a1a2c009fecd9237f3836e1f464a300f78740b58a5",
+      "sha256": "b11cf92567ca216d43b08c87ed0dbd57fba53c58926013584336cf5fe8d8f73a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1252,14 +1262,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "2af78561f6ba4c1fd712f4f3d70b3e2297865b0bb735f94f4b80a6951360d4d1",
+      "sha256": "92fe695a23530008e976200f221299250eb349cb0c4ad6ffa4485fb6c606ca75",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B552 diagnostic display path retired or build identity; S1170."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "b180107b919d0bf2ba1ab4e837e259c0cc8940bdc3fccff4e0a8fef70286eb8c",
+      "sha256": "24d2e8de56311efe97a1f4651f83e875fb92615280219aa2ffbcc11c33f344ad",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B552 diagnostic display path retired or build identity; S1170."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",
@@ -1387,9 +1397,9 @@
       "provenance": "S1028 B482 capacity-driven proof notification registration after the ordered fact drain."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "60ed7a9385cfb87718f676ed9e8672f99f3f9571aebeb4fddf75b14a8876e4f4",
+      "sha256": "0d7f09d6ff358d9dd3360c0802ea1b26a5c3cbeec299cb8ba2009a66b7058410",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B548 contract audit batch 3 (internal asserts) or build identity; S1161."
+      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "141fc7440db95bc7aff69e5048c736f5c53db499fe92d7eb1b19018731a03008",
@@ -1664,5 +1674,5 @@
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
   "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "37ceeca352ff92cc947c65b613af38a2f3b05788b56c8c9ef51c9dd988922b15"
+  "tested_source_snapshot_sha256": "3237727c503f567b35735ed9ff05fc6243f4ddca12f291d83a28617c2de21dad"
 }

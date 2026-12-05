@@ -12,7 +12,7 @@ def bindings():
     for _,name in ipairs({'Commerce','CapitalInvestment','DevelopmentInvestment','ResearchTraditionEffects'})do
      shared[name]={AcceptFact=outside}
     end
-    for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair',
+    for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair','ResearchExchange',
      'CultureAesthetic','CultureMeaning','CultureInspiration','CultureInsightsTourism','ResearchCross','StandardizationEffects','CultureNetwork'})do
      shared[name]={AcceptFact=function()return true end}
     end

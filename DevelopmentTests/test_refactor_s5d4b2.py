@@ -67,7 +67,8 @@ class ActualWorkers(unittest.TestCase):
     def test_actual_Chair_worker_scope_sibling_untouched(self):
         l=research()
         with legacy_source_observation():fact_publication_profile(l,False)
-        l.execute("cities[2].GetBuildings=function()error('UNRELATED_WORKER_CITY_READ')end;cities[1].ds[1].workers=1;fire('CityWorkerChanged',0,1);shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete');assert(cc('BUILDING_LIBRARY')==1 and cc('BUILDING_LIBRARY',cities[2])==3);cities[1].ds[1].workers=2;fire('CityWorkerChanged',0,1);shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete');assert(cc('BUILDING_LIBRARY')==2 and turn==1)")
+        # B557 D0072: Guidance has no worker input; worker changes leave both cities' carriers as they were.
+        l.execute("cities[2].GetBuildings=function()error('UNRELATED_WORKER_CITY_READ')end;local w=writes;cities[1].ds[1].workers=1;fire('CityWorkerChanged',0,1);shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete');assert(cc('BUILDING_LIBRARY')==1 and cc('BUILDING_UNIVERSITY')==2 and cc('BUILDING_UNIVERSITY',cities[2])==2);cities[1].ds[1].workers=2;fire('CityWorkerChanged',0,1);shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete');assert(cc('BUILDING_UNIVERSITY')==2 and turn==1)")
     def test_unknown_Gameplay_read_waits_later_UI_real_cause_not_time(self):
         l=active_investment()
         load_request(l)

@@ -105,6 +105,26 @@ function SPCNetworkBridge.Start(P,shared)
   for _,r in ipairs(rows)do if r.dp==pid and hubs[r.oc]then receive(r.dc,hubs[r.oc])end end
   return targets
  end
+ -- D0072: RESEARCH receivers whose reception depends on an unconfirmed role.
+ -- Mirrors pendingRoles for one kind without changing the Culture/Industry projection.
+ local function pendingResearch(pid,rows,input,sources,centers)
+  local roles=input.unconfirmedRoles
+  if not roles or not next(roles)then return end
+  local function research(kind)return kind=='RESEARCH' or kind=='UNKNOWN' end
+  local hubs={}
+  if input.capital and research(roles[input.capital])then hubs[input.capital]=true end
+  for _,r in ipairs(rows)do
+   if r.dp==pid then
+    local role=roles[r.dc];local maybeHub=role=='UNKNOWN' or role=='COMMERCE'
+    if (centers[r.dc] or maybeHub) and research(roles[r.oc])then hubs[r.dc]=true end
+    if maybeHub and r.dc~=input.capital and sources[r.oc]=='RESEARCH' then hubs[r.dc]=true end
+   end
+  end
+  if not next(hubs)then return end
+  local targets={};for id in pairs(hubs)do targets[id]=true end
+  for _,r in ipairs(rows)do if r.dp==pid and hubs[r.oc]then targets[r.dc]=true end end
+  return targets
+ end
  local function buildView(pid,rows,input)
   P.Count('derive_requested');P.Count('derived_cache_miss')
   local sources,centers,recipients=derive(pid,rows,input)
@@ -141,7 +161,7 @@ function SPCNetworkBridge.Start(P,shared)
   for cid,set in pairs(recipients.CULTURE or {})do if not cultureIndex.Replace(pid,cid,set)then break end end
   return {sources=sources,centers=centers,recipients=recipients,connected=connected,national=national,
    directDomestic=directDomestic,directOutgoing=directOutgoing,references=references,cultureIndex=cultureIndex,
-   rolesPending=pendingRoles(pid,rows,input,sources,centers)}
+   rolesPending=pendingRoles(pid,rows,input,sources,centers),researchPending=pendingResearch(pid,rows,input,sources,centers)}
  end
  local function bucket(pid)
   if not d.players[pid] then d.players[pid]={seq=-1,revision=0,inputRevision=0,derivedRevision=0,validity='UNKNOWN',availability='UNAVAILABLE'} end
@@ -704,6 +724,15 @@ function SPCNetworkBridge.Start(P,shared)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
   local v=currentView(pid,true)
   return {input=d.Input(pid),recipients=copy(v.recipients.INDUSTRY or {}),rolesPending=copy(v.rolesPending and v.rolesPending.INDUSTRY)}
+ end
+ -- D0072 Research Network: one copied RESEARCH recipient projection plus each
+ -- research source's accepted ACTIVE level, read once per consumer audit.
+ function d.CurrentResearchBatch(pid)
+  assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
+  local v=currentView(pid,true);local levels={}
+  for id,f in pairs(d.players[pid].input.cities)do if f.specialization=='RESEARCH' then levels[id]=f.active end end
+  return {input=d.Input(pid),recipients=copy(v.recipients.RESEARCH or {}),levels=levels,
+   rolesPending=copy(v.researchPending)}
  end
  function d.CurrentCultureBatch(pid,selection)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')

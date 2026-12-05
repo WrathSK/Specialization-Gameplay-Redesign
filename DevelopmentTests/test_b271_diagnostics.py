@@ -126,7 +126,7 @@ class RealInputPillage(unittest.TestCase):
     assert(SPCCultureAestheticModel.Plan(f,w,view).total==(intact and 2 or 0))
     assert(SPCCultureMeaningModel.Plan(f,w,view).total.SCIENCE==(intact and 2 or 0))
     f.identity='RESEARCH'
-    assert(SPCResearchChairModel.Plan(f,view,3,{LIBRARY=true}).total==(intact and 3 or 0))
+    assert(SPCResearchChairModel.Plan(3,view,{LIBRARY=true}).total==(intact and 2 or 0)) -- B557 D0072: +Tier when Tier<=L
    end
   """)
 class CarrierSQL(unittest.TestCase):

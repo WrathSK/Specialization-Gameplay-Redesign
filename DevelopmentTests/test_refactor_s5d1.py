@@ -68,9 +68,10 @@ class Writers(unittest.TestCase):
         """)
         measure('S5d1_two_actual_writers_known_city',{'writers':2,'city_visits':2,'unrelated_city_visits':0})
     def test_actual_chair_unknown_holds_and_real_new_cause_recovers(self):
-        l=research();l.execute("local old=cc('BUILDING_LIBRARY');c.active=nil;chair.Audit({player=0,city=1});assert(cc('BUILDING_LIBRARY')==old and chair.errors[0][1]);local n=reads;for i=1,1000 do fire('GameCoreEventPublishComplete')end;assert(reads==n);c.active=4;c.ds[1].workers=2;chair.Audit({player=0,city=1});assert(cc('BUILDING_LIBRARY')==2 and not chair.errors[0][1])")
+        # B557 D0072: Guidance follows the network source level (Tier<=L), not workers.
+        l=research();l.execute("local old=cc('BUILDING_UNIVERSITY');assert(old==2);c.active=nil;chair.Audit({player=0,city=1});assert(cc('BUILDING_UNIVERSITY')==old and chair.errors[0][1]);local n=reads;for i=1,1000 do fire('GameCoreEventPublishComplete')end;assert(reads==n);c.active=1;chair.Audit({player=0,city=1});assert(cc('BUILDING_UNIVERSITY')==0 and cc('BUILDING_LIBRARY')==1 and not chair.errors[0][1])")
     def test_actual_chair_busy_second_city_retained_until_publish(self):
-        l=research();l.execute("local get=cities[1].GetBuildings;local once=true;cities[1].GetBuildings=function()if once then once=false;cities[2].ds[1].workers=1;chair.Audit({player=0,city=2})end;return get()end;chair.Audit({player=0,city=1});assert(cc('BUILDING_LIBRARY',cities[2])==3);fire('GameCoreEventPublishComplete');assert(cc('BUILDING_LIBRARY',cities[2])==1 and not chair.busy)")
+        l=research();l.execute("local get=cities[1].GetBuildings;local once=true;cities[1].GetBuildings=function()if once then once=false;cities[2].active=1;chair.Audit({player=0,city=2})end;return get()end;chair.Audit({player=0,city=1});assert(cc('BUILDING_UNIVERSITY',cities[2])==2);fire('GameCoreEventPublishComplete');assert(cc('BUILDING_UNIVERSITY',cities[2])==0 and not chair.busy)")
     def test_actual_cross_scoped_plan_and_error_are_not_globally_replaced(self):
         l=cross();l.execute("local sibling={state='KEEP'};d.plans[0][2]=sibling;d.errors[0][2]='KEEP';d.Audit({player=0,city=1});assert(d.plans[0][2]==sibling and d.errors[0][2]=='KEEP');factUnknown=true;local w=writes;d.Audit({player=0,city=1});assert(writes==w and d.errors[0][1] and d.plans[0][2]==sibling);factUnknown=false;d.Audit({player=0,city=1});assert(not d.errors[0][1] and d.plans[0][1] and d.plans[0][2]==sibling)")
     def test_actual_cross_busy_cause_is_processed_once(self):

@@ -23,6 +23,17 @@ def baseline_source(module):
         # Accepted D0069 business delta (Applied Research K .5 -> 1); the read path stays frozen.
         assert text.count('.5*n') == 2, 'frozen Applied Research K changed'
         text = text.replace('.5*n', '1.0*n')
+    if module == 'ResearchInfrastructureShadow':
+        # Accepted D0069 business delta: (4+D) per working specialist.
+        assert text.count('p.science=p.d*p.workers') == 1, 'frozen Infrastructure shadow changed'
+        text = text.replace('p.science=p.d*p.workers', 'p.science=(4+p.d)*p.workers')
+    if module == 'ResearchInfrastructure':
+        assert text.count('local amount=p.workers>0 and p.d or 0') == 1, 'frozen Infrastructure writer changed'
+        text = text.replace('local amount=p.workers>0 and p.d or 0', 'local amount=p.workers>0 and 4+p.d or 0')
+    if module in ('ResearchChair', 'ResearchChairModel'):
+        # D0072 replaced the Chair wholesale (Research Guidance); no frozen business
+        # value survives, so the current owner stands in on both sides.
+        text = (R / 'Mod' / (module + '.lua')).read_text()
     return text
 
 
@@ -94,7 +105,7 @@ function modelPlans(view)
  local result={}
  local calls={
   Apply=function()return SPCResearchApplyModel.Plan(f,view,first.workers)end,
-  Chair=function()return SPCResearchChairModel.Plan(f,view,first.workers,targets)end,
+  Chair=function()return SPCResearchChairModel.Plan(f.active,view,targets)end, -- B557 D0072: own ACTIVE as self-source L
   Infrastructure=function()return SPCResearchInfrastructureShadow.Plan(SPCResearchInfrastructureShadow.WithWorkers(f,view),view)end,
   Aesthetic=function()return SPCCultureAestheticModel.Plan(culture,works,view,false)end,
   Meaning=function()return SPCCultureMeaningModel.Plan(culture,works,view)end}
@@ -438,20 +449,21 @@ local detail=sample(true);assert(detail.value.excluded[1].type=='BUILDING_WONDER
             trace = []
             for index, delta in enumerate(transitions):
                 with self.subTest(old=old, transition=index):
-                    lua.execute(delta + ';shared.ResearchApply.Audit();shared.ResearchChair.Audit();shared.ResearchInfrastructure.Audit()')
+                    # B557: D0072 replaced the Chair (Research Guidance), which reads the
+                    # current DistrictCompleteness.ReadFacts; it leaves this frozen differential.
+                    lua.execute(delta + ';shared.ResearchApply.Audit();shared.ResearchInfrastructure.Audit()')
                     trace.append(lua.eval('carrierSnapshot()'))
             lua.execute(r'''
-assert(not shared.ResearchApply.definitionError and not shared.ResearchChair.definitionError)
+assert(not shared.ResearchApply.definitionError)
 local before=writes;local cap=counters.dc_capture
 local a=shared.ResearchApply.Describe(0,c,true)
-local b=shared.ResearchChair.Describe(0,c,true)
 local v=shared.ResearchInfrastructure.Describe(0,c,true)
-assert(a:find('Tier')and b:find('Tier')and v:find('Tier'))
+assert(a:find('Tier')and v:find('Tier'))
 assert(writes==before and counters.dc_capture==cap)
 ''')
             outputs.append(trace)
         self.assertEqual(outputs[0], outputs[1])
-        print('D_ACTUAL_WRITERS Apply/Chair/Infrastructure eight transitions: carrier sets and cumulative writes MATCH; detailed reports remain full and read-only')
+        print('D_ACTUAL_WRITERS Apply/Infrastructure eight transitions: carrier sets and cumulative writes MATCH; detailed reports remain full and read-only')
 
     def test_actual_apply_missing_tier_guard_uses_correct_normal_reader(self):
         for old in (True, False):

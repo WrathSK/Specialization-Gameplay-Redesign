@@ -106,6 +106,7 @@ class Startup(unittest.TestCase):
   self.assertEqual(start_order(retired_source('Gameplay.lua',B533)),expected)
   expected.remove('SPCNetworkBoost')
   expected.insert(expected.index('SPCEngineeringStudyProjects')+1,'SPCResearchManuscriptProjects') # B554 approved 研究手稿 owner
+  expected.insert(expected.index('SPCResearchChair')+1,'SPCResearchExchange') # B557 approved 学术协作 owner (D0072)
   self.assertEqual(start_order(current),expected)
   self.assertIn("composition.Run('PlayerActionReplies',{'UnitActions'},{'PlayerActionReplies'}",current)
   c=startup();c.load('Gameplay');c.execute("assert(ExposedMembers.SPC_P0.StartStatus.PlayerActionReplies.state=='OK')")
