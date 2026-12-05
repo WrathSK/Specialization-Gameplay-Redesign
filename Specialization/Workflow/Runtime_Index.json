@@ -383,9 +383,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_C_Research_Infrastructure.md"
     },
     "Mod/Data/ResearchManuscript.sql": {
-      "sha256": "97ee5d87a48f380ffb8f46a09b27880f778a757a9a70db4b8ff1c15d472138af",
+      "sha256": "015ea55e16fb6b73478c19645b287f8db60fdbea5da4ade73af3cecfa5d92b92",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/Data/ResearchSupport.sql": {
       "sha256": "fa06b82c35d28e4dc805cca7c6d84795fd4fadefb3bbdfe113524b95ecdce376",
@@ -629,9 +629,9 @@
       "provenance": "S1134 B534. Remove unused boost label."
     },
     "Mod/Probe.lua": {
-      "sha256": "02f299bb08688044e8a5dc000ba3ad2d50ec4fe4aa81e2d2c23bae1384ac4fd4",
+      "sha256": "c2bd8712c136c560ba3d0ec4b65535b11273673fed03399ff580bbf5137074db",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -691,14 +691,14 @@
       "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/ResearchManuscriptModel.lua": {
-      "sha256": "d1aa45862892a74510f02a0aa6fac6e512c4321a4ea059c9464e7a1ba5d44d13",
+      "sha256": "12575ffafb97388d841d03d41005678dfc748906a2bd046cba3126bbd8e4e9db",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "95198d0d92f1f5ef604caf7cdd01c8862eda6e8c70737b21339e411cac0c7eff",
+      "sha256": "d939de73236be545f931dc8326c2810295e8faa0820b603bd388276802ed845b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -763,9 +763,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "523f6dbb7d37d0dffaafe2cd2e36c3ee958888e160ad38ebc16dc7b0ea9c34d3",
+      "sha256": "f33b0967d39744b7201b4a857c5466eb4c0e29bcea9b90edc82810653f17fa66",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -819,9 +819,9 @@
       "provenance": "S1067/B506.533 Terra tooltip wording with explicit active, potential and pre-rounding context."
     },
     "Mod/Text/ResearchManuscript.sql": {
-      "sha256": "bfe6b22936b750b0d56882e457ef503b79c552a7328868463579d026468b6f13",
+      "sha256": "d311c675bb082d8aed7b07e2e7760034c2cb1a8b0a23897e13288bf553ec9b29",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/Text/Restructuring.sql": {
       "sha256": "acb5638d7cd07677dab5cded899bb6baf4bda50bb39d68a454e42234bedb7a6b",
@@ -1664,5 +1664,5 @@
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
   "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "d188a201550a885e3d651b1868c1f5aaca54ef5b36e1529fff1c501657cfd2cd"
+  "tested_source_snapshot_sha256": "24397d51c1c494396b7501fea487fffe7532a3c2b3d8f3de2ec361ec8a371946"
 }

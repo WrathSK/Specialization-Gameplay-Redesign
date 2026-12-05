@@ -265,10 +265,84 @@ function SPCResearchManuscriptProjects.Start(P,shared)
    trace('RESEARCH_MANUSCRIPT_EARN_FAILED',{owner=owner,eventUnit=unitID,reason=code(err)})end
   d.Flush()
  end
+ -- D0068 洞见突破. Each completed tech A checks its direct successors B: other
+ -- prerequisites done, Eureka triggered, B incomplete and researchable. One B (random
+ -- when several) is completed and the earliest Prepared city is spent, spend first.
+ -- One completion gives at most one breakthrough; B's own completion is a new A.
+ local NOTICE='NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH'
+ local successors,prereqs={},{}
+ do
+  local rows=P.Field(GameInfo,'TechnologyPrereqs')
+  if rows then for row in rows()do
+   local b,a=P.Info('Technologies',row.Technology),P.Info('Technologies',row.PrereqTech)
+   if a and b then
+    successors[a.Index]=successors[a.Index] or {};table.insert(successors[a.Index],b.Index)
+    prereqs[b.Index]=prereqs[b.Index] or {};table.insert(prereqs[b.Index],a.Index)
+   end
+  end end
+ end
+ local seen,granting,work,draining={},{},{},false
+ local function candidates(pid,techs,a)
+  local out={}
+  for _,b in ipairs(successors[a] or {})do
+   local ok=not granting[key(pid,b)] and not techs:HasTech(b) and techs:HasBoostBeenTriggered(b) and techs:CanResearch(b)
+   if ok then for _,x in ipairs(prereqs[b])do if not techs:HasTech(x)then ok=false;break end end end
+   if ok then table.insert(out,b)end
+  end
+  table.sort(out);return out
+ end
+ -- Earliest Prepared city still qualified. Confirmed loss cancels; unknown keeps it.
+ local function earliest(pid)
+  local best
+  for _,c in Players[pid]:GetCities():Members()do if store.Owns(c)then
+   local s=store.ManuscriptState(pid,c);local p=s.value and s.value.prepared
+   if p then
+    local ok,_,known,eligible=pcall(read,pid,c,s)
+    if ok and known and not eligible then cancel(pid,c,s,'RMS_QUALIFICATION_LOST')
+    elseif not best or p.seq<best.seq then best={city=c,state=s,seq=p.seq}end
+   end
+  end end
+  return best
+ end
+ local function notify(pid,c,b)
+  local row=P.Info('Technologies',b)
+  local data={};data[ParameterTypes.MESSAGE]=Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_MESSAGE')
+  data[ParameterTypes.SUMMARY]=Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_SUMMARY',Locale.Lookup(c:GetName()),Locale.Lookup(row.Name))
+  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),data)
+ end
+ local function breakthrough(pid,a)
+  local techs=Players[pid]:GetTechs();local list=candidates(pid,techs,a)
+  if #list==0 then trace('RESEARCH_BREAKTHROUGH_CHECK',{owner=pid,eventIndex=a,count=0,reason='RMS_NO_CANDIDATE'});return end
+  local best=earliest(pid)
+  if not best then trace('RESEARCH_BREAKTHROUGH_CHECK',{owner=pid,eventIndex=a,count=#list,reason='RMS_NOT_PREPARED'});return end
+  local b=list[#list>1 and Game.GetRandNum(#list,'SPC Insight Breakthrough')+1 or 1]
+  local c=best.city
+  write(pid,c,best.state,M.Consume(best.state.value));granting[key(pid,b)]=true;markPlayer(pid)
+  techs:SetResearchProgress(b,techs:GetResearchCost(b))
+  local done=techs:HasTech(b)
+  local sent,err=pcall(notify,pid,c,b)
+  trace('RESEARCH_BREAKTHROUGH',{owner=pid,city=c:GetID(),eventIndex=a,expectedNumber=b,count=#list,wanted=best.seq,completed=done,
+   writeStatus=sent and 'NOTIFIED' or 'NOTIFY_FAILED',reason=not sent and code(err) or nil})
+  if not sent then SPCSafeCallbacks.Record(shared,'ResearchManuscript:notification',err)end
+ end
+ local function researched(pid,tech,canceled)
+  if canceled==true or type(tech)~='number' or not P.IsTestPlayer(pid) or not initialize()then return end
+  local k=key(pid,tech);granting[k]=nil
+  if seen[k]then trace('RESEARCH_BREAKTHROUGH_DUPLICATE',{owner=pid,eventIndex=tech});return end
+  seen[k]=true;table.insert(work,{pid,tech})
+  if draining then return end -- a breakthrough completed synchronously: queued, not nested
+  draining=true
+  while #work>0 do
+   local w=table.remove(work,1);local ok,e=pcall(breakthrough,w[1],w[2])
+   if not ok then SPCSafeCallbacks.Record(shared,'ResearchManuscript:breakthrough',e)
+    trace('RESEARCH_BREAKTHROUGH_FAILED',{owner=w[1],eventIndex=w[2],reason=code(e),errorCode=tostring(e):sub(1,160)})end
+  end
+  draining=false;d.Flush()
+ end
  -- Presentation only: manuscript total and current reservations, or nil if unknown.
  function d.Summary(pid)if P.IsTestPlayer(pid)then memo[pid]=nil;return availability(pid)end end
  local function hook(n,f)local e=P.Field(Events,n);if e and e.Add then e.Add(f)end end
- hook('UnitGreatPersonActivated',activated)
+ hook('UnitGreatPersonActivated',activated);hook('ResearchCompleted',researched)
  hook('CityProjectCompleted',completion);hook('CityProductionChanged',production);hook('CityProductionQueueChanged',production)
  hook('GameCoreEventPublishComplete',d.Flush)
  hook('PlayerTurnDeactivated',function(pid)

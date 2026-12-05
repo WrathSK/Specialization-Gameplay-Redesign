@@ -51,6 +51,11 @@ function M.Complete(v,id,turn,seq)
  assert(p.id==id and (p.stage=='ACTIVE' or p.stage=='CALLING') and p.ended and turn==p.start+1,'RMS_FULL_TURN_UNCONFIRMED')
  v.prepared={id=id,seq=seq,turn=turn};v.last={id=id,reason='RMS_PREPARED'};v.pending=nil;M.Validate(v);return v
 end
+-- D0068 洞见突破 spends the Prepared state; the manuscript was already spent.
+function M.Consume(v)
+ v=copy(v);local s=assert(v and v.prepared,'RMS_NOT_PREPARED')
+ v.last={id=s.id,reason='RMS_BREAKTHROUGH'};v.prepared=nil;M.Validate(v);return v
+end
 -- Player ledger: earned and spent manuscripts. The spent count after a spend is
 -- that city's Prepared order (FIFO).
 function M.NewLedger()return {version=1,earned=0,spent=0}end

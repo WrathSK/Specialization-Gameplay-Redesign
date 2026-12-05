@@ -18,6 +18,7 @@ function S.install()
   if t=='Projects' and (k==9101 or k=='PROJECT_SPC_RESEARCH_MANUSCRIPT')then return {Index=9101,Hash=9101,ProjectType='PROJECT_SPC_RESEARCH_MANUSCRIPT'}end
   if t=='Buildings' and k=='BUILDING_SPC_RESEARCH_MANUSCRIPT_ACCESS'then return {Index=9102,InternalOnly=1}end
   if t=='GreatPersonClasses' and k=='GREAT_PERSON_CLASS_SCIENTIST'then return {Index=7}end
+  if t=='Technologies' and S.techRows[k]then return S.techRows[k]end
   return currentInfo(t,k)
  end
  local setter=Game.SetProperty -- the fixture rejects unknown Game keys; keep the ledger in its saved props
@@ -32,6 +33,23 @@ function S.install()
   return f
  end
 end
+-- Tech graph: W(1)->Currency(2); W+Irrigation(4)->Calendar(3); W+Wheel(6)->Paper(5); Currency(2)->Banking(10).
+S.techRows={};S.notices={};S.rolls={}
+for i,n in pairs({[1]='W',[2]='CURRENCY',[3]='CALENDAR',[4]='IRRIGATION',[5]='PAPER',[6]='WHEEL',[10]='BANKING'})do
+ local row={Index=i,TechnologyType='TECH_'..n,Name='LOC_TECH_'..n};S.techRows[i]=row;S.techRows['TECH_'..n]=row
+end
+local prereqRows={{'CURRENCY','W'},{'CALENDAR','W'},{'CALENDAR','IRRIGATION'},{'PAPER','W'},{'PAPER','WHEEL'},{'BANKING','CURRENCY'}}
+GameInfo.TechnologyPrereqs=function()local i=0;return function()i=i+1;local r=prereqRows[i];return r and {Technology='TECH_'..r[1],PrereqTech='TECH_'..r[2]}end end
+local tech={has={},boost={},set={},sync=true};S.tech=tech
+Players[0].GetTechs=function()return {
+ HasTech=function(_,i)return tech.has[i]==true end,HasBoostBeenTriggered=function(_,i)return tech.boost[i]==true end,
+ CanResearch=function(_,i)return not tech.has[i]end,GetResearchCost=function(_,i)return 100 end,
+ SetResearchProgress=function(_,i,v)table.insert(tech.set,i);if v>=100 and tech.sync then tech.has[i]=true;Events.ResearchCompleted.Fire(0,i,false)end end}end
+Locale.Lookup=function(k,...)local a={...};if #a==0 then return k end;return k..'|'..table.concat(a,'|')end
+ParameterTypes={MESSAGE='M',SUMMARY='S'};DB={MakeHash=function(s)return 'H:'..s end}
+NotificationManager={SendNotification=function(pid,h,data)table.insert(S.notices,{pid=pid,hash=h,summary=data.S})end}
+Game.GetRandNum=function(n,label)table.insert(S.rolls,n);return S.roll or 0 end
+function S.complete(i)tech.has[i]=true;Events.ResearchCompleted.Fire(0,i,false);Events.GameCoreEventPublishComplete.Fire()end
 function S.queue(c)
  local q={city=c,target=nil,finishes=0};queues[c]=q
  c.GetBuildQueue=function()return q end
@@ -68,6 +86,7 @@ function S.cancel(c)
 end
 function S.endturn()Events.PlayerTurnDeactivated.Fire(0);T.turn(1);Events.GameCoreEventPublishComplete.Fire()end
 function S.prepared(c)local v=S.state(c);return v and v.prepared end
+function S.ready(...)local cs={...};S.gp(#cs);for _,c in ipairs(cs)do S.begin(c)end;S.endturn();for _,c in ipairs(cs)do assert(S.prepared(c))end end
 '''
 
 
@@ -160,6 +179,88 @@ local l=R.Earn(nil,1);l=R.Spend(l);assert(l.spent==1 and not pcall(R.Spend,l))
 ''')
 
 
+class Breakthrough(unittest.TestCase):
+    def check(self, body):
+        l = manuscript_runtime()
+        l.execute(body)
+
+    def test_single_candidate_completes_and_spends_prepared(self):
+        self.check('''
+local c=S.city(1);S.setup();S.ready(c);S.tech.boost[2]=true
+S.complete(1)
+assert(S.tech.has[2] and #S.tech.set==1 and S.tech.set[1]==2)
+assert(not S.prepared(c) and S.state(c).last.reason=='RMS_BREAKTHROUGH')
+assert(#S.notices==1 and S.notices[1].hash=='H:NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH' and S.notices[1].summary:find('LOC_TECH_CURRENCY',1,true))
+assert(S.view(c).prepared==false and S.ledger().spent==1)
+''')
+
+    def test_no_candidate_or_no_prepared_changes_nothing(self):
+        self.check('''
+local c=S.city(1);S.setup();S.ready(c)
+S.complete(1) -- no Eureka anywhere
+assert(S.prepared(c) and #S.tech.set==0 and #S.notices==0)
+S.tech.boost[3]=true;S.complete(4) -- Calendar via Irrigation, but its own Eureka is the only one; W done
+assert(S.tech.has[3] and not S.prepared(c))
+local d=S.city(2);S.tech.boost[5]=true;S.complete(6) -- nobody prepared now
+assert(not S.tech.has[5] and #S.tech.set==1)
+''')
+
+    def test_other_prerequisite_and_researchable_are_required(self):
+        self.check('''
+local c=S.city(1);S.setup();S.ready(c);S.tech.boost[3]=true;S.tech.boost[5]=true
+S.complete(1) -- Calendar needs Irrigation, Paper needs Wheel
+assert(S.prepared(c) and #S.tech.set==0)
+''')
+
+    def test_several_candidates_draw_one_in_index_order(self):
+        self.check('''
+local c=S.city(1);S.setup();S.ready(c);S.tech.has[4]=true;S.tech.has[6]=true
+S.tech.boost[2]=true;S.tech.boost[3]=true;S.tech.boost[5]=true;S.roll=1
+S.complete(1)
+assert(S.rolls[1]==3 and S.tech.set[1]==3 and #S.tech.set==1 and not S.tech.has[2] and not S.tech.has[5])
+''')
+
+    def test_fifo_and_chain_one_per_completion(self):
+        self.check('''
+local a=S.city(1);local b=S.city(2);S.setup();S.gp(2)
+S.begin(b);S.endturn();S.begin(a);S.endturn();assert(S.prepared(b).seq==1 and S.prepared(a).seq==2)
+S.tech.has[4]=true;S.tech.boost[2]=true;S.tech.boost[3]=true;S.tech.boost[10]=true
+S.complete(1)
+-- W gives one breakthrough (b, earliest); its completion is a new A and spends a on Banking.
+assert(not S.prepared(b) and not S.prepared(a) and #S.tech.set==2 and S.tech.has[10])
+assert(S.tech.set[1]==2 or S.tech.set[1]==3)
+''')
+
+    def test_duplicate_and_cancelled_events_are_ignored(self):
+        self.check('''
+local a=S.city(1);local b=S.city(2);S.setup();S.ready(a,b);S.tech.boost[2]=true;S.tech.boost[3]=true;S.tech.has[4]=true
+S.tech.sync=false;S.roll=1 -- Calendar(3) of {2,3}
+Events.ResearchCompleted.Fire(0,1,true);assert(#S.tech.set==0)
+S.complete(1);assert(#S.tech.set==1 and S.tech.set[1]==3)
+Events.ResearchCompleted.Fire(0,1,false);assert(#S.tech.set==1) -- duplicate A
+Events.ResearchCompleted.Fire(0,4,false) -- Irrigation also leads to Calendar, still pending natively: not chosen twice
+assert(#S.tech.set==1 and (S.prepared(a)~=nil)~=(S.prepared(b)~=nil))
+S.tech.has[3]=true;Events.ResearchCompleted.Fire(0,3,false) -- native completion clears the pending mark
+assert(#S.tech.set==1)
+''')
+
+    def test_confirmed_loss_is_skipped_and_cancelled(self):
+        self.check('''
+local a=S.city(1);local b=S.city(2);S.setup();S.gp(2)
+S.begin(a);S.endturn();S.begin(b);S.endturn()
+S.exit=a;S.tech.boost[2]=true
+Events.ResearchCompleted.Fire(0,(function()S.tech.has[1]=true;return 1 end)(),false)
+assert(S.state(a).last.reason=='RMS_QUALIFICATION_LOST' and not S.prepared(b) and S.state(b).last.reason=='RMS_BREAKTHROUGH')
+''')
+
+    def test_model_consume(self):
+        self.check('''
+local R=SPCResearchManuscriptModel;local ref={owner=0,cityID=1,x=1,y=1}
+local v=R.EndTurn(R.Begin(nil,'t',ref,5),5);v=R.Complete(v,v.pending.id,6,1)
+v=R.Consume(v);assert(not v.prepared and v.last.reason=='RMS_BREAKTHROUGH' and not pcall(R.Consume,v))
+''')
+
+
 class Isolation(unittest.TestCase):
     def test_diagnostics_are_an_optional_deletable_tap(self):
         src = (M / 'ResearchManuscriptProjects.lua').read_text()
@@ -175,6 +276,18 @@ class Isolation(unittest.TestCase):
 
     def test_manifest_text_and_display_slots(self):
         modinfo = (M / 'SpecializationP0.modinfo').read_text()
+        import sqlite3
+        db = sqlite3.connect(':memory:')
+        db.executescript('CREATE TABLE LocalizedText(Language,Tag,Text);CREATE TABLE Types(Type,Kind);'
+                         'CREATE TABLE Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing);'
+                         'CREATE TABLE Projects(ProjectType,Name,ShortName,Description,Cost,CostProgressionModel,PrereqDistrict,RequiredBuilding);'
+                         'CREATE TABLE Notifications(NotificationType,Message,Summary,SeverityType,ExpiresEndOfTurn);')
+        db.executescript((M / 'Text' / 'ResearchManuscript.sql').read_text())
+        db.executescript((M / 'Data' / 'ResearchManuscript.sql').read_text())
+        self.assertEqual(db.execute("SELECT count(*) FROM Notifications").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT count(*) FROM LocalizedText WHERE Tag LIKE 'LOC_SPC_NOTIFICATION_INSIGHT%'").fetchone()[0], 4)
+        data = (M / 'Data' / 'ResearchManuscript.sql').read_text()
+        self.assertIn("'NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH','KIND_NOTIFICATION'", data)
         for f in ('ResearchManuscriptModel.lua', 'ResearchManuscriptProjects.lua', 'ResearchManuscriptDiagnostics.lua',
                   'UI/ResearchManuscriptUI.lua', 'Data/ResearchManuscript.sql', 'Text/ResearchManuscript.sql'):
             self.assertGreaterEqual(modinfo.count('<File>%s</File>' % f), 2, f)

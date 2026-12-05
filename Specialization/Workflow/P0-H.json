@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1180",
-    "runtime": "B554.581 / modinfo581",
+    "status": "S1181",
+    "runtime": "B555.582 / modinfo582",
     "military": "D0037",
     "harbor": "D0037",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B554.581 / modinfo581 source adds Insight Breakthrough batch 1: Great Scientist manuscripts, the one-turn Research Manuscript project with reservation, and the Prepared state with its institution display. No breakthrough yet. Temporarily installed; stable main B528.555.",
+      "source": "B555.582 / modinfo582 source adds Insight Breakthrough batch 2: a completed technology completes one qualifying direct successor (random when several) and spends the earliest Prepared city, with a native notification. B554.581 remains installed.",
       "installed": "B554.581 / modinfo581 temporary, 310/310 MATCH at 3d04814cc65270d97983118ecf0dc40eef3c0d678a159f7b27ea39e339027c25. Receipt B554.581-58775bb-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
@@ -105,11 +105,11 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177",
+      "report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-automatic-breakthrough--s1181",
       "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0068--2026-12-01",
       "accepted_design": "D0068",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "USER_GAME_TEST_PASS (S1179 short smoke scope)",
+      "native_validation": "USER_GAME_TEST_REQUIRED",
       "deployment": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-installed--s1178"
     }
   }

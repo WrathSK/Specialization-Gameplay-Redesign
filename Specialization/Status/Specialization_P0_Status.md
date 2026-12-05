@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1180
-Implementation Build: develop B554.581 / modinfo581. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
+Status Revision: S1181
+Implementation Build: develop B555.582 / modinfo582. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0069
 Latest Accepted Design Revision: D0069
@@ -13,16 +13,29 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第二批（科技完成时自动突破与原生通知）已获批准，正在实施。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，运行包仍按旧规则，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Next action | 洞见突破第二批（[S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）待临时安装与实机短测（旧存档可用）。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 的住房逐座计算、学以致用K=1.0与科研四级合并已写入 Design，实施需 Owner 另行授权。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 2: automatic breakthrough — S1181
+
+Owner 2026-12-05 批准第二批计划及三个默认处理。B555.582 / modinfo582 实现[洞见突破](../Design/Research.md#洞见突破)的等待、自动完成、消耗顺序与通知（D0068，规则不变）。
+
+- **触发**：测试玩家的 `ResearchCompleted`（忽略已取消）对完成的科技 A 检查直接后续 B：A 为直接前置、其它前置已完成、尤里卡已触发、B 未完成且 `CanResearch`。前置表开局一次建自 `TechnologyPrereqs`。
+- **完成**：多项时按科技编号排序后 `Game.GetRandNum` 抽一项。先把最早（顺序号最小）的已准备城写为 `RMS_BREAKTHROUGH`，再 `SetResearchProgress(B, GetResearchCost(B))`。连续突破进队列逐个处理，不嵌套；一次完成最多一次突破。
+- **保护**：同一 A 的重复事件忽略；B 设满后尚未原生完成期间不会被再次选中；两者均为内存表，不存档。确认失格的已准备城作废并跳过，资格暂不明的照常有效。设进度出错时准备不退还，错误进 `SafeCallbacks` 与日志。
+- **通知**：本 Mod 自有 `NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH`（MID，回合末消失），摘要“{城市}的准备完成了{科技}”，城市与科技名本地化。
+- **日志**：沿用可删除的 `ResearchManuscriptDiagnostics` 轻接口，新增 `RESEARCH_BREAKTHROUGH_CHECK`、`RESEARCH_BREAKTHROUGH`（含 B 是否立即完成、通知结果）、`RESEARCH_BREAKTHROUGH_DUPLICATE`、`RESEARCH_BREAKTHROUGH_FAILED`。
+- **存档**：形状不变，仅新增原因值 `RMS_BREAKTHROUGH`；旧存档可用。
+
+本地证据（LOCAL_SIMULATION_PASS）：`test_research_manuscript` 18 项（新增 8 项：单候选、无候选／无准备、其它前置、随机择一、先准备先消耗与连锁、重复与已取消事件、确认失格跳过、模型消耗；去掉 B 待完成保护时对应测试失败）；CurrentGameplay 42/42，PASS_NO_NEW_ALARMS；496 个测试模块与 HEAD 对比无新增失败（只读引擎副本检查读工作区，提交后通过；`test_b244_capital_storage` 原有的随机错误数波动）。全套对比查出文本 SQL 少一个括号，已修正，并在本批测试里加入真实执行两份 SQL 的检查。实机待测（USER_GAME_TEST_REQUIRED）：设进度即完成的时机、事件次数、通知显示。
 
 ### Housing, Applied Research and Research IV design accepted — S1180
 
