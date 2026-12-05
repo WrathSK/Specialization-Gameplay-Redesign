@@ -25,19 +25,21 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+## Current accepted content — D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
 | 内容 | 当前正文 |
 |---|---|
 | 共同规则／容量／Tier／网络／恢复 | [Shared D0069](Shared_D0069.json) |
-| 科研 | [Research D0071](Research_D0071.json) |
+| 科研 | [Research D0072](Research_D0072.json) |
 | 文化 | [Culture D0071](Culture_D0071.json) |
-| 商业 | [Commerce D0071](Commerce_D0071.json) |
+| 商业 | [Commerce D0072](Commerce_D0072.json) |
 | 工业 | [Industry D0071](Industry_D0071.json) |
 
-军事、港口现行内容：[Military D0071](Military_D0071.json)、[Harbor D0071](Harbor_D0071.json)。
+军事、港口现行内容：[Military D0071](Military_D0071.json)、[Harbor D0072](Harbor_D0072.json)。
+
+D0072 把科研网络改为 `contracts.network_effect`（科研指导、学术协作），发展投资改为任意方向直接路线，港口四项能力加 `trade_route_direction_review` 标记。[接受记录](../Design_ChangeLog.md#accepted-d0072--2026-12-05)
 
 D0071 只把上述六份内容的 `shared_contract_ref` 统一指向 Shared D0069，军事与港口住房直接引用 `lv2_housing`，玩法不变；正文中引用旧 Shared 版本处是规则来源记录。[接受记录](../Design_ChangeLog.md#accepted-d0071--2026-12-05)
 

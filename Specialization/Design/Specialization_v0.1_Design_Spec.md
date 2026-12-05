@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0071
+Design Revision: D0072
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
 Acceptance Date: 2026-12-05
-Acceptance Evidence: 负责人批准把现行各专业内容的共同合同引用统一指向Shared D0069，军事、港口住房改为直接引用共同二级住房条目；玩法不变。
-Previous Accepted Revision: [D0070原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/102fb1892fdb97a220fbf55aede3cc29c7fbd43f/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0071
+Acceptance Evidence: 负责人以设计交接确定科研网络重设计（科研指导、学术协作，均为工作名），发展投资改为任意方向直接国内商路资格，记录商路方向三类用途原则，并给未实施的方向相关能力加复核标记。
+Previous Accepted Revision: [D0071原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/79f74664280aa2f7aaa17cb88736eb9bbb6a7932/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0072
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0072）** 科研网络由RES-006取代RES-005与NET-RC科研公式：科研指导（来源ACTIVE I起，接收城每座合格学院普通建筑Tier≤L时+Tier基础科技，L取最高有效来源ACTIVE，多来源不叠加）；学术协作（每个ACTIVE IV来源各自按其接收城学院D之和×0.5获得大科学家基础点数，不含本城、不分摊、不扣接收城）。发展投资签约改为来源与目标之间任意方向的直接国内商路；商业化原有任意方向规则与资本投资不变。新增NET-006商路方向三类用途原则；港口通商万邦、集货出洋、舶来采长、久航成业及外交任务商业代表团、海运贸易协定加 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，其玩法不变。本修订不授权实施。[接受记录](Design_ChangeLog.md#accepted-d0072--2026-12-05)
 
 **SCOPE-001（D0071）** 科研、工业、文化、商业、军事、港口现行内容的 `shared_contract_ref` 统一指向 [Shared D0069](Content/Shared_D0069.json)；军事行伍编制与港口船员编制住房直接引用其 `lv2_housing`，港口数值仍待平衡。宗教无独立内容，直接适用共同规则。玩法与D0070相同，本修订不授权实施。[接受记录](Design_ChangeLog.md#accepted-d0071--2026-12-05)
 
@@ -193,7 +195,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0071.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0072.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -207,7 +209,9 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **RES-LIFECYCLE-001 — ACCEPTED D0040** 学术传统合格年龄为城市历史，无原Owner分账；原起算／速度门槛保持。支持Owner且仍有科研身份时ACTIVE下降不暂停年龄；身份退出暂停保留；未支持Owner冻结且不补失城年龄。任何enabled Owner重新满足科研ACTIVE IV按同一保留账本利用；不推导其它科研长期记录。
 
-**RES-005** v0.1 隔离科研网络鼓舞。科研城市仍参加公共商路拓扑，本城能力照常工作；当前网络不发放额外市政鼓舞。NET-RC 的旧公式留作重设计参考（B234）。D0028仅将RES_L4_INFRA输入替换为Shared区域完善度及其10上限；主持仍逐普通建筑生效，遵守共享被掠夺资格，不反向增加完善度。D0026 content作为历史冻结保留。
+**RES-006（D0072）** 科研网络＝科研指导＋学术协作，完整合同见Research Content `contracts.network_effect`。科研指导：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑在Tier≤L时获得+Tier基础科技（L＝该城可用有效来源最高ACTIVE），逐座独立、不要求Tier唯一、多来源不叠加同一建筑。学术协作：每个ACTIVE IV来源按其现有网络接收城（不含本城、按城去重）的共同学院D之和，获得K×ΣD大科学家基础点数，K＝0.5，先求和后乘K；多来源各自完整计算、不分摊，接收城不扣点数；原生小数点数实施时调查，不另建小数账本。保持方向拓扑，接收不使城市成为来源或转发点，只读当前事实，不随机触发或增加尤里卡。两项名称为工作名。
+
+**RES-005（D0072已取代）** v0.1 隔离科研网络鼓舞。科研城市仍参加公共商路拓扑，本城能力照常工作；当前网络不发放额外市政鼓舞。NET-RC 的旧公式留作重设计参考（B234）。D0028仅将RES_L4_INFRA输入替换为Shared区域完善度及其10上限；主持仍逐普通建筑生效，遵守共享被掠夺资格，不反向增加完善度。D0026 content作为历史冻结保留。
 
 ## 6. Culture / Theater Square — CUL
 
@@ -283,7 +287,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **D0057: DESIGN_FROZEN；发展投资同阶合格候选取最低理论购买价并列明依据、不绑定报价建筑；最高S同级按最早建立对应机构等级优先，其它合同保留；外部来源身份过滤与Harbor→Food已接受，D0054逐领域Floor保留；在D0045基础上按2026-10-16用户交接修订商业化、资本投资资格、风险保护与发展投资，其余D0039–D0045合同保持；不等于实现／平衡验收／技术通过。**
 
-唯一机械合同：[Commerce D0071](Content/Commerce_D0071.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
+唯一机械合同：[Commerce D0072](Content/Commerce_D0072.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
 
 | Rule ID | 当前权威content |
 |---|---|
@@ -297,7 +301,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 资本投资仍一项两模式；可投领域为已实施专业领域但不含商业本身（v0.1：科研、文化、工业；未来专业实施后自动纳入），来源城不需该领域区域；D取max(1,D)，S取当前由商路连接形成的国内网络中该领域当前有效ACTIVE最高等级并取max(1,S)、无来源时S=1（D0050）。每次本金=确认瞬间剩余国库25%，标准速度10回合，r=(0.25+0.01DS)C（D0070；C为商业化时1.25，否则1）。稳健P(1+r)、风险成功P(1+3r)，失败P(0.5+0.005×有效信誉)；p_base=min(0.8,0.4+0.01DS)，C不改概率。失败保护同来源城跨域共享，只保存连续失败次数n，实际成功率P=0.8−(0.8−p_base)×0.75^n，换域或D／S变化保留n并按新p_base重算，成功或Commerce Identity消失清零；保护属于来源城及其主人，新主人不继承，原主人夺回时恢复（D0050）；确认时抽取/锁定/更新保护，到期只揭晓结算。UI显示总预期返还及扣本金后预期净收益，负净收益提示预期亏损但允许选择。每来源城每领域最多一笔未结算（D0050），不同来源城可各自持有同领域合同，不另设全国总数上限。D0040确认锁定具体S来源城与双方Owner关系；最高S相同选最早达到该等级，再稳定ID/key，存读档不随机换源。报价必须显示S城名／等级，保存P/D/S/C/r、mode/probability/outcome、maturity及settlement。
 
-发展投资（D0050重构）：签约仍要求ACTIVE IV来源→目标直接国内出发路线，之后断路不改投资；目标城须有所选类型合格区域且其下一级建筑当前可建。费用=15%×合格下一阶候选中的**最低理论金币购买价**（D0057：界面列明报价建筑和价格；不要求可用金币购买，不以生产力成本替代，不绑定报价建筑）；生效期间目标城该区域类型建筑+50%建造生产力，持续到完成该区域类型下一座合格建筑为止，无固定期限、无退款补偿；绑定目标城＋区域类型。每工作商业专家1名额，降容量不撤已生效投资；**每座目标城最多1份**，不分领域与来源。旧10回合、P_low／P_high／P_ref及按生产力报价退为历史。剧院广场（HD＋District Expansion）与社区建筑链为实施时检查。与标准化Production百分比加算。已签资本合同与生效中的发展投资不因Governor/ACTIVE/Identity、商路或专家容量等普通变化取消；发展目标Identity变而目标仍合法亦继续。D0040关键城市Owner变化异常终止：资本Commerce城或锁S城任一换主，不返本金／不maturity／不走风险失败或修改保护；发展Commerce城或目标任一换主，不退款、撤+50%、立刻释放slot，不转交新Owner。
+发展投资（D0050重构，D0072改路线方向）：签约要求ACTIVE IV来源与目标之间任意方向的直接国内商路，不需双向同时存在，间接网络连通不算；之后断路不改投资；目标城须有所选类型合格区域且其下一级建筑当前可建。费用=15%×合格下一阶候选中的**最低理论金币购买价**（D0057：界面列明报价建筑和价格；不要求可用金币购买，不以生产力成本替代，不绑定报价建筑）；生效期间目标城该区域类型建筑+50%建造生产力，持续到完成该区域类型下一座合格建筑为止，无固定期限、无退款补偿；绑定目标城＋区域类型。每工作商业专家1名额，降容量不撤已生效投资；**每座目标城最多1份**，不分领域与来源。旧10回合、P_low／P_high／P_ref及按生产力报价退为历史。剧院广场（HD＋District Expansion）与社区建筑链为实施时检查。与标准化Production百分比加算。已签资本合同与生效中的发展投资不因Governor/ACTIVE/Identity、商路或专家容量等普通变化取消；发展目标Identity变而目标仍合法亦继续。D0040关键城市Owner变化异常终止：资本Commerce城或锁S城任一换主，不返本金／不maturity／不走风险失败或修改保护；发展Commerce城或目标任一换主，不退款、撤+50%、立刻释放slot，不转交新Owner。
 
 首次Commerce IV长期机构开始信誉计龄，标准速度保有Commerce Identity每完整回合+1，cap40；ACTIVE下降不暂停年龄，但当前两项信誉效果需ACTIVE IV。商业化每点+0.5%，风险失败本金返还每点+0.5个百分点；不影响稳健、成功利润、成功率、保护公式、发展投资或重组。信誉为持续Commerce机构关系，Owner变化不清零／分账／重置，非支持者冻结使用。失去Commerce Identity立即清零，重新建立从0，不机械套Research暂停保留规则。
 
@@ -319,7 +323,11 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **NET-005 — 正常恢复、待确认保持与逐来源隔离（D0059）** 同一受支持构建的正常读档恢复等价的引擎事实、真实Mod历史与原生效果；Lua缓存／索引重建不构成业务变化。路线拓扑PENDING／UNKNOWN或必要事实／历史／拓扑尚未完整可消费时，不撤除、部分重算或改写已恢复的网络派生载体；标准化本城与网络共用物理载体整体保持。首个完整可靠可消费快照按现行公式幂等对账，旧输出不是当前网络事实或新不可逆交易资格。会话内拓扑已确认、单来源暂不可读时，仅保留引用仍有效的上次可靠贡献，其它可读来源使用新事实；逐来源区分confirmed／retained／unknown，无可靠见证不造贡献，不默认持久化派生来源。可靠负事实立即撤销相应严格资格并登记被动撤除责任；冷加载不可拆分整体且无可靠来源见证时，不猜拆减项，首个完整可消费快照执行撤除。接收城自身已确认身份／资格／Owner／reference／REALLOCATING退出仍按原有精确规则优先处理。事实恢复由相关事件、可用性／初始化完成交付触发，不增加轮询。超出正常初始化窗口仍不可恢复时，临时no-write、原输出标为未对账且显示严重错误、严格交易禁止；这不是永久旧全额支付、K-only或清空政策，真实新取舍交用户决定。资本／发展既有确认、余额、收据与已签合同存续规则不变。 完整解释见[Network](Network.md#未确认不等于失效)。
 
-### Research当前网络 / Culture旧网络历史 — NET-RC
+**NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的接入与分发保持方向规则；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
+
+### Research旧网络 / Culture旧网络历史 — NET-RC
+
+**D0072：** NET-RC对科研也已成为历史，科研网络见RES-006；下列条款只供审计。
 
 **D0028适用范围覆盖声明：** 下列 NET-RC 条款保留旧科研公式供重设计参考；v0.1 科研鼓舞已隔离。其中Culture/Eureka、k_C等描述只保留旧合同审计，不再是当前Culture规则。Culture以CUL-005为准，新网络按CUL-005合并完整考察文明集合；不得叠加旧Eureka奖励。科研的旧公式留存，当前运行范围见 RES-005。
 
@@ -387,7 +395,7 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 
 ### Harbor：完整双线 — HARB
 
-**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0071](Content/Harbor_D0071.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。
+**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0072](Content/Harbor_D0072.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。（D0072）通商万邦、集货出洋、舶来采长、久航成业标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，见Harbor Content各能力 `trade_route_direction_review`；玩法不变。
 
 100%海运商业＋100%海军同时成长；Lv1/II共用机构，Lv3/IV商业与海军同级并存，非二选一。Lv1保留基础支持；II船员编制；III港际联运、通商万邦、综合训练、远洋勤务；IV集货出洋、舶来采长、久航成业、舰阵传授、怒海真知、海略传承。名称成熟度见content；不按其它专业0/1/2/3排列强行删减。
 
@@ -458,7 +466,7 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 
 **DIP-MISSION-004 — City Center** Gain Sources继续服务后续外交行动，无须因和平任务而删除。Public Diplomacy主题为公开采访、媒体活动、外交访问与公共交流；主要奖励倾向Alliance Points，Diplomatic Favor为次要候选，状态PROVISIONAL REWARD。Influence倾向主要服务外交专业City-State/Suzerain线，不优先作为公共外交核心收益。Foment Unrest、Neutralize Governor暂不需要和平镜像。
 
-**DIP-MISSION-005 — Commercial Hub三任务** Business Delegation根据玩家与目标盟友真实存在的国际商路及其产出形成一次金币奖励，不扣盟友金币，商业联系越强任务价值越高，倍率TBD。Product Expo服务Corporation/Product文化胜利路线，仅根据己方Product Great Works即时产生旅游业绩，不移动或转让产品，倍率TBD。
+**DIP-MISSION-005 — Commercial Hub三任务** Business Delegation根据玩家与目标盟友真实存在的国际商路及其产出形成一次金币奖励，不扣盟友金币，商业联系越强任务价值越高，倍率TBD。Product Expo服务Corporation/Product文化胜利路线，仅根据己方Product Great Works即时产生旅游业绩，不移动或转让产品，倍率TBD。（D0072）商业代表团标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`：计入的国际商路是否含双方各自发出的路线、按哪一方路线产出计值未定。
 
 Import Fair从目标盟友拥有而玩家没有的Luxury Resource types中引进一种，不要求对方第二份、不扣对方库存。获得有时限的import/supply资格，不永久创造地图资源。必须防止无限刷同一Luxury；首选限制方向为同一(Player, Ally, Luxury Type)成功引进次数有限，甚至一局一次；duration、selection、repeat limit均TBD，次数方向未锁死。
 
@@ -476,7 +484,7 @@ Civilian Conversion为**THEME CANDIDATE ONLY**：保留`R = |Strategic Types_us 
 
 **DIP-MISSION-010 — Joint Space Research** 目标盟友已有Spaceport时开展极晚期catch-up/joint advanced research，方向为触发后期Eureka，优先Information/Future Era，可比普通学术交流更稳定。是否100%、精确时代范围和无合法Eureka时处理TBD，不直接增加Space Race Production，也不修改SPACE自动联网规则。
 
-**DIP-MISSION-011 — Maritime Trade Agreement** 一段时间强化玩家与目标盟友之间Trade Routes收益；区别于Business Delegation一次Gold，本任务是持续海贸收益。Duration、eligible routes、yield types、multiplier TBD，不提前决定具体数值。
+**DIP-MISSION-011 — Maritime Trade Agreement** 一段时间强化玩家与目标盟友之间Trade Routes收益；区别于Business Delegation一次Gold，本任务是持续海贸收益。Duration、eligible routes、yield types、multiplier TBD，不提前决定具体数值。（D0072）标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`：合格路线是否含盟友发往玩家的路线、强化收益归属未定。
 
 **DIP-MISSION-012 — Joint Military Exercise / PROVISIONAL公式方向** 根据双方Military Strength给玩家军队一次少量XP；先取`S = min(Player Military Strength, Ally Military Strength)`，再用sqrt(S)、log(S)等强边际递减函数。`XP = floor(k * sqrt(S))`仅概念示例，k与最终函数TBD；目标是两个强盟友能办更大军演，但不能按AI高军评线性转成全军几十/上百XP，奖励必须克制。具体受奖军队范围和其它未指明边界TBD。
 

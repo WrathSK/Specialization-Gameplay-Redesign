@@ -229,11 +229,11 @@ D0050起发展投资整体改为新机制，旧的参考建设产能报价已退
 
 ### 签约资格
 
-建立时仍须有**商业来源城→目标城**的当前有效直接国内商路，反向路线不够；来源须为商业ACTIVE IV，并支付金币。
+建立时须有商业来源城与目标城之间**任意方向**的当前有效直接国内商路：来源城→目标城或目标城→来源城都可以，不需要两条同时存在；仅通过网络间接连通不算（D0072）。来源须为商业ACTIVE IV，并支付金币。
 
 目标城必须拥有所选类型的合格区域，并且该区域**下一级建筑当前可以建造**（普通建造前提都已满足）；建筑不必正在建造，但不能为当前还不能建造的建筑提前投资。
 
-签约后原商路断开、到期或移除，不影响正在生效的投资；没有当前合格出发路线则不能签新。
+签约后原商路断开、到期或移除，不影响正在生效的投资；没有当前合格直接路线则不能签新。
 
 ### 价格
 
@@ -362,7 +362,7 @@ D按[Shared](Shared.md#区域基础设施深度)计算，普通建筑、Tier与�
 |---|---|---|
 | 共同网络 | 来源→中心接入，中心→接收城分发 | 当前资格重算，不重放旧集合 |
 | 商业化 | 本城，或与本城任意方向有效直接国内商路连接且持有对应专业身份的本国城市 | 路线不再提供候选资格，择其它合法最高X |
-| 发展投资 | 签约时ACTIVE IV商业来源→目标的直接国内出发商路 | 已确认合同不变；没有合格路线不能签新 |
+| 发展投资 | 签约时ACTIVE IV商业来源与目标之间任意方向的有效直接国内商路（D0072） | 已确认合同不变；没有合格路线不能签新 |
 
 资本S的“商业关系／网络候选”还未指定等同上表哪种集合，不能以导航表偷偷补定。
 
@@ -376,7 +376,7 @@ D按[Shared](Shared.md#区域基础设施深度)计算，普通建筑、Tier与�
 |---|---|
 | 合法领域商业化开关 | 选择／暂停／生效状态、启用顺序、专家数／容量、本地D、最高来源X、当前金币、明细和不可用理由 |
 | 一个资本投资入口 | 领域／模式、S来源城市名与等级、D/S/C、本金／期限、稳健确定返还、实际风险成功率与成功／失败返还、预期总返还及净收益／亏损提示、明细、确认／取消 |
-| 一个发展投资入口 | 目标／出发路线、可投的区域类型（下一级建筑当前可建）、理论购买价与15%费用、+50%加成、结束条件（下一座合格建筑完成）、目标城是否已有投资、来源名额、确认／取消 |
+| 一个发展投资入口 | 目标／直接路线、可投的区域类型（下一级建筑当前可建）、理论购买价与15%费用、+50%加成、结束条件（下一座合格建筑完成）、目标城是否已有投资、来源名额、确认／取消 |
 | 重组团队 | 地图区域清算／配置行动，不占商业项目入口；无主动删除 |
 
 资本、发展各用**单层面板**，不拆连续向导。打开合并取得一次报价／资格快照，选择用缓存，悬停零Gameplay请求；确认重新核验。事件驱动按需展示，不每秒轮询、逐帧审计或重复全国扫描。已接受界面方向不代表原型通过。
@@ -427,7 +427,7 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 
 [返回Design导航](README.md)。本文是完整阅读呈现，不是独立Gameplay authority。用户Design Talk经确认后由Codex维护正式来源，并同步实际受影响的阅读章节。
 
-- [商业D0071正式内容](Content/Commerce_D0071.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
+- [商业D0072正式内容](Content/Commerce_D0072.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
 - [A–D生命周期接受审阅](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)及[D0039公式收口](../Historical/Design/Reviews/Commerce_D0039_Review.md)与[ChangeLog](Design_ChangeLog.md)：关闭项、代数解释和真实未决；不在Review另设公式权威。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
 - [Shared D0069](Content/Shared_D0069.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。

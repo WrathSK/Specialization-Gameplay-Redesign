@@ -3,8 +3,26 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0071
+Latest Accepted Design Revision: D0072
 Document State: ACCEPTED
+
+## Accepted D0072 — 2026-12-05
+
+负责人以设计交接确定科研网络重设计与商路方向原则：
+
+- **科研网络**：取代RES-005隔离的鼓舞网络与NET-RC科研公式。科研指导（工作名）：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑Tier≤L时获得+Tier基础科技，L取该城可用最高有效来源ACTIVE，标准四级学院合计1／3／6／10，多来源不叠加。学术协作（工作名）：每个ACTIVE IV来源各自以其网络接收城（不含本城、去重）的学院D之和×0.5获得大科学家基础点数，不分摊、不扣接收城；小数点数实施时调查，不另建账本。保持方向拓扑，不新增永久历史，不随机触发或增加尤里卡；洞见突破仍独立。
+- **发展投资**：签约改为来源与目标之间任意方向的有效直接国内商路，无需双向同时存在，间接网络不算；其它规则不变。商业化原有任意方向规则保留，资本投资不变。
+- **方向原则**：双边经济关系资格一般任意方向；共同网络接入分发保持方向；改变商路产出的效果由各能力决定（NET-006）。
+- **复核标记**：港口通商万邦、集货出洋、舶来采长、久航成业，外交任务商业代表团、海运贸易协定，加 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、受益路线；玩法与既有TBD不变。
+
+两项网络能力的中英文正式名称待定（中文工作名为科研指导、学术协作；后者避开外交任务“学术交流”）。本修订不授权实施、部署或实机测试。[科研网络](Research.md#科研网络学术指导与协作)、[商路方向](Network.md#商路方向的三种用途d0072)
+
+Accepted Spec SHA256: `90e9f2d18d98284ea0fa796d3dfb18687a6f2b1715ee208583ed78eabe1c8cee`
+- [Research D0072](Content/Research_D0072.json) SHA256 `2d7a8b211b4b80639ab5911a5ec00c09dca4297306e43e30ab5e0672ed911d0d`
+- [Commerce D0072](Content/Commerce_D0072.json) SHA256 `6def047776936f082bcf36e7e152f2e356b32514bdc11cc27007e7d3adbb4737`
+- [Harbor D0072](Content/Harbor_D0072.json) SHA256 `231a506a9b2150e31c14d0903cbde9342792f1c0046ed39316db7ccf477a47e1`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/79f74664280aa2f7aaa17cb88736eb9bbb6a7932/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0071 — 2026-12-05
 

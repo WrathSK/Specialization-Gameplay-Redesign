@@ -1,11 +1,11 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1185
+Status Revision: S1186
 Implementation Build: develop B555.582 / modinfo582. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0071
-Latest Accepted Design Revision: D0071
+Design Revision Reviewed: D0072
+Latest Accepted Design Revision: D0072
 Design Sync State: D0069_DESIGN_AHEAD_OF_RUNTIME
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
@@ -16,13 +16,17 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | Owner 已批准 D0069、D0070、D0071（[S1185](#shared-reference-alignment-and-notification-follow-up--s1185)）；D0069／D0070 实施计划待 Owner 审核后实施，含连续突破通知位置修正。运行包仍为 B555.582。 |
+| Next action | [D0072](#research-network-and-route-direction-design-accepted--s1186) 已写入 Design。D0069／D0070／D0072 合并实施计划待 Owner 审核，含连续突破通知位置修正。运行包仍为 B555.582。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Research network and route direction design accepted — S1186
+
+Owner 2026-12-05 以设计交接确定 D0072（[接受记录](../Design/Design_ChangeLog.md#accepted-d0072--2026-12-05)）：科研网络改为科研指导与学术协作（均为工作名），取代 RES-005 隔离的鼓舞网络；发展投资签约改为任意方向直接国内商路；新增商路方向三类用途原则 NET-006；港口四项与外交任务两项加方向复核标记。Research、Commerce、Harbor 内容更新为 D0072。仅文档，运行包不变；Owner 要求与 D0069／D0070 合并为一个实施计划审核。
 
 ### Shared reference alignment and notification follow-up — S1185
 
