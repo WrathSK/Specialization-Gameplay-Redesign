@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1178
+Status Revision: S1179
 Implementation Build: develop B554.581 / modinfo581. Installed temporary B554.581 / modinfo581. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0068
@@ -15,14 +15,26 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 |---|---|
 | Source and installation | Develop B554.581 / modinfo581 [洞见突破第一批：手稿、研究手稿项目与已准备状态](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)（城市名本地化见 [S1173](#report-city-names-localized--s1173)）。本机[已临时安装 B554.581](#insight-breakthrough-batch-1-installed--s1178)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B552.579 实机短测通过（[S1172](#diagnostic-display-path-native-smoke--s1172)）：时代对话报告不再带旧巨作实验段，意义延展报告正常，采集日志无 `[SPC][ERR]`。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第一批（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）已临时安装，待 Owner 实机短测；通过后实施第二批（科技完成时自动突破与通知），再写入四级能力合并。B553.580 城市名修正随这次短测一并查看。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
+| Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | 实施洞见突破第二批：科技完成时自动突破与原生通知（[S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177) 的后续），之后写入研究四级能力合并。契约审计剩余决定项（CA-A06、C07、C08、B04、D08）待定。容量窗口：检查带底色徽章与标题垂直居中。本轮之后界面外观冻结，其余打磨见 [Playtest Backlog](Playtest_Backlog.md#pre-release-polish)。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Insight Breakthrough batch 1 native smoke — S1179
+
+Owner 2026-12-05 在 B554.581 上用旧存档完成短测，人工检查全部正常（`USER_GAME_TEST_PASS`，限下列范围）。采集会话 `local/diagnostics/B205/session-20261205T172540Z-44775a` 与读档后的 `session-20261205T173349Z-07b872`，`error_prints: 0`：
+
+- T8 两座城达到研究 ACTIVE IV 后为 `RMS_NO_MANUSCRIPT`；一次大科学家激活记 `RESEARCH_MANUSCRIPT_EARNED`，两城转为 `AVAILABLE`。
+- 一城开工后预留 1，另一城回到 `RMS_NO_MANUSCRIPT`；T9 该城经 `CALLING` 完成为 `RESEARCH_MANUSCRIPT_PREPARED`（completed=1），之后为 `RMS_ALREADY_PREPARED`。
+- 读档后同城仍为 `RMS_ALREADY_PREPARED`，账本 earned=1/spent=1 保持。
+- 旧存档（B553 前）直接加载可用，与代码检查一致。
+- `READINESS_NOT_READY`（TPR|DP 为 UNKNOWN）在 11-18、12-02 的会话中已出现，非本批引入。
+
+未覆盖：多次使用的大科学家逐次计数（本次只有一次激活）、失城/易主/降级丢失已准备、取消释放预留的实机路径；这些由本地模拟覆盖。
 
 ### Insight Breakthrough batch 1 installed — S1178
 

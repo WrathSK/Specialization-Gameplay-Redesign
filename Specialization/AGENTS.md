@@ -24,6 +24,8 @@ Follow the [language convention](Workflow/README.md#language-convention). Begin 
 
 Final handoffs state “User decision”, “User testing” and “Primary next” (or none), then stop at the approved batch boundary.
 
+发布前不做任何旧版本或旧存档兼容代码。Owner测试时默认沿用旧存档；若本批改变存档数据形状导致旧存档不可用，User testing须醒目写明“需要新开局”及原因，未写即视为旧存档可用。
+
 游戏内面向玩家的验收／使用报告保持中文优先，让用户直接判断：先以简明中文显示本次对象与结果、必要的预期／实际对照、需处理的异常和下一动作，省略无关模块信息、重复警告及原始ID／reference／nil清单。原生接口未定、残留或归属冲突等排障需要时，保留完整技术报告，按当前问题选择简报、明细或简报后附明细；不禁止复杂报告，也不要求每份报告都展开。保留UNKNOWN、残留效果、实验污染等重要信息，区分预期值、载体配置、原生实测；不能为简洁隐藏失败或扩大PASS。若可读报告已足够支持用户判断，不默认要求截图；确需原生证据时仍可使用截图。后续涉及报告的修改沿用此原则，不另开全局UI重构。面板无需固定9按钮，约15以内一般可接受；隐藏暂不用入口并保留可复用代码，优先报告阅读空间，不据此扩张UI范围。
 
 ## 截图归档（持续授权）
