@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0070
+Design Revision: D0071
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
 Acceptance Date: 2026-12-05
-Acceptance Evidence: 负责人以设计交接确定商业化每领域加5×E时代基础金币、资本投资加25%基础利润率，作为初测平衡值；并决定所有专业（含军事、港口、宗教）按逐座计算的二级住房处理。
-Previous Accepted Revision: [D0069原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36c115f91b1da22b4cd3538322efb47aa9557a51/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0070
+Acceptance Evidence: 负责人批准把现行各专业内容的共同合同引用统一指向Shared D0069，军事、港口住房改为直接引用共同二级住房条目；玩法不变。
+Previous Accepted Revision: [D0070原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/102fb1892fdb97a220fbf55aede3cc29c7fbd43f/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0071
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0071）** 科研、工业、文化、商业、军事、港口现行内容的 `shared_contract_ref` 统一指向 [Shared D0069](Content/Shared_D0069.json)；军事行伍编制与港口船员编制住房直接引用其 `lv2_housing`，港口数值仍待平衡。宗教无独立内容，直接适用共同规则。玩法与D0070相同，本修订不授权实施。[接受记录](Design_ChangeLog.md#accepted-d0071--2026-12-05)
 
 **SCOPE-001（D0070）** 商业化每个合法开启领域 `Floor((5×E＋0.05×D×X)×M)`，E为玩家当前时代序号（远古＝1）；资本投资 `r＝(0.25＋0.01×max(1,D)×max(1,S))×C`，同时用于两种模式。两项为初测平衡值，不加上限、递减或反复利机制；商业其它合同不变。共同二级逐座住房扩展到所有专业，军事行伍编制、港口船员编制与宗教圣地同步。本修订不授权实施。[商业规则](Commerce.md)、[接受记录](Design_ChangeLog.md#accepted-d0070--2026-12-05)。
 
@@ -191,7 +193,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0069.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0071.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -217,7 +219,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **人文考察团重新挂靠（D0065）。** 已成团后需要重新指定归档城时，单位行动栏显示“选择归档城市”，取代派遣和任务。列表显示己方具有文化身份的城市。确认后，新见闻按所选城市的历史和名额归档。
 
-文化能力及任务的完整设计与首版文案：[Culture D0069](Content/Culture_D0069.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
+文化能力及任务的完整设计与首版文案：[Culture D0071](Content/Culture_D0071.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
 
 | Rule ID | 当前content条目 |
 |---|---|
@@ -242,7 +244,7 @@ D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Cult
 
 **D0053: DESIGN_FROZEN — D0052一级260及成本保留，施工接受适用Production加成并留待未来实测平衡； 在D0044职责／首测值上追加每模板来源绑定、正式Gold/Faith、研习中断、专业单位保护与最终Floor；模板可靠性及历史合同保留，implementation / balance validation pending.**
 
-唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0069](Content/Industry_D0069.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
+唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0071](Content/Industry_D0071.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -281,7 +283,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **D0057: DESIGN_FROZEN；发展投资同阶合格候选取最低理论购买价并列明依据、不绑定报价建筑；最高S同级按最早建立对应机构等级优先，其它合同保留；外部来源身份过滤与Harbor→Food已接受，D0054逐领域Floor保留；在D0045基础上按2026-10-16用户交接修订商业化、资本投资资格、风险保护与发展投资，其余D0039–D0045合同保持；不等于实现／平衡验收／技术通过。**
 
-唯一机械合同：[Commerce D0070](Content/Commerce_D0070.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
+唯一机械合同：[Commerce D0071](Content/Commerce_D0071.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
 
 | Rule ID | 当前权威content |
 |---|---|
@@ -369,7 +371,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 ### Military / Encampment — MIL
 
-**MIL-D0037 — DESIGN_FROZEN / NAMING_ONLY_AMENDMENT** 唯一当前内容正文：[Military D0070](Content/Military_D0070.json)。D0070只把二级住房改为按合格建筑逐座计算。仅行伍制度→行伍编制、后勤编制→战地勤务，玩法合同保持D0034；[冻结机制审阅](../Historical/Design/Reviews/Military_D0034_Review.md)、[本轮接受与冲突登记](../Historical/Design/Reviews/Harbor_D0037_Review.md)。旧MIL-001至013原文保留于D0032及更早snapshot，不与新能力叠加。
+**MIL-D0037 — DESIGN_FROZEN / NAMING_ONLY_AMENDMENT** 唯一当前内容正文：[Military D0071](Content/Military_D0071.json)。D0070只把二级住房改为按合格建筑逐座计算。仅行伍制度→行伍编制、后勤编制→战地勤务，玩法合同保持D0034；[冻结机制审阅](../Historical/Design/Reviews/Military_D0034_Review.md)、[本轮接受与冲突登记](../Historical/Design/Reviews/Harbor_D0037_Review.md)。旧MIL-001至013原文保留于D0032及更早snapshot，不与新能力叠加。
 
 | Historical rule | Current authority |
 |---|---|
@@ -385,7 +387,7 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 
 ### Harbor：完整双线 — HARB
 
-**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0070](Content/Harbor_D0070.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。
+**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0071](Content/Harbor_D0071.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。
 
 100%海运商业＋100%海军同时成长；Lv1/II共用机构，Lv3/IV商业与海军同级并存，非二选一。Lv1保留基础支持；II船员编制；III港际联运、通商万邦、综合训练、远洋勤务；IV集货出洋、舶来采长、久航成业、舰阵传授、怒海真知、海略传承。名称成熟度见content；不按其它专业0/1/2/3排列强行删减。
 

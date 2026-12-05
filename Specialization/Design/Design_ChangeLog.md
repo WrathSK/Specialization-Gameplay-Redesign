@@ -3,8 +3,22 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0070
+Latest Accepted Design Revision: D0071
 Document State: ACCEPTED
+
+## Accepted D0071 — 2026-12-05
+
+负责人批准修正共同合同引用：科研、工业、文化、商业、军事、港口现行内容原先的 `shared_contract_ref` 各自停在写成时的旧 Shared 版本（D0028至D0066），现统一指向现行 [Shared D0069](Content/Shared_D0069.json)。军事行伍编制与港口船员编制的二级住房改为直接引用 `lv2_housing`，不再各自重述；港口数值仍待平衡。宗教没有独立内容文件，直接适用共同规则。各内容正文中引用旧 Shared 版本的句子保留为规则来源记录。玩法与 D0070 相同，本修订不授权实施或部署。
+
+Accepted Spec SHA256: `1ffbc55ce1744469ee63115b4df5b4fdaa0164fca86e740622812f4190503cf8`
+- [Research D0071](Content/Research_D0071.json) SHA256 `151ffda5b24fa753e3764d46de6ed323996191ad4b02b346c20b549a3757fbc4`
+- [Industry D0071](Content/Industry_D0071.json) SHA256 `bf7c9d0a00f3d93b0e36a0dfb0757d3330ee4797f19894380eb2563395941c6c`
+- [Culture D0071](Content/Culture_D0071.json) SHA256 `00e40cf76bced44b82854f15663bb6e4b6e09aeb7a44eb1ebcf7311e625e3615`
+- [Commerce D0071](Content/Commerce_D0071.json) SHA256 `35fb01299ef893cf1d59ffb576f0434fae9e72355b0c86e0fddbb472dfd7fe2d`
+- [Military D0071](Content/Military_D0071.json) SHA256 `fec76e46031ce0d42f0542dd9078686ef20886163ab8b7d1fffc7dc71c50ebd8`
+- [Harbor D0071](Content/Harbor_D0071.json) SHA256 `27a1b5a02e3ec8c35a994b7742a31a6b13e405bc64d0546f45c1b605353d39a0`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/102fb1892fdb97a220fbf55aede3cc29c7fbd43f/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0070 — 2026-12-05
 

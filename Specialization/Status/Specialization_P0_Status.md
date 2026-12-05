@@ -1,11 +1,11 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1184
+Status Revision: S1185
 Implementation Build: develop B555.582 / modinfo582. Installed temporary B555.582 / modinfo582. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0070
-Latest Accepted Design Revision: D0070
+Design Revision Reviewed: D0071
+Latest Accepted Design Revision: D0071
 Design Sync State: D0069_DESIGN_AHEAD_OF_RUNTIME
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
@@ -16,13 +16,19 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B555.582 / modinfo582 [洞见突破第二批：自动突破与通知](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)（第一批见 [S1177](#insight-breakthrough-batch-1-manuscripts-and-preparation--s1177)）。本机[已临时安装 B555.582](#insight-breakthrough-batch-2-installed--s1182)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | 洞见突破第二批 B555.582 Owner 短测主体通过（[S1184](#insight-breakthrough-batch-2-owner-smoke--s1184)）；连续突破只见第一条通知，判断为原生同类通知叠放，待 Owner 下次查看数字角标确认。[D0069](#housing-applied-research-and-research-iv-design-accepted--s1180) 与 [D0070](#commerce-balance-and-housing-for-all-specializations-design-accepted--s1183) 已写入 Design，实施需 Owner 另行授权。 |
+| Next action | Owner 已批准 D0069、D0070、D0071（[S1185](#shared-reference-alignment-and-notification-follow-up--s1185)）；D0069／D0070 实施计划待 Owner 审核后实施，含连续突破通知位置修正。运行包仍为 B555.582。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Shared reference alignment and notification follow-up — S1185
+
+Owner 2026-12-05 批准 D0069、D0070、D0071，并要求按 D0071 修正共同合同引用（[接受记录](../Design/Design_ChangeLog.md#accepted-d0071--2026-12-05)）：科研、工业、文化、商业、军事、港口现行内容的 `shared_contract_ref` 统一指向 Shared D0069，军事、港口住房直接引用 `lv2_housing`，玩法不变。实施计划待 Owner 审核，批准设计不等于开始实施。
+
+Owner 补充：连续突破时右键关掉第一条通知后没有第二条，即第二条不是叠放，S1184 的叠放判断不成立。原生面板代码仍按类型合并（`STATIC_CONFIRMED`），但两条都发送时第二条未出现。官方脚本给城市类通知都带 X／Y 坐标（如黑死病剧本 `SendNotification(pid, type, msg, sum, x, y)`），本 Mod 只传类型与文字、无坐标；推测引擎把同类型、同（无）位置的第二条视为重复而丢弃。修正方向：按城市坐标发送，并入下一实施批次，实机确认（`USER_GAME_TEST_REQUIRED`）。
 
 ### Insight Breakthrough batch 2 Owner smoke — S1184
 

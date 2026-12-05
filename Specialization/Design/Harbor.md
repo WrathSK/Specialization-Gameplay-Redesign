@@ -182,7 +182,7 @@ Harbor**不设额外独立Network Ability**。商业线已经包含海上连通�
 
 ## 来源与重要决定
 
-- [Harbor D0070正式内容](Content/Harbor_D0070.json)：本页全部当前机制、成熟度与未决边界。
-- [Military D0070](Content/Military_D0070.json)：军事机制仍沿D0034，本轮仅正式改名为行伍编制、战地勤务；[军事阅读版](Military.md)。
+- [Harbor D0071正式内容](Content/Harbor_D0071.json)：本页全部当前机制、成熟度与未决边界。
+- [Military D0071](Content/Military_D0071.json)：军事机制仍沿D0034，本轮仅正式改名为行伍编制、战地勤务；[军事阅读版](Military.md)。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)、[接受与冲突记录](../Historical/Design/Reviews/Harbor_D0037_Review.md)、[ChangeLog](Design_ChangeLog.md)。旧海军动员、二级+15%、三级领悟、驻扎训练和旧出口例外不与本页叠加；冻结旧稿留作追溯。
 - [Shared](Shared.md)、[Design导航](README.md)。阅读版不是第二套可独立修改的Gameplay权威。
