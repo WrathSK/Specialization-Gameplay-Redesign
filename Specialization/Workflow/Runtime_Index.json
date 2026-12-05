@@ -50,9 +50,9 @@
       "provenance": "B245 authorized <=0.01 native debit/credit allowance and actual persisted receipts.142 targeted methods PASS; formulas, exact generic Store and no-replay gates retained. No timer/GC; native acceptance pending."
     },
     "Mod/CapitalInvestmentModel.lua": {
-      "sha256": "1555463e85e37fcb17a2e68882d3ab72adc0b4ab79e9a59b2c68cb245756823d",
+      "sha256": "102b71d6fd899ac22d4d3be02ab308745a5392036834b0419961a7fbaa61cd34",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/CarrierHealthTrace.lua": {
       "sha256": "819e8b4745f0a8f3e1e426daf693d579718f1a6d038382de09ae48d5bd2e7b78",
@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "47630b9106194a7f431b564668a2f240a2fededaae4fd326853c34f2c5dbdc16",
+      "sha256": "8ec1966d7921885c5415acb461916d8d0597e984e7a3fe47d1cf6a909ac5d305",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -87,14 +87,14 @@
       "provenance": "S0890/B411.438:2project marker owners separate UNKNOWN/confirmed-negative/positive,era output validated;20new/92localPASS.Governor algorithm unchanged.Probe/modinfo labels only.No native/deploy."
     },
     "Mod/Commerce.lua": {
-      "sha256": "d49e65c03cc1fd14181f10ae410672b645e824c26d5c26431ad45d785a587df6",
+      "sha256": "69ab398e81e1d60a7a197865b404ffbfd8c1983df66551e4c7cc11d70570d337",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/CommerceCalculation.lua": {
-      "sha256": "5218cf1acca0282405fd7f0360b4a3c7def0aa26fee3e2d33ac8b62b29dda25f",
+      "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B416.443 / S0910 effective loaded building Tier and D, both fixed profiles and selected consumers verified locally."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/CommerceModel.lua": {
       "sha256": "110fb997f1d3aee99fcb47a084447fbda18e9fe97e8059b2ea2fa71aac5cc1d8",
@@ -324,9 +324,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Data/Lv2Housing.sql": {
-      "sha256": "b909ba34e6569eaa36e5c877d3123aa8ffac2d990893774f18144eb63c4c18ba",
-      "review_source": "Specialization/Architecture/v2/D0032_Runtime_Archaeology.md",
-      "provenance": "B076 unchanged inherited inventory"
+      "sha256": "b3cad7a0fa49395f50590be366f148d547f61ee67b884609c0d6f20e99b257e9",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/Data/Lv3Effects.sql": {
       "sha256": "5a19a7008b0b21d5f7b81471f1c0c08e7925ada55fe36983f7c92302802e59f3",
@@ -436,9 +436,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "c288e5476035e65147b3ce7815b6e8cbcf5efef5d84587717069cfe7bf13bdd0",
+      "sha256": "ddbb4930947cd35abcffa09d837ec6f7e63b5423f0eaa43959c0213ee6685a9f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -594,9 +594,9 @@
       "provenance": "S0920 B426.453 verifies independent Lv2 housing/GPP receipts, strict current investment witness and unchanged one-time debit."
     },
     "Mod/Lv2Housing.lua": {
-      "sha256": "41812aadd8b798a1beca82366942789868cc44dd3ca653633cbe1b79608f5a25",
+      "sha256": "e30dcc82c1127027356dab07be728b051f113821d8a8aeb916041fc230c58726",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0920 B426.453 verifies independent Lv2 housing/GPP receipts, strict current investment witness and unchanged one-time debit."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/Lv4CopyRead.lua": {
       "sha256": "5a20cac6a0085c459ba564e12d2ed6f579148ec52c437cf3a077cd6b1de27be9",
@@ -629,9 +629,9 @@
       "provenance": "S1134 B534. Remove unused boost label."
     },
     "Mod/Probe.lua": {
-      "sha256": "c2bd8712c136c560ba3d0ec4b65535b11273673fed03399ff580bbf5137074db",
+      "sha256": "f5d68ac8d2df5ae0c50d1eed9e14fca3f20057574646b464357941dfca924e05",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -644,9 +644,9 @@
       "provenance": "S0921 B427.454 verifies independent Research Apply and Chair takeover and unchanged scoped write order."
     },
     "Mod/ResearchApplyModel.lua": {
-      "sha256": "8f09915faa202858bbeec746723db882571f8f1ef4ed6bfdb8b937d20a655b30",
+      "sha256": "9d314384af5328a577ebc5d1e4188cd51ae69f1f8d5160f32ba8b42aadb0a49e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B416.443 / S0910 effective loaded building Tier and D, both fixed profiles and selected consumers verified locally."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchChair.lua": {
       "sha256": "2d9bdb2806427c1c076ac5ca73531c828f0b727c65806872bd351184d17089d1",
@@ -696,9 +696,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "d939de73236be545f931dc8326c2810295e8faa0820b603bd388276802ed845b",
+      "sha256": "dd3ffb90bb31a32c1c798f6338c2e2fa156912c01414517d2d87551f43b28ae6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -763,9 +763,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "f33b0967d39744b7201b4a857c5466eb4c0e29bcea9b90edc82810653f17fa66",
+      "sha256": "39ef05badb91f581d67097173880b96e80e2c72082bf866c1b92399cc595ea0a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -789,14 +789,14 @@
       "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
     },
     "Mod/Text/Commerce.sql": {
-      "sha256": "d9f82d9719261d1e7a35017b72191226d92f305573ec890abd5783ae2f389996",
+      "sha256": "2b4d12ee363bd274f7cd51981702de0eb882a909cd935e615e65e5fe85e56b23",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1133 B533. Explain confirmed network blockers in investment views without changing strict admission."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/Text/DevelopmentInvestment.sql": {
-      "sha256": "3cb69c096fff7d4247105e9f212558c686fc67f57fce6bcb41d78190f3f95a21",
+      "sha256": "fb7382bd7a7c23664425d7bb2cc225e4a67f17e3aeb11686e09a47f23e558cb6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1065/B504.531 Terra commercial panel wording reviewed against source yields, theoretical prices and the current confirmation states."
+      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/Text/DialogueProjects.sql": {
       "sha256": "f857cdf9115e5cf92a3f50339488a072ab2e2a56e68d45c2477b61131b4553fb",
@@ -1664,5 +1664,5 @@
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
   "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "24397d51c1c494396b7501fea487fffe7532a3c2b3d8f3de2ec361ec8a371946"
+  "tested_source_snapshot_sha256": "37ceeca352ff92cc947c65b613af38a2f3b05788b56c8c9ef51c9dd988922b15"
 }

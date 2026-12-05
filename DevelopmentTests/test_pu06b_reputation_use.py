@@ -14,6 +14,9 @@ def observe(v):
 @contextmanager
 def before():
  paths={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show',BASE+':Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ['CityProgressionStore','CommerceModel','Commerce','UI/CommercePanel']}
+ # Accepted D0070 delta: frozen Commerce passes the era (fixtures isolate E=0).
+ k=ROOT/'Mod/Commerce.lua';o='C.Finish(x.rows,values,x.v.reputation.effective)';assert paths[k].count(o)==1
+ paths[k]=paths[k].replace(o,'C.Finish(x.rows,values,x.v.reputation.effective,Players[x.pid]:GetEra()+1)')
  read,execute=Path.read_text,TrackedLua51.execute
  hashes={sha256(s.encode()).hexdigest():'historical/'+BASE+'/'+str(p.relative_to(ROOT))for p,s in paths.items()}
  def run(vm,source,*a,**kw):

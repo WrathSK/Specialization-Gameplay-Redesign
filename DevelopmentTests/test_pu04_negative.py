@@ -110,6 +110,7 @@ class ActualAuthority(unittest.TestCase):
 
 class KnownMatrix(unittest.TestCase):
     def test_existing_eight_known_level_and_worker_outputs_are_unchanged(self):
-        l=research();l.execute("for active=1,4 do for _,workers in ipairs({0,3})do c.active=active;d.workers=workers;change();audits();assert(coeff(c)==(active==4 and workers>0 and 3 or 0));assert(cc('BUILDING_LIBRARY')==(active==4 and workers or 0));assert(applyValue()==(active>=3 and 1 or 0))end end")
+        # B556 D0069: Applied Research K=1 turns the D3 Production share from floor(1.5)=1 into 3.
+        l=research();l.execute("for active=1,4 do for _,workers in ipairs({0,3})do c.active=active;d.workers=workers;change();audits();assert(coeff(c)==(active==4 and workers>0 and 3 or 0));assert(cc('BUILDING_LIBRARY')==(active==4 and workers or 0));assert(applyValue()==(active>=3 and 3 or 0))end end")
 
 if __name__=='__main__':unittest.main()

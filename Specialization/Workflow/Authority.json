@@ -10,8 +10,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1186",
-    "runtime": "B555.582 / modinfo582",
+    "status": "S1187",
+    "runtime": "B556.583 / modinfo583",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "5fc8707ca4b0c8c78c30cc3390d76ad42418bebd",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "Owner review of the combined implementation plan: D0069/D0070 (housing, Applied Research K, Research IV merge, commerce era base, capital rate), D0072 (Research Network, Development Investment route direction) and the breakthrough notification location fix.",
+  "next_batch": "B557.584 Research Network (D0069/D0072): Research Infrastructure 4+D per specialist, Research Guidance replacing Academic Chair, Academic Collaboration Great Scientist points; then one install and the combined Owner smoke.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1186 D0072 A0192. D0072 Research Network redesign, Development Investment either-direction route and trade-route direction principle accepted into Design; runtime unchanged. Combined D0069/D0070/D0072 implementation plan awaiting Owner review.",
+  "context_review_status": "S1187 D0072 A0192. B556.583 balance, housing and route direction source verified locally; Research Network batch B557.584 next.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -60,7 +60,7 @@
     "boundary": "Design presence is not implementation authorization or dependency expansion. Government/Military/Harbor and other future Design remain metadata, not required context for four-profession P0 batches.",
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
-  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-automatic-breakthrough--s1181",
-  "source_status": "B555.582 / modinfo582 source adds Insight Breakthrough batch 2: a completed technology completes one qualifying direct successor (random when several) and spends the earliest Prepared city, with a native notification. Temporarily installed; stable main B528.555.",
+  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#balance-housing-and-route-direction-batch--s1187",
+  "source_status": "B556.583 / modinfo583 source implements D0069 per-building Lv2 housing and Applied Research K=1, D0070 commerce era base and capital base profit rate, D0072 either-direction Development Investment route, and located breakthrough notifications. Not installed; B555.582 remains the temporary package; stable main B528.555.",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

@@ -19,6 +19,8 @@ BASE='afd2204'
 def history():
     previous=Path.read_text;execute=TrackedLua51.execute
     originals={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show',BASE+':Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ('ResearchTradition','ResearchTraditionEffects','CommerceModel','CityProgressionStore','Commerce')}
+    from test_b239_commerce import with_era
+    originals[ROOT/'Mod/Commerce.lua']=with_era(originals[ROOT/'Mod/Commerce.lua'])
     digests={sha256(s.encode()).hexdigest():'historical/'+BASE+'/'+str(p.relative_to(ROOT))for p,s in originals.items()}
     def read(p,*a,**kw):return originals[p]if p in originals else previous(p,*a,**kw)
     def run(vm,s,*a,**kw):

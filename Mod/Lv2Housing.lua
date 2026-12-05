@@ -1,14 +1,30 @@
 include('RuntimeWork')
 include('SpecialistSupport')
 include('CarrierSet')
--- P0-B2: shared ordinary eligibility, distinct Tier presence in the actual anchor.
+-- P0-B2 / D0069: shared ordinary eligibility; district +1 and each eligible ordinary
+-- building in the actual anchor +1 (same-Tier buildings count individually).
 -- D's weighted sum/highest-domain choice is deliberately not a housing input.
-SPCLv2Housing={}
+SPCLv2Housing={Carriers=16}
+local M=SPCLv2Housing
+-- Pure count: unit carriers 0..n-1 for the district plus each eligible ordinary building.
+function M.Wanted(buildings)
+ local n=1
+ for _,b in ipairs(buildings) do
+  if b.ordinary and b.complete and not b.pillaged then
+   assert(b.tier~=nil,'B2_ORDINARY_TIER_UNKNOWN '..b.type)
+   assert(b.reason=='INCLUDED' or b.reason=='ORDINARY_TIER_ZERO','B2_ORDINARY_CLASSIFICATION_UNKNOWN '..b.type)
+   if b.tier>0 then n=n+1 end
+  end
+ end
+ assert(n<=M.Carriers,'B2_HOUSING_ENCODING_RANGE')
+ local wanted={};for i=0,n-1 do wanted[i]=true end
+ return wanted
+end
 function SPCLv2Housing.Start(P,shared)
  local batch
  local data={ready=false,busy=false,changes=0,errors={},events=0};shared.Lv2Housing=data
  local kinds={RESEARCH=true,CULTURE=true,COMMERCE=true,INDUSTRY=true}
- local entries={};for i=0,8 do entries[#entries+1]={key=i,name='BUILDING_SPC_DEV_LV2_HOUSING_'..i}end
+ local entries={};for i=0,M.Carriers-1 do entries[#entries+1]={key=i,name='BUILDING_SPC_DEV_LV2_HOUSING_'..i}end
  local carriersSet=SPCCarrierSet.Define(P,entries,function(name)
   local row=P.Info('Buildings',name)
   assert(row and type(row.Index)=='number'and row.Housing==1,'B2_HOUSING_DATABASE_MISMATCH')
@@ -31,14 +47,7 @@ function SPCLv2Housing.Start(P,shared)
   for _,r in ipairs(sample.value.districts) do if r.id==d.id then anchor=r;break end end
   assert(anchor and anchor.type==f.first.type,'B2_ANCHOR_SAMPLE_MISMATCH')
   assert(anchor.complete and not anchor.pillaged,'B2_ANCHOR_CHANGED_DURING_READ')
-  wanted[0]=true
-  for _,b in ipairs(anchor.buildings) do
-   if b.ordinary and b.complete and not b.pillaged then
-    assert(b.tier~=nil,'B2_ORDINARY_TIER_UNKNOWN '..b.type)
-    assert(b.reason=='INCLUDED' or b.reason=='ORDINARY_TIER_ZERO','B2_ORDINARY_CLASSIFICATION_UNKNOWN '..b.type)
-    if b.tier>0 then wanted[b.tier]=true end
-   end
-  end
+  wanted=M.Wanted(anchor.buildings)
   return wanted,kind..' ACTIVE='..f.active..' anchor='..d.id,anchor.buildings
  end
  local function process(pid,city,batch)
@@ -73,14 +82,14 @@ function SPCLv2Housing.Start(P,shared)
   local ok,out=pcall(function()
    assert(data.ready,'B2_HOUSING_NOT_READY')
    local wanted,reason,buildings=expected(pid,city,SPCRuntimeWork.New(P,shared))
-   local n,actual,tiers=0,0,{}
-   for i=0,8 do
-    if wanted[i] then n=n+1;if i>0 then tiers[#tiers+1]=i end end
+   local n,actual=0,0
+   for i=0,M.Carriers-1 do
+    if wanted[i] then n=n+1 end
     if P.HasBuilding(city:GetBuildings(),carrier(i)) then actual=actual+1 end
    end
    local lines={'city='..city:GetID()..' '..reason,
-    '住房 expected=+'..n..' carrier=+'..actual..' tiers='..table.concat(tiers,','),
-    '本专业区域1住房 + 每种合格普通建筑Tier各1；不读取D加权值。'}
+    '住房 expected=+'..n..' carrier=+'..actual,
+    '本专业区域1住房 + 每座合格普通建筑各1（同Tier分别计算）；不读取D加权值。'}
    for _,b in ipairs(buildings) do lines[#lines+1]=b.type..' Tier='..tostring(b.tier)..' pillaged='..tostring(b.pillaged)..' '..tostring(b.reason) end
    lines[#lines+1]='changes='..data.changes..' refreshes='..data.events..' error='..tostring(data.errors[pid..':'..city:GetID()] or 'NONE')
    return table.concat(lines,'\n')

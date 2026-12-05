@@ -81,6 +81,7 @@ def combined():
        if tab=='Buildings'and type(id)=='string'and(id:match('^BUILDING_SPC_COMMERCE_GOLD_')or id=='BUILDING_SPC_COMMERCIALIZATION_ACCESS'or id:match('^BUILDING_SPC_DEV_LV3_COM_')or id:match('^BUILDING_SPC_B061_'))then return {Index=id,BuildingType=id}end
        return info(tab,id)
       end
+      for _,p in pairs(Players)do p.GetEra=p.GetEra or function()return -1 end end -- E=0 isolates the D0070 era base (test_b556_balance)
       local families={DISTRICT_CAMPUS='RESEARCH',DISTRICT_THEATER='CULTURE',DISTRICT_INDUSTRIAL_ZONE='INDUSTRY'}
       P.Family=function(id)return families[id]end
       for _,c in ipairs({source,research,other})do function c:GetYield(y)return y=='SCIENCE'and 100 or 0 end end

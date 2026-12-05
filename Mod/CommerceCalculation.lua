@@ -28,22 +28,25 @@ function M.Layout(selected,workers,active,localDomains)
  end
  return rows
 end
-function M.Finish(rows,sources,reputation)
+function M.Finish(rows,sources,reputation,era)
  assert(finite(reputation) and reputation%1==0 and reputation<=40,'COMMERCE_REPUTATION_UNKNOWN')
+ -- Native E=GetEra()+1>=1; E=0 only isolates the era base in legacy mechanism fixtures.
+ assert(finite(era) and era%1==0,'COMMERCE_ERA_UNKNOWN')
  local raw,total=0,0
  for _,r in ipairs(rows)do
   if r.effective then
    local s=assert(sources[r.id],'COMMERCE_SOURCE_UNKNOWN')
    assert(finite(s.X) and type(s.city)=='number','COMMERCE_SOURCE_UNKNOWN')
    r.X=s.X;r.source=s.city;r.sourceCity=s.city;r.sourceOwner=s.owner;r.sourceName=s.name
-   -- Exact algebraic coefficients: .05*(1+.005R)=(200+R)/4000.
+   -- D0070: (5E+.05DX)(1+.005R)=(100E+DX)(200+R)/4000, E = player era (Ancient=1).
    -- Multiply before division, without epsilon or source-value quantization.
-   r.raw=r.localD*s.X*(200+reputation)/4000
+   r.era=era;r.eraBase=5*era
+   r.raw=(100*era+r.localD*s.X)*(200+reputation)/4000
    assert(finite(r.raw),'COMMERCE_VALUE_UNKNOWN')
    -- Explicit user decision: Floor each domain, then sum, never merge first.
    r.gold=math.floor(r.raw);r.floor=r.gold;raw=raw+r.raw;total=total+r.gold
   end
  end
  assert(total<=2147483647,'COMMERCE_ENCODING_RANGE') -- exact representability; never clamp
- return {domains=rows,totalRaw=raw,totalGold=total}
+ return {domains=rows,totalRaw=raw,totalGold=total,era=era}
 end

@@ -11,6 +11,7 @@ def literal(file,name):
 BASE=literal('test_arch_v2_batch_a.py','FIXTURE')
 ADAPT=r'''
 Game.GetLocalPlayer=function()return 0 end
+Players[0].GetEra=function()return era or -1 end -- E=0 isolates the D0070 era base (covered by test_b556_balance)
 families={RESEARCH='DISTRICT_CAMPUS',CULTURE='DISTRICT_THEATER',INDUSTRY='DISTRICT_INDUSTRIAL_ZONE',COMMERCE='DISTRICT_COMMERCIAL_HUB'}
 P.Family=function(domain)for k,v in pairs(families)do if v==domain then return k end end end
 info={};yieldRows={};civRows={{CivilizationType='CIVILIZATION_OWN'}}

@@ -283,7 +283,8 @@ function SPCDevelopmentInvestment.Start(P,shared)
   local v,old=sourceFacts(pid,c);local rows={};local internal={owner=pid,options={}}
   v.options=rows
   if not v.canSign then return v,internal end
-  local routes=shared.NetworkBridge.CurrentOutgoingDomestic(pid,c)
+  -- D0072: a direct domestic route in either direction qualifies (reason codes keep their old names).
+  local routes=shared.NetworkBridge.CurrentDomesticPartners(pid,c)
   assert(routes.validity=='VERIFIED','DEVELOPMENT_OUTGOING_PENDING')
   for _,id in ipairs(routes.partners)do if onlyTarget==nil or id==onlyTarget then
    local target=assert(city(pid,id),'DEVELOPMENT_CITY_UNKNOWN')

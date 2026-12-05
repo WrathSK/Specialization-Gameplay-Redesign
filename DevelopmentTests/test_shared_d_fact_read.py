@@ -18,7 +18,12 @@ MODELS = ('ResearchApplyModel', 'ResearchChairModel', 'ResearchInfrastructureSha
 
 @lru_cache(maxsize=6)
 def baseline_source(module):
-    return subprocess.check_output(['git', 'show', BASELINE + ':Mod/' + module + '.lua'], cwd=R, text=True)
+    text = subprocess.check_output(['git', 'show', BASELINE + ':Mod/' + module + '.lua'], cwd=R, text=True)
+    if module == 'ResearchApplyModel':
+        # Accepted D0069 business delta (Applied Research K .5 -> 1); the read path stays frozen.
+        assert text.count('.5*n') == 2, 'frozen Applied Research K changed'
+        text = text.replace('.5*n', '1.0*n')
+    return text
 
 
 def fixture(old=False, setup='', instrument=False):

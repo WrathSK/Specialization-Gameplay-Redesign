@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1186",
-    "runtime": "B555.582 / modinfo582",
+    "status": "S1187",
+    "runtime": "B556.583 / modinfo583",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B555.582 / modinfo582 source adds Insight Breakthrough batch 2: a completed technology completes one qualifying direct successor (random when several) and spends the earliest Prepared city, with a native notification. Temporarily installed; stable main B528.555.",
+      "source": "B556.583 / modinfo583 source implements D0069 per-building Lv2 housing and Applied Research K=1, D0070 commerce era base and capital base profit rate, D0072 either-direction Development Investment route, and located breakthrough notifications. Not installed; B555.582 remains the temporary package; stable main B528.555.",
       "installed": "B555.582 / modinfo582 temporary, 310/310 MATCH at 1c1e5ffb9a1e16fbbf743ce441921c77b32379335855d10f2dc6bcdab1cbbebc. Receipt B555.582-5fc8707-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
@@ -105,9 +105,9 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-automatic-breakthrough--s1181",
-      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0068--2026-12-01",
-      "accepted_design": "D0068",
+      "report": "Specialization/Status/Specialization_P0_Status.md#balance-housing-and-route-direction-batch--s1187",
+      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0072--2026-12-05",
+      "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
       "deployment": "Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-2-installed--s1182"

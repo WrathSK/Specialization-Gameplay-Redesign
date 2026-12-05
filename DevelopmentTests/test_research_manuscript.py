@@ -47,7 +47,7 @@ Players[0].GetTechs=function()return {
  SetResearchProgress=function(_,i,v)table.insert(tech.set,i);if v>=100 and tech.sync then tech.has[i]=true;Events.ResearchCompleted.Fire(0,i,false)end end}end
 Locale.Lookup=function(k,...)local a={...};if #a==0 then return k end;return k..'|'..table.concat(a,'|')end
 ParameterTypes={MESSAGE='M',SUMMARY='S'};DB={MakeHash=function(s)return 'H:'..s end}
-NotificationManager={SendNotification=function(pid,h,data)table.insert(S.notices,{pid=pid,hash=h,summary=data.S})end}
+NotificationManager={SendNotification=function(pid,h,msg,summary,x,y)assert(type(msg)=='string' and type(x)=='number' and type(y)=='number','NOTICE_UNLOCATED');table.insert(S.notices,{pid=pid,hash=h,summary=summary,x=x,y=y})end}
 Game.GetRandNum=function(n,label)table.insert(S.rolls,n);return S.roll or 0 end
 function S.complete(i)tech.has[i]=true;Events.ResearchCompleted.Fire(0,i,false);Events.GameCoreEventPublishComplete.Fire()end
 function S.queue(c)
@@ -229,6 +229,9 @@ S.complete(1)
 -- W gives one breakthrough (b, earliest); its completion is a new A and spends a on Banking.
 assert(not S.prepared(b) and not S.prepared(a) and #S.tech.set==2 and S.tech.has[10])
 assert(S.tech.set[1]==2 or S.tech.set[1]==3)
+-- S1185: each breakthrough of the chain sends its own notification, located at its own city.
+assert(#S.notices==2 and S.notices[1].x==b:GetX() and S.notices[1].y==b:GetY() and S.notices[2].x==a:GetX() and S.notices[2].y==a:GetY())
+assert(S.notices[1].x~=S.notices[2].x or S.notices[1].y~=S.notices[2].y)
 ''')
 
     def test_duplicate_and_cancelled_events_are_ignored(self):

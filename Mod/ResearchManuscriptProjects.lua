@@ -306,9 +306,10 @@ function SPCResearchManuscriptProjects.Start(P,shared)
  end
  local function notify(pid,c,b)
   local row=P.Info('Technologies',b)
-  local data={};data[ParameterTypes.MESSAGE]=Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_MESSAGE')
-  data[ParameterTypes.SUMMARY]=Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_SUMMARY',Locale.Lookup(c:GetName()),Locale.Lookup(row.Name))
-  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),data)
+  -- Located at the city like the official city notifications: an unlocated second
+  -- notification of the same type in one turn was observed to be dropped (S1185).
+  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_MESSAGE'),
+   Locale.Lookup('LOC_SPC_NOTIFICATION_INSIGHT_BREAKTHROUGH_SUMMARY',Locale.Lookup(c:GetName()),Locale.Lookup(row.Name)),c:GetX(),c:GetY())
  end
  local function breakthrough(pid,a)
   local techs=Players[pid]:GetTechs();local list=candidates(pid,techs,a)

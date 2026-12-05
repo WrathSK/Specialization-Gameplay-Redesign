@@ -164,7 +164,7 @@ function M.Quote(input)
  local reputation=M.ReputationSource(input.reputationUse,'VENTURE')
  local chosen,S=M.Choose(input.candidates or {})
  local D=math.max(1,input.D);local C=input.commercialized and 1.25 or 1
- local principal=input.balance/4;local r=.01*D*S*C
+ local principal=input.balance/4;local r=(.25+.01*D*S)*C -- D0070 base profit rate
  local base=math.min(.8,.4+.01*D*S)
  local probability=.8-(.8-base)*(.75^input.failureCount)
  local safe=principal*(1+r);local success=principal*(1+3*r)

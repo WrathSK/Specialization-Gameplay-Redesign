@@ -354,8 +354,9 @@ function M.Start(P,shared)
   -- The first complete plan for this reference must reconcile any restored Gold.
   -- A mixed plan may reuse reliable source samples from the matching session.
   assert(matched or not mixed,'COMMERCE_COLD_SOURCE_PENDING')
-  local result=C.Finish(x.rows,values,x.v.reputation.effective)
-  x.v.domains=result.domains;x.v.totalRaw=result.totalRaw;x.v.totalGold=result.totalGold
+  local era=Players[x.pid]:GetEra();assert(type(era)=='number','COMMERCE_ERA_UNKNOWN')
+  local result=C.Finish(x.rows,values,x.v.reputation.effective,era+1)
+  x.v.era=result.era;x.v.domains=result.domains;x.v.totalRaw=result.totalRaw;x.v.totalGold=result.totalGold
   x.samples=nextSamples
   if mixed then x.v.stage='RETAINED';x.v.reason='COMMERCE_MIXED_FACTS';x.v.canConfigure=false end
  end
@@ -625,7 +626,7 @@ function M.Start(P,shared)
    local reasons={COMMERCE_LOCAL_DISTRICT_REQUIRED='本城缺少对应区域',COMMERCE_NOT_SELECTED='未开启',
     COMMERCE_ACTIVE_III_REQUIRED='当前ACTIVE不足三级',COMMERCE_CAPACITY='专家名额不足，选择保留',
     COMMERCE_SOURCE_IDENTITY_UNKNOWN='来源专业身份暂不可确认'}
-   rows[#rows+1]=n..(r.yield=='FOOD' and '（总粮食，非余粮）' or '')..'：'..(r.effective and string.format('D%d × X%.3f × 5%% × %.3f = %.3f → +%d',r.localD,r.X,1+.005*v.reputation.effective,r.raw,r.gold) or (reasons[r.reason] or '暂不可用：'..tostring(r.reason)))
+   rows[#rows+1]=n..(r.yield=='FOOD' and '（总粮食，非余粮）' or '')..'：'..(r.effective and string.format('(5×E%d + D%d × X%.3f × 5%%) × %.3f = %.3f → +%d',r.era or 0,r.localD,r.X,1+.005*v.reputation.effective,r.raw,r.gold) or (reasons[r.reason] or '暂不可用：'..tostring(r.reason)))
    if r.effective then rows[#rows+1]='来源：'..r.sourceName end
   end
   rows[#rows+1]='来源：本城，或直接国内商路连接的对应专业城市。'

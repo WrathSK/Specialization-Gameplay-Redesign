@@ -96,7 +96,7 @@ class ActualStore(unittest.TestCase):
  def test_observed_quote_signs_and_matures_exactly_under_numeric_conversion(self):
   l=native_shaped();l.execute(r'''
 local q=C.model.Copy(C.view().domains[1].quote);local untouched=T.encode(T.record(other));T.scanReset()
-assert(q.safe==4670.0276245117193 and f32(q.safe)==4670.02783203125)
+assert(q.safe==6076.6624511718755 and f32(q.safe)==6076.66259765625) -- B556 D0070 r=(.25+.01DS)C
 assert(C.confirm());local c=C.contract();assert(c.safe==q.safe and c.probability==q.probability)
 assert(balance==q.balance-q.principal and moneyCalls==1)
 local raw=T.record(source).capital
@@ -213,7 +213,7 @@ Game.SetProperty=function(o,k,v)
 end
 assert(not C.confirm());local d=cap.lastRequest.failure
 assert(d.phase=='DEBIT_INTENT_WRITE' and d.diagnosticStatus=='COMPLETE' and d.diffPath=='contract.safe')
-assert(d.expectedType=='string' and d.expectedNumber==4670.0276245117193 and not d.savedMatches and moneyCalls==0)
+assert(d.expectedType=='string' and d.expectedNumber==6076.6624511718755 and not d.savedMatches and moneyCalls==0)
 assert(refresh());assert(C.view().stage=='HELD' and not C.view().canSign);assert(not C.confirm() and moneyCalls==0)
 for _,e in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries)do assert(not e.line:find('PRIVATE_TOKEN',1,true))end
 """)
@@ -326,7 +326,7 @@ class Equivalence(unittest.TestCase):
  def test_pre_repair_store_reproduces_native_four_differences_before_debit(self):
   old=subprocess.check_output(['git','show',BASELINE+':Mod/CityProgressionStore.lua'],cwd=R,text=True)
   l=fixture(old);l.globals().include('CapitalInvestment');l.execute(SETUP);l.execute(FLOAT32)
-  l.execute("assert(not C.confirm());local d=cap.lastRequest.failure;assert(d.diffPath=='contract.safe' and d.diffCount==4 and d.expectedNumber==4670.0276245117193 and d.actualNumber==4670.02783203125 and d.diagnosticStatus=='COMPLETE' and moneyCalls==0)")
+  l.execute("assert(not C.confirm());local d=cap.lastRequest.failure;assert(d.diffPath=='contract.safe' and d.diffCount==4 and d.expectedNumber==6076.6624511718755 and d.actualNumber==4670.02783203125 and d.diagnosticStatus=='COMPLETE' and moneyCalls==0)")
 
  def test_original_values_and_property_work_equal_with_only_wire_format_different(self):
   results=[]

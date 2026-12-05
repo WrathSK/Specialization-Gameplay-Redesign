@@ -12,8 +12,8 @@ db=sqlite3.connect(':memory:');db.row_factory=sqlite3.Row
 db.executescript('CREATE TABLE Types(Type TEXT,Kind TEXT);CREATE TABLE Buildings(BuildingType TEXT,Name TEXT,Cost INTEGER,PrereqDistrict TEXT,InternalOnly INTEGER,CitizenSlots INTEGER,Housing INTEGER);CREATE TABLE Building_GreatPersonPoints(BuildingType TEXT,GreatPersonClassType TEXT,PointsPerTurn INTEGER);')
 for f in ['Lv2Housing','Lv2GPP']:db.executescript((M/'Data'/f'{f}.sql').read_text())
 carriers=[dict(r,Index=10000+i,IsWonder=False) for i,r in enumerate(db.execute('select * from Buildings'))]
-assert len(carriers)==41
-assert sum(r['Housing']==1 for r in carriers)==9
+assert len(carriers)==48  # B556 D0069: 16 housing carriers
+assert sum(r["Housing"]==1 for r in carriers)==16
 points=[dict(r) for r in db.execute('select * from Building_GreatPersonPoints')];assert len(points)==48
 AUGMENT=r"""
 P.Families={DISTRICT_CAMPUS='RESEARCH',DISTRICT_THEATER='CULTURE',DISTRICT_COMMERCIAL_HUB='COMMERCE',DISTRICT_INDUSTRIAL_ZONE='INDUSTRY'}

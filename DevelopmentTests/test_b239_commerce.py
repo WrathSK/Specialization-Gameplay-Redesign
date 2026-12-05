@@ -20,6 +20,17 @@ def bind_commerce(lua):
         lua.execute('SPCFactConsumerBindings.New(shared)')
 
 
+FROZEN_FINISH = 'C.Finish(x.rows,values,x.v.reputation.effective)'
+
+
+def with_era(source):
+    # Accepted D0070 delta: a frozen Commerce writer passes the era to today's calculation.
+    if FROZEN_FINISH not in source:
+        return source
+    assert source.count(FROZEN_FINISH) == 1
+    return source.replace(FROZEN_FINISH, 'C.Finish(x.rows,values,x.v.reputation.effective,Players[x.pid]:GetEra()+1)')
+
+
 def fixture(attach=True, *, effect_source=None):
     lua = network_fixture()
     lua.execute((MOD/'CommerceModel.lua').read_text())
@@ -105,7 +116,7 @@ def fixture(attach=True, *, effect_source=None):
         Events.BuildingAddedToMap.Fire(c:GetX(),c:GetY(),id,c.owner)
       end
     ''')
-    lua.execute((MOD/'Commerce.lua').read_text() if effect_source is None else effect_source)
+    lua.execute((MOD/'Commerce.lua').read_text() if effect_source is None else with_era(effect_source))
     lua.execute('''
       if not shared.FactChanges then include('FactChanges');SPCFactChanges.New(shared)end -- B549: Commerce depends on it (via the Store)
       SPCCommerce.Start(P,shared);com=shared.Commerce

@@ -1073,7 +1073,7 @@ local function CreateProgressionRecord(P,shared,storage)
      assert(type(has)=='boolean');if has then count=count+1 end
     end;return count end);return good and tostring(n) or 'UNKNOWN'
    end
-   local housing,gpp={},{};for i=0,8 do housing[#housing+1]='BUILDING_SPC_DEV_LV2_HOUSING_'..i end
+   local housing,gpp={},{};for i=0,15 do housing[#housing+1]='BUILDING_SPC_DEV_LV2_HOUSING_'..i end
    for i=0,7 do gpp[#gpp+1]='BUILDING_SPC_DEV_GPP_RESEARCH_'..i end
    local result=table.concat({P.VERSION..' | E2往返 | T'..Game.GetCurrentGameTurn()..' | '..root.stage,
     '原引用 '..label(root.origin)..' | record rev '..root.revision,

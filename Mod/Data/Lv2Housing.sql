@@ -68,3 +68,18 @@ INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_7','KIND_BUI
 INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_7','Lv2 Housing 7 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
 INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_8','KIND_BUILDING');
 INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_8','Lv2 Housing 8 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+-- D0069 per-building count: carriers 0..15 (district + up to 15 buildings).
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_9','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_9','Lv2 Housing 9 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_10','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_10','Lv2 Housing 10 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_11','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_11','Lv2 Housing 11 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_12','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_12','Lv2 Housing 12 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_13','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_13','Lv2 Housing 13 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_14','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_14','Lv2 Housing 14 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);
+INSERT INTO Types (Type,Kind) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_15','KIND_BUILDING');
+INSERT INTO Buildings (BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Housing,CitizenSlots) VALUES ('BUILDING_SPC_DEV_LV2_HOUSING_15','Lv2 Housing 15 (Test)',1,'DISTRICT_CITY_CENTER',1,1,0);

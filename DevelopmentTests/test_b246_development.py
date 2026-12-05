@@ -64,7 +64,9 @@ end
 Map.GetPlotByIndex=function(id)return {GetWorkerCount=function()return workerCounts[id] or 2 end}end
 function setupDevelopment()
  shared.NetworkBridge=shared.NetworkBridge or {}
- shared.NetworkBridge.CurrentOutgoingDomestic=function()return {validity=networkFail and 'UNKNOWN' or 'VERIFIED',partners=outgoing or {research:GetID()}}end
+ shared.NetworkBridge.CurrentDomesticPartners=function()return {validity=networkFail and 'UNKNOWN' or 'VERIFIED',partners=outgoing or {research:GetID()}}end
+ -- D0072: today's writer reads either-direction partners; frozen replays still read the old outgoing name.
+ shared.NetworkBridge.CurrentOutgoingDomestic=shared.NetworkBridge.CurrentDomesticPartners
  for _,c in ipairs({source,other})do local v=shared.Commerce.views['0:'..c:GetID()];v.active=4;v.workers=2;v.stage='READY'end
  SPCCapitalInvestmentModel=SPCCapitalInvestmentModel
  SPCDevelopmentInvestmentRead.New(P);SPCDevelopmentInvestment.Start(P,shared);dev=shared.DevelopmentInvestment
