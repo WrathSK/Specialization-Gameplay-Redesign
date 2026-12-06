@@ -10,8 +10,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1189",
-    "runtime": "B557.584 / modinfo584",
+    "status": "S1190",
+    "runtime": "B558.585 / modinfo585",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "60e573cf5d994fbeac57b689704ea403401d05e1",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "B557.584 installed. Run one combined B556/B557 Owner smoke (housing, commerce era base, capital rate, either-direction Development Investment, breakthrough notification, Research Infrastructure 4+D, Research Guidance, Academic Collaboration).",
+  "next_batch": "B557.584 installed; combined B556/B557 Owner smoke pending. B558.585 city ownership case handling verified locally, not installed; after install, one new-game ownership smoke (hop player->A->B->player, capture then immediate raze, same-turn and later-turn refoundation).",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B557.584 / modinfo584 temporary, 312/312 MATCH at fc2a333e0efa9d3d91d05de3dc9afafaa4363878878e5da5d6f0239e67d444b9. Receipt B557.584-60e573c-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1189 D0072 A0192. B557.584 Research Network installed temporarily; combined B556/B557 Owner smoke next.",
+  "context_review_status": "S1190 D0072 A0192. B558.585 city ownership case handling source verified locally; B557.584 remains the temporary package.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -60,7 +60,7 @@
     "boundary": "Design presence is not implementation authorization or dependency expansion. Government/Military/Harbor and other future Design remain metadata, not required context for four-profession P0 batches.",
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
-  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#research-network-batch--s1188",
-  "source_status": "B557.584 / modinfo584 source implements D0069/D0072 Research Network: Research Infrastructure 4+D per specialist, Research Guidance (Tier<=L from the highest ACTIVE network source, replacing Academic Chair) and Academic Collaboration (floor(0.5 x receivers' Campus D) Great Scientist points per ACTIVE IV source), on top of B556.583 balance, housing and route direction. Temporarily installed; combined Owner smoke pending.",
+  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190",
+  "source_status": "B558.585 / modinfo585 source completes city ownership case handling: verified multi-hop return (loss.target moves along complete same-turn chains with the native founder), raze and same-site refoundation settled as DESTROYED, admission founder capture, and a bounded failure record with an isolated ownership probe. Owner approved proposals 1 and 2 and their optional fields on 2026-12-05. Built on B557.584 Research Network; not installed (B557.584 temporary package and combined Owner smoke pending).",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

@@ -3,6 +3,7 @@ Explicit single-callback engine doubles; no HD runtime functions, new events,
 probe/persistence/recovery journal. Unattributed post-fault cold recovery OPEN.
 """
 from hashlib import sha256
+import re
 import subprocess,unittest
 from refactor_harness import ROOT,SOURCES,executed,measure
 from test_refactor_s7d5 import profile
@@ -130,7 +131,9 @@ class RestrictedAndWork(unittest.TestCase):
     for source in (fixed,None):
      STORE_SOURCE=source;v,_=runtime();v.globals().n=n
      v.execute("for i=1,n do local c=X.make(i+2);T.complete(c,i%2==0 and 'DISTRICT_CAMPUS'or'DISTRICT_THEATER');T.invest(c,40000+i)end;normal=T.encode(T.props());count=T.writes();T.reload();assert(T.encode(T.props())==normal and T.writes()==count)")
-     result.append((v.eval('normal'),v.eval('count')))
+     # B558 accepted save-shape addition: acquisitions also record the native founder.
+     normal=v.eval('normal') if source else re.sub(r'founder=\d+,','',v.eval('normal'))
+     result.append((normal,v.eval('count')))
     self.assertEqual(result[0],result[1])
   finally:STORE_SOURCE=original
   measure('PU07_source_healthy_fixed_comparison',{'baseline':BASE,'city_counts':[8,20,40],'same_saved_shape_values_writes':True,'new_saved_fields':0,'native_claim':False})

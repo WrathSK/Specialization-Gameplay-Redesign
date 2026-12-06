@@ -28,6 +28,24 @@ local function peacefulReason(P,value)
   if P.Field(CityTransferTypes,name)==value then return evidence end
  end
 end
+-- Plain bounded failure record for the isolated ownership probe. Production never
+-- reads it; deleting the probe leaves every refusal and its control flow unchanged.
+local function noteFailure(shared,stage,reason,x,y)
+ pcall(function()
+  local t=shared.OwnershipFailures
+  if type(t)~='table' then t={serial=0,rows={}};shared.OwnershipFailures=t end
+  t.serial=t.serial+1 -- no clock read here: the probe stamps the turn when it emits
+  t.rows[#t.rows+1]={serial=t.serial,stage=stage,reason=tostring(reason):sub(1,180),x=x,y=y}
+  if #t.rows>32 then table.remove(t.rows,1)end
+ end)
+end
+-- The city's founder: the test player for a founding, the native original owner
+-- captured at admission for an acquisition. Older admissions carry none.
+local function founderOf(r)
+ if r.schema==2 then return r.origin.owner end
+ return r.acquisition and r.acquisition.founder
+end
+local destroyEvidence={['REMOVED+EMPTY_SITE']=true,['REMOVED+FOUNDED_SUCCESSOR']=true}
 -- Every caller passes the committed record; FactChanges starts before the Store.
 local function publishFact(shared,c,cause,r,investment,topic)
  local ok,err=pcall(function()
@@ -107,6 +125,8 @@ local function CreateProgressionRecord(P,shared,storage)
   local ok,text=pcall(tostring,why);return ok and type(text)=='string'and text or fallback
  end
  local foreignSeen=false;local transition;local transitionFault;local conquest;local foundation;local firstTransitionFault
+ local successor -- session-only add/initialize run on the site after an ACTIVE removal
+ local endTenure,hop,resetChain -- defined beside reconcile
  local function observe(name,...)
   if not root then return end
   eventSequence=eventSequence+1
@@ -165,7 +185,7 @@ local function CreateProgressionRecord(P,shared,storage)
   end
  end
  local function validate(r)
-  assert(type(r)=='table' and (r.schema==2 or r.schema==3) and (r.stage=='ACTIVE' or r.stage=='HELD_TRANSFER')
+  assert(type(r)=='table' and (r.schema==2 or r.schema==3) and (r.stage=='ACTIVE' or r.stage=='HELD_TRANSFER' or r.stage=='DESTROYED')
    and type(r.revision)=='number' and r.revision>=1 and r.revision%1==0,'STORE_SCHEMA')
   assert(type(r.origin)=='table' and type(r.base)=='table','STORE_SCOPE')
   if r.schema==2 then
@@ -178,6 +198,7 @@ local function CreateProgressionRecord(P,shared,storage)
    assert(type(f)=='table' and (f.evidence==conquestEvidence or peacefulEvidence[f.evidence]) and same(f.reference,r.origin)
     and type(f.oldOwner)=='number' and f.oldOwner>=0 and f.oldOwner%1==0 and f.oldOwner~=r.origin.owner
     and f.turn==r.base.foundationTurn and type(f.legacySet)=='table','STORE_ACQUISITION')
+   assert(f.founder==nil or type(f.founder)=='number' and f.founder>=0 and f.founder%1==0,'STORE_ACQUISITION_FOUNDER')
    local c,a,i,t=f.conquered,f.added,f.initialized,f.transferred
    assert(type(a)=='number' and type(i)=='number' and type(t)=='number'
     and a>=1 and a%1==0 and i%1==0 and t%1==0 and a<i and i<t,'STORE_ACQUISITION_ORDER')
@@ -226,11 +247,30 @@ local function CreateProgressionRecord(P,shared,storage)
     and r.currentFirst.type==r.base.first.type and type(r.currentFirst.districtID)=='number','STORE_CURRENT_FIRST')end
   end
   if r.loss then
-   assert(r.stage=='HELD_TRANSFER' and same(r.loss.origin,r.origin) and r.loss.evidence=='CityTransfered+live_reference'
+   assert((r.stage=='HELD_TRANSFER' or r.stage=='DESTROYED') and same(r.loss.origin,r.origin) and r.loss.evidence=='CityTransfered+live_reference'
     and type(r.loss.target)=='table' and type(r.loss.target.owner)=='number' and r.loss.target.owner>=0
     and r.loss.target.owner~=r.origin.owner and type(r.loss.target.cityID)=='number'
     and r.loss.target.x==r.origin.x and r.loss.target.y==r.origin.y,'STORE_LOSS_EVIDENCE')
+   local m=r.loss.removed
+   assert(m==nil or type(m)=='table' and type(m.turn)=='number' and m.turn>=0 and m.turn%1==0,'STORE_LOSS_REMOVAL')
+   local hops=r.loss.hops
+   if hops~=nil then
+    assert(type(hops)=='table' and #hops>=1 and #hops<=64,'STORE_LOSS_HOPS')
+    for i,h in ipairs(hops)do
+     assert(type(h)=='table' and type(h.from)=='table' and type(h.to)=='table' and h.to.owner~=r.origin.owner
+      and h.to.x==r.origin.x and h.to.y==r.origin.y and type(h.turn)=='number' and h.turn%1==0
+      and (h.evidence==conquestEvidence or peacefulEvidence[h.evidence])
+      and (i==1 or same(h.from,hops[i-1].to)),'STORE_LOSS_HOPS')
+    end
+    assert(same(hops[#hops].to,r.loss.target),'STORE_LOSS_HOPS')
+   end
   end
+  if r.stage=='DESTROYED' then
+   local x=r.destroyed
+   assert(type(x)=='table' and destroyEvidence[x.evidence] and type(x.turn)=='number' and x.turn>=0 and x.turn%1==0
+    and type(x.from)=='table' and x.from.x==r.origin.x and x.from.y==r.origin.y
+    and (x.successor==nil)==(x.evidence=='REMOVED+EMPTY_SITE'),'STORE_DESTROYED_EVIDENCE')
+  else assert(r.destroyed==nil,'STORE_DESTROYED_EVIDENCE')end
   assert(r.referenceInvalidated==nil or r.referenceInvalidated==true,'STORE_REFERENCE_INVALIDATION')
  end
  -- Called by every old writer before entering player-wide error/repair handling.
@@ -632,14 +672,32 @@ local function CreateProgressionRecord(P,shared,storage)
   if not ok then SPCSafeCallbacks.Record(shared,'Store:tradition-tick',err)end
  end
  -- Session-only transition assembly. Never reconstruct an incomplete chain at load.
+ -- One add/initialize run on the site after an observed removal. Any new owner:
+ -- the terminal CityTransfered (or its absence) decides hop, return or founding.
+ local function extend(t,name,owner,id,x,y,turn)
+  if t.turn~=turn or type(owner)~='number' or type(id)~='number' or id<0 or id%1~=0 then return 'RETURN_CHAIN_CONFLICT'end
+  local endpoint={owner=owner,cityID=id,x=x,y=y}
+  if t.to and not same(t.to,endpoint) then return 'RETURN_CHAIN_CONFLICT'end
+  t.to=endpoint
+  if name=='CityAddedToMap' then
+   if not t.added then t.added=eventSequence end
+  elseif not t.added then return 'RETURN_CHAIN_ORDER'
+  elseif not t.initialized then t.initialized=eventSequence end
+ end
  local function track(name,owner,id,x,y)
   if not ready or fault or not root then return end
-  local current=root.current or root.origin
-  if name=='CityRemovedFromMap' and root.stage=='ACTIVE' and owner==current.owner and id==current.cityID then
-   if not root.referenceInvalidated then local n=cp(root);n.referenceInvalidated=true;n.revision=n.revision+1;save(n)end
+  local current=root.current or root.origin;local turn=Game.GetCurrentGameTurn()
+  if root.stage=='ACTIVE' then
+   if name=='CityRemovedFromMap' and owner==current.owner and id==current.cityID then
+    if not root.referenceInvalidated then local n=cp(root);n.referenceInvalidated=true;n.revision=n.revision+1;save(n)end
+    successor={turn=turn,removed=eventSequence}
+   elseif successor and (name=='CityAddedToMap' or name=='CityInitialized') and x==current.x and y==current.y then
+    transitionFault=extend(successor,name,owner,id,x,y,turn) or transitionFault
+   end
+   return
   end
   if not root.loss or root.stage~='HELD_TRANSFER' then return end
-  local old=root.loss.target;local turn=Game.GetCurrentGameTurn()
+  local old=root.loss.target
   if name=='CityRemovedFromMap' and owner==old.owner and id==old.cityID then
    if not foreignSeen then transitionFault='RETURN_FOREIGN_REFERENCE_UNOBSERVED';return end
    if transition then
@@ -647,22 +705,15 @@ local function CreateProgressionRecord(P,shared,storage)
     return -- identical repeated removal is not another generation
    end
    transition={version=1,from=cp(old),turn=turn,removed=eventSequence}
+   -- The removal is a saved fact: an empty site stays provable across a reload.
+   if not root.loss.removed then local n=cp(root);n.loss.removed={turn=turn};n.revision=n.revision+1;save(n)end
   elseif (name=='CityAddedToMap' or name=='CityInitialized') and x==old.x and y==old.y then
    -- Saved foreign objects are also added/initialized during load. They are not
    -- a return candidate. Exempt only the exact saved reference before any transfer
    -- evidence; never clear a prior fault or reconstruct a partially loaded chain.
    if not transition and not conquest and not foundation and owner==old.owner and id==old.cityID then return end
    if not transition then transitionFault='RETURN_CHAIN_ORDER';return end
-   if transition.turn~=turn or owner~=root.origin.owner or type(id)~='number' or id<0 or id%1~=0 then
-    transitionFault='RETURN_CHAIN_CONFLICT';return
-   end
-   local endpoint={owner=owner,cityID=id,x=x,y=y}
-   if transition.to and not same(transition.to,endpoint) then transitionFault='RETURN_CHAIN_CONFLICT';return end
-   transition.to=endpoint
-   if name=='CityAddedToMap' then
-    if not transition.added then transition.added=eventSequence end
-   elseif not transition.added then transitionFault='RETURN_CHAIN_ORDER'
-   elseif not transition.initialized then transition.initialized=eventSequence end
+   transitionFault=extend(transition,name,owner,id,x,y,turn) or transitionFault
   elseif name=='CityRemovedFromMap' and transition and transition.to
    and owner==transition.to.owner and id==transition.to.cityID then transitionFault='RETURN_CHAIN_TARGET_REMOVED'
   elseif name=='CityBuilt' and x==old.x and y==old.y then
@@ -675,7 +726,7 @@ local function CreateProgressionRecord(P,shared,storage)
   if not ready or fault or not root or not root.loss or root.stage~='HELD_TRANSFER' then return end
   local old=root.loss.target
   if x~=old.x or y~=old.y then return end
-  if newOwner~=root.origin.owner or oldOwner~=old.owner or type(newID)~='number' or newID<0 or newID%1~=0 then
+  if newOwner==oldOwner or oldOwner~=old.owner or type(newID)~='number' or newID<0 or newID%1~=0 then
    transitionFault='RETURN_CONQUEST_CONFLICT';return
   end
   local row={fromOwner=oldOwner,to={owner=newOwner,cityID=newID,x=x,y=y},turn=Game.GetCurrentGameTurn(),sequence=eventSequence}
@@ -685,6 +736,7 @@ local function CreateProgressionRecord(P,shared,storage)
  local function rememberFault(name)
   if transitionFault and not firstTransitionFault then
    firstTransitionFault={reason=transitionFault,name=name,event=cp(nativeEvents[name])}
+   noteFailure(shared,'CHAIN',transitionFault..' @'..name,root and root.origin.x,root and root.origin.y)
   end
  end
  local function trackSafely(name,...)
@@ -1188,7 +1240,7 @@ local function CreateProgressionRecord(P,shared,storage)
  restore() -- before Binding/Journal/Flow/Investment register load callbacks
  -- No absence/failed getter is confirmation. A matched native ownership event is required.
  function d.IsExitTarget(c,loss)
-  if not ready or fault or not root or not root.loss or not loss or not same(loss,root.loss) then return false end
+  if not ready or fault or not root or root.stage~='HELD_TRANSFER' or not root.loss or not loss or not same(loss,root.loss) then return false end
   local ok,r=pcall(ref,c)
   return ok and same(r,loss.target) and r.owner~=root.origin.owner
  end
@@ -1418,9 +1470,110 @@ local function CreateProgressionRecord(P,shared,storage)
   captureDeferred(n,true)
   assert(returnCurrent(generation,revision,loss,c,current,registration),'RETURN_CONTEXT_CHANGED')
   n.revision=n.revision+1;save(n)
-  finished={};attempts={};exitTickets={};transition=nil;transitionFault=nil;firstTransitionFault=nil;conquest=nil;foundation=nil;foreignSeen=false;d.exitErrors={};d.exitStatus='NOT_CONFIRMED';d.returnStatus='CONFIRMED_CURRENT_FACTS_REQUIRED'
+  finished={};attempts={};exitTickets={};resetChain();d.exitErrors={};d.exitStatus='NOT_CONFIRMED';d.returnStatus='CONFIRMED_CURRENT_FACTS_REQUIRED'
   if resumedTradition then publishFact(shared,c,'TRADITION_COMMITTED',n,nil,'TRADITION')end
   return true
+ end
+ -- One tenure end per record: a confirmed loss or the destruction of an ACTIVE city.
+ local lossReasons={engineering='EST_OWNER_CHANGED',manuscript='RMS_OWNER_CHANGED',dialogue='易主取消未完成对话；已成功历史保留',
+  capital='CAPITAL_OWNER_CHANGED',development='DEVELOPMENT_OWNER_CHANGED'}
+ local destroyReasons={engineering='EST_CITY_DESTROYED',manuscript='RMS_CITY_DESTROYED',dialogue='城市被摧毁，取消未完成对话；已成功历史保留',
+  capital='CAPITAL_CITY_DESTROYED',development='DEVELOPMENT_CITY_DESTROYED'}
+ function endTenure(n,why)
+  if not isolated.claimTimer then n.claimTimer=nil end
+  if n.restructuring and (n.restructuring.phase=='REALLOCATING' or n.restructuring.phase=='CONSUMING')then n.restructuring=R.Discard(n.restructuring)end
+  if not isolated.engineering and n.engineering then n.engineering=SPCEngineeringStudyModel.Cancel(n.engineering,why.engineering)end
+  if not isolated.manuscript and n.manuscript then n.manuscript=SPCResearchManuscriptModel.Cancel(n.manuscript,why.manuscript)end
+  if not isolated.dialogue and n.dialogue then n.dialogue=SPCDialogueProjectModel.Cancel(n.dialogue,why.dialogue)end
+  if not isolated.researchTradition and n.researchTradition then n.researchTradition.state='OWNER_POLICY_UNRESOLVED' end
+  if not isolated.capital and n.capital then
+   local C=SPCCapitalInvestmentModel
+   n.capital=C.Encode(C.Terminate(C.Decode(n.capital),why.capital))
+  end
+  if not isolated.development and n.development then
+   local D=SPCDevelopmentInvestmentModel
+   n.development=D.Encode(D.Terminate(D.Decode(n.development),why.development))
+  end
+ end
+ function resetChain()
+  transition=nil;transitionFault=nil;firstTransitionFault=nil;conquest=nil;foundation=nil;foreignSeen=false;successor=nil
+ end
+ -- A foreign-to-foreign hop while HELD. The endpoint moves only on a complete
+ -- same-turn chain whose city still names this record's founder.
+ function hop(c,current,transferType)
+  local ok,why=pcall(function()
+   assert(not transitionFault,transitionFault)
+   assert(foreignSeen and transition and transition.initialized,'HOP_CHAIN_MISSING')
+   assert(transition.turn==Game.GetCurrentGameTurn() and same(transition.to,current) and same(transition.from,root.loss.target),'HOP_CHAIN_INCOMPLETE')
+   local peaceful=peacefulReason(P,transferType)
+   if conquest then
+    assert(not peaceful and conquest.fromOwner==root.loss.target.owner and same(conquest.to,current)
+     and conquest.turn==transition.turn and conquest.sequence<transition.added,'HOP_CONQUEST_CONFLICT')
+   else assert(peaceful,'HOP_TRANSFER_TYPE_UNCONFIRMED')end
+   local founder=founderOf(root);assert(founder~=nil,'HOP_FOUNDER_UNKNOWN')
+   local read,original=pcall(function()return c:GetOriginalOwner()end)
+   assert(read and type(original)=='number','HOP_FOUNDER_UNAVAILABLE')
+   assert(original==founder,'HOP_FOUNDER_MISMATCH')
+   local token=c:GetProperty(M.Keys.TOKEN);assert(token==nil or token==root.base.token,'HOP_BINDING_CONFLICT')
+   local n=cp(root);local hops=n.loss.hops or {}
+   assert(#hops<64,'HOP_LIMIT')
+   hops[#hops+1]={from=cp(root.loss.target),to=cp(current),turn=transition.turn,evidence=conquest and conquestEvidence or peaceful}
+   n.loss.hops=hops;n.loss.target=cp(current);n.loss.removed=nil;n.revision=n.revision+1;save(n)
+   -- Finished withdrawals stay finished: their carriers left with the old endpoint.
+   attempts={};exitTickets={};resetChain();d.hopRejection=nil
+  end)
+  if not ok then
+   local text=errorText(why,'HOP_READ_FAILED');d.hopRejection=text:match('[A-Z][A-Z_]+[A-Z]') or text:sub(1,120)
+   noteFailure(shared,'HOP',d.hopRejection,root.origin.x,root.origin.y)
+  end
+ end
+ local function siteRemoved()
+  return root.stage=='HELD_TRANSFER' and root.loss~=nil and root.loss.removed~=nil
+   or root.stage=='ACTIVE' and root.referenceInvalidated==true
+ end
+ function d.RemovalObserved()return ready and not fault and root~=nil and siteRemoved() or false end
+ -- Razing has no native event. The site is destroyed only after the city on it was
+ -- removed, and then it is either empty or holds a successor founded there: an
+ -- add/initialize run with no CityTransfered whose founder is its owner.
+ local function destroy(founding)
+  assert(siteRemoved(),'DESTROY_REMOVAL_UNOBSERVED')
+  assert(not transitionFault,transitionFault)
+  local site=root.origin;local c=CityManager.GetCityAt(site.x,site.y)
+  local evidence,next
+  if not c then
+   local plot=assert(Map.GetPlot(site.x,site.y),'DESTROY_PLOT_UNAVAILABLE')
+   assert(plot:IsCity()==false,'DESTROY_SITE_UNCONFIRMED')
+   evidence='REMOVED+EMPTY_SITE'
+  else
+   local chain=root.stage=='ACTIVE' and successor or transition;local r=ref(c)
+   assert(chain and chain.initialized and same(chain.to,r),'DESTROY_SUCCESSOR_UNOBSERVED')
+   assert(not chain.transferred,'DESTROY_SUCCESSOR_TRANSFERRED')
+   local read,original=pcall(function()return c:GetOriginalOwner()end)
+   assert(read and original==r.owner,'DESTROY_SUCCESSOR_FOUNDER_MISMATCH')
+   if founding then assert(same(ref(founding),r),'DESTROY_SUCCESSOR_CONFLICT')end
+   evidence='REMOVED+FOUNDED_SUCCESSOR';next=r
+  end
+  local n=cp(root)
+  if n.stage=='ACTIVE' then endTenure(n,destroyReasons)end -- a loss already ended a HELD tenure
+  n.destroyed={evidence=evidence,turn=Game.GetCurrentGameTurn(),from=cp(n.loss and n.loss.target or n.current or n.origin),successor=next}
+  n.stage='DESTROYED';n.revision=n.revision+1;save(n)
+  finished={};attempts={};exitTickets={};resetChain();d.destroyRejection=nil
+  storage.Release()
+ end
+ -- Founding path: raises so the admission fails with the named reason.
+ function d.SettleFounding(c)
+  assert(ready and not fault and root,'DESTROY_RECORD_UNAVAILABLE')
+  local ok,why=pcall(destroy,c)
+  if not ok then noteFailure(shared,'DESTROY',errorText(why,'DESTROY_FAILED'),root.origin.x,root.origin.y);error(why,0)end
+ end
+ -- Turn and load boundaries: every event run has ended, so a missing transfer is final.
+ function d.SettleRemoval()
+  if not ready or fault or not root or not siteRemoved() then return end
+  local ok,why=pcall(destroy)
+  if not ok then
+   local text=errorText(why,'DESTROY_FAILED');local code=text:match('[A-Z][A-Z_]+[A-Z]') or text:sub(1,120)
+   if d.destroyRejection~=code then d.destroyRejection=code;noteFailure(shared,'DESTROY',code,root.origin.x,root.origin.y)end
+  end
  end
  local function reconcile(newOwner,newID,oldOwner,transferType,returnGuarded)
   if not ready or fault or not root then return end
@@ -1435,35 +1588,29 @@ local function CreateProgressionRecord(P,shared,storage)
    if recapture(c,current,newOwner,newID,oldOwner,transferType) then return
    elseif not root.loss and current.owner~=root.origin.owner and oldOwner==root.origin.owner
     and newOwner==current.owner and newID==current.cityID then
-    local n=cp(root);n.stage='HELD_TRANSFER';if not isolated.claimTimer then n.claimTimer=nil end;n.revision=n.revision+1
-    if n.restructuring and (n.restructuring.phase=='REALLOCATING' or n.restructuring.phase=='CONSUMING')then n.restructuring=R.Discard(n.restructuring)end
-    if not isolated.engineering and n.engineering then n.engineering=SPCEngineeringStudyModel.Cancel(n.engineering,'EST_OWNER_CHANGED')end
-    if not isolated.manuscript and n.manuscript then n.manuscript=SPCResearchManuscriptModel.Cancel(n.manuscript,'RMS_OWNER_CHANGED')end
-    if not isolated.dialogue and n.dialogue then n.dialogue=SPCDialogueProjectModel.Cancel(n.dialogue,'易主取消未完成对话；已成功历史保留')end
-    if not isolated.researchTradition and n.researchTradition then n.researchTradition.state='OWNER_POLICY_UNRESOLVED' end
+    local n=cp(root);n.stage='HELD_TRANSFER';n.revision=n.revision+1
+    endTenure(n,lossReasons)
     n.ownerChanges=(n.ownerChanges or 0)+1
-    if not isolated.capital and n.capital then
-     local C=SPCCapitalInvestmentModel
-     n.capital=C.Encode(C.Terminate(C.Decode(n.capital),'CAPITAL_OWNER_CHANGED'))
-    end
-    if not isolated.development and n.development then
-     local D=SPCDevelopmentInvestmentModel
-     n.development=D.Encode(D.Terminate(D.Decode(n.development),'DEVELOPMENT_OWNER_CHANGED'))
-    end
     if not isolated.commerce and n.commerce then n.commerce=commerceTransition(n,'OwnerChanged',current.owner,Game.GetCurrentGameTurn())end
     n.loss={origin=cp(root.origin),target=current,evidence='CityTransfered+live_reference'};captureDeferred(n,false);save(n)
-    finished={};attempts={};exitTickets={};d.exitErrors={};transition=nil;transitionFault=nil;firstTransitionFault=nil;conquest=nil;foundation=nil;foreignSeen=false
+    finished={};attempts={};exitTickets={};d.exitErrors={};transition=nil;transitionFault=nil;firstTransitionFault=nil;conquest=nil;foundation=nil;foreignSeen=false;successor=nil
+   elseif root.loss and root.stage=='HELD_TRANSFER' and newOwner~=nil and newOwner~=root.origin.owner
+    and oldOwner==root.loss.target.owner and newOwner==current.owner and newID==current.cityID then
+    hop(c,current,transferType)
    end
    d.observation='READABLE'
   end)
   if returning and not returnGuarded then returnBusy=false end
-  if not ok then local text=errorText(err,'RETURN_READ_FAILED');d.observation='UNKNOWN: '..text;d.returnRejection=text:match('RETURN_[A-Z_]+') or d.returnRejection end
+  if not ok then
+   local text=errorText(err,'RETURN_READ_FAILED');d.observation='UNKNOWN: '..text;d.returnRejection=text:match('RETURN_[A-Z_]+') or d.returnRejection
+   noteFailure(shared,'RETURN',d.returnRejection or text:sub(1,120),root.origin.x,root.origin.y)
+  end
   d.ExitConfirmed()
  end
  -- Manager forwards bounded native events; each record retains its own state.
  function d.Handle(name,...)
-  if name=='LoadScreenClose' then reconcile();recoverDeferred('LOAD_COMPLETE');return end
-  if not ready or fault or not root then return end
+  if name=='LoadScreenClose' then reconcile();recoverDeferred('LOAD_COMPLETE');d.SettleRemoval();return end
+  if not ready or fault or not root or root.stage=='DESTROYED' then return end
   local owner,id,x,y=...
   if name=='CityTransfered'and root.loss and root.stage=='HELD_TRANSFER'and owner==root.origin.owner and x==root.loss.target.owner then
    if returnBusy then return end;returnBusy=true -- protects Handle's relevance lookup too
@@ -1471,6 +1618,7 @@ local function CreateProgressionRecord(P,shared,storage)
    local ok,why=pcall(function()
     local c=CityManager.GetCityAt(root.origin.x,root.origin.y);if not c then return end
     local r=ref(c);if r.owner~=owner or r.cityID~=id then return end
+    if transition then transition.transferred=true end
     pcall(observe,name,unpack(arguments,1,argumentCount))
     reconcile(owner,id,x,y,true)
    end)
@@ -1490,7 +1638,9 @@ local function CreateProgressionRecord(P,shared,storage)
   else relevant=x==root.origin.x and y==root.origin.y end
   if not relevant then return end
   pcall(observe,name,...)
-  if name=='CityTransfered' then reconcile(...)
+  if name=='CityTransfered' then
+   if transition then transition.transferred=true end;if successor then successor.transferred=true end
+   reconcile(...)
   elseif name=='CityConquered' then
    if not pcall(trackConquest,...) then transitionFault='RETURN_CHAIN_READ_FAILED'end
    rememberFault(name)
@@ -1530,6 +1680,7 @@ function SPCCityProgressionStore.Start(P,shared)
  local function int(v)return type(v)=='number' and v>=0 and v<1000000000 and v%1==0 end
  local function referenceKey(r)
   if type(r)~='table' then return nil end
+  if r.stage=='DESTROYED' then return type(r.base)=='table' and type(r.base.token)=='string' and 'DESTROYED:'..r.base.token or nil end
   local a
   -- Presence, not truthiness: malformed selected endpoints must not fall back.
   if r.loss~=nil then
@@ -1579,6 +1730,11 @@ function SPCCityProgressionStore.Start(P,shared)
   local storage={}
   storage.Check=check
   storage.CanExit=function()return not fault and not writing end -- pure collection barrier
+  -- A destroyed record frees its site for a new city; its index entry and history stay.
+  function storage.Release()
+   local r=envelope.records[token];assert(r and r.stage=='DESTROYED','STORE_RELEASE_NOT_DESTROYED')
+   local pos=r.origin.x..':'..r.origin.y;if positions[pos]==token then positions[pos]=nil end
+  end
   function storage.Read()
    check()
    if not admitting then
@@ -1638,8 +1794,10 @@ function SPCCityProgressionStore.Start(P,shared)
  local function loadIndex(v)
   index=copyIndex(v);positions={};envelope={records={}};reservations={}
   for token,a in pairs(index.entries)do
-   local pos=a.x..':'..a.y;assert(not positions[pos],'STORE_LOCATION_COLLISION');positions[pos]=token
    local readOK,row=pcall(function()return cp(Game:GetProperty(PREFIX..token))end)
+   if not (readOK and type(row)=='table' and row.stage=='DESTROYED') then
+    local pos=a.x..':'..a.y;assert(not positions[pos],'STORE_LOCATION_COLLISION');positions[pos]=token
+   end
    local good=readOK and pcall(function()
     if row~=nil then assert(type(row)=='table' and (row.schema==2 or row.schema==3) and type(row.binding)=='table' and row.binding.schema==2 and same(row.origin,{owner=a.owner,cityID=a.cityID,x=a.x,y=a.y}) and type(row.base)=='table' and row.base.token==token,'INDEX_RECORD_CONFLICT')end
    end)
@@ -1912,8 +2070,14 @@ function SPCCityProgressionStore.Start(P,shared)
   end
   local c=CityManager.GetCityAt(x,y)
   -- Retained historical locations, including HELD records, never enroll again.
-  if c and (store.Owns(c) or legacyPresent(c)) then return end
-  for _,r in pairs(envelope.records)do if r.origin.x==x and r.origin.y==y then return end end
+  -- A record whose city was observed removed admits only a founding, which must
+  -- settle it as destroyed (admit); destroyed records no longer hold the site.
+  local site=positions[x..':'..y];local w=site and workers[site]
+  local removed=w and w.RemovalObserved()
+  if c and ((store.Owns(c) and not removed) or legacyPresent(c)) then return end
+  for token,r in pairs(envelope.records)do
+   if r.origin.x==x and r.origin.y==y and r.stage~='DESTROYED' and not (removed and token==site) then return end
+  end
   if #pending>=LIMIT then freshOverflow=true;return end
   q={reference={owner=owner,cityID=id,x=x,y=y},turn=Game.GetCurrentGameTurn(),completions={}}
   pending[#pending+1]=q
@@ -1994,6 +2158,7 @@ function SPCCityProgressionStore.Start(P,shared)
    assert(q.turn==Game.GetCurrentGameTurn(),'FOUNDATION_CROSS_TURN')
    local c=assert(CityManager.GetCityAt(q.reference.x,q.reference.y),'FOUNDATION_CITY_UNAVAILABLE')
    assert(P.IsTestPlayer(q.reference.owner) and same(reference(c),q.reference),'FOUNDATION_REFERENCE_CHANGED')
+   if not acquired then local prior=find(c);if prior then prior.SettleFounding(c)end end
    assert(not store.Owns(c) and not legacyPresent(c),'FOUNDATION_EXISTING_HISTORY')
    local acquisition
    if acquired then
@@ -2017,6 +2182,8 @@ function SPCCityProgressionStore.Start(P,shared)
      eligibleSource=level=='CIVILIZATION_LEVEL_CITY_STATE' or level=='CIVILIZATION_LEVEL_FREE_CITIES'
     end
     assert(eligibleSource and old:IsHuman()==false and not P.IsTestPlayer(q.oldOwner),'ACQUISITION_SOURCE_INELIGIBLE')
+    local read,founder=pcall(function()return c:GetOriginalOwner()end)
+    assert(read and integer(founder),'ACQUISITION_FOUNDER_UNAVAILABLE')
     local set={};local seen={}
     q.stage='区域快照读取'
     local districts=assert(c:GetDistricts(),'ACQUISITION_DISTRICTS_UNAVAILABLE')
@@ -2030,7 +2197,7 @@ function SPCCityProgressionStore.Start(P,shared)
      local row=assert(P.Info('Districts',district:GetType()),'ACQUISITION_DISTRICT_TYPE')
      local kind=family(row.DistrictType);if complete and kind then set[kind]=true end
     end
-    acquisition={evidence=q.transferEvidence,reference=cp(q.reference),oldOwner=q.oldOwner,
+    acquisition={evidence=q.transferEvidence,reference=cp(q.reference),oldOwner=q.oldOwner,founder=founder,
      turn=q.turn,conquered=q.conquest and q.conquest.sequence,added=q.added,initialized=q.initSequence,transferred=q.transferred,
      legacySet=set,mode=next(set) and 'LEGACY_CLAIM' or 'FIRST_COMPLETION'}
    end
@@ -2172,6 +2339,9 @@ function SPCCityProgressionStore.Start(P,shared)
     -- Hold pending candidates only; never poison an unrelated existing-city writer.
     for _,q in ipairs(pending)do if not q.error then q.error=tostring(err)end end
    end
+   for _,q in ipairs(pending)do if q.error and not q.noted then
+    q.noted=true;noteFailure(shared,'ADMISSION',q.error,q.reference.x,q.reference.y)
+   end end
   end)
  end
  freshHook(Events,'LoadScreenClose',function()initializeNew();freshReady=not fault and initialized end)
@@ -2253,6 +2423,11 @@ function SPCCityProgressionStore.Start(P,shared)
    for _,w in pairs(workers)do w.Handle(name,...)end
   end)
  end
+ local turnSettle=P.Field(Events,'PlayerTurnActivated')
+ if turnSettle and turnSettle.Add then turnSettle.Add(function()
+  if fault or writing then return end
+  for _,w in pairs(workers)do w.SettleRemoval()end
+ end)end
  for _,name in ipairs({'LoadScreenClose','CityTransfered','CityAddedToMap','CityRemovedFromMap','CityInitialized'})do listen(Events,name)end
  listen(GameEvents,'CityConquered');listen(GameEvents,'CityBuilt')
 end

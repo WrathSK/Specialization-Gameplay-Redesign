@@ -163,6 +163,8 @@ class Production(unittest.TestCase):
    expected.insert(expected.index('SPCEngineeringStudyProjects')+1,'SPCResearchManuscriptProjects')
   if "composition.Run('ResearchExchange'" in s: # B557 approved 学术协作 owner (D0072)
    expected.insert(expected.index('SPCResearchChair')+1,'SPCResearchExchange')
+  if 'SPCOwnershipDiagnostics' in s: # B558 isolated ownership probe, last optional startup
+   expected.append('SPCOwnershipDiagnostics')
   self.assertEqual([n for n in names if n!='SPCLegacyCleanup'],expected)
   self.assertLess(s.index("composition.Run('CityProgressionStore'"),s.index("composition.Run('LegacyCleanup'"))
   next_owner='EffectiveFacts' if retired else 'BindingProbe'

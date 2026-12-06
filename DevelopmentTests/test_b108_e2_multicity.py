@@ -21,7 +21,7 @@ local function encode(v)
  table.sort(rows);return '{'..table.concat(rows,',')..'}'
 end
 local function start()
- Map={GetGridSize=function()return 200,100 end}
+ Map={GetGridSize=function()return 200,100 end,GetPlot=function(x,y)return {IsCity=function()return CityManager.GetCityAt(x,y)~=nil end}end}
  saved=false;GameConfiguration={IsSavedGame=function()return saved end,GetStartTurn=function()return 0 end}
  EventSubTypes={FOUND_CITY=-1828126782}
  reset(1);props={};cities={};units={};writes=0;cityWrites=0;kills=0;writeN=0;fail=nil

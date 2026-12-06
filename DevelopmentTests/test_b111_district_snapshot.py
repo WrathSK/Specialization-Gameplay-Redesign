@@ -8,7 +8,7 @@ s=(R/'DevelopmentTests/test_b108_e2_multicity.py').read_text()
 header=s[:s.index('-- Scale and write locality')]
 cases=r'''
 local function ai(c)
- c.s.ref.owner=3
+ c.s.ref.owner=3;c.s.original=3
  Players[3]={IsMajor=function()return true end,IsHuman=function()return false end}
  c.GetDistricts=function()local rows={};for _,v in pairs(ds)do if v:GetCity()==c then rows[#rows+1]=v end end;return {GetNumDistricts=function()return #rows end,GetDistrictByIndex=function(_,i)assert(i>=0 and i<#rows);return rows[i+1]end}end
  return c

@@ -786,3 +786,6 @@ pcall(function()include('EventTimingDiagnostics');SPCEventTimingDiagnostics.Star
 
 -- B399 optional read-only boundary observer; no composition/business dependency.
 pcall(function()include('PlaytestBoundaryDiagnostics');SPCPlaytestBoundaryDiagnostics.Start(P,shared)end)
+
+-- B558 optional city-ownership probe; reads shared.OwnershipFailures only, deletable.
+pcall(function()include('OwnershipDiagnostics');SPCOwnershipDiagnostics.Start(P,shared)end)

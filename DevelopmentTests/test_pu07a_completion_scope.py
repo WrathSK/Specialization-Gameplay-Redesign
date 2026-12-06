@@ -3,6 +3,7 @@ Actual Store/Claim Lua with explicit native doubles. Private writer/storage
 instrumentation is test-only; frozen fixtures/assertions are not rewritten.
 """
 from hashlib import sha256
+import re
 import subprocess,unittest
 from refactor_harness import ROOT,SOURCES,executed,measure
 from test_refactor_s7d5 import profile
@@ -139,7 +140,9 @@ class HealthyDifferential(unittest.TestCase):
     for source in (fixed,None):
      STORE_SOURCE=source;v=claims();v.globals().count=count
      v.execute("for i=1,count do local c=N.first(i+2);T.complete(c,i%2==0 and 'DISTRICT_CAMPUS'or'DISTRICT_THEATER');T.invest(c,50000+i);assert(T.control(c).potential==2)end;normal=T.encode(T.props());normalWrites=T.writes();local writes=T.writes();T.reload();assert(T.encode(T.props())==normal and T.writes()==writes)")
-     pair.append((v.eval('normal'),v.eval('normalWrites')))
+     # B558 accepted save-shape addition: acquisitions also record the native founder.
+     normal=v.eval('normal') if source else re.sub(r'founder=\d+,','',v.eval('normal'))
+     pair.append((normal,v.eval('normalWrites')))
     self.assertEqual(pair[0],pair[1]);rows.append(count)
   finally:STORE_SOURCE=original
   measure('PU07a_healthy_fixed_source',{'baseline':BASE,'fresh_cities_per_run':rows,'same_saved_values_and_write_count':True,'load_writes':0,'native_game_claim':False})

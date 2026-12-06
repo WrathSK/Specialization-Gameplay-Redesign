@@ -173,5 +173,49 @@ class GuidanceDependents(unittest.TestCase):
         self.assertFalse(l.eval("chair.errors[0][2]"))
 
 
+class OwnershipChange(unittest.TestCase):
+    """B558: a source or receiver city changes owner."""
+    fixture = GuidanceDependents.fixture
+
+    def capture(self, l, module):
+        l.execute(f"""exits={{}};removed={{}}
+        local store={{ReferenceToken=shared.CityProgressionStore.ReferenceToken,RegisterExit=function(n,f)exits[n]=f end,RegisterReturn=function()end,
+         RemoveOwned=function(c,loss,names)
+          assert(loss.confirmed,'EXIT_NOT_CONFIRMED')
+          for _,name in ipairs(names)do removed[#removed+1]=name
+           local row=P.Info('Buildings',name);local b=c:GetBuildings()
+           if row and P.HasBuilding(b,row.Index)then P.RemoveBuilding(b,row.Index)end
+          end end}}
+        local s2={{}};for k,v in pairs(shared)do s2[k]=v end;s2.CityProgressionStore=store
+        if not SPC{module} then include('{module}')end;SPC{module}.Start(P,s2)""")
+
+    def test_source_loss_drops_receivers_at_player_audit(self):
+        l = self.fixture()
+        self.assertEqual(l.eval("cc('BUILDING_UNIVERSITY',cities[2])"), 2)
+        l.execute("""cities[1].owner=9
+        shared.NetworkBridge.CurrentResearchBatch=function(pid)
+          return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={},levels={},rolesPending={}}end
+        chair.Audit({player=0})""")
+        self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])"), 0)
+        self.assertFalse(l.eval("chair.errors[0] and chair.errors[0][2]"))
+
+    def test_receiver_loss_exit_removes_every_guidance_carrier(self):
+        l = self.fixture()
+        self.capture(l, 'ResearchChair')
+        self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])+cc('BUILDING_UNIVERSITY',cities[2])"), 3)
+        l.execute("cities[2].owner=9;exits.ResearchChair(cities[2],{confirmed=true})")
+        for b in ('LIBRARY', 'UNIVERSITY', 'RESEARCH_LAB'):
+            self.assertEqual(l.eval(f"cc('BUILDING_{b}',cities[2])"), 0, b)
+        # Every target x bit, exact IDs only (no prefix scan).
+        self.assertEqual(l.eval('#removed'), l.eval("#P.Rows('SPC_ResearchChairTargets')*SPCResearchChair.Bits"))
+
+    def test_exchange_exit_names_its_ten_carriers(self):
+        l = self.fixture()
+        self.capture(l, 'ResearchExchange')
+        l.execute("exits.ResearchExchange(cities[1],{confirmed=true})")
+        self.assertEqual(l.eval('#removed'), 10)
+        self.assertEqual(l.eval("(function()local s={};for _,n in ipairs(removed)do assert(not s[n]);s[n]=true end;return true end)()"), True)
+
+
 if __name__ == '__main__':
     unittest.main()

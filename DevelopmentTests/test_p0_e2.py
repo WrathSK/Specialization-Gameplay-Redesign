@@ -15,8 +15,9 @@ local function events()return setmetatable({},{__index=function(t,k)local e=even
 local K=SPCCityProgressionStore.KEY
 local props,cities,units,writes,cityWrites,kills,governor,fail,writeN
 local function mkcity(s)
- local c={s=s}
+ local c={s=s};s.original=s.original or (s.ref and s.ref.owner) -- native founder never changes
  function c:GetOwner()return self.s.ref.owner end;function c:GetID()return self.s.ref.cityID end
+ function c:GetOriginalOwner()return self.s.original end
  function c:GetX()return self.s.ref.x end;function c:GetY()return self.s.ref.y end
  function c:GetProperty(k)for n,key in pairs(M.Keys)do if key==k then return M.Copy(self.s.values[n])end end end
  function c:SetProperty(k,v)cityWrites=cityWrites+1;for n,key in pairs(M.Keys)do if key==k then self.s.values[n]=M.Copy(v);return end end;error('unexpected city key')end

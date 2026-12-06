@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1189
-Implementation Build: develop B557.584 / modinfo584. Installed temporary B557.584 / modinfo584. Stable B528.555 / modinfo555.
+Status Revision: S1190
+Implementation Build: develop B558.585 / modinfo585. Installed temporary B557.584 / modinfo584. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,16 +13,29 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B557.584 / modinfo584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B557.584](#research-network-batch-installed--s1189)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B558.585 / modinfo585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B557.584](#research-network-batch-installed--s1189)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B557.584（含 B556.583）已安装。等待 Owner 一次合并短测（`USER_GAME_TEST_REQUIRED`）。 |
+| Next action | B557.584（含 B556.583）已安装，等待 Owner 合并短测。B558.585 易主情形补全未安装；安装与新开局易主短测均待 Owner（`USER_GAME_TEST_REQUIRED`）。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### City ownership case handling — S1190
+
+B558.585 按 Owner 2026-12-05 决定（方案 3、4 驳回，继续 fail-fast；方案 1、2 批准；夷平按“同回合有无 CityTransfered”区分；“先这样实施吧”）补全城市易主未处理情形。完整情形表见[报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文阅读版](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）。
+
+- 多次易主后收回：外国之间转手时，若同回合 Removed→Added→Initialized 链完整、转移类型可确认、`GetOriginalOwner()` 与记录建城者一致，则把 `loss.target` 移到新持有者，旧终点记入 `loss.hops`；已完成的退出保持完成，未完成的对新终点重试。之后由原玩家收回按原有规则恢复。
+- 夷平与重建：城市移除后，在回合开始、读档完成或测试玩家在该格建城时结算。地块已无城市 → `DESTROYED`（`REMOVED+EMPTY_SITE`）；同格有新建城（未经转移、建城者即主人）→ `DESTROYED`（`REMOVED+FOUNDED_SUCCESSOR`）。新城按普通建城另行登记，旧记录释放位置。经转移到达的城市、读档后才看到的继任城等仍 fail-fast 并给出原因。
+- 取得城市时记录原生建城者（`acquisition.founder`）。
+- 失败留证：每次拒绝写入共享失败记录（CHAIN／RETURN／HOP／DESTROY／ADMISSION，最多 32 行）。独立探针 `OwnershipDiagnostics.lua` 把易主事件（参数、地块城市、建城者、`Plot:IsCity()`）与失败原因写入采集日志；删除探针不改变业务。失败记录不读取回合时钟，以免改变既有时序门禁。
+
+存档新增字段均为可选（`loss.hops`、`loss.removed`、`acquisition.founder`、`destroyed`、阶段 `DESTROYED`），旧存档可用；但 B558 之前取得的城市没有建城者记录，其多次易主会以 `HOP_FOUNDER_UNKNOWN` 失败，因此易主短测需要新开局。
+
+验证 `LOCAL_SIMULATION_PASS`：新增 `test_city_ownership_cases`（15 项）与 `test_b557_research_network.OwnershipChange`（3 项）；全量 499 模块与 B557.584 基线比较无新增失败；CurrentGameplay 42/42。旧测试夹具补 `GetOriginalOwner`／`Map.GetPlot`，来源归因测试剥离新增 `founder` 字段，启动顺序测试追加探针。未安装。原生事件顺序待实机（`USER_GAME_TEST_REQUIRED`，新开局一次）：玩家→A→B→玩家多次易主收回；攻占后立即夷平；同回合与隔回合在原址重建。
 
 ### Research network batch installed — S1189
 
