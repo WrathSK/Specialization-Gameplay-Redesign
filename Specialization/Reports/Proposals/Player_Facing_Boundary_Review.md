@@ -1,6 +1,6 @@
 # 玩家可见的边界规则审阅
 
-负责人裁定 D0064 · 2026-11-21。初审依据为 D0063、develop B535.562（`421e6f88`）。本次核对 B536.563（`8b490a84`），该包仅移出八份未启用的脚本。本机稳定版为 B528.555。考察团挂靠入口的后续实现见 [B537 本地验证](../../Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。
+负责人裁定 D0064 · 2026-11-21。初审依据为 D0063、develop B535.562（`421e6f88`）。本次核对 B536.563（`8b490a84`），该包仅移出八份未启用的脚本。本机稳定版为 B528.555。考察团挂靠入口的后续实现见 [B537 本地验证](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。
 
 本稿只讨论当前构建新开局及同构建读档。同样看到“待确认”，玩家可能遇到三种情况。交割仍待证实，收到可靠消息后可以继续。设计已经允许继续，但这个版本还没有入口。或者游戏可能已经扣过钱、消耗过单位，再试一次会造成双份结果。本稿从玩家实际能做什么写起，供审阅现行四专业、城市身份和国内网络中会改变收益、资格、名额或城市历史的边界。诊断日志的长度等纯内部限制不在此列。
 

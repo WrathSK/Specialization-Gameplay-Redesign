@@ -8,12 +8,12 @@
 
 | 要追查的行为 | 实施与验证入口 |
 |---|---|
-| 风雅熏陶的建筑业绩与馆藏更新 | [L1 实施](P0_L1_Aesthetic.md)、[B527 实机与冷读档](../../Status/Specialization_P0_Status.md#b527-hd-great-work-and-cold-load-evidence-reviewed--s1091) |
+| 风雅熏陶的建筑业绩与馆藏更新 | [L1 实施](P0_L1_Aesthetic.md)、[B527 实机与冷读档](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#b527-hd-great-work-and-cold-load-evidence-reviewed--s1091) |
 | 意义延展的领域产出和主题化 | [L2 实施与失败证据](P0_L2_Meaning.md#当前切片与停止点)，政府广场／外交区的文化追加已有设计规则，原生实现仍待定域验证。主题化见[现行文化设计](../../Design/Culture.md) |
 | 巨作启迪的各类伟人点数 | [L3 选用的原生百分比接口及精确归因限制](P0_L3_Inspiration.md) |
 | 时代对话的完整回合、额度、历史及旅游业绩 | [M 真实项目与累计投影](P0_M_Dialogue.md)、[B177 原生验证范围](../../Status/Validation/Results/Specialization_B177_Dialogue_Cumulative_Native_Result.md) |
 | 考察团训练、旅行、任务和见闻 | [N 实施与原生异常记录](P0_N_Expedition.md)，[结项后保留的人文考察团问题](../../Reports/Proposals/Architecture_Convergence_Closeout_Review.md#结项后继续保留的事项) |
-| 文化网络分发以及重新连通 | [N3 见闻与分发合同](P0_N_Expedition.md#n3culture-network与精确旧eureka退出)、[B232 当时的更新与退出](../../Status/Validation/Results/Specialization_B232_Native_Review.md)、[B527 无 HD 实际收益和环境范围](../../Status/Specialization_P0_Status.md#b527-no-hd-culture-network-and-load-readiness-verified--s1093) |
+| 文化网络分发以及重新连通 | [N3 见闻与分发合同](P0_N_Expedition.md#n3culture-network与精确旧eureka退出)、[B232 当时的更新与退出](../../Status/Validation/Results/Specialization_B232_Native_Review.md)、[B527 无 HD 实际收益和环境范围](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#b527-no-hd-culture-network-and-load-readiness-verified--s1093) |
 | 机构后续与馆藏时代展示 | [U2 保留的展示方案](P0_U2_Culture_Era.md) |
 
 下方保留早期接口、技术分界与已记录的测试限制。具体实施和待办按其所属构建解读。

@@ -10,7 +10,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1199",
+    "status": "S1200",
     "runtime": "B561.588 / modinfo588",
     "military": "D0071",
     "harbor": "D0072",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1199 D0072 A0192. B561.588 error position chain split installed temporarily; native NetworkBridge prune message next.",
+  "context_review_status": "S1200 D0072 A0192. Status compacted to current state plus one rolling ownership diagnostics entry; S1142–S1199 retrievable at 4e592a85. B561.588 temporary package; NetworkBridge exit error text still missing.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -60,7 +60,7 @@
     "boundary": "Design presence is not implementation authorization or dependency expansion. Government/Military/Harbor and other future Design remain metadata, not required context for four-profession P0 batches.",
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
-  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#error-position-chain-split--s1198",
+  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
   "source_status": "B561.588 / modinfo588 splits native error position chains on top of B560.587 exit error text diagnostics: failure reasons are kept up to 1000 characters in memory and the probe emits the compressed file:line chain (failureSite/failureSiteMore) apart from the message (failureText). B560 native showed the NetworkBridge exit failing inside prune before commit, message cut off by the chain. Refused returns stay HELD_TRANSFER by Owner decision. No gameplay or save-shape change. Temporarily installed (S1199).",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }
