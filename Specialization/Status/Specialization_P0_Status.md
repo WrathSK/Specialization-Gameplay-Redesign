@@ -1,12 +1,12 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1207
+Status Revision: S1208
 Implementation Build: develop B564.591 / modinfo591. Installed temporary B564.591 / modinfo591. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0072
-Latest Accepted Design Revision: D0072
-Design Sync State: D0069_D0070_D0072_SYNCED_LOCAL
+Design Revision Reviewed: D0073
+Latest Accepted Design Revision: D0073
+Design Sync State: D0073_DESIGN_AHEAD_OF_RUNTIME
 Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 ## CURRENT AUTHORITATIVE STATE
@@ -16,7 +16,7 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 | Source and installation | Develop B564.591 / modinfo591：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动。本机临时安装 B564.591；main 稳定包 B528.555。 |
 | Recovery | 临时安装回执 `B564.591-f687349-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | 无进行中的工作线，等待 Owner 指定下一项。B564.591 无专项实机测试，Owner 正常游戏即可。 |
+| Next action | [专业管理容量](#management-capacity)：D0073 撤回余温已写入 Design，未实施；容量仍未接入运行时（现按总督门槛）。等待 Owner 指定下一项。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -26,6 +26,10 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
 
-当前无进行中的工作线。易主收回诊断与修复（B558–B564，S1192–S1207）已结束，全文见下方 S1200–S1206 链接；B564 于 S1207 安装（回执 `B564.591-f687349-playtest.json`，313/313 一致）。
+### Management capacity
+
+滚动记录，最近修订 S1208。D0067 专业管理容量已接受，窗口外观冻结于 B545，仍是示例数据预览，运行时仍按总督门槛计算等级。Owner 2026-12-07 参照总督撤离后势力逐渐下降，确定 D0073 撤回余温（内部工作名，不向玩家显示；[接受记录](../Design/Design_ChangeLog.md#accepted-d0073--2026-12-07)）：撤走的已生效容量转为本城余温、每回合减 1 点，分回本城时余温部分当回合生效；撤回仍当回合降低 ACTIVE 并触发相应规则；易主清零。只改 Design，未实施。
+
+已结束的工作线：易主收回诊断与修复（B558–B564，S1192–S1207），全文见下方 S1200–S1206 链接。
 
 [S1200–S1206 全文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md) · [S1142–S1199 全文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md) · [更早全文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md)

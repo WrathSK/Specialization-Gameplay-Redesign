@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0072
+Design Revision: D0073
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-05
-Acceptance Evidence: 负责人以设计交接确定科研网络重设计（科研指导、学术协作，均为工作名），发展投资改为任意方向直接国内商路资格，记录商路方向三类用途原则，并给未实施的方向相关能力加复核标记。
-Previous Accepted Revision: [D0071原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/79f74664280aa2f7aaa17cb88736eb9bbb6a7932/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0072
+Acceptance Date: 2026-12-07
+Acceptance Evidence: 负责人确定专业管理容量的撤回余温（内部工作名，不向玩家显示）：撤走的已生效容量转为本城余温、每回合衰减1点，分回本城时余温部分当回合生效。
+Previous Accepted Revision: [D0072原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/e7f14b4606ba218b28381837479d3abe1e929790/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0073
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0073）** 专业管理容量加入撤回余温（内部工作名，不向玩家显示），见PROG-003与[Shared D0073](Content/Shared_D0073.json)；其它共同规则与各专业内容不变，各专业内容的 `shared_contract_ref` 仍为 Shared D0069，其中与本次无关的定义两版相同。
 
 **SCOPE-001（D0072）** 科研网络由RES-006取代RES-005与NET-RC科研公式：科研指导（来源ACTIVE I起，接收城每座合格学院普通建筑Tier≤L时+Tier基础科技，L取最高有效来源ACTIVE，多来源不叠加）；学术协作（每个ACTIVE IV来源各自按其接收城学院D之和×0.5获得大科学家基础点数，不含本城、不分摊、不扣接收城）。发展投资签约改为来源与目标之间任意方向的直接国内商路；商业化原有任意方向规则与资本投资不变。新增NET-006商路方向三类用途原则；港口通商万邦、集货出洋、舶来采长、久航成业及外交任务商业代表团、海运贸易协定加 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，其玩法不变。本修订不授权实施。[接受记录](Design_ChangeLog.md#accepted-d0072--2026-12-05)
 
@@ -126,6 +128,8 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **PROG-003（D0067）— 专业管理容量（工作名）** 启用专业化的玩家每实际获得 1 个总督点，全国获得 1 点独立的专业管理容量。所有授予来源均适用，包括市政、科技、奇观和领袖能力。玩家仍照常使用原生总督点。玩家通过界面在己方城市之间分配全国容量，每城 0～4 点，分配即占用、撤回即释放。增加分配时，从该玩家下一回合起，每城每回合生效 1 点，直至达到分配数。撤走已生效容量时立即降低该城上限，调入另一城仍须逐级生效。
 
+**D0073撤回余温（内部工作名，不向玩家显示）：** 撤走的已生效容量转为本城余温（最多4点），从下一回合起每回合减1点；之后给本城增加分配时，余温内的部分当回合立即生效，其余仍逐回合到位。余温不计入ACTIVE、只属本城；撤回照常当回合降低ACTIVE并触发相应规则；易主清零。第60回合撤走4点后，第60／61／62回合分回分别当回合恢复4／3／2点。[余温示例](Shared.md#开拓者投资与专业管理容量)
+
 有专业身份且符合参与资格时，**ACTIVE 取永久潜力与本城已生效管理容量的较低值**。城市首次取得专业时潜力为 1，零容量对应 ACTIVE 0，一级能力亦不生效。允许高于当前潜力预配，超出的容量按相同速度到位。提高潜力后，已到位的容量立即可用。第 60 回合从零分配 4 点，第 60～64 回合的已生效容量依次为 0、1、2、3、4。若潜力始终为 1，同期 ACTIVE 为 0、1、1、1、1。[分配示例](Shared.md#开拓者投资与专业管理容量)
 
 本条取代各专业原先按本城总督的就职状态、头衔及无总督时保底一级计算 ACTIVE 的规则。各项能力继续按自身要求的 ACTIVE、身份或历史判断。参与玩家范围沿用 ELIG，界面形式待定。
@@ -183,7 +187,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ### Shared Mechanical Vocabulary — D0028
 
-唯一当前共享定义：[Shared D0069](Content/Shared_D0069.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
+唯一当前共享定义：[Shared D0073](Content/Shared_D0073.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
 
 **D0035语义及引用覆盖：** D正式中文名“区域基础设施深度”，即Absolute Infrastructure Depth。不是完成百分比，不要求建满=10；三层链D6、四层链D10均为允许的额外投资差异。当前不引入Relative Completeness。已有专业冻结文件中Shared_D0028引用及“区域完善度”用语，当前解释统一遵从Shared_D0045保留的D0035语义澄清；旧文件字节不变、历史解释保留。公式、稳定concept ID及其它Shared合同不变。[Consumer/目录/术语审阅](../Historical/Design/Reviews/Shared_D0035_Review.md)。
 

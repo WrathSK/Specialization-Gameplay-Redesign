@@ -3,8 +3,27 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0072
+Latest Accepted Design Revision: D0073
 Document State: ACCEPTED
+
+## Accepted D0073 — 2026-12-07
+
+负责人参照总督撤离后势力逐渐下降的方式，确定专业管理容量的撤回余温（内部工作名）：
+
+- 撤走的已生效容量转为本城余温，最多4点；撤走未生效的分配点不产生余温。
+- 余温从玩家的下一回合起每回合减1点，与容量到位同一时点结算。
+- 之后给本城增加分配时，余温内的部分当回合立即生效，其余仍从下一回合起逐回合到位。效果为离开几回合，就需几回合补回。
+- 余温不计入ACTIVE，只属本城，不能带到其它城市。
+- 撤回仍立即释放额度并当回合降低ACTIVE，由此触发的规则照常执行，余温恢复不撤销这些后果。
+- 城市易主时余温清零，原主人重新取得也从零开始。
+- 余温及其规则不向玩家显示。
+
+其它容量规则不变。各专业内容的 `shared_contract_ref` 仍为 Shared D0069，其中与本次无关的定义两版相同。本修订不授权实施、部署或实机测试。[容量规则](Shared.md#开拓者投资与专业管理容量)
+
+Accepted Spec SHA256: `bc92f4e78fac6135e8c1efd2f538af85d3d33878c73324d11bb252134011f005`
+- [Shared D0073](Content/Shared_D0073.json) SHA256 `497a40c34e7b6f37edc2a88eaf1e4a129058f6ce7f83c3daa262c45a55c28fa3`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/e7f14b4606ba218b28381837479d3abe1e929790/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0072 — 2026-12-05
 

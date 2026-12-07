@@ -25,19 +25,23 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+<a id="current-accepted-content--d0072--d0071--d0070--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
+
+## Current accepted content — D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
 | 内容 | 当前正文 |
 |---|---|
-| 共同规则／容量／Tier／网络／恢复 | [Shared D0069](Shared_D0069.json) |
+| 共同规则／容量／Tier／网络／恢复 | [Shared D0073](Shared_D0073.json) |
 | 科研 | [Research D0072](Research_D0072.json) |
 | 文化 | [Culture D0071](Culture_D0071.json) |
 | 商业 | [Commerce D0072](Commerce_D0072.json) |
 | 工业 | [Industry D0071](Industry_D0071.json) |
 
 军事、港口现行内容：[Military D0071](Military_D0071.json)、[Harbor D0072](Harbor_D0072.json)。
+
+D0073 只在 Shared 的专业管理容量中加入撤回余温（内部工作名，不向玩家显示）；各专业内容的 `shared_contract_ref` 仍为 Shared D0069，与本次无关的定义两版相同。[接受记录](../Design_ChangeLog.md#accepted-d0073--2026-12-07)
 
 D0072 把科研网络改为 `contracts.network_effect`（科研指导、学术协作），发展投资改为任意方向直接路线，港口四项能力加 `trade_route_direction_review` 标记。[接受记录](../Design_ChangeLog.md#accepted-d0072--2026-12-05)
 
