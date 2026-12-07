@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1190
+Status Revision: S1191
 Implementation Build: develop B558.585 / modinfo585. Installed temporary B557.584 / modinfo584. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
@@ -15,14 +15,23 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 |---|---|
 | Source and installation | Develop B558.585 / modinfo585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B557.584](#research-network-batch-installed--s1189)，main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B557.584（含 B556.583）已安装，等待 Owner 合并短测。B558.585 易主情形补全未安装；安装与新开局易主短测均待 Owner（`USER_GAME_TEST_REQUIRED`）。 |
+| Validation | B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | B557.584 合并短测已通过。B558.585 易主情形补全未安装；安装与新开局易主短测待 Owner（`USER_GAME_TEST_REQUIRED`）。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### B556/B557 combined native smoke — S1191
+
+Owner 2026-12-06 在已安装的 B557.584 上完成合并短测，人工检查全部正确（`USER_GAME_TEST_PASS`，限下列范围）：连续突破通知、二级住房（逐建筑）、科研基础设施（4＋D）、科研指导、学术协作、商业化（时代项）、资本投资（新报价）、发展投资（任意方向商路签约）。采集会话 `local/diagnostics/B205/session-20261207T053411Z-4f72ef`（T9–T20，全部记录为 P0-B-557.584），`error_prints: 0`：
+
+- T10 两座城各记一次 `RESEARCH_BREAKTHROUGH`，均为 `writeStatus=NOTIFIED`，连续突破第二条通知已出现（S1185 推断的修正得到原生确认）。
+- T20 `DEVELOPMENT_SIGNED`（学院领域，本金 270，`actualDelta=-270`），资本投资报价 `READY／canSign`。
+- 文化大人物点数两次 `GPP_FAILED`（`FOUNDATION_EVIDENCE_PENDING`）均在同回合随即 `GPP_APPLIED`；该瞬时状态在 11-07 起的多次会话已出现，非本批引入。`READINESS_NOT_READY`（TPR|DP）同样为既有现象。
+- 内存与此前会话同量级（进程增量约 585 MB，Gameplay 堆 307→393 MiB），未作内存结论。
 
 ### City ownership case handling — S1190
 

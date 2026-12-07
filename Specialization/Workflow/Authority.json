@@ -10,7 +10,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1190",
+    "status": "S1191",
     "runtime": "B558.585 / modinfo585",
     "military": "D0071",
     "harbor": "D0072",
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "60e573cf5d994fbeac57b689704ea403401d05e1",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "B557.584 installed; combined B556/B557 Owner smoke pending. B558.585 city ownership case handling verified locally, not installed; after install, one new-game ownership smoke (hop player->A->B->player, capture then immediate raze, same-turn and later-turn refoundation).",
+  "next_batch": "B557.584 combined Owner smoke passed (S1191). Next: install B558.585 city ownership case handling, then one new-game ownership smoke (hop player->A->B->player, capture then immediate raze, same-turn and later-turn refoundation).",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B557.584 / modinfo584 temporary, 312/312 MATCH at fc2a333e0efa9d3d91d05de3dc9afafaa4363878878e5da5d6f0239e67d444b9. Receipt B557.584-60e573c-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1190 D0072 A0192. B558.585 city ownership case handling source verified locally; B557.584 remains the temporary package.",
+  "context_review_status": "S1191 D0072 A0192. B557.584 combined smoke USER_GAME_TEST_PASS; B558.585 city ownership source verified locally, not installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1190 D0072 A0192. B558.585 city ownership case handling source verified locally; B557.584 remains the temporary package.",
+  "review_basis": "S1191 D0072 A0192. B557.584 combined smoke passed; B558.585 city ownership source verified locally, not installed.",
   "files": {
     "AGENTS.md": "4f6d8f8e14c70b8a8fc50c90e92e23635c822d3353f3a7adf93b5559ca4973ab",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -549,7 +549,7 @@
     "Specialization/Reports/Technical/Specialization_Expedition_Training_Preflight.md": "9bfc03c85d8d840e0d2b69df8122d02d1e89510dc51bc49f3dfe7994f5e268d1",
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Status/Playtest_Backlog.md": "6c8981edea944278e2012f7d3ac3f9284500f7e53faaad978976d3efe4eb986c",
-    "Specialization/Status/Specialization_P0_Status.md": "27f08a9963692649ad6d09add1e7f395cc7d9d6d009c7c9ad7acad60b80f46ef",
+    "Specialization/Status/Specialization_P0_Status.md": "10dad61b5319b8c5f2569d7efcc204ec19900f6681787b239291650195a4b743",
     "Specialization/Status/Validation/Results/Specialization_B087_U1_User_Pass.md": "4689fac78a148916db9b15488cd20a0aa52033d9f453764d5e7feff80d996910",
     "Specialization/Status/Validation/Results/Specialization_B104_E2_Two_City_Pass.md": "c53c7df390079815966319a47513c00b2527e4a8dc67fdda3b8ee83e85170d08",
     "Specialization/Status/Validation/Results/Specialization_B105_E2_Event_Boundary.md": "57f99ed55556c1fb02964aed93e4112243f12e0f12e628da13eadb4887cd9d8b",
@@ -652,8 +652,8 @@
     "Specialization/Status/Validation/Results/Specialization_B251_Institution_UI.md": "9beb7cdd3bd6ebb9812c2d89e3678b798ece8e68bd97c896da723e8202384f76",
     "Specialization/Status/Validation/Results/Specialization_B267_Preplaytest_Diagnostics.md": "ff15124b7e1ba8a3ae03429e8dfba2b02877a5bcd7169782c2df32a9b81317ed",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "66664d43a08cf724afc0f44966473d82da23ff8661f4a2c554b03439a4b1e556",
-    "Specialization/Workflow/P0-H.json": "ffe7fd8fda9d9a6ba8c2518391d65289e09d6873103b417badf11f1fea0b21d7",
+    "Specialization/Workflow/Authority.json": "4275ac639e6d528eee3948da9684969d01d55e218ab610d612e6297719aa13ca",
+    "Specialization/Workflow/P0-H.json": "fd2b410616a0de9856d8b06ec79398fb013135f4b6335e8d749510bdc463ac70",
     "Specialization/Workflow/README.md": "d712ac877957a894bce6f3d5d8ea1105220b2b62470d0edeedb7ec754e1c6258",
     "Specialization/Workflow/Runtime_Index.json": "1f7916d31ea2967daad69ff6a8124a60f76cae55e842dada4ef607a060a98fff",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",
