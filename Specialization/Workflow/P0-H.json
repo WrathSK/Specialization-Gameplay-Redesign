@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1206",
+    "status": "S1207",
     "runtime": "B564.591 / modinfo591",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B564.591 / modinfo591 retires the B559-B562 ownership diagnostics (GATE_OPEN/HOOKS records, exit failure notes and open-exit detail, raw failureText and its 1000-character logger exception); keeps the B559 probe gate fix and the B563 NetworkBridge exit fix with its native-assert regression test. Diagnostics only, no save-shape change. Not installed (B563.590 temporary package, multi-hop return USER_GAME_TEST_PASS).",
+      "source": "B564.591 / modinfo591 retires the B559-B562 ownership diagnostics (GATE_OPEN/HOOKS records, exit failure notes and open-exit detail, raw failureText and its 1000-character logger exception); keeps the B559 probe gate fix and the B563 NetworkBridge exit fix with its native-assert regression test. Diagnostics only, no save-shape change. Installed as temporary package (receipt B564.591-f687349-playtest.json). Multi-hop return USER_GAME_TEST_PASS on B563.590.",
       "installed": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
@@ -110,7 +110,7 @@
       "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics"
+      "deployment": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics"
     }
   }
 }
