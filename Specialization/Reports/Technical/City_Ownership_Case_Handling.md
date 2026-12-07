@@ -150,3 +150,14 @@ The fix for the stuck `HELD_TRANSFER` record waits for this evidence and the Own
 Tests: `test_city_ownership_cases` 18/18; the full 499-module suite shows no new failure against B559.586; CurrentGameplay 42/42. Old saves stay usable.
 
 Next native step: load an autosave from while Japan holds (29,20) (T37 or T38) and end one turn. The retry logs the NetworkBridge error text.
+
+## 10. B560 native result and B561 diagnostics (2026-12-07)
+
+**Native result** (Status S1198). The NetworkBridge exit failed six times with the same text: `NetworkBridge.lua:1110:CityProgressionStore.lua:1343:CityProgressionStore.lua:1324:CityProgressionSt…`. Native errors are prefixed with a `file:line:` chain from innermost to outermost. Here: NetworkBridge 1110 rethrows the error of `prune`; Store 1343 calls the exit; Store 1324 is the retry pass. The chain filled the 100-character field before the message. The network input revision stays at 1, so the error happens before `prune` commits.
+
+**B561.588 diagnostics** (approved 2026-12-07; no gameplay change):
+
+- Failure reasons are kept in memory up to 1000 characters (was 180).
+- For a codeless reason, the probe compresses the leading chain to `NB1110|CPS1343|…` (the file name's capitals plus the line) and emits it as `failureSite` / `failureSiteMore`, 100 characters each. `failureText` now holds only the message after the chain. Both are new B205 keys.
+
+Tests: `test_city_ownership_cases` 19/19. Probe-only batch: targeted test only, by Owner direction; the native run is the check. Old saves stay usable.

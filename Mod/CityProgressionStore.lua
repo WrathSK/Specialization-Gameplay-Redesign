@@ -35,9 +35,9 @@ local function noteFailure(shared,stage,reason,x,y,detail)
   local t=shared.OwnershipFailures
   if type(t)~='table' then t={serial=0,rows={}};shared.OwnershipFailures=t end
   t.serial=t.serial+1 -- no clock read here: the probe stamps the turn when it emits
-  -- Directory paths would crowd the message out of the bound; keep file:line: text.
+  -- Native errors carry a file:line: chain before the message; keep it whole (memory only).
   local text=tostring(reason):gsub('%[string "[^"]-([%w_]+%.lua)"%]','%1'):gsub('^.-[/\\]([%w_]+%.lua:%d+:)','%1')
-  t.rows[#t.rows+1]={serial=t.serial,stage=stage,reason=text:sub(1,180),x=x,y=y,detail=detail}
+  t.rows[#t.rows+1]={serial=t.serial,stage=stage,reason=text:sub(1,1000),x=x,y=y,detail=detail}
   if #t.rows>32 then table.remove(t.rows,1)end
  end)
 end

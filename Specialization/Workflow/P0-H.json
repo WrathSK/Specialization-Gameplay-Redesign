@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1197",
-    "runtime": "B560.587 / modinfo587",
+    "status": "S1198",
+    "runtime": "B561.588 / modinfo588",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Temporarily installed (S1197).",
+      "source": "B561.588 / modinfo588 splits native error position chains on top of B560.587 exit error text diagnostics: failure reasons are kept up to 1000 characters in memory and the probe emits the compressed file:line chain (failureSite/failureSiteMore) apart from the message (failureText). B560 native showed the NetworkBridge exit failing inside prune before commit, message cut off by the chain. Refused returns stay HELD_TRANSFER by Owner decision. No gameplay or save-shape change. Not installed (B560.587 temporary package).",
       "installed": "B560.587 / modinfo587 temporary, 313/313 MATCH at 4fb901af69b427cfa21f5defa2a4926fcc4f5a282e77ae11ba77550e9f7493b7. Receipt B560.587-78717e6-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },

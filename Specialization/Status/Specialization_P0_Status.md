@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1197
-Implementation Build: develop B560.587 / modinfo587. Installed temporary B560.587 / modinfo587. Stable B528.555 / modinfo555.
+Status Revision: S1198
+Implementation Build: develop B561.588 / modinfo588. Installed temporary B560.587 / modinfo587. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,16 +13,27 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B560.587 / modinfo587 [退出报错原文诊断](#exit-error-text-diagnostics--s1196)，基于 B559.586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B560.587](#exit-error-text-diagnostics-installed--s1197)；main 稳定包是 B528.555。 |
+| Source and installation | Develop B561.588 / modinfo588 [报错位置链拆分](#error-position-chain-split--s1198)，基于 B560.587 [退出报错原文诊断](#exit-error-text-diagnostics--s1196)，基于 B559.586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B560.587](#exit-error-text-diagnostics-installed--s1197)，B561.588 未安装；main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B559.586 易主复测（[S1196](#exit-error-text-diagnostics--s1196)）：多次易主收回仍失败，定位到 NetworkBridge 退出每跳 3 次运行时失败（报错原文未输出）；攻占后夷平、隔回合原址重建通过。B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B560.587 已临时安装。Owner 读日本持有 (29,20) 期间（T37／T38）的自动存档，结束一回合，日志即写出 NetworkBridge 退出的报错原文（`USER_GAME_TEST_REQUIRED`；旧存档可用）；据此提出修复方案。卡住的 `HELD_TRANSFER` 记录按 Owner 决定保持 fail-fast。 |
+| Validation | B560.587 复测（[S1198](#error-position-chain-split--s1198)）：NetworkBridge 退出在 `prune` 内的运行时错误，报错正文被调用位置链挤出 100 字上限。B559.586 易主复测（[S1196](#exit-error-text-diagnostics--s1196)）：多次易主收回仍失败，定位到 NetworkBridge 退出每跳 3 次运行时失败（报错原文未输出）；攻占后夷平、隔回合原址重建通过。B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | B561.588 本地定向测试完成。安装后 Owner 读同一自动存档（日本持有 (29,20)），结束一回合，日志写出位置链与报错正文（`USER_GAME_TEST_REQUIRED`；旧存档可用）；据此提出修复方案。卡住的 `HELD_TRANSFER` 记录按 Owner 决定保持 fail-fast。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Error position chain split — S1198
+
+**B560 实机复测**：Owner 2026-12-07 读日本持有 (29,20) 的自动存档，采集会话 `local/diagnostics/B205/session-20261207T191654Z-acf81a`（T36–T39，全部 P0-B-560.587）。NetworkBridge 退出失败 6 次（T37 读档时连续 3 次，之后 T37–T39 各 1 次），`failureText` 均为 `NetworkBridge.lua:1110:CityProgressionStore.lua:1343:CityProgressionStore.lua:1324:CityProgressionSt…`。原生报错在正文前带调用位置链（由内到外：NetworkBridge 1110 重新抛出 `prune` 的错误 ← Store 1343 调用退出 ← Store 1324 退出重试），正文被截掉。网络输入版本保持 1，说明错误发生在提交前。
+
+**B561.588**（Owner 批准“批准 B561”，只改诊断，不改玩法）：
+
+- 失败原因的内存保留上限 180 → 1000 字（不进存档）。
+- 原因不含代码时，探针把开头的 `文件.lua:行号:` 链压缩为 `NB1110|CPS1343|…`（文件名取大写字母），以 `failureSite`／`failureSiteMore` 各 100 字输出；`failureText` 只输出链后的正文。B205 记录器新增两个字段。
+
+本地验证（`LOCAL_SIMULATION_PASS`）：`test_city_ownership_cases` 19/19（新增原生位置链 1 项）。按 Owner 指示，探针批次只跑定向测试，不跑全量；以实机一跑为准。旧存档可用。
 
 ### Exit error text diagnostics installed — S1197
 

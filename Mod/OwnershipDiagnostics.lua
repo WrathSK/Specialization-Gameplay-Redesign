@@ -51,9 +51,21 @@ function M.Start(P,shared)
    local code=tostring(row.reason):match('[A-Z][A-Z0-9_]+[A-Z0-9]') or 'UNPARSED'
    local read,turn=pcall(Game.GetCurrentGameTurn)
    local detail=row.detail~=nil and tostring(row.detail):gsub('[^%w_:%-%.|]','_'):sub(1,100) or nil
-   -- A runtime error carries no code; B559 native lost it. Keep file:line: message.
-   local text=code=='UNPARSED' and tostring(row.reason):gsub('[^%w_:%-%.|]','_'):sub(1,100) or nil
-   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR',failureDetail=detail,failureText=text})
+   -- A runtime error carries no code. Native prefixes the message with a file:line:
+   -- chain that filled B560's bound, so emit the chain compactly and the message apart.
+   local text,site,more
+   if code=='UNPARSED' then
+    local rest,sites=tostring(row.reason),{}
+    while true do
+     local file,line,tail=rest:match('^%s*([%w_]+)%.lua:(%d+):(.*)$')
+     if not file then break end
+     local short=file:gsub('%l','');sites[#sites+1]=(short~='' and short or file)..line;rest=tail
+    end
+    local chain=table.concat(sites,'|')
+    site=chain~='' and chain:sub(1,100) or nil;more=#chain>100 and chain:sub(101,200) or nil
+    text=rest:gsub('^%s+',''):gsub('[^%w_:%-%.|]','_'):sub(1,100)
+   end
+   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR',failureDetail=detail,failureText=text,failureSite=site,failureSiteMore=more})
   end end
  end
  local layouts={

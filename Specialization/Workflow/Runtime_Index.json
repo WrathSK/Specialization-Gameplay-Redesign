@@ -77,7 +77,7 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "0a53abebb7df7401a466bd0dfa42fcade717b649cef0c498d89e3829f12a62b4",
+      "sha256": "595702c32754cea115ad97cf4642ff2e631033af4b383abf08d039f9fa9c7ccd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
@@ -531,7 +531,7 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "20d7af389bab1ff89df8c4f6507937a6b11af45eed82d8f2f36ddf40cc2b09f1",
+      "sha256": "49ba33a63a6939f4760911327454c6459cd662b04f27256451e23f1998f53ada",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
@@ -629,7 +629,7 @@
       "provenance": "S1133 B533. Admit three approved HD Harbor definitions as ordinary and depth eligible."
     },
     "Mod/OwnershipDiagnostics.lua": {
-      "sha256": "00c97cda9266fefa207fb47b5b63b0990d4791721deb7a225904f2de37c817d1",
+      "sha256": "d9d939e9b6228cc730354586ca5ede3a0b9afac36f3797af33f71f4ddc0b24bd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
@@ -639,7 +639,7 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "8d2b3f7d37c475ef3385e637bf212af0d60111a656b20d3ee08c981934b1554f",
+      "sha256": "4232cf51fa7280adfc819100b149e96b7f5e903b9d01f6ed0d28d283d5a5facb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
@@ -778,7 +778,7 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "ad4752fb1eb5528ba7bc4a5656af508fef8a796866f23c83a17b88f448a70e4a",
+      "sha256": "17c176cbfae48aaf02daa2ab4331cdd48c1f2785d6c169afa92f53285f7bc383",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
