@@ -789,3 +789,6 @@ pcall(function()include('PlaytestBoundaryDiagnostics');SPCPlaytestBoundaryDiagno
 
 -- B558 optional city-ownership probe; reads shared.OwnershipFailures only, deletable.
 pcall(function()include('OwnershipDiagnostics');SPCOwnershipDiagnostics.Start(P,shared)end)
+
+-- B565 optional governor-point probe; native reads only, deletable.
+pcall(function()include('GovernorPointsDiagnostics');SPCGovernorPointsDiagnostics.Start(P,'GOVERNOR_POINTS_GP')end)

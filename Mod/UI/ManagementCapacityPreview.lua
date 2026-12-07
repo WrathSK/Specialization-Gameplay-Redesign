@@ -1,5 +1,7 @@
 -- Layout study. All numbers, cities and edits belong to this UI context.
 include("Probe")
+-- B565 optional governor-point probe for the UI context; native reads only, deletable.
+pcall(function()include("ExpeditionTrainingDiagnostics");include("GovernorPointsDiagnostics");SPCGovernorPointsDiagnostics.Start(SPCP0,"GOVERNOR_POINTS_UI")end)
 local total = 10
 local perCity = 4
 local examples = {

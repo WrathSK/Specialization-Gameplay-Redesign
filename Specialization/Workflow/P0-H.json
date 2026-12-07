@@ -11,8 +11,8 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1208",
-    "runtime": "B564.591 / modinfo591",
+    "status": "S1209",
+    "runtime": "B565.592 / modinfo592",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B564.591 / modinfo591 retires the B559-B562 ownership diagnostics (GATE_OPEN/HOOKS records, exit failure notes and open-exit detail, raw failureText and its 1000-character logger exception); keeps the B559 probe gate fix and the B563 NetworkBridge exit fix with its native-assert regression test. Diagnostics only, no save-shape change. Installed as temporary package (receipt B564.591-f687349-playtest.json). Multi-hop return USER_GAME_TEST_PASS on B563.590.",
+      "source": "B565.592 / modinfo592 adds the isolated governor-point probe (Gameplay and capacity UI contexts read GetGovernorPoints/GetGovernorPointsSpent and record GovernorPointsChanged/Appointed/Promoted, load and turn points) ahead of replacing the governor gate with management capacity (plan approved S1209). Diagnostics only. Not installed (B564.591 temporary package).",
       "installed": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
