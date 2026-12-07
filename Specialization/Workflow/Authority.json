@@ -10,7 +10,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1196",
+    "status": "S1197",
     "runtime": "B560.587 / modinfo587",
     "military": "D0071",
     "harbor": "D0072",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "9cbd62362a841822839813a568fb48a6762ea5cd",
+  "runtime_commit": "78717e646c1dcdd1466905220b193718a5b33d5d",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "B560.587 exit error text diagnostics verified locally, not installed. After install the Owner loads a T37/T38 autosave while Japan holds (29,20) and ends one turn so the probe logs the NetworkBridge exit error text; fix proposal follows. Refused returns stay HELD_TRANSFER by Owner decision.",
+  "next_batch": "B560.587 exit error text diagnostics installed temporarily (S1197). The Owner loads a T37/T38 autosave while Japan holds (29,20) and ends one turn so the probe logs the NetworkBridge exit error text; fix proposal follows. Refused returns stay HELD_TRANSFER by Owner decision.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B559.586 / modinfo586 temporary, 313/313 MATCH at f2bb55e7fca5afa97dc25470ef833efdd2f9be3431392afe8021e5b4200c7c76. Receipt B559.586-9cbd623-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B560.587 / modinfo587 temporary, 313/313 MATCH at 4fb901af69b427cfa21f5defa2a4926fcc4f5a282e77ae11ba77550e9f7493b7. Receipt B560.587-78717e6-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1196 D0072 A0192. B559 native retest recorded (NetworkBridge exit fails); B560.587 diagnostics verified locally; B559.586 remains the temporary package.",
+  "context_review_status": "S1197 D0072 A0192. B560.587 exit error text diagnostics installed temporarily; native NetworkBridge error text next.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#exit-error-text-diagnostics--s1196",
-  "source_status": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Not installed (B559.586 temporary package).",
+  "source_status": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Temporarily installed (S1197).",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

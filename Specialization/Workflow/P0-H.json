@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1196",
+    "status": "S1197",
     "runtime": "B560.587 / modinfo587",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Not installed (B559.586 temporary package).",
-      "installed": "B559.586 / modinfo586 temporary, 313/313 MATCH at f2bb55e7fca5afa97dc25470ef833efdd2f9be3431392afe8021e5b4200c7c76. Receipt B559.586-9cbd623-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Temporarily installed (S1197).",
+      "installed": "B560.587 / modinfo587 temporary, 313/313 MATCH at 4fb901af69b427cfa21f5defa2a4926fcc4f5a282e77ae11ba77550e9f7493b7. Receipt B560.587-78717e6-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
@@ -110,7 +110,7 @@
       "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "Specialization/Status/Specialization_P0_Status.md#ownership-diagnostics-installed--s1195"
+      "deployment": "Specialization/Status/Specialization_P0_Status.md#exit-error-text-diagnostics-installed--s1197"
     }
   }
 }
