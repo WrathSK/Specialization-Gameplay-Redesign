@@ -212,5 +212,28 @@ class Registration(unittest.TestCase):
                 """)
 
 
+class NativeAssert(unittest.TestCase):
+    """B562 native: Civilization VI's Lua rejects a non-string assert message even when
+    the asserted value is true; standard Lua 5.1 checks it only on failure."""
+
+    def test_exit_for_a_city_already_outside_the_network_input_completes(self):
+        lua = registration()
+        lua.execute("""
+        local base=assert
+        assert=function(v,msg,...)
+         local t=type(msg)
+         if msg~=nil and t~='string' and t~='number' then error("bad argument #2 to 'assert' (string expected, got "..t..")",2)end
+         return base(v,msg,...)
+        end
+        prove()
+        -- The route sample taken while the city is foreign no longer contains it.
+        local b=net.players[0];b.input.cities[partner:GetID()]=nil
+        T.loss(partner,3,450)
+        local st=shared.CityProgressionStore.Status(partner)
+        local errors={};for n,e in pairs(st.exitErrors or {})do errors[#errors+1]=n..'='..tostring(e)end
+        assert(st.exitStatus=='WITHDRAWN',st.exitStatus..' '..table.concat(errors,'; '))
+        """)
+
+
 if __name__ == '__main__':
     unittest.main()

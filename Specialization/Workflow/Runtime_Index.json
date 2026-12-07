@@ -609,7 +609,7 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "334843bbab38f35b6ee3c85619e052694c55f5c892c925c4e5be3f5424b2c1e5",
+      "sha256": "50be497f61831a487ba92ea69f3732be783960f6735d0f52465941f32ddccdbf",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
@@ -639,7 +639,7 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "9ea3a619c780441d4bf5f42220e260bcee96eb25920c78320931ed2d6289439a",
+      "sha256": "59980b0b048fe2a5013f0cf2cd374f67cd082e6a143feafdbb62bd4c3461aa5f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },
@@ -778,7 +778,7 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "f695484c46f50b10a4c3785520a4d76790b06c81fe0fdf4b157de626244b2b6f",
+      "sha256": "832592e5c8ce6e570ca2411ea9f8c929e945a696413659131f4554a5b46daeeb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B558 city ownership case handling or build identity; S1190."
     },

@@ -1107,7 +1107,9 @@ function SPCNetworkBridge.Start(P,shared)
    end
    b.refreshing=true
    local ok,err=pcall(prune,pid,b,{[loss.origin.cityID]=true},nil,'E2_CONFIRMED_OWNER_LOSS')
-   b.refreshing=false;assert(ok,err)
+   -- prune returns false when nothing changed (the city already left the input).
+   -- Native assert rejects a boolean message even when the value is true (B562).
+   b.refreshing=false;if not ok then error(err,0)end
   end
  end)end
 
