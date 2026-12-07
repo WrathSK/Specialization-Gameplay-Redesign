@@ -3,7 +3,7 @@
 Reference only / no Design or Architecture authority. Maintainer: Primary. Evidence date: 2026-11-04.
 Acquisition baseline (2026-11-04): develop `954dc67aca007082a5a164becdbafbacbad1403a`, D0058/A0183/S0866. The original macOS Steam/Aspyr Gathering Storm plan retained Leugi art at that checkpoint. The [accepted environment contract](../../Architecture/Specialization_v0.1_Architecture.md#environment-assembly-and-shared-depth--a0185) now describes the shipped official and HD assembly and the official Restructuring Team assets. Use [Status CURRENT](../../Status/Specialization_P0_Status.md#current-authoritative-state) for build identity and actual evidence scope.
 
-This is a short question-based reference, not an API encyclopedia. Source inspection and archive integrity are **STATIC_CONFIRMED**. No new LOCAL_SIMULATION or USER_GAME_TEST was executed. A script call site proves usage, not the engine's complete contract or timing. Community/reverse-engineered material remains separately qualified.
+Engine behaviour observed in this project's own game runs is collected in [Native Engine Observations](Native_Engine_Observations.md). This is a short question-based reference, not an API encyclopedia. Source inspection and archive integrity are **STATIC_CONFIRMED**. No new LOCAL_SIMULATION or USER_GAME_TEST was executed. A script call site proves usage, not the engine's complete contract or timing. Community/reverse-engineered material remains separately qualified.
 
 The [previous published reference](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/07b47ff0a85dc496cdb4d900669b295d0c678f24/Specialization/Reports/Technical/Engine_Reference.md) preserves the acquisition-era wording. The source IDs, source observations and archive locations below carry their recorded baseline. Follow the subsequent evidence links for implementation and native observations.
 
@@ -157,6 +157,8 @@ These consumers establish usable source leads,not a guarantee that city objects 
 For PU07 A,the alternate city is an attribution candidate until its own district-at-location lookup confirms owner/type membership. Full original district/city/completion/reference proof still gates identity. Missing source or disagreeing sources must be explicit errors,not multi-city permanent-history writes. No new listener,event cache,timer,save witness or recovery journal follows from these references. Artificial nil/throw tests demonstrate guards only;normal native failure incidence and post-fault cross-load historical recovery remain unproved. Implementation/local evidence belongs in current Status,not in this source index's authority.
 
 ## ER09 — 城市换手、身份与永久毁城
+
+后续实机补充（征服与忠诚度转换的事件顺序、转移原因值、逐手变化的城市 ID、征服后夷平）见 [Native Engine Observations](Native_Engine_Observations.md#city-ownership)。
 
 2026-11-20，以 macOS Gathering Storm 现有 Gameplay 实录、随游戏安装的脚本和独立 Mod 作者的源码／实测交叉核对。API 名沿用游戏拼写 `CityTransfered`。下表的“交割”指这次所有权变化，城市的跨主人连续性另需凭据。
 

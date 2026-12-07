@@ -2,7 +2,7 @@
 
 从[架构系统说明](../../Architecture/Specialization_v0.1_Architecture.md#系统如何组成)了解结构；这里回答“依据在哪里、结论能用到哪一步”。当前任务/授权/待测只看[Status CURRENT](../../Status/Specialization_P0_Status.md#current-authoritative-state)。文件较旧不代表结论无效，较新也不自动覆盖不同接口的证据。
 
-[Engine Reference](Engine_Reference.md) — read the relevant question sections alongside existing project evidence for native events, Modifiers, cold load, SQL/UI and environment dependencies. Reference evidence is not accepted Design/Architecture or implementation permission; no full-library reading requirement.
+[Engine Reference](Engine_Reference.md) — read the relevant question sections alongside existing project evidence for native events, Modifiers, cold load, SQL/UI and environment dependencies. Reference evidence is not accepted Design/Architecture or implementation permission; no full-library reading requirement. [Native Engine Observations](Native_Engine_Observations.md) — engine behaviour seen in real game runs (event order, Lua runtime, save/load, Modifiers, UI, Treasury, units), with evidence level and limits; add new native findings there.
 
 ## 独立并行调查
 
