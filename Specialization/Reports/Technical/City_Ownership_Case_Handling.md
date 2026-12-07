@@ -127,3 +127,26 @@ Save shape: new fields are optional (`loss.hops`, `loss.removed`, `acquisition.f
 Tests: `test_city_ownership_cases` 17/17 (two new: gate opening and exit evidence). The full 499-module suite shows no new failure against B558.585; CurrentGameplay 42/42. `LOCAL_SIMULATION_PASS`. Old saves stay usable: only in-memory and log fields were added.
 
 The fix for the stuck `HELD_TRANSFER` record waits for this evidence and the Owner's decision.
+
+## 9. B559 native result and B560 diagnostics (2026-12-07)
+
+**Native result** (Status S1196, session T20–T41). The probe gate opened on `TURN_ACTIVATED` with all 11 hooks, and it recorded 57 ownership events and 12 failures.
+
+- The multi-hop return failed again (`USER_GAME_TEST_FAIL`). Path: player industry city gifted to Germany, then to a free city by loyalty at T28, then to Japan by loyalty at T37, then the player captured it at T39.
+  - Both hops were accepted. Each carried reason value -738490196 and a `CulturalIdentityCityConverted` event.
+  - 30 of 31 exits finished. NetworkBridge failed three times after each hop (T20–22, T28–30, T37–39) and then stopped.
+  - At T39 the return was refused with `30of31|NetworkBridge:3`. The admission and destroy refusals that followed are consequences of that refusal.
+  - The failure reason carries no code, so it is a runtime error. Its text was not emitted.
+- Nagoya passed (`USER_GAME_TEST_PASS`): captured (reason value -1173539618, with `CityConquered`) and razed at T40, refounded at T41. The new city got its specialization and one potential investment, with no refusal.
+- A local run with the real NetworkBridge and a proven route network loses the city cleanly (`LOCAL_SIMULATION_PASS`). Every native retry fails before any commit. Static reading leaves several candidates.
+
+**Owner decision.** A refused return keeps the record in `HELD_TRANSFER`. There is no isolation or automatic recovery, so the problem stays visible.
+
+**B560.587 diagnostics** (approved 2026-12-07; no gameplay change):
+
+- Failure reasons drop directory paths (`[string "…/X.lua"]` and a leading `…/X.lua:<line>:`), keeping `file:line: message` within 180 characters.
+- When a reason has no code, the probe also emits `failureText`: the sanitized text, at most 100 characters. This is a new B205 logger key.
+
+Tests: `test_city_ownership_cases` 18/18; the full 499-module suite shows no new failure against B559.586; CurrentGameplay 42/42. Old saves stay usable.
+
+Next native step: load an autosave from while Japan holds (29,20) (T37 or T38) and end one turn. The retry logs the NetworkBridge error text.

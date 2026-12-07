@@ -51,7 +51,9 @@ function M.Start(P,shared)
    local code=tostring(row.reason):match('[A-Z][A-Z0-9_]+[A-Z0-9]') or 'UNPARSED'
    local read,turn=pcall(Game.GetCurrentGameTurn)
    local detail=row.detail~=nil and tostring(row.detail):gsub('[^%w_:%-%.|]','_'):sub(1,100) or nil
-   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR',failureDetail=detail})
+   -- A runtime error carries no code; B559 native lost it. Keep file:line: message.
+   local text=code=='UNPARSED' and tostring(row.reason):gsub('[^%w_:%-%.|]','_'):sub(1,100) or nil
+   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR',failureDetail=detail,failureText=text})
   end end
  end
  local layouts={

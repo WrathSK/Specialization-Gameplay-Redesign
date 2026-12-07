@@ -251,6 +251,21 @@ class Evidence(Base):
         assert(emitted and emitted.failureDetail=='1of2|test_stuck:1',kinds())
         """)
 
+    def test_runtime_exit_error_keeps_file_line_and_message(self):
+        # B559 native: NetworkBridge failed with a codeless runtime error the probe dropped.
+        self.probe()
+        self.run_lua("""
+        local c=own()
+        store.RegisterExit('test_broken',function()error('[string "/game data/Some Folder/Mods/SpecializationP0/NetworkBridge.lua"]:345: attempt to index field \\'provenance\\' (a nil value)',0)end)
+        lose(c,3,450)
+        local exit;for _,r in ipairs(shared.OwnershipFailures.rows)do if r.stage=='EXIT' then exit=r end end
+        assert(exit and exit.reason:find('^NetworkBridge.lua:345: attempt to index') and not exit.reason:find('Folder',1,true),exit and exit.reason)
+        Events.PlayerTurnActivated.Fire(0)
+        local emitted;for _,r in ipairs(rows)do if r.d.phase=='EXIT' then emitted=r.d end end
+        assert(emitted and emitted.reason=='UNPARSED' and emitted.failureDetail=='test_broken:1',kinds())
+        assert(emitted.failureText=='NetworkBridge.lua:345:_attempt_to_index_field__provenance___a_nil_value_',emitted.failureText)
+        """)
+
     def test_store_result_is_identical_without_the_probe(self):
         script = """
         local c=own();lose(c,3,450);hop(c,4,602,CityTransferTypes.BY_GIFT,3);raze(c);T.turn(1)

@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1195",
-    "runtime": "B559.586 / modinfo586",
+    "status": "S1196",
+    "runtime": "B560.587 / modinfo587",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B559.586 / modinfo586 adds ownership diagnostics only on top of B558.585 city ownership case handling: the probe gate also opens on the first turn activation and records its hooks, and return withdrawal refusals and each failed exit record the module and attempt count. Owner approved 2026-12-07. No gameplay or save-shape change. Temporarily installed (S1195).",
+      "source": "B560.587 / modinfo587 adds exit error text diagnostics on top of B559.586 ownership diagnostics: failure reasons drop directory paths and keep file:line: message, and the probe emits codeless reasons as failureText. B559 native retest named NetworkBridge as the exit that fails three times per hop with a runtime error. Owner decided 2026-12-07 that a refused return stays HELD_TRANSFER (fail-fast). No gameplay or save-shape change. Not installed (B559.586 temporary package).",
       "installed": "B559.586 / modinfo586 temporary, 313/313 MATCH at f2bb55e7fca5afa97dc25470ef833efdd2f9be3431392afe8021e5b4200c7c76. Receipt B559.586-9cbd623-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },

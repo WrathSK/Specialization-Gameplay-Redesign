@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1195
-Implementation Build: develop B559.586 / modinfo586. Installed temporary B559.586 / modinfo586. Stable B528.555 / modinfo555.
+Status Revision: S1196
+Implementation Build: develop B560.587 / modinfo587. Installed temporary B559.586 / modinfo586. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,16 +13,35 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B559.586 / modinfo586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B559.586](#ownership-diagnostics-installed--s1195)；main 稳定包是 B528.555。 |
+| Source and installation | Develop B560.587 / modinfo587 [退出报错原文诊断](#exit-error-text-diagnostics--s1196)，基于 B559.586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B559.586](#ownership-diagnostics-installed--s1195)，B560.587 未安装；main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B559.586 诊断批次已临时安装。由 Owner 读 B 持有期间（T36／T37）的自动存档再收回一次，或新开局重做多次易主，以记录哪个退出未完成（`USER_GAME_TEST_REQUIRED`；旧存档可用）；修复方案待证据后由 Owner 决定。 |
+| Validation | B559.586 易主复测（[S1196](#exit-error-text-diagnostics--s1196)）：多次易主收回仍失败，定位到 NetworkBridge 退出每跳 3 次运行时失败（报错原文未输出）；攻占后夷平、隔回合原址重建通过。B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | B560.587 本地验证完成。安装后 Owner 读日本持有 (29,20) 期间（T37／T38）的自动存档，结束一回合，日志即写出 NetworkBridge 退出的报错原文（`USER_GAME_TEST_REQUIRED`；旧存档可用）；据此提出修复方案。卡住的 `HELD_TRANSFER` 记录按 Owner 决定保持 fail-fast。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Exit error text diagnostics — S1196
+
+**B559 实机复测**：Owner 2026-12-07 在已安装的 B559.586 上测试，采集会话 `local/diagnostics/B205/session-20261207T183222Z-5b69b0`（T20–T41，无读档信号；全部记录为 P0-B-559.586），无 `[SPC][ERR]`。
+
+- 探针门禁由 `TURN_ACTIVATED` 打开，挂接 11 个、无缺失；记下 57 条易主事件与 12 条失败（`LOAD_SCREEN_CLOSE` 仍未出现）。
+- 多次易主（Owner 工业城赠予德国 → 忠诚转为自由城市 T28 → 忠诚转为日本 T37 → Owner T39 攻占）：`USER_GAME_TEST_FAIL`。两次转手（原因值 -738490196，均带 `CulturalIdentityCityConverted`）被接受。31 个退出中 30 个完成，NetworkBridge 每一跳都失败 3 次（T20–22、T28–30、T37–39，`EXIT … NetworkBridge:1..3`），之后不再尝试；T39 收回 `RETURN_WITHDRAWAL_UNCONFIRMED 30of31|NetworkBridge:3`，随之 `ADMISSION ACQUISITION_TRANSFER_TYPE_UNCONFIRMED` 与 `DESTROY DESTROY_SUCCESSOR_TRANSFERRED`。失败原因不含代码（探针记为 `UNPARSED`），即运行时报错，原文未输出。
+- 名古屋 (26,22)：T40 攻占（原因值 -1173539618，有 `CityConquered`）并夷平，T41 原址建城，得工业专业与一次潜力投资，无拒绝记录：`USER_GAME_TEST_PASS`（隔回合原址重建）。
+- 本地用真实 NetworkBridge 和已证实的商路网络模拟丢城，该退出成功（`LOCAL_SIMULATION_PASS`）；每次重试都在提交改动之前失败，代码上有多个候选，不能静态确定。
+- B558 时 T21 (58,25) 的同样三条失败，Owner 未识别为另一座城；不单独追查。
+
+**Owner 决定**（2026-12-07）：收回被拒后的 `HELD_TRANSFER` 记录保持卡住，不做隔离或自动恢复，让问题暴露。
+
+**B560.587**（Owner 批准“批准 B560”，只改诊断，不改玩法）：
+
+- 失败记录的原因文本去掉目录路径（`[string "…/X.lua"]` 与开头的 `…/X.lua:行号:`），保留 `文件:行号: 报错`，仍限 180 字。
+- 原因不含代码时，探针另以 `failureText` 输出原文（不允许的字符换成 `_`，限 100 字）；B205 记录器新增该字段。
+
+本地验证（`LOCAL_SIMULATION_PASS`）：`test_city_ownership_cases` 18/18（新增运行时报错原文 1 项）；全量 499 个模块与 B559.586 基线比较无新增失败（只有本文件测试数 17→18）；CurrentGameplay 42/42。旧存档可用。
 
 ### Ownership diagnostics installed — S1195
 
