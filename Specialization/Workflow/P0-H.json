@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1191",
+    "status": "S1192",
     "runtime": "B558.585 / modinfo585",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B558.585 / modinfo585 source completes city ownership case handling: verified multi-hop return (loss.target moves along complete same-turn chains with the native founder), raze and same-site refoundation settled as DESTROYED, admission founder capture, and a bounded failure record with an isolated ownership probe. Owner approved proposals 1 and 2 and their optional fields on 2026-12-05. Built on B557.584 Research Network; not installed (B557.584 temporary package and combined Owner smoke pending).",
-      "installed": "B557.584 / modinfo584 temporary, 312/312 MATCH at fc2a333e0efa9d3d91d05de3dc9afafaa4363878878e5da5d6f0239e67d444b9. Receipt B557.584-60e573c-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B558.585 / modinfo585 source completes city ownership case handling: verified multi-hop return (loss.target moves along complete same-turn chains with the native founder), raze and same-site refoundation settled as DESTROYED, admission founder capture, and a bounded failure record with an isolated ownership probe. Owner approved proposals 1 and 2 and their optional fields on 2026-12-05. Built on B557.584 Research Network; temporarily installed; new-game ownership smoke pending.",
+      "installed": "B558.585 / modinfo585 temporary, 313/313 MATCH at 9f11f4b202be14354a9a4e3ca728dd2519ba5c2805e02dbacf78e9f48105c740. Receipt B558.585-3bfc517-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
@@ -110,7 +110,7 @@
       "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "NOT_INSTALLED; B557.584 temporary: Specialization/Status/Specialization_P0_Status.md#research-network-batch-installed--s1189"
+      "deployment": "Specialization/Status/Specialization_P0_Status.md#city-ownership-batch-installed--s1192"
     }
   }
 }
