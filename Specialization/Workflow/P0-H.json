@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1194",
+    "status": "S1195",
     "runtime": "B559.586 / modinfo586",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B559.586 / modinfo586 adds ownership diagnostics only on top of B558.585 city ownership case handling: the probe gate also opens on the first turn activation and records its hooks, and return withdrawal refusals and each failed exit record the module and attempt count. Owner approved 2026-12-07. No gameplay or save-shape change. Not installed (B558.585 temporary package).",
-      "installed": "B558.585 / modinfo585 temporary, 313/313 MATCH at 9f11f4b202be14354a9a4e3ca728dd2519ba5c2805e02dbacf78e9f48105c740. Receipt B558.585-3bfc517-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B559.586 / modinfo586 adds ownership diagnostics only on top of B558.585 city ownership case handling: the probe gate also opens on the first turn activation and records its hooks, and return withdrawal refusals and each failed exit record the module and attempt count. Owner approved 2026-12-07. No gameplay or save-shape change. Temporarily installed (S1195).",
+      "installed": "B559.586 / modinfo586 temporary, 313/313 MATCH at f2bb55e7fca5afa97dc25470ef833efdd2f9be3431392afe8021e5b4200c7c76. Receipt B559.586-9cbd623-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
@@ -110,7 +110,7 @@
       "accepted_design": "D0069/D0070/D0072",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "Specialization/Status/Specialization_P0_Status.md#city-ownership-batch-installed--s1192"
+      "deployment": "Specialization/Status/Specialization_P0_Status.md#ownership-diagnostics-installed--s1195"
     }
   }
 }

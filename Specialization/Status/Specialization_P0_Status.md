@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1194
-Implementation Build: develop B559.586 / modinfo586. Installed temporary B558.585 / modinfo585. Stable B528.555 / modinfo555.
+Status Revision: S1195
+Implementation Build: develop B559.586 / modinfo586. Installed temporary B559.586 / modinfo586. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,16 +13,20 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B559.586 / modinfo586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B558.585](#city-ownership-batch-installed--s1192)，B559.586 未安装；main 稳定包是 B528.555。 |
+| Source and installation | Develop B559.586 / modinfo586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B559.586](#ownership-diagnostics-installed--s1195)；main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B559.586 诊断批次本地验证完成，未安装。安装后由 Owner 读 B 持有期间（T36／T37）的自动存档再收回一次，或新开局重做多次易主，以记录哪个退出未完成（`USER_GAME_TEST_REQUIRED`）；修复方案待证据后由 Owner 决定。 |
+| Next action | B559.586 诊断批次已临时安装。由 Owner 读 B 持有期间（T36／T37）的自动存档再收回一次，或新开局重做多次易主，以记录哪个退出未完成（`USER_GAME_TEST_REQUIRED`；旧存档可用）；修复方案待证据后由 Owner 决定。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Ownership diagnostics installed — S1195
+
+B559.586 / modinfo586 temporary, 313/313 MATCH at f2bb55e7fca5afa97dc25470ef833efdd2f9be3431392afe8021e5b4200c7c76. Receipt B559.586-9cbd623-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified. 安装源码 9cbd62362a841822839813a568fb48a6762ea5cd。按 B558 回执先还原 B528.555 原包（哈希与回执一致，移除 16 个 develop 文件），再安装 B559.586；包文件 313 个，稳定包中 13 个 develop 已删除的旧文件按与 B557／B558 相同的清单显式移除，事务标记已清除，`deploy.py` 核对 identical。诊断实机复测待 Owner（`USER_GAME_TEST_REQUIRED`，旧存档可用）。
 
 ### Ownership diagnostics batch — S1194
 
