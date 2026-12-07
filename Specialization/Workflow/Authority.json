@@ -10,8 +10,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1192",
-    "runtime": "B558.585 / modinfo585",
+    "status": "S1194",
+    "runtime": "B559.586 / modinfo586",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "3bfc51739b0d6cd9bf06cbbb5acfc9a2da5866eb",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "B558.585 installed. Run one new-game ownership smoke (hop player->A->B->player, capture then immediate raze, same-turn and later-turn refoundation).",
+  "next_batch": "B558.585 installed; native ownership smoke S1193: same-turn raze/refoundation passed, multi-hop return refused (RETURN_WITHDRAWAL_UNCONFIRMED, unfinished exit unknown), probe recorded no ownership events. B559.586 ownership diagnostics verified locally, not installed; after install the Owner recaptures from a T36/T37 autosave or repeats the hop in a new game to name the unfinished exit. Fix decision follows the evidence.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B558.585 / modinfo585 temporary, 313/313 MATCH at 9f11f4b202be14354a9a4e3ca728dd2519ba5c2805e02dbacf78e9f48105c740. Receipt B558.585-3bfc517-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1192 D0072 A0192. B558.585 city ownership case handling installed temporarily; new-game ownership smoke next.",
+  "context_review_status": "S1194 D0072 A0192. B559.586 ownership diagnostics source verified locally; B558.585 remains the temporary package.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -60,7 +60,7 @@
     "boundary": "Design presence is not implementation authorization or dependency expansion. Government/Military/Harbor and other future Design remain metadata, not required context for four-profession P0 batches.",
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
-  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190",
-  "source_status": "B558.585 / modinfo585 source completes city ownership case handling: verified multi-hop return (loss.target moves along complete same-turn chains with the native founder), raze and same-site refoundation settled as DESTROYED, admission founder capture, and a bounded failure record with an isolated ownership probe. Owner approved proposals 1 and 2 and their optional fields on 2026-12-05. Built on B557.584 Research Network; temporarily installed; new-game ownership smoke pending.",
+  "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#ownership-diagnostics-batch--s1194",
+  "source_status": "B559.586 / modinfo586 adds ownership diagnostics only on top of B558.585 city ownership case handling: the probe gate also opens on the first turn activation and records its hooks, and return withdrawal refusals and each failed exit record the module and attempt count. Owner approved 2026-12-07. No gameplay or save-shape change. Not installed (B558.585 temporary package).",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

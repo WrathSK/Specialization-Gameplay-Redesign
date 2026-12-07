@@ -19,7 +19,7 @@ function M.Start(P,shared)
  if type(logger)~='table' or logger.ENABLED==false or type(logger.New)~='function' then return end
  local good,trace=pcall(logger.New,P,'CITY_OWNERSHIP')
  if not good or type(trace)~='table' or trace.id=='DISABLED' or type(trace.Record)~='function' then return end
- local api={};local hooks={};local live=true;local loaded=false;local used=0;local ordinal=0;local seen=0
+ local api={};local hooks={};local missing={};local live=true;local loaded=false;local used=0;local ordinal=0;local seen=0
  local found=P.Field(EventSubTypes,'FOUND_CITY')
  local function emit(stage,data)ordinal=ordinal+1;data.observationSeq=ordinal;pcall(trace.Record,stage,data)end
  -- What the tile holds at event time: city by tile, its founder, and the plot flag.
@@ -50,7 +50,8 @@ function M.Start(P,shared)
    seen=row.serial
    local code=tostring(row.reason):match('[A-Z][A-Z0-9_]+[A-Z0-9]') or 'UNPARSED'
    local read,turn=pcall(Game.GetCurrentGameTurn)
-   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR'})
+   local detail=row.detail~=nil and tostring(row.detail):gsub('[^%w_:%-%.|]','_'):sub(1,100) or nil
+   emit('OWNERSHIP_FAILURE',{eventKind='FAILURE',phase=tostring(row.stage),reason=code,x=scalar(row.x),y=scalar(row.y),eventIndex=row.serial,turn=read and scalar(turn) or 'READ_ERROR',failureDetail=detail})
   end end
  end
  local layouts={
@@ -73,8 +74,8 @@ function M.Start(P,shared)
   failures()
  end
  local function hook(ns,name,fn)
-  local ev=P.Field(ns,name);if not ev or type(ev.Add)~='function' then return end
-  if pcall(ev.Add,fn)then hooks[#hooks+1]={ev=ev,fn=fn}end
+  local ev=P.Field(ns,name);if not ev or type(ev.Add)~='function' then missing[#missing+1]=name;return end
+  if pcall(ev.Add,fn)then hooks[#hooks+1]={ev=ev,fn=fn}else missing[#missing+1]=name end
  end
  for _,name in ipairs({'CityTransfered','CityAddedToMap','CityRemovedFromMap','CityInitialized','CityLiberated','CulturalIdentityCityConverted'})do
   local n=name;hook(Events,n,function(...)pcall(observe,n,...)end)
@@ -85,8 +86,16 @@ function M.Start(P,shared)
  hook(Events,'UnitActivate',function(owner,unit,x,y,kind)
   if found~=nil and kind==found then pcall(observe,'FOUND_CITY',owner,unit,x,y)end
  end)
- hook(Events,'LoadScreenClose',function()loaded=true;pcall(failures)end)
- hook(Events,'PlayerTurnActivated',function()if live then pcall(failures)end end)
+ -- The gate keeps load-time map population out of the event budget. B558 native
+ -- showed no events after load, so the first turn activation also opens it, and
+ -- the record names which signal did.
+ local function open(source)
+  if loaded or not live then return end;loaded=true
+  emit('OWNERSHIP_PROBE',{eventKind='GATE_OPEN',reason=source})
+ end
+ hook(Events,'LoadScreenClose',function()pcall(open,'LOAD_SCREEN_CLOSE');pcall(failures)end)
+ hook(Events,'PlayerTurnActivated',function()if live then pcall(open,'TURN_ACTIVATED');pcall(failures)end end)
+ emit('OWNERSHIP_PROBE',{eventKind='HOOKS',count=#hooks,failureDetail=#missing>0 and table.concat(missing,'|'):sub(1,100) or 'NONE'})
  function api.Stop()
   if not live then return end;live=false
   for _,h in ipairs(hooks)do if type(h.ev.Remove)=='function' then pcall(h.ev.Remove,h.fn)end end

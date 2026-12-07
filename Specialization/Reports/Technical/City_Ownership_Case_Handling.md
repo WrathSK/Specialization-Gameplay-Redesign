@@ -110,3 +110,20 @@ Full suite: all 499 modules compared with the B557.584 baseline show no new fail
 **7.5 Native observation still needed** (`USER_GAME_TEST_REQUIRED`, one short session in a new game): one hop player → A → B → player; one capture followed by an immediate raze; one refoundation on that site in the same turn and one on a later turn. The probe records event order, IDs and founders for each.
 
 Save shape: new fields are optional (`loss.hops`, `loss.removed`, `acquisition.founder`, `destroyed`, stage `DESTROYED`). Old saves load; only hops of cities admitted before B558 need the founder and fail fast.
+
+## 8. B558 native result and B559 diagnostics (2026-12-07)
+
+**Native result** (Status S1193). The same-turn raze and refoundation passed (`USER_GAME_TEST_PASS`). The multi-hop return failed (`USER_GAME_TEST_FAIL`): player → A → free city → B, each holder about 8–10 turns (B 2 turns), then recapture by war. The Store refused the return with `RETURN_WITHDRAWAL_UNCONFIRMED`. Reaching that check means both hops were accepted. A hop keeps finished exits, so at least one exit module never confirmed over the long holds; which one was not recorded. After the refusal the record stays `HELD_TRANSFER` with the city back in the player's hands, and nothing retries it. The probe recorded the six failures but no ownership event.
+
+**B559.586 diagnostics** (approved 2026-12-07; no gameplay change):
+
+- Probe gate: the first turn activation also opens the gate. The probe emits `OWNERSHIP_PROBE GATE_OPEN` with its source (`LOAD_SCREEN_CLOSE` or `TURN_ACTIVATED`) and, at start, `OWNERSHIP_PROBE HOOKS` (hook count, missing event names). The load listener not firing natively is suspected, not proven.
+- Failure rows gain an optional `detail`:
+  - A `RETURN_WITHDRAWAL_UNCONFIRMED` refusal writes `<done>of<total>|<module>:<attempts>…`, listing only unfinished exits. Zero attempts means the exit never ran.
+  - Each failed exit attempt writes an `EXIT` row with the reason code and `<module>:<attempts>`, or `RUNTIME` for a failure of the whole pass.
+  - The probe emits the detail as `failureDetail`, a new B205 logger key.
+- A local reproduction with all ~30 real exit modules is not practical: no fixture loads them together, and the failure may depend on native building removal. Native evidence identifies the module.
+
+Tests: `test_city_ownership_cases` 17/17 (two new: gate opening and exit evidence). The full 499-module suite shows no new failure against B558.585; CurrentGameplay 42/42. `LOCAL_SIMULATION_PASS`. Old saves stay usable: only in-memory and log fields were added.
+
+The fix for the stuck `HELD_TRANSFER` record waits for this evidence and the Owner's decision.

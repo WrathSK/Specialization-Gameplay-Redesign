@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1192
-Implementation Build: develop B558.585 / modinfo585. Installed temporary B558.585 / modinfo585. Stable B528.555 / modinfo555.
+Status Revision: S1194
+Implementation Build: develop B559.586 / modinfo586. Installed temporary B558.585 / modinfo585. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,16 +13,35 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B558.585 / modinfo585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B558.585](#city-ownership-batch-installed--s1192)，main 稳定包是 B528.555。 |
+| Source and installation | Develop B559.586 / modinfo586 [易主诊断批次](#ownership-diagnostics-batch--s1194)，基于 B558.585 [城市易主情形补全](#city-ownership-case-handling--s1190)，基于 B557.584 [科研网络批次](#research-network-batch--s1188)，含 [B556.583 平衡、住房与商路方向](#balance-housing-and-route-direction-batch--s1187)（洞见突破见 [S1181](#insight-breakthrough-batch-2-automatic-breakthrough--s1181)）。本机已[临时安装 B558.585](#city-ownership-batch-installed--s1192)，B559.586 未安装；main 稳定包是 B528.555。 |
 | Recovery | 本次临时安装回执绑定了已核对的 B528.555 原包。更早的 B489、B527 回退凭据见[稳定版部署记录](#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
-| Next action | B558.585 已临时安装。等待 Owner 新开局易主短测（`USER_GAME_TEST_REQUIRED`）：玩家→A→B→玩家收回；攻占后立即夷平；同回合与隔回合原址重建。 |
+| Validation | B558.585 易主实机短测（[S1193](#b558-ownership-native-smoke--s1193)）：同回合夷平并原址重建、确立商业专业通过；多次易主后收回失败（`RETURN_WITHDRAWAL_UNCONFIRMED`，未完成的退出模块未知），探针未记下易主事件；隔回合原址重建未测。B557.584（含 B556.583）合并实机短测通过（[S1191](#b556b557-combined-native-smoke--s1191)）：连续突破通知、二级住房、科研基础设施、科研指导、学术协作、商业化、资本投资、发展投资，采集日志无 `[SPC][ERR]`。B554.581 洞见突破第一批实机短测通过（[S1179](#insight-breakthrough-batch-1-native-smoke--s1179)）：大科学家激活得手稿、单份手稿只容一城开工、一回合后已准备、读档保持，采集日志无 `[SPC][ERR]`。B553 城市名修正随本次人工检查通过。容量窗口徽章与标题仍待复验；考察团归档沿用[先前的证据边界](#expedition-archive-city-choice--s1138)。 |
+| Next action | B559.586 诊断批次本地验证完成，未安装。安装后由 Owner 读 B 持有期间（T36／T37）的自动存档再收回一次，或新开局重做多次易主，以记录哪个退出未完成（`USER_GAME_TEST_REQUIRED`）；修复方案待证据后由 Owner 决定。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
 2026-11-05 Owner明确授权按现行统一计划持续推进，普通片段完成后不再逐片请求授权；遇到规定的外部审计检查点、新的玩法／核心职责／保存或不可逆操作取舍、无法安全解决的问题或现有明确门禁时停止并报告。每片保留定域调查、Runtime Impact Contract、本地验证、独立commit/push develop和当前状态记录。此授权不自动部署、不晋升main、不启动游戏，也不把本地结果当实机通过。
 
 ## Recent checkpoints
+
+### Ownership diagnostics batch — S1194
+
+B559.586 / modinfo586 按 Owner 2026-12-07 批准（“批准诊断批次”）只加诊断，不改玩法：
+
+- 探针门禁：B558 实机中探针只记下失败、没有任何易主事件，推测是它的读档完成监听没有生效（同样晚注册的 PlaytestBoundary `LOAD_CLOSE` 点也从未出现，但未证实）。现在第一次回合激活也会打开门禁，并记录 `OWNERSHIP_PROBE GATE_OPEN`（来源 `LOAD_SCREEN_CLOSE` 或 `TURN_ACTIVATED`）；启动时记录 `OWNERSHIP_PROBE HOOKS`（挂接数，缺失事件名）。
+- 退出留证：失败记录新增可选 `detail`。收回因 `RETURN_WITHDRAWAL_UNCONFIRMED` 被拒时写“已完成of总数|模块:尝试次数…”（只列未完成的；尝试 0 表示从未执行）。每次退出失败另写一行 `EXIT`（原因码，模块:尝试次数；运行时失败为 `RUNTIME`）。探针以 `failureDetail` 输出；B205 记录器新增该字段。
+- 用全部约 30 个真实退出模块在本地重现多次易主不可行（无同时载入全部模块的夹具，失败可能取决于原生建筑移除），由实机证据定位。
+
+本地验证（`LOCAL_SIMULATION_PASS`）：`test_city_ownership_cases` 17/17（新增门禁与退出留证 2 项）；全量 499 个模块与 B558.585 基线比较无新增失败（只有本文件测试数 15→17）；CurrentGameplay 42/42。旧存档可用（只新增内存与日志字段）。
+
+### B558 ownership native smoke — S1193
+
+Owner 2026-12-07 在已安装的 B558.585 上测试，采集会话 `local/diagnostics/B205/session-20261207T062113Z-c6b1ac`（T20–T40，一次读档，全部记录为 P0-B-558.585），`error_prints: 0`。
+
+- 攻占他人所建城市后立即夷平、同回合原址建城并确立商业专业：`USER_GAME_TEST_PASS`。隔回合原址重建未测。
+- 多次易主（Owner 建城赠予 A；忠诚丧失成自由城市；B 的压力转入 B；Owner 宣战收回，各持有者约 8–10 回合，B 约 2 回合）：`USER_GAME_TEST_FAIL`，收回前确立的工业专业未恢复，无认领项目。T38 (29,20) 记录 `ADMISSION ACQUISITION_TRANSFER_TYPE_UNCONFIRMED`、`RETURN RETURN_WITHDRAWAL_UNCONFIRMED`、`DESTROY DESTROY_SUCCESSOR_TRANSFERRED`。按代码，收回检查走到退出确认，说明两次转手已被接受；转手保留已完成的退出，因此有某个退出模块在长时间持有中一直未完成，具体模块未记录。被拒后记录停在 `HELD_TRANSFER`，城市在原玩家手中不再重试，同一城又按新取得登记失败。
+- T21 (58,25) 出现同样三条，对应城市经历待 Owner 确认。
+- 探针只记下 6 条失败，没有任何易主事件（记录序号连续，无丢失）。
 
 ### City ownership batch installed — S1192
 

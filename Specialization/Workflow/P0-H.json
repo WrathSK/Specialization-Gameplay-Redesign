@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1192",
-    "runtime": "B558.585 / modinfo585",
+    "status": "S1194",
+    "runtime": "B559.586 / modinfo586",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B558.585 / modinfo585 source completes city ownership case handling: verified multi-hop return (loss.target moves along complete same-turn chains with the native founder), raze and same-site refoundation settled as DESTROYED, admission founder capture, and a bounded failure record with an isolated ownership probe. Owner approved proposals 1 and 2 and their optional fields on 2026-12-05. Built on B557.584 Research Network; temporarily installed; new-game ownership smoke pending.",
+      "source": "B559.586 / modinfo586 adds ownership diagnostics only on top of B558.585 city ownership case handling: the probe gate also opens on the first turn activation and records its hooks, and return withdrawal refusals and each failed exit record the module and attempt count. Owner approved 2026-12-07. No gameplay or save-shape change. Not installed (B558.585 temporary package).",
       "installed": "B558.585 / modinfo585 temporary, 313/313 MATCH at 9f11f4b202be14354a9a4e3ca728dd2519ba5c2805e02dbacf78e9f48105c740. Receipt B558.585-3bfc517-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },

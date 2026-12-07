@@ -218,6 +218,39 @@ class Evidence(Base):
         SPCOwnershipDiagnostics.Stop();local n=#rows;hop(c,5,603,CityTransferTypes.BY_GIFT,4);assert(#rows==n)
         """)
 
+    def test_probe_opens_on_turn_activation_without_a_load_signal(self):
+        # B558 native: no events after load. The first turn activation opens the gate.
+        self.run_lua((M / 'OwnershipDiagnostics.lua').read_text())
+        self.run_lua("""
+        rows={};SPCExpeditionTrainingDiagnostics={New=function()return {id='T',Record=function(stage,d)rows[#rows+1]={stage=stage,d=d}end}end}
+        SPCOwnershipDiagnostics.Start(P,shared)
+        assert(rows[1].stage=='OWNERSHIP_PROBE' and rows[1].d.eventKind=='HOOKS' and rows[1].d.count==11 and rows[1].d.failureDetail=='NONE',tostring(rows[1].d.count)..tostring(rows[1].d.failureDetail))
+        local c=own();lose(c,3,450);assert(#rows==1) -- gate still closed
+        Events.PlayerTurnActivated.Fire(0)
+        assert(rows[2].d.eventKind=='GATE_OPEN' and rows[2].d.reason=='TURN_ACTIVATED')
+        Events.LoadScreenClose.Fire();assert(#rows==2) -- opens once
+        hop(c,4,602,CityTransferTypes.BY_GIFT,3)
+        local found=false;for _,r in ipairs(rows)do found=found or r.d.eventKind=='CityTransfered' end;assert(found)
+        """)
+
+    def test_withdrawal_refusal_names_open_exits(self):
+        self.probe()
+        self.run_lua("""
+        local c=own();store.RegisterExit('test_stuck',function()return false end)
+        lose(c,3,450)
+        hop(c,0,700,CityTransferTypes.BY_GIFT,3)
+        assert(T.record(c).stage=='HELD_TRANSFER')
+        local exit,ret
+        for _,r in ipairs(shared.OwnershipFailures.rows)do
+         if r.stage=='EXIT' then exit=r elseif r.stage=='RETURN' then ret=r end
+        end
+        assert(exit and exit.reason=='EXIT_CLEANUP_UNCONFIRMED' and exit.detail=='test_stuck:1',failures())
+        assert(ret and ret.reason=='RETURN_WITHDRAWAL_UNCONFIRMED' and ret.detail=='1of2|test_stuck:1',tostring(ret and ret.detail))
+        local emitted
+        for _,r in ipairs(rows)do if r.d.phase=='RETURN' then emitted=r.d end end
+        assert(emitted and emitted.failureDetail=='1of2|test_stuck:1',kinds())
+        """)
+
     def test_store_result_is_identical_without_the_probe(self):
         script = """
         local c=own();lose(c,3,450);hop(c,4,602,CityTransferTypes.BY_GIFT,3);raze(c);T.turn(1)
