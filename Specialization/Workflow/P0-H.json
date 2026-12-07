@@ -11,7 +11,7 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1204",
+    "status": "S1205",
     "runtime": "B563.590 / modinfo590",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B563.590 / modinfo590 fixes the NetworkBridge ownership exit: native assert rejects a boolean message even when the value is true, so assert(ok,err) after prune returned false always failed and blocked every multi-hop return. The exit now rethrows only on pcall failure. Regression test emulates the native strict assert. Diagnostics from B559-B562 remain. No save-shape change. Installed as temporary package (receipt B563.590-6ef3f10-playtest.json).",
+      "source": "B563.590 / modinfo590 fixes the NetworkBridge ownership exit: native assert rejects a boolean message even when the value is true, so assert(ok,err) after prune returned false always failed and blocked every multi-hop return. The exit now rethrows only on pcall failure. Regression test emulates the native strict assert. Diagnostics from B559-B562 remain. No save-shape change. Installed as temporary package (receipt B563.590-6ef3f10-playtest.json). Native multi-hop return USER_GAME_TEST_PASS (S1205).",
       "installed": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
