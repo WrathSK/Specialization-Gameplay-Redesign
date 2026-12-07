@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1201
-Implementation Build: develop B562.589 / modinfo589. Installed temporary B561.588 / modinfo588. Stable B528.555 / modinfo555.
+Status Revision: S1202
+Implementation Build: develop B562.589 / modinfo589. Installed temporary B562.589 / modinfo589. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,10 +13,10 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B562.589 / modinfo589：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B562 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）。本机临时安装 B561.588（B562.589 未安装）；main 稳定包 B528.555。 |
-| Recovery | 临时安装回执 `B561.588-797b1d8-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
+| Source and installation | Develop B562.589 / modinfo589：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B562 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）。本机临时安装 B562.589（313/313 一致，源码 `b3863239`）；main 稳定包 B528.555。 |
+| Recovery | 临时安装回执 `B562.589-b386323-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 `USER_GAME_TEST_FAIL`，原因诊断中（[下方](#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | 取得 NetworkBridge 退出报错原文后提出修复方案，由 Owner 决定。收回被拒的 `HELD_TRANSFER` 记录保持卡住、不做隔离或恢复（Owner 2026-12-07）。 |
+| Next action | Owner 读日本持有 (29,20) 的自动存档并结束一回合（`USER_GAME_TEST_REQUIRED`，旧存档可用），取得 NetworkBridge 退出报错原文后提出修复方案，由 Owner 决定。收回被拒的 `HELD_TRANSFER` 记录保持卡住、不做隔离或恢复（Owner 2026-12-07）。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -28,7 +28,7 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 ### City ownership return diagnostics
 
-滚动记录，最近修订 S1201。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
+滚动记录，最近修订 S1202。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
 
 **实机结果**（采集会话均在 `local/diagnostics/B205/`）：
 
