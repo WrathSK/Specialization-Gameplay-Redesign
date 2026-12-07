@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1200
-Implementation Build: develop B561.588 / modinfo588. Installed temporary B561.588 / modinfo588. Stable B528.555 / modinfo555.
+Status Revision: S1201
+Implementation Build: develop B562.589 / modinfo589. Installed temporary B561.588 / modinfo588. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,7 +13,7 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B561.588 / modinfo588：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B561 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）。本机临时安装 B561.588；main 稳定包 B528.555。 |
+| Source and installation | Develop B562.589 / modinfo589：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B562 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）。本机临时安装 B561.588（B562.589 未安装）；main 稳定包 B528.555。 |
 | Recovery | 临时安装回执 `B561.588-797b1d8-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 `USER_GAME_TEST_FAIL`，原因诊断中（[下方](#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
 | Next action | 取得 NetworkBridge 退出报错原文后提出修复方案，由 Owner 决定。收回被拒的 `HELD_TRANSFER` 记录保持卡住、不做隔离或恢复（Owner 2026-12-07）。 |
@@ -28,7 +28,7 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 ### City ownership return diagnostics
 
-滚动记录，最近修订 S1200。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
+滚动记录，最近修订 S1201。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
 
 **实机结果**（采集会话均在 `local/diagnostics/B205/`）：
 
@@ -41,9 +41,9 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 本地：用真实 NetworkBridge 与已证实商路模拟丢城，该退出成功（`LOCAL_SIMULATION_PASS`），原生差异未知。
 
-**诊断改动**（均不改玩法与存档形状，旧存档可用）：B559 探针在首次回合激活时开门并记录挂接；失败记录写明未完成的退出与尝试次数。B560 去目录路径并输出无代码报错原文。B561 失败原文内存保留 1000 字，探针拆分位置链与正文。验证：`test_city_ownership_cases` 定向测试（B561 时 19/19）。B559–B560 曾按 L3 习惯跑全量 499 模块，不符合 W0004 对诊断批次的 L1 要求；之后只跑定向测试，以实机为准。
+**诊断改动**（均不改玩法与存档形状，旧存档可用）：B559 探针在首次回合激活时开门并记录挂接；失败记录写明未完成的退出与尝试次数。B560 去目录路径并输出无代码报错原文。B561 失败原文内存保留 1000 字，探针拆分位置链与正文。B562 业务端不再改写失败原文；探针只去掉固定的 Mod 目录前缀，不做解析，整段输出 `failureText`（记录器为此字段放宽到 1000 字，其它字段仍 100 字）。验证：定向测试 `test_city_ownership_cases`（B562 时 18/18，B560／B561 两项合并为一项）与记录器 `test_b399_queue_boundaries` 29/29。B559–B560 曾按 L3 习惯跑全量 499 模块，不符合 W0004 对诊断批次的 L1 要求；之后只跑定向测试，以实机为准。
 
-**疑点**：B560 的去路径写法从字符串开头删到第一处 `文件.lua:行号:`，若原文是“原因在前、位置在后”，原因会被删除；也可能原生错误值本身无文本。
+**疑点**（B562 用于区分）：B560 的去路径写法从字符串开头删到第一处 `文件.lua:行号:`，若原文是“原因在前、位置在后”，原因会被删除；也可能原生错误值本身无文本。
 
 **Owner 决定**：收回被拒后记录保持 `HELD_TRANSFER`，不隔离、不自动恢复（2026-12-07）。
 

@@ -251,38 +251,25 @@ class Evidence(Base):
         assert(emitted and emitted.failureDetail=='1of2|test_stuck:1',kinds())
         """)
 
-    def test_runtime_exit_error_keeps_file_line_and_message(self):
-        # B559 native: NetworkBridge failed with a codeless runtime error the probe dropped.
+    def test_runtime_exit_error_is_kept_raw_and_emitted_whole(self):
+        # B559-B561 native: a codeless NetworkBridge error was cut or mis-parsed.
+        # The Store keeps it unmodified; the probe drops only the mod folder prefix.
         self.probe()
-        self.run_lua("""
-        local c=own()
-        store.RegisterExit('test_broken',function()error('[string "/game data/Some Folder/Mods/SpecializationP0/NetworkBridge.lua"]:345: attempt to index field \\'provenance\\' (a nil value)',0)end)
+        self.run_lua(r"""
+        local c=own();local chain={}
+        for i=1,5 do chain[#chain+1]='/game/Library/Application Support/Sid Meier\'s Civilization VI/Sid Meier\'s Civilization VI/Mods/SpecializationP0/'..(i%2==0 and 'CityProgressionStore' or 'NetworkBridge')..'.lua:'..(1000+i)..':' end
+        local message='attempt to index field \'provenance\' (a nil value) '..table.concat(chain,' ')..' in function \'d.Handle\''
+        store.RegisterExit('test_broken',function()error(message,0)end)
         lose(c,3,450)
         local exit;for _,r in ipairs(shared.OwnershipFailures.rows)do if r.stage=='EXIT' then exit=r end end
-        assert(exit and exit.reason:find('^NetworkBridge.lua:345: attempt to index') and not exit.reason:find('Folder',1,true),exit and exit.reason)
+        assert(exit and exit.reason==message,exit and exit.reason)
         Events.PlayerTurnActivated.Fire(0)
         local emitted;for _,r in ipairs(rows)do if r.d.phase=='EXIT' then emitted=r.d end end
         assert(emitted and emitted.reason=='UNPARSED' and emitted.failureDetail=='test_broken:1',kinds())
-        assert(emitted.failureSite=='NB345' and emitted.failureSiteMore==nil,tostring(emitted.failureSite))
-        assert(emitted.failureText=='attempt_to_index_field__provenance___a_nil_value_',emitted.failureText)
-        """)
-
-    def test_native_position_chain_is_split_from_the_message(self):
-        # B560 native: a file:line: chain filled the 100-character text before the message.
-        self.probe()
-        self.run_lua("""
-        local c=own();local chain={}
-        for i=1,20 do chain[#chain+1]=(i%2==0 and 'CityProgressionStore' or 'NetworkBridge')..'.lua:'..(1000+i)..':' end
-        local message=table.concat(chain,' ')..' attempt to perform arithmetic on field \\'inputRevision\\' (a nil value)'
-        store.RegisterExit('test_chain',function()error(message,0)end)
-        lose(c,3,450)
-        local exit;for _,r in ipairs(shared.OwnershipFailures.rows)do if r.stage=='EXIT' then exit=r end end
-        assert(exit and exit.reason==message,exit and #exit.reason)
-        Events.PlayerTurnActivated.Fire(0)
-        local emitted;for _,r in ipairs(rows)do if r.d.phase=='EXIT' then emitted=r.d end end
-        assert(emitted.failureText=='attempt_to_perform_arithmetic_on_field__inputRevision___a_nil_value_',emitted.failureText)
-        local site=emitted.failureSite..emitted.failureSiteMore
-        assert(emitted.failureSite:sub(1,15)=='NB1001|CPS1002|' and #emitted.failureSite==100 and site:sub(-15)=='|NB1019|CPS1020',site)
+        local text=emitted.failureText
+        assert(text:sub(1,52)=='attempt_to_index_field__provenance___a_nil_value__Ne',text)
+        assert(text:find('NetworkBridge.lua:1001:_CityProgressionStore.lua:1002:',1,true) and text:sub(-22)=='in_function__d.Handle_' and not text:find('Library',1,true),text)
+        assert(#text<=1000)
         """)
 
     def test_store_result_is_identical_without_the_probe(self):

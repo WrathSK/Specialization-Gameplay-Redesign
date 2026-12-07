@@ -11,8 +11,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1200",
-    "runtime": "B561.588 / modinfo588",
+    "status": "S1201",
+    "runtime": "B562.589 / modinfo589",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B561.588 / modinfo588 splits native error position chains on top of B560.587 exit error text diagnostics: failure reasons are kept up to 1000 characters in memory and the probe emits the compressed file:line chain (failureSite/failureSiteMore) apart from the message (failureText). B560 native showed the NetworkBridge exit failing inside prune before commit, message cut off by the chain. Refused returns stay HELD_TRANSFER by Owner decision. No gameplay or save-shape change. Temporarily installed (S1199).",
+      "source": "B562.589 / modinfo589 emits the raw codeless failure text: the Store keeps it unmodified and the probe drops only the fixed mod folder prefix (failureText up to 1000 characters). Replaces the B560/B561 path stripping and chain parsing, which may have cut the NetworkBridge prune error message. No gameplay or save-shape change. Not installed (B561.588 temporary package).",
       "installed": "B561.588 / modinfo588 temporary, 313/313 MATCH at 652ff8d28c609dd33a031b336693d24f837d96cfe38a25e0ae74ee17090d936b. Receipt B561.588-797b1d8-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
