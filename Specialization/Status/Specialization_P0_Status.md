@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1203
-Implementation Build: develop B563.590 / modinfo590. Installed temporary B562.589 / modinfo589. Stable B528.555 / modinfo555.
+Status Revision: S1204
+Implementation Build: develop B563.590 / modinfo590. Installed temporary B563.590 / modinfo590. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0072
 Latest Accepted Design Revision: D0072
@@ -13,10 +13,10 @@ Work State: MANAGEMENT_CAPACITY_LAYOUT_PREVIEW
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B563.590 / modinfo590：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B562 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）＋ B563 NetworkBridge 退出修复。本机临时安装 B562.589（B563.590 未安装）；main 稳定包 B528.555。 |
-| Recovery | 临时安装回执 `B562.589-b386323-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 `USER_GAME_TEST_FAIL`，根因已定位，B563 修复待实机（[下方](#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | 安装 B563 后 Owner 读日本持有 (29,20) 的自动存档并收回该城，确认工业专业恢复（`USER_GAME_TEST_REQUIRED`，旧存档可用）。收回被拒的 `HELD_TRANSFER` 记录保持卡住、不做隔离或恢复（Owner 2026-12-07）。 |
+| Source and installation | Develop B563.590 / modinfo590：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B559–B562 [易主收回诊断](#city-ownership-return-diagnostics)（只改诊断）＋ B563 NetworkBridge 退出修复。本机临时安装 B563.590；main 稳定包 B528.555。 |
+| Recovery | 临时安装回执 `B563.590-6ef3f10-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
+| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 `USER_GAME_TEST_FAIL`，根因已定位，B563 已安装待实机（[下方](#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
+| Next action | Owner 读日本持有 (29,20) 的自动存档并收回该城，确认工业专业恢复（`USER_GAME_TEST_REQUIRED`，旧存档可用）。收回被拒的 `HELD_TRANSFER` 记录保持卡住、不做隔离或恢复（Owner 2026-12-07）。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -28,7 +28,7 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 ### City ownership return diagnostics
 
-滚动记录，最近修订 S1203。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
+滚动记录，最近修订 S1204。B558.585 实施内容见[易主处理报告](../Reports/Technical/City_Ownership_Case_Handling.md)（[中文](../Reports/Technical/City_Ownership_Case_Handling_zh.md)）与[原记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#city-ownership-case-handling--s1190)。
 
 **实机结果**（采集会话均在 `local/diagnostics/B205/`）：
 
@@ -46,7 +46,7 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 **根因**（B562 确认）：丢城期间玩家商路网络重新取样，该城已不在网络输入中，`prune` 返回 `false`（无事可做）；`pcall` 得到 `ok=true, err=false`，`assert(true,false)` 在原生 Lua 中因第二参数不是字符串而报错（标准 Lua 5.1 只在断言失败时检查，所以本地通过）。退出因此永远无法完成。B560 的去路径写法确实会删掉前置的报错正文，B562 已撤销。全库 64 处第二参数非字面字符串的 `assert` 逐一核对，只有此处会在通过时传入布尔值。
 
-**B563.590 修复**（Owner 批准“批准 B563”）：该行改为只在 `pcall` 失败时重新抛出错误；`prune` 返回 `false` 即视为退出完成。回归测试 `test_network_city_registration.NativeAssert` 在测试中模拟原生严格 assert，丢一座已不在网络输入中的城：修复前复现同一报错，修复后退出 `WITHDRAWN`。相关测试：网络登记 11/11、易主 18/18、科研网络 18/18（`LOCAL_SIMULATION_PASS`）。旧存档可用。
+**B563.590 修复**（Owner 批准“批准 B563”）：该行改为只在 `pcall` 失败时重新抛出错误；`prune` 返回 `false` 即视为退出完成。回归测试 `test_network_city_registration.NativeAssert` 在测试中模拟原生严格 assert，丢一座已不在网络输入中的城：修复前复现同一报错，修复后退出 `WITHDRAWN`。相关测试：网络登记 11/11、易主 18/18、科研网络 18/18（`LOCAL_SIMULATION_PASS`）。旧存档可用。S1204 已安装（先按 B562 回执还原 B528.555 原包，再装 `6ef3f10a`，313/313 一致，回执 `B563.590-6ef3f10-playtest.json`）。
 
 **Owner 决定**：收回被拒后记录保持 `HELD_TRANSFER`，不隔离、不自动恢复（2026-12-07）。
 
