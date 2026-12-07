@@ -10,8 +10,8 @@
     "shared": "D0069",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1205",
-    "runtime": "B563.590 / modinfo590",
+    "status": "S1206",
+    "runtime": "B564.591 / modinfo591",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "6ef3f10ab5e1af1470b7198eb0a6bf4e29817cd2",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "None pending test. Owner may decide whether to retire the B559-B562 ownership diagnostics (Primary to plan first).",
+  "next_batch": "Install B564.591 (diagnostics retirement); no dedicated native test. After the install record the ownership work line closes and its rolling Status entry leaves Status.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1205 D0072 A0192. B563.590 multi-hop city return USER_GAME_TEST_PASS; B563.590 remains the temporary package.",
+  "context_review_status": "S1206 D0072 A0192. B564.591 retires B559-B562 ownership diagnostics, verified by targeted tests; B563.590 remains the temporary package.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B563.590 / modinfo590 fixes the NetworkBridge ownership exit: native assert rejects a boolean message even when the value is true, so assert(ok,err) after prune returned false always failed and blocked every multi-hop return. The exit now rethrows only on pcall failure. Regression test emulates the native strict assert. Diagnostics from B559-B562 remain. No save-shape change. Installed as temporary package (receipt B563.590-6ef3f10-playtest.json). Native multi-hop return USER_GAME_TEST_PASS (S1205).",
+  "source_status": "B564.591 / modinfo591 retires the B559-B562 ownership diagnostics (GATE_OPEN/HOOKS records, exit failure notes and open-exit detail, raw failureText and its 1000-character logger exception); keeps the B559 probe gate fix and the B563 NetworkBridge exit fix with its native-assert regression test. Diagnostics only, no save-shape change. Not installed (B563.590 temporary package, multi-hop return USER_GAME_TEST_PASS).",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

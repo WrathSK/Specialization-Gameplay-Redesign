@@ -30,13 +30,12 @@ local function peacefulReason(P,value)
 end
 -- Plain bounded failure record for the isolated ownership probe. Production never
 -- reads it; deleting the probe leaves every refusal and its control flow unchanged.
-local function noteFailure(shared,stage,reason,x,y,detail)
+local function noteFailure(shared,stage,reason,x,y)
  pcall(function()
   local t=shared.OwnershipFailures
   if type(t)~='table' then t={serial=0,rows={}};shared.OwnershipFailures=t end
   t.serial=t.serial+1 -- no clock read here: the probe stamps the turn when it emits
-  -- Raw text, unmodified (memory only): B560's path stripping may have cut the message.
-  t.rows[#t.rows+1]={serial=t.serial,stage=stage,reason=tostring(reason):sub(1,1000),x=x,y=y,detail=detail}
+  t.rows[#t.rows+1]={serial=t.serial,stage=stage,reason=tostring(reason):sub(1,180),x=x,y=y}
   if #t.rows>32 then table.remove(t.rows,1)end
  end)
 end
@@ -1342,8 +1341,7 @@ local function CreateProgressionRecord(P,shared,storage)
      runningExit=name;local done,err=pcall(exits[name],c,cp(loss),ticket);runningExit=nil
      if not confirmedExit(generation,c,loss)then return end
      if done and err~=false then finished[name]=true;d.exitErrors[name]=nil
-     else d.exitErrors[name]=done and 'EXIT_CLEANUP_UNCONFIRMED'or errorText(err,'EXIT_CLEANUP_FAILED')
-      noteFailure(shared,'EXIT',d.exitErrors[name],root.origin.x,root.origin.y,name..':'..attempts[name])end
+     else d.exitErrors[name]=done and 'EXIT_CLEANUP_UNCONFIRMED'or errorText(err,'EXIT_CLEANUP_FAILED')end
     end
    end
    if not currentExit(generation,loss)then return end
@@ -1352,7 +1350,6 @@ local function CreateProgressionRecord(P,shared,storage)
   runningExit=nil;exitBusy=false -- diagnostic/observer failures cannot latch the owner
   if not good and currentExit(generation,loss)then
    d.exitErrors.RUNTIME=errorText(why,'EXIT_RUNTIME_FAILED');d.exitStatus='PARTIAL_HELD'
-   noteFailure(shared,'EXIT',d.exitErrors.RUNTIME,root.origin.x,root.origin.y,'RUNTIME')
   end
  end
  local function returnCurrent(generation,revision,loss,c,current,registration)
@@ -1606,16 +1603,7 @@ local function CreateProgressionRecord(P,shared,storage)
   if returning and not returnGuarded then returnBusy=false end
   if not ok then
    local text=errorText(err,'RETURN_READ_FAILED');d.observation='UNKNOWN: '..text;d.returnRejection=text:match('RETURN_[A-Z_]+') or d.returnRejection
-   local detail -- which withdrawals were still open: done 'of' total, then name:attempts
-   if d.returnRejection=='RETURN_WITHDRAWAL_UNCONFIRMED' then
-    local open,total={},0;for name in pairs(exits)do total=total+1;if not finished[name]then open[#open+1]=name..':'..(attempts[name]or 0)end end
-    table.sort(open);detail=(total-#open)..'of'..total
-    for i,v in ipairs(open)do
-     if #detail+#v+8>100 then detail=detail..'|+'..(#open-i+1);break end
-     detail=detail..'|'..v
-    end
-   end
-   noteFailure(shared,'RETURN',d.returnRejection or text:sub(1,120),root.origin.x,root.origin.y,detail)
+   noteFailure(shared,'RETURN',d.returnRejection or text:sub(1,120),root.origin.x,root.origin.y)
   end
   d.ExitConfirmed()
  end

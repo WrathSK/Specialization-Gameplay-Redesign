@@ -224,52 +224,10 @@ class Evidence(Base):
         self.run_lua("""
         rows={};SPCExpeditionTrainingDiagnostics={New=function()return {id='T',Record=function(stage,d)rows[#rows+1]={stage=stage,d=d}end}end}
         SPCOwnershipDiagnostics.Start(P,shared)
-        assert(rows[1].stage=='OWNERSHIP_PROBE' and rows[1].d.eventKind=='HOOKS' and rows[1].d.count==11 and rows[1].d.failureDetail=='NONE',tostring(rows[1].d.count)..tostring(rows[1].d.failureDetail))
-        local c=own();lose(c,3,450);assert(#rows==1) -- gate still closed
+        local c=own();lose(c,3,450);assert(#rows==0) -- gate still closed
         Events.PlayerTurnActivated.Fire(0)
-        assert(rows[2].d.eventKind=='GATE_OPEN' and rows[2].d.reason=='TURN_ACTIVATED')
-        Events.LoadScreenClose.Fire();assert(#rows==2) -- opens once
         hop(c,4,602,CityTransferTypes.BY_GIFT,3)
         local found=false;for _,r in ipairs(rows)do found=found or r.d.eventKind=='CityTransfered' end;assert(found)
-        """)
-
-    def test_withdrawal_refusal_names_open_exits(self):
-        self.probe()
-        self.run_lua("""
-        local c=own();store.RegisterExit('test_stuck',function()return false end)
-        lose(c,3,450)
-        hop(c,0,700,CityTransferTypes.BY_GIFT,3)
-        assert(T.record(c).stage=='HELD_TRANSFER')
-        local exit,ret
-        for _,r in ipairs(shared.OwnershipFailures.rows)do
-         if r.stage=='EXIT' then exit=r elseif r.stage=='RETURN' then ret=r end
-        end
-        assert(exit and exit.reason=='EXIT_CLEANUP_UNCONFIRMED' and exit.detail=='test_stuck:1',failures())
-        assert(ret and ret.reason=='RETURN_WITHDRAWAL_UNCONFIRMED' and ret.detail=='1of2|test_stuck:1',tostring(ret and ret.detail))
-        local emitted
-        for _,r in ipairs(rows)do if r.d.phase=='RETURN' then emitted=r.d end end
-        assert(emitted and emitted.failureDetail=='1of2|test_stuck:1',kinds())
-        """)
-
-    def test_runtime_exit_error_is_kept_raw_and_emitted_whole(self):
-        # B559-B561 native: a codeless NetworkBridge error was cut or mis-parsed.
-        # The Store keeps it unmodified; the probe drops only the mod folder prefix.
-        self.probe()
-        self.run_lua(r"""
-        local c=own();local chain={}
-        for i=1,5 do chain[#chain+1]='/game/Library/Application Support/Sid Meier\'s Civilization VI/Sid Meier\'s Civilization VI/Mods/SpecializationP0/'..(i%2==0 and 'CityProgressionStore' or 'NetworkBridge')..'.lua:'..(1000+i)..':' end
-        local message='attempt to index field \'provenance\' (a nil value) '..table.concat(chain,' ')..' in function \'d.Handle\''
-        store.RegisterExit('test_broken',function()error(message,0)end)
-        lose(c,3,450)
-        local exit;for _,r in ipairs(shared.OwnershipFailures.rows)do if r.stage=='EXIT' then exit=r end end
-        assert(exit and exit.reason==message,exit and exit.reason)
-        Events.PlayerTurnActivated.Fire(0)
-        local emitted;for _,r in ipairs(rows)do if r.d.phase=='EXIT' then emitted=r.d end end
-        assert(emitted and emitted.reason=='UNPARSED' and emitted.failureDetail=='test_broken:1',kinds())
-        local text=emitted.failureText
-        assert(text:sub(1,52)=='attempt_to_index_field__provenance___a_nil_value__Ne',text)
-        assert(text:find('NetworkBridge.lua:1001:_CityProgressionStore.lua:1002:',1,true) and text:sub(-22)=='in_function__d.Handle_' and not text:find('Library',1,true),text)
-        assert(#text<=1000)
         """)
 
     def test_store_result_is_identical_without_the_probe(self):
