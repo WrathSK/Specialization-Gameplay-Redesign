@@ -40,6 +40,18 @@ Collector sessions for B559–B563 (2026-12-07): `session-20261207T183222Z-5b69b
 | `GameCoreEventPublishComplete` can fall inside a lifecycle chain. UI callbacks keep firing heavily while idle (about 5,750 suppressed in about 100 s). | UGTP (counters) | [R/B076](../../Status/Validation/Results/Specialization_B076_Runtime_Milestone_20260915.md) | Events behind the idle count not identified. |
 | In hidden InGame UI contexts, frame- or refresh-driven callbacks (`ContextPtr:SetUpdate`, `RequestRefresh`/`SetRefreshHandler`) did not advance work; event-driven work did. | Native symptom + local reproduction | [R/B203 native review](../../Status/Validation/Results/Specialization_B203_Expedition_Name_Recovery_Native_Review.md); [R/B227](../../Status/Validation/Results/Specialization_B227_Event_Activity.md) | Root cause not proven. |
 
+### Governor points
+
+Collector sessions for B565 (2026-12-08 UTC): `session-20261208T003738Z-66f5fe` (turns 41–42) and `…004022Z-41db6d` (reload of the turn-42 save, turns 42–43). Local player 0. The probe read the same values in the Gameplay script context and in the `ManagementCapacityPreview` UI context.
+
+| Behaviour | Evidence | Source | Limits |
+|---|---|---|---|
+| **`Players[p]:GetGovernors()` with `GetGovernorPoints()` and `GetGovernorPointsSpent()` work in Gameplay script context**, not only in UI. Both returned numbers on every read in both contexts, and the values were identical. | NATIVE-LOG | B565 sessions above | Only the local human player was read. |
+| **`GetGovernorPoints()` is the total earned, not the unspent balance.** Earning one point raised it 16 → 17 and left spent unchanged. Appointing or promoting raised `GetGovernorPointsSpent()` by one and left the total unchanged. Unspent = total − spent. | NATIVE-LOG | same | Points from a civic only. Whether any game effect can lower the total was not seen. |
+| **`Events.GovernorPointsChanged(playerID, delta)` fires in both contexts** when a point is earned, with `delta = 1`. It did not fire for appointment or promotion, and not on load. | NATIVE-LOG | same | One earning event observed. |
+| **Appointing a new governor fires `GovernorPromoted` first, then `GovernorAppointed`**, and spends one point; spent had already risen when `GovernorPromoted` arrived. A later promotion fired `GovernorPromoted` alone. | NATIVE-LOG | same | One appointment, two promotions. |
+| **Governor point values survive save and reload unchanged** (17 earned / 16 spent before and after). On load the Gameplay probe received `LoadGameViewStateDone` but not `LoadScreenClose`; the UI probe received both. Same late-listener pattern as [Turn and load timing](#turn-and-load-timing). | NATIVE-LOG | same | The Gameplay probe is installed late in `Gameplay.lua`. |
+
 ## 2. Lua runtime
 
 | Behaviour | Evidence | Source | Limits |

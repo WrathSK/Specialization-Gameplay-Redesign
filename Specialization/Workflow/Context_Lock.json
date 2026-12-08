@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1210 D0073 A0192. B565.592 governor-point probe installed as temporary package.",
+  "review_basis": "S1211 D0073 A0192. B565 governor-point probe native result recorded; B566 capacity cutover next.",
   "files": {
     "AGENTS.md": "4f6d8f8e14c70b8a8fc50c90e92e23635c822d3353f3a7adf93b5559ca4973ab",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -549,7 +549,7 @@
     "Specialization/Reports/Technical/Specialization_Expedition_Training_Preflight.md": "9bfc03c85d8d840e0d2b69df8122d02d1e89510dc51bc49f3dfe7994f5e268d1",
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Status/Playtest_Backlog.md": "f494c8d736049a502f788b344549257ce3bb8f10f099671c12fd787d8a441840",
-    "Specialization/Status/Specialization_P0_Status.md": "b6238e7271cb33f05361b61be1ce74d80eca673a0be6af82852a44d54e5a3135",
+    "Specialization/Status/Specialization_P0_Status.md": "f300a61d079d771ad2c34450623f6751d5d71eee9b06a735b248078311f5a26a",
     "Specialization/Status/Validation/Results/Specialization_B087_U1_User_Pass.md": "4689fac78a148916db9b15488cd20a0aa52033d9f453764d5e7feff80d996910",
     "Specialization/Status/Validation/Results/Specialization_B104_E2_Two_City_Pass.md": "c53c7df390079815966319a47513c00b2527e4a8dc67fdda3b8ee83e85170d08",
     "Specialization/Status/Validation/Results/Specialization_B105_E2_Event_Boundary.md": "57f99ed55556c1fb02964aed93e4112243f12e0f12e628da13eadb4887cd9d8b",
@@ -652,8 +652,8 @@
     "Specialization/Status/Validation/Results/Specialization_B251_Institution_UI.md": "9beb7cdd3bd6ebb9812c2d89e3678b798ece8e68bd97c896da723e8202384f76",
     "Specialization/Status/Validation/Results/Specialization_B267_Preplaytest_Diagnostics.md": "ff15124b7e1ba8a3ae03429e8dfba2b02877a5bcd7169782c2df32a9b81317ed",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "0a5f9356c5150c6ad741931cf389c3f0df97d6872b1495099b95707c34b8dc81",
-    "Specialization/Workflow/P0-H.json": "a9c8afe679a479f2efd3fcd5a53029ce4c6c1e7f54215fc5a865214530845e5d",
+    "Specialization/Workflow/Authority.json": "dacc924f22af6a8869c7ae89b520184549c92fc32dd54ccd04dc733c86df9471",
+    "Specialization/Workflow/P0-H.json": "6b2447440ab26c4084d22fb293403565d8d3dd3ff14bf68c25dd81f4ba6496eb",
     "Specialization/Workflow/README.md": "37b5bc4553ea44015bc40ee22d7ede2d62378e798733aa530eb65e0a9f22ba7d",
     "Specialization/Workflow/Runtime_Index.json": "1a199084077af2c86886b4ebb514b6de017325c7960373d1c45cdcb51cec7f0f",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",

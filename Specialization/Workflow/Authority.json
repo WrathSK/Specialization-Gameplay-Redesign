@@ -10,7 +10,7 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1210",
+    "status": "S1211",
     "runtime": "B565.592 / modinfo592",
     "military": "D0071",
     "harbor": "D0072",
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "f591428fdedb8d8e522e67111ac2bf8f5a11018e",
   "current_batch": "MANAGEMENT_CAPACITY_LAYOUT_AWAITING_VISUAL_REVIEW",
-  "next_batch": "B565.592 installed. Owner earns a governor point and reloads once; the probe result decides the B566 capacity cutover read path.",
+  "next_batch": "B565 native result read: Gameplay reads GetGovernorPoints (total earned). Next: B566 capacity cutover per the approved plan.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1210 D0073 A0192. B565.592 governor-point probe installed as temporary package; awaiting native run.",
+  "context_review_status": "S1211 D0073 A0192. B565 governor-point probe native result recorded; B566 capacity cutover next.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
