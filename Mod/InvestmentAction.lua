@@ -94,7 +94,7 @@ function SPCInvestmentAction.Start(P,shared)
    return 'B033 PREPARED city='..c:GetID()..' '..f.specialization
     ..'\nPotential '..f.potential..' -> '..(f.potential+1)..' | consume 1 Settler # '..unitID
     ..'\nNo unit consumed yet. Click Confirm investment.'
-    ..'\nACTIVE still requires the established governor/title threshold.'
+    ..'\nACTIVE also requires arrived management capacity.'
   end)
   return ok and out or ('B033 REJECTED: '..tostring(out))
  end

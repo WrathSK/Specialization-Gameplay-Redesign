@@ -1963,6 +1963,10 @@ function SPCCityProgressionStore.Start(P,shared)
   assert(not firstError,firstError) -- an unreadable city must not prevent other records from updating
  end
  local function traditionTick(pid,allowExitRetry)
+  -- B566: capacity arrival/residual first, so later turn listeners read the new ACTIVE.
+  -- The capacity ledger is independent of this collection's fault state.
+  local capacity=shared.ManagementCapacity
+  if capacity then local ok,err=pcall(capacity.Tick,pid);if not ok then SPCSafeCallbacks.Record(shared,'Store:capacity-tick',err)end end
   if fault or not P.IsTestPlayer(pid)then return end
   local turn=Game.GetCurrentGameTurn();local localChecked,localAllowed=false,false
   -- Existing registered records only: no world/city/building scan or fact packet.

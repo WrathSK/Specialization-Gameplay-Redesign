@@ -29,7 +29,7 @@ def load_industry_ui(l):
 class Industry(unittest.TestCase):
     def test_silent_getter_recovery_waits_for_related_event_without_polling(self):
         l=industry();l.execute('factUnknown=true');load_industry_ui(l)
-        l.execute("factUnknown=false;local writesBefore=writes;for i=1,1000 do pulse()end;assert(writes==writesBefore and not cities[2].built['BUILDING_SPC_DEV_INDUSTRY_LV1_-1']);fire('GovernorAssigned');pulse();assert(cities[2].built['BUILDING_SPC_DEV_INDUSTRY_LV1_-1'] and sends==1)")
+        l.execute("factUnknown=false;local writesBefore=writes;for i=1,1000 do pulse()end;assert(writes==writesBefore and not cities[2].built['BUILDING_SPC_DEV_INDUSTRY_LV1_-1']);shared.NativeFacts.Capacity(0,{2});pulse();assert(cities[2].built['BUILDING_SPC_DEV_INDUSTRY_LV1_-1'] and sends==1)")
     def test_failed_work_and_duplicate_unavailable_receipts_do_not_rearm(self):
         l=industry();load_industry_ui(l)
         l.execute("""

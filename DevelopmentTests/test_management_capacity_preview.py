@@ -1,4 +1,5 @@
-"""Native UI layout contract with the real preview Lua and no gameplay services."""
+"""B566 capacity window with the real UI Lua: drafts stay local until Confirm,
+Gameplay replies through ExposedMembers. No gameplay services are loaded here."""
 import sqlite3
 import unittest
 from contextlib import closing
@@ -16,7 +17,7 @@ local function event()
   e.Remove = function(f) assert(e.fire == f); e.fire = nil end
   return e
 end
-Events = {LoadGameViewStateDone=event(), LoadScreenClose=event()}
+Events = {LoadGameViewStateDone=event(), LoadScreenClose=event(), GameCoreEventPublishComplete=event()}
 Mouse = {eLClick=1}
 KeyEvents={KeyUp=2}; Keys={VK_ESCAPE=27}; PopupPriority={Low=1}
 texts = texts or {}
@@ -27,7 +28,23 @@ PlayerConfigurations = {[0]={
   GetLeaderTypeName=function() return "LEADER_SPC_T_ROOSEVELT" end}}
 Players = {[0]={IsHuman=function() return true end}}
 GameConfiguration = {IsAnyMultiplayer=function() return false end}
-Game = {GetLocalPlayer=function() return 0 end}
+Game = {GetLocalPlayer=function() return 0 end, GetCurrentGameTurn=function() return 60 end}
+ExposedMembers = {SPC_P0={CapacitySummary={owner=0,revision=1,used=6,total=10}}}
+PlayerOperations = {EXECUTE_SCRIPT=7}
+packets = {}
+UI = {RequestPlayerOperation=function(pid,op,packet) assert(pid==0 and op==7); packets[#packets+1]=packet end}
+function city(id,name,kind,potential,effective,allocated)
+  return {cityID=id,name="LOC_CITY_NAME_"..name,specialization=kind,potential=potential,effective=effective,allocated=allocated,active=math.min(potential,effective)}
+end
+function sampleView(detroit)
+  return {owner=0,total=10,used=6+(detroit or 0),cities={city(1,"WASHINGTON","RESEARCH",1,2,3),city(2,"BOSTON","CULTURE",3,1,1),
+    city(3,"NEW_YORK","COMMERCE",3,2,2),city(4,"DETROIT","INDUSTRY",4,0,detroit or 0),city(5,"SEATTLE","NONE",0,0,0)}}
+end
+-- Gameplay's reply to the newest packet, then one update tick in the window context.
+function reply(ok,view,reason)
+  ExposedMembers.SPC_P0.CapacityReply={token=packets[#packets].Token,ok=ok,view=view,reason=reason}
+  ContextPtr.update(0.1)
+end
 include = function(name) assert(name == "Probe") end
 local control = {}
 function widget() return setmetatable({children={}}, {__index=control}) end
@@ -64,7 +81,8 @@ function control:GetSizeX() return self.fixedWidth or (self.text and 6*#self.tex
 function control:SetSizeX(value) self.width=value end
 Controls = {}
 for _,id in ipairs({"Window","Backdrop","ScreenAnimIn","Readout","HUDCount","Parking","OpenButton","LaunchItem","Cities",
-                    "CityScroll","ModalBG","ModalScreenTitle","ModalScreenClose","YieldsContainer","Confirm","Undo","Available","Total"}) do Controls[id]=widget() end
+                    "CityScroll","ModalBG","ModalScreenTitle","ModalScreenClose","YieldsContainer","Confirm","Undo","Available","Total","Notice"}) do Controls[id]=widget() end
+function Controls.Cities:DestroyAllChildren() for i=#rows,1,-1 do rows[i]=nil end end
 Controls.Window:SetHide(true)
 screenWidth=1512
 Controls.Backdrop:SetHide(true)
@@ -76,7 +94,9 @@ Controls.Readout:ChangeParent(Controls.Parking); Controls.LaunchItem:ChangeParen
 hosts = {["/InGame/TopPanel/StaticInfoStack"]=top, ["/InGame/TopPanel/TradeRoutes"]=trade,
          ["/InGame/LaunchBar/ButtonStack"]=launch, ["/InGame/LaunchBar/LaunchBacking"]=backing,
          ["/InGame/LaunchBar/LaunchBackingTile"]=tile}
-LuaEvents = {LaunchBar_Resize=function(width) assert(backing.width==width+116 and tile.width==width-20) end}
+changed = 0
+LuaEvents = {LaunchBar_Resize=function(width) assert(backing.width==width+116 and tile.width==width-20) end,
+  SPC_ManagementCapacityChanged=function() changed=changed+1 end}
 local screens=widget()
 hosts["/InGame/Screens"]=screens
 UIManager={queue=nil}
@@ -95,7 +115,8 @@ ContextPtr = {hidden=true, SetHide=function(self, hidden) self.hidden=hidden end
   ChangeParent=function(self,parent) self.parent=parent end,
   SetInputHandler=function(self,f,modal) assert(modal);self.input=f end,
   LookUpControl=function(self,path) return hosts[path] end,
-  SetInitHandler=function(self,fn) self.init=fn end, SetShutdown=function(self,fn) self.stop=fn end}
+  SetInitHandler=function(self,fn) self.init=fn end, SetShutdown=function(self,fn) self.stop=fn end,
+  SetUpdate=function(self,fn) self.update=fn end, ClearUpdate=function(self) self.update=nil end}
 rows = {}
 function ContextPtr:BuildInstanceForControl(name, row, parent)
   if name=="CapacityAbility" then
@@ -152,26 +173,37 @@ class CapacityPreview(unittest.TestCase):
           assert(#top.children==3 and top.children[1]==trade and top.children[2]==Controls.Readout and top.children[3]==envoy)
           assert(#launch.children==2 and launch.children[1]==otherButton and launch.children[2]==Controls.LaunchItem)
           assert(Controls.Window:IsHidden() and not Controls.Readout.click and Controls.HUDCount.text=="6/10")
+          ExposedMembers.SPC_P0.CapacitySummary={owner=0,revision=2,used=7,total=11}
+          Events.GameCoreEventPublishComplete.fire(); assert(Controls.HUDCount.text=="7/11")
           assert(not ContextPtr.hidden, "visible HUD siblings do not imply a visible panel context")
           ContextPtr.hidden=true
           Controls.OpenButton.click(); assert(not ContextPtr.hidden and not Controls.Window:IsHidden())
           assert(UIManager.queue==ContextPtr and not Controls.Backdrop:IsHidden() and Controls.ScreenAnimIn.played)
+          assert(#packets==1 and packets[1].Action=="CAPACITY_READ" and packets[1].OnStart=="SPC_P0_Request")
+          reply(true,sampleView())
           local esc={GetMessageType=function() return KeyEvents.KeyUp end,GetKey=function() return Keys.VK_ESCAPE end}
           assert(ContextPtr.input(esc) and UIManager.queue==nil and Controls.Window:IsHidden() and Controls.Backdrop:IsHidden())
           assert(not ContextPtr.input(esc))
-          Controls.OpenButton.click(); assert(UIManager.queue==ContextPtr)
+          Controls.OpenButton.click(); assert(UIManager.queue==ContextPtr and #packets==2)
           Controls.OpenButton.click(); assert(UIManager.queue==nil and Controls.Window:IsHidden())
           ContextPtr.stop()
           assert(#top.children==2 and top.children[2]==envoy and #launch.children==1)
-          assert(not Events.LoadGameViewStateDone.fire and not Events.LoadScreenClose.fire)
+          assert(not Events.LoadGameViewStateDone.fire and not Events.LoadScreenClose.fire and not Events.GameCoreEventPublishComplete.fire)
         """)
 
-    def test_edits_only_change_examples_and_cancel_on_close(self):
+    def test_drafts_apply_only_on_confirmed_reply(self):
         self.lua.execute("""
           Events.LoadGameViewStateDone.fire(); Controls.OpenButton.click()
-          assert(#rows==4 and #rows[1].slots==4 and Controls.Undo.disabled)
+          assert(#rows==0 and Controls.Notice.text=="LOC_SPC_CAP_LOADING" and Controls.Confirm.disabled)
+          reply(true,sampleView()); assert(ContextPtr.update==nil)
+          assert(#rows==5 and #rows[1].slots==4 and #rows[5].slots==0 and Controls.Undo.disabled)
+          assert(Controls.Notice.text=="LOC_SPC_CAP_PREVIEW_NOTE")
           assert(rows[1].Emblem.icon=="ICON_DISTRICT_CAMPUS" and rows[4].Emblem.icon=="ICON_DISTRICT_INDUSTRIAL_ZONE")
+          assert(rows[1].Name.text=="LOC_CITY_NAME_WASHINGTON")
           assert(rows[1].Title.text=="LOC_SPC_CAP_CITY_TITLELOC_SPC_LEVEL_RESEARCH")
+          -- A city without a specialization can still take capacity; it shows no levels.
+          assert(rows[5].Emblem.icon=="ICON_DISTRICT_CITY_CENTER" and rows[5].Title.text=="LOC_SPC_CAP_CITY_UNSPECIALIZED")
+          assert(rows[5].Path1.hidden and rows[5].Levels.text=="" and rows[5].Status.text=="LOC_SPC_CAP_STATUS_IDLE")
           local s3=rows[1].slots[3]
           assert(s3.InstitutionIcon.icon=="ICON_SPC_LEVEL_RESEARCH_3" and s3.InstitutionName.text=="学术联合会")
           assert(s3.InstitutionIcon.iconSize==24)
@@ -195,24 +227,45 @@ class CapacityPreview(unittest.TestCase):
           rows[1].Plus.click(); assert(rows[1].Points.text=="4 / 4" and rows[1].Plus.disabled)
           assert(rows[1].slots[4].Arrival.text=="LOC_SPC_CAP_ARRIVES2")
           assert(rows[1].Status.text=="LOC_SPC_CAP_STATUS_UNCONFIRMED")
-          assert(Controls.HUDCount.text=="6/10" and Controls.Available.text=="LOC_SPC_CAP_FREE3")
+          assert(Controls.Available.text=="LOC_SPC_CAP_FREE3" and #packets==1, "a draft sends nothing")
           Controls.Undo.click(); assert(rows[1].Points.text=="3 / 4")
           for i=1,4 do rows[4].Plus.click() end
           assert(slots(rows[4])=="3:INACTIVE:LOC_SPC_CAP_ARRIVES1,3:INACTIVE:LOC_SPC_CAP_ARRIVES2,"..
             "3:INACTIVE:LOC_SPC_CAP_ARRIVES3,3:INACTIVE:LOC_SPC_CAP_ARRIVES4", slots(rows[4]))
-          assert(Controls.Available.text=="LOC_SPC_CAP_FREE0" and rows[2].Plus.disabled)
-          Controls.Confirm.click(); assert(Controls.HUDCount.text=="10/10" and Controls.Confirm.disabled)
-          assert(rows[4].Status.text=="LOC_SPC_CAP_STATUS_GROWING")
-          -- New York: three institutions, two points arrived; withdraw one.
+          assert(Controls.Available.text=="LOC_SPC_CAP_FREE0" and rows[2].Plus.disabled and rows[5].Plus.disabled)
+          -- Confirm sends only the changed cities and locks the window until Gameplay replies.
+          Controls.Confirm.click()
+          assert(#packets==2 and packets[2].Action=="CAPACITY_SET" and packets[2].Allocations=="4:4")
+          assert(Controls.Confirm.disabled and Controls.Undo.disabled and rows[4].Minus.disabled)
+          assert(Controls.Notice.text=="LOC_SPC_CAP_SUBMITTING" and changed==0)
+          reply(true,sampleView(4))
+          assert(changed==1 and rows[4].Status.text=="LOC_SPC_CAP_STATUS_GROWING" and Controls.Confirm.disabled)
+          assert(Controls.Notice.text=="LOC_SPC_CAP_PREVIEW_NOTE")
+          -- New York: three institutions, two points arrived; withdraw one, then close: nothing is sent.
           rows[3].Minus.click()
           assert(slots(rows[3])=="4:ACTIVE:,4:ACTIVE:LOC_SPC_CAP_WITHDRAW,3:INACTIVE:,3:UNBUILT::fade", slots(rows[3]))
-          Controls.ModalScreenClose.click(); Controls.OpenButton.click()
-          assert(rows[3].Points.text=="2 / 4" and Controls.HUDCount.text=="10/10")
+          Controls.ModalScreenClose.click(); assert(#packets==2)
+          Controls.OpenButton.click(); assert(#packets==3 and packets[3].Action=="CAPACITY_READ")
+          reply(true,sampleView(4)); assert(rows[3].Points.text=="2 / 4")
+        """)
+
+    def test_rejected_or_lost_reply_keeps_allocations(self):
+        self.lua.execute("""
+          Events.LoadGameViewStateDone.fire(); Controls.OpenButton.click(); reply(true,sampleView())
+          rows[4].Plus.click(); Controls.Confirm.click()
+          reply(false,sampleView(),"CityProgressionStore: CAPACITY_POOL_EXCEEDED")
+          assert(changed==0 and Controls.Notice.text=="LOC_SPC_CAP_FAILEDLOC_SPC_CAP_REASON_POOL", Controls.Notice.text)
+          assert(rows[4].Points.text=="0 / 4" and Controls.Confirm.disabled)
+          rows[4].Plus.click(); Controls.Confirm.click()
+          ContextPtr.update(11); assert(ContextPtr.update==nil and Controls.Notice.text=="LOC_SPC_CAP_NO_RESPONSE")
+          assert(not Controls.Confirm.disabled, "the draft survives a lost reply")
+          ExposedMembers.SPC_P0.CapacityReply={token="stale",ok=true,view=sampleView(4)}
+          Controls.Confirm.click(); ContextPtr.update(0.1); assert(ContextPtr.update~=nil and changed==0)
         """)
 
     def test_layout_follows_screen_width_without_crossing_paths(self):
         self.lua.execute("""
-          Events.LoadGameViewStateDone.fire(); Controls.OpenButton.click()
+          Events.LoadGameViewStateDone.fire(); Controls.OpenButton.click(); reply(true,sampleView())
           local function check(card,gap,slot)
             for _,row in ipairs(rows) do
               assert(row.Card.width==card and row.Root.width==card+4*(gap+slot), row.Root.width)
@@ -227,7 +280,7 @@ class CapacityPreview(unittest.TestCase):
           end
           check(300,28,204)
           assert(Controls.Window.width==1228+64, "window hugs the rows")
-          Controls.ModalScreenClose.click(); screenWidth=1024; Controls.OpenButton.click()
+          Controls.ModalScreenClose.click(); screenWidth=1024; Controls.OpenButton.click(); reply(true,sampleView())
           check(240,20,174)
           assert(rows[1].Root.width<=1024-8 and Controls.Window.width==1024)
         """)

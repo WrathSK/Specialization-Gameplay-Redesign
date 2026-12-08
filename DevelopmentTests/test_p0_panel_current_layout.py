@@ -15,11 +15,11 @@ PANEL = ROOT / 'Mod' / 'UI'
 ROWS = (
     ('CommerceREADButton', 'TemplatesButton'),
     ('CultureInsightsButton', 'NetworkButton', 'CarrierStepButton'),
-    ('SourceYieldButton', 'GovernorButton', 'SpecialistsButton'),
+    ('SourceYieldButton', None, 'SpecialistsButton'),  # B566: governor diagnostic slot removed, left empty
     ('GWReadButton', 'AestheticButton', 'MeaningProbeButton'),
     ('MeaningConfigButton', 'GWCityButton', 'ExpeditionGateButton'),
 )
-VISIBLE = frozenset(button for row in ROWS for button in row)
+VISIBLE = frozenset(button for row in ROWS for button in row if button)
 
 
 def panel_runtime(panel=PANEL, *, real_identity_evidence=False):
@@ -137,6 +137,8 @@ class CurrentPanelTests(unittest.TestCase):
         rectangles = []
         for row_number, row in enumerate(ROWS):
             for column, control_id in enumerate(row):
+                if control_id is None:
+                    continue
                 button = buttons[control_id]
                 self.assertEqual(button.get('Anchor'), 'L,B')
                 self.assertEqual(button.get('Offset'), f'{18 + column * 262},{178 - row_number * 40}')
@@ -277,7 +279,6 @@ class CurrentPanelTests(unittest.TestCase):
         _, lua = panel_runtime()
         pairs = (
             ('SourceYieldButton', 1, 'PROGRESSION_READ'),
-            ('GovernorButton', 1, 'GOVERNOR'),
             ('SpecialistsButton', 1, 'SPECIALISTS'),
             ('GWReadButton', 1, 'GREAT_WORK_FACTS_READ'),
             ('GWReadButton', 2, 'GREAT_WORK_FACTS_DETAIL'),

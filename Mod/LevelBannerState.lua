@@ -39,7 +39,7 @@ function SPCLevelBannerState.Start(P,shared)
  end
  if shared.FactChanges then shared.FactChanges.RegisterConsumer('LevelBanners',function(e)mark(e.player,e.city)end,{kinds={'IDENTITY','POTENTIAL','ACTIVE'}})end
  local function hook(name,fn)local e=P.Field(Events,name);if e and e.Add then e.Add(fn)end end
- for _,name in ipairs({'GovernorAssigned','GovernorEstablished','GovernorChanged','GovernorPromoted','PlayerTurnActivated'})do hook(name,function(pid)mark(pid)end)end
+ hook('PlayerTurnActivated',function(pid)mark(pid)end)
  for _,name in ipairs({'CityAddedToMap','CityRemovedFromMap'})do hook(name,mark)end
  -- Transfer has a different native signature; rare ownership events refresh local projections.
  hook('CityTransfered',all)

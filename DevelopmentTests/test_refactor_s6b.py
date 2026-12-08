@@ -23,7 +23,7 @@ def real_writers():
      local v=native(pid,city);v.potential=1;v.active=nil;v.activeStatus=nil;return v
     end}
     shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){Owns=function()return true end,Base=function(pid,c)return shared.CityFlowProbe.SupportFacts(pid,c)end,Investment=function(pid,c)return c:GetProperty('SPC_DEV_INVESTMENT_LEDGER_V1')end,FactStamp=function(pid,city)return city.token..':'..tostring(city.active)end}
-    P.GovernorGate=function(city)return city.owner,city.id,city.active and 'KNOWN' or 'UNKNOWN',city.active end
+    shared.ManagementCapacity={Effective=function(pid,city)assert(city.active~=nil,'CAPACITY_LEDGER_INVALID');return city.active end}
     for _,city in pairs(cities)do
      local get=city.GetProperty
      city.GetProperty=function(self,key)
@@ -70,11 +70,12 @@ class RawFacts(unittest.TestCase):
     def test_cold_same_city_base_reentry_cannot_overwrite_new_slot(self):
         c=workers();c.execute("f.WithPhase('REENTRY',function()local ok,why=pcall(f.Inspect,0,c,function(v,r)assert(f.Read(0,c).token=='T1');return r(anchor,native)end);assert(not ok and why:find('WORKER_FACTS_CHANGED'));assert(inspect()==3 and reads==2);for id=2,2048 do f.Read(0,add(id))end;local n=reads;f.Read(0,cities[2048]);assert(reads==n,'DOUBLE_COUNTED_BASE_SLOT')end)")
     def test_reentrant_new_governor_row_wins_even_without_store_version_change(self):
-        c=workers();c.execute("shared.CityFlowProbe.SupportFacts=function(pid,c)reads=reads+1;return {owner=pid,cityID=c.id,token=c.token,specialization='RESEARCH',potential=1,first={districtID=11,type='DISTRICT_CAMPUS'}}end;c.GetProperty=function()return {schema=1,revision=2,anchor={owner=0,cityID=1,token='T1',specialization='RESEARCH',first={districtID=11,type='DISTRICT_CAMPUS'}},investments={a='u1'}}end;level=2;P.GovernorGate=function()return 0,1,'KNOWN',level end;f.WithPhase('GATE',function()assert(not pcall(f.Inspect,0,c,function()level=1;assert(f.Read(0,c).active==1)end));assert(f.Read(0,c).active==1 and reads==2)end)")
+        # B566: a committed capacity change invalidates the generation (no Store version change); the stale outer plan is
+        # rejected and the failed read drops the phase, so the newer value is read once more (reads 2 -> 3).
+        c=workers();c.execute("shared.CityFlowProbe.SupportFacts=function(pid,c)reads=reads+1;return {owner=pid,cityID=c.id,token=c.token,specialization='RESEARCH',potential=1,first={districtID=11,type='DISTRICT_CAMPUS'}}end;c.GetProperty=function()return {schema=1,revision=2,anchor={owner=0,cityID=1,token='T1',specialization='RESEARCH',first={districtID=11,type='DISTRICT_CAMPUS'}},investments={a='u1'}}end;level=2;shared.ManagementCapacity={Effective=function()return level end};f.WithPhase('GATE',function()assert(not pcall(f.Inspect,0,c,function()level=1;f.Invalidate();assert(f.Read(0,c).active==1)end));assert(f.Read(0,c).active==1 and reads==3)end)")
     def test_replacing_fact_service_with_same_generation_never_reuses_workers(self):
         c=workers();c.execute("f.WithPhase('SERVICE',function()assert(inspect()==3);SPCFactChanges.New(shared);amount=2;assert(inspect()==2 and workerReads==2)end)")
-    def test_cached_governor_witness_certifies_after_native_body_without_extra_gate(self):
-        c=workers();c.execute("shared.CityFlowProbe.SupportFacts=function(pid,c)reads=reads+1;return {owner=pid,cityID=c.id,token=c.token,specialization='RESEARCH',potential=1,first={districtID=11,type='DISTRICT_CAMPUS'}}end;c.GetProperty=function()return {schema=1,revision=2,anchor={owner=0,cityID=1,token='T1',specialization='RESEARCH',first={districtID=11,type='DISTRICT_CAMPUS'}},investments={a='u1'}}end;level=2;P.GovernorGate=function()return 0,1,'KNOWN',level end;f.WithPhase('GATE',function()f.Read(0,c);local v=f.Inspect(0,c,function(value,r)if level==2 then level=1 end;return value.active end);assert(v==1 and reads==2)end)")
+    # B566: retired — test_cached_governor_witness_certifies_after_native_body_without_extra_gate: the cached governor-gate witness is gone; a hit is certified by the stamp/generation (committed capacity changes invalidate, see the reentrant test above).
     def test_real_probe_property_write_inside_worker_getter_rejects_stale_plan(self):
         l=store();l.execute("T.invest(c,8201);T.invest(c,8202);T.invest(c,8203);T.governor(4);f.WithPhase('PROBE',function()f.Read(0,c);assert(not pcall(f.Inspect,0,c,function(value,r)return r({id=11,type='DISTRICT_CAMPUS',plot=101},function()P.SetProperty({SetProperty=function()T.governor(3)end},'GOVERNOR',3);return 3 end)end));assert(f.Read(0,c).active==3)end)")
     def test_worker_capacity_degrades_overflow_without_evicting_warm_set(self):
@@ -105,7 +106,8 @@ class Composition(unittest.TestCase):
             """);l.globals().run(shared_read)
             observations.append({'stamps':l.eval('stamps'),'leaf':dict(l.globals().nativeCalls)})
         before,after=observations
-        self.assertEqual(before['stamps'],7);self.assertEqual(after['stamps'],7)
+        # B566: the miss path no longer re-stamps after a governor witness read (7 -> 6), equally in both modes.
+        self.assertEqual(before['stamps'],6);self.assertEqual(after['stamps'],6)
         self.assertEqual(before['leaf']['workers'],3);self.assertEqual(after['leaf']['workers'],1)
         self.assertEqual(sum(after['leaf'].values()),sum(before['leaf'].values())-4)
         self.assertEqual({k:v for k,v in before['leaf'].items() if k not in ('plot','workers')},{k:v for k,v in after['leaf'].items() if k not in ('plot','workers')})

@@ -27,10 +27,8 @@ BEFORE=[
  'test_b413_review_repairs.ProbeBudget.test_long_build_keeps_completion_window_and_budget_after_bounded_prelude',
  'test_b413_review_repairs.ProbeBudget.test_stop_keeps_fixed_listeners_and_does_not_call_remove',
  'test_b413_review_repairs.DispatchIsolation.test_stopping_before_owner_preserves_units_orders_receipts_in_all_dispatch_models',
- 'test_b413_review_repairs.DispatchIsolation.test_shifting_stop_before_owner_does_not_skip_real_grant',
- 'test_b413_review_repairs.CommerceNegatives.test_unknown_governor_cannot_hide_confirmed_anchor_pillage',
- 'test_b413_review_repairs.CommerceNegatives.test_unknown_governor_cannot_hide_confirmed_zero_workers',
- 'test_b413_review_repairs.CommerceNegatives.test_same_turn_repair_waits_for_reliable_governor_then_restores']
+ 'test_b413_review_repairs.DispatchIsolation.test_shifting_stop_before_owner_does_not_skip_real_grant']
+# B566: the three UNKNOWN_GOVERNOR CommerceNegatives cases were retired with the governor gate.
 NUMERIC=('test_b245_capital_receipts.','test_pu06a_reputation_exit.MoneyReceipts.')
 @contextlib.contextmanager
 def before_sources(enabled):

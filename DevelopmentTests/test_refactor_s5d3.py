@@ -27,9 +27,8 @@ class Dialogue(unittest.TestCase):
         l.execute("legacyCalls=0;dialogue.Audit=function()legacyCalls=legacyCalls+1;error('RETIRED_RELAY_FORBIDDEN')end;function publish()shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete')end;function pillage(pid,cid,id,state)for _,f in ipairs(GameEvents.BuildingPillageStateChanged.list)do f(pid,cid,id,state)end end")
         return l
     def test_governor_independent_read_at_publish_without_ui_or_legacy_relay(self):
-        l=self.fixture();l.execute("assert(total(a)==5 and total(b)==10);a.active=1;fire('GovernorAssigned',0,1,0);assert(total(a)==5);publish();assert(total(a)==0 and total(b)==10 and legacyCalls==0);a.active=3;fire('GovernorEstablished',0,1,0);publish();assert(total(a)==5 and a.history.total==5 and legacyCalls==0)")
-    def test_local_governor_in_foreign_receiving_city_still_refreshes_old_owner(self):
-        l=self.fixture();l.execute("a.active=1;fire('GovernorAssigned',1,999,0);publish();assert(total(a)==0 and total(b)==10 and legacyCalls==0)")
+        l=self.fixture();l.execute("assert(total(a)==5 and total(b)==10);a.active=1;shared.NativeFacts.Capacity(0,{1});assert(total(a)==5);publish();assert(total(a)==0 and total(b)==10 and legacyCalls==0);a.active=3;shared.NativeFacts.Capacity(0,{1});publish();assert(total(a)==5 and a.history.total==5 and legacyCalls==0)")
+    # B566: retired — test_local_governor_in_foreign_receiving_city_still_refreshes_old_owner: native governor event scope (foreign city, governor owner) no longer drives facts; capacity changes are signalled per owned city.
     def test_real_transport_ack_empty_and_recovery_do_not_need_retired_effect_forward(self):
         l=self.fixture(True);l.execute("sample(1,1,1);assert(total(a)==5 and shared.GreatWorkFacts.ack==1 and dialogue.seq[0]==1);sample(2,0,1);assert(total(a)==0 and total(b)==10);sample(3,1,1);assert(total(a)==5 and legacyCalls==0 and shared.GreatWorkFacts.ack==3 and dialogue.seq[0]==3);local n=writes;sample(3,1,1);assert(writes==n and a.history.total==5)")
     def test_real_fact_unknown_to_known_recovery_does_not_reconstruct_history(self):
@@ -47,7 +46,7 @@ class Dialogue(unittest.TestCase):
     def test_confirmed_store_exit_and_return_keep_history_and_recompute(self):
         l=self.fixture();l.execute("a.owner=3;exits.DialogueEffects(a,{confirmed=true,targetID=1,origin={owner=0}});assert(total(a)==0 and a.history.total==5);a.owner=0;returns.DialogueEffects(0,a);assert(total(a)==0 and a.history.total==5);publish();assert(total(a)==5 and a.history.total==5)")
     def test_same_boundary_governor_repetition_coalesces_without_idle_work(self):
-        l=self.fixture();l.execute("local read=shared.CityProgressionStore.DialogueState;calls=0;shared.CityProgressionStore.DialogueState=function(...)calls=calls+1;return read(...)end;for i=1,44 do fire('GovernorChanged')end;assert(calls==0);publish();assert(calls==2);for i=1,1000 do publish()end;assert(calls==2 and legacyCalls==0)")
+        l=self.fixture();l.execute("local read=shared.CityProgressionStore.DialogueState;calls=0;shared.CityProgressionStore.DialogueState=function(...)calls=calls+1;return read(...)end;for i=1,44 do shared.NativeFacts.Capacity(0,{1,2})end;assert(calls==0);publish();assert(calls==2);for i=1,1000 do publish()end;assert(calls==2 and legacyCalls==0)")
         measure('S5d3_dialogue_native_queue',{'notifications':44,'effect_audits':1,'city_history_reads':2,'thousand_idle_extra_reads':0})
     def test_equal_reliable_new_work_sample_retries_failed_effect_delivery(self):
         l=self.fixture(True);l.execute("failCreate=true;sample(1,1,1);assert(total(a)==0 and shared.GreatWorkFacts.ConsumerStatus('DialogueEffects').pending>0);local n=writes;for i=1,1000 do publish()end;assert(writes==n);failCreate=false;sample(2,1,1);assert(total(a)==5 and total(b)==10 and shared.GreatWorkFacts.ConsumerStatus('DialogueEffects').pending==0 and legacyCalls==0 and a.history.total==5)")
@@ -71,6 +70,6 @@ class Background(unittest.TestCase):
     def test_local_city_recollects_only_known_city_and_unknown_coalesces(self):
         c=self.fixture();c.execute("Events.DistrictBuildProgressChanged.Fire(0,9,1);publish();assert(p.scans==scans+1 and p.slotReads==slots+1);local n=p.scans;Events.CityAddedToMap.Fire();Events.DistrictRemovedFromMap.Fire();publish();assert(p.scans==n+1);n=p.scans;for i=1,1000 do publish()end;assert(p.scans==n)")
     def test_cross_owner_governor_and_parameterless_deal_keep_local_recovery(self):
-        c=self.fixture();c.execute("Events.GovernorAssigned.Fire(1,7,0);publish();assert(p.scans==scans+1 and p.slotReads==slots);Events.DiplomacyDealEnacted.Fire();publish();assert(p.scans==scans+2 and p.slotReads==slots+2)")
+        c=self.fixture();c.execute("LuaEvents.SPC_ManagementCapacityChanged();publish();assert(p.scans==scans+1 and p.slotReads==slots);Events.DiplomacyDealEnacted.Fire();publish();assert(p.scans==scans+2 and p.slotReads==slots+2)")
 
 if __name__=='__main__':unittest.main()

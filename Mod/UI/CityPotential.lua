@@ -214,7 +214,7 @@ ContextPtr:SetInitHandler(function()
    LuaEvents.SPC_OpenInstitutions(c:GetOwner(),c:GetID())
   end
  end)
- for _,name in ipairs({'GovernorAssigned','GovernorEstablished','GovernorChanged','GovernorPromoted','PlayerTurnActivated'})do bind(Events,name,invalidate)end
+ bind(Events,'PlayerTurnActivated',invalidate);bind(LuaEvents,'SPC_ManagementCapacityChanged',invalidate)
  bind(Events,'CitySelectionChanged',function()signal();pump()end)
  bind(Events,'LocalPlayerChanged',function()key=nil;signal();pump()end)
  bind(Events,'LoadScreenClose',function()backend=nil;signal();pump()end)

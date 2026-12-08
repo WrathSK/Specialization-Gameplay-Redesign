@@ -223,7 +223,7 @@ function M.Start(P,shared)
     p.eras..' 个巨作时代｜'..p.count..' 座合格普通建筑',
     '每栋 + '..p.each..' 基础旅游业绩｜预期合计 + '..p.total,
     '区域投影配置 + '..configured..(matched and '（与预期一致）' or '（待核对）'),
-    '配置不是原生实测；固定馆藏，切换总督核对旅游差值。'}
+    '配置不是原生实测；固定馆藏，调整专业管理容量核对旅游差值。'}
    if detail or not d.ready or not matched or err then
     local reasons={LOAD_SCREEN_CLOSE='加载完成',CONFIRMED_WORKS='馆藏确认',LOCAL_TURN='玩家回合'}
     lines[#lines+1]='更新：'..(d.ready and (reasons[d.readyReason] or '已就绪') or '未就绪')

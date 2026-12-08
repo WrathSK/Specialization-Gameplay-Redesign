@@ -192,9 +192,8 @@ function RemoveQueueItem(index)
 end
 adapters.Hook(Events,'GameCoreEventPublishComplete',trainingSelection,'Pulse')
 adapters.Hook(Events,'GameCoreEventPlaybackComplete',trainingSelection,'RefreshFacts')
-for _,name in ipairs({'GovernorAssigned','GovernorEstablished','GovernorChanged','GovernorPromoted','PlayerTurnActivated'})do
- adapters.Hook(Events,name,trainingSelection,'Invalidate')
-end
+adapters.Hook(Events,'PlayerTurnActivated',trainingSelection,'Invalidate')
+adapters.Hook(LuaEvents,'SPC_ManagementCapacityChanged',trainingSelection,'Invalidate')
 
 -- Observe native replacement intent without changing its parameters. This also
 -- covers ordinary building/project selection replacing the reserved queue slot.

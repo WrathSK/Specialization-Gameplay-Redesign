@@ -53,12 +53,10 @@ function N.Capture(P,shared,pid,rows,routeSignature,previous,sampling)
    and previous.factStamps and previous.factStamps[id]==stamp and authority~=nil
    and previous.factAuthority and previous.factAuthority[id]==authority
   if reusable and old.specialization~='NONE' and old.potential>1 then
-   -- Preserve the existing raw governor readiness witness; an engine property
-   -- becoming readable does not require a new synthetic role notification.
+   -- Arrived management capacity is not part of the Store stamp; re-witness it
+   -- so a capacity change never reuses an old ACTIVE.
    local known,current=pcall(function()
-    local owner,city,status,ceiling=P.GovernorGate(c)
-    return owner==pid and city==id and status=='KNOWN' and type(ceiling)=='number'
-     and ceiling>=1 and ceiling<=4 and ceiling%1==0 and math.min(old.potential,ceiling)==old.active
+    return math.min(old.potential,shared.ManagementCapacity.Effective(pid,c))==old.active
    end)
    reusable=known and current
   end

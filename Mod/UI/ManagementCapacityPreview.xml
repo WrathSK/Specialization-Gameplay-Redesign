@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="SPCManagementCapacityPreview" ColorSet="BodyTextCool" FontStyle="Shadow">
-  <!-- Only the two HUD controls are reparented. The preview window stays in its own context. -->
+  <!-- Only the two HUD controls are reparented. The capacity window stays in its own context. -->
   <Container ID="Parking" Hidden="1">
     <Grid ID="Readout" Style="SubContainerSmall2" Size="65,24" ToolTip="LOC_SPC_CAP_PREVIEW_HINT">
       <Image Anchor="L,C" Size="22,22" Icon="ICON_DISTRICT_GOVERNMENT" IconSize="22"/>
@@ -19,7 +19,7 @@
     <Container Style="ModalScreenWide"/>
     <Grid Offset="0,40" Size="parent,32" Texture="Governors_SubHeaderTile" SliceCorner="128,2" SliceTextureSize="0,40">
       <Label ID="Available" Anchor="L,C" Offset="28,0" Style="FontNormal16" Color="238,228,197,255"/>
-      <Label Anchor="C,C" Style="FontNormal14" Color="200,190,165,255" String="LOC_SPC_CAP_PREVIEW_NOTE"/>
+      <Label ID="Notice" Anchor="C,C" Style="FontNormal14" Color="200,190,165,255" String="LOC_SPC_CAP_PREVIEW_NOTE"/>
       <Label ID="Total" Anchor="R,C" Offset="28,0" Style="FontNormal16" Color="238,228,197,255"/>
     </Grid>
 

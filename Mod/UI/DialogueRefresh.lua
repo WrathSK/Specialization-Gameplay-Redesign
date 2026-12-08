@@ -139,14 +139,9 @@ ContextPtr:SetInitHandler(function()
  -- Transfer signature/object availability can be ambiguous: one bounded local scope.
  bind('CityTransfered',function(owner,cid,oldOwner)if foreign(owner) and foreign(oldOwner)then return end;mark('CityTransfered',nil,true)end)
  bind('PlayerTurnActivated',function(pid)if pid==Game.GetLocalPlayer()then mark('PlayerTurnActivated',nil,true)end end)
- for _,name in ipairs({'GovernorAssigned','GovernorEstablished'})do
-  local reason=name;bind(name,function(cityOwner,cid,governorOwner)
-   if not (foreign(cityOwner) and foreign(governorOwner))then mark(reason,nil,false)end
-  end)
- end
- for _,name in ipairs({'GovernorPromoted','GovernorChanged'})do
-  local reason=name;bind(name,function(pid)if not foreign(pid)then mark(reason,nil,false)end end)
- end
+ local capacity=P.Field(LuaEvents,'SPC_ManagementCapacityChanged')
+ local function capacityChanged()mark('SPC_ManagementCapacityChanged',nil,false)end
+ if capacity and capacity.Add then capacity.Add(capacityChanged);hooks[#hooks+1]={event=capacity,fn=capacityChanged}end
  for _,name in ipairs({'DistrictAddedToMap','DistrictRemovedFromMap','DistrictBuildProgressChanged'})do
   local reason=name;bind(name,function(pid,districtID,cid)
    if foreign(pid)then return end

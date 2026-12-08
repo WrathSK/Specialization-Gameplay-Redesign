@@ -144,9 +144,9 @@ S.begin(a);assert(not S.state(a).pending and S.prepared(a).seq==2)
         self.check('''
 local a=S.city(1);local b=S.city(2);S.setup();S.gp(2)
 S.begin(a);S.begin(b);S.endturn();assert(S.prepared(a) and S.prepared(b))
-T.governor(3);Events.GovernorChanged.Fire(0);Events.GameCoreEventPublishComplete.Fire()
+T.governor(3);T.capacity(0);Events.GameCoreEventPublishComplete.Fire()
 assert(not S.prepared(a) and not S.prepared(b) and S.state(a).last.reason=='RMS_QUALIFICATION_LOST')
-T.governor(4);Events.GovernorChanged.Fire(0);Events.GameCoreEventPublishComplete.Fire()
+T.governor(4);T.capacity(0);Events.GameCoreEventPublishComplete.Fire()
 assert(not S.prepared(a) and S.ledger().spent==2) -- not restored, not refunded
 ''')
 

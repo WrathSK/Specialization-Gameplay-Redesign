@@ -488,7 +488,17 @@ local function request(playerID,params)
     if shared.NetworkBridge then shared.NetworkBridge.Receive(playerID,params) end
     return
   end
-  if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="GOVERNOR" and params.Action~="SPECIALISTS" then return end
+  if params.Action=="CAPACITY_READ" or params.Action=="CAPACITY_SET" then
+    if not P.IsTestPlayer(playerID) then return end
+    -- The confirmed draft is applied whole or not at all; the reply always carries a fresh view.
+    local capacity=shared.ManagementCapacity
+    local ok,err=true,nil
+    if params.Action=="CAPACITY_SET" then ok,err=pcall(function()capacity.Set(playerID,SPCManagementCapacity.Parse(params.Allocations))end)end
+    local viewOK,view=pcall(capacity.View,playerID)
+    shared.CapacityReply={token=params.Token,ok=ok and viewOK,reason=not ok and P.Scalar(err) or (not viewOK and P.Scalar(view)) or nil,view=viewOK and view or nil}
+    return
+  end
+  if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end
   if not P.IsTestPlayer(playerID) then return end
   shared.LastToken=nil
   shared.RequestToken=params.Token
@@ -533,15 +543,13 @@ local function request(playerID,params)
     if shared.Lv3Effects then shared.Snapshot=shared.Snapshot..shared.Lv3Effects.Describe(playerID,city) end
     shared.LastToken=params.Token;stage("ACK RESEARCH_SUPPORT");return
   end
-  if params.Action=="GOVERNOR" or params.Action=="SPECIALISTS" then
+  if params.Action=="SPECIALISTS" then
     shared.Snapshot=P.FocusProbe(city,params.Action,stage)
-    if params.Action=="SPECIALISTS" then
-      local ok,f=pcall(shared.EffectiveFacts.Read,playerID,city)
-      if ok and f.specialization=='INDUSTRY' then
-        shared.Snapshot=shared.Snapshot..'\n'..shared.IndustrySupport.Describe(playerID,city)
-      else shared.Snapshot=shared.Snapshot..'\n'..shared.ResearchSupport.Run(playerID,city,'READ') end
-      shared.Snapshot=shared.Snapshot..shared.Lv3Support.Describe(playerID,city)
-    end
+    local ok,f=pcall(shared.EffectiveFacts.Read,playerID,city)
+    if ok and f.specialization=='INDUSTRY' then
+      shared.Snapshot=shared.Snapshot..'\n'..shared.IndustrySupport.Describe(playerID,city)
+    else shared.Snapshot=shared.Snapshot..'\n'..shared.ResearchSupport.Run(playerID,city,'READ') end
+    shared.Snapshot=shared.Snapshot..shared.Lv3Support.Describe(playerID,city)
     shared.LastToken=params.Token
     stage("ACK "..params.Action)
     return
@@ -638,6 +646,8 @@ composition.Run('ResearchTradition',{'CityProgressionStore'},{'ResearchTradition
 
 composition.Run('NativeFacts',{'FactChanges'},{'NativeFacts'},function()include('NativeFacts');SPCNativeFacts.New(P,shared)end)
 
+composition.Run('ManagementCapacity',{'EffectiveFacts','NativeFacts'},{'ManagementCapacity'},function()include('ManagementCapacity');SPCManagementCapacity.Start(P,shared)end)
+
 composition.Run('ResearchTraditionEffects',{'CityProgressionStore','ResearchTradition','EffectiveFacts','NativeFacts'},{'ResearchTraditionEffects'},function() include('ResearchTraditionEffects');SPCResearchTraditionEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('DistrictCompleteness',{},{'DistrictCompleteness'},function() include('OrdinaryBuildingCatalog');include('DistrictCompleteness');include('CurrentSpecializationFacts');include('ResearchInfrastructureShadow');SPCDistrictCompleteness.Start(P,shared) end)
@@ -731,9 +741,9 @@ composition.Run('ClaimProjects',{'CityProgressionStore'},{'ClaimProjects'},funct
 
 composition.Run('IndustrySupportBind',{'IndustrySupport'},{},function() shared.IndustrySupport.BindPermanentWrites() end)
 
-composition.Run('EngineeringStudyProjects',{'CityProgressionStore','EffectiveFacts','IndustryHistory'},{'EngineeringStudy'},function() include('EngineeringStudyProjects');SPCEngineeringStudyProjects.Start(P,shared) end)
+composition.Run('EngineeringStudyProjects',{'CityProgressionStore','EffectiveFacts','IndustryHistory','NativeFacts'},{'EngineeringStudy'},function() include('EngineeringStudyProjects');SPCEngineeringStudyProjects.Start(P,shared) end)
 
-composition.Run('ResearchManuscript',{'CityProgressionStore','EffectiveFacts'},{'ResearchManuscript'},function() include('ResearchManuscriptProjects');SPCResearchManuscriptProjects.Start(P,shared) end)
+composition.Run('ResearchManuscript',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'ResearchManuscript'},function() include('ResearchManuscriptProjects');SPCResearchManuscriptProjects.Start(P,shared) end)
 
 composition.Run('IndustryWonderEffects',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'IndustryWonderEffects'},function() include('IndustryWonderEffects');SPCIndustryWonderEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
@@ -745,7 +755,7 @@ composition.Run('CapitalInvestment',{'CityProgressionStore','EffectiveFacts','Co
 
 composition.Run('DevelopmentInvestment',{'CityProgressionStore','EffectiveFacts','NetworkBridge'},{'DevelopmentInvestment'},function() include('DevelopmentInvestment');SPCDevelopmentInvestment.Start(P,shared) end)
 
-composition.Run('DialogueProjects',{'CityProgressionStore','EffectiveFacts','GreatWorkFacts'},{'DialogueProjects'},function() include('DialogueProjects');SPCDialogueProjects.Start(P,shared) end)
+composition.Run('DialogueProjects',{'CityProgressionStore','EffectiveFacts','GreatWorkFacts','NativeFacts'},{'DialogueProjects'},function() include('DialogueProjects');SPCDialogueProjects.Start(P,shared) end)
 
 composition.Run('DialogueEffects',{'CityProgressionStore','Dialogue','EffectiveFacts','GreatWorkFacts','NativeFacts'},{'DialogueEffects'},function() include('DialogueEffects');SPCDialogueEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
@@ -767,7 +777,7 @@ composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'
 
 composition.Run('ExpeditionTraining',{'ExpeditionSpyGate','CityProgressionStore','EffectiveFacts'},{'ExpeditionTraining'},function() include('ExpeditionTraining');SPCExpeditionTraining.Start(P,shared) end)
 
-composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts'},{'Restructuring'},function() include('Restructuring');SPCRestructuring.Start(P,shared) end,{{ExposedMembers,'SPC_RestructuringViews'}})
+composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'Restructuring'},function() include('Restructuring');SPCRestructuring.Start(P,shared) end,{{ExposedMembers,'SPC_RestructuringViews'}})
 
 composition.Run('LevelBannerState',{'CityProgressionStore','EffectiveFacts'},{'LevelBanners'},function() include('LevelBannerState');SPCLevelBannerState.Start(P,shared) end)
 
@@ -790,5 +800,3 @@ pcall(function()include('PlaytestBoundaryDiagnostics');SPCPlaytestBoundaryDiagno
 -- B558 optional city-ownership probe; reads shared.OwnershipFailures only, deletable.
 pcall(function()include('OwnershipDiagnostics');SPCOwnershipDiagnostics.Start(P,shared)end)
 
--- B565 optional governor-point probe; native reads only, deletable.
-pcall(function()include('GovernorPointsDiagnostics');SPCGovernorPointsDiagnostics.Start(P,'GOVERNOR_POINTS_GP')end)

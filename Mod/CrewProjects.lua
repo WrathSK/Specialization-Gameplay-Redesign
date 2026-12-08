@@ -428,7 +428,6 @@ function SPCCrewProjects.Start(P,shared,readQueue)
    for _,v in pairs(d.views)do if v.owner==pid and v.source==source then mark(pid,v.city)end end
   else markPlayer(pid)end -- observed Crew whose binding was still unconfirmed
  end)
- for _,n in ipairs({'GovernorAssigned','GovernorEstablished','GovernorPromoted','GovernorChanged'})do hook(n,markPlayer)end
  hook('WonderCompleted',function(x,y,building,pid,id)mark(pid,id)end)
  hook('GameCoreEventPublishComplete',d.Flush)
  hook('LoadScreenClose',function()for pid in pairs(Players)do markPlayer(pid)end;d.Flush()end)

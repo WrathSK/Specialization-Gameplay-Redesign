@@ -71,8 +71,10 @@ class CityIncrements(unittest.TestCase):
             l=fixture();l.execute("shared.FactChanges.Emit("+scope+"kinds={'ACTIVE'},cause='WIDE'});net.RefreshFacts(0);assert(sum()==8)")
 
     def test_governor_gate_late_change_and_unknown_never_hidden(self):
-        l=fixture();l.execute("T.invest(x,9909);net.Refresh(0);T.governor(1);resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and net.players[0].input.cities[x:GetID()].active==1);T.governor(4);resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and net.players[0].input.cities[x:GetID()].active==2)")
-        l=fixture();l.execute("T.invest(x,9910);net.Refresh(0);local gate=P.GovernorGate;P.GovernorGate=function(c)if c==x then error('GATE_UNKNOWN')end;return gate(c)end;resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and not net.TransactionCurrent(0));P.GovernorGate=gate;net.RefreshFacts(0);assert(net.TransactionCurrent(0))")
+        # B566: capacity replaces the governor gate. A committed capacity change always carries the NativeFacts
+        # ACTIVE mark (InvalidateCommitted, as NativeFacts.Capacity does); an unreadable ledger fails the city read.
+        l=fixture();l.execute("T.invest(x,9909);net.Refresh(0);T.governor(1);shared.FactChanges.InvalidateCommitted(0,x:GetID(),{'ACTIVE'});resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and net.players[0].input.cities[x:GetID()].active==1);T.governor(4);shared.FactChanges.InvalidateCommitted(0,x:GetID(),{'ACTIVE'});resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and net.players[0].input.cities[x:GetID()].active==2)")
+        l=fixture();l.execute("T.invest(x,9910);net.Refresh(0);local effective=shared.ManagementCapacity.Effective;shared.ManagementCapacity.Effective=function(pid,c)if c==x then error('CAPACITY_LEDGER_INVALID')end;return effective(pid,c)end;shared.EffectiveFacts.Invalidate();shared.FactChanges.InvalidateCommitted(0,x:GetID(),{'ACTIVE'});resetWork();net.RefreshFacts(0);assert(efReads[x:GetID()]==1 and not net.TransactionCurrent(0));shared.ManagementCapacity.Effective=effective;net.RefreshFacts(0);assert(net.TransactionCurrent(0))")
 
     def test_reentrant_role_change_during_capture_stays_pending_then_recovers(self):
         l=fixture();l.execute("shared.FactChanges.InvalidateCommitted(0,x:GetID(),{'ACTIVE'});local read=shared.EffectiveFacts.Read;local once=true;shared.EffectiveFacts.Read=function(pid,c)local v=read(pid,c);if once then once=false;shared.FactChanges.Emit({owner=0,cityID=y:GetID(),kinds={'ACTIVE'},cause='SECOND'})end;return v end;net.Refresh(0);assert(not net.TransactionCurrent(0));net.RefreshFacts(0);assert(net.TransactionCurrent(0))")
@@ -81,16 +83,17 @@ class CityIncrements(unittest.TestCase):
         for mutate in ("SPCFactChanges.New(shared)","local read=shared.EffectiveFacts.Read;shared.EffectiveFacts.Read=function(...)return read(...)end","local stamp=shared.CityProgressionStore.FactStamp;shared.CityProgressionStore.FactStamp=function(...)return stamp(...)end"):
             l=fixture();l.execute("local get=x.GetProperty;local once=true;x.GetProperty=function(c,k)local v=get(c,k);if once then once=false;"+mutate+" end;return v end;net.RefreshFacts(0);assert(not net.TransactionCurrent(0));x.GetProperty=get;net.Refresh(0);assert(net.TransactionCurrent(0))")
 
-    def test_fault_reentry_inside_governor_witness_cannot_reuse_old_authority(self):
+    def test_fault_reentry_inside_capacity_witness_cannot_reuse_old_authority(self):
+        # B566: the reuse-path witness reads arrived management capacity (was P.GovernorGate).
         l=fixture();l.execute("""
           T.invest(x,9912);net.Refresh(0)
-          local gate=P.GovernorGate;local setter=Game.SetProperty;local once=true
-          P.GovernorGate=function(c)
+          local gate=shared.ManagementCapacity.Effective;local setter=Game.SetProperty;local once=true
+          shared.ManagementCapacity.Effective=function(pid,c)
            if c==x and once then once=false
             Game.SetProperty=function(o,k,v)local r=setter(o,k,v);if k==T.key(x)then error('AFTER_APPLY')end;return r end
             assert(not pcall(T.invest,x,9913));Game.SetProperty=setter
            end
-           return gate(c)
+           return gate(pid,c)
           end
           shared.EffectiveFacts.WithPhase('REUSE_WITNESS',function()net.RefreshFacts(0)end)
           assert(not once and not net.TransactionCurrent(0)and net.Input(0).provenance[x:GetID()].status=='RETAINED')
@@ -109,7 +112,7 @@ class CityIncrements(unittest.TestCase):
     def test_real_route_bridge_still_checks_trader_and_endpoint_on_reuse_path(self):
         l=network_fixture();l.execute("""
           shared.CityProgressionStore.FactStamp=function(pid,c)return c.token..':1'end
-          P.GovernorGate=function(c)return c.owner,c.id,'KNOWN',c.active end
+          shared.ManagementCapacity={Effective=function(pid,c)return c.active end}
           net.Refresh(0);factReads={};net.RefreshFacts(0);assert(next(factReads)==nil)
           units[10]=nil;net.RefreshFacts(0)
           for _,r in ipairs(net.players[0].routes)do assert(r.trader~=10)end
@@ -117,7 +120,7 @@ class CityIncrements(unittest.TestCase):
         """)
         l=network_fixture();l.execute("""
           shared.CityProgressionStore.FactStamp=function(pid,c)return c.token..':1'end
-          P.GovernorGate=function(c)return c.owner,c.id,'KNOWN',c.active end
+          shared.ManagementCapacity={Effective=function(pid,c)return c.active end}
           net.Refresh(0);factReads={};local owner=cities[1].GetOwner
           cities[1].GetOwner=function()error('ENDPOINT_UNREADABLE')end
           net.RefreshFacts(0);assert(not net.TransactionCurrent(0))

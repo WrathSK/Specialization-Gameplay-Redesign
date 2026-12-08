@@ -56,12 +56,16 @@ function SPCNativeFacts.New(P,shared)
   pcall(SPCRuntimeWork.NoteScope,P,Events,scope)
   d.Workers(scope,'NATIVE_FOCUS_CHANGED')
  end)end
- for _,entry in ipairs({{'GovernorAssigned','NATIVE_GOVERNOR_ASSIGNED'},{'GovernorEstablished','NATIVE_GOVERNOR_ESTABLISHED'},
-  {'GovernorChanged','NATIVE_GOVERNOR_CHANGED'},{'GovernorPromoted','NATIVE_GOVERNOR_PROMOTED'}})do
-  local name,cause=entry[1],entry[2]
-  SPCRuntimeWork.TargetHook(P,Events,name,function(scope)
-   guarded(name,scope,cause,'ACTIVE')
-  end)
+ -- B566: management capacity replaces the governor gate. The capacity owner calls
+ -- this after a committed effective change; listeners re-audit ordered work.
+ local capacityListeners={}
+ function d.OnCapacity(fn)assert(type(fn)=='function','CAPACITY_LISTENER_INVALID');capacityListeners[#capacityListeners+1]=fn end
+ function d.Capacity(pid,cities)
+  for _,cid in ipairs(cities)do guarded('CAPACITY',{player=pid,city=cid},'CAPACITY_CHANGED','ACTIVE')end
+  for _,fn in ipairs(capacityListeners)do
+   local ok,err=pcall(fn,pid,cities)
+   if not ok then local safe,text=pcall(tostring,err);d.errors.CAPACITY_LISTENER=safe and text:sub(1,180) or 'CAPACITY_LISTENER_FAILED'end
+  end
  end
  return d
 end

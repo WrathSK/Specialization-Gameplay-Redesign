@@ -19,7 +19,7 @@ def commerce():
       shared.CityProgressionStore.FactStamp=function(pid,c)return c.token..':'..tostring(c.active)end
       shared.CityProgressionStore.Base=shared.CityFlowProbe.SupportFacts -- B547: Store-only foundation facts
       shared.CityProgressionStore.Investment=function(pid,c)assert(pid==c:GetOwner());return c:GetProperty('SPC_DEV_INVESTMENT_LEDGER_V1')end
-      P.GovernorGate=function(c)return c.owner,c.id,c.active and 'KNOWN' or 'UNKNOWN',c.active end
+      shared.ManagementCapacity={Effective=function(pid,c)assert(c.active~=nil,'CAPACITY_LEDGER_INVALID');return c.active end}
       for _,c in pairs(cities)do
        local property=c.GetProperty
        c.GetProperty=function(self,k)

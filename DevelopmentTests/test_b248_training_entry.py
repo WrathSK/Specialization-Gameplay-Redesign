@@ -50,7 +50,7 @@ class Access(unittest.TestCase):
         """)
     def test_governor_event_withdraws_and_restores_only_qualified_access(self):
         l=runtime(True)
-        l.execute("T.governor(3);Events.GovernorChanged.Fire(0);assert(not source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS);T.governor(4);Events.GovernorChanged.Fire(0);assert(source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS and not c.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)")
+        l.execute("T.governor(3);T.capacity(0);assert(not source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS);T.governor(4);T.capacity(0);assert(source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS and not c.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)")
     def test_existing_four_load_rebuilds_missing_marker_without_turn(self):
         l=runtime(True)
         l.execute("source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS=nil;local w=T.writes();Events.LoadScreenClose.Fire();assert(source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS and T.writes()==w)")

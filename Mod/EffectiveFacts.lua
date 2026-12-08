@@ -60,7 +60,6 @@ function SPCEffectiveFacts.Start(P,shared)
   local value=shared.CityProgressionStore.FactStamp(pid,city);if value==nil then return nil end
   return table.concat({city:GetOwner(),city:GetID(),city:GetX(),city:GetY(),Game.GetCurrentGameTurn(),value},':')
  end
- local function gate(city)return {P.GovernorGate(city)}end
  -- Fixed passive observation, scoped to this synchronous read stack only.
  local trainingFrame;local trainingDepth=0;local trainingSerial=0
  local trainingIssuer={};data.TrainingObservationIssuer=trainingIssuer -- tiny session identity
@@ -132,15 +131,9 @@ function SPCEffectiveFacts.Start(P,shared)
   out.investmentCount=n;out.investmentPending=ledger and ledger.pending~=nil or false
   out.ledgerStatus=ledger and 'PRESENT' or 'ABSENT_NO_WRITES'
   out.active=out.potential;out.activeStatus='KNOWN'
+  -- D0067: ACTIVE = min(Potential, effective management capacity); no level-1 floor.
   if f.specialization=='NONE' then out.active=0
-  elseif out.potential>1 then
-   local gateOwner,gateCityID,gateStatus,ceiling=P.GovernorGate(city)
-   if gateStatus=='KNOWN' then
-    -- Probe.GovernorGate returns KNOWN only with this city and a 1..4 ceiling.
-    assert(gateOwner==pid and gateCityID==f.cityID and (ceiling==1 or ceiling==2 or ceiling==3 or ceiling==4),'GOVERNOR_GATE_CONTRACT')
-    out.active=math.min(out.potential,ceiling)
-   else out.active=nil;out.activeStatus='UNKNOWN_GOVERNOR' end
-  end
+  else out.active=math.min(out.potential,shared.ManagementCapacity.Effective(pid,city))end
   return out,referenceWitness
  end
  -- Read-only projections run inside the same existing full authority checks.
@@ -227,16 +220,13 @@ function SPCEffectiveFacts.Start(P,shared)
   local key=tostring(pid)..':'..tostring(city:GetID());local cached=phase.values[key]
   if cached and cached.identity==identity then
    local projected,referenceWitness=projectValue(cached.value,cached,project,key,cached,cached.referenceWitness)
-   -- Certify governor AFTER the read-only body, with the original one gate read.
-   local current=cached.gate and gate(city)or nil
-   if not cached.gate or same(current,cached.gate)then
-    assert(stamp(pid,city)==identity and generation==before and writes==0,'EFFECTIVE_FACTS_CHANGED_DURING_READ')
-    if phase.values[key]~=cached then
-     if project then return pack(false,'WORKER_FACTS_CHANGED_DURING_READ')end
-     error('EFFECTIVE_FACTS_CHANGED_DURING_READ',0)
-    end
-    P.Count('facts_reuse');return projected,referenceWitness
+   -- Capacity writes invalidate the generation, so the identity stamp certifies reuse.
+   assert(stamp(pid,city)==identity and generation==before and writes==0,'EFFECTIVE_FACTS_CHANGED_DURING_READ')
+   if phase.values[key]~=cached then
+    if project then return pack(false,'WORKER_FACTS_CHANGED_DURING_READ')end
+    error('EFFECTIVE_FACTS_CHANGED_DURING_READ',0)
    end
+   P.Count('facts_reuse');return projected,referenceWitness
   end
   if cached then phase.values[key]=nil;phase.count=phase.count-1 end
   local value,referenceWitness=capture(pid,city)
@@ -244,22 +234,15 @@ function SPCEffectiveFacts.Start(P,shared)
   local projected,witness=projectValue(value,candidate,project,key,nil,referenceWitness)
   -- A getter may reenter native code. Never publish old confirmed facts across a write/reference boundary.
   assert(stamp(pid,city)==identity and generation==before and writes==0,'EFFECTIVE_FACTS_CHANGED_DURING_READ')
-  -- A reentrant read may publish a newer governor/base witness. Never overwrite it.
+  -- A reentrant read may publish a newer base witness. Never overwrite it.
   if phase.values[key]~=nil then
    if project then return pack(false,'WORKER_FACTS_CHANGED_DURING_READ')end
    error('EFFECTIVE_FACTS_CHANGED_DURING_READ',0)
   end
   if value.activeStatus=='KNOWN' and not value.investmentPending then
-   local witness
-   if value.specialization~='NONE' and value.potential>1 then
-    witness=gate(city)
-    assert(witness[1]==pid and witness[2]==value.cityID and witness[3]=='KNOWN'
-     and value.active==math.min(value.potential,witness[4]),'EFFECTIVE_GOVERNOR_CHANGED_DURING_READ')
-   end
-   assert(stamp(pid,city)==identity and generation==before and writes==0,'EFFECTIVE_FACTS_CHANGED_DURING_READ')
    if phase.count<2048 and phase.values[key]==nil then
     phase.count=phase.count+1
-    candidate=candidate or {identity=identity,value=clone(value),referenceWitness=referenceWitness};candidate.gate=witness;phase.values[key]=candidate
+    candidate=candidate or {identity=identity,value=clone(value),referenceWitness=referenceWitness};phase.values[key]=candidate
    end
   end
   return projected,witness

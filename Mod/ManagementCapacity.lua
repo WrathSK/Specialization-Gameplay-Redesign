@@ -1,0 +1,165 @@
+-- B566 management capacity (D0067 + D0073). Sole owner of the per-player capacity
+-- ledger: national pool = governor points earned, each city 0..4 allocated points
+-- that arrive one per turn, and the internal withdrawal residual (never shown).
+-- ACTIVE reads Effective(); every committed change invalidates facts and emits ACTIVE.
+SPCManagementCapacity={KEY='SPC_P0_MANAGEMENT_CAPACITY_',MAX=4}
+local M=SPCManagementCapacity
+local function int(v,lo,hi)return type(v)=='number' and v==v and v%1==0 and v>=lo and v<=hi end
+local function copy(v)if type(v)~='table'then return v end;local r={};for k,x in pairs(v)do r[k]=copy(x)end;return r end
+local function same(a,b)
+ if type(a)~=type(b)then return false end;if type(a)~='table'then return a==b end
+ for k,v in pairs(a)do if not same(v,b[k])then return false end end
+ for k in pairs(b)do if a[k]==nil then return false end end;return true
+end
+M.Copy=copy
+
+-- Pure rules ---------------------------------------------------------------
+function M.ValidateEntry(e)
+ assert(type(e)=='table' and int(e.cityID,0,2147483647) and int(e.allocated,0,M.MAX)
+  and int(e.effective,0,e.allocated) and int(e.residual,0,M.MAX),'CAPACITY_ENTRY_INVALID')
+end
+function M.Validate(ledger)
+ assert(type(ledger)=='table' and ledger.schema==1 and int(ledger.turn,0,1000000000) and type(ledger.cities)=='table','CAPACITY_LEDGER_INVALID')
+ for key,e in pairs(ledger.cities)do
+  M.ValidateEntry(e);assert(key==tostring(e.cityID) and e.allocated+e.residual>0,'CAPACITY_ENTRY_INVALID')
+ end
+end
+-- Change one city's allocation. Withdrawn arrived points become residual (max 4);
+-- an increase restores residual up to the added amount at once.
+function M.Assign(e,amount)
+ assert(int(amount,0,M.MAX),'CAPACITY_AMOUNT_INVALID')
+ local n=copy(e);M.ValidateEntry(n)
+ if amount<n.allocated then
+  local kept=math.min(n.effective,amount)
+  n.residual=math.min(M.MAX,n.residual+n.effective-kept);n.effective=kept
+ elseif amount>n.allocated then
+  local restored=math.min(n.residual,amount-n.allocated)
+  n.effective=n.effective+restored;n.residual=n.residual-restored
+ end
+ n.allocated=amount;return n
+end
+-- One player turn: one allocated point arrives, residual decays by one.
+function M.Advance(e)
+ local n=copy(e);M.ValidateEntry(n)
+ n.effective=math.min(n.allocated,n.effective+1);n.residual=math.max(0,n.residual-1)
+ return n
+end
+function M.Empty(cityID)return {cityID=cityID,allocated=0,effective=0,residual=0}end
+-- Strict "cityID:amount;cityID:amount" request payload.
+function M.Parse(text)
+ assert(type(text)=='string' and #text>0 and #text<=1024 and text:sub(-1)~=';' and not text:find(';;',1,true),'CAPACITY_REQUEST_INVALID')
+ local out,count={},0
+ for item in text:gmatch('[^;]+')do
+  local id,amount=item:match('^(%d+):(%d)$')
+  id,amount=tonumber(id),tonumber(amount)
+  assert(int(id,0,2147483647) and int(amount,0,M.MAX) and out[id]==nil,'CAPACITY_REQUEST_INVALID')
+  out[id]=amount;count=count+1
+ end
+ assert(count>0 and count<=128,'CAPACITY_REQUEST_INVALID')
+ return out
+end
+
+-- Runtime ------------------------------------------------------------------
+function M.Start(P,shared)
+ local d={revision=0};shared.ManagementCapacity=d
+ local function key(pid)return M.KEY..pid end
+ local function turnNow()local t=Game.GetCurrentGameTurn();assert(int(t,0,1000000000),'CAPACITY_TURN_UNKNOWN');return t end
+ local function owned(pid,cityID)
+  local c=Players[pid]:GetCities():FindID(cityID)
+  return c~=nil and c:GetOwner()==pid and c or nil
+ end
+ local function read(pid)
+  local v=Game:GetProperty(key(pid))
+  if v==nil then return nil end
+  v=copy(v);M.Validate(v);return v
+ end
+ -- A city that left (lost, razed, traded) never keeps its entry: city IDs change
+ -- on every ownership hop, so a recaptured city starts from zero.
+ local function live(pid,ledger)
+  local out={}
+  for k,e in pairs(ledger and ledger.cities or {})do if owned(pid,e.cityID)then out[k]=copy(e)end end
+  return out
+ end
+ local function used(cities)local n=0;for _,e in pairs(cities)do n=n+e.allocated end;return n end
+ function d.Pool(pid)
+  local points=Players[pid]:GetGovernors():GetGovernorPoints()
+  assert(int(points,0,1000000),'CAPACITY_POOL_UNREADABLE')
+  return points
+ end
+ function d.Effective(pid,city)
+  assert(P.IsTestPlayer(pid) and city:GetOwner()==pid,'CAPACITY_OWNER_CHANGED')
+  local ledger=read(pid);local e=ledger and ledger.cities[tostring(city:GetID())]
+  return e and e.effective or 0
+ end
+ local function publish(pid)
+  local ledger=read(pid);local cities=live(pid,ledger)
+  d.revision=d.revision+1
+  shared.CapacitySummary={owner=pid,revision=d.revision,total=d.Pool(pid),used=used(cities)}
+ end
+ local function write(pid,value)
+  M.Validate(value)
+  P.SetProperty(Game,key(pid),copy(value))
+  assert(same(copy(Game:GetProperty(key(pid))),value),'CAPACITY_WRITE_UNCONFIRMED')
+ end
+ -- Effective changes are ACTIVE changes: facts first, then the declared cause.
+ local function notify(pid,before,after)
+  local changed={}
+  for k,e in pairs(after)do if (before[k] and before[k].effective or 0)~=e.effective then changed[#changed+1]=e.cityID end end
+  for k,e in pairs(before)do if not after[k] and e.effective>0 then changed[#changed+1]=e.cityID end end
+  if #changed==0 then return end
+  shared.EffectiveFacts.Invalidate()
+  shared.NativeFacts.Capacity(pid,changed)
+ end
+ local function commit(pid,ledger,cities)
+  local value={schema=1,turn=ledger.turn,cities={}}
+  for k,e in pairs(cities)do if e.allocated+e.residual>0 then value.cities[k]=e end end
+  write(pid,value)
+  return value.cities
+ end
+ -- The whole confirmed draft, atomically. Cities not named keep their allocation.
+ function d.Set(pid,wanted)
+  assert(P.IsTestPlayer(pid),'CAPACITY_PLAYER_INVALID')
+  local ledger=read(pid) or {schema=1,turn=turnNow(),cities={}}
+  local before=live(pid,ledger);local cities=copy(before)
+  for cityID,amount in pairs(wanted)do
+   assert(owned(pid,cityID),'CAPACITY_CITY_NOT_OWNED')
+   local k=tostring(cityID)
+   cities[k]=M.Assign(cities[k] or M.Empty(cityID),amount)
+  end
+  assert(used(cities)<=d.Pool(pid),'CAPACITY_POOL_EXCEEDED')
+  local after=commit(pid,ledger,cities)
+  notify(pid,before,after);publish(pid)
+ end
+ -- Player turn boundary. Catches up turns the session did not see (a save made
+ -- before activation); four steps saturate every entry.
+ function d.Tick(pid)
+  if not P.IsTestPlayer(pid)then return end
+  local ledger=read(pid)
+  if ledger then
+   local turn=turnNow()
+   if ledger.turn<turn then
+    local before=live(pid,ledger);local cities=copy(before)
+    for _=1,math.min(M.MAX,turn-ledger.turn)do for k,e in pairs(cities)do cities[k]=M.Advance(e)end end
+    ledger.turn=turn
+    notify(pid,before,commit(pid,ledger,cities))
+   end
+  end
+  publish(pid)
+ end
+ -- Window rows: every owned city with its allocation and current facts.
+ function d.View(pid)
+  local ledger=read(pid);local cities=live(pid,ledger)
+  local rows={}
+  for _,c in Players[pid]:GetCities():Members()do
+   local e=cities[tostring(c:GetID())] or M.Empty(c:GetID())
+   local row={cityID=c:GetID(),name=c:GetName(),allocated=e.allocated,effective=e.effective,specialization='UNKNOWN',potential=0,active=0}
+   local ok,f=pcall(shared.EffectiveFacts.Read,pid,c)
+   if ok then row.specialization=f.specialization;row.potential=f.potential;row.active=f.active end
+   rows[#rows+1]=row
+  end
+  return {owner=pid,total=d.Pool(pid),used=used(cities),cities=rows}
+ end
+ local points=P.Field(Events,'GovernorPointsChanged')
+ if points and points.Add then points.Add(function(pid)if P.IsTestPlayer(pid)then publish(pid)end end)end
+ return d
+end

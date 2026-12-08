@@ -323,14 +323,14 @@ function SPCDialogueProjects.Start(P,shared)
   local ok,e=pcall(era);if ok and e~=lastEra then lastEra=e;markPlayer(pid,true);d.Flush()end
   advance(pid,false)
  end)
- for _,name in ipairs({'GovernorAssigned','GovernorEstablished','GovernorPromoted','GovernorChanged'})do hook(name,function(pid)
+ shared.NativeFacts.OnCapacity(function(pid)
   if not ready then return end
   for p in pairs(Players)do if P.IsTestPlayer(p) and (type(pid)~='number' or pid==p or pid<0)then
    -- Ordered qualification changes cannot be coalesced away across a loss/return burst.
    for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end
    markPlayer(p,true)
   end end
- end,true)end
+ end)
  hook('CityInitialized',wake,true);hook('CityTransfered',wake,true)
  local bootstrapped,loadReconciled=false,false
  local function recoverInitialization()

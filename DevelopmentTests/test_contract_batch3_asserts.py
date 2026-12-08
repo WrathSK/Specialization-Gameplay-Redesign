@@ -85,11 +85,7 @@ class DistrictCompleteness(unittest.TestCase):
 
 
 class Source(unittest.TestCase):
-    def test_governor_gate_known_contract_asserts(self):
-        s = (MOD / 'EffectiveFacts.lua').read_text()
-        self.assertIn("'GOVERNOR_GATE_CONTRACT'", s)
-        self.assertIn("if gateStatus=='KNOWN' then", s)
-        self.assertIn("out.activeStatus='UNKNOWN_GOVERNOR'", s)
+    # B566: retired — governor gate contract source strings; GovernorGate was deleted (ACTIVE now reads ManagementCapacity)
 
     def test_bindings_throw_on_missing_method_and_call_network_directly(self):
         s = (MOD / 'FactConsumerBindings.lua').read_text()

@@ -27,9 +27,13 @@ class Publication(unittest.TestCase):
   v=runtime();v.execute("f=facts();local h=history();local w=T.writes();local reads,changes=fxReads,fxWrites;local function no()error('PUBLISHER_NATIVE_FORBIDDEN')end;for _,city in ipairs({c,other})do for _,name in ipairs({'GetOwner','GetID','GetX','GetY','GetProperty','GetBuildings','GetBuildQueue'})do city[name]=no end end;Players[0].GetCities=no;Game.GetCurrentGameTurn=no;P.Info=no;shared.EffectiveFacts[inputReader]=no;shared.CityProgressionStore.ReadTradition=no;for i=1,1000 do local a=effects.Applied(f);assert(a.appliedStatus=='KNOWN'and a.applied==5);a.applied=999 end;assert(fxReads==reads and fxWrites==changes and T.writes()==w)")
   measure('S9d1_Tradition_pure_publication',{'queries':1000,'native_reads':0,'fact_or_carrier_samples':0,'scans':0,'saved_writes':0,'UI_wired':False,'publisher_slots':2048})
  def test_unknown_governor_retains_last_confirmed_without_fake_zero_and_waits_real_cause(self):
-  v=runtime();v.execute("T.governor(nil);effects.Update(0,c);local a=applied();assert(a.appliedStatus=='UNKNOWN'and a.applied==nil and a.lastConfirmed==5 and a.gate=='UNKNOWN'and a.reason=='ACTIVE_UNAVAILABLE'and current(c)==5);local r,w=fxReads,fxWrites;for i=1,1000 do pp()end;assert(fxReads==r and fxWrites==w);T.governor(4);effects.Update(0,c);assert(applied().applied==5)")
+  # B566: an unreadable capacity ledger fails the facts read itself (reason FACTS_UNAVAILABLE, formerly ACTIVE_UNAVAILABLE).
+  v=runtime();v.execute("local f0=facts();T.governor(nil);effects.Update(0,c);local a=effects.Applied(f0);assert(not pcall(facts)and a.appliedStatus=='UNKNOWN'and a.applied==nil and a.lastConfirmed==5 and a.gate=='UNKNOWN'and a.reason=='FACTS_UNAVAILABLE'and current(c)==5);local r,w=fxReads,fxWrites;for i=1,1000 do pp()end;assert(fxReads==r and fxWrites==w);T.governor(4);effects.Update(0,c);assert(applied().applied==5)")
  def test_cold_unknown_does_not_infer_existing_carrier_or_zero(self):
-  v=runtime(True);v.execute("local a=applied();assert(a.appliedStatus=='UNKNOWN'and a.applied==nil and a.lastConfirmed==nil and current(c)==5)")
+  # B566: with the ledger unreadable the facts read fails, so the cold pass records no row for the identity at all
+  # (UNOBSERVED, formerly an UNKNOWN row); it still infers neither the existing carrier nor zero. The identity is
+  # borrowed from a passive read (no effect update).
+  v=runtime(True);v.execute("assert(not pcall(facts));T.governor(4);local f0=facts();T.governor(nil);local a=effects.Applied(f0);assert(a.appliedStatus=='UNOBSERVED'and a.applied==nil and a.lastConfirmed==nil and current(c)==5)")
  def test_base_fact_exception_invalidates_scoped_old_publication_without_resampling(self):
   v=runtime();v.execute("f=facts();local read=shared.EffectiveFacts[inputReader];shared.EffectiveFacts[inputReader]=function()error('BASE_FAILED')end;local r=fxReads;effects.Update(0,c);assert(effects.Applied(f).appliedStatus=='UNKNOWN'and effects.Applied(f).lastConfirmed==5 and fxReads==r);shared.EffectiveFacts[inputReader]=read;effects.Update(0,c);assert(applied().applied==5)")
  def test_input_failures_keep_specific_reasons_and_original_carriers(self):

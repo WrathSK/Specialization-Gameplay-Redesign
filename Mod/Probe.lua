@@ -1,7 +1,7 @@
 -- P0 probes only. A successful getter is evidence of a call, not its semantics.
 SPCP0 = {}
 local P = SPCP0
-P.VERSION = "P0-B-565.592"
+P.VERSION = "P0-B-566.593"
 P.Families = {DISTRICT_CAMPUS="RESEARCH", DISTRICT_THEATER="CULTURE",
   DISTRICT_INDUSTRIAL_ZONE="INDUSTRY", DISTRICT_COMMERCIAL_HUB="COMMERCE"}
 P.WorkTypes = {GREATWORKOBJECT_WRITING=true, GREATWORKOBJECT_MUSIC=true,
@@ -68,31 +68,6 @@ function P.Summary(playerID,cityID)
     ..cfg:GetCivilizationTypeName().." / "..cfg:GetLeaderTypeName()
   out[#out+1]="Marker="..tostring(val(city,"GetProperty","SPC_P0_MARKER")).." | Spec(test)="..tostring(val(city,"GetProperty","SPC_P0_FIRST_SPEC"))
   out[#out+1]="Potential/Active=NOT_IMPLEMENTED (no invented levels)"
-  local ok,gov=P.Call(city,"GetAssignedGovernor")
-  local promotions,base,nonbase=0,0,0
-  local complete=true
-  if ok and gov then
-    local typeOK,typeID=P.Call(gov,"GetType")
-    local info=typeOK and P.Info("Governors",typeID)
-    local rows=P.Rows("GovernorPromotionSets")
-    if not info or not rows then complete=false end
-    for _,row in ipairs(rows or {}) do
-      if info and row.GovernorType==info.GovernorType then
-        local pr=P.Info("GovernorPromotions",row.GovernorPromotion)
-        local hasOK,has=P.Call(gov,"HasPromotion",pr and pr.Hash)
-        if not hasOK or not pr then complete=false
-        elseif has then
-          promotions=promotions+1
-          if pr.BaseAbility==true or pr.BaseAbility==1 then base=base+1 else nonbase=nonbase+1 end
-        end
-      end
-    end
-  elseif not ok then complete=false end
-  out[#out+1]="Governor established="..tostring(gov and val(gov,"IsEstablished") or false)
-    .." | promotions="..tostring(complete and promotions or "UNKNOWN")
-    .." | titleCandidate="..tostring(complete and (gov and (1+nonbase) or 0) or "UNKNOWN").." (not historical spend)"
-  out[#out+1]="Engine Req2/3/4 raw="..tostring(val(city,"GetProperty","SPC_P0_GOV_REQ_2")).."/"
-    ..tostring(val(city,"GetProperty","SPC_P0_GOV_REQ_3")).."/"..tostring(val(city,"GetProperty","SPC_P0_GOV_REQ_4"))
   local enumOK,err=pcall(function()
     for _,d in city:GetDistricts():Members() do
       local info=P.Info("Districts",d:GetType())
@@ -222,7 +197,6 @@ function P.Snapshot(context, playerID, reason, cityID)
       read(key.." MARKER",city,"GetProperty","SPC_P0_MARKER")
       read(key.." FIRST_COMPLETION",city,"GetProperty","SPC_P0_FIRST_SPEC")
       read(key.." HISTORY_ELIGIBLE",city,"GetProperty","SPC_P0_FIRST_ELIGIBLE")
-      for n=2,4 do read(key.." ENGINE_GOV_REQ_"..n,city,"GetProperty","SPC_P0_GOV_REQ_"..n) end
       local gov=read(key.." GOVERNOR",city,"GetAssignedGovernor")
       if gov then
         read(key.." ESTABLISHED",gov,"IsEstablished")
@@ -319,42 +293,11 @@ function P.Snapshot(context, playerID, reason, cityID)
   return table.concat(lines,"\n"),complete
 end
 
--- B136: fresh scalar gate shared by normal facts and on-demand role diagnostics.
--- No cache: all six properties must retain their nil/invalid/inconsistent semantics.
-local function governorProperty(city,key)
-  local ok,value=P.Call(city,"GetProperty",key)
-  return ok and (value==nil or value==0 or value==1),value
-end
-local function governorGate(city)
-  local a,control=governorProperty(city,"SPC_P0_GOV_CONTROL_A007")
-  local b,present=governorProperty(city,"SPC_P0_GOV_PRESENT")
-  local c,established=governorProperty(city,"SPC_P0_GOV_ESTABLISHED")
-  local d,two=governorProperty(city,"SPC_P0_GOV_REQ_2")
-  local e,three=governorProperty(city,"SPC_P0_GOV_REQ_3")
-  local f,four=governorProperty(city,"SPC_P0_GOV_REQ_4")
-  if not (a and b and c and d and e and f) or control~=1 then return "UNKNOWN",nil end
-  present,established,two,three,four=present==1,established==1,two==1,three==1,four==1
-  if (established and not present) or ((two or three or four) and not established)
-    or (four and not three) or (three and not two) then
-    return "UNKNOWN_INCONSISTENT_PROPERTIES",nil
-  end
-  return "KNOWN",four and 4 or three and 3 or two and 2 or 1
-end
-function P.GovernorGate(city)
-  local ok,owner=P.Call(city,"GetOwner")
-  if not ok or not P.IsTestPlayer(owner) then return nil,nil,"UNKNOWN",nil end
-  local idOK,id=P.Call(city,"GetID")
-  if not idOK or type(id)~="number" then return nil,nil,"UNKNOWN",nil end
-  local status,ceiling=governorGate(city)
-  return owner,id,status,ceiling
-end
-
 -- Selected-city role facts only. No history reconstruction, defaults or writes.
 function P.CityRoleFacts(city)
   local facts={status="PARTIAL_ROLE_FACTS",sourceContext="GAMEPLAY_PROBE",
     specializationStatus="UNKNOWN_NO_PERSISTENT_WRITER",potentialStatus="UNKNOWN_NO_PERSISTENT_WRITER",
-    activeStatus="UNKNOWN_SPECIALIZATION_AND_POTENTIAL",capitalStatus="UNKNOWN",centerStatus="UNKNOWN",
-    governorGateStatus="UNKNOWN"}
+    activeStatus="UNKNOWN_SPECIALIZATION_AND_POTENTIAL",capitalStatus="UNKNOWN",centerStatus="UNKNOWN"}
   local ok,owner=P.Call(city,"GetOwner")
   if not ok or not P.IsTestPlayer(owner) then facts.status="REJECTED_PLAYER";return facts end
   local idOK,id=P.Call(city,"GetID")
@@ -380,7 +323,6 @@ function P.CityRoleFacts(city)
       -- A noncapital may be Commerce; unknown specialization must not become NO.
     end
   end
-  facts.governorGateStatus,facts.governorLevelCeiling=governorGate(city)
   return facts
 end
 
@@ -393,27 +335,7 @@ function P.FocusProbe(city,action,stage)
     return value
   end
   local out={"city="..P.Scalar(get(city,"GetID")).." mode="..action}
-  if action=="GOVERNOR" then
-    out[#out+1]="lookup=NATIVE_REQUIREMENTS (no governor Lua getter)"
-    local control=get(city,"GetProperty","SPC_P0_GOV_CONTROL_A007")
-    local present=get(city,"GetProperty","SPC_P0_GOV_PRESENT")
-    local established=get(city,"GetProperty","SPC_P0_GOV_ESTABLISHED")
-    out[#out+1]="control="..P.Scalar(control).." | present="..P.Scalar(present).." established="..P.Scalar(established)
-    local raw={}
-    for n=2,4 do raw[#raw+1]=P.Scalar(get(city,"GetProperty","SPC_P0_GOV_REQ_"..n)) end
-    out[#out+1]="Established title thresholds 2/3/4="..table.concat(raw,"/")
-    if control~=1 then
-      out[#out+1]="NOT_READY: native probe control missing; do not infer no governor"
-    else
-      out[#out+1]="CONTROL_OK: raw conditions still require state-change validation"
-    end
-    out[#out+1]="1=condition active; nil/0=inactive candidate. No exact title count inferred."
-    local role=P.CityRoleFacts(city)
-    out[#out+1]="ROLE cityKey="..P.Scalar(role.cityKey).." | capital="..role.capitalStatus.." | center="..role.centerStatus
-    out[#out+1]="Specialization=UNKNOWN | Potential=UNKNOWN | ACTIVE=UNKNOWN (no persistent writer)"
-    out[#out+1]="Governor ceiling="..P.Scalar(role.governorLevelCeiling).." | "..role.governorGateStatus.." (not ACTIVE)"
-    out[#out+1]="Legacy spec diagnostic="..P.Scalar(role.legacySpecDiagnostic).." (not adopted)"
-  elseif action=="SPECIALISTS" then
+  if action=="SPECIALISTS" then
     local owner=get(city,"GetOwner")
     local cityID=get(city,"GetID")
     local districts=get(Players[owner],"GetDistricts")

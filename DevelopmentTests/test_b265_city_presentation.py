@@ -18,7 +18,7 @@ def presentation(setup=None, load=None):
    return setmetatable(e,{__call=function(_,...)for _,f in ipairs(e.handlers)do f(...)end end})
   end
   Events=setmetatable({},{__index=function(t,k)local e=event();t[k]=e;return e end})
-  LuaEvents.CityPanel_LiveCityDataChanged=event();LuaEvents.SPC_OpenInstitutions=event();LuaEvents.SPC_PresentationConsumerReady=event()
+  LuaEvents.CityPanel_LiveCityDataChanged=event();LuaEvents.SPC_ManagementCapacityChanged=event();LuaEvents.SPC_OpenInstitutions=event();LuaEvents.SPC_PresentationConsumerReady=event()
   displayAccepted=false
   local function control()
    local c={hidden=true}
@@ -89,7 +89,7 @@ class EventPresentation(unittest.TestCase):
  def test_consecutive_promotions_same_turn_without_writes_update_institutions(self):
   presentation().execute("""
    assert(rows.items[4].State.text=='未激活' and #requests==1)
-   nativeActive=4;Events.GovernorPromoted(0);Events.GovernorPromoted(0);Events.GovernorPromoted(0)
+   nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();LuaEvents.SPC_ManagementCapacityChanged();LuaEvents.SPC_ManagementCapacityChanged()
    assert(#requests==1)
    Events.GameCoreEventPublishComplete()
    assert(#requests==2 and rows.items[4].State.text=='当前')
@@ -109,7 +109,7 @@ class EventPresentation(unittest.TestCase):
  def test_idle_boundaries_foreign_events_and_unrelated_city_zero_requests(self):
   presentation().execute("""
    local n=#requests;local sizes=layouts
-   for i=1,1000 do Events.GameCoreEventPublishComplete();Events.GameCoreEventPlaybackComplete();Events.GovernorPromoted(1)end
+   for i=1,1000 do Events.GameCoreEventPublishComplete();Events.GameCoreEventPlaybackComplete();Events.PlayerTurnActivated(1)end
    assert(#requests==n and layouts==sizes)
    ExposedMembers.SPC_P0.LevelBanners.revision=99
    ExposedMembers.SPC_P0.LevelBanners.views['0:99']={active=4}
@@ -118,13 +118,13 @@ class EventPresentation(unittest.TestCase):
  def test_busy_defers_read_until_event_and_coalesces_notifications(self):
   presentation().execute("""
    coreBusy=true;nativeActive=4
-   Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete();Events.GameCoreEventPlaybackComplete()
+   LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete();Events.GameCoreEventPlaybackComplete()
    assert(#requests==1)
    coreBusy=false;Events.GameCoreEventPlaybackComplete();assert(#requests==2 and rows.items[4].State.text=='当前')
   """)
  def test_late_reply_after_city_switch_or_deselection_never_applies(self):
   presentation().execute("""
-   deferred=true;nativeActive=4;Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete();local old=requests[#requests]
+   deferred=true;nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete();local old=requests[#requests]
    city={GetOwner=function()return 0 end,GetID=function()return 7 end,GetX=function()return 3 end,GetY=function()return 4 end}
    Events.CitySelectionChanged();reply(old);Events.GameCoreEventPublishComplete()
    assert(Controls.ActiveShortcut.hidden)
@@ -134,9 +134,9 @@ class EventPresentation(unittest.TestCase):
   """)
  def test_missing_reply_has_no_poll_retry_and_new_semantic_event_recovers(self):
   presentation().execute("""
-   deferred=true;nativeActive=4;Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete()
+   deferred=true;nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
    for i=1,1000 do Events.GameCoreEventPublishComplete()end;assert(#requests==2)
-   deferred=false;Events.GovernorEstablished(0);Events.GameCoreEventPublishComplete()
+   deferred=false;Events.PlayerTurnActivated(0);Events.GameCoreEventPublishComplete()
    assert(#requests==3 and rows.items[4].State.text=='当前')
   """)
  def test_unavailable_backend_waits_without_requests_then_rebinds(self):
@@ -150,7 +150,7 @@ class EventPresentation(unittest.TestCase):
   presentation().execute("""
    local prior=ExposedMembers.SPC_P0;newPresentationBackend({LevelBanners=prior.LevelBanners})
    Events.GameCoreEventPlaybackComplete();assert(#requests==2)
-   deferred=true;Events.GovernorChanged(0);Events.GameCoreEventPublishComplete()
+   deferred=true;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
    local p=requests[#requests];local v={owner=0,cityID=4,token=p.Token,error='UNKNOWN'}
    ExposedMembers.SPC_P0.CityPresentationView=v;publishPresentation(p,v)
    Events.GameCoreEventPlaybackComplete();assert(Controls.ActiveShortcut.hidden and rows.items[4].State.text=='待确认')
@@ -258,7 +258,13 @@ def current_production():
    SPCRestructuringUI={ObserveTraining=function()end};SPCCrewModel={Parse=function()end}
    ContextPtr={IsHidden=function()return true end}
    Events.GameCoreEventPlaybackComplete=event('GameCoreEventPlaybackComplete')
-   Events.GovernorPromoted=event('GovernorPromoted')
+   -- B566: the capacity preview's LuaEvent replaces native governor events. The
+   -- production fixture rebuilds LuaEvents before loading CrewProjectOrder; keep the event.
+   rawset(_G,'LuaEvents',nil);local mt=getmetatable(_G)or {};local prior=mt.__newindex
+   mt.__newindex=function(t,k,v)
+    if k=='LuaEvents' and type(v)=='table' then v.SPC_ManagementCapacityChanged=event('SPC_ManagementCapacityChanged')end
+    if prior then prior(t,k,v)else rawset(t,k,v)end
+   end;setmetatable(_G,mt)
   """);return l
  with patch('test_expedition_training_ui.ui',seed):return production_adapter()
 
@@ -268,9 +274,9 @@ class ProductionWiring(unittest.TestCase):
   current_production().execute("""
    active=3;GetDataHelper();hooks.GameCoreEventPublishComplete()
    assert(#GetDataHelper().UnitItems==0)
-   active=4;hooks.GovernorPromoted(2);hooks.GameCoreEventPublishComplete()
+   active=4;hooks.SPC_ManagementCapacityChanged();hooks.GameCoreEventPublishComplete()
    assert(#GetDataHelper().UnitItems==1)
-   active=3;hooks.GovernorPromoted(2);hooks.GameCoreEventPlaybackComplete()
+   active=3;hooks.SPC_ManagementCapacityChanged();hooks.GameCoreEventPlaybackComplete()
    assert(#GetDataHelper().UnitItems==0)
    queueSelected=true;BuildUnit(city,{Type='UNIT_SPY'})
    assert(nativeSelections==1 and nativeBuilds==0)

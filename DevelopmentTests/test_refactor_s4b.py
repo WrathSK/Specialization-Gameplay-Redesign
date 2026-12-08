@@ -68,7 +68,7 @@ class NetworkProof(unittest.TestCase):
     def test_equal_proof_once_and_failed_capture_never_exposes_fresh_effects(self):
         l=commerce();l.execute("assert(toggle(2,'DISTRICT_CAMPUS',true));local old=ownedGold(cities[2]);capitalFail=true;net.Refresh(0);assert(net.CurrentEffectPartners(0,cities[2]).validity=='UNKNOWN');cities[1].yields.SCIENCE=900;com.SourceChanged(0,1);assert(ownedGold(cities[2])==old);capitalFail=false;send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3);assert(ownedGold(cities[2])==135)")
     def test_partial_facts_role_retained_and_transaction_remains_strict(self):
-        l=culture();l.execute("cities[4].active=nil;net.Refresh(0);local p=net.Input(0);assert(p.factAvailability=='MIXED' and p.effectAvailability=='AVAILABLE');assert(p.provenance[4].status=='RETAINED');assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN');assert(not pcall(net.CurrentCapitalSources,0,cities[1],'CULTURE'));assert(net.CurrentEffectPartners(0,cities[2]).validity=='VERIFIED');cities[4].active=4;fire('GovernorChanged',0);assert(net.Input(0).provenance[4].status=='CONFIRMED')")
+        l=culture();l.execute("cities[4].active=nil;net.Refresh(0);local p=net.Input(0);assert(p.factAvailability=='MIXED' and p.effectAvailability=='AVAILABLE');assert(p.provenance[4].status=='RETAINED');assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN');assert(not pcall(net.CurrentCapitalSources,0,cities[1],'CULTURE'));assert(net.CurrentEffectPartners(0,cities[2]).validity=='VERIFIED');cities[4].active=4;shared.NativeFacts.Capacity(0,{4});fixturePublication();assert(net.Input(0).provenance[4].status=='CONFIRMED')")
     def test_first_unknown_role_freezes_carrier_projection(self):
         l=culture(False)
         l.execute("""

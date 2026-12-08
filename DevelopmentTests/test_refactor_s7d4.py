@@ -139,10 +139,11 @@ class Work(unittest.TestCase):
    assert(targets==n and nativeFinishes==0 and pending().stage=='ACTIVE')
    """)
  def test_global_governor_or_era_display_refresh_does_not_rearm_queue_unknown(self):
+  # B566: the governor event is now the committed capacity signal (T.capacity -> NativeFacts.OnCapacity listeners).
   for kind in ('Dialogue','Engineering'):
    vm=fixture(kind);vm.execute("""
    queueUnknown=true;changed();local n=targets;queueUnknown=false
-   Events.GovernorPromoted.Fire(0);pulse();blockedTargets=n;assert(targets==n and pending().stage=='ACTIVE')
+   T.capacity(0);pulse();blockedTargets=n;assert(targets==n and pending().stage=='ACTIVE')
    """)
    if kind=='Dialogue':vm.execute("GameEra='ERA_MEDIEVAL';Events.PlayerTurnActivated.Fire(0);pulse();assert(targets==blockedTargets)")
  def test_qualification_unknown_needs_related_fact_recovery(self):
@@ -188,9 +189,10 @@ class Scope(unittest.TestCase):
   assert(S.L(c)==1 and S.L(other)==1 and S.finishes(c)==1 and S.finishes(other)==1)
   """)
  def test_confirmed_qualification_loss_withdraws_blocked_attempt_without_queue_recovery(self):
+  # B566: the governor event is now the committed capacity signal (T.capacity -> NativeFacts.OnCapacity listeners).
   for kind in ('Dialogue','Engineering'):
    vm=fixture(kind);vm.execute('queueUnknown=true;changed();local n=targets;blockedTargets=n')
-   vm.execute("T.governor(1);Events.GovernorChanged.Fire(0);pulse();assert(not pending()and targets==blockedTargets and nativeFinishes==0)")
+   vm.execute("T.governor(1);T.capacity(0);pulse();assert(not pending()and targets==blockedTargets and nativeFinishes==0)")
 
 
 class Differential(unittest.TestCase):

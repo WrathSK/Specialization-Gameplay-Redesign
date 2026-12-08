@@ -276,7 +276,8 @@ end
 ContextPtr:SetInitHandler(function()
  stopped=false;ContextPtr:SetHide(false)
  for _,name in ipairs({'CityProductionChanged','CityProductionUpdated','CityProductionCompleted','CityBuildQueueChanged',
-  'DistrictBuildProgressChanged','DistrictRemovedFromMap','PlayerTurnActivated','GovernorEstablished','GovernorPromoted','GovernorAssigned'})do bind(name,mark)end
+  'DistrictBuildProgressChanged','DistrictRemovedFromMap','PlayerTurnActivated'})do bind(name,mark)end
+ local capacity=P.Field(LuaEvents,'SPC_ManagementCapacityChanged');if capacity and capacity.Add then capacity.Add(mark);hooks[#hooks+1]={capacity,mark}end
  -- Building map events begin with coordinates, not an owner ID.
  for _,name in ipairs({'BuildingAddedToMap','BuildingRemovedFromMap','CityTransfered','LocalPlayerTurnBegin'})do bind(name,function()signal()end)end
  for _,name in ipairs({'UnitMoveComplete','UnitRemovedFromMap'})do bind(name,unitChanged)end

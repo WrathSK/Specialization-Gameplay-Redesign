@@ -111,14 +111,14 @@ class UITrace(unittest.TestCase):
                 ctx,view = city_view(mode)
                 view.execute("""
                     assert(#requests==1 and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3')
-                    nativeActive=4;Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete()
+                    nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
                     assert(#requests==2 and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_4')
                     assert(rows.items[4].State.text=='当前')
-                    throwing=true;Events.GovernorChanged(0);Events.GameCoreEventPublishComplete()
+                    throwing=true;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
                     local n=#requests
                     for i=1,100 do Events.GameCoreEventPublishComplete()end
                     assert(n==3 and #requests==n)
-                    throwing=false;Events.GovernorChanged(0);Events.GameCoreEventPublishComplete()
+                    throwing=false;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
                     assert(#requests==4 and rows.items[4].State.text=='当前')
                     stopBridge();assert(actionParent.destroyed==Controls.ActiveShortcut)
                 """)

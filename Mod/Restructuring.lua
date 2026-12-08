@@ -335,11 +335,12 @@ function SPCRestructuring.Start(P,shared)
   births[pid]=nil;completed[pid]=nil -- unmatched event pairs never survive a turn boundary
  end)
  for _,event in ipairs({'UnitMoveComplete','UnitMovementPointsChanged'})do hook(event,function(pid,id)if P.IsTestPlayer(pid)then local ok=pcall(unit,pid,id);if ok then d.Read(pid,id)end end end)end
- for _,event in ipairs({'GovernorAssigned','GovernorEstablished','GovernorChanged','GovernorPromoted','PlayerTurnActivated'})do hook(event,function(pid)
+ local function playerChanged(pid)
   if not P.IsTestPlayer(pid)then return end;mark(pid);d.Flush('PLAYER_EVENT')
   if not d.ready then return end
   for _,u in Players[pid]:GetUnits():Members()do local row=P.Info('Units',u:GetType());if row and row.UnitType==M.UNIT then d.Read(pid,u:GetID())end end
- end)end
+ end
+ hook('PlayerTurnActivated',playerChanged);shared.NativeFacts.OnCapacity(playerChanged)
  hook('LoadScreenClose',function()
   -- An optional refresh signal, not the sole startup gate or a new context.
   -- Session tables belong to Start; duplicate delivery must not erase live work.

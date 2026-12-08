@@ -98,9 +98,9 @@ class Startup(unittest.TestCase):
         startService();ready();local read=shared.EffectiveFacts.Read
         shared.EffectiveFacts.Read=function()error('UNEXPECTED_READ')end
         svc.Refresh(3,source:GetID());Events.PlayerTurnActivated.Fire(3)
-        shared.EffectiveFacts.Read=read;T.governor(3);Events.GovernorChanged.Fire(0)
+        shared.EffectiveFacts.Read=read;T.governor(3);T.capacity(0)
         assert(not source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS and not other.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)
-        T.governor(4);Events.GovernorChanged.Fire(0);ready()
+        T.governor(4);T.capacity(0);ready()
         """)
 
 

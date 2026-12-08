@@ -36,7 +36,7 @@ class CommerceHealth(unittest.TestCase):
         l=fixture();l.execute("local n=commerceWrites;loss(2);local w=com.writes;pulse();assert(ownedGold(cities[2])==15 and com.writes==w+1 and commerceWrites==n);local a,b=created,removed;local r=nativeReads['1:SCIENCE'];for i=1,1000 do pulse()end;assert(created==a and removed==b and nativeReads['1:SCIENCE']==r)")
         measure('S5d4c10_commerce_health',{'repair_writes':1,'permanent_writes':0,'thousand_idle_reads':0})
     def test_access_health_uses_same_current_qualification(self):
-        l=fixture();l.execute("P.RemoveBuilding(cities[2]:GetBuildings(),'BUILDING_SPC_COMMERCIALIZATION_ACCESS');pulse();assert(cities[2].present.BUILDING_SPC_COMMERCIALIZATION_ACCESS);cities[2].active=2;Events.GovernorEstablished.Fire(0,2,0);pulse();assert(not cities[2].present.BUILDING_SPC_COMMERCIALIZATION_ACCESS and ownedGold(cities[2])==0)")
+        l=fixture();l.execute("P.RemoveBuilding(cities[2]:GetBuildings(),'BUILDING_SPC_COMMERCIALIZATION_ACCESS');pulse();assert(cities[2].present.BUILDING_SPC_COMMERCIALIZATION_ACCESS);cities[2].active=2;shared.NativeFacts.Capacity(0,{2});pulse();assert(not cities[2].present.BUILDING_SPC_COMMERCIALIZATION_ACCESS and ownedGold(cities[2])==0)")
     def test_presence_only_pillaged_carrier_not_new_repair_rule(self):
         l=fixture();l.execute("local n=com.writes;cities[2].damage.BUILDING_SPC_COMMERCE_GOLD_0=true;GameEvents.BuildingPillageStateChanged.Fire(0,2,'BUILDING_SPC_COMMERCE_GOLD_0',true);pulse();assert(com.writes==n and cities[2].damage.BUILDING_SPC_COMMERCE_GOLD_0)")
     def test_pending_health_keeps_missing_positive_then_new_proof_restores(self):

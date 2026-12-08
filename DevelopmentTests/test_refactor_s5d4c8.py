@@ -63,9 +63,11 @@ class WonderHealth(unittest.TestCase):
     def test_era_unknown_keeps_projection_then_original_turn_recovers(self):
         l=fixture();l.execute("eraUnknown=true;era='ERA_INDUSTRIAL';emit('PlayerEraChanged',0);assert(has(1,'ERA_MEDIEVAL_10')and w.errors['0:1']);eraUnknown=false;emit('PlayerTurnActivated',0);assert(not has(1,'ERA_MEDIEVAL_10')and has(1,'ERA_MEDIEVAL_20')and not w.errors['0:1'])")
     def test_native_ROLE_known_city_same_turn_changes_no_direct_governor_hooks(self):
-        l=fixture();l.execute("assert(#hooks.GovernorEstablished==1 and #hooks.GovernorChanged==1);resetVisits();facts[1].active=3;emit('GovernorEstablished',0,1,0);assert(has(1,'ERA_ANCIENT_30'));pulse();assert(not has(1,'ERA_ANCIENT_30')and has(2,'ERA_ANCIENT_30')and factReads[1]==1 and not factReads[2]);facts[1].active=4;emit('GovernorEstablished',0,1,0);pulse();assert(has(1,'ERA_ANCIENT_30')and factReads[1]==2)")
+        # B566: no native governor hook remains anywhere; the ROLE cause is the capacity owner's signal.
+        l=fixture();l.execute("for _,n in ipairs({'GovernorAssigned','GovernorEstablished','GovernorChanged','GovernorPromoted'})do assert(#(hooks[n]or {})==0)end;resetVisits();facts[1].active=3;shared.NativeFacts.Capacity(0,{1});assert(has(1,'ERA_ANCIENT_30'));pulse();assert(not has(1,'ERA_ANCIENT_30')and has(2,'ERA_ANCIENT_30')and factReads[1]==1 and not factReads[2]);facts[1].active=4;shared.NativeFacts.Capacity(0,{1});pulse();assert(has(1,'ERA_ANCIENT_30')and factReads[1]==2)")
     def test_cross_owner_ROLE_and_owner_census_prunes_only_absent_city(self):
-        l=fixture();l.execute("facts[1].active=3;emit('GovernorAssigned',64,777,0);pulse();assert(not has(1,'ERA_ANCIENT_30'));cities[2]=nil;emit('CityRemovedFromMap',0,2);pulse();assert(not w.records['0:2']and w.records['0:1'])")
+        # B566: the cross-owner governor event is gone; the owner's capacity signal drives the same ROLE audit.
+        l=fixture();l.execute("facts[1].active=3;shared.NativeFacts.Capacity(0,{1});pulse();assert(not has(1,'ERA_ANCIENT_30'));cities[2]=nil;emit('CityRemovedFromMap',0,2);pulse();assert(not w.records['0:2']and w.records['0:1'])")
     def test_confirmed_exit_exact_carriers_keeps_external(self):
         l=fixture();l.execute("cities[1].built.EXTERNAL=true;cities[1].owner=64;exits.IndustryWonderEffects(cities[1],{origin={owner=0,x=1,y=1}});assert(not w.records['0:1']and cities[1].built.EXTERNAL);for _,r in ipairs(DB.SPC_IndustryWonderEffects)do assert(not cities[1].built[P.Info('Buildings',r.CarrierType).Index])end")
 

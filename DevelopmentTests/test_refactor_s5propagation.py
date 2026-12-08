@@ -28,6 +28,8 @@ def investment():
     namespace['NS']['LuaRuntime']=TrackedLua51;namespace['NS']['ns']['LuaRuntime']=TrackedLua51
     namespace['NS']['ns']['FIX']=separate_legacy_event_namespaces(namespace['NS']['ns']['FIX'])
     with legacy_source_observation():l=namespace['fixture'](3)
+    # B566: the shared prefix still sets the retired P.GovernorGate; same per-city ceiling/unknown as management capacity.
+    l.execute("shared.ManagementCapacity={Effective=function(pid,c)assert(c.gateKnown~=false,'CAPACITY_LEDGER_INVALID');return c.governor or 4 end}")
     l.execute((ROOT/'Mod/SafeCallbacks.lua').read_text());l.execute((ROOT/'Mod/FactChanges.lua').read_text());l.execute((ROOT/'Mod/FactConsumerBindings.lua').read_text())
     l.execute('SPCFactChanges.New(shared);SPCFactConsumerBindings.New(shared);function drain()shared.FactChanges.Flush();shared.FactBindings.Flush()end')
     return l
@@ -109,6 +111,7 @@ class Scopes(unittest.TestCase):
         c.execute("""
         P={IsTestPlayer=function()return true end,Field=function(o,k)return o[k]end};shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){RegisterExit=function()end,RegisterReturn=function()end};effects=0
         shared.DialogueEffects={Audit=function()effects=effects+1 end}
+        shared.NativeFacts={OnCapacity=function()end} -- B566 declared dependency; unused here
         SPCDialogueProjects.Start(P,shared);shared.DialogueProjects.RefreshAccess(0,1);assert(effects==0)
         shared.DialogueProjects.Refresh(0,1);assert(effects==1)
         """)

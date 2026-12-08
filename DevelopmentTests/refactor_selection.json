@@ -2063,7 +2063,6 @@
       "test_refactor_s5d4c6.InsightsHealth.test_new_reference_unknown_never_replays_old_effect",
       "test_refactor_s5d4c6.InsightsHealth.test_max_exact192_and_unreadable_signature_do_not_guess_zero",
       "test_refactor_s5d3.Dialogue.test_governor_independent_read_at_publish_without_ui_or_legacy_relay",
-      "test_refactor_s5d3.Dialogue.test_local_governor_in_foreign_receiving_city_still_refreshes_old_owner",
       "test_refactor_s5d3.Dialogue.test_real_transport_ack_empty_and_recovery_do_not_need_retired_effect_forward",
       "test_refactor_s5d3.Dialogue.test_real_fact_unknown_to_known_recovery_does_not_reconstruct_history",
       "test_refactor_s5d3.Dialogue.test_external_owned_removal_recovers_but_ordinary_building_does_no_effect_read",
@@ -2187,7 +2186,6 @@
       "test_refactor_s5d4c6.InsightsHealth.test_new_reference_unknown_never_replays_old_effect",
       "test_refactor_s5d4c6.InsightsHealth.test_max_exact192_and_unreadable_signature_do_not_guess_zero",
       "test_refactor_s5d3.Dialogue.test_governor_independent_read_at_publish_without_ui_or_legacy_relay",
-      "test_refactor_s5d3.Dialogue.test_local_governor_in_foreign_receiving_city_still_refreshes_old_owner",
       "test_refactor_s5d3.Dialogue.test_real_transport_ack_empty_and_recovery_do_not_need_retired_effect_forward",
       "test_refactor_s5d3.Dialogue.test_real_fact_unknown_to_known_recovery_does_not_reconstruct_history",
       "test_refactor_s5d3.Dialogue.test_external_owned_removal_recovers_but_ordinary_building_does_no_effect_read",
@@ -2307,7 +2305,6 @@
       "test_refactor_s5d4c6.InsightsHealth.test_new_reference_unknown_never_replays_old_effect",
       "test_refactor_s5d4c6.InsightsHealth.test_max_exact192_and_unreadable_signature_do_not_guess_zero",
       "test_refactor_s5d3.Dialogue.test_governor_independent_read_at_publish_without_ui_or_legacy_relay",
-      "test_refactor_s5d3.Dialogue.test_local_governor_in_foreign_receiving_city_still_refreshes_old_owner",
       "test_refactor_s5d3.Dialogue.test_real_transport_ack_empty_and_recovery_do_not_need_retired_effect_forward",
       "test_refactor_s5d3.Dialogue.test_real_fact_unknown_to_known_recovery_does_not_reconstruct_history",
       "test_refactor_s5d3.Dialogue.test_external_owned_removal_recovers_but_ordinary_building_does_no_effect_read",
@@ -3246,7 +3243,9 @@
     "Mod/CrewProjects.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
     "Mod/LegacyCleanup.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
     "Mod/LegacyCleanup.lua|SCOPED_WRAPPER_PLAYER_LOOP": 1,
-    "Mod/ResearchManuscriptProjects.lua|PROPERTY_PRODUCER_OWNERSHIP": 1
+    "Mod/ResearchManuscriptProjects.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
+    "Mod/ManagementCapacity.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
+    "Mod/OwnershipDiagnostics.lua|MEASURED_MISSING_EVENT": 1
   },
   "static_review_boundary": "S2 reviewed current runtime debt; counts are heuristic alarms, not compliance. New/widened alarms block pending human review; later removal of old debt is allowed.",
   "resolved_counterexamples": {
@@ -3315,6 +3314,22 @@
       "after": 1,
       "reason": "Owner-approved D0068 Insight Breakthrough batch 1 (2026-12-01): the 研究手稿 owner keeps the player-owned manuscript ledger in exactly SPC_RESEARCH_MANUSCRIPTS_V1_<playerID> ({version,earned,spent}). Writes only on a Great Scientist activation (+1 earned) and on a confirmed project completion (+1 spent), each with stale-value check and readback. City Prepared state stays in the Store subrecord. No other key, listener, retry or automatic repair.",
       "evidence": "DevelopmentTests/test_research_manuscript.py actual Store and timed-project fixtures (earn, reserve, spend, FIFO order, loss, cold load)."
+    },
+    {
+      "stage": "B566",
+      "key": "Mod/ManagementCapacity.lua|PROPERTY_PRODUCER_OWNERSHIP",
+      "before": 0,
+      "after": 1,
+      "reason": "Owner-approved capacity cutover (D0067 + D0073, plan S1209): the management capacity owner keeps the player ledger in exactly SPC_P0_MANAGEMENT_CAPACITY_<playerID> ({schema,turn,cities[cityID]={allocated,effective,residual}}). Writes only on a confirmed CAPACITY_SET request (whole draft, pool and per-city checks) and once per player turn in the Store turn tick, each with readback. Cities that left the player are dropped by city ID; no other key, listener or repair.",
+      "evidence": "DevelopmentTests/test_management_capacity.py actual module with the Design turn tables, pool/ownership rejections, loss and recapture, catch-up and notifications."
+    },
+    {
+      "stage": "B566",
+      "key": "Mod/OwnershipDiagnostics.lua|MEASURED_MISSING_EVENT",
+      "before": 0,
+      "after": 1,
+      "reason": "Registered at the first full regression after the B558-B564 probe batches (targeted tests only). The isolated ownership probe observes CityConquered/CityBuilt read-only and feeds no business module; deleting the file and its pcall startup line leaves production unchanged.",
+      "evidence": "DevelopmentTests/test_city_ownership_cases.py probe cases; native sessions listed in Native_Engine_Observations city ownership section."
     }
   ],
   "supported_state_changes": {

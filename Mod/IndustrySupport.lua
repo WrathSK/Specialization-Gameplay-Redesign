@@ -136,8 +136,7 @@ function SPCIndustrySupport.Start(P,shared)
  function data.BindPermanentWrites()
   if shared.FactChanges then shared.FactChanges.RegisterConsumer('IndustrySupport',function(e)
    local causes=e.causes or {}
-   if causes.NATIVE_GOVERNOR_ASSIGNED or causes.NATIVE_GOVERNOR_ESTABLISHED
-    or causes.NATIVE_GOVERNOR_CHANGED or causes.NATIVE_GOVERNOR_PROMOTED then
+   if causes.CAPACITY_CHANGED then
     data.sampleRevision=(data.sampleRevision or 0)+1;defer({player=e.player,city=e.city});return
    end
    if type(e.city)~='number'then return end

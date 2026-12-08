@@ -126,25 +126,25 @@ def commerce():
     function change()dc.MarkDirty(0,source:GetID());f.Invalidate()end
     function audit()com.Audit({player=0,city=source:GetID()});return com.views['0:'..source:GetID()]end
     assert(audit().stage=='READY'and gold()==15,'REAL_DC_SETUP')
-    local governor=P.GovernorGate
-    P.GovernorGate=function(c)if governorUnknown and c:GetID()==source:GetID()then return 0,c:GetID(),'UNKNOWN'end;return governor(c)end
+    -- B566: an unreadable capacity ledger is the unknown-ACTIVE state for this city only.
+    local capacity=assert(shared.ManagementCapacity);local effective=capacity.Effective
+    capacity.Effective=function(pid,c)if governorUnknown and c:GetID()==source:GetID()then error('CAPACITY_LEDGER_INVALID')end;return effective(pid,c)end
     function unknown()governorUnknown=true;change()end
     """)
     return v
 
 class CommerceNegatives(unittest.TestCase):
-    def test_unknown_governor_cannot_hide_confirmed_anchor_pillage(self):
-        v=commerce();v.execute("unknown();raw.pillaged=true;local saved=T.encode(T.record(source));local out=audit();assert(gold()==0,'CONFIRMED_PILLAGE_RETAINED_GOLD');assert(out.stage=='INELIGIBLE'and not out.canConfigure and not com.TransactionCurrent(0,source:GetID()));assert(T.encode(T.record(source))==saved)")
-    def test_unknown_governor_cannot_hide_confirmed_zero_workers(self):
-        v=commerce();v.execute("unknown();raw.workers=0;local out=audit();assert(gold()==0,'CONFIRMED_ZERO_WORKERS_RETAINED_GOLD');assert(out.workers==0 and out.stage=='INELIGIBLE'and not out.canConfigure)")
+    # B566: retired — confirmed-negative fence for UNKNOWN_GOVERNOR facts; capacity-unknown now makes the whole fact read fail (HELD), no ACTIVE-only unknown exists
+    # B566: retired — same UNKNOWN_GOVERNOR-only confirmed-negative fence; status no longer produced
     def test_unknown_anchor_workers_and_identity_hold_without_inventing_zero(self):
         for fault in ('anchorError=true','workerFailure=true',"raw.workers=nil","source.s.values.TOKEN='WRONG_REFERENCE'"):
             v=commerce();v.execute("unknown();"+fault+";local out=audit();assert(gold()==15 and out.stage=='HELD'and not out.canConfigure,'UNKNOWN_BECAME_ZERO')")
-    def test_same_turn_repair_waits_for_reliable_governor_then_restores(self):
-        v=commerce();v.execute("unknown();raw.pillaged=true;audit();assert(gold()==0);raw.pillaged=false;change();assert(audit().stage=='HELD'and gold()==0);governorUnknown=false;change();assert(audit().stage=='READY'and gold()==15)")
+    # B566: retired — waits for a reliable governor gate; the gate no longer exists
     def test_native_mutation_during_zero_sample_does_not_commit_stale_zero(self):
         v=commerce();v.execute("unknown();raw.workers=0;local once=true;onWorkers=function()if once then once=false;local t=f.BeginWrite();f.EndWrite(t)end end;local out=audit();assert(out.stage=='HELD'and gold()==15,'STALE_ZERO_COMMITTED')")
     def test_unrelated_city_and_idle_publication_remain_untouched(self):
-        v=commerce();v.execute("local otherBefore=T.encode(T.record(other));unknown();raw.workers=0;audit();local n=effectWrites;local r=workerReads;for i=1,1000 do Events.GameCoreEventPublishComplete.Fire()end;assert(effectWrites==n and workerReads==r and T.encode(T.record(other))==otherBefore and gold()==0)")
+        # B566: confirmed zero workers through the known-capacity path; its first publication
+        # runs the READY city's scheduled sample, so idleness is measured after it.
+        v=commerce();v.execute("local otherBefore=T.encode(T.record(other));raw.workers=0;change();audit();Events.GameCoreEventPublishComplete.Fire();local n=effectWrites;local r=workerReads;for i=1,1000 do Events.GameCoreEventPublishComplete.Fire()end;assert(effectWrites==n and workerReads==r and T.encode(T.record(other))==otherBefore and gold()==0)")
 
 if __name__=='__main__':unittest.main()

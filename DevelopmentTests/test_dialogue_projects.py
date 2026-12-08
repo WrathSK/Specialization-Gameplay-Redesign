@@ -125,17 +125,17 @@ endturn();assert(finishes==0);begin(c);endturn();assert(finishes==1 and ledger(c
 
     def test_known_active_loss_cancels_even_return_in_same_turn(self):
         l=game();l.execute(r'''
-begin(c);T.governor(1);Events.GovernorAssigned.Fire(0);T.governor(4);Events.GovernorAssigned.Fire(0);dp.Flush()
+begin(c);T.governor(1);T.capacity(0);T.governor(4);T.capacity(0);dp.Flush()
 assert(not ledger(c).pending and ledger(c).total==0);endturn();assert(finishes==0)
 begin(c);endturn();assert(ledger(c).total==5)
 ''')
 
     def test_unknown_does_not_delete_or_complete(self):
         l=game();l.execute(r'''
-begin(c);local old=P.GovernorGate;P.GovernorGate=function()return 0,c:GetID(),'UNKNOWN',nil end
-Events.GovernorAssigned.Fire(0);dp.Flush();assert(ledger(c).pending and view(c).stage=='HELD')
+begin(c);T.governor(nil) -- B566: unreadable capacity ledger
+T.capacity(0);dp.Flush();assert(ledger(c).pending and view(c).stage=='HELD')
 endturn();assert(finishes==0 and ledger(c).pending)
-P.GovernorGate=old;dp.Refresh(0,c:GetID());T.turn(0)
+T.governor(4);dp.Refresh(0,c:GetID());T.turn(0)
 assert(not ledger(c).pending and ledger(c).total==0) -- no guessed end-turn proof
 ''')
 
@@ -235,9 +235,9 @@ T.turn(1);assert(T.writes()==writes and samples==count)
 
     def test_completed_history_unaffected_by_active_loss(self):
         l=game();l.execute(r'''
-begin(c);endturn();local saved=T.encode(ledger(c));T.governor(1);Events.GovernorAssigned.Fire(0);dp.Flush()
+begin(c);endturn();local saved=T.encode(ledger(c));T.governor(1);T.capacity(0);dp.Flush()
 assert(T.encode(ledger(c))==saved and not c.b.present[998])
-T.governor(4);Events.GovernorAssigned.Fire(0);dp.Flush();assert(T.encode(ledger(c))==saved)
+T.governor(4);T.capacity(0);dp.Flush();assert(T.encode(ledger(c))==saved)
 ''')
 
     def test_model_identity_exit_no_extra_cap_or_owner_partition(self):

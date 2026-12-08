@@ -11,8 +11,8 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1211",
-    "runtime": "B565.592 / modinfo592",
+    "status": "S1212",
+    "runtime": "B566.593 / modinfo593",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
@@ -60,7 +60,7 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B565.592 / modinfo592 adds the isolated governor-point probe (Gameplay and capacity UI contexts read GetGovernorPoints/GetGovernorPointsSpent and record GovernorPointsChanged/Appointed/Promoted, load and turn points) ahead of replacing the governor gate with management capacity (plan approved S1209). Diagnostics only. Installed as temporary package (receipt B565.592-f591428-playtest.json).",
+      "source": "B566.593 / modinfo593 replaces the governor gate with management capacity (D0067+D0073): ManagementCapacity.lua owns the per-player ledger (pool = GetGovernorPoints, 0-4 per city, one point arrives per turn, withdrawal residual decays 1/turn, whole-draft confirm, lost city dropped, recapture from 0); ACTIVE = min(Potential, arrived capacity); capacity changes emit ACTIVE via NativeFacts.Capacity/OnCapacity and LuaEvents.SPC_ManagementCapacityChanged; real capacity window with draft/confirm. GovernorGate, GovernorProbe.sql, the B565 probe and the P0 governor button removed. New game required. Not installed (B565.592 temporary package).",
       "installed": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },

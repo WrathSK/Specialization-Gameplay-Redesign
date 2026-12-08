@@ -341,6 +341,9 @@ class LegacyPanelCleanup(unittest.TestCase):
         for control in RETIRED_CONTROLS | set(DIAGNOSTIC_CONTROLS):
             self.assertTrue(before.pop(control)[0], control)
             self.assertNotIn(control, after)
+        # B566 later removed the then-visible governor diagnostic with its whole subject.
+        self.assertFalse(before.pop('GovernorButton')[0])
+        self.assertNotIn('GovernorButton', after)
         self.assertEqual(before, after)
         retired = set(DIAGNOSTIC_CONTROLS.values())
         self.assertEqual(sorted(r['Action'] for r in old_requests if r['Action'] in retired), sorted(retired))

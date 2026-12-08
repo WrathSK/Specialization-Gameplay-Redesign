@@ -128,6 +128,8 @@ Events=setmetatable({}, {__index=function(t,k)
  rawset(t,k,e);return e
 end})
 function fire(name,...)for _,f in ipairs(Events[name].list)do f(...)end end
+-- B566: the capacity preview's change signal; fire('SPC_ManagementCapacityChanged') delivers it.
+LuaEvents={SPC_ManagementCapacityChanged=Events.SPC_ManagementCapacityChanged}
 exits={};returns={};permanentStore={investment=250,insights={R=1},binding='immutable'}
 shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){
  RegisterExit=function(name,fn)assert(not exits[name]);exits[name]=fn end,
@@ -520,11 +522,11 @@ class ProducerTests(unittest.TestCase):
         fire('DistrictAddedToMap',0,777,7,a.x,a.y,'DISTRICT_THEATER',100);fire('SystemUpdateUI')
         assert(ui.slotReads==reads+1 and a.slotCalls==1 and b.slotCalls==0 and c.slotCalls==0)
         local sends=ui.sends;reads=ui.slotReads;a.active=3
-        -- Assignment/establishment: cityOwner, cityID, governorOwner, governorID.
-        fire('GovernorAssigned',0,7,0,555);fire('SystemUpdateUI')
+        -- B566: committed management capacity changes replace governor events (no payload).
+        fire('SPC_ManagementCapacityChanged');fire('SystemUpdateUI')
         assert(ui.sends==sends+1 and ui.slotReads==reads and lastPacket.Valid==1)
         sends=ui.sends;a.active=4
-        fire('GovernorEstablished',0,7,0,555);fire('SystemUpdateUI')
+        fire('SPC_ManagementCapacityChanged');fire('SystemUpdateUI')
         assert(ui.sends==sends+1 and ui.slotReads==reads)
         """)
 

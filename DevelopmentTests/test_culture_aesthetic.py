@@ -327,7 +327,8 @@ class AestheticTests(unittest.TestCase):
     assert(writes==w)
    """)
    return l.eval('report')
-  self.assertEqual(run(old,True),run(fragment,False))
+  # B566 changed only this player-facing hint wording; the payload is otherwise byte-identical.
+  self.assertEqual(run(old,True).replace('切换总督核对旅游差值','调整专业管理容量核对旅游差值',1),run(fragment,False))
  def test_exact_worker_percent_package_retirement_and_rollback(self):
   from retired_crew_sources import package
   from test_o7_crew_retirement import verify_package_round_trip, verify_stable_round_trip

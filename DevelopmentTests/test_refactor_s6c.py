@@ -59,8 +59,10 @@ class AnchorPolicy(unittest.TestCase):
         for change in ('raw.owner=1','raw.city=999','raw.type="DISTRICT_THEATER"'):
             l=anchor();l.execute(change+";stateError=true;geometryError=true;assert(readAnchor()==nil and nativeReads==0 and geometryReads==0)")
     def test_incomplete_or_pillaged_wins_before_active_unknown(self):
+        # B566: ACTIVE is no longer separately UNKNOWN; an unreadable capacity ledger (T.governor(nil)) fails the
+        # whole facts read, so the anchor raises instead of guessing, still without a geometry read.
         for change in ('raw.complete=false','raw.pillaged=true'):
-            l=anchor();l.execute("T.invest(c,8301);P.GovernorGate=function()return 0,c:GetID(),'UNKNOWN' end;"+change+";assert(readAnchor()==nil and geometryReads==0)")
+            l=anchor();l.execute("T.invest(c,8301);"+change+";assert(readAnchor()==nil and geometryReads==0);T.governor(nil);assert(not pcall(readAnchor) and geometryReads==0)")
     def test_missing_state_unknown_and_related_recovery(self):
         l=anchor();l.execute("f.WithPhase('STATE',function()raw.pillaged=nil;assert(not pcall(readAnchor));raw.pillaged=false;assert(readAnchor()=='RESEARCH');missing=true;shared.FactChanges.InvalidateCommitted(0,c:GetID(),{'D'});assert(readAnchor()==nil);missing=false;shared.FactChanges.InvalidateCommitted(0,c:GetID(),{'D'});assert(readAnchor()=='RESEARCH')end)")
     def test_geometry_unknown_does_not_poison_state_and_exception_releases(self):

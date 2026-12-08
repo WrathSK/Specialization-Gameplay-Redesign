@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "d36be54e1a3c94b517b0b23189c3d69d579b41b56a05eaeeeed0b885b46ab992",
+      "sha256": "1d34599786e9ff575ae6b285f8021244d860f62b7bea3aa1c3db47eacb87f50f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B564 ownership diagnostics retirement or build identity; S1206."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -119,14 +119,14 @@
       "provenance": "S0876/B404.431 PU05a:separate per-project consumed ordinal/source-order pending grant;one optional explicit queue reader.101local methods pass with documented Lua51 fixture adapter;new campaign for version2 receipt,PU05b native gap OPEN. Probe/modinfo labels only;no deployment/native PASS."
     },
     "Mod/CrewProjects.lua": {
-      "sha256": "a16c54424188d8f7c729fafd494a94e95bbbff668e71077fba15881e829a5001",
+      "sha256": "7a9be4d5e72668333d2d87410b0704693fca2d2c67c2d0d6904c20a1b25d3961",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "b239a5c3afea4e43cd27b623595805c49a92549dc04b4be5728f9cddd7cc5778",
+      "sha256": "ca47fe950c789bfda85ba8ed93ae1020d6571abe029a52381c89b8e210a923dd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1132 B532. Check existing district flags against the first reliable collection before writing."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "668119ca656a3fe0041e9cef0c23adb1aa881d0c2b070d51192552bdc0211340",
@@ -281,11 +281,6 @@
       "sha256": "2e4c7595f31c041da028607550671a44fe5188f2876f9919f5081032996f6ce2",
       "review_source": "Specialization/Status/Validation/Results/Specialization_B205_Expedition_Reload_Diagnostics_Local.md",
       "provenance": "B209 user-approved: marker NumSupported 1 restored; same-turn immediate native completion accepted as queue evidence; 111 targeted PASS, Expedition-suite failure set identical to HEAD."
-    },
-    "Mod/Data/GovernorProbe.sql": {
-      "sha256": "147edbe54f4c357d498f578ee3cf1de530581253310686134a0d46e2bf6badfd",
-      "review_source": "Specialization/Architecture/v2/D0032_Runtime_Archaeology.md",
-      "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Data/GreatWorkAdjacency.sql": {
       "sha256": "e14afd55f26d2e0727cb481d8fae9e875b8bc7f89173621c7e1657571c3b516d",
@@ -472,9 +467,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "95fb3ebcf177d9e5c6312970563cc4d9bccf140a6ed7b84b0c83d40bf4db5441",
+      "sha256": "d8c88c6dbd0e70c5acc3ffd1822fc1feb6e453db77f33143d4c85bd032c3188f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B553 report city names localized or build identity; S1173."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
@@ -482,9 +477,9 @@
       "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
     },
     "Mod/EffectiveFacts.lua": {
-      "sha256": "53e5c1f200bd90d4fecaea67cdc959aa514dfb4014466c0493dd51a9babe1165",
+      "sha256": "39b490ee21af2ab6360d16a5dfad03c8b836546c02f71f41c4d0afd5fa0a4035",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/EngineeringStudyModel.lua": {
       "sha256": "1b0007f81580827c627193fb859de97c47187698a9b1bbc86e09920df4daf060",
@@ -492,9 +487,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/EngineeringStudyProjects.lua": {
-      "sha256": "672fd086a94c3fe5db8ae2ad58e85a52f97676aeddde4d54bc640a6c05087c52",
+      "sha256": "011bd102060b38cb3ded7cfd633bb1223361acae9e302afe16b04991e40216bb",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B399.426 scoped confirmed-cancellation recovery and optional removable boundary observer;178selected local methods with named inherited failures separate;native pending. No new save/formula/unit behavior.",
+      "provenance": "B566 management capacity cutover or build identity; S1212.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/ExpeditionGateRead.lua": {
@@ -531,9 +526,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "a32434bc516237f5eccd8bc7a00c0ccddeadfc9e2a21f7167f9df3b704607594",
+      "sha256": "485824b792200fdd63ae081f8b39de4972644fa2d25f6e326f3c7b9d533f9dac",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe or build identity; S1209."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +536,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "50962d999dd2c31ca883484987c783698b2848d5a0b08658b0f1cbfc41453ec2",
+      "sha256": "12c36c4c38cb38c78cdad31f779e2abe17b015b8832bc3ceb2ae70e6be509808",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe or build identity; S1209."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -562,9 +557,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
-      "sha256": "3a2e017a0ede1ef7d5f71615430d9b8b12be0d2863c6a92cd5a2436ce885f02c",
+      "sha256": "97fe829062037dff17745170b975ef6868e0dd4a266b4e6afe5b7bb56b872169",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0923 B429.456 verifies ordered receipts for Research Cross and Industry Support, with their existing independent sample recovery."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/IndustryWonderEffects.lua": {
       "sha256": "66183adb6ff8d5c19a53e4ef9c0afaebaae65a08779d8dae6aa606d3dac3bd01",
@@ -583,15 +578,15 @@
       "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
     },
     "Mod/InvestmentAction.lua": {
-      "sha256": "97ff9019d597e650769ef5240ba67b117f8ba80554f8e748c7c590d8f7952b81",
+      "sha256": "da1d254912d2856924acaa1153a0498b9a4b0bcb083555b6d0222b3184e066a9",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163.",
+      "provenance": "B566 management capacity cutover or build identity; S1212.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B313_Refactor_S6i.md"
     },
     "Mod/LevelBannerState.lua": {
-      "sha256": "4929677c51ba8b923fd3ca86535e722ff252fe82081b52d3f0058aee01fda33a",
+      "sha256": "0227614fd8846bb4010be160b88674f97f77a6b3a272b30106966829148b40d6",
       "review_source": "Specialization/Status/Validation/Results/Specialization_B278_Refactor_S5a2a.md",
-      "provenance": "B278 S5a2a committed Store notification migration, eight declared subscriptions and scalar transaction freshness before fallible observers; local/static only. Other manual lists remain S5a2b; no deployment/native PASS."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Lv2GPP.lua": {
       "sha256": "b6d63e4a323e55294db589fcb49d4e3da685f847b866673bbe4c69f4e34bd2ac",
@@ -614,9 +609,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/NetworkInput.lua": {
-      "sha256": "56e0a7622bdf189382e6eeb42a62391a1f6d5791fec71f45a11b67a722869677",
+      "sha256": "db849099fddae7c309051c260560872e40c4ed329a29b5c19b2617b8bcb23a4f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/NetworkSender.lua": {
       "sha256": "7c8cd5237215aeb09345e9ac15b7356b83b3389d68f9957df36d8ead1a201675",
@@ -627,11 +622,6 @@
       "sha256": "c7ee8fd0a9cb6da6dbef2a9210a90ced851b75bec8c45df05a4a4c1e145e776c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "S1133 B533. Admit three approved HD Harbor definitions as ordinary and depth eligible."
-    },
-    "Mod/GovernorPointsDiagnostics.lua": {
-      "sha256": "ad42890543492d94f3805cb11f4ed9dd98f4b8aff2d5af9f3b194d29880f4a57",
-      "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe; S1209."
     },
     "Mod/OwnershipDiagnostics.lua": {
       "sha256": "316b67e6e7f966853ba080f5c7647442a8c913dd3599a0f401269a21dbc687f9",
@@ -644,9 +634,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "d7ec5ee82553d19a2054cee8b0cc1ede23a10f5fce2b71f59736492c18e1f2d1",
+      "sha256": "0563a66a0b02a8b85f8b96b0432fb79c655bc5d1bb2e5f0cd059d98018d0b27c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe or build identity; S1209."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -716,9 +706,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "dd3ffb90bb31a32c1c798f6338c2e2fa156912c01414517d2d87551f43b28ae6",
+      "sha256": "59b652e18587340264d6032b0e7aceffabc7bfca68e14f6c894d8f2d3691e888",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -737,9 +727,9 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Restructuring.lua": {
-      "sha256": "3201f1701eb469e36cbcce2e11409610cb6fe7f518543cd1bea4b35edd8df371",
+      "sha256": "afcb624f8a2878a4ef6a36455c9bca8d86dbc103e0e9ab2996dd507295bc8ead",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/RestructuringModel.lua": {
       "sha256": "5d0893c5a2e8c717a8e8677428c7c82a1c1166f061facf51a16e9162e32b22b3",
@@ -783,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e2a3444d8d0f549cd78c863de8ad65badd92a2330f55b58e501b9d43cd161419",
+      "sha256": "d4ee7d8ac538fce7290f8ba83208d6329723e01513791a0ec76a424b570f1505",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe or build identity; S1209."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -854,9 +844,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "b11cf92567ca216d43b08c87ed0dbd57fba53c58926013584336cf5fe8d8f73a",
+      "sha256": "d12d4ea78d2fc730a29f147e3a6571b91dfd624ec50bebd72dd73fb970a6e3e7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1057,9 +1047,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/CityPotential.lua": {
-      "sha256": "864961e6934477e64a7a40ed76af469b9d2440ae012b16990d8f6a4283cbc1ea",
+      "sha256": "852ab739e63f596f3fa8cfe1e3ba0a6532c337f98c8bc27e9dc0278cfda53f4f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/CityPotential.xml": {
       "sha256": "ee21aabc5a688151475978bc1fbd261edfeb64368c8f73e7f91789ed35e24043",
@@ -1096,9 +1086,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B352_Refactor_S9a2.md"
     },
     "Mod/UI/CrewProjectOrder.lua": {
-      "sha256": "ffd5fbfb5d28970bcd1b1cad4182eb65584c90e8fd2b254b16054d9dc4915dbe",
+      "sha256": "b982a04063b27801e21b0534448ad652736cddf89ce3b6f6cc49cb3521f026bc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B554 Insight Breakthrough batch 1 (manuscripts and preparation) or build identity; S1177."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/CrewProjectUI.lua": {
       "sha256": "cd9e915db1b6b33ce67d2ac3fa4d74d836c82db32823d700c50e158315293e1b",
@@ -1134,9 +1124,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "e2db8372d64407f83600b362c05e1f9d47df4a8ee3c55fc8c3569e48bd5f7a34",
+      "sha256": "e8ac128e0ac00aeb306923b5aa048779a7bde07e4477ab7a68893c5994ecc64c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1272,14 +1262,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "92fe695a23530008e976200f221299250eb349cb0c4ad6ffa4485fb6c606ca75",
+      "sha256": "b0e5dbc5454a6204cc730778871a70cfd8ee3122fe329718ca379b8e572a0518",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "24d2e8de56311efe97a1f4651f83e875fb92615280219aa2ffbcc11c33f344ad",
+      "sha256": "ee8efd086ff758903c128ce0267784543ba728288ca36c164d292f6aeddd9389",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",
@@ -1333,9 +1323,9 @@
       "provenance": "B273 S3 approved ordered startup/callback/adapter failure containment and readiness latch; current commit/schema/formulas retained. Scope-specific local/static evidence; no native acceptance/deployment."
     },
     "Mod/UI/UnitPanelActions.lua": {
-      "sha256": "78a3b4eb07b5c044ce4e6853c6d84e591958780bd562401fcb05a55df79ac075",
+      "sha256": "8095f76d04e060959b5685029611a017f30a0de222c228dce5714e9c6eb1973b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1057/B496.523 unit action tooltip locale keys and test-verified unchanged display values and work."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/UnitPanelActions.xml": {
       "sha256": "3a2731ea36f269dc5e834061c5b27c6e27822ccab18a04e6fe946c486eb6adf6",
@@ -1412,9 +1402,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/NativeFacts.lua": {
-      "sha256": "141fc7440db95bc7aff69e5048c736f5c53db499fe92d7eb1b19018731a03008",
+      "sha256": "315a51adc9d1744c61d5e1bd44106d86aeedd5dd4eae86d23f891708d9d6117d",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B396.423 removable four-profession GPP observation transport and budget repair;business differential/local/static evidence only,native semantics pending.",
+      "provenance": "B566 management capacity cutover or build identity; S1212.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/ReverseDependencies.lua": {
@@ -1647,19 +1637,19 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/UI/ManagementCapacityPreview.xml": {
-      "sha256": "7da50d9db1bdcaa0d4dc533c1b7dbbfb9238a12e59d61dfe1a4290663484c147",
+      "sha256": "5a8fc1df46a7586045b9250ceec49feed408a7c8868cb2f19da9e24c507f1bc2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B545 capacity title badges and centring or build identity; S1155."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "8c4d6c9988ca271ff1d64dbc04dd9af6a72b52b2601229fd910c5e8c2d28751b",
+      "sha256": "7f6fdf8380681661dc6555c245b78826a5ceb0666cdc5f9797c91476b7478273",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B565 governor-point probe or build identity; S1209."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
-      "sha256": "2f9db00c1d83b2360126878f3daa1ab66ee938b09390e418c4855ad3f51f5d14",
+      "sha256": "f23f832220da51e897cd6210461b31532931e6059dd3180c8df14f44e280c671",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B544 capacity states, title sizing and 24px institution atlas or build identity; S1153."
+      "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Textures/SPC_Institutions_24.dds": {
       "sha256": "8cba53829ee7265d85fd9da83ed65b0df1af5aaba4af77d908235c8a040d4a93",
@@ -1680,6 +1670,11 @@
       "sha256": "a0d83ea67a88fdad8e4c1a44479ee4b2087e89ae7733f2720dd6e819d24d2066",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
+    },
+    "Mod/ManagementCapacity.lua": {
+      "sha256": "b5bc3858559e9b9b3a350d92cd82da27160556c79fc0a8ecb0fc00711a1dfd05",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B566 management capacity ledger (D0067+D0073); S1212."
     }
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",

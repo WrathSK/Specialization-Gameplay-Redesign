@@ -354,11 +354,11 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   if P.IsTestPlayer(pid)then d.beginClosedTurns[pid]=nil;d.beginOpenTurns[pid]=Game.GetCurrentGameTurn()end
   d.Flush();advance(pid,false)
  end)
- for _,n in ipairs({'GovernorAssigned','GovernorEstablished','GovernorPromoted','GovernorChanged'})do hook(n,function(pid)
+ shared.NativeFacts.OnCapacity(function(pid)
   for p in pairs(Players)do if P.IsTestPlayer(p) and (type(pid)~='number' or pid<0 or p==pid)then
    for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end;markPlayer(p,true)
   end end
- end)end
+ end)
  hook('CityInitialized',wake);hook('CityRemovedFromMap',function(pid,id)wake(pid,id);markPlayer(pid)end)
  hook('LoadScreenClose',function()initialize();for pid in pairs(Players)do markPlayer(pid)end;d.Flush();for pid in pairs(Players)do advance(pid,false)end end)
  store.RegisterExit('ResearchManuscript',function(c,loss)

@@ -88,7 +88,7 @@ class Study(unittest.TestCase):
  def test_same_publish_away_and_back_cancels(self):
   self.check("local c=S.make();S.begin(c);local q=c:GetBuildQueue();q.target='BUILDING_A';Events.CityProductionChanged.Fire(0,c:GetID());q.target='PROJECT_SPC_ENGINEERING_STUDY';Events.CityProductionChanged.Fire(0,c:GetID());Events.GameCoreEventPublishComplete.Fire();assert(not S.state(c).value.pending);S.endturn();assert(S.L(c)==0)")
  def test_active_loss_return_does_not_resume_old_round(self):
-  self.check("local c=S.make();S.begin(c);S.endturn();S.begin(c);T.governor(3);Events.GovernorChanged.Fire(0);T.governor(4);Events.GovernorChanged.Fire(0);Events.GameCoreEventPublishComplete.Fire();S.endturn();assert(S.L(c)==1 and not S.state(c).value.pending);S.begin(c);S.endturn();assert(S.L(c)==2)")
+  self.check("local c=S.make();S.begin(c);S.endturn();S.begin(c);T.governor(3);T.capacity(0);T.governor(4);T.capacity(0);Events.GameCoreEventPublishComplete.Fire();S.endturn();assert(S.L(c)==1 and not S.state(c).value.pending);S.begin(c);S.endturn();assert(S.L(c)==2)")
  def test_identity_exit_cancels_without_erasing_history(self):
   self.check("local c=S.make();S.begin(c);S.endturn();S.begin(c);S.exit=true;study.Refresh(0,c:GetID());assert(S.L(c)==1 and not S.state(c).value.pending)")
  def test_pending_investment_does_not_finish(self):

@@ -60,7 +60,12 @@ end
     base = base.replace("SPCCityProgressionStore.StartLegacyTest(P,shared);SPCBindingProbe.Start(P,shared);SPCCityJournalProbe.Start(P,shared)\n SPCCityFlowProbe.Start(P,shared);",
                         "SPCFactChanges.New(shared);SPCCityProgressionStore.Start(P,shared);")  # B549: the Store depends on FactChanges
     assert "SPCCityFlowProbe" not in base, "retired probe start changed"
-    base = base.replace("CityRoleFacts=function(c)return {owner=c:GetOwner(),cityID=c:GetID(),governorGateStatus='KNOWN',governorLevelCeiling=governor}end,", "GovernorGate=function(c)if governor==1 or governor==2 or governor==3 or governor==4 then return c:GetOwner(),c:GetID(),'KNOWN',governor end;return c:GetOwner(),c:GetID(),'UNKNOWN',nil end,")  # B548: same KNOWN-only-with-1..4 contract as Probe.GovernorGate
+    base = base.replace("CityRoleFacts=function(c)return {owner=c:GetOwner(),cityID=c:GetID(),governorGateStatus='KNOWN',governorLevelCeiling=governor}end,", "")
+    # B566: `governor` now stands for every city's arrived management capacity (0..4).
+    # The real ledger is covered by test_management_capacity; an unset value is unreadable.
+    base = base.replace("SPCFactChanges.New(shared);SPCCityProgressionStore.Start(P,shared);",
+                        "SPCFactChanges.New(shared);SPCCityProgressionStore.Start(P,shared);shared.ManagementCapacity={Effective=function(pid,c)assert(type(governor)=='number','CAPACITY_LEDGER_INVALID');return governor end};"
+                        "shared.NativeFacts={capacity={},OnCapacity=function(fn)local t=shared.NativeFacts.capacity;t[#t+1]=fn end};", 1)
     b108 = (R / "DevelopmentTests/test_b108_e2_multicity.py").read_text()
     helpers = b108[b108.index("local INDEX=SPCCityProgressionStore.INDEX"):b108.index("-- Scale and write locality")]
     # Counters and private storage captures are reset at a simulated VM boot.
@@ -89,7 +94,9 @@ function T.propsSet(key,value)props[key]=M.Copy(value)end
 function T.index()return props[INDEX]end
 function T.setter(value)Game.SetProperty=value end
 function T.getter(value)Game.GetProperty=value end
-function T.governor(value)governor=value end
+function T.governor(value)governor=value;if shared.EffectiveFacts then shared.EffectiveFacts.Invalidate()end end
+-- The committed capacity change signal (NativeFacts.Capacity) as its listeners see it.
+function T.capacity(pid)for _,fn in ipairs(shared.NativeFacts.capacity)do fn(pid)end end
 function T.research(i)
  local c=fresh(i);register(c);complete(c,'DISTRICT_CAMPUS')
  for j=1,3 do invest(c,10000+i*10+j)end;return c

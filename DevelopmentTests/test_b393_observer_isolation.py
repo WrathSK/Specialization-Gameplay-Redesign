@@ -78,7 +78,7 @@ class Isolation(unittest.TestCase):
   import test_culture_institutions as display
   from test_b265_city_presentation import presentation
   with patch.object(display,'LuaRuntime',TrackedLua51):v=presentation()
-  v.execute("assert(Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3');nativeActive=4;Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete();assert(rows.items[4].State.text=='当前'and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_4');for _,r in ipairs(trace)do assert(r.stage~='INSTITUTION_UI_FAILURE')end;local n=#requests;for i=1,1000 do Events.GameCoreEventPublishComplete()end;assert(#requests==n)")
+  v.execute("assert(Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3');nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete();assert(rows.items[4].State.text=='当前'and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_4');for _,r in ipairs(trace)do assert(r.stage~='INSTITUTION_UI_FAILURE')end;local n=#requests;for i=1,1000 do Events.GameCoreEventPublishComplete()end;assert(#requests==n)")
  def test_no_optional_raw_calls_remain_in_production(self):
   import re
   for p in (ROOT/'Mod').rglob('*.lua'):self.assertIsNone(re.search(r'\braw(?:get|set|equal)\s*\(',p.read_text()),str(p))

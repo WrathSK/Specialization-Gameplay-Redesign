@@ -154,7 +154,8 @@ class AdditionalStore(unittest.TestCase):
  def test_reused_ui_receipt_different_team_is_not_an_old_success(self):
   runtime().execute("Z.begin();T.turn(5);Z.configure();Z.finish();local v=Z.st().BeginRestructuring(0,c,{owner=0,id=401,uid='next'},'LIQUIDATE');assert(v.serial==2 and T.control(c).potential==2)")
  def test_unknown_research_current_facts_do_not_touch_other_city(self):
-  runtime().execute("T.governor(nil);local old=T.encode(T.record(other));Z.begin();assert(T.control(c).active==0 and T.encode(T.record(other))==old)")
+  # B566: an unreadable capacity ledger is the only unknown-ACTIVE state; Begin fails before any write.
+  runtime().execute("T.governor(nil);local old=T.encode(T.record(other));local own=T.encode(T.record(c));local ok,e=pcall(Z.begin);assert(not ok and tostring(e):find('CAPACITY_LEDGER_INVALID',1,true) and T.encode(T.record(c))==own and T.encode(T.record(other))==old);T.governor(4);Z.begin();assert(T.control(c).active==0 and T.encode(T.record(other))==old)")
  def test_history_templates_and_engineering_records_preserved_bytewise(self):
   runtime().execute("c=Z.city(4,'DISTRICT_INDUSTRIAL_ZONE',4);u.x=c:GetX();u.y=c:GetY();local r=T.record(c);local t={schema=1,uid='STD:'..r.base.token,foundation=r.base.token,x=c:GetX(),y=c:GetY(),initialized=true,revision=2,learned={BUILDING_TEST={district='DISTRICT_CAMPUS',tier=1,turn=0,evidence='OBSERVED'}}};Z.st().WriteTemplates(c,nil,t);local before=T.encode(T.record(c).templates);Z.begin();assert(T.encode(T.record(c).templates)==before);T.turn(5);Z.configure();Z.finish();assert(T.encode(T.record(c).templates)==before);T.reload();assert(T.encode(T.record(c).templates)==before)")
  def test_culture_dialogue_completed_history_preserved_and_pending_cancelled(self):

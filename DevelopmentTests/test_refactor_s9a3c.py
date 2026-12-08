@@ -23,7 +23,9 @@ class Observations(unittest.TestCase):
  def test_projector_error_false_or_custom_table_never_poison_independent_base(self):
   v=runtime();v.execute("f=shared.EffectiveFacts;f.WithPhase('PROJECTION',function()f.Read(0,ca);local failure={reason='ONLY_PROJECTOR'};local ok,e=pcall(f.Inspect,0,ca,function()error(failure)end);assert(not ok and rawequal(e,failure)and sa():find('FACTS_CONFIRMED',1,true));assert(f.Inspect(0,ca,function()return false end)==false);local out=f.Inspect(0,ca,function()return {owner=999,cityID=999,x=999,y=999,token='FAKE',activeStatus='UNKNOWN'}end);assert(out.owner==999 and sa():find('FACTS_CONFIRMED',1,true))end)")
  def test_unknown_governor_is_not_confirmed_zero_or_base_exception(self):
-  v=runtime();v.execute("a=shared.InvestmentAction;T.invest(ca,99811);T.governor(nil);f=shared.EffectiveFacts;local value=f.Read(0,ca);assert(value.active==nil and value.activeStatus=='UNKNOWN_GOVERNOR'and sa():find('FACTS_UNKNOWN',1,true));T.governor(4);assert(f.Read(0,ca).active==2 and sa():find('FACTS_CONFIRMED',1,true))")
+  # B566: an unreadable capacity ledger now fails the whole read (no separate UNKNOWN_GOVERNOR value); it is observed
+  # as unavailable, never as confirmed or zero, and the next actual read recovers.
+  v=runtime();v.execute("a=shared.InvestmentAction;T.invest(ca,99811);T.governor(nil);f=shared.EffectiveFacts;local ok,e=pcall(f.Read,0,ca);assert(not ok and tostring(e):find('CAPACITY_LEDGER_INVALID',1,true)and sa():find('FACTS_UNAVAILABLE',1,true)and not sa():find('FACTS_CONFIRMED',1,true));T.governor(4);assert(f.Read(0,ca).active==2 and sa():find('FACTS_CONFIRMED',1,true))")
  def test_nested_same_city_newer_confirmed_observation_survives_outer_failure(self):
   v=runtime();v.execute("f=shared.EffectiveFacts;local stamp=s.FactStamp;local ok=pcall(function()f.WithPhase('NESTED',function()f.Inspect(0,ca,function()f.Read(0,ca);s.FactStamp=function()error('OUTER_WINDOW_FAILED')end;return true end)end)end);s.FactStamp=stamp;assert(not ok and sa():find('FACTS_CONFIRMED',1,true));assert(f.Read(0,ca).specialization=='RESEARCH')")
  def test_nested_different_city_does_not_suppress_outer_scoped_failure(self):

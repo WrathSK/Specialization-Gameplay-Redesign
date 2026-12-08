@@ -15,7 +15,7 @@ local bindings=shared.FactBindings
 local n=T.writes()
 shared.ResearchTraditionEffects=nil
 T.governor(1)
-Events.GovernorChanged.Fire(0) -- actual native-fact router
+shared.NativeFacts.Capacity(0,{c:GetID(),other:GetID()}) -- B566: actual native-fact capacity signal
 pp()
 assert(fc.errors[name] and current(c)==5 and current(other)==5)
 local delivered=fc.delivered
@@ -69,11 +69,11 @@ end
 history(0,c:GetID(),'INSIGHTS');history(3,999,'TRADITION')
 pp();assert(visits==0)
 local old=T.writes();local writes=fxWrites
-T.governor(1);Events.GovernorChanged.Fire(0)
+T.governor(1);shared.NativeFacts.Capacity(0,{c:GetID(),other:GetID()})
 history(0,c:GetID(),'TRADITION');history(0,other:GetID(),'TRADITION')
 pp()
 assert(visits==1 and current(c)==0 and current(other)==0)
-T.governor(4);Events.GovernorChanged.Fire(0)
+T.governor(4);shared.NativeFacts.Capacity(0,{c:GetID(),other:GetID()})
 pp()
 assert(visits==2 and current(c)==5 and current(other)==5 and fxWrites-writes==4 and T.writes()==old)
 """)

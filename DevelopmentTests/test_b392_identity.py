@@ -43,7 +43,7 @@ class Compatibility(unittest.TestCase):
   from test_b265_city_presentation import presentation
   with patch.object(display,'LuaRuntime',TrackedLua51):
    v=presentation('rawequal=nil')
-   v.execute("assert(Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3');nativeActive=4;Events.GovernorPromoted(0);Events.GameCoreEventPublishComplete();assert(rows.items[4].State.text=='当前'and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_4');for _,r in ipairs(trace)do assert(r.stage~='INSTITUTION_UI_FAILURE')end;local n=#requests;for i=1,1000 do Events.GameCoreEventPublishComplete()end;assert(#requests==n)")
+   v.execute("assert(Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3');nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete();assert(rows.items[4].State.text=='当前'and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_4');for _,r in ipairs(trace)do assert(r.stage~='INSTITUTION_UI_FAILURE')end;local n=#requests;for i=1,1000 do Events.GameCoreEventPublishComplete()end;assert(#requests==n)")
  def test_production_owner_observer_rejects_equal_but_replaced_table(self):
   v=LuaRuntime();v.execute(HELPER.read_text());v.execute((ROOT/'Mod/UI/SafeAdapters.lua').read_text())
   v.execute("rawequal=nil;local m={__eq=function()return true end};local a=setmetatable({revision=1},m);local b=setmetatable({revision=1},m);local d=SPCSafeAdapters.NewViewObserver();assert(d.SourceChanged(a));assert(not d.SourceChanged(a));assert(d.SourceChanged(b));assert(not d.SourceChanged(b))")

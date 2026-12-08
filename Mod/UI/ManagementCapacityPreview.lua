@@ -1,23 +1,23 @@
--- Layout study. All numbers, cities and edits belong to this UI context.
+-- B566 specialization capacity window (D0067). Drafts stay in this UI context, like
+-- policy cards: nothing takes effect until Confirm. Gameplay applies the whole draft
+-- or none of it and replies with a fresh view; close and Undo discard the draft.
 include("Probe")
--- B565 optional governor-point probe for the UI context; native reads only, deletable.
-pcall(function()include("ExpeditionTrainingDiagnostics");include("GovernorPointsDiagnostics");SPCGovernorPointsDiagnostics.Start(SPCP0,"GOVERNOR_POINTS_UI")end)
-local total = 10
+local P = SPCP0
 local perCity = 4
-local examples = {
-  {city="WASHINGTON", profession="RESEARCH", potential=1, arrived=2, assigned=3},
-  {city="BOSTON", profession="CULTURE", potential=3, arrived=1, assigned=1},
-  {city="NEW_YORK", profession="COMMERCE", potential=3, arrived=2, assigned=2},
-  {city="DETROIT", profession="INDUSTRY", potential=4, arrived=0, assigned=0},
-}
+local view           -- last Gameplay view: total, used and one row per owned city
+local samples = {}   -- per row: cityID, name, profession, potential, arrived, assigned, draft
 local rows = {}
+local pending        -- outstanding request {token, action}
+local notice         -- one short player-facing message, or nil for the default note
+local hudRevision
 local topStack, launchStack
 local launchPath = "/InGame/LaunchBar/"
 local topPath = "/InGame/TopPanel/"
+local professions = {RESEARCH=true, CULTURE=true, INDUSTRY=true, COMMERCE=true}
 
 local function sum(field)
   local used = 0
-  for _, sample in ipairs(examples) do used = used + sample[field] end
+  for _, sample in ipairs(samples) do used = used + sample[field] end
   return used
 end
 
@@ -25,7 +25,7 @@ local emblems = {
   RESEARCH="ICON_DISTRICT_CAMPUS", CULTURE="ICON_DISTRICT_THEATER",
   COMMERCE="ICON_DISTRICT_COMMERCIAL_HUB", INDUSTRY="ICON_DISTRICT_INDUSTRIAL_ZONE",
 }
--- Governor promotion button visual states. Natively 0, 4 and 5 all read as gold and only 3 is dark,
+-- Promotion button visual states. Natively 0, 4 and 5 all read as gold and only 3 is dark,
 -- so gold is kept for active levels and everything else is dark with text explaining why.
 local VIS_DARK, VIS_EARNED = 3, 4
 local ABILITY_COLOR = {ACTIVE="[COLOR:ResGoldLabelCS]", INACTIVE="", UNBUILT=""}
@@ -67,41 +67,59 @@ local function status(sample)
   return Locale.Lookup("LOC_SPC_CAP_STATUS_SETTLED")
 end
 
+local function refreshHud()
+  local data = ExposedMembers.SPC_P0
+  local summary = data and data.CapacitySummary
+  if not summary or summary.owner ~= Game.GetLocalPlayer() then
+    Controls.HUDCount:SetText("-")
+    hudRevision = nil
+    return
+  end
+  if summary.revision == hudRevision then return end
+  hudRevision = summary.revision
+  Controls.HUDCount:SetText(tostring(summary.used) .. "/" .. tostring(summary.total))
+end
+
 local function render()
+  local total = view and view.total or 0
   local free = total - sum("draft")
   local dirty = false
-  for i, sample in ipairs(examples) do
+  for i, sample in ipairs(samples) do
     local row = rows[i]
-    for level, slot in ipairs(row.slots) do
-      local visual, state, arrival, remote = levelState(sample, level)
-      slot.Slot:SetDisabled(true)
-      slot.Slot:SetVisState(visual)
-      slot.Fade:SetHide(not remote)
-      slot.Header:SetOffsetY(visual == VIS_EARNED and 4 or 3)
-      slot.InstitutionIcon:SetAlpha(state == "UNBUILT" and 0.45 or 1)
-      slot.Arrival:SetText(arrival)
-      -- Leave the right side of the title for the arrival note.
-      local room = row.slotWidth - 52
-      if arrival ~= "" then room = room - slot.Arrival:GetSizeX() - 8 end
-      slot.InstitutionName:SetTruncateWidth(room)
-      slot.InstitutionName:SetText(slot.name)
-      local text = ABILITY_COLOR[state] .. Locale.Lookup("LOC_SPC_CAP_ABILITY_" .. state)
-      if ABILITY_COLOR[state] ~= "" then text = text .. "[ENDCOLOR]" end
-      for _, ability in ipairs(slot.abilities) do ability.AbilityState:SetText(text) end
+    if sample.profession then
+      for level, slot in ipairs(row.slots) do
+        local visual, state, arrival, remote = levelState(sample, level)
+        slot.Slot:SetDisabled(true)
+        slot.Slot:SetVisState(visual)
+        slot.Fade:SetHide(not remote)
+        slot.Header:SetOffsetY(visual == VIS_EARNED and 4 or 3)
+        slot.InstitutionIcon:SetAlpha(state == "UNBUILT" and 0.45 or 1)
+        slot.Arrival:SetText(arrival)
+        -- Leave the right side of the title for the arrival note.
+        local room = row.slotWidth - 52
+        if arrival ~= "" then room = room - slot.Arrival:GetSizeX() - 8 end
+        slot.InstitutionName:SetTruncateWidth(room)
+        slot.InstitutionName:SetText(slot.name)
+        local text = ABILITY_COLOR[state] .. Locale.Lookup("LOC_SPC_CAP_ABILITY_" .. state)
+        if ABILITY_COLOR[state] ~= "" then text = text .. "[ENDCOLOR]" end
+        for _, ability in ipairs(slot.abilities) do ability.AbilityState:SetText(text) end
+      end
+      row.Levels:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_LEVELS", sample.potential,
+        math.min(sample.potential, sample.arrived)))
+    else
+      row.Levels:SetText("")
     end
-    row.Levels:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_LEVELS", sample.potential,
-      math.min(sample.potential, sample.arrived)))
     row.Status:SetText(status(sample))
     row.Points:SetText(tostring(sample.draft) .. " / " .. tostring(perCity))
-    row.Minus:SetDisabled(sample.draft == 0)
-    row.Plus:SetDisabled(sample.draft >= perCity or free == 0)
+    row.Minus:SetDisabled(pending ~= nil or sample.draft == 0)
+    row.Plus:SetDisabled(pending ~= nil or sample.draft >= perCity or free <= 0)
     if sample.draft ~= sample.assigned then dirty = true end
   end
-  Controls.HUDCount:SetText(tostring(sum("assigned")) .. "/" .. tostring(total))
   Controls.Available:SetText(Locale.Lookup("LOC_SPC_CAP_FREE", free))
   Controls.Total:SetText(Locale.Lookup("LOC_SPC_CAP_TOTAL", total))
-  Controls.Confirm:SetDisabled(not dirty)
-  Controls.Undo:SetDisabled(not dirty)
+  Controls.Notice:SetText(notice or Locale.Lookup("LOC_SPC_CAP_PREVIEW_NOTE"))
+  Controls.Confirm:SetDisabled(pending ~= nil or not dirty)
+  Controls.Undo:SetDisabled(pending ~= nil or not dirty)
 end
 
 -- Vanilla slot width is 204 and the card 300 on screens of 1280 or wider; narrower screens
@@ -135,9 +153,129 @@ local function layout()
   render()
 end
 
-local function discard()
-  for _, sample in ipairs(examples) do sample.draft = sample.assigned end
+local function adjust(sample, delta)
+  local amount = sample.draft + delta
+  local total = view and view.total or 0
+  if pending or amount < 0 or amount > perCity or (delta > 0 and sum("draft") >= total) then return end
+  sample.draft = amount
   render()
+end
+
+local function buildRow(sample)
+  local row = {slots={}}
+  ContextPtr:BuildInstanceForControl("CapacityCityRow", row, Controls.Cities)
+  row.Name:SetText(Locale.Lookup(sample.name))
+  if sample.profession then
+    row.Emblem:SetIcon(emblems[sample.profession], 50)
+    row.Title:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_TITLE", Locale.Lookup("LOC_SPC_LEVEL_" .. sample.profession)))
+    for level = 1, perCity do
+      local slot = {abilities={}}
+      ContextPtr:BuildInstanceForControl("CapacityLevelSlot", slot, row.Slots)
+      local key = "LOC_SPC_" .. sample.profession .. "_INSTITUTION_" .. level
+      local help = Locale.Lookup(key .. "_HELP")
+      slot.InstitutionIcon:SetIcon("ICON_SPC_LEVEL_" .. sample.profession .. "_" .. level, 24)
+      slot.name = Locale.Lookup(key)
+      slot.Slot:SetToolTipString(Locale.Lookup(key) .. "[NEWLINE][NEWLINE]" .. help:gsub("@SPC_METRIC@", ""))
+      for _, name in ipairs(abilityNames(help)) do
+        local ability = {}
+        ContextPtr:BuildInstanceForControl("CapacityAbility", ability, slot.Abilities)
+        ability.AbilityName:SetText(name)
+        slot.abilities[#slot.abilities+1] = ability
+      end
+      row.slots[level] = slot
+    end
+  else
+    -- Capacity can be allocated before the city has a specialization; it has no levels to show yet.
+    row.Emblem:SetIcon("ICON_DISTRICT_CITY_CENTER", 50)
+    row.Title:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_UNSPECIALIZED"))
+    for level = 1, perCity do row["Path" .. level]:SetHide(true) end
+  end
+  row.Minus:RegisterCallback(Mouse.eLClick, function() adjust(sample, -1) end)
+  row.Plus:RegisterCallback(Mouse.eLClick, function() adjust(sample, 1) end)
+  return row
+end
+
+-- A fresh Gameplay view replaces every row and discards any draft.
+local function apply(value)
+  view = value
+  samples, rows = {}, {}
+  Controls.Cities:DestroyAllChildren()
+  for _, city in ipairs(value.cities) do
+    local sample = {cityID=city.cityID, name=city.name, potential=city.potential or 0,
+      arrived=city.effective, assigned=city.allocated, draft=city.allocated,
+      profession=professions[city.specialization] and city.specialization or nil}
+    samples[#samples+1] = sample
+    rows[#rows+1] = buildRow(sample)
+  end
+  layout()
+end
+
+local function reason(text)
+  text = tostring(text or "")
+  if text:find("CAPACITY_POOL_EXCEEDED", 1, true) then return Locale.Lookup("LOC_SPC_CAP_REASON_POOL") end
+  if text:find("CAPACITY_CITY_NOT_OWNED", 1, true) then return Locale.Lookup("LOC_SPC_CAP_REASON_CITY") end
+  return Locale.Lookup("LOC_SPC_CAP_REASON_OTHER", text:match("[A-Z][A-Z_]+[A-Z]") or "UNKNOWN")
+end
+
+local function receive()
+  if not pending then return true end
+  local data = ExposedMembers.SPC_P0
+  local reply = data and data.CapacityReply
+  if not reply or reply.token ~= pending.token then return false end
+  local action = pending.action
+  pending = nil
+  notice = nil
+  if reply.view then apply(reply.view) end
+  if not reply.ok then
+    notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_FAILED" or "LOC_SPC_CAP_READ_FAILED", reason(reply.reason))
+  elseif action == "CAPACITY_SET" then
+    LuaEvents.SPC_ManagementCapacityChanged()
+  end
+  render()
+  refreshHud()
+  return true
+end
+
+local function send(action, allocations)
+  local pid = Game.GetLocalPlayer()
+  ExposedMembers.SPC_P0_UISequence = (ExposedMembers.SPC_P0_UISequence or 0) + 1
+  local token = P.VERSION .. ":CAP:" .. tostring(Game.GetCurrentGameTurn()) .. ":" .. tostring(ExposedMembers.SPC_P0_UISequence)
+  pending = {token=token, action=action}
+  notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_SUBMITTING" or "LOC_SPC_CAP_LOADING")
+  local ok = pcall(UI.RequestPlayerOperation, pid, PlayerOperations.EXECUTE_SCRIPT,
+    {OnStart="SPC_P0_Request", Action=action, Token=token, Allocations=allocations})
+  if not ok then
+    pending = nil
+    notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
+    render()
+    return
+  end
+  render()
+  local elapsed = 0
+  ContextPtr:SetUpdate(function(dt)
+    elapsed = elapsed + dt
+    if receive() then ContextPtr:ClearUpdate()
+    elseif elapsed >= 10 then
+      ContextPtr:ClearUpdate()
+      pending = nil
+      notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
+      render()
+    end
+  end)
+end
+
+local function discard()
+  for _, sample in ipairs(samples) do sample.draft = sample.assigned end
+  render()
+end
+
+local function confirm()
+  local parts = {}
+  for _, sample in ipairs(samples) do
+    if sample.draft ~= sample.assigned then parts[#parts+1] = tostring(sample.cityID) .. ":" .. tostring(sample.draft) end
+  end
+  if pending or #parts == 0 then return end
+  send("CAPACITY_SET", table.concat(parts, ";"))
 end
 
 local function closePanel()
@@ -164,45 +302,7 @@ local function openPanel()
   })
   Controls.ScreenAnimIn:SetToBeginning()
   Controls.ScreenAnimIn:Play()
-end
-
-local function adjust(sample, delta)
-  local amount = sample.draft + delta
-  if amount < 0 or amount > perCity or (delta > 0 and sum("draft") >= total) then return end
-  sample.draft = amount
-  render()
-end
-
-local function buildRows()
-  for i, sample in ipairs(examples) do
-    local row = {slots={}}
-    ContextPtr:BuildInstanceForControl("CapacityCityRow", row, Controls.Cities)
-    local profession = Locale.Lookup("LOC_SPC_LEVEL_" .. sample.profession)
-    row.Emblem:SetIcon(emblems[sample.profession], 50)
-    row.Name:SetText(Locale.Lookup("LOC_CITY_NAME_" .. sample.city))
-    row.Title:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_TITLE", profession))
-    for level = 1, perCity do
-      local slot = {abilities={}}
-      ContextPtr:BuildInstanceForControl("CapacityLevelSlot", slot, row.Slots)
-      local key = "LOC_SPC_" .. sample.profession .. "_INSTITUTION_" .. level
-      local help = Locale.Lookup(key .. "_HELP")
-      slot.InstitutionIcon:SetIcon("ICON_SPC_LEVEL_" .. sample.profession .. "_" .. level, 24)
-      slot.name = Locale.Lookup(key)
-      slot.Slot:SetToolTipString(Locale.Lookup(key) .. "[NEWLINE][NEWLINE]" .. help:gsub("@SPC_METRIC@", ""))
-      for _, name in ipairs(abilityNames(help)) do
-        local ability = {}
-        ContextPtr:BuildInstanceForControl("CapacityAbility", ability, slot.Abilities)
-        ability.AbilityName:SetText(name)
-        slot.abilities[#slot.abilities+1] = ability
-      end
-      row.slots[level] = slot
-    end
-    row.Minus:RegisterCallback(Mouse.eLClick, function() adjust(sample, -1) end)
-    row.Plus:RegisterCallback(Mouse.eLClick, function() adjust(sample, 1) end)
-    rows[i] = row
-  end
-  for _, sample in ipairs(examples) do sample.draft = sample.assigned end
-  layout()
+  if not pending then send("CAPACITY_READ") end
 end
 
 local function resizeLaunch(stack)
@@ -236,7 +336,7 @@ local function detach()
 end
 
 local function attach()
-  if not SPCP0.IsTestPlayer(Game.GetLocalPlayer()) then
+  if not P.IsTestPlayer(Game.GetLocalPlayer()) then
     detach()
     return
   end
@@ -266,12 +366,13 @@ local function attach()
       resizeLaunch(launchStack)
     end
   end
+  hudRevision = nil
+  refreshHud()
 end
 
 Controls.ModalBG:SetTexture("Governors_BackgroundTile_ScreenFill")
 Controls.ModalScreenTitle:SetText(Locale.Lookup("LOC_SPC_CAP_TITLE"))
 Controls.YieldsContainer:SetHide(true)
-buildRows()
 Controls.OpenButton:RegisterCallback(Mouse.eLClick, function()
   if UIManager:IsInPopupQueue(ContextPtr) then closePanel() else openPanel() end
 end)
@@ -285,19 +386,15 @@ ContextPtr:SetInputHandler(function(input)
 end, true)
 Controls.ModalScreenClose:RegisterCallback(Mouse.eLClick, closePanel)
 Controls.Undo:RegisterCallback(Mouse.eLClick, discard)
-Controls.Confirm:RegisterCallback(Mouse.eLClick, function()
-  for _, sample in ipairs(examples) do
-    sample.assigned = sample.draft
-    sample.arrived = math.min(sample.arrived, sample.assigned)
-  end
-  render()
-end)
+Controls.Confirm:RegisterCallback(Mouse.eLClick, confirm)
 
 Events.LoadGameViewStateDone.Add(attach)
 Events.LoadScreenClose.Add(attach)
+Events.GameCoreEventPublishComplete.Add(refreshHud)
 ContextPtr:SetInitHandler(function(isReload) if isReload then attach() end end)
 ContextPtr:SetShutdown(function()
   Events.LoadGameViewStateDone.Remove(attach)
   Events.LoadScreenClose.Remove(attach)
+  Events.GameCoreEventPublishComplete.Remove(refreshHud)
   detach()
 end)

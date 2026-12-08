@@ -4,11 +4,8 @@ from refactor_harness import Context,ROOT,legacy_source_observation,measure
 from test_refactor_s5a2 import actual_store
 
 
-def probe(l, governor=False):
+def probe(l):
     c=Context();l.execute('ExposedMembers=ExposedMembers or {}');l.execute('local P=P\n'+c.fragment('Mod/Probe.lua','local function factWrite(', '-- A live non-trader'))
-    if governor:
-        l.execute("P.Call=function(o,k,...)local fn=o and o[k];if type(fn)~='function'then return false end;return pcall(fn,o,...)end")
-        l.execute('local P=P\n'+c.fragment('Mod/Probe.lua','local function governorProperty(', '-- Selected-city role facts'))
 
 
 def store():
@@ -41,35 +38,17 @@ class Authority(unittest.TestCase):
         l=store();l.execute("local setter=Game.SetProperty;local held=0;Game.SetProperty=function(o,k,v)if k==T.key(c)then local ok,err=pcall(f.Read,0,c);assert(not ok and tostring(err):find('IDENTITY_COMMIT_IN_PROGRESS'));held=held+1 end;return setter(o,k,v)end;f.WithPhase('COMMIT',function()f.Read(0,c);T.invest(c,9903);assert(f.Read(0,c).potential==2)end);assert(held==3)")
     def test_applied_then_throw_keeps_actual_store_held(self):
         l=store();l.execute("local setter=Game.SetProperty;Game.SetProperty=function(o,k,v)local out=setter(o,k,v);if k==T.key(c)then error('AFTER_APPLY')end;return out end;f.WithPhase('FAULT',function()f.Read(0,c);assert(not pcall(T.invest,c,9904));assert(not pcall(f.Read,0,c))end);assert(not pcall(f.Read,0,c));local value=f.Version();local t=f.BeginWrite();f.EndWrite(t);assert(f.Version()==value+2)")
-    def test_real_six_property_governor_same_turn_unknown_and_recovery(self):
-        l=store();l.execute('T.invest(c,9905);T.invest(c,9906);T.invest(c,9907)');probe(l,True)
+    # B566: retired — test_real_six_property_governor_same_turn_unknown_and_recovery: the six-property Probe governor reader no longer exists.
+    def test_capacity_getter_changes_identity_on_miss_and_capacity_change_breaks_hit(self):
+        # B566: was the governor-gate getter witness; the capacity read is now inside the stamped capture.
+        l=store();l.execute('T.invest(c,9911);reads=0;counts={}')
         l.execute("""
-        local get=c.GetProperty;local raw={SPC_P0_GOV_CONTROL_A007=1,SPC_P0_GOV_PRESENT=1,SPC_P0_GOV_ESTABLISHED=1,SPC_P0_GOV_REQ_2=1,SPC_P0_GOV_REQ_3=1,SPC_P0_GOV_REQ_4=1}
-        c.GetProperty=function(self,k)if k:find('SPC_P0_GOV_')then return raw[k]end;return get(self,k)end
-        reads=0;f.WithPhase('GOVERNOR',function()
-         assert(f.Read(0,c).active==4);assert(f.Read(0,c).active==4 and reads==1)
-         raw.SPC_P0_GOV_REQ_4=0;assert(f.Read(0,c).active==3 and reads==2)
-         raw.SPC_P0_GOV_CONTROL_A007=nil;assert(f.Read(0,c).activeStatus=='UNKNOWN_GOVERNOR' and reads==3)
-         raw.SPC_P0_GOV_CONTROL_A007=1;assert(f.Read(0,c).active==3 and reads==4)
-         raw.SPC_P0_GOV_REQ_4=1;raw.SPC_P0_GOV_REQ_3=0;assert(f.Read(0,c).activeStatus=='UNKNOWN_GOVERNOR')
-         raw.SPC_P0_GOV_REQ_3=1;assert(f.Read(0,c).active==4 and reads==6)
-        end)
+        local eff=shared.ManagementCapacity.Effective;calls=0;armed=false;original=c.s.values.TOKEN
+        shared.ManagementCapacity.Effective=function(pid,city)calls=calls+1;if armed and city==c then c.s.values.TOKEN='CHANGED' end;return eff(pid,city)end
         """)
-    def test_governor_getter_changes_identity_on_hit_and_final_miss_witness(self):
-        for when in (1,2):
-            l=store();l.execute('T.invest(c,9911);reads=0;counts={}');probe(l,True)
-            l.execute("""
-            local get=c.GetProperty;calls=0;armed=false;original=c.s.values.TOKEN
-            c.GetProperty=function(self,k)
-             if k=='SPC_P0_GOV_CONTROL_A007'then calls=calls+1;if armed and calls==mutationAt then c.s.values.TOKEN='CHANGED' end;return 1 end
-             if k:find('SPC_P0_GOV_')then return 1 end;return get(self,k)
-            end
-            """)
-            l.globals().mutationAt=when
-            if when==1:
-                l.execute("f.WithPhase('HIT',function()f.Read(0,c);calls=0;armed=true;assert(not pcall(f.Read,0,c));c.s.values.TOKEN=original;armed=false;f.Read(0,c);assert(reads==2 and not counts.facts_reuse)end)")
-            else:
-                l.execute("f.WithPhase('MISS',function()armed=true;assert(not pcall(f.Read,0,c));c.s.values.TOKEN=original;armed=false;f.Read(0,c);assert(reads==2 and not counts.facts_reuse)end)")
+        l.execute("f.WithPhase('MISS',function()armed=true;assert(not pcall(f.Read,0,c));c.s.values.TOKEN=original;armed=false;f.Read(0,c);assert(reads==2 and not counts.facts_reuse)end)")
+        # A hit is certified by the stamp only; a committed capacity change invalidates it.
+        l.execute("reads=0;counts={};f.WithPhase('HIT',function()assert(f.Read(0,c).active==2);calls=0;assert(f.Read(0,c).active==2 and calls==0 and counts.facts_reuse==1);T.governor(1);assert(f.Read(0,c).active==1 and reads==2 and counts.facts_reuse==1)end)")
     def test_actual_store_token_position_owner_and_new_vm(self):
         l=store();l.execute("f.WithPhase('REF',function()f.Read(0,c);local x=c.s.ref.x;c.s.ref.x=x+100;assert(not pcall(f.Read,0,c));c.s.ref.x=x;local token=c.s.values.TOKEN;c.s.values.TOKEN='REUSED';assert(not pcall(f.Read,0,c));c.s.values.TOKEN=token;c.s.ref.owner=1;assert(not pcall(f.Read,0,c));c.s.ref.owner=0;assert(f.Read(0,c).active==1)end);local old=f;T.reload();assert(shared.EffectiveFacts~=old and shared.EffectiveFacts.Version()==0)")
 

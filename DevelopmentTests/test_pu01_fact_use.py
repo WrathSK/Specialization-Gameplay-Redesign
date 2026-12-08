@@ -75,7 +75,8 @@ def fixture():
       end
       effectWrites=0;historyWrites=0
       P.HasBuilding=function(b,id)return b:HasBuilding(id)end
-      P.GovernorGate=function(city)return city.owner,city.id,city.active and 'KNOWN'or 'UNKNOWN',city.active end
+      -- B566: arrived management capacity; nil stands for an unreadable ledger.
+      shared.ManagementCapacity={Effective=function(pid,city)assert(city.active~=nil,'CAPACITY_LEDGER_INVALID');return city.active end}
       local own=Players[0].GetCities
       Players[0].GetCities=function()local cs=own();cs.Members=function()return ipairs({c})end;return cs end
       shared.CityFlowProbe={SupportFacts=function(pid,city)
