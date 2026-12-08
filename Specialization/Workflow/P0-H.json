@@ -11,7 +11,7 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1212",
+    "status": "S1213",
     "runtime": "B566.593 / modinfo593",
     "military": "D0071",
     "harbor": "D0072",
@@ -60,8 +60,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B566.593 / modinfo593 replaces the governor gate with management capacity (D0067+D0073): ManagementCapacity.lua owns the per-player ledger (pool = GetGovernorPoints, 0-4 per city, one point arrives per turn, withdrawal residual decays 1/turn, whole-draft confirm, lost city dropped, recapture from 0); ACTIVE = min(Potential, arrived capacity); capacity changes emit ACTIVE via NativeFacts.Capacity/OnCapacity and LuaEvents.SPC_ManagementCapacityChanged; real capacity window with draft/confirm. GovernorGate, GovernorProbe.sql, the B565 probe and the P0 governor button removed. New game required. Not installed (B565.592 temporary package).",
-      "installed": "B562.589 / modinfo589 temporary, 313/313 MATCH at 4c8b63b88e0409a88d70f2d06daf6dc1399b570687649e3d44864fd067de9477. Receipt B562.589-b386323-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B566.593 / modinfo593 replaces the governor gate with management capacity (D0067+D0073): ManagementCapacity.lua owns the per-player ledger (pool = GetGovernorPoints, 0-4 per city, one point arrives per turn, withdrawal residual decays 1/turn, whole-draft confirm, lost city dropped, recapture from 0); ACTIVE = min(Potential, arrived capacity); capacity changes emit ACTIVE via NativeFacts.Capacity/OnCapacity and LuaEvents.SPC_ManagementCapacityChanged; real capacity window with draft/confirm. GovernorGate, GovernorProbe.sql, the B565 probe and the P0 governor button removed. New game required. Installed as temporary package (receipt B566.593-062fd82-playtest.json).",
+      "installed": "B566.593 / modinfo593 temporary, 313/313 MATCH at 3fa45e4261082172d14c8e26051cde32677f2e3dc71b65256b0bead08a9d3649. Receipt B566.593-062fd82-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
