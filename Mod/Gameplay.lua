@@ -495,7 +495,11 @@ local function request(playerID,params)
     local ok,err=true,nil
     if params.Action=="CAPACITY_SET" then ok,err=pcall(function()capacity.Set(playerID,SPCManagementCapacity.Parse(params.Allocations))end)end
     local viewOK,view=pcall(capacity.View,playerID)
-    shared.CapacityReply={token=params.Token,ok=ok and viewOK,reason=not ok and P.Scalar(err) or (not viewOK and P.Scalar(view)) or nil,view=viewOK and view or nil}
+    -- ok is the requested action's own outcome: an applied SET stays applied even
+    -- when the fresh view cannot be read; that failure is reported separately.
+    if params.Action=="CAPACITY_READ" then ok,err=viewOK,not viewOK and view or nil end
+    shared.CapacityReply={token=params.Token,ok=ok,reason=not ok and P.Scalar(err) or nil,
+     view=viewOK and view or nil,viewReason=not viewOK and P.Scalar(view) or nil}
     return
   end
   if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end

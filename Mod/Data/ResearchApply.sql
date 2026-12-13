@@ -44,6 +44,10 @@ INSERT INTO Building_CitizenYieldChanges(BuildingType,YieldType,YieldChange) VAL
 INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_4','KIND_BUILDING');
 INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_4','Research Apply (internal)',1,'DISTRICT_CAMPUS',1,0,0);
 INSERT INTO Building_CitizenYieldChanges(BuildingType,YieldType,YieldChange) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_4','YIELD_GOLD',16);
+-- B567: Gold weight 32. Commercial Hub + Harbor reach 3*(10+10)=60 per specialist.
+INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_5','KIND_BUILDING');
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_5','Research Apply (internal)',1,'DISTRICT_CAMPUS',1,0,0);
+INSERT INTO Building_CitizenYieldChanges(BuildingType,YieldType,YieldChange) VALUES ('BUILDING_SPC_RESEARCH_APPLY_GOLD_5','YIELD_GOLD',32);
 INSERT INTO Types(Type,Kind) VALUES ('BUILDING_SPC_RESEARCH_APPLY_CULTURE_0','KIND_BUILDING');
 INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing) VALUES ('BUILDING_SPC_RESEARCH_APPLY_CULTURE_0','Research Apply (internal)',1,'DISTRICT_CAMPUS',1,0,0);
 INSERT INTO Building_CitizenYieldChanges(BuildingType,YieldType,YieldChange) VALUES ('BUILDING_SPC_RESEARCH_APPLY_CULTURE_0','YIELD_CULTURE',1);

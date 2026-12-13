@@ -1,22 +1,22 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1213
-Implementation Build: develop B566.593 / modinfo593. Installed temporary B566.593 / modinfo593. Stable B528.555 / modinfo555.
+Status Revision: S1214
+Implementation Build: develop B567.594 / modinfo594. Installed temporary B566.593 / modinfo593. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0073
 Latest Accepted Design Revision: D0073
 Design Sync State: D0067_D0073_SYNCED_LOCAL
-Work State: MANAGEMENT_CAPACITY_CUTOVER_LOCAL
+Work State: MANAGEMENT_CAPACITY_AUDIT_FIXES_LOCAL
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B566.593 / modinfo593：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动 ＋ B566 [专业管理容量替代总督门槛](#management-capacity)（B565 探针已撤除）。本机临时安装 B566.593；main 稳定包 B528.555。 |
+| Source and installation | Develop B567.594 / modinfo594：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动 ＋ B566 [专业管理容量替代总督门槛](#management-capacity)（B565 探针已撤除）＋ B567 [B566 审计修正](#b566-audit-follow-up)。本机临时安装 B566.593；main 稳定包 B528.555。 |
 | Recovery | 临时安装回执 `B566.593-062fd82-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。B566 容量切换 `LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`（需要新开局）；容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | B566.593 已安装，Owner 新开局实测[专业管理容量](#management-capacity)：分配并确认、逐回合到位、撤回与再分配、失城与夺回。之后 D0074 Design 措辞清理。 |
+| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。B566 容量切换与 B567 审计修正 `LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`（需要新开局）；容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
+| Next action | 安装 B567.594 后，Owner 新开局实测[专业管理容量](#management-capacity)（分配并确认、逐回合到位、撤回与再分配、失城与夺回）与学以致用金币（商业中心＋港口深度合计超过 10）。之后 D0074 Design 措辞清理与 [B566 审计](#b566-audit-follow-up)后续批次。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -28,7 +28,7 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 
 ### Management capacity
 
-滚动记录，最近修订 S1213。D0067 专业管理容量已接受，窗口外观冻结于 B545；B566 起运行时按容量计算等级，不再读总督门槛。Owner 2026-12-07 参照总督撤离后势力逐渐下降，确定 D0073 撤回余温（内部工作名，不向玩家显示；[接受记录](../Design/Design_ChangeLog.md#accepted-d0073--2026-12-07)）：撤走的已生效容量转为本城余温、每回合减 1 点，分回本城时余温部分当回合生效；撤回仍当回合降低 ACTIVE 并触发相应规则；易主清零。B566 实施。
+滚动记录，最近修订 S1214。D0067 专业管理容量已接受，窗口外观冻结于 B545；B566 起运行时按容量计算等级，不再读总督门槛。Owner 2026-12-07 参照总督撤离后势力逐渐下降，确定 D0073 撤回余温（内部工作名，不向玩家显示；[接受记录](../Design/Design_ChangeLog.md#accepted-d0073--2026-12-07)）：撤走的已生效容量转为本城余温、每回合减 1 点，分回本城时余温部分当回合生效；撤回仍当回合降低 ACTIVE 并触发相应规则；易主清零。B566 实施。
 
 **替代总督门槛计划**（Owner 2026-12-07 批准）：B565 总督点探针 → B566 运行时与界面一次切换（容量记录、每回合到位与余温、ACTIVE 改为潜力与已生效容量取低、容量变化替代总督事件触发重算、分配请求、易主处理、真实容量窗口、移除总督门槛与 `GovernorProbe.sql`、约 38 个测试改写，L3 全量回归，需要新开局）→ D0074 Design 措辞清理（旧"总督离开"类表述，不改玩法）。Owner 决定：
 - 失去城市时其分配立即退回全国额度，夺回后分配从 0 开始。
@@ -41,11 +41,24 @@ Use [Authority](../Workflow/Authority.json) for the active task and version poin
 **B566.593 容量切换**（S1212，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`，**需要新开局**：删除了总督门槛的 SQL 修改器并新增容量存档记录）：
 - 新模块 `ManagementCapacity.lua` 是每位玩家容量记录 `SPC_P0_MANAGEMENT_CAPACITY_<pid>` 的唯一写者：全国额度＝`GetGovernorPoints()`；每城分配 0–4，每回合到位 1 点；撤回立即生效，已到位部分转为余温（上限 4、每回合减 1），再分配时余温部分当回合恢复；整份草稿一次校验、全部生效或全部拒绝（城市不属于玩家、超出额度）。记录按城市 ID 存，失去的城市在下次写入时丢弃，夺回（新 ID）从 0 开始。每回合开始补算漏掉的回合（最多 4 步）。
 - ACTIVE＝min(潜力, 已到位容量)，不再有 1 级保底；`EffectiveFacts` 去掉总督门槛与其缓存见证。容量变化先使事实缓存失效，再经 `NativeFacts.Capacity` 按城发出 ACTIVE（原因 `CAPACITY_CHANGED`）并通知 `OnCapacity` 监听者（工程研习、研究手稿、对话、重组）；界面监听 `LuaEvents.SPC_ManagementCapacityChanged`（城市面板、单位面板、考察团生产顺序、对话刷新）。网络复用路径的见证改为读已到位容量（原读总督门槛），容量变化不会复用旧 ACTIVE。
-- 容量窗口改为真实窗口：打开时向 Gameplay 读取（`CAPACITY_READ`），调整只改草稿，点确认才发送变化的城市（`CAPACITY_SET`），10 秒无回应提示；未专业化城市显示但不可分配；顶部额度读 Gameplay 发布的摘要。
+- 容量窗口改为真实窗口：打开时向 Gameplay 读取（`CAPACITY_READ`），调整只改草稿，点确认才发送变化的城市（`CAPACITY_SET`），10 秒无回应提示；未专业化城市也可预先分配（尚无等级可显示，专业化后按已到位容量激活；S1214 更正 S1212 的“不可分配”误记）；顶部额度读 Gameplay 发布的摘要。
 - 移除：`P.GovernorGate` 与六项总督属性读取、`Data/GovernorProbe.sql`、B565 探针、P0 面板总督按钮与 `GOVERNOR` 请求、各模块的原生总督事件钩子。原生总督本身仍影响产出，故产出采样与性能计数里的总督钩子保留。
 - 遗留不可达代码（留待后续清理，不影响行为）：`CurrentSpecializationFacts`、`Commerce`、`ResearchChair`、`DialogueEffects`、`DialogueRefresh`、`ResearchTraditionEffects` 中的 `UNKNOWN_GOVERNOR`／`ACTIVE_UNAVAILABLE` 分支。行为变化：容量记录损坏时整次事实读取失败（保持原效果、不撤回），旧版“总督未知时确认的负面结果仍撤回”不再适用。
 
-Runtime Impact Contract：生产者为 `ManagementCapacity`（新增 Game 属性，每玩家一条）与 `NativeFacts.Capacity`；消费者为 `EffectiveFacts` 及其全部 ACTIVE 读者、四个 `OnCapacity` 模块、四个界面上下文与 `NetworkInput` 复用见证。工作量：每回合每玩家一次记录读取，无到位变化时不写；分配只在玩家确认时写。新增静态告警两条已登记于 `refactor_selection.json`。验证：新增容量测试 9/9、容量窗口 6/6；全部 500 个测试文件与 HEAD 逐项对比，原先通过的测试无一失败（5048 项通过）；41 个测试文件改写为容量语义，只测旧总督门槛的 22 项退役并逐项注明，B565 探针测试随探针删除；`CurrentGameplay` 42/42 `LOCAL_SIMULATION_PASS`。S1213 已安装：先按 B565 回执还原 B528.555 原包，再装 `062fd82a`（313/313 一致，版本 593；新增核准移除旧 `Data/GovernorProbe.sql`），回执 `B566.593-062fd82-playtest.json`。
+Runtime Impact Contract：生产者为 `ManagementCapacity`（新增 Game 属性，每玩家一条）与 `NativeFacts.Capacity`；消费者为 `EffectiveFacts` 及其全部 ACTIVE 读者、四个 `OnCapacity` 模块、四个界面上下文与 `NetworkInput` 复用见证。工作量：每回合每玩家一次记录读取；已有容量记录时每回合写一次以推进记录中的回合（S1214 更正 S1212 的“无到位变化时不写”），无到位变化时不发出 ACTIVE；分配只在玩家确认时写。新增静态告警两条已登记于 `refactor_selection.json`。验证：新增容量测试 9/9、容量窗口 6/6；全部 500 个测试文件与 HEAD 逐项对比，原先通过的测试无一失败（5048 项通过）；41 个测试文件改写为容量语义，只测旧总督门槛的 22 项退役并逐项注明，B565 探针测试随探针删除；`CurrentGameplay` 42/42 `LOCAL_SIMULATION_PASS`。S1213 已安装：先按 B565 回执还原 B528.555 原包，再装 `062fd82a`（313/313 一致，版本 593；新增核准移除旧 `Data/GovernorProbe.sql`），回执 `B566.593-062fd82-playtest.json`。
+
+### B566 audit follow-up
+
+滚动记录，最近修订 S1214。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
+
+**B567.594 审计修正**（S1214，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`，**需要新开局**：新增一个内部建筑，数据库变化）：
+- C0 学以致用金币编码：商业中心与港口各按 3×深度给金币、先合并再取整，两区深度各 10 时每名专家 60；原金币载体只有 1–16 五档（上限 31），超过即整座城该能力五种产出都拒绝更新（自 B556 系数 K 0.5→1 起存在）。新增金币第六档（32），每种产出按各自位数编码，超范围仍拒绝、不截断，配置与规则不变。
+- C5 容量窗口回复：`CAPACITY_SET` 已写入后若刷新视图失败，回复仍算“已生效”，另报刷新失败原因（“调配已生效，但窗口刷新失败”）；某城事实读取失败显示“专业信息暂不可读”，不再显示成“尚未专业化”。
+- 测试：新增 `test_research_apply_gold_range`（真实 SQL＋写入器，两区深度合计 10/11/12/20 及超范围拒绝）；容量测试新增回复 3 项与一条真实链路（分配→逐回合到位→ACTIVE→容量通知→重组入口标记，撤回立即生效、同回合分回立即恢复）。两套容量测试与新测试纳入 `CurrentGameplay`。两条冻结源对照测试（S7a4、S7a6）按既有做法给旧 `ResearchApply` 套用 B567 位数差异；邻里深度目录测试的内部载体数 25→26。
+
+Runtime Impact Contract：生产者 `ResearchApply`（多一个金币载体：每次核对多读一次，只在金币系数 ≥32 时创建）与 Gameplay `CAPACITY_*` 回复；消费者为原生城市专家产出与容量窗口。无新增自动依赖、钩子或存档字段。验证：`CurrentGameplay` 58/58 `LOCAL_SIMULATION_PASS`；全量测试与 B566 基线逐项对比见下。
+
+后续（未开始，另出计划）：S2 总督残留分支清理及 S1/S3/S6 小删除；C2 研究手稿与 C1 商业先复现再修；C3/C4/C6/C7 与 S5、S8–S12 先调查或实测。
 
 已结束的工作线：易主收回诊断与修复（B558–B564，S1192–S1207），全文见下方 S1200–S1206 链接。
 

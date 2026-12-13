@@ -44,7 +44,23 @@
       "test_expedition_training_source_loss.SourceLoss.test_unconfirmed_reservation_and_different_binding_never_release",
       "test_expedition_training_source_loss.SourceLoss.test_cancel_before_queue_updates_then_actual_handover",
       "test_import_only_retirement.Retirement.test_current_spy_and_window_work_without_any_old_implementation",
-      "test_import_only_retirement.Retirement.test_current_package_keeps_the_real_actions_and_omits_the_eight_files"
+      "test_import_only_retirement.Retirement.test_current_package_keeps_the_real_actions_and_omits_the_eight_files",
+      "test_management_capacity.Chain.test_allocation_arrival_withdrawal_and_return_reach_the_writer",
+      "test_management_capacity.Reply.test_applied_set_stays_applied_when_the_view_fails",
+      "test_management_capacity.Reply.test_rejected_set_and_failed_read_are_not_applied",
+      "test_management_capacity.Reply.test_unreadable_city_facts_are_unknown_not_unspecialized",
+      "test_management_capacity.Rules.test_design_arrival_table",
+      "test_management_capacity.Rules.test_design_residual_table",
+      "test_management_capacity.Rules.test_partial_withdrawal_and_unarrived_points",
+      "test_management_capacity.Rules.test_request_parse_is_strict",
+      "test_management_capacity.Runtime.test_catch_up_after_unseen_turns_and_view",
+      "test_management_capacity.Runtime.test_loss_releases_and_recapture_starts_from_zero",
+      "test_management_capacity.Runtime.test_pool_city_and_whole_draft_rejections",
+      "test_management_capacity.Runtime.test_set_tick_and_active_notifications",
+      "test_management_capacity.Wiring.test_active_rule_requests_and_packaging",
+      "test_research_apply_gold_range.GoldRange.test_out_of_encoding_value_is_rejected_not_clamped",
+      "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere",
+      "test_research_apply_gold_range.GoldRange.test_writer_encodes_combined_depths_up_to_the_cap"
     ],
     "O8IntegrationCandidate": [
       "test_o8_integration_candidate",
@@ -2843,7 +2859,8 @@
       "test_refactor_s6b",
       "test_refactor_s7a3",
       "test_refactor_s7a4",
-      "test_refactor_s7a6"
+      "test_refactor_s7a6",
+      "test_research_apply_gold_range"
     ],
     "Mod/ResearchCross.lua": [
       "test_refactor_s5d1",
@@ -3165,6 +3182,9 @@
     ],
     "Mod/CityInheritanceRead.lua": [
       "test_o8_residual_cleanup"
+    ],
+    "Mod/ManagementCapacity.lua": [
+      "test_management_capacity"
     ]
   },
   "exclusions": {

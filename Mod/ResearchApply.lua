@@ -5,7 +5,9 @@ include('ResearchApplyModel')
 -- Sole RES_L3_APPLY writer. Native Campus specialist yield, never city flat compensation.
 SPCResearchApply={}
 local M=SPCResearchApply
-M.Bits=5 -- max current Gold coefficient30; rejects overflow, never clamps
+-- Per-yield carrier bits. Encoding limit, not a gameplay cap: overflow is
+-- rejected, never clamped. Gold reaches 3*(D10+D10)=60 per specialist.
+M.Bits={FOOD=5,PRODUCTION=5,GOLD=6,CULTURE=5,FAITH=5}
 local function name(y,i) return 'BUILDING_SPC_RESEARCH_APPLY_'..y..'_'..i end
 function M.Start(P,shared)
  local data={ready=false,busy=false,errors={},changes=0};shared.ResearchApply=data
@@ -15,7 +17,7 @@ function M.Start(P,shared)
  local function validate()
   if definitions then return end
   local rows=assert(P.Rows('Building_CitizenYieldChanges'),'AP_DATABASE_UNKNOWN');local nextOwned={}
-  for _,y in ipairs(SPCResearchApplyModel.Yields) do for i=0,M.Bits-1 do
+  for _,y in ipairs(SPCResearchApplyModel.Yields) do for i=0,M.Bits[y]-1 do
    local r=assert(P.Info('Buildings',name(y,i)),'AP_BUILDING_MISSING')
    nextOwned[#nextOwned+1]={id=r.Index,name=name(y,i)}
    assert(r.PrereqDistrict=='DISTRICT_CAMPUS' and r.CitizenSlots==0 and r.Housing==0,'AP_BUILDING_MISMATCH')
@@ -54,14 +56,14 @@ function M.Start(P,shared)
   end)
   local p=SPCResearchApplyModel.Plan(f,v,workers)
   p.depth=v;p.plot=campus.plot;p.district=campus.id;p.active=f.active;p.warnings=warnings
-  for _,y in ipairs(SPCResearchApplyModel.Yields) do assert(p.per[y]>=0 and p.per[y]<2^M.Bits,'AP_ENCODING_RANGE') end
+  for _,y in ipairs(SPCResearchApplyModel.Yields) do assert(p.per[y]>=0 and p.per[y]<2^M.Bits[y],'AP_ENCODING_RANGE') end
   return p
   end,true)
  end
  local function installed(c)
   local b=c:GetBuildings();local rows={};local amounts={}
   for _,y in ipairs(SPCResearchApplyModel.Yields) do amounts[y]=0
-   for i=0,M.Bits-1 do
+   for i=0,M.Bits[y]-1 do
     local id=assert(P.Info('Buildings',name(y,i)),'AP_BUILDING_MISSING').Index
     local yes=P.HasBuilding(b,id);assert(type(yes)=='boolean','AP_CARRIER_UNKNOWN')
     local row={id=id,yes=yes,y=y,bit=i}
@@ -136,7 +138,7 @@ function M.Start(P,shared)
  if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('ResearchApply',function(c,loss)
    local ids
    if ownedRegistry then ids=ownedRegistry.Names()else
-    ids={};for _,y in ipairs(SPCResearchApplyModel.Yields)do for bit=0,M.Bits-1 do ids[#ids+1]=name(y,bit)end end
+    ids={};for _,y in ipairs(SPCResearchApplyModel.Yields)do for bit=0,M.Bits[y]-1 do ids[#ids+1]=name(y,bit)end end
    end
    shared.CityProgressionStore.RemoveOwned(c,loss,ids)
  end)end

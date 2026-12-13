@@ -6,7 +6,7 @@ import sqlite3
 import subprocess
 import unittest
 from unittest.mock import patch
-from refactor_harness import Context,ROOT,TrackedLua51,SOURCES,legacy_source_observation,measure
+from refactor_harness import Context,ROOT,TrackedLua51,SOURCES,legacy_source_observation,measure,b567_research_apply_bits
 from test_refactor_s5d4c1 import actual
 
 
@@ -19,6 +19,7 @@ def old_source():
     infra=ROOT/'Mod'/'ResearchInfrastructure.lua'
     assert originals[infra].count('local amount=p.workers>0 and p.d or 0')==1
     originals[infra]=originals[infra].replace('local amount=p.workers>0 and p.d or 0','local amount=p.workers>0 and 4+p.d or 0')
+    apply=ROOT/'Mod'/'ResearchApply.lua';originals[apply]=b567_research_apply_bits(originals[apply])
     originals.pop(ROOT/'Mod'/'ResearchChair.lua')
     digests={sha256(text.encode()).hexdigest():'historical/55106b4/'+str(p.relative_to(ROOT))for p,text in originals.items()}
     def read(p,*a,**kw):return originals[p]if p in originals else previous(p,*a,**kw)

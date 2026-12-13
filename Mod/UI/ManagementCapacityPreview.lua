@@ -187,7 +187,8 @@ local function buildRow(sample)
   else
     -- Capacity can be allocated before the city has a specialization; it has no levels to show yet.
     row.Emblem:SetIcon("ICON_DISTRICT_CITY_CENTER", 50)
-    row.Title:SetText(Locale.Lookup("LOC_SPC_CAP_CITY_UNSPECIALIZED"))
+    -- An unreadable fact is not "no specialization".
+    row.Title:SetText(Locale.Lookup(sample.unknown and "LOC_SPC_CAP_CITY_FACTS_UNKNOWN" or "LOC_SPC_CAP_CITY_UNSPECIALIZED"))
     for level = 1, perCity do row["Path" .. level]:SetHide(true) end
   end
   row.Minus:RegisterCallback(Mouse.eLClick, function() adjust(sample, -1) end)
@@ -203,7 +204,8 @@ local function apply(value)
   for _, city in ipairs(value.cities) do
     local sample = {cityID=city.cityID, name=city.name, potential=city.potential or 0,
       arrived=city.effective, assigned=city.allocated, draft=city.allocated,
-      profession=professions[city.specialization] and city.specialization or nil}
+      profession=professions[city.specialization] and city.specialization or nil,
+      unknown=city.specialization == "UNKNOWN"}
     samples[#samples+1] = sample
     rows[#rows+1] = buildRow(sample)
   end
@@ -228,8 +230,10 @@ local function receive()
   if reply.view then apply(reply.view) end
   if not reply.ok then
     notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_FAILED" or "LOC_SPC_CAP_READ_FAILED", reason(reply.reason))
-  elseif action == "CAPACITY_SET" then
-    LuaEvents.SPC_ManagementCapacityChanged()
+  else
+    if action == "CAPACITY_SET" then LuaEvents.SPC_ManagementCapacityChanged() end
+    -- An applied allocation whose fresh view failed: say so, never "not applied".
+    if not reply.view then notice = Locale.Lookup("LOC_SPC_CAP_APPLIED_VIEW_FAILED", reason(reply.viewReason)) end
   end
   render()
   refreshHud()

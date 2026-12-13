@@ -215,6 +215,17 @@ class TrackedLua51:
         return result
 
 
+def b567_research_apply_bits(source):
+    """B567 accepted delta (Advisor C0) for frozen ResearchApply sources: per-yield
+    carrier bits, Gold weight 32. Frozen differentials compare owner structure,
+    not the old 5-bit Gold encoding that rejected coefficients above 31."""
+    assert source.count('M.Bits=5 -- max current Gold coefficient30; rejects overflow, never clamps') == 1
+    assert source.count('M.Bits-1') == 3 and source.count('2^M.Bits,') == 1
+    source = source.replace('M.Bits=5 -- max current Gold coefficient30; rejects overflow, never clamps',
+                            'M.Bits={FOOD=5,PRODUCTION=5,GOLD=6,CULTURE=5,FAITH=5}')
+    return source.replace('M.Bits-1', 'M.Bits[y]-1').replace('2^M.Bits,', '2^M.Bits[y],')
+
+
 def separate_legacy_event_namespaces(source):
     """Explicit native-double profile only; real Events/GameEvents are distinct.
     Frozen fixture source and every property assertion remain unchanged.

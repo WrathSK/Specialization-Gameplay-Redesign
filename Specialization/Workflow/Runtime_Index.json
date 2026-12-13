@@ -361,9 +361,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/Data/ResearchApply.sql": {
-      "sha256": "6fe79eb49be9282c2507d616d1c975b1a84ee5bf3847e341a9c06f5fe68fc0e3",
+      "sha256": "1c3c348df6edff3172ab8adec8988205b0c22b02baa9261f1b88e792072576d5",
       "review_source": "Specialization/Architecture/v2/P0_D2_Research_Apply.md",
-      "provenance": "B085 P0-D2 reviewed per-specialist floor; protected other files unchanged"
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/Data/ResearchChair.sql": {
       "sha256": "35f33ed4ecf35790addb1c6c1d707fec498854d58e4686e3562d0b815929a4b2",
@@ -536,9 +536,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "12c36c4c38cb38c78cdad31f779e2abe17b015b8832bc3ceb2ae70e6be509808",
+      "sha256": "0c5f7d365895e9c06f82b7969330bf15cfad1c9f0ddf7ecc8f7fa63fcda760f7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -634,9 +634,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "0563a66a0b02a8b85f8b96b0432fb79c655bc5d1bb2e5f0cd059d98018d0b27c",
+      "sha256": "abc59e80df5c46ddf8c59efd0855d28448101b439529d28a4db7c8060741cf2b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -644,9 +644,9 @@
       "provenance": "S1088 confirms in the actual local package that the existing load-close and supported-turn callbacks take over B055 Great Work cleanup with the old startup UI absent."
     },
     "Mod/ResearchApply.lua": {
-      "sha256": "61d2d0bc74d4b4a7d8216a68485bf4fe31b9251a58929ce7f283c34669d914ef",
+      "sha256": "0cda3dd78c8c6924e84d10a2b9f7f1aa556433a09e36102fb5ce1cc7404be150",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0921 B427.454 verifies independent Research Apply and Chair takeover and unchanged scoped write order."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/ResearchApplyModel.lua": {
       "sha256": "9d314384af5328a577ebc5d1e4188cd51ae69f1f8d5160f32ba8b42aadb0a49e",
@@ -773,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "d4ee7d8ac538fce7290f8ba83208d6329723e01513791a0ec76a424b570f1505",
+      "sha256": "03e9094f896bf997dcc0e0f6a7e54b279634a88a1359238cfbe128d3e2c0777d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1642,14 +1642,14 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "7f6fdf8380681661dc6555c245b78826a5ceb0666cdc5f9797c91476b7478273",
+      "sha256": "2d08c67e1eaf6aaf0ee41740eb1c13c770b198a6f79f6d1e18207dec547d32b9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
-      "sha256": "f23f832220da51e897cd6210461b31532931e6059dd3180c8df14f44e280c671",
+      "sha256": "bb2c6d87088a9d3485aad0ebc030aa5fc9d368f81e481e7cd887236dd60c3d0f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
     },
     "Mod/Textures/SPC_Institutions_24.dds": {
       "sha256": "8cba53829ee7265d85fd9da83ed65b0df1af5aaba4af77d908235c8a040d4a93",

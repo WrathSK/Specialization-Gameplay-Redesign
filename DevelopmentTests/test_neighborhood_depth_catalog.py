@@ -102,7 +102,7 @@ class NeighborhoodDepthTests(unittest.TestCase):
             sql.executescript((M / 'Data/ResearchApply.sql').read_text())
             cls.carriers = [dict(row, Index=10000 + index, IsWonder=False) for index, row in enumerate(sql.execute('SELECT * FROM Buildings'))]
             cls.yields = [dict(row) for row in sql.execute('SELECT * FROM Building_CitizenYieldChanges')]
-            assert len(cls.carriers) == len(cls.yields) == 25
+            assert len(cls.carriers) == len(cls.yields) == 26  # B567: Gold weight-32 carrier
 
     def runtime(self):
         lua = fixture_ns['runtime']()

@@ -147,6 +147,83 @@ class Runtime(unittest.TestCase):
         """)
 
 
+def capacity_request(lua):
+    """The actual CAPACITY_READ/SET branch of Gameplay.lua as a function."""
+    text = (M / 'Gameplay.lua').read_text()
+    a = text.index('  if params.Action=="CAPACITY_READ" or params.Action=="CAPACITY_SET" then')
+    b = text.index('\n  end\n', a) + len('\n  end\n')
+    lua.execute('P.Scalar=tostring;function request(playerID,params)\n' + text[a:b] + 'end')
+
+
+class Reply(unittest.TestCase):
+    """B567 (Advisor C5): the reply reports the action's own outcome."""
+    def test_applied_set_stays_applied_when_the_view_fails(self):
+        lua = runtime();capacity_request(lua)
+        lua.execute("""
+        shared.ManagementCapacity=C;local view=C.View;C.View=function()error('CAPACITY_VIEW_BROKEN')end
+        request(0,{Action='CAPACITY_SET',Token='t1',Allocations='1:2'})
+        local r=shared.CapacityReply
+        assert(r.token=='t1' and r.ok==true and r.reason==nil and r.view==nil)
+        assert(r.viewReason:find('CAPACITY_VIEW_BROKEN') and row(1).allocated==2)
+        C.View=view
+        """)
+
+    def test_rejected_set_and_failed_read_are_not_applied(self):
+        lua = runtime();capacity_request(lua)
+        lua.execute("""
+        shared.ManagementCapacity=C
+        request(0,{Action='CAPACITY_SET',Token='t2',Allocations='1:4;2:4;3:4'})
+        local r=shared.CapacityReply
+        assert(r.ok==false and r.reason:find('CAPACITY_POOL_EXCEEDED') and r.view and r.viewReason==nil)
+        C.View=function()error('CAPACITY_VIEW_BROKEN')end
+        request(0,{Action='CAPACITY_READ',Token='t3'})
+        r=shared.CapacityReply;assert(r.ok==false and r.reason:find('CAPACITY_VIEW_BROKEN') and r.view==nil)
+        """)
+
+    def test_unreadable_city_facts_are_unknown_not_unspecialized(self):
+        lua = runtime()
+        lua.execute("""
+        local read=shared.EffectiveFacts.Read
+        shared.EffectiveFacts.Read=function(pid,c)if c:GetID()==2 then error('FACTS_DOWN')end;return read(pid,c)end
+        local v=C.View(0);assert(v.cities[2].specialization=='UNKNOWN' and v.cities[3].specialization=='NONE')
+        """)
+        ui = (M / 'UI' / 'ManagementCapacityPreview.lua').read_text()
+        self.assertIn('unknown=city.specialization == "UNKNOWN"', ui)
+        self.assertIn('LOC_SPC_CAP_CITY_FACTS_UNKNOWN', ui)
+        self.assertIn('LOC_SPC_CAP_APPLIED_VIEW_FAILED', ui)
+        text = (M / 'Text' / 'ManagementCapacityPreview.sql').read_text()
+        for tag in ('LOC_SPC_CAP_CITY_FACTS_UNKNOWN', 'LOC_SPC_CAP_APPLIED_VIEW_FAILED'):
+            self.assertEqual(text.count("'" + tag + "'"), 2, tag)
+
+
+class Chain(unittest.TestCase):
+    """B567: actual Set/Tick -> EffectiveFacts ACTIVE -> capacity notification ->
+    an effect writer (Restructuring access marker) on the shared Store fixture.
+    The fixture's NativeFacts forwards to its listeners; FactChanges emission is
+    covered by the NativeFacts tests."""
+    def test_allocation_arrival_withdrawal_and_return_reach_the_writer(self):
+        from test_b247_restructuring import runtime as restructuring
+        lua = restructuring(True)
+        lua.execute((M / 'ManagementCapacity.lua').read_text())
+        lua.execute("""
+        points=8;Players[0].GetGovernors=function()return {GetGovernorPoints=function()return points end}end
+        shared.NativeFacts.Capacity=function(pid,ids)T.capacity(pid)end
+        -- The fixture guards Game writes to Store keys; the capacity ledger is its own key.
+        local set,get=P.SetProperty,Game.GetProperty;local ledger={}
+        local function mine(k)return type(k)=='string' and k:sub(1,#SPCManagementCapacity.KEY)==SPCManagementCapacity.KEY end
+        P.SetProperty=function(o,k,v)if o==Game and mine(k)then ledger[k]=v;return end;return set(o,k,v)end
+        Game.GetProperty=function(self,k)if mine(k)then return ledger[k]end;return get(self,k)end
+        SPCManagementCapacity.Start(P,shared);local C=shared.ManagementCapacity
+        local id=source:GetID();local now=Game.GetCurrentGameTurn()
+        local function access()return source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS end
+        C.Set(0,{[id]=4});assert(T.control(source).active==0,'allocation arrives from the next turn')
+        Game.GetCurrentGameTurn=function()return now+4 end;C.Tick(0)
+        assert(T.control(source).active==4 and access())
+        C.Set(0,{[id]=3});assert(T.control(source).active==3 and not access(),'withdrawal is immediate')
+        C.Set(0,{[id]=4});assert(T.control(source).active==4 and access(),'same-turn return restores at once')
+        """)
+
+
 class Wiring(unittest.TestCase):
     def test_active_rule_requests_and_packaging(self):
         facts = (M / 'EffectiveFacts.lua').read_text()
