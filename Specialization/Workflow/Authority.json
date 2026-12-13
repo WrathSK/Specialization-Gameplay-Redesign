@@ -10,7 +10,7 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1214",
+    "status": "S1215",
     "runtime": "B567.594 / modinfo594",
     "military": "D0071",
     "harbor": "D0072",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "062fd82a890f335a82816b5ed54f36b9ac7fb0dd",
-  "current_batch": "B566_AUDIT_FIXES_AWAITING_INSTALL_AND_USER_GAME_TEST",
-  "next_batch": "Install B567.594, then the Owner starts a new game and tests management capacity (allocate/confirm, per-turn arrival, withdrawal and re-allocation, city loss and recapture) and Applied Research Gold above combined depth 10. Then D0074 Design wording cleanup and later B566 audit follow-up batches.",
+  "runtime_commit": "9cc13e86f23f3a1112528a0263a46cbe81f97d12",
+  "current_batch": "B566_AUDIT_FIXES_AWAITING_USER_GAME_TEST",
+  "next_batch": "B567.594 installed. Owner starts a new game and tests management capacity (allocate/confirm, per-turn arrival, withdrawal and re-allocation, city loss and recapture) and Applied Research Gold above combined depth 10. Then D0074 Design wording cleanup and later B566 audit follow-up batches.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B566.593 / modinfo593 temporary, 313/313 MATCH at 3fa45e4261082172d14c8e26051cde32677f2e3dc71b65256b0bead08a9d3649. Receipt B566.593-062fd82-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B567.594 / modinfo594 temporary, 313/313 MATCH at f63980e9650c2d9622bd6eb947b88f91d116231906a333f40a6482955d7ac60b. Receipt B567.594-9cc13e8-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1214 D0073 A0192. B567.594 B566 audit fixes local; B566.593 still installed; awaiting install and native test (new game).",
+  "context_review_status": "S1215 D0073 A0192. B567.594 B566 audit fixes installed as temporary package; awaiting native test (new game).",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

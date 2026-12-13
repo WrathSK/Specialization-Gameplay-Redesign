@@ -11,7 +11,7 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1214",
+    "status": "S1215",
     "runtime": "B567.594 / modinfo594",
     "military": "D0071",
     "harbor": "D0072",
@@ -61,7 +61,7 @@
   "result": {
     "runtime_identity": {
       "source": "B567.594 / modinfo594 adds B566 audit fixes on top of the B566 management capacity cutover (D0067+D0073): Applied Research Gold gets a weight-32 carrier so Commercial Hub + Harbor coefficients up to 60 encode (C0); a capacity SET that applied stays applied when the fresh view fails, and unreadable city facts show as unknown, not unspecialized (C5). Capacity and Gold range suites join CurrentGameplay. New game required.",
-      "installed": "B566.593 / modinfo593 temporary, 313/313 MATCH at 3fa45e4261082172d14c8e26051cde32677f2e3dc71b65256b0bead08a9d3649. Receipt B566.593-062fd82-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "installed": "B567.594 / modinfo594 temporary, 313/313 MATCH at f63980e9650c2d9622bd6eb947b88f91d116231906a333f40a6482955d7ac60b. Receipt B567.594-9cc13e8-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
