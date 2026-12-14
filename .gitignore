@@ -57,3 +57,37 @@ Crash-*.txt
 # Local research Markdown; Primary publishes reviewed Stable checkpoints under W0005.
 /Specialization/Reports/Technical/Investigations/*/**/*.md
 /Specialization/Reports/Advisory/*/**/*.md
+
+# Reproducible Balance_Model outputs. Keep source observations visible.
+/Specialization/Reports/Advisory/Balance_Model/abilities.csv
+/Specialization/Reports/Advisory/Balance_Model/capital.csv
+/Specialization/Reports/Advisory/Balance_Model/choice.csv
+/Specialization/Reports/Advisory/Balance_Model/city_scale.csv
+/Specialization/Reports/Advisory/Balance_Model/construction.csv
+/Specialization/Reports/Advisory/Balance_Model/cost_trial.csv
+/Specialization/Reports/Advisory/Balance_Model/coverage.csv
+/Specialization/Reports/Advisory/Balance_Model/culture_path.csv
+/Specialization/Reports/Advisory/Balance_Model/dialogue.csv
+/Specialization/Reports/Advisory/Balance_Model/elbow.csv
+/Specialization/Reports/Advisory/Balance_Model/expeditions.csv
+/Specialization/Reports/Advisory/Balance_Model/index.html
+/Specialization/Reports/Advisory/Balance_Model/liquidity.csv
+/Specialization/Reports/Advisory/Balance_Model/manuscripts.csv
+/Specialization/Reports/Advisory/Balance_Model/network_trial.csv
+/Specialization/Reports/Advisory/Balance_Model/owner_order.csv
+/Specialization/Reports/Advisory/Balance_Model/owner_pace.csv
+/Specialization/Reports/Advisory/Balance_Model/owner_timing.csv
+/Specialization/Reports/Advisory/Balance_Model/playback.csv
+/Specialization/Reports/Advisory/Balance_Model/playback_turns.csv
+/Specialization/Reports/Advisory/Balance_Model/portfolios.csv
+/Specialization/Reports/Advisory/Balance_Model/round2.html
+/Specialization/Reports/Advisory/Balance_Model/settle.csv
+/Specialization/Reports/Advisory/Balance_Model/settle.html
+/Specialization/Reports/Advisory/Balance_Model/settle_turns.csv
+/Specialization/Reports/Advisory/Balance_Model/study.csv
+/Specialization/Reports/Advisory/Balance_Model/teams.csv
+/Specialization/Reports/Advisory/Balance_Model/threshold.csv
+/Specialization/Reports/Advisory/Balance_Model/turns.csv
+/Specialization/Reports/Advisory/Balance_Model/wenqin_nodes.csv
+/Specialization/Reports/Advisory/Balance_Model/wenqin_study.csv
+/Specialization/Reports/Advisory/Balance_Model/wenqin_turns.csv
