@@ -10,7 +10,7 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1216",
+    "status": "S1217",
     "runtime": "B568.595 / modinfo595",
     "military": "D0071",
     "harbor": "D0072",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "9cc13e86f23f3a1112528a0263a46cbe81f97d12",
-  "current_batch": "B568_CAPACITY_HUD_REFRESH_AWAITING_INSTALL",
-  "next_batch": "Install B568.595 (old saves stay usable). The Free City HUD refresh is accepted during later play, not a separate test. Then D0074 Design wording cleanup and later B566 audit follow-up batches.",
+  "runtime_commit": "43bfe3fedefb8ef93b937284053773b2259ea54b",
+  "current_batch": "B568_INSTALLED_ACCEPT_DURING_PLAY",
+  "next_batch": "B568.595 installed (old saves usable). The Free City HUD refresh is accepted during later play, not a separate test. Then D0074 Design wording cleanup and later B566 audit follow-up batches.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B567.594 / modinfo594 temporary, 313/313 MATCH at f63980e9650c2d9622bd6eb947b88f91d116231906a333f40a6482955d7ac60b. Receipt B567.594-9cc13e8-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B568.595 / modinfo595 temporary, 313/313 MATCH at 0d0b0d0308f9fff1b8ee604833062c066752dd27db735fe9262d554a7bbdcc37. Receipt B568.595-43bfe3f-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1216 D0073 A0192. B566.593 + B567.594 USER_GAME_TEST_PASS (Owner new game 2026-12-17). B568.595 capacity HUD refresh and capacity development trace local; B567.594 still installed.",
+  "context_review_status": "S1217 D0073 A0192. B566.593 + B567.594 USER_GAME_TEST_PASS (Owner new game 2026-12-17). B568.595 installed as temporary package; HUD refresh accepted during later play.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
