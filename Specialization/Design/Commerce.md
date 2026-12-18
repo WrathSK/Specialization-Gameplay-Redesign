@@ -83,7 +83,7 @@ v0.1只开放以下五个领域；商业中心自身不属于目标，军事、�
 1. 本城；
 2. 与本城存在至少一条**当前有效、直接、国内商路**连接，且**持有所选领域对应专业身份**的其它本国城市。
 
-本城免除对应专业身份要求，但仍须拥有该领域的本地区域。外部来源不要求最低ACTIVE、总督、Potential或对应区域当前存在；身份不等于ACTIVE。
+本城免除对应专业身份要求，但仍须拥有该领域的本地区域。外部来源不要求最低ACTIVE、专业管理容量、Potential或对应区域当前存在；身份不等于ACTIVE。
 
 商路**任意方向**即可：商业城→另一城，或另一城→商业城。无需双向路线、历史合作关系或“深度合作”。仅通过网络间接收到分发，不能替代这里的直接商路资格。
 
@@ -206,7 +206,7 @@ D0070加入25%基础利润率，C同样作用于基础部分。r是10回合期�
 
 ### 已签合同：普通资格延续与易主终止
 
-资本投资和发展投资一旦确认，即使来源城后来总督离开、ACTIVE下降或失去商业身份，资本投资仍按确认时锁定内容执行到正常结算，发展投资持续到其完成条件。风险结果不重抽。来源资格失效只阻止签新合同。
+资本投资和发展投资一旦确认，即使来源城后来专业管理容量撤回、ACTIVE下降或失去商业身份，资本投资仍按确认时锁定内容执行到正常结算，发展投资持续到其完成条件。风险结果不重抽。来源资格失效只阻止签新合同。
 
 但是关键合同城市Owner变化是**合同主体断裂**，立即异常终止，不能把普通资格连续执行套到易主：
 
@@ -291,7 +291,7 @@ D0057：同一区域当前有多个合格下一阶候选时，采用其中的**�
 
 商业ACTIVE IV解锁特殊团队，标准速度首版 **500生产力**，仅生产训练。不能金币／信仰购买、大商人兑换／献祭／招募赠送或其它即时取得。
 
-已训练团队是原Owner的独立资产，训练来源城总督离开、ACTIVE下降、退出商业或易主，都不自动销毁、转交团队。团队绑定一座已有当前身份且**Potential≥2**的目标，不能跨城转移资本。启动REALLOCATING后，主要生命周期属于该事务／目标城，训练来源仅为provenance；训练来源易主不能中止另一座目标城的重组，目标易主才触发下述特殊终止。
+已训练团队是原Owner的独立资产，训练来源城专业管理容量撤回、ACTIVE下降、退出商业或易主，都不自动销毁、转交团队。团队绑定一座已有当前身份且**Potential≥2**的目标，不能跨城转移资本。启动REALLOCATING后，主要生命周期属于该事务／目标城，训练来源仅为provenance；训练来源易主不能中止另一座目标城的重组，目标易主才触发下述特殊终止。
 
 | 阶段 | 行动位置与条件 | 结果 |
 |---|---|---|
@@ -427,12 +427,12 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 
 [返回Design导航](README.md)。本文是完整阅读呈现，不是独立Gameplay authority。用户Design Talk经确认后由Codex维护正式来源，并同步实际受影响的阅读章节。
 
-- [商业D0072正式内容](Content/Commerce_D0072.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
+- [商业D0074正式内容](Content/Commerce_D0074.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
 - [A–D生命周期接受审阅](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)及[D0039公式收口](../Historical/Design/Reviews/Commerce_D0039_Review.md)与[ChangeLog](Design_ChangeLog.md)：关闭项、代数解释和真实未决；不在Review另设公式权威。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
-- [Shared D0073](Content/Shared_D0073.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
+- [Shared D0074](Content/Shared_D0074.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
 - [D0032历史冻结](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0032.json)及[历史审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)：主体接受与旧效果退出；其中本轮已关闭的TBD不再当前。
-- [工业当前内容](Content/Industry_D0071.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
+- [工业当前内容](Content/Industry_D0074.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
 
 实现、部署与验证统一见[Status](../Status/Specialization_P0_Status.md)。本轮仅Design同步，不授予Commercialization／投资／重组实现或新部署授权。
 

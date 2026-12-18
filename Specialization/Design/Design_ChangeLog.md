@@ -3,8 +3,29 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0073
+Latest Accepted Design Revision: D0074
 Document State: ACCEPTED
+
+## Accepted D0074 — 2026-12-17
+
+负责人批准专业管理容量的措辞整理，玩法不变：
+
+- 写明三项 B566 实施时负责人已作的决定：界面调整只是草稿，确认后整份一次生效，超出额度或含非己方城市则整份不生效，关闭或撤销即丢弃；己方尚未专业化的城市也可预先分配，容量照常到位，取得专业后按已生效容量计算 ACTIVE；城市易主时原主人的分配立即退回全国额度、余温清零，重新取得后从零开始。
+- 各专业正文、Spec 与当前内容中，把“总督离开／调走／不连续驻扎”作为等级下降原因或来源条件的旧措辞，改为专业管理容量撤回或调走。商业内容字段 `governor_active` 改名 `capacity_active`。
+- 保留：原生总督点与任命、政府专业中的总督头衔、Neutralize Governor 间谍行动，以及“不按总督就任时间排序”等否定句。
+- 军事内容无此类措辞，仍为 D0071。各专业内容的 `shared_contract_ref` 仍为 Shared D0069。
+
+本修订不授权实施、部署或实机测试；运行时已按 B566 实施这些决定。[容量规则](Shared.md#开拓者投资与专业管理容量)
+
+Accepted Spec SHA256: `c418d19854f9454259b928d64a40f5db06ba80052d3137e37f2b576560391a1f`
+- [Shared D0074](Content/Shared_D0074.json) SHA256 `34f64d3b0588706c198a24cbc47c011bc2e5aec83ac7a34a600918333fae6c38`
+- [Research D0074](Content/Research_D0074.json) SHA256 `796b3bee0fac17606ead954eb1856e6a7f126835632411ef27920dbb0402818e`
+- [Culture D0074](Content/Culture_D0074.json) SHA256 `05d1d0ee0e0745dd934ec6919612558eea7194ede8e41ed8b5fde656aaad221f`
+- [Commerce D0074](Content/Commerce_D0074.json) SHA256 `98d73e3b9782d2259183b9046b85be34c95149623a3dd5d67ec444b20c6c32de`
+- [Industry D0074](Content/Industry_D0074.json) SHA256 `60764f18e7a69902e71d4f56e30309e5692555f3e524b9d2e1846d7fc14545d0`
+- [Harbor D0074](Content/Harbor_D0074.json) SHA256 `0bd95de0a3ef2eddbd1f5f03ba5d545f6e9b12a1b5ac67052195821b8e312dbd`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4fd67d1d2de033952f87ffdfe68b27c8e2bf55e2/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0073 — 2026-12-07
 

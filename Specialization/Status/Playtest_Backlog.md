@@ -21,7 +21,9 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 
 ## Pre-release polish
 
-**Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. The window is still a display-only preview with example data; connecting it to real capacity is separate work. In that pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
+**Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
+
+**Network abilities have no display home (Owner 2026-12-17, placement to decide).** 科研网络 (Research Network) appears neither in the city's institution panel nor in the level cards of the management capacity window, so a player cannot see it next to the other abilities. Similar network abilities may share the gap. The Owner will choose where to show them; nothing is scheduled or changed until then.
 
 **Optional, not scheduled: city-card emblem.** The city card currently shows the native district icon (Campus, Theater Square and so on). Possible alternatives are the emblem from the city banner, or the ordinary profession level badge for the city's current level. Recorded on 2026-11-25 as an option for the polish pass. Nothing has changed yet.
 

@@ -134,7 +134,7 @@ Gold／Faith均为正式合法购买渠道，设计上使用同一标准化折�
 
 ### 工程实践
 
-**N＝本城历史上真实完成的奇观数量**。不看完成时Owner、Industry身份、ACTIVE或Governor；历史属于城市工程经验，易主随城，不是当前主人的个人建造记录。
+**N＝本城历史上真实完成的奇观数量**。不看完成时Owner、Industry身份、ACTIVE或专业管理容量；历史属于城市工程经验，易主随城，不是当前主人的个人建造记录。
 
 实践仍需当前Industry ACTIVE IV才利用。累计门槛**1／3／6**形成三档：N0无实践档、成本150%；N1–2第一档140%；N3–5第二档130%；N6+第三档120%。仅降低训练／组建施工队的组织损耗，不改变队伍施工力，不再强化标准化，也不是奇观直接再加速奇观。三级只能使用150%基础成本。
 
@@ -206,8 +206,8 @@ L属于**A类城市历史账本**，与文明历史B的E、城市真实完成数
 
 [返回Design导航](README.md)。正文是阅读呈现，正式来源保持原权威。
 
-- [工业当前内容](Content/Industry_D0071.json)：全部本地效果、目录、历史、网络、队伍与容量。
-- [当前Spec](Specialization_v0.1_Design_Spec.md)：IND引用与取代边界；[Shared](Content/Shared_D0073.json)。
+- [工业当前内容](Content/Industry_D0074.json)：全部本地效果、目录、历史、网络、队伍与容量。
+- [当前Spec](Specialization_v0.1_Design_Spec.md)：IND引用与取代边界；[Shared](Content/Shared_D0074.json)。
 - [A–D生命周期接受](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：模板与工程实践随城，工程传统属实际完成文明。
 - [冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)、[容量接受记录](Design_ChangeLog.md)：D0032关闭容量2，旧D0031未决描述不覆盖它。
 - [旧施工合同](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Revisions/Specialization_Design_Spec_D0026.md)：只用当前内容明确保留的成本／速度／劳动力／拒绝与溢出规则，不恢复旧解锁和目标。

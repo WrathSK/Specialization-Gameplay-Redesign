@@ -94,7 +94,7 @@ HD标准四级学院建筑链、专家满员时，与合并前两项之和对照
 
 ### 学术传统
 
-本城第一次永久达到科研潜力四级后开始积累传统年龄。**仍保持科研身份时，ACTIVE暂时不足四级、专家变化或总督不连续驻扎都不暂停年龄。** 当前效果仅在ACTIVE四级生效。
+本城第一次永久达到科研潜力四级后开始积累传统年龄。**仍保持科研身份时，ACTIVE暂时不足四级、专家变化或专业管理容量调走都不暂停年龄。** 当前效果仅在ACTIVE四级生效。
 
 | 标准速度累计合格年龄 | 城市科技加成 |
 |---|---:|
@@ -201,7 +201,7 @@ D沿用共同定义，不按环境另行归一。先把全部D相加，再乘K�
 
 [返回Design导航](README.md)。本页呈现正式规则及明确标出的临时例外，不是独立Design权威。
 
-- [科研正式内容](Content/Research_D0072.json)：全部机构、能力、九领域、传统与洞见突破合同。
+- [科研正式内容](Content/Research_D0074.json)：全部机构、能力、九领域、传统与洞见突破合同。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：RES及仍有效的NET-RC-001至005、OPEN-06；[Shared](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Shared_D0042.json)统一解释旧D用语。
 - [A–D生命周期接受](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：学术传统跨Owner随城，身份暂停和数值保持。
 - [学以致用修订](../Historical/Design/Reviews/Research_D0030_Review.md)、[传统身份暂停](../Historical/Design/Reviews/Boundary_D0031_Review.md)、[接受记录](Design_ChangeLog.md)。旧Review的无上限V或领域数量算法不覆盖当前内容。

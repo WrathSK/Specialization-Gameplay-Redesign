@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0073
+Design Revision: D0074
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-07
-Acceptance Evidence: 负责人确定专业管理容量的撤回余温（内部工作名，不向玩家显示）：撤走的已生效容量转为本城余温、每回合衰减1点，分回本城时余温部分当回合生效。
-Previous Accepted Revision: [D0072原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/e7f14b4606ba218b28381837479d3abe1e929790/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0073
+Acceptance Date: 2026-12-17
+Acceptance Evidence: 负责人批准D0074：写明专业管理容量的草稿确认、尚未专业化城市预先分配与易主退回额度（均为B566实施时负责人已作的决定），并把“总督离开／调走”作为等级下降原因的旧措辞改为专业管理容量。玩法不变。
+Previous Accepted Revision: [D0073原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4fd67d1d2de033952f87ffdfe68b27c8e2bf55e2/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0074
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0074）** 专业管理容量写明草稿确认、尚未专业化城市预先分配与易主退回额度，见PROG-003与[Shared D0074](Content/Shared_D0074.json)；各专业及本Spec中把“总督离开／调走”当作ACTIVE下降原因的旧措辞改为专业管理容量。原生总督点、总督头衔、Neutralize Governor等指原版机制的内容，以及“不按总督就任时间排序”等否定句保留。玩法不变；各专业内容的 `shared_contract_ref` 仍为 Shared D0069。
 
 **SCOPE-001（D0073）** 专业管理容量加入撤回余温（内部工作名，不向玩家显示），见PROG-003与[Shared D0073](Content/Shared_D0073.json)；其它共同规则与各专业内容不变，各专业内容的 `shared_contract_ref` 仍为 Shared D0069，其中与本次无关的定义两版相同。
 
@@ -45,7 +47,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **SCOPE-001（D0056）** 资本投资仍取当前有效ACTIVE最高的S；同级时按最早建立对应永久机构等级的城市优先，再以稳定City ID／stable key决定。不按ACTIVE首次达到、总督就任或读档观察时间排序；来源绑定与易主终止等其它合同保留。[接受记录](Design_ChangeLog.md#accepted-d0056--2026-10-18)。
 
-**SCOPE-001（D0055）** 商业化外部来源须持有对应专业身份；本城免身份要求，但仍需对应区域。外部来源不要求ACTIVE／总督／Potential／对应区域，直接国内商路资格不变。港口输入由金币改为城市总粮食（非余粮），输出仍为金币；港口专业本身不变。两项旧规则被取代，代码和原生验证未同步。[接受记录](Design_ChangeLog.md#accepted-d0055--2026-10-18)。
+**SCOPE-001（D0055）** 商业化外部来源须持有对应专业身份；本城免身份要求，但仍需对应区域。外部来源不要求ACTIVE／管理容量／Potential／对应区域，直接国内商路资格不变。港口输入由金币改为城市总粮食（非余粮），输出仍为金币；港口专业本身不变。两项旧规则被取代，代码和原生验证未同步。[接受记录](Design_ChangeLog.md#accepted-d0055--2026-10-18)。
 
 **SCOPE-001（D0054，取整保留）** 商业化每个领域先独立计算0.05×D×X×(1+0.005×有效信誉)，分别向下取整后相加；不先合并同种金币，不将此规则用于资本／发展投资等其它金币数值。其余D0050合同保留。[接受记录](Design_ChangeLog.md#accepted-d0054--2026-10-18)。
 
@@ -77,7 +79,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 未来另行复用到其它文明、启用AI或多个玩家的可能性未永久禁止，但须单独获用户范围授权并处理对应Design／兼容边界；本轮不实现、不保证这些配置。中文机构名可遵循中文语言习惯，未来英文可用朴实、普适的功能性译名，不要求逐字对应，也不自动生成或锁定英文名。
 
-**ELIG-003 — AI资格与行为边界 / ACCEPTED** AI不是特殊禁止对象；被明确启用的AI允许使用同一套规则。当前不要求额外AI planner或AI行为重写，不因AI可能不善使用Settler、商路、总督或人口政策而削弱投资、改变网络／ACTIVE或简化Community，不增加隐藏AI bonus/penalty。未来启用AI实际表现过差或过强时，另立AI/balance问题，不提前解决。
+**ELIG-003 — AI资格与行为边界 / ACCEPTED** AI不是特殊禁止对象；被明确启用的AI允许使用同一套规则。当前不要求额外AI planner或AI行为重写，不因AI可能不善使用Settler、商路、管理容量或人口政策而削弱投资、改变网络／ACTIVE或简化Community，不增加隐藏AI bonus/penalty。未来启用AI实际表现过差或过强时，另立AI/balance问题，不提前解决。
 
 **ELIG-004 — 参与者成本原则 / ACCEPTED** `Pay runtime/state cost only for participating players.` Specialization机制只需对enabled Players运行。未启用者不因Mod存在而建立新的Specialization city state、维护网络拓扑／recipient sets、计算ACTIVE、运行Community Immigration、Military训练／带教、Auxiliary support或其它专业周期更新。ELIG-005要求保留的既有永久城市数据属于休眠保存，不构成对未启用Owner运行系统的授权。
 
@@ -127,6 +129,8 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 **PROG-002** 专业确定后默认Potential Lv1。在己方城市消耗一个Settler，永久Potential +1，最高Lv4。Potential不由source数量、网络强度或网络积累产生。不凭空给没有专业的城市发专业能力。 D0042确认前只有查看／准备，无消费／潜力增加／待继承投资资产；确认后Settler消费、receipt成立和Potential更新视为原子完成。内部事件交错由技术原子性／可靠恢复解决，不存在Gameplay半份receipt、部分退款或跨Owner pending继承。
 
 **PROG-003（D0067）— 专业管理容量（工作名）** 启用专业化的玩家每实际获得 1 个总督点，全国获得 1 点独立的专业管理容量。所有授予来源均适用，包括市政、科技、奇观和领袖能力。玩家仍照常使用原生总督点。玩家通过界面在己方城市之间分配全国容量，每城 0～4 点，分配即占用、撤回即释放。增加分配时，从该玩家下一回合起，每城每回合生效 1 点，直至达到分配数。撤走已生效容量时立即降低该城上限，调入另一城仍须逐级生效。
+
+**D0074 草稿、预先分配与易主：** 界面调整只是草稿；确认后整份一次生效，超出额度或含非己方城市则整份不生效，关闭或撤销即丢弃。尚未专业化的己方城市也可预先分配，容量照常到位，取得专业后按已生效容量计算ACTIVE。城市易主时原主人的分配立即退回全国额度、余温清零，重新取得后从零开始。[容量规则](Shared.md#开拓者投资与专业管理容量)
 
 **D0073撤回余温（内部工作名，不向玩家显示）：** 撤走的已生效容量转为本城余温（最多4点），从下一回合起每回合减1点；之后给本城增加分配时，余温内的部分当回合立即生效，其余仍逐回合到位。余温不计入ACTIVE、只属本城；撤回照常当回合降低ACTIVE并触发相应规则；易主清零。第60回合撤走4点后，第60／61／62回合分回分别当回合恢复4／3／2点。[余温示例](Shared.md#开拓者投资与专业管理容量)
 
@@ -187,7 +191,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ### Shared Mechanical Vocabulary — D0028
 
-唯一当前共享定义：[Shared D0073](Content/Shared_D0073.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
+唯一当前共享定义：[Shared D0074](Content/Shared_D0074.json)。`DISTRICT_DEVELOPMENT`、`YIELD_SHARE`、`ORDINARY_INFRASTRUCTURE`、`BUILDING_CURRENT_ELIGIBILITY`、`NETWORK_LAYER`及领域映射由此维护；专业引用，不在各专业复制不同定义。
 
 **D0035语义及引用覆盖：** D正式中文名“区域基础设施深度”，即Absolute Infrastructure Depth。不是完成百分比，不要求建满=10；三层链D6、四层链D10均为允许的额外投资差异。当前不引入Relative Completeness。已有专业冻结文件中Shared_D0028引用及“区域完善度”用语，当前解释统一遵从Shared_D0045保留的D0035语义澄清；旧文件字节不变、历史解释保留。公式、稳定concept ID及其它Shared合同不变。[Consumer/目录/术语审阅](../Historical/Design/Reviews/Shared_D0035_Review.md)。
 
@@ -199,7 +203,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0072.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0074.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -227,7 +231,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **人文考察团重新挂靠（D0065）。** 已成团后需要重新指定归档城时，单位行动栏显示“选择归档城市”，取代派遣和任务。列表显示己方具有文化身份的城市。确认后，新见闻按所选城市的历史和名额归档。
 
-文化能力及任务的完整设计与首版文案：[Culture D0071](Content/Culture_D0071.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
+文化能力及任务的完整设计与首版文案：[Culture D0074](Content/Culture_D0074.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
 
 | Rule ID | 当前content条目 |
 |---|---|
@@ -244,7 +248,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Culture_Era_Presentation_D0032.md)；当次Culture_D0029玩法正文不变，D0038加入意义延展逐领域Floor例外，D0040新增城市历史生命周期，D0041澄清追加倍率隔离；D0048仅取代主题化排除，保留Dialogue隔离并登记Balance。布局/HD hook/缓存事件仍需原型，UI实施未授权；D0031调查保留历史。
 
-**CUL-LIFECYCLE-002 — ACCEPTED D0042** Dialogue完整生产回合且永久成功提交前，文化ACTIVE<III／身份退出／REALLOCATING／易主／正常生产中断取消，无倍率、无START Era成功额度、无半进度；再合法须完整重做。已训练考察团不因来源总督／ACTIVE／Identity／重组变化而退出；来源易主中止未完成任务、不转交或删除单位，旧归档失效，免费不限次重挂靠任意己方Culture Identity城，无高ACTIVE要求；无合法归档城则存续但不能开新任务。新报告只进当前有效归档城，已成功历史不迁移或删除。 D0045专业单位不可捕获／转Owner保护适用，特殊来源生命周期优先。
+**CUL-LIFECYCLE-002 — ACCEPTED D0042** Dialogue完整生产回合且永久成功提交前，文化ACTIVE<III／身份退出／REALLOCATING／易主／正常生产中断取消，无倍率、无START Era成功额度、无半进度；再合法须完整重做。已训练考察团不因来源管理容量／ACTIVE／Identity／重组变化而退出；来源易主中止未完成任务、不转交或删除单位，旧归档失效，免费不限次重挂靠任意己方Culture Identity城，无高ACTIVE要求；无合法归档城则存续但不能开新任务。新报告只进当前有效归档城，已成功历史不迁移或删除。 D0045专业单位不可捕获／转Owner保护适用，特殊来源生命周期优先。
 
 **CUL-FIRST-TEST-001 — ACCEPTED D0045** 对话每次+5%×X加算，无额外累计cap；风雅每时代每合格普通建筑1Tourism；Meaning0.5D及Gold份额3／其它1、逐领域Floor保持，领域范围由D0046恢复为九域；巨作启迪原0.1D×合格作品数基础GPP已由D0049替换为本城全类别+3%×E，E为当前不同馆藏时代0–8；不是永久累计，不假设与其它百分比同池。考察训练沿用当前Spy Production cost公式，已生产考察团次数独立累计、不受普通间谍生产次数影响（2026-10-11用户明确澄清），当前玩家全国现存最多1支（含待重挂靠／退出来源的存活单位），不是每source／城／任务1支，不授权删除既有多团；标准每任务2T，部署另算。K_T=2个百分点／份，仅来源文化城市整城Tourism，33有效见闻为该城+66%，非全国乘1.66；K_C=1，receiver自身单一身份工作专家按独立完整文明来源集合并集获得文化，不拼不完整记录、不递归。全部为首测，非最终平衡或已实现证据。
 
@@ -252,7 +256,7 @@ D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Cult
 
 **D0053: DESIGN_FROZEN — D0052一级260及成本保留，施工接受适用Production加成并留待未来实测平衡； 在D0044职责／首测值上追加每模板来源绑定、正式Gold/Faith、研习中断、专业单位保护与最终Floor；模板可靠性及历史合同保留，implementation / balance validation pending.**
 
-唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0071](Content/Industry_D0071.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
+唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0074](Content/Industry_D0074.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -275,13 +279,13 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **IND-TRADITION-STUDY-001 — ACCEPTED D0044 / D0045中断增量** 全国E为B文明实际完成奇观自身时代去重历史，从游戏开始计、不要求工业；本城成功研习L为A城市历史。Industry ACTIVE IV且L<E可做完整1 Production Turn，成功提交L+1。IV来源输出建造10%＋2%×L、已有合法Gold／Faith购买折扣2%×L；III保留L／不研习，只输出基础10%／0%；低III或退出身份不输出；恢复IV直接恢复全部L。易主E<L不删除／降级／截断L，E只限制新增，不设五层／人工cap。明确采用与Dialogue相同完整1T事务、以Industry IV资格：ACTIVE不足IV、Identity退出、REALLOCATING、Owner变化或正常生产中断取消本轮，无L、无半进度；重新合格且L<E重做完整1T，已提交历史L不变。不导入Dialogue时代额度／倍率。
 
-**IND-PRACTICE-COST-001 — ACCEPTED D0044** 工程实践仍为当前ACTIVE IV能力，N为本城真实历史奇观数、不看完成Owner／Identity／ACTIVE／Governor。III成本统一150%；IV N0／1–2／3–5／6+为150／140／130／120%×锁定基础施工力，累计门槛1／3／6。只改组建投入，不强化标准化或队伍施工力。III开放I–III、IV额外IV–V，不要求E4／5或其它传统门槛。五档施工力260／420／750／1000／1360（一级按D0052修正），标准速度首测成本完整表见content。
+**IND-PRACTICE-COST-001 — ACCEPTED D0044** 工程实践仍为当前ACTIVE IV能力，N为本城真实历史奇观数、不看完成Owner／Identity／ACTIVE／管理容量。III成本统一150%；IV N0／1–2／3–5／6+为150／140／130／120%×锁定基础施工力，累计门槛1／3／6。只改组建投入，不强化标准化或队伍施工力。III开放I–III、IV额外IV–V，不要求E4／5或其它传统门槛。五档施工力260／420／750／1000／1360（一级按D0052修正），标准速度首测成本完整表见content。
 
 **IND-PRACTICE-COST-002 — ACCEPTED clarification 2026-10-17** 开工时锁定本次施工队组建成本。训练中本城N或ACTIVE改变不重算已开工队伍的成本；下一队按新开工时的资格与价格计算。不改变施工力、既定倍率、来源／容量或其它生命周期合同。
 
 **IND-MACRO-INJECTION-001 — ACCEPTED D0053** 工业IV自行生产旧时代奇观：文明当前时代与奇观自身时代差1／2／3+对应+10／20／30%封顶，当前时代无加成。施工队基础投入为min(锁定基础施工力,目标剩余Production)，允许适用的原生Production加成（包括巨构工程学与奇观政策等）；不要求最终进度严格等于基础投入，不预先断言各倍率的叠加公式。余量浪费、不溢出或保存。原有劳动力／目标／容量／来源生命周期不变。该放大行为暂行接受，未来实测其平衡强度，不阻碍开发；平衡待办不进入游戏内UI。
 
-**IND-TEAM-LIFECYCLE-001 — ACCEPTED D0042** 完成施工队为独立原Owner资产，来源总督／ACTIVE／Industry Identity／Owner变化不删除或停止使用；永久训练来源只承担provenance与容量。合法来源当前Owner的存活本城出身队伍占2槽，消费／合法移除释放，存活撤退不释放；易主后旧Owner队伍不占新Owner容量，原Owner夺回重新计入其旧存活队伍。直接单位捕获／Owner转换明确禁止，敌方相关交互用保护撤退／安全回归；原生接口为Technical，非归属TBD。
+**IND-TEAM-LIFECYCLE-001 — ACCEPTED D0042** 完成施工队为独立原Owner资产，来源管理容量／ACTIVE／Industry Identity／Owner变化不删除或停止使用；永久训练来源只承担provenance与容量。合法来源当前Owner的存活本城出身队伍占2槽，消费／合法移除释放，存活撤退不释放；易主后旧Owner队伍不占新Owner容量，原Owner夺回重新计入其旧存活队伍。直接单位捕获／Owner转换明确禁止，敌方相关交互用保护撤退／安全回归；原生接口为Technical，非归属TBD。
 
 **IND-STANDARD-SOURCE-001 — ACCEPTED D0045** 不同模板仍取并集；针对模板T，只从当前有效且实际掌握T的工业来源中，分别取最高建造效率与最高合法购买折扣，不跨无模板来源取全局max。A L7持大学／研究所、B L2持大学／银行、C L5持工厂，分别大学24%、研究所24%、银行14%、工厂20%；C不能放大银行。Gold或Faith都只作用于目标本来合法的购买价格，不增加许可、不绕过资格、价格字段不等于合法渠道。
 
@@ -291,7 +295,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **D0057: DESIGN_FROZEN；发展投资同阶合格候选取最低理论购买价并列明依据、不绑定报价建筑；最高S同级按最早建立对应机构等级优先，其它合同保留；外部来源身份过滤与Harbor→Food已接受，D0054逐领域Floor保留；在D0045基础上按2026-10-16用户交接修订商业化、资本投资资格、风险保护与发展投资，其余D0039–D0045合同保持；不等于实现／平衡验收／技术通过。**
 
-唯一机械合同：[Commerce D0072](Content/Commerce_D0072.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
+唯一机械合同：[Commerce D0074](Content/Commerce_D0074.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)为历史）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)为历史）（[D0054](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0054.json)为历史）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)为历史）（[D0045](Content/Commerce_D0045.json)为历史）；[A–D关闭与真实剩余边界](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)；[D0039公式接受](../Historical/Design/Reviews/Commerce_D0039_Review.md)；[D0032历史冻结审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)。机构与能力名全部LOCKED，四机构presentation-only累计展示，0/1/2/3仅为商业结构。
 
 | Rule ID | 当前权威content |
 |---|---|
@@ -301,11 +305,11 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 | COM-004 | COM_L4_DEVELOP + COM_L4_RESTRUCTURE + COM_L4_REPUTATION |
 | COM-005至009 | SUPERSEDED：旧Convergence20%/Actual/floor/incoming-only不叠加 |
 
-商业化五域Campus→Science、Theater→Culture、Industrial→Production、Holy Site→Faith、Harbor→Food；排除Commercial Hub。商业城仍需对应本地区域；来源为本城及任意方向有效直接国内商路连接、持有对应专业身份的其它己方城市。外部不另要求ACTIVE／总督／Potential／对应区域，间接网络不算。X为合法来源该类型城市总产出最高值；港口为总粮食而非余粮。本地D、每域Floor((5×E＋0.05×D×X)×(1+0.005×有效信誉))后相加（D0070加时代基础，E为玩家当前时代序号、远古＝1）及信誉ACTIVE IV门槛不变。输出仍为金币，不扣来源产出。D0055消除旧金币输入的直接反馈，不保留为旧机制拆装carrier的路线，不改港口专业。
+商业化五域Campus→Science、Theater→Culture、Industrial→Production、Holy Site→Faith、Harbor→Food；排除Commercial Hub。商业城仍需对应本地区域；来源为本城及任意方向有效直接国内商路连接、持有对应专业身份的其它己方城市。外部不另要求ACTIVE／管理容量／Potential／对应区域，间接网络不算。X为合法来源该类型城市总产出最高值；港口为总粮食而非余粮。本地D、每域Floor((5×E＋0.05×D×X)×(1+0.005×有效信誉))后相加（D0070加时代基础，E为玩家当前时代序号、远古＝1）及信誉ACTIVE IV门槛不变。输出仍为金币，不扣来源产出。D0055消除旧金币输入的直接反馈，不保留为旧机制拆装carrier的路线，不改港口专业。
 
 资本投资仍一项两模式；可投领域为已实施专业领域但不含商业本身（v0.1：科研、文化、工业；未来专业实施后自动纳入），来源城不需该领域区域；D取max(1,D)，S取当前由商路连接形成的国内网络中该领域当前有效ACTIVE最高等级并取max(1,S)、无来源时S=1（D0050）。每次本金=确认瞬间剩余国库25%，标准速度10回合，r=(0.25+0.01DS)C（D0070；C为商业化时1.25，否则1）。稳健P(1+r)、风险成功P(1+3r)，失败P(0.5+0.005×有效信誉)；p_base=min(0.8,0.4+0.01DS)，C不改概率。失败保护同来源城跨域共享，只保存连续失败次数n，实际成功率P=0.8−(0.8−p_base)×0.75^n，换域或D／S变化保留n并按新p_base重算，成功或Commerce Identity消失清零；保护属于来源城及其主人，新主人不继承，原主人夺回时恢复（D0050）；确认时抽取/锁定/更新保护，到期只揭晓结算。UI显示总预期返还及扣本金后预期净收益，负净收益提示预期亏损但允许选择。每来源城每领域最多一笔未结算（D0050），不同来源城可各自持有同领域合同，不另设全国总数上限。D0040确认锁定具体S来源城与双方Owner关系；最高S相同选最早达到该等级，再稳定ID/key，存读档不随机换源。报价必须显示S城名／等级，保存P/D/S/C/r、mode/probability/outcome、maturity及settlement。
 
-发展投资（D0050重构，D0072改路线方向）：签约要求ACTIVE IV来源与目标之间任意方向的直接国内商路，不需双向同时存在，间接网络连通不算；之后断路不改投资；目标城须有所选类型合格区域且其下一级建筑当前可建。费用=15%×合格下一阶候选中的**最低理论金币购买价**（D0057：界面列明报价建筑和价格；不要求可用金币购买，不以生产力成本替代，不绑定报价建筑）；生效期间目标城该区域类型建筑+50%建造生产力，持续到完成该区域类型下一座合格建筑为止，无固定期限、无退款补偿；绑定目标城＋区域类型。每工作商业专家1名额，降容量不撤已生效投资；**每座目标城最多1份**，不分领域与来源。旧10回合、P_low／P_high／P_ref及按生产力报价退为历史。剧院广场（HD＋District Expansion）与社区建筑链为实施时检查。与标准化Production百分比加算。已签资本合同与生效中的发展投资不因Governor/ACTIVE/Identity、商路或专家容量等普通变化取消；发展目标Identity变而目标仍合法亦继续。D0040关键城市Owner变化异常终止：资本Commerce城或锁S城任一换主，不返本金／不maturity／不走风险失败或修改保护；发展Commerce城或目标任一换主，不退款、撤+50%、立刻释放slot，不转交新Owner。
+发展投资（D0050重构，D0072改路线方向）：签约要求ACTIVE IV来源与目标之间任意方向的直接国内商路，不需双向同时存在，间接网络连通不算；之后断路不改投资；目标城须有所选类型合格区域且其下一级建筑当前可建。费用=15%×合格下一阶候选中的**最低理论金币购买价**（D0057：界面列明报价建筑和价格；不要求可用金币购买，不以生产力成本替代，不绑定报价建筑）；生效期间目标城该区域类型建筑+50%建造生产力，持续到完成该区域类型下一座合格建筑为止，无固定期限、无退款补偿；绑定目标城＋区域类型。每工作商业专家1名额，降容量不撤已生效投资；**每座目标城最多1份**，不分领域与来源。旧10回合、P_low／P_high／P_ref及按生产力报价退为历史。剧院广场（HD＋District Expansion）与社区建筑链为实施时检查。与标准化Production百分比加算。已签资本合同与生效中的发展投资不因管理容量/ACTIVE/Identity、商路或专家容量等普通变化取消；发展目标Identity变而目标仍合法亦继续。D0040关键城市Owner变化异常终止：资本Commerce城或锁S城任一换主，不返本金／不maturity／不走风险失败或修改保护；发展Commerce城或目标任一换主，不退款、撤+50%、立刻释放slot，不转交新Owner。
 
 首次Commerce IV长期机构开始信誉计龄，标准速度保有Commerce Identity每完整回合+1，cap40；ACTIVE下降不暂停年龄，但当前两项信誉效果需ACTIVE IV。商业化每点+0.5%，风险失败本金返还每点+0.5个百分点；不影响稳健、成功利润、成功率、保护公式、发展投资或重组。信誉为持续Commerce机构关系，Owner变化不清零／分账／重置，非支持者冻结使用。失去Commerce Identity立即清零，重新建立从0，不机械套Research暂停保留规则。
 
@@ -313,7 +317,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 五域及主要公式/初值已定，不再沿用D0032对应TBD；初值仍可Balance调整。D0050已关闭资本领域/S候选与等级/空池、同域并发作用域、保护组合与跨Owner、X聚合与发展参考态等剩余项；v0.1只支持标准速度。永久毁城按 PROG-013 处理。D0055仅增加来源身份过滤及港口总粮食映射；D0054逐领域Floor保留，无其它新增floor或上限。旧5F5P、网络类型专家加成、20%汇聚、单双向50/100等持续退出；共同中心接收分发不变。
 
-**COM-LIFECYCLE-002 — ACCEPTED D0042** 商业化选择域及activation order是持久配置：容量减少LIFO暂停而非删除，容量恢复按原顺序前N项自动恢复；主动关闭删除，重开最新。保有Commerce Identity时ACTIVE下降保留配置；Identity退出或易主清空；同Owner同身份读档先恢复配置、再按当前事实派生效果，信誉Owner保留规则独立。已训练重组团队不因训练来源总督／ACTIVE／Identity／Owner变化删除或转交；绑定后随目标REALLOCATING事务，训练来源仅provenance，其易主不能取消另一目标事务。目标易主仍执行既定销毁。
+**COM-LIFECYCLE-002 — ACCEPTED D0042** 商业化选择域及activation order是持久配置：容量减少LIFO暂停而非删除，容量恢复按原顺序前N项自动恢复；主动关闭删除，重开最新。保有Commerce Identity时ACTIVE下降保留配置；Identity退出或易主清空；同Owner同身份读档先恢复配置、再按当前事实派生效果，信誉Owner保留规则独立。已训练重组团队不因训练来源管理容量／ACTIVE／Identity／Owner变化删除或转交；绑定后随目标REALLOCATING事务，训练来源仅provenance，其易主不能取消另一目标事务。目标易主仍执行既定销毁。
 
 ## 9. Trade Center与Network核心 — NET
 
@@ -399,11 +403,11 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 
 ### Harbor：完整双线 — HARB
 
-**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0072](Content/Harbor_D0072.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。（D0072）通商万邦、集货出洋、舶来采长、久航成业标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，见Harbor Content各能力 `trade_route_direction_review`；玩法不变。
+**HARB-D0037 — ACCEPTED FUTURE BASELINE** 唯一当前完整内容：[Harbor D0074](Content/Harbor_D0074.json)（D0070只把船员编制住房改为逐座计算的镜像）；[中文阅读版](Harbor.md)；[接受、取代及未决审阅](../Historical/Design/Reviews/Harbor_D0037_Review.md)。机制接受不升级候选名称、Balance、技术或Legacy，不代表已实现。（D0072）通商万邦、集货出洋、舶来采长、久航成业标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，见Harbor Content各能力 `trade_route_direction_review`；玩法不变。
 
 100%海运商业＋100%海军同时成长；Lv1/II共用机构，Lv3/IV商业与海军同级并存，非二选一。Lv1保留基础支持；II船员编制；III港际联运、通商万邦、综合训练、远洋勤务；IV集货出洋、舶来采长、久航成业、舰阵传授、怒海真知、海略传承。名称成熟度见content；不按其它专业0/1/2/3排列强行删减。
 
-出口只读Base Adjacency，先加入路线价值再组合市场广度倍率；进口按每外国文明关系0→1锁类型、1→0消失；经营时间仅ACTIVE IV且有有效海上路线时每回合+1，不按路线数或完成次数。失去ACTIVE IV只暂停经营进度；已得航线容量不因调走总督或暂失ACTIVE IV撤销。其他owner/身份/城市摧毁Legacy未定。
+出口只读Base Adjacency，先加入路线价值再组合市场广度倍率；进口按每外国文明关系0→1锁类型、1→0消失；经营时间仅ACTIVE IV且有有效海上路线时每回合+1，不按路线数或完成次数。失去ACTIVE IV只暂停经营进度；已得航线容量不因调走管理容量或暂失ACTIVE IV撤销。其他owner/身份/城市摧毁Legacy未定。
 
 旧HARB-001双线及HARB-003本城海洋资源基础相邻范围保留；HARB-004自身Actual高比例出口退出。旧HARB-005至009的海军动员、II+15%XP、III动态E领悟、驻扎训练和旧传授由当前Military镜像替换；历史原文见D0036快照，不叠加。不设额外Harbor Network Ability，也不镜像统一动员/司令城。旧HARB-002未定大商人点数/改良产出措辞未被补成新能力，待明确范围，不作为暗含收益。
 
@@ -421,7 +425,7 @@ Military设计冻结不等于implemented/balance complete/实机通过；当前P
 | IV 国策府 | 因时制宜 | 每回合第一次玩家主动完整政策重新配置免费；非每卡／无限重配，不影响原生Civic完成／政体变化等免费机会，不自行加cooldown |
 | IV 国策府 | 治理效能 | 全国All Yields按当前Government Tier G增加k×G；k初测候选每Tier1个百分点（I–IV为1／2／3／4%），非永久冻结值；All Yields精确集合另行明确 |
 
-**GOV-STATE-001 — 具名状态与未决边界** 已完成制度学习属于城市长期制度积累，临时Governor／ACTIVE失效不得清除成果；具体Identity退出、Owner变化／夺回、当前效果启用及未完成多回合项目处置未冻结，不套用其它专业。当前吸收Legacy属于制度配置，保存／暂停／Identity退出／易主等生命周期仍TBD；政体变化后保留配置暂停或其它表现未选定。Wildcard、免费重配与全国产出均为当前派生能力，不是历史资产；各自资格按本级及Shared规则。
+**GOV-STATE-001 — 具名状态与未决边界** 已完成制度学习属于城市长期制度积累，临时管理容量／ACTIVE失效不得清除成果；具体Identity退出、Owner变化／夺回、当前效果启用及未完成多回合项目处置未冻结，不套用其它专业。当前吸收Legacy属于制度配置，保存／暂停／Identity退出／易主等生命周期仍TBD；政体变化后保留配置暂停或其它表现未选定。Wildcard、免费重配与全国产出均为当前派生能力，不是历史资产；各自资格按本级及Shared规则。
 
 **GOV-SUPERSESSION-001 — obsolete** 旧GOV-001自动免费补齐其它同Tier建筑→逐栋制度学习；旧GOV-002按Potential累计永久＋4 Governor Titles取消；旧GOV-003 `W=min(ACTIVE,Government Tier)`→当前非市政ACTIVE IV专业多样性N；旧GOV-004忠诚度Network及其数值待决退出。旧原件仅历史，不作为附加效果保留。本轮不新增市政独立Network Ability；Canal与国事访问既有独立未来交互仍见CAN-001／DIP-MISSION，不借本轮重构它们。
 
