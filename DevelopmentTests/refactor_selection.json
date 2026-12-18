@@ -3,6 +3,9 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_commerce_held_increase.HeldIncrease.test_confirmed_reduction_after_withheld_increase_never_raises_gold",
+      "test_commerce_held_increase.HeldIncrease.test_era_rise_while_pending_is_withheld_and_not_shown",
+      "test_commerce_held_increase.HeldIncrease.test_route_proof_reconciles_the_withheld_increase",
       "test_expedition_archive.ArchiveChoice.test_verified_exit_cold_load_and_free_choice_without_governor",
       "test_expedition_archive.MissionLoss.test_next_mission_uses_chosen_archive_and_its_own_quota",
       "test_expedition_archive.ArchiveUI.test_city_picker_confirms_without_native_dispatch",

@@ -87,9 +87,9 @@
       "provenance": "S0890/B411.438:2project marker owners separate UNKNOWN/confirmed-negative/positive,era output validated;20new/92localPASS.Governor algorithm unchanged.Probe/modinfo labels only.No native/deploy."
     },
     "Mod/Commerce.lua": {
-      "sha256": "69ab398e81e1d60a7a197865b404ffbfd8c1983df66551e4c7cc11d70570d337",
+      "sha256": "180de2058cf9539cbdb8133836c26e0fe982da75e46eb5827b38d9d2170586c8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B570 Commercialization era frozen during pending topology (B566 audit C1) or build identity; S1220."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -634,9 +634,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "167bfdce7ce2454203c3fd974ebb4f69bfd4ddb876fd0f9c5c35ae6486ea583e",
+      "sha256": "c8afc4ae176b855a3238dd87b5e92e501c8088126b1057cbad9fcb904dbb6f39",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
+      "provenance": "B570 Commercialization era frozen during pending topology (B566 audit C1) or build identity; S1220."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -773,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "fc817458d8a51aeebac891ca5ea4bd5eb68c178c51ae23f9de71659b1d3fc351",
+      "sha256": "8fecc8494f4bc4ab4beb6b741be4025674760924998e3eb3b22c574e074f9581",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
+      "provenance": "B570 Commercialization era frozen during pending topology (B566 audit C1) or build identity; S1220."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",

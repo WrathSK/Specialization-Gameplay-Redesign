@@ -354,8 +354,15 @@ function M.Start(P,shared)
   -- The first complete plan for this reference must reconcile any restored Gold.
   -- A mixed plan may reuse reliable source samples from the matching session.
   assert(matched or not mixed,'COMMERCE_COLD_SOURCE_PENDING')
-  local era=Players[x.pid]:GetEra();assert(type(era)=='number','COMMERCE_ERA_UNKNOWN')
-  local result=C.Finish(x.rows,values,x.v.reputation.effective,era+1)
+  local era=Players[x.pid]:GetEra();assert(type(era)=='number','COMMERCE_ERA_UNKNOWN');era=era+1
+  if x.network.continuityOnly then
+   -- B570 (audit C1): like D and R, the era is frozen at the last applied settlement,
+   -- so a continuity pass only withdraws confirmed reductions, never adds an increase.
+   local applied=views[k]
+   assert(applied and applied.reference==x.v.reference and applied.token==x.v.token and type(applied.era)=='number','COMMERCE_CONTINUITY_BASIS_UNKNOWN')
+   era=math.min(era,applied.era)
+  end
+  local result=C.Finish(x.rows,values,x.v.reputation.effective,era)
   x.v.era=result.era;x.v.domains=result.domains;x.v.totalRaw=result.totalRaw;x.v.totalGold=result.totalGold
   x.samples=nextSamples
   if mixed then x.v.stage='RETAINED';x.v.reason='COMMERCE_MIXED_FACTS';x.v.canConfigure=false end
@@ -529,12 +536,20 @@ function M.Start(P,shared)
       samples[k]=x.samples
       -- Retained topology is not a positive reconstruction credential. A
       -- confirmed reduction still replaces its encoding through the normal path.
+      -- B570 (audit C1): the published amount is always the applied amount; a
+      -- continuity pass (frozen D/R/era) can never exceed it.
       local previous=views[k]
       local previousGold=previous and previous.totalGold
-      local held=x.network and x.network.continuityOnly and previous and previous.reference==x.v.reference
-       and previous.token==x.v.token and (previousGold and x.v.totalGold>=previousGold or previousGold==nil and x.v.totalGold>0)
-      if held and (previous.writeUnconfirmed or previous.bindingUnconfirmed)then hold(x,previous,previous.reason)
-      elseif not held then
+      local continuing=x.network and x.network.continuityOnly and previous and previous.reference==x.v.reference
+       and previous.token==x.v.token
+      -- A confirmed reduction (or a zero against an unknown amount) always withdraws.
+      local reduced=continuing and (previousGold==nil and x.v.totalGold==0 or previousGold~=nil and x.v.totalGold<previousGold)
+      if continuing and not reduced and (previous.writeUnconfirmed or previous.bindingUnconfirmed or previousGold==nil)then
+       hold(x,previous,previous.reason)
+      elseif continuing and not reduced then
+       -- Unchanged under pending topology: no write, so no positive carrier repair.
+       assert(x.v.totalGold==previousGold,'COMMERCE_CONTINUITY_INCREASE')
+      else
        attempted=true
        applyGold(x.c,x.v.totalGold)
        if not x.keepAccess then set(x.c,definitions[1].id,(x.v.stage=='READY' or x.v.stage=='RETAINED') and x.v.active>=3)end
