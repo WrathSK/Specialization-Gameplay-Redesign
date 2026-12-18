@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1220",
-    "runtime": "B570.597 / modinfo597",
+    "status": "S1221",
+    "runtime": "B571.598 / modinfo598",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B570: Commercialization never raises Gold while route topology is pending (B566 audit C1).",
+  "goal": "B571: Research Guidance never reads an UNKNOWN source level as a confirmed zero (B566 audit C4).",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, deployment of B569/B570, and B566 audit follow-up batches beyond C1 (C4, S2/S1/S3/S6 cleanup, investigations)."
+    "Main promotion, game launch, deployment of B569/B570/B571, the B572 NET05 hold alert, and B566 audit follow-up batches beyond C4 (S2/S1/S3/S6 cleanup, investigations)."
   ],
   "validation": [
-    "Commerce held-increase reproductions (era rise withheld and not shown, later confirmed reduction never raises Gold, route proof reconciles), Commerce retention suites, CurrentGameplay regressions, full-suite comparison against B569, package and publication checks. No native test."
+    "Real NetworkBridge plus Research Guidance writer reproductions (cold UNKNOWN source keeps receiver carriers, unrelated receiver updates, recovery, route exit, Campus loss, confirmed zero, retained level), CurrentGameplay regressions, full-suite comparison against B570, package and publication checks. No native test."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."

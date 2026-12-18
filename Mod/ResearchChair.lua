@@ -52,6 +52,8 @@ function M.Start(P,shared)
   local L,sources=0,{}
   for src in pairs(v.recipients[id] or {})do
    local a=v.levels[src]
+   -- One unreadable source level holds this receiver only; a confirmed Campus loss still wins in inspect.
+   assert(not(v.levelUnknown and v.levelUnknown[src]),'CHAIR_SOURCE_LEVEL_UNKNOWN')
    if a~=nil then
     assert(type(a)=='number' and a%1==0 and a>=0 and a<=4,'CHAIR_SOURCE_LEVEL_UNKNOWN')
     if a>=1 then sources[#sources+1]={city=src,active=a};if a>L then L=a end end

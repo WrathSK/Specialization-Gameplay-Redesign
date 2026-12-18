@@ -3,6 +3,14 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_bridge_marks_the_unknown_level",
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_confirmed_campus_loss_still_removes",
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_confirmed_route_exit_removes_despite_unknown_level",
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_receivers_of_the_unknown_source_keep_restored_carriers",
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_recovery_reconciles_to_the_read_level",
+      "test_research_guidance_unknown_source.ColdUnknownSource.test_unrelated_receiver_still_updates",
+      "test_research_guidance_unknown_source.ReadableSource.test_confirmed_zero_removes",
+      "test_research_guidance_unknown_source.ReadableSource.test_in_session_retained_level_keeps_its_contribution",
       "test_commerce_held_increase.HeldIncrease.test_confirmed_reduction_after_withheld_increase_never_raises_gold",
       "test_commerce_held_increase.HeldIncrease.test_era_rise_while_pending_is_withheld_and_not_shown",
       "test_commerce_held_increase.HeldIncrease.test_route_proof_reconciles_the_withheld_increase",

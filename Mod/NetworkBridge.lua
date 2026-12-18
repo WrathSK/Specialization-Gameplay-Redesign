@@ -729,9 +729,12 @@ function SPCNetworkBridge.Start(P,shared)
  -- research source's accepted ACTIVE level, read once per consumer audit.
  function d.CurrentResearchBatch(pid)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
-  local v=currentView(pid,true);local levels={}
-  for id,f in pairs(d.players[pid].input.cities)do if f.specialization=='RESEARCH' then levels[id]=f.active end end
-  return {input=d.Input(pid),recipients=copy(v.recipients.RESEARCH or {}),levels=levels,
+  local v=currentView(pid,true);local levels,unknown={},{}
+  -- An UNKNOWN row's numeric 0 is not a confirmed level (NET-005); RETAINED keeps its last proven level.
+  for id,f in pairs(d.players[pid].input.cities)do if f.specialization=='RESEARCH' then
+   levels[id]=f.active;if f.provenance=='UNKNOWN' then unknown[id]=true end
+  end end
+  return {input=d.Input(pid),recipients=copy(v.recipients.RESEARCH or {}),levels=levels,levelUnknown=unknown,
    rolesPending=copy(v.researchPending)}
  end
  function d.CurrentCultureBatch(pid,selection)
