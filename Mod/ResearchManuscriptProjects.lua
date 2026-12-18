@@ -272,14 +272,15 @@ function SPCResearchManuscriptProjects.Start(P,shared)
  local NOTICE='NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH'
  local successors,prereqs={},{}
  do
-  local rows=P.Field(GameInfo,'TechnologyPrereqs')
-  if rows then for row in rows()do
+  -- B569: the prerequisite catalog is required. A missing table or an unresolved row is a
+  -- broken catalog, not "no successors"; a technology with no successors stays ordinary.
+  local rows=assert(P.Field(GameInfo,'TechnologyPrereqs'),'RMS_TECH_CATALOG_UNAVAILABLE')
+  for row in rows()do
    local b,a=P.Info('Technologies',row.Technology),P.Info('Technologies',row.PrereqTech)
-   if a and b then
-    successors[a.Index]=successors[a.Index] or {};table.insert(successors[a.Index],b.Index)
-    prereqs[b.Index]=prereqs[b.Index] or {};table.insert(prereqs[b.Index],a.Index)
-   end
-  end end
+   assert(a and b,'RMS_TECH_CATALOG_UNRESOLVED')
+   successors[a.Index]=successors[a.Index] or {};table.insert(successors[a.Index],b.Index)
+   prereqs[b.Index]=prereqs[b.Index] or {};table.insert(prereqs[b.Index],a.Index)
+  end
  end
  local seen,granting,work,draining={},{},{},false
  local function candidates(pid,techs,a)
@@ -291,7 +292,9 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   end
   table.sort(out);return out
  end
- -- Earliest Prepared city still qualified. Confirmed loss cancels; unknown keeps it.
+ -- Earliest Prepared city. Confirmed loss cancels; an undecidable city keeps its
+ -- preparation. B569 (Advisor C2): only a proven-eligible FIFO head may spend. If the
+ -- head cannot be decided, nothing is spent and no later city is promoted.
  local function earliest(pid)
   local best
   for _,c in Players[pid]:GetCities():Members()do if store.Owns(c)then
@@ -299,7 +302,10 @@ function SPCResearchManuscriptProjects.Start(P,shared)
    if p then
     local ok,_,known,eligible=pcall(read,pid,c,s)
     if ok and known and not eligible then cancel(pid,c,s,'RMS_QUALIFICATION_LOST')
-    elseif not best or p.seq<best.seq then best={city=c,state=s,seq=p.seq}end
+    elseif not best or p.seq<best.seq then
+     best={city=c,state=s,seq=p.seq,eligible=ok and known and eligible,
+      reason=not ok and code(_) or not known and 'RMS_QUALIFICATION_PENDING' or nil,err=not ok and _ or nil}
+    end
    end
   end end
   return best
@@ -316,6 +322,12 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   if #list==0 then trace('RESEARCH_BREAKTHROUGH_CHECK',{owner=pid,eventIndex=a,count=0,reason='RMS_NO_CANDIDATE'});return end
   local best=earliest(pid)
   if not best then trace('RESEARCH_BREAKTHROUGH_CHECK',{owner=pid,eventIndex=a,count=#list,reason='RMS_NOT_PREPARED'});return end
+  if not best.eligible then
+   -- This completion's breakthrough is lost (Owner 2026-12-17); no replay record.
+   if best.err then SPCSafeCallbacks.Record(shared,'ResearchManuscript:head',best.err)end
+   trace('RESEARCH_BREAKTHROUGH_CHECK',{owner=pid,city=best.city:GetID(),eventIndex=a,count=#list,wanted=best.seq,reason='RMS_HEAD_UNDECIDED',readStatus=best.reason})
+   return
+  end
   local b=list[#list>1 and Game.GetRandNum(#list,'SPC Insight Breakthrough')+1 or 1]
   local c=best.city
   write(pid,c,best.state,M.Consume(best.state.value));granting[key(pid,b)]=true;markPlayer(pid)

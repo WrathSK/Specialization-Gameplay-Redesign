@@ -29,7 +29,9 @@ function S.install()
  P.RemoveBuilding=function(b,id)b.RemoveBuilding(id)end
  local oldRead=shared.EffectiveFacts.Read
  shared.EffectiveFacts.Read=function(pid,c)
+  if S.broken==c then error('CAPACITY_LEDGER_INVALID')end -- B569: an unreadable level
   local f=oldRead(pid,c);if S.exit and S.exit==c then f.specialization='COMMERCE'end
+  if S.pending==c then f.investmentPending=true end
   return f
  end
 end
@@ -262,6 +264,61 @@ local R=SPCResearchManuscriptModel;local ref={owner=0,cityID=1,x=1,y=1}
 local v=R.EndTurn(R.Begin(nil,'t',ref,5),5);v=R.Complete(v,v.pending.id,6,1)
 v=R.Consume(v);assert(not v.prepared and v.last.reason=='RMS_BREAKTHROUGH' and not pcall(R.Consume,v))
 ''')
+
+
+class UndecidedHead(unittest.TestCase):
+    """B569 (Advisor C2): only a proven-eligible FIFO head may spend. An undecidable head
+    spends nothing, draws nothing and grants nothing; the event's breakthrough is lost
+    (Owner 2026-12-17), the later cities are not promoted, every preparation is kept."""
+    def check(self, body):
+        l = manuscript_runtime()
+        l.execute(body)
+
+    PREPARE = """
+local a=S.city(1);local b=S.city(2);S.setup();S.gp(2)
+S.begin(a);S.endturn();S.begin(b);S.endturn();assert(S.prepared(a).seq==1 and S.prepared(b).seq==2)
+S.tech.has[4]=true;S.tech.boost[2]=true;S.tech.boost[3]=true
+"""
+
+    def test_unreadable_head_spends_draws_and_grants_nothing(self):
+        self.check(self.PREPARE + """
+local spent=S.ledger().spent
+S.broken=a;S.complete(1)
+assert(#S.tech.set==0 and #S.rolls==0 and #S.notices==0 and not S.tech.has[2] and not S.tech.has[3])
+assert(S.prepared(a) and S.prepared(b),'the head keeps its preparation; the second city is not promoted')
+assert(S.ledger().spent==spent)
+-- Once readable, the head is first again for the next completion.
+S.broken=nil;S.tech.has[6]=true;S.tech.boost[5]=true;S.complete(6)
+assert(#S.tech.set==1 and S.tech.set[1]==5 and not S.prepared(a) and S.prepared(b))
+""")
+
+    def test_pending_investment_head_spends_nothing(self):
+        self.check(self.PREPARE + """
+S.pending=a;S.complete(1)
+assert(#S.tech.set==0 and #S.rolls==0 and S.prepared(a) and S.prepared(b))
+""")
+
+    def test_unknown_later_city_does_not_block_a_known_head(self):
+        self.check(self.PREPARE + """
+S.broken=b;S.roll=0;S.complete(1)
+assert(#S.tech.set==1 and not S.prepared(a) and S.prepared(b))
+""")
+
+    def test_confirmed_loss_before_an_unknown_city_still_cancels(self):
+        self.check(self.PREPARE + """
+S.exit=a;S.broken=b;S.complete(1)
+assert(S.state(a).last.reason=='RMS_QUALIFICATION_LOST' and S.prepared(b) and #S.tech.set==0 and #S.rolls==0)
+""")
+
+    def test_technology_catalog_is_required(self):
+        self.check("""
+local c=S.city(1);GameInfo.TechnologyPrereqs=nil
+local ok,err=pcall(S.setup);assert(not ok and tostring(err):find('RMS_TECH_CATALOG_UNAVAILABLE'),tostring(err))
+""")
+        self.check("""
+local c=S.city(1);S.techRows['TECH_WHEEL']=nil;S.techRows[6]=nil
+local ok,err=pcall(S.setup);assert(not ok and tostring(err):find('RMS_TECH_CATALOG_UNRESOLVED'),tostring(err))
+""")
 
 
 class Isolation(unittest.TestCase):

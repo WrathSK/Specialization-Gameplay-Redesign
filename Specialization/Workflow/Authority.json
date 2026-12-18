@@ -10,8 +10,8 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1218",
-    "runtime": "B568.595 / modinfo595",
+    "status": "S1219",
+    "runtime": "B569.596 / modinfo596",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -35,8 +35,8 @@
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "43bfe3fedefb8ef93b937284053773b2259ea54b",
-  "current_batch": "B568_INSTALLED_ACCEPT_DURING_PLAY",
-  "next_batch": "B568.595 installed (old saves usable); Free City HUD refresh accepted during later play. D0074 done. Next: later B566 audit follow-up batches (S2 governor residual cleanup; C2/C1 reproduce then fix; investigations), each with its own plan.",
+  "current_batch": "B569_C2_MANUSCRIPT_HEAD_LOCAL",
+  "next_batch": "B569.596 local (old saves usable; no native test: the case is unreachable in normal play). Owner-approved B566 audit order: B570 C1 Commerce, B571 C4 Research Guidance, B572 S2/S1/S3/S6 cleanup, then verify-first items; each with its own plan.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B568.595 / modinfo595 temporary, 313/313 MATCH at 0d0b0d0308f9fff1b8ee604833062c066752dd27db735fe9262d554a7bbdcc37. Receipt B568.595-43bfe3f-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1218 D0074 A0192. D0074 management capacity wording accepted (no gameplay change). B566.593 + B567.594 USER_GAME_TEST_PASS; B568.595 installed, HUD refresh accepted during later play.",
+  "context_review_status": "S1219 D0074 A0192. B569.596 C2: Insight Breakthrough spends only a proven-eligible earliest prepared city; an undecidable head loses this breakthrough (Owner 2026-12-17). B568.595 installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B568.595 / modinfo595 on top of B567.594: the capacity HUD summary is republished when a city leaves the player (Events.CityRemovedFromMap), so a Free City conversion updates the top bar at once instead of next turn; the ledger is untouched. Development trace: ManagementCapacity, the Gameplay CAPACITY_* request and the capacity window record B205 ring entries (set, tick, ACTIVE change, view, publish, city removed, HUD, UI send/reply). Old saves remain usable.",
+  "source_status": "B569.596 / modinfo596 on top of B568.595: Insight Breakthrough requires the earliest prepared city to be confirmed eligible before spending; if its qualification cannot be decided, nothing is spent, drawn or granted, preparations are kept and later cities are not promoted. A missing or unresolved technology prerequisite catalog now fails the module start. Old saves remain usable.",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

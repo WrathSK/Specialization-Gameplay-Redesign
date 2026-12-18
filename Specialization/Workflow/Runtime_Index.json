@@ -634,9 +634,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "27258fbca27d57f5f434c317afb4bcb6e21032a4fbad47e36befd4be2278b659",
+      "sha256": "167bfdce7ce2454203c3fd974ebb4f69bfd4ddb876fd0f9c5c35ae6486ea583e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
+      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -706,9 +706,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "59b652e18587340264d6032b0e7aceffabc7bfca68e14f6c894d8f2d3691e888",
+      "sha256": "4a1bdd260dd2894d9090d5efa810634f700b8f9f55040a20f184d324c267d415",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -773,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "946fa211e1d3cf4814c6c628d89f07ba4eac946415bd4f693a1475b1ba972ca2",
+      "sha256": "fc817458d8a51aeebac891ca5ea4bd5eb68c178c51ae23f9de71659b1d3fc351",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
+      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",

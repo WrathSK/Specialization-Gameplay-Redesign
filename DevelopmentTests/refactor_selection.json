@@ -63,7 +63,12 @@
       "test_management_capacity.Wiring.test_active_rule_requests_and_packaging",
       "test_research_apply_gold_range.GoldRange.test_out_of_encoding_value_is_rejected_not_clamped",
       "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere",
-      "test_research_apply_gold_range.GoldRange.test_writer_encodes_combined_depths_up_to_the_cap"
+      "test_research_apply_gold_range.GoldRange.test_writer_encodes_combined_depths_up_to_the_cap",
+      "test_research_manuscript.UndecidedHead.test_confirmed_loss_before_an_unknown_city_still_cancels",
+      "test_research_manuscript.UndecidedHead.test_pending_investment_head_spends_nothing",
+      "test_research_manuscript.UndecidedHead.test_technology_catalog_is_required",
+      "test_research_manuscript.UndecidedHead.test_unknown_later_city_does_not_block_a_known_head",
+      "test_research_manuscript.UndecidedHead.test_unreadable_head_spends_draws_and_grants_nothing"
     ],
     "O8IntegrationCandidate": [
       "test_o8_integration_candidate",

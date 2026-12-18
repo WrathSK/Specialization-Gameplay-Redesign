@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1218",
-    "runtime": "B568.595 / modinfo595",
+    "status": "S1219",
+    "runtime": "B569.596 / modinfo596",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B568: refresh the capacity HUD on city removal and add the capacity development trace.",
+  "goal": "B569: Insight Breakthrough spends only a proven-eligible earliest prepared city (B566 audit C2).",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, B566 audit follow-up batches beyond B567 (S2 cleanup, C1/C2 reproduction, investigations) and D0074 Design wording."
+    "Main promotion, game launch, deployment of B569, and B566 audit follow-up batches beyond C2 (C1, C4, S2/S1/S3/S6 cleanup, investigations)."
   ],
   "validation": [
-    "Capacity suites (removal republish, trace coverage against the B205 key list), CurrentGameplay regressions, full-suite comparison, package and publication checks. The HUD refresh is accepted during later native play."
+    "Manuscript UndecidedHead reproductions (unreadable head, pending investment, unknown later city, confirmed loss first, catalog required), CurrentGameplay regressions, full-suite comparison, package and publication checks. No native test: the case is unreachable in normal play."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."
