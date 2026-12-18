@@ -71,6 +71,8 @@ function N.Capture(P,shared,pid,rows,routeSignature,previous,sampling)
   else ok,f=pcall(function()return shared.EffectiveFacts.Read(pid,c)end)end
   local valid=ok and type(f)=='table' and kinds[f.specialization] and level(f.potential) and level(f.active)
   local provenance='CONFIRMED';local reason
+  -- B572 diagnostics only: the read failure's code, never part of any signature.
+  local readError=not valid and (not ok and (tostring(f):match('[A-Z][A-Z0-9]*_[A-Z0-9_]+') or 'READ_ERROR') or 'FACTS_INVALID') or nil
   if not valid then
    -- Identity/reference changes are negative facts even when ACTIVE is unreadable.
    -- A failed getter is not an unassigned city and must never erase a known center.
@@ -104,7 +106,7 @@ function N.Capture(P,shared,pid,rows,routeSignature,previous,sampling)
   local row={reference=reference,token=f.token,specialization=f.specialization,potential=f.potential,active=f.active,
    firstID=f.firstID or (f.first and f.first.districtID),firstType=f.firstType or (f.first and f.first.type),
    provenance=provenance,reason=reason}
-  out.cities[id]=row;out.provenance[id]={reference=reference,status=provenance,reason=reason}
+  out.cities[id]=row;out.provenance[id]={reference=reference,status=provenance,reason=reason,readError=readError}
  end
  -- One optional display name from the same observation. It never enters the proof signature.
  if pendingCity then

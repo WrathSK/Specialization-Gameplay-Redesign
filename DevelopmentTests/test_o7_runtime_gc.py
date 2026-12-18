@@ -52,6 +52,8 @@ assert(gcCalls==0 and not a.enabled and a.failure=='COUNT_UNAVAILABLE')
 """
 
 FIRST_LOCAL_TURN = """
+-- B572: this load gets no route packet for two turns, so NET05 sends its notification.
+NotificationManager={SendNotification=function()end};DB=DB or {MakeHash=function(s)return s end}
 Events.PlayerTurnActivated.Fire(7);state('FOREIGN')
 activate();state('LOCAL_BASELINE')
 local a=ExposedMembers.SPC_P0.MemoryObservation.AutoGC
@@ -63,6 +65,8 @@ assert(gcCalls==0 and not a.enabled and a.failure=='ENGINE_GC_STOPPED')
 """
 
 SLOW_COLLECTION = """
+-- B572: no route packet across turns 1-5, so NET05 sends its notification.
+NotificationManager={SendNotification=function()end};DB=DB or {MakeHash=function(s)return s end}
 Events.LoadScreenClose.Fire();publish()
 turn=3;heap=500*1024;cpuStep=2.5;activate();state('STOP_SLOW')
 assert(gcCalls==1 and ExposedMembers.SPC_P0.MemoryObservation.AutoGC.failure=='OVER_2_SECONDS')

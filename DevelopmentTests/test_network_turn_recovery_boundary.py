@@ -91,6 +91,7 @@ return {negative_held=held,trade_ready=net.TransactionCurrent(0),gold=ownedGold(
     def test_complete_new_packet_supersedes_a_failed_confirmed_negative(self):
         lua = bridge_commerce()
         result = lua.execute("""
+notes={};NotificationManager={SendNotification=function(pid,h)notes[#notes+1]=h end};DB={MakeHash=function(s)return s end}
 assert(toggle(2,'DISTRICT_CAMPUS',true) and ownedGold(cities[2])==15)
 local signature=SPCNetworkInput.Signature
 local failures=0
@@ -108,10 +109,12 @@ for i=1,3 do
  turn=turn+1;Events.PlayerTurnActivated.Fire(0);settle()
 end
 assert(failures==initial+3 and b.negativeHeld and not net.TransactionCurrent(0) and ownedGold(cities[2])==15)
+-- B572 NET05: the negative hold has now lasted a full turn; one severe notification.
+assert(#notes==1 and notes[1]=='NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE' and net.OverdueText(0))
 local attempts,seq=failures,b.seq
 send('0,4,0,2,10;0,2,0,5,12',2,seq+1);settle()
 assert(b.acceptedSeq==seq+1 and not b.negativeHeld and net.TransactionCurrent(0) and #b.routes==2)
-assert(ownedGold(cities[2])==6 and failures==attempts)
+assert(ownedGold(cities[2])==6 and failures==attempts and net.OverdueText(0)==nil)
 return {turns=3,failed_projection_attempts_on_turns=attempts-initial,
  additional_failed_projection_attempts_after_packet=failures-attempts,gold=ownedGold(cities[2])}
 """)

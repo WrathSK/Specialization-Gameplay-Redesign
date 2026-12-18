@@ -3,6 +3,12 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_network_hold_overdue.HealthyNetwork.test_no_hold_over_turns",
+      "test_network_hold_overdue.HealthyNetwork.test_same_turn_recovery_logs_start_and_end_only",
+      "test_network_hold_overdue.CityHold.test_next_turn_start_is_not_yet_overdue",
+      "test_network_hold_overdue.CityHold.test_full_turn_reports_once_at_the_city",
+      "test_network_hold_overdue.CityHold.test_recovery_then_new_hold_restarts_the_clock",
+      "test_network_hold_overdue.WholeNetworkHold.test_no_packet_is_located_at_the_capital",
       "test_research_guidance_unknown_source.ColdUnknownSource.test_bridge_marks_the_unknown_level",
       "test_research_guidance_unknown_source.ColdUnknownSource.test_confirmed_campus_loss_still_removes",
       "test_research_guidance_unknown_source.ColdUnknownSource.test_confirmed_route_exit_removes_despite_unknown_level",

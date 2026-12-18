@@ -10,8 +10,8 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1221",
-    "runtime": "B571.598 / modinfo598",
+    "status": "S1222",
+    "runtime": "B572.599 / modinfo599",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -35,8 +35,8 @@
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "43bfe3fedefb8ef93b937284053773b2259ea54b",
-  "current_batch": "B571_C4_RESEARCH_GUIDANCE_LOCAL",
-  "next_batch": "B569.596, B570.597 and B571.598 local (old saves usable; no native test: the cases are hard to reach in normal play); installed with the next install. Owner-approved next (2026-12-18): B572 NET05 network hold timeout alert (a hold lasting one full turn becomes a visible severe error), then B573 S2/S1/S3/S6 cleanup, then verify-first items; each with its own plan.",
+  "current_batch": "B572_NET05_HOLD_ALERT_LOCAL",
+  "next_batch": "B569.596 to B572.599 local (old saves usable); installed with the next install, where B572 is checked in passing: no alert in normal play, and any alert's logs are kept. Owner-approved next: B573 S2/S1/S3/S6 cleanup, then verify-first items; each with its own plan.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B568.595 / modinfo595 temporary, 313/313 MATCH at 0d0b0d0308f9fff1b8ee604833062c066752dd27db735fe9262d554a7bbdcc37. Receipt B568.595-43bfe3f-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1221 D0074 A0192. B571.598 C4: an UNKNOWN Research source level holds only the Research Guidance receivers of that source; it is no longer read as a confirmed level 0. B570.597 C1 and B569.596 C2 local. B568.595 installed.",
+  "context_review_status": "S1222 D0074 A0192. B572.599 NET05: a network hold (whole network or one city's facts) that lasts one full turn writes NETWORK_HOLD logs, sends one severe notification and adds a severe line to the network overview; no effect changes (Owner 2026-12-18 window). B571.598 C4, B570.597 C1, B569.596 C2 local. B568.595 installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B571.598 / modinfo598 on top of B570.597: the Research network batch marks Research sources whose level is UNKNOWN (never confirmed in this session); Research Guidance keeps the last configuration of every receiver of such a source instead of reading its numeric 0 as a confirmed level, while unrelated receivers, retained levels, confirmed zeros, route exits and confirmed Campus loss behave as before. B570: Commercialization era frozen during pending topology. B569: Insight Breakthrough spends only a proven-eligible head. Old saves remain usable.",
+  "source_status": "B572.599 / modinfo599 on top of B571.598: NetworkBridge tracks each network hold per player (whole network pending, or one city's facts UNKNOWN, RETAINED or role-pending) in session-only state; every hold logs start and end with its read-failure code, and a hold started in turn T that is still present when turn T+2 activates logs NETWORK_HOLD_OVERDUE, sends one NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE located at the city (else the capital) and shows a severe line in the network overview. Holds still never change any effect. B571: Research Guidance holds receivers of an UNKNOWN source level. Old saves remain usable.",
   "continuation_authorization": "Owner reaffirmed continuous develop work in accepted scope until a required external review, decision or native/deployment gate. Ordinary slices remain independently verified and published. 2026-11-18: Primary may classify and retire eligible tracked document families without a file-count approval gate; preserve actual current responsibilities, verified published originals and existing evidence/role boundaries. 2026-11-18 Owner resumed document maintenance after the S1105 safe checkpoint; continue the existing delegated criteria and decision boundaries. No runtime/deployment/main action. 2026-11-20 Owner accepted the city ownership rules and implementation sequence. Develop only; new permanent fields require separate approval."
 }

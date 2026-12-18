@@ -382,6 +382,11 @@
       "provenance": "B081 P0-C reviewed implementation/cutover delta; local tests PASS, native pending",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_C_Research_Infrastructure.md"
     },
+    "Mod/Data/NetworkHold.sql": {
+      "sha256": "fe70b29b0a2610c36b935f4eeba0a760113b526d5cd163e96b7e9ab8d80345a8",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+    },
     "Mod/Data/ResearchManuscript.sql": {
       "sha256": "015ea55e16fb6b73478c19645b287f8db60fdbea5da4ade73af3cecfa5d92b92",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
@@ -604,14 +609,14 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "517a81ee97ba20f57176025c1583547700baa9168db2d5362d53f91ecc9de332",
+      "sha256": "a8ee2e96fc2930c94e943d8506107f36d476d07747b4555dba5b7e2c25e60db7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B571 Research Guidance holds receivers of an UNKNOWN source level (B566 audit C4) or build identity; S1221."
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
     "Mod/NetworkInput.lua": {
-      "sha256": "db849099fddae7c309051c260560872e40c4ed329a29b5c19b2617b8bcb23a4f",
+      "sha256": "c4a1b099ff082314b57e46154af7758e5bd64e9d00e212b8263fd0521e876336",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
     "Mod/NetworkSender.lua": {
       "sha256": "7c8cd5237215aeb09345e9ac15b7356b83b3389d68f9957df36d8ead1a201675",
@@ -634,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "5c04144d365c67e53424a15d8d585d8ffc60455111b662b306f9ab7c91ec8976",
+      "sha256": "2b1e26d66f1a48bf931974dea87248d25362d08ed41d9ae7c1c0c2a319e4b53c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B571 Research Guidance holds receivers of an UNKNOWN source level (B566 audit C4) or build identity; S1221."
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -773,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "0c2ce091a58a95502e87684d9a93607af5cdb127f9326a4c5b4ac60f7a3cbd69",
+      "sha256": "de2c25a6b386acc1197b164a6f783ffcbe7df93d33066d9e08d74881c50216f2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B571 Research Guidance holds receivers of an UNKNOWN source level (B566 audit C4) or build identity; S1221."
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -827,6 +832,11 @@
       "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "S1067/B506.533 Terra tooltip wording with explicit active, potential and pre-rounding context."
+    },
+    "Mod/Text/NetworkHold.sql": {
+      "sha256": "420512fd4aefa69fa1aaf4dd8fe0fc1fb4bc2fbebc1d501914d6110471055883",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
     "Mod/Text/ResearchManuscript.sql": {
       "sha256": "d311c675bb082d8aed7b07e2e7760034c2cb1a8b0a23897e13288bf553ec9b29",

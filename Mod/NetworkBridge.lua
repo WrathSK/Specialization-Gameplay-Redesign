@@ -72,6 +72,84 @@ function SPCNetworkBridge.Start(P,shared)
     packetSignal=packet and packet.Signal,packetEpoch=packet and packet.Epoch})
   end)
  end
+ -- B572 NET05 (Owner 2026-12-18): a network hold that lasts one full turn is a visible
+ -- severe error. Session-only Lua state, never saved; tracking never changes an effect.
+ local holdTrace=SPCSafeCallbacks.OpenTrace(logger,P,'NETWORK_HOLD')
+ local holds={} -- holds[pid][key]={since=turn,reason=string,overdue=bool}; key 'NETWORK' or a city ID
+ local function holdKeys(b)
+  local out={}
+  if b.validity~='CONFIRMED_INVALID' and (b.validity~='VERIFIED' or b.effectAvailability~='AVAILABLE'
+   or b.continuityOnly or b.queuedWork or b.negativeHeld) then
+   out.NETWORK={b.continuityOnly and 'CONTINUITY_ONLY' or (b.queuedWork or b.negativeHeld) and 'QUEUED_WORK'
+    or b.validity~='VERIFIED' and 'TOPOLOGY_UNKNOWN' or 'PROOF_PENDING',b.reason}
+  end
+  local input=b.input
+  if input and input.validity=='VERIFIED' then
+   for id,f in pairs(input.provenance or {})do if f.status~='CONFIRMED' then out[id]={f.status,f.readError or f.reason} end end
+   for id in pairs(input.unconfirmedRoles or {})do out[id]=out[id] or {'ROLE_PENDING'} end
+  end
+  return out
+ end
+ local function holdRow(pid,key,v,now,overdue)
+  return {owner=pid,holdKey=tostring(key),reason=v.reason,detail=v.detail,sinceTurn=v.since,turn=now,turns=now-v.since,overdue=overdue}
+ end
+ local function track(pid,b)
+  local now=Game.GetCurrentGameTurn();local current=holdKeys(b)
+  local h=holds[pid] or {};holds[pid]=h
+  for key,why in pairs(current)do
+   if h[key]then h[key].reason=why[1];h[key].detail=why[2]
+   else h[key]={since=now,reason=why[1],detail=why[2]}
+    if holdTrace then pcall(holdTrace,'NETWORK_HOLD_START',holdRow(pid,key,h[key],now))end
+   end
+  end
+  for key,v in pairs(h)do if not current[key]then
+   if holdTrace then pcall(holdTrace,'NETWORK_HOLD_END',holdRow(pid,key,v,now,v.overdue==true))end
+   h[key]=nil
+  end end
+ end
+ local holdLabels={NETWORK='整个专业网络',TOPOLOGY_UNKNOWN='商路尚未确认',PROOF_PENDING='商路待重新确认',CONTINUITY_ONLY='商路变化待确认',
+  QUEUED_WORK='网络更新排队中',UNKNOWN='城市事实从未确认',RETAINED='城市事实暂不可读，沿用上次',ROLE_PENDING='专业身份待确认'}
+ local function holdName(pid,key)
+  if key=='NETWORK' then return holdLabels.NETWORK end
+  local c=Players[pid]:GetCities():FindID(key)
+  return c and Locale.Lookup(c:GetName()) or ('#'..key)
+ end
+ local function overdueKeys(pid)
+  local out={};for key,v in pairs(holds[pid] or {})do if v.overdue then out[#out+1]=key end end
+  table.sort(out,function(a,b)if a=='NETWORK' or b=='NETWORK' then return a=='NETWORK' and b~='NETWORK' end;return a<b end)
+  return out
+ end
+ -- One player-visible line; nil when nothing is overdue.
+ function d.OverdueText(pid)
+  local keys=overdueKeys(pid);if #keys==0 then return nil end
+  local parts={}
+  for _,key in ipairs(keys)do local v=holds[pid][key]
+   parts[#parts+1]=holdName(pid,key)..'（自第'..v.since..'回合，'..(holdLabels[v.reason] or v.reason)..'）'
+  end
+  return '严重：以下网络保留已超过一个完整回合未确认，相关网络加成为上次结果，未对账。这是需要排查的问题，请保留日志。\n'..table.concat(parts,'；')
+ end
+ local NOTICE='NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE'
+ -- A hold started in turn T and still present when turn T+2 activates has lasted all of T+1.
+ function d.CheckHolds(pid)
+  if not integer(pid) or not d.ready or not P.IsTestPlayer(pid) or isolated(pid) then return end
+  local b=d.players[pid];if not b then return end
+  track(pid,b)
+  local now=Game.GetCurrentGameTurn();local fresh={}
+  for key,v in pairs(holds[pid])do
+   if not v.overdue and v.since<=now-2 then
+    v.overdue=true;fresh[#fresh+1]=key
+    if holdTrace then pcall(holdTrace,'NETWORK_HOLD_OVERDUE',holdRow(pid,key,v,now,true))end
+   end
+  end
+  if #fresh==0 then return end
+  table.sort(fresh,function(a,b)if a=='NETWORK' or b=='NETWORK' then return a=='NETWORK' and b~='NETWORK' end;return a<b end)
+  local names={};for _,key in ipairs(fresh)do names[#names+1]=holdName(pid,key)end
+  -- Located like the other mod notification (S1185): the first city, else the capital.
+  local cities=Players[pid]:GetCities()
+  local at=fresh[1]~='NETWORK' and cities:FindID(fresh[1]) or cities:GetCapitalCity()
+  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),Locale.Lookup('LOC_SPC_NOTIFICATION_NETWORK_HOLD_MESSAGE'),
+   Locale.Lookup('LOC_SPC_NOTIFICATION_NETWORK_HOLD_SUMMARY',table.concat(names,'、')),at and at:GetX() or -1,at and at:GetY() or -1)
+ end
  local function copy(v)
   if type(v)~='table' then return v end
   local out={};for k,x in pairs(v) do out[k]=copy(x) end;return out
@@ -231,7 +309,7 @@ function SPCNetworkBridge.Start(P,shared)
   return registered
  end
  notify=function(pid,cause)
-  local b=bucket(pid);local signature=proofSignature(b);local intent=b.notificationIntent
+  local b=bucket(pid);track(pid,b);local signature=proofSignature(b);local intent=b.notificationIntent
   if not intent and b.lastNotifiedProof==signature then return false end
   if not intent or intent.signature~=signature then
    d.proofRevisions[pid]=(d.proofRevisions[pid] or 0)+1
@@ -936,6 +1014,7 @@ function SPCNetworkBridge.Start(P,shared)
    public='公共网络读取失败：'..f.errorCode..'；'..f.errorFile..':'..tostring(f.errorLine or '?')
    if reportTrace then pcall(reportTrace,'NETWORK_REPORT_ERROR',f)end
   end
+  local severe=d.OverdueText(pid);if severe then public=severe..'\n\n'..public end
   local consumer=shared.CultureNetwork
   if not consumer then return public..'\n文化收益模块：未建立。'end
   local good,culture=pcall(consumer.Describe,pid,selected)
@@ -1086,7 +1165,10 @@ function SPCNetworkBridge.Start(P,shared)
  -- These events identify the affected player in their first native argument.
  -- Keep every local notification, including repeated ones within the same turn.
  local function rebuildPlayer(pid)
-  if integer(pid) then d.Refresh(pid) else d.Rebuild() end
+  if not integer(pid) then return d.Rebuild() end
+  -- NET05 runs in the same turn entry, also when the refresh itself fails.
+  local ok,err=pcall(d.Refresh,pid);d.CheckHolds(pid)
+  if not ok then error(err,0)end
  end
  for _,name in ipairs({'PlayerTurnActivated'}) do
   local ev=P.Field(Events,name);if ev and ev.Add then ev.Add(rebuildPlayer) end

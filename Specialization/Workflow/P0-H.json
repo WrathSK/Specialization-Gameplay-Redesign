@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1221",
-    "runtime": "B571.598 / modinfo598",
+    "status": "S1222",
+    "runtime": "B572.599 / modinfo599",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B571: Research Guidance never reads an UNKNOWN source level as a confirmed zero (B566 audit C4).",
+  "goal": "B572: a network hold lasting one full turn becomes a visible severe error (NET05, Owner 2026-12-18).",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, deployment of B569/B570/B571, the B572 NET05 hold alert, and B566 audit follow-up batches beyond C4 (S2/S1/S3/S6 cleanup, investigations)."
+    "Main promotion, game launch, deployment of B569 to B572, consumer-only holds (for example Campus facts unreadable), and B566 audit follow-up batches B573 onward (S2/S1/S3/S6 cleanup, investigations)."
   ],
   "validation": [
-    "Real NetworkBridge plus Research Guidance writer reproductions (cold UNKNOWN source keeps receiver carriers, unrelated receiver updates, recovery, route exit, Campus loss, confirmed zero, retained level), CurrentGameplay regressions, full-suite comparison against B570, package and publication checks. No native test."
+    "Real NetworkBridge hold reproductions (healthy network silent, same-turn recovery logs only, next turn start not overdue, full turn reports once at the city with severe overview line, recovery restarts the clock, whole-network hold at the capital), CurrentGameplay regressions, full-suite comparison against B571, package and publication checks. Native check in passing at the next install."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."
