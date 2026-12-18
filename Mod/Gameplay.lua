@@ -500,6 +500,8 @@ local function request(playerID,params)
     if params.Action=="CAPACITY_READ" then ok,err=viewOK,not viewOK and view or nil end
     shared.CapacityReply={token=params.Token,ok=ok,reason=not ok and P.Scalar(err) or nil,
      view=viewOK and view or nil,viewReason=not viewOK and P.Scalar(view) or nil}
+    capacity.Note('CAPACITY_REQUEST',{owner=playerID,requestAction=params.Action,requestResult=ok,
+     reason=not ok and capacity.Code(err) or nil,viewResult=viewOK,viewReason=not viewOK and capacity.Code(view) or nil})
     return
   end
   if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end

@@ -45,7 +45,12 @@ function reply(ok,view,reason)
   ExposedMembers.SPC_P0.CapacityReply={token=packets[#packets].Token,ok=ok,view=view,reason=reason}
   ContextPtr.update(0.1)
 end
-include = function(name) assert(name == "Probe") end
+-- Probe runs before the panel; the B568 development trace loads its real modules.
+include = function(name)
+  if name == "Probe" then return end
+  assert(name == "SafeCallbacks" or name == "ExpeditionTrainingDiagnostics")
+  assert(loadstring(sources[name]))()
+end
 local control = {}
 function widget() return setmetatable({children={}}, {__index=control}) end
 function control:GetChildren() return self.children end
@@ -163,6 +168,9 @@ class CapacityPreview(unittest.TestCase):
                                         "and Tag like 'LOC_SPC_%_INSTITUTION_%' order by rowid"):
                 texts[tag] = text
         self.lua.globals().texts = texts
+        self.lua.execute("sources = {}")
+        for name in ("SafeCallbacks", "ExpeditionTrainingDiagnostics"):
+            self.lua.globals().sources[name] = (MOD / (name + ".lua")).read_text()
         self.lua.execute(MODEL)
         self.lua.execute((MOD / "Probe.lua").read_text())
         self.lua.execute(PANEL.with_suffix(".lua").read_text())
@@ -247,6 +255,23 @@ class CapacityPreview(unittest.TestCase):
           Controls.ModalScreenClose.click(); assert(#packets==2)
           Controls.OpenButton.click(); assert(#packets==3 and packets[3].Action=="CAPACITY_READ")
           reply(true,sampleView(4)); assert(rows[3].Points.text=="2 / 4")
+        """)
+
+    def test_development_trace_reaches_the_b205_ring(self):
+        """B568: the window's send, reply, timeout and HUD steps land in the real B205 ring."""
+        self.lua.execute("""
+          Events.LoadGameViewStateDone.fire(); Controls.OpenButton.click(); reply(true,sampleView())
+          rows[4].Plus.click(); Controls.Confirm.click()
+          reply(false,sampleView(),"CityProgressionStore: CAPACITY_POOL_EXCEEDED")
+          rows[4].Plus.click(); Controls.Confirm.click(); ContextPtr.update(11)
+          local lines={}
+          for _,e in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries) do lines[#lines+1]=e.line end
+          local text=table.concat(lines,string.char(10))
+          local function has(p) assert(text:find(p,1,true), p..string.char(10)..text) end
+          has("stage=CAPACITY_UI_SEND"); has("requestAction=CAPACITY_SET requestAccepted=true")
+          has("reason=CAPACITY_POOL_EXCEEDED"); has("point=TIMEOUT")
+          has("requestAction=CAPACITY_READ requestResult=true")
+          has("traceRole=CAPACITY_UI")
         """)
 
     def test_rejected_or_lost_reply_keeps_allocations(self):

@@ -2,7 +2,13 @@
 -- policy cards: nothing takes effect until Confirm. Gameplay applies the whole draft
 -- or none of it and replies with a fresh view; close and Undo discard the draft.
 include("Probe")
+include("SafeCallbacks")
+include("ExpeditionTrainingDiagnostics")
 local P = SPCP0
+-- Development trace (B205 ring, diagnostic only; remove with the note(...) calls).
+local trace = SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics, P, "CAPACITY_UI")
+local function note(stage, data) if trace then pcall(trace, stage, data) end end
+local function code(text) return type(text) == "string" and text:match("([A-Z][A-Z0-9_]+)%s*$") or nil end
 local perCity = 4
 local view           -- last Gameplay view: total, used and one row per owned city
 local samples = {}   -- per row: cityID, name, profession, potential, arrived, assigned, draft
@@ -72,12 +78,15 @@ local function refreshHud()
   local summary = data and data.CapacitySummary
   if not summary or summary.owner ~= Game.GetLocalPlayer() then
     Controls.HUDCount:SetText("-")
-    hudRevision = nil
+    if hudRevision ~= false then note("CAPACITY_HUD", {point = summary and "OTHER_OWNER" or "NO_SUMMARY"}) end
+    hudRevision = false
     return
   end
   if summary.revision == hudRevision then return end
   hudRevision = summary.revision
   Controls.HUDCount:SetText(tostring(summary.used) .. "/" .. tostring(summary.total))
+  note("CAPACITY_HUD", {point = "SHOWN", owner = summary.owner, capacityRevision = summary.revision,
+    capacityUsed = summary.used, capacityTotal = summary.total})
 end
 
 local function render()
@@ -227,6 +236,10 @@ local function receive()
   local action = pending.action
   pending = nil
   notice = nil
+  note("CAPACITY_UI_REPLY", {requestAction = action, requestResult = reply.ok, reason = code(reply.reason),
+    viewResult = reply.view ~= nil, viewReason = code(reply.viewReason),
+    capacityTotal = reply.view and reply.view.total, capacityUsed = reply.view and reply.view.used,
+    cityCount = reply.view and #reply.view.cities})
   if reply.view then apply(reply.view) end
   if not reply.ok then
     notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_FAILED" or "LOC_SPC_CAP_READ_FAILED", reason(reply.reason))
@@ -248,6 +261,9 @@ local function send(action, allocations)
   notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_SUBMITTING" or "LOC_SPC_CAP_LOADING")
   local ok = pcall(UI.RequestPlayerOperation, pid, PlayerOperations.EXECUTE_SCRIPT,
     {OnStart="SPC_P0_Request", Action=action, Token=token, Allocations=allocations})
+  local count = 0
+  for _ in (allocations or ""):gmatch("[^;]+") do count = count + 1 end
+  note("CAPACITY_UI_SEND", {owner = pid, requestAction = action, requestAccepted = ok, cityCount = count})
   if not ok then
     pending = nil
     notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
@@ -261,6 +277,7 @@ local function send(action, allocations)
     if receive() then ContextPtr:ClearUpdate()
     elseif elapsed >= 10 then
       ContextPtr:ClearUpdate()
+      note("CAPACITY_UI_REPLY", {requestAction = action, point = "TIMEOUT"})
       pending = nil
       notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
       render()

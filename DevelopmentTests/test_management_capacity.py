@@ -12,7 +12,7 @@ M = ROOT / 'Mod'
 HARNESS = """
 local function event()local e={fns={}};function e.Add(fn)e.fns[#e.fns+1]=fn end
  function e.Fire(...)for _,f in ipairs(e.fns)do f(...)end end;return e end
-Events={GovernorPointsChanged=event()}
+Events={GovernorPointsChanged=event(),CityRemovedFromMap=event()}
 turn=60;props={};points=10;writes=0
 Game={GetCurrentGameTurn=function()return turn end,GetProperty=function(self,k)return props[k]end}
 local function city(id)return {GetID=function()return id end,GetOwner=function(self)return self.owner end,owner=0,
@@ -145,6 +145,88 @@ class Runtime(unittest.TestCase):
         props[SPCManagementCapacity.KEY..'0'].cities['1'].effective=4
         assert(not pcall(eff,1),'an invalid saved ledger fails fast')
         """)
+
+
+class Removal(unittest.TestCase):
+    """B568: a city leaving the player refreshes the HUD summary at once."""
+    def test_city_removed_republishes_summary_without_writing(self):
+        lua = runtime()
+        lua.execute("""
+        points=22;assert(set({[1]=4,[2]=4}));local rev=shared.CapacitySummary.revision
+        assert(shared.CapacitySummary.used==8 and shared.CapacitySummary.total==22)
+        local w=writes;cities[1].owner=62;cities[1]=nil -- Free City conversion
+        Events.CityRemovedFromMap.Fire(5,1);assert(shared.CapacitySummary.revision==rev,'other players are ignored')
+        Events.CityRemovedFromMap.Fire(0,1)
+        assert(shared.CapacitySummary.used==4 and shared.CapacitySummary.total==22 and shared.CapacitySummary.revision==rev+1)
+        assert(writes==w and row(1).allocated==4,'summary only: the ledger drops the entry at its next write')
+        nextTurn();assert(row(1)==nil and shared.CapacitySummary.used==4)
+        """)
+
+
+TRACE = """
+records={}
+SPCSafeCallbacks={OpenTrace=function(factory,P,role)assert(factory==SPCExpeditionTrainingDiagnostics and role=='CAPACITY')
+ return function(stage,data)local r={stage=stage};for k,v in pairs(data or {})do r[k]=v end;records[#records+1]=r end end}
+SPCExpeditionTrainingDiagnostics={}
+function find(stage,point)for _,r in ipairs(records)do if r.stage==stage and (point==nil or r.point==point)then return r end end end
+function count(stage)local n=0;for _,r in ipairs(records)do if r.stage==stage then n=n+1 end end;return n end
+"""
+
+
+def trace_keys():
+    """Fields the B205 ring keeps; anything else is silently dropped."""
+    import re
+    text = (M / 'ExpeditionTrainingDiagnostics.lua').read_text()
+    keys = set()
+    for name in ('local keys=', 'local extraKeys='):
+        a = text.index(name)
+        keys |= set(re.findall(r"'(\w+)'", text[a:text.index('}', a)]))
+    return keys
+
+
+class Trace(unittest.TestCase):
+    """B568 development trace: every capacity step leaves a B205 record."""
+    def test_records_cover_set_tick_active_view_removal_and_request(self):
+        lua = LuaRuntime()
+        lua.execute(TRACE)
+        lua.execute(HARNESS)
+        lua.execute((M / 'ManagementCapacity.lua').read_text())
+        lua.execute("""C=SPCManagementCapacity.Start(P,shared);shared.ManagementCapacity=C""")
+        capacity_request(lua)
+        lua.execute("""
+        request(0,{Action='CAPACITY_SET',Token='a',Allocations='1:4;2:2'})
+        local s=find('CAPACITY_SET_CITY');assert(s.owner==0 and s.allocatedBefore==0 and s.allocated==4 and s.effective==0)
+        assert(count('CAPACITY_SET_CITY')==2)
+        local p=find('CAPACITY_PUBLISH','SET');assert(p.capacityUsed==6 and p.capacityTotal==10 and p.cityCount==2)
+        local q=find('CAPACITY_REQUEST');assert(q.requestAction=='CAPACITY_SET' and q.requestResult==true and q.viewResult==true)
+        request(0,{Action='CAPACITY_SET',Token='b',Allocations='3:4;1:4;2:4'})
+        q=records[#records];assert(q.stage=='CAPACITY_REQUEST' and q.requestResult==false and q.reason=='CAPACITY_POOL_EXCEEDED')
+        turn=turn+1;C.Tick(0)
+        local t=find('CAPACITY_TICK','ADVANCE');assert(t.ledgerTurn==60 and t.steps==1)
+        local tc=find('CAPACITY_TICK_CITY');assert(tc.effectiveBefore==0 and tc.effective==1)
+        assert(count('CAPACITY_ACTIVE_CHANGED')==2 and find('CAPACITY_PUBLISH','TICK'))
+        C.Tick(0);assert(find('CAPACITY_TICK','CURRENT'))
+        local v=find('CAPACITY_VIEW');assert(v.capacityUsed==6 and v.cityCount==3 and count('CAPACITY_VIEW_CITY')==6,'two requests, two views')
+        assert(find('CAPACITY_VIEW_CITY').readStatus=='OK')
+        cities[1]=nil;Events.CityRemovedFromMap.Fire(0,1)
+        local r=find('CAPACITY_CITY_REMOVED');assert(r.city==1 and r.tracked==true and r.allocated==4 and r.effective==1)
+        assert(find('CAPACITY_PUBLISH','CITY_REMOVED').capacityUsed==2)
+        points=12;Events.GovernorPointsChanged.Fire(0);assert(find('CAPACITY_PUBLISH','GOVERNOR_POINTS').capacityTotal==12)
+        """)
+        keys = trace_keys()
+        used = set()
+        for r in lua.eval('records').values():
+            used |= {k for k in r.keys() if k != 'stage'}
+        self.assertFalse(used - keys, 'trace fields missing from the B205 key list')
+
+    def test_ui_records_hud_send_and_reply(self):
+        ui = (M / 'UI' / 'ManagementCapacityPreview.lua').read_text()
+        for stage in ('CAPACITY_HUD', 'CAPACITY_UI_SEND', 'CAPACITY_UI_REPLY'):
+            self.assertIn('note("%s"' % stage, ui)
+        self.assertIn('OpenTrace(SPCExpeditionTrainingDiagnostics, P, "CAPACITY_UI")', ui)
+        import re
+        fields = set(re.findall(r'(\w+) = ', ' '.join(re.findall(r'note\("CAPACITY_\w+", \{(.*?)\}\)', ui, re.S))))
+        self.assertFalse(fields - trace_keys())
 
 
 def capacity_request(lua):

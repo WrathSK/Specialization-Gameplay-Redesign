@@ -526,9 +526,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "485824b792200fdd63ae081f8b39de4972644fa2d25f6e326f3c7b9d533f9dac",
+      "sha256": "3b64475bc51603ff14c03df9262360e5cf4f0a3b8a121e7c665f16603ece53f0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -536,9 +536,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "0c5f7d365895e9c06f82b7969330bf15cfad1c9f0ddf7ecc8f7fa63fcda760f7",
+      "sha256": "7628528aab8d277e08349790e6c06fade51527e102bd1bedbc21ff6cfd64b9df",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -634,9 +634,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "abc59e80df5c46ddf8c59efd0855d28448101b439529d28a4db7c8060741cf2b",
+      "sha256": "27258fbca27d57f5f434c317afb4bcb6e21032a4fbad47e36befd4be2278b659",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -773,9 +773,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "03e9094f896bf997dcc0e0f6a7e54b279634a88a1359238cfbe128d3e2c0777d",
+      "sha256": "946fa211e1d3cf4814c6c628d89f07ba4eac946415bd4f693a1475b1ba972ca2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1642,9 +1642,9 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "2d08c67e1eaf6aaf0ee41740eb1c13c770b198a6f79f6d1e18207dec547d32b9",
+      "sha256": "41031144867075083ed8cf4086bf7b5f1eef8b8b1b9f3543b29677e73b611724",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
       "sha256": "bb2c6d87088a9d3485aad0ebc030aa5fc9d368f81e481e7cd887236dd60c3d0f",
@@ -1672,9 +1672,9 @@
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
     },
     "Mod/ManagementCapacity.lua": {
-      "sha256": "b5bc3858559e9b9b3a350d92cd82da27160556c79fc0a8ecb0fc00711a1dfd05",
+      "sha256": "6678e6fe727cf6f51273180dc0451e72d2799d6400b32b9fa06ec779274424a0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity ledger (D0067+D0073); S1212."
+      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
     }
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",

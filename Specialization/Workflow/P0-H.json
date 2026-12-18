@@ -11,14 +11,14 @@
     "shared": "D0073",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1215",
-    "runtime": "B567.594 / modinfo594",
+    "status": "S1216",
+    "runtime": "B568.595 / modinfo595",
     "military": "D0071",
     "harbor": "D0072",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Native test of management capacity (D0067+D0073) and the B567 audit fixes in a new game.",
+  "goal": "B568: refresh the capacity HUD on city removal and add the capacity development trace.",
   "implementation_authorized": true,
   "context": [
     {
@@ -53,7 +53,7 @@
     "Main promotion, game launch, B566 audit follow-up batches beyond B567 (S2 cleanup, C1/C2 reproduction, investigations) and D0074 Design wording."
   ],
   "validation": [
-    "Capacity and Applied Research Gold range suites, CurrentGameplay regressions, full-suite comparison, package and publication checks. Native behaviour is USER_GAME_TEST_REQUIRED."
+    "Capacity suites (removal republish, trace coverage against the B205 key list), CurrentGameplay regressions, full-suite comparison, package and publication checks. The HUD refresh is accepted during later native play."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."
