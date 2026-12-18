@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1222",
-    "runtime": "B572.599 / modinfo599",
+    "status": "S1223",
+    "runtime": "B573.600 / modinfo600",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B572: a network hold lasting one full turn becomes a visible severe error (NET05, Owner 2026-12-18).",
+  "goal": "B573: B566 audit low-risk cleanup S2/S1/S3/S6 (retired-governor residue, unreachable Store display, live ReadAtSite interface, catches used as filters).",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, deployment of B569 to B572, consumer-only holds (for example Campus facts unreadable), and B566 audit follow-up batches B573 onward (S2/S1/S3/S6 cleanup, investigations)."
+    "Main promotion, game launch, deployment of B569 to B573, removing the now always-true activeStatus checks across consumers, and B566 audit verify-first items (C6, C3/C7, S4/S5/S7, S8 to S12)."
   ],
   "validation": [
-    "Real NetworkBridge hold reproductions (healthy network silent, same-turn recovery logs only, next turn start not overdue, full turn reports once at the city with severe overview line, recovery restarts the clock, whole-network hold at the capital), CurrentGameplay regressions, full-suite comparison against B571, package and publication checks. Native check in passing at the next install."
+    "Real-module reproductions (confirmed zero ACTIVE withdraws support without a district read, positive ACTIVE with failing read holds, intact and pillaged anchors; TargetCity through ReadAtSite, its error, Refresh-only double rejected; Restructuring events ignore other and removed units and surface lookup faults; Commerce thrown write and failed readback hold and recover), CurrentGameplay regressions, full-suite comparison against B572, package and publication checks. No native test."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."

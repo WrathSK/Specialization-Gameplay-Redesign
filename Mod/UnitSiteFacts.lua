@@ -63,9 +63,7 @@ function M.ReadWonder(pid,c,target,row,mode)
 end
 
 function M.TargetCity(shared,pid,u)
-  local params={UnitID=u:GetID(),Token='ACTION_SITE',BuilderPreview=false};local s
-  if shared.UnitTargets.ReadAtSite then s=shared.UnitTargets.ReadAtSite(pid,params)
-  else shared.UnitTargets.Refresh(pid,params);s=shared.UnitTargetSnapshot end
+  local s=shared.UnitTargets.ReadAtSite(pid,{UnitID=u:GetID(),Token='ACTION_SITE',BuilderPreview=false})
   assert(not s.error,s.error)
   local plot=Map.GetPlot(u:GetX(),u:GetY()):GetIndex()
   for _,v in ipairs(s.plots) do

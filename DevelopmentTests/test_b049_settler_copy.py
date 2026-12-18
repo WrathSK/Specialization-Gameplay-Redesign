@@ -23,7 +23,7 @@ Players[0].GetDistricts=function() return {Members=function() return ipairs({dis
 shared={Version=P.VERSION,EffectiveFacts=(function(t)local function fresh(_,r)return r()end;t.WithPhase=t.WithPhase or function(_,fn,...)return fn(...)end;t.Inspect=t.Inspect or function(pid,c,project)return project(t.Read(pid,c),fresh,fresh)end;t.NewReader=t.NewReader or function()return function(pid,c,project)if project then return t.Inspect(pid,c,project)end;return t.Read(pid,c)end end;t.DistrictWriteVersion=t.DistrictWriteVersion or function()local v=t.Version and t.Version()or nil;return v,v,false end;return t end){Read=function()
  local n=0;if ledger then for _ in pairs(ledger.investments) do n=n+1 end end
  return {owner=owner,cityID=8,token='CITY',first={districtID=2,type='DISTRICT_CAMPUS'},specialization='RESEARCH',potential=base+n,investmentCount=n,investmentPending=ledger and ledger.pending~=nil}
-end,Describe=function() return 'facts' end},UnitTargets={Refresh=function() shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end}}
+end,Describe=function() return 'facts' end},UnitTargets={Refresh=function() shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end,ReadAtSite=function() return {plots={{plot=10,cityID=8}}} end}}
 ExposedMembers.SPC_P0=shared;requests=0;actionRequests=0
 ''')
 l.execute((r/'InvestmentAction.lua').read_text());l.execute('SPCInvestmentAction.Start(P,shared);SPCUnitActions.Start(P,shared)')

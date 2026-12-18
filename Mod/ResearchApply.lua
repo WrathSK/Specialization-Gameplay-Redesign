@@ -28,9 +28,6 @@ function M.Start(P,shared)
  end
  local function inspect(pid,c,detail)
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,readWorkers,anchors)
-  if f.identity=='RESEARCH' and SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)then
-   return SPCResearchApplyModel.Plan({validity='VERIFIED',identity='NONE'},nil,nil)
-  end
   local inactive=SPCResearchApplyModel.Plan(f,nil,nil)
   if inactive.status~='NEEDS_DEPTH' then return inactive end
   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadFacts

@@ -202,7 +202,7 @@ function C.actions(c)
  shared.ConstructionProbe={ReadSnapshot=function(pid,city)
   local q=city:GetBuildQueue();return {kind='Buildings',target=q.target,progress=q.progress,cost=q.cost}
  end}
- shared.UnitTargets={Refresh=function(pid,p)shared.UnitTargetSnapshot={plots={{plot=500,cityID=c:GetID()}}}end}
+ shared.UnitTargets={Refresh=function(pid,p)shared.UnitTargetSnapshot={plots={{plot=500,cityID=c:GetID()}}}end,ReadAtSite=function(pid,p)return {plots={{plot=500,cityID=c:GetID()}}}end}
  Map={GetPlot=function()return {GetIndex=function()return 500 end}end}
  SPCUnitActions.Start(P,shared)
 end

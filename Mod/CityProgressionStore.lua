@@ -113,13 +113,12 @@ local function CreateProgressionRecord(P,shared,storage)
   end end
   return #rows>0 and ('\n计龄跳过（本次加载）：'..table.concat(rows,'；')..'；未补计，持续出现请保留日志调查。')or ''
  end
- local exits,finished,attempts={},{},{};local exitBusy=false;local runningExit;local exitReads={}
+ local exits,finished,attempts={},{},{};local exitBusy=false;local runningExit
  local exitTickets={} -- one opaque capability per registered exit/current loss; never saved
  local autoGeneration=exitTickets;local autoCount=0;local lastSiteTurn
  local returns={};local returnRevision=0;local returnBusy=false
  function d.RegisterReturn(name,fn)assert(not returns[name]);returns[name]=fn;returnRevision=returnRevision+1 end
  -- Fixed latest slot per native event; session-only evidence, never identity authority.
- local eventNames={'CityTransfered','CityConquered','CityAddedToMap','CityRemovedFromMap','CityInitialized','CityBuilt'}
  local nativeEvents={};local eventSequence=0
  local function errorText(why,fallback)
   local ok,text=pcall(tostring,why);return ok and type(text)=='string'and text or fallback
@@ -1041,14 +1040,9 @@ local function CreateProgressionRecord(P,shared,storage)
     ..'\nPotential '..f.potential..' | ACTIVE '..tostring(f.active)..' | 投资 '..f.investmentCount..('\n认领：'..(shared.ClaimProjects and (shared.ClaimProjects.startupError or (shared.ClaimProjects.views[tostring(pid)..':'..c:GetID()] or {}).reason or shared.ClaimProjects.status) or '模块未初始化；请保留报告'))
     ..'\n独立记录已保存；候选不会随之后建设增加。'
   end
-  if root.schema==2 then
-   return P.VERSION..' | 新城进度\n来源：正常建城 | '..(root.progression=='UNASSIGNED' and '等待首个合格区域完成' or ('专业已锁定：'..f.specialization))
+  return P.VERSION..' | 新城进度\n来源：正常建城 | '..(root.progression=='UNASSIGNED' and '等待首个合格区域完成' or ('专业已锁定：'..f.specialization))
     ..'\nPotential '..f.potential..' | ACTIVE '..tostring(f.active)..' | 已完成投资 '..f.investmentCount
     ..'\n独立Game记录已保存；不从现有区域补造历史。'
-  end
-  return P.VERSION..' | 城市进度保存\n'..f.specialization..' | Potential '..f.potential..' | ACTIVE '..tostring(f.active)
-   ..'\n已完成投资：'..f.investmentCount..' | 待完成事务：'..tostring(f.investmentPending)
-   ..'\n来源：独立Game记录；旧City账本冻结。\nACTIVE依当前事实；Network等待当前路线；回滚使用迁移前存档。'
  end
  -- Existing observations only: no revalidation or repair during presentation.
  local describeProgress=d.Describe
@@ -1067,85 +1061,9 @@ local function CreateProgressionRecord(P,shared,storage)
   return text
  end
  -- On-demand evidence only. No state writes, refresh, requests or effect application.
+ -- Every supported root (schema 2/3) and every unready or faulted state uses Describe.
  function d.NativeDescribe(pid)
-  local ok,out=pcall(function()
-   if not root or not ready or fault or root.schema>=2 then return d.Describe(pid)end
-   assert(pid==root.origin.owner and P.IsTestPlayer(pid),'E2_WRONG_PLAYER')
-   local function label(r)return r and (tostring(r.owner)..'/'..tostring(r.cityID)..' @'..tostring(r.x)..','..tostring(r.y)) or 'NONE'end
-   local city=CityManager.GetCityAt(root.origin.x,root.origin.y)
-   local readable,live=pcall(ref,city)
-   local tokenOK,token=pcall(function()return city:GetProperty(M.Keys.TOKEN)end)
-   local receipts=0;for _ in pairs(root.investment and root.investment.investments or {})do receipts=receipts+1 end
-   local done,total,checked,removed=0,0,0,0
-   for name in pairs(exits)do total=total+1;if finished[name]then done=done+1 end end
-   for _,v in pairs(exitReads)do checked=checked+v.checked;removed=removed+v.removed end
-   local fOK,f=pcall(shared.EffectiveFacts.Read,pid,city)
-   local net=shared.NetworkBridge;local b=net and net.players[pid];local ids={root.origin.cityID}
-   if root.current then ids[#ids+1]=root.current.cityID end
-   local source,receiver=false,false
-   if b then for _,id in ipairs(ids)do
-    source=source or (b.sources and b.sources[id]~=nil) or false
-    for _,set in pairs(b.recipients or {})do receiver=receiver or set[id]~=nil end
-   end end
-   local input;local inputState='NO_CURRENT_INPUT'
-   if readable and live.owner~=pid then inputState='FOREIGN_OWNER_NOT_QUERIED'
-   elseif readable then
-    local candidate=b and b.input and b.input.cities and b.input.cities[live.cityID]
-    local good,reference=pcall(function()return SPCNetworkInput.Reference(city)end)
-    if candidate and good and candidate.reference==reference then input=candidate;inputState='MATCHED'
-    elseif candidate then inputState='REFERENCE_MISMATCH' end
-   end
-   local detail={}
-   local errors={};for name in pairs(d.exitErrors)do errors[#errors+1]=name end;table.sort(errors)
-   for _,name in ipairs(errors)do
-    local reason=tostring(d.exitErrors[name]):gsub('[\r\n]+',' '):sub(1,160)
-    detail[#detail+1]='退出失败 '..name..' ['..tostring(attempts[name])..'/3] '..reason
-   end
-   detail[#detail+1]='事件为本次加载后各类最后一次；原始参数，不自动认领：'
-   for _,name in ipairs(eventNames)do
-    local row=nativeEvents[name]
-    if row then
-     local args={};for i=1,math.min(6,row.argc)do args[i]=tostring(row[i])end
-     detail[#detail+1]='#'..row.sequence..' T'..row.turn..' '..name..'('..table.concat(args,',')..') argc='..row.argc
-    end
-   end
-   if eventSequence==0 then detail[#detail+1]='本次加载未收到上述事件'end
-   if firstTransitionFault then
-    local f=firstTransitionFault;local e=f.event or {};local args={}
-    for i=1,(e.argc and math.min(6,e.argc) or 0)do args[#args+1]=tostring(e[i])end
-    detail[#detail+1]='首次拒绝 '..f.reason..' | #'..tostring(e.sequence)..' T'..tostring(e.turn)..' '..f.name..'('..table.concat(args,',')..')'
-   end
-   local binding=not tokenOK and 'UNREADABLE' or token==nil and 'MISSING' or token==root.base.token and 'MATCH' or 'MISMATCH'
-   local gate=root.referenceInvalidated and root.stage=='ACTIVE' and 'REFERENCE_REMOVED' or root.stage~='HELD_TRANSFER' and 'NOT_HELD' or not readable and 'CURRENT_REFERENCE_UNREADABLE'
-    or live.owner~=root.origin.owner and 'STILL_FOREIGN' or d.returnRejection or 'WAIT_MATCHING_TRANSFER_EVENT'
-   local function carrierCount(names)
-    if not city then return 'UNKNOWN'end
-    local good,n=pcall(function()local count=0;for _,name in ipairs(names)do
-     local row=assert(P.Info('Buildings',name));local has=P.HasBuilding(city:GetBuildings(),row.Index)
-     assert(type(has)=='boolean');if has then count=count+1 end
-    end;return count end);return good and tostring(n) or 'UNKNOWN'
-   end
-   local housing,gpp={},{};for i=0,15 do housing[#housing+1]='BUILDING_SPC_DEV_LV2_HOUSING_'..i end
-   for i=0,7 do gpp[#gpp+1]='BUILDING_SPC_DEV_GPP_RESEARCH_'..i end
-   local result=table.concat({P.VERSION..' | E2往返 | T'..Game.GetCurrentGameTurn()..' | '..root.stage,
-    '原引用 '..label(root.origin)..' | record rev '..root.revision,
-    '原凭据 '..root.base.token..' | 当前匹配 '..binding..' | 恢复依据 '..tostring(root.returnEvidence or '尚未确认'),
-    '当前 '..(readable and label(live) or 'UNKNOWN')..' | token '..(tokenOK and tostring(token) or 'UNKNOWN'),
-    '原始身份凭据 '..root.base.specialization..' | 原投资 '..receipts..' | 当前专业 '..(fOK and f.specialization or 'UNKNOWN')..' / Potential '..(fOK and f.potential or 'UNKNOWN'),
-    '当前ACTIVE '..(fOK and tostring(f.active)..' / '..tostring(f.activeStatus) or '未激活/UNKNOWN'),
-    '失城确认 '..(root.loss and label(root.loss.target) or root.lastLoss and ('历史 '..label(root.lastLoss.target)) or 'NONE'),
-    '退出 '..d.exitStatus..' | 完成 '..done..'/'..total..' | 核验ID '..checked..' / 移除 '..removed,
-    '最近转移 '..(d.lastTransfer or '本次加载未收到'),
-    '夺回 '..(root.current and root.stage=='ACTIVE' and not root.referenceInvalidated and 'ACCEPTED' or gate)..' | 最近候选 '..(d.returnCandidate or 'NONE'),
-    '转移链 '..(transitionFault or (transition and (transition.initialized and 'READY' or 'INCOMPLETE') or 'NONE'))..' | CityBuilt '..(foundation and (conquest and '待核对征服' or '缺少征服佐证') or 'NONE'),
-    '科研实存carrier：支持 '..carrierCount({'BUILDING_SPC_DEV_RESEARCH_SUPPORT'})..' / 住房 '..carrierCount(housing)..' / GPP '..carrierCount(gpp),
-    'Network '..(b and b.validity or 'UNKNOWN')..' | epoch '..tostring(net and net.epoch)..' / input '..tostring(b and b.inputRevision)..' / derive '..tostring(b and b.derivedRevision),
-    '旧/现本城 source '..tostring(source)..' / receiver '..tostring(receiver)..' | routes '..tostring(b and b.routes and #b.routes or 'UNKNOWN'),
-    'Network当前引用 '..inputState..' | '..tostring(input and input.reference or 'NONE')..' | ACTIVE '..tostring(input and input.active or 'NONE'),
-    table.concat(detail,'\n'),
-    '载体读数≠引擎收益验证；请配合城市收益截图。'},'\n')
-   return result
-  end)
+  local ok,out=pcall(d.Describe,pid)
   local report=ok and out or ('E2诊断 UNKNOWN：'..tostring(out))
   print('[SPC][E2_NATIVE] '..report);return report
  end
@@ -1258,13 +1176,11 @@ local function CreateProgressionRecord(P,shared,storage)
    local has=P.HasBuilding(buildings,row.Index);assert(type(has)=='boolean','EXIT_CARRIER_UNKNOWN')
    rows[#rows+1]={id=row.Index,has=has}
   end
-  local found=0;for _,r in ipairs(rows)do if r.has then found=found+1 end end
   for _,r in ipairs(rows) do if r.has then
    assert(d.IsExitTarget(c,loss),'EXIT_REFERENCE_CHANGED')
    P.RemoveBuilding(buildings,r.id)
    assert(P.HasBuilding(buildings,r.id)==false,'EXIT_REMOVE_UNCONFIRMED')
   end end
-  if runningExit then exitReads[runningExit]={checked=#rows,removed=found}end
  end
  local function summarizeExit()
   local count=0;local pending=false

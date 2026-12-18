@@ -35,7 +35,7 @@ Players={[0]={GetUnits=function() return {FindID=function() return u end,Destroy
  GetCities=function() return {FindID=function() return c end} end,GetProperty=function(_,k) return props[k] end,SetProperty=function(_,k,v) props[k]=v end}}
 Game={GetLocalPlayer=function() return 0 end,GetCurrentGameTurn=function() return turn end}
 Map={GetPlot=function(a,b) return {GetIndex=function() return a end} end}
-shared={Version=P.VERSION,UnitTargetSnapshot={token='KEEP'},UnitTargets={Refresh=function() shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end},
+shared={Version=P.VERSION,UnitTargetSnapshot={token='KEEP'},UnitTargets={Refresh=function() shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end,ReadAtSite=function() return {plots={{plot=10,cityID=8}}} end},
 ConstructionProbe={ReadSnapshot=function() return {target=current,kind='Buildings',cost=cost,progress=progress} end}}
 ExposedMembers={SPC_P0=shared};Events={};include=function() end
 Mouse={eLClick=1};PlayerOperations={EXECUTE_SCRIPT=1};InterfaceModeTypes={SELECTION=1};Locale={Lookup=function(n) return n end}

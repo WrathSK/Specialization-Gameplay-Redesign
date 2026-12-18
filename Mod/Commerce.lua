@@ -90,11 +90,8 @@ function M.Start(P,shared)
  local function present(c,id)local yes=P.HasBuilding(c:GetBuildings(),id);assert(type(yes)=='boolean','COMMERCE_CARRIER_UNKNOWN');return yes end
  local function set(c,id,want)
   if present(c,id)==want then return end
-  local ok,err=pcall(function()
-   if want then carrierHealth.Create(c,id)else carrierHealth.Remove(c,id)end
-   assert(present(c,id)==want,'COMMERCE_WRITE_UNCONFIRMED');d.writes=d.writes+1
-  end)
-  assert(ok,err)
+  if want then carrierHealth.Create(c,id)else carrierHealth.Remove(c,id)end
+  assert(present(c,id)==want,'COMMERCE_WRITE_UNCONFIRMED');d.writes=d.writes+1
  end
  local function observed(c,observer)
   local total=0
@@ -178,21 +175,6 @@ function M.Start(P,shared)
   local out={pid=pid,id=id,c=c,v=v,sources={[id]=true}}
   local qualified=Use.Qualification(f,'COMMERCE',3);v.factStatus.qualification=qualified.status
   if qualified.status=='UNKNOWN'then
-   -- A reliable same-city negative proves zero for every ACTIVE value. Read
-   -- through the existing guarded phase;UNKNOWN itself never means zero.
-   if f.activeStatus=='UNKNOWN_GOVERNOR'and not f.investmentPending
-    and f.owner==pid and f.cityID==id and type(f.token)=='string'and type(f.first)=='table'then
-    local anchor=Use.Anchor(depth(batch,pid,c,f.token),f.first);v.factStatus.anchor=anchor.status
-    if anchor.status=='CONFIRMED'then
-     local n=readWorking(anchor.value,workers);v.factStatus.workers=n.status
-     if n.status=='CONFIRMED'and n.value==0 then
-      local previous=views[key(pid,id)]
-      if previous and previous.reference==v.reference and previous.token==v.token then v.selected=cp(previous.selected)end
-      v.reason=(anchor.value.pillaged or not anchor.value.complete)and 'COMMERCE_ANCHOR_UNAVAILABLE'or 'COMMERCE_NO_WORKERS'
-      return out -- no configuration,network sampling or positive transaction
-     end
-    end
-   end
    out.unavailable='COMMERCE_QUALIFICATION_UNKNOWN';return out
   end
   if qualified.status=='NOT_APPLICABLE'then

@@ -59,12 +59,13 @@ function S.Inspect(P,shared,pid,c,batch,project,requireKnownPlayer)
   if f.specialization=='NONE'then return project(nil)end
   assert(P.Families and type(f.specialization)=='string','B1_IDENTITY_UNKNOWN')
   assert(f.first and type(f.potential)=='number'and f.potential>=1,'B1_FOUNDATION_UNKNOWN')
+  assert(type(f.active)=='number','B1_ACTIVE_UNKNOWN')
+  -- A confirmed zero ACTIVE settles the support decision; no district read can hold it.
+  if f.active<1 then return project(nil)end
+  assert(f.active%1==0 and f.active<=4 and f.active<=f.potential,'B1_ACTIVE_INVALID')
   local raw=S.ReadAnchor(P,pid,c,f,batch,anchors)
   if not raw.present or raw.owner~=pid or raw.cityID~=c:GetID() or raw.type~=f.first.type or P.Family(raw.type)~=f.specialization then return project(nil)end
   if not raw.complete or raw.pillaged then return project(nil)end
-  assert(type(f.active)=='number','B1_ACTIVE_UNKNOWN')
-  if f.active<1 then return project(nil)end
-  assert(f.active%1==0 and f.active<=4 and f.active<=f.potential,'B1_ACTIVE_INVALID')
   local function geometry()
    return anchors(f.first,function()
     local d=assert(find(P,pid,c,f.first,batch),'B1_ANCHOR_GEOMETRY_UNKNOWN')

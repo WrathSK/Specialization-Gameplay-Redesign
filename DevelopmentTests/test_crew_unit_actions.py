@@ -13,7 +13,7 @@ player={GetUnits=function() return {FindID=function(_,id) return units[id] end,D
 Players={[0]=player};Game={GetCurrentGameTurn=function() return turn end}
 Map={GetPlot=function(x,y) return {GetIndex=function() return x end} end}
 P={IsTestPlayer=function(p) return p==0 end,Info=function() return {UnitType='UNIT_SPC_CREW_250'} end}
-shared={UnitTargets={Refresh=function(_,p) shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end},
+shared={UnitTargets={Refresh=function(_,p) shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}} end,ReadAtSite=function() return {plots={{plot=10,cityID=8}}} end},
  ConstructionProbe={ReadSnapshot=function() return {target=current,kind='Buildings',cost=cost,progress=progress} end}}
 function add(id)
  local up={};local u={x=10,charges=1}

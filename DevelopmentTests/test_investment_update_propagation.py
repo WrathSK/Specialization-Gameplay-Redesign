@@ -100,10 +100,12 @@ function addUnit(id,city,site)
  u.SetProperty=function(_,k,v)u.props[k]=v end
  units[id]=u;return u
 end
-shared.UnitTargets={Refresh=function(pid,params)
+local function sitePlots()
  local list={};for _,c in pairs(cities)do list[#list+1]={plot=c.ds[1].plot,cityID=c.id}end
- shared.UnitTargetSnapshot={plots=list}
-end}
+ return {plots=list}
+end
+shared.UnitTargets={Refresh=function(pid,params)shared.UnitTargetSnapshot=sitePlots()end,
+ ReadAtSite=function(pid,params)return sitePlots()end}
 stage=function()end
 shared.NetworkBridge={Refresh=function(pid)otherCalls.network=(otherCalls.network or 0)+1 end}
 for _,name in ipairs({'ResearchInfrastructure','ResearchCross','ResearchApply','ResearchChair','CultureAesthetic','CultureMeaning',

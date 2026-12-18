@@ -68,15 +68,11 @@ function M.Start(P,shared)
   local function buildings() return reader(pid,c,shared.EffectiveFacts.Read(pid,c).token) end
   local ok,L,sources=pcall(level,pid,c)
   if not ok then
-   -- An unknown network level cannot hide a confirmed missing Campus (PU04): the
-   -- Research anchor negative or verified buildings without a usable Campus.
-   if SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,_,anchors)
-    -- A Research city's anchor is its Campus; one fresh anchor sample decides it.
-    if f.identity=='RESEARCH' and f.active==nil and f.activeStatus=='UNKNOWN_GOVERNOR' then
-     return SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)
-    end
+   -- An unknown network level cannot hide a confirmed missing Campus (PU04):
+   -- verified buildings without a usable Campus.
+   if SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f)
     return SPCResearchChairModel.CampusMissing(reader(pid,c,f.token))
-   end,true) then
+   end) then
     return {status='NO_CAMPUS',level=0,count=0,total=0,amounts={},rows={},sources={}}
    end
    error(L,0)

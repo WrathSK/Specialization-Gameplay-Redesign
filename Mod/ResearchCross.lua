@@ -46,9 +46,6 @@ function M.Start(P,shared)
  end
  local function inspect(pid,c)
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,workers,anchors)
-  if f.identity=='RESEARCH' and SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)then
-   return SPCResearchCrossModel.Plan({validity='VERIFIED',identity='NONE'},{})
-  end
   local plan=SPCResearchCrossModel.Plan(f,{}) -- validate activation independently of sample availability
   if plan.status~='READY' then return plan end
   local districts=c:GetDistricts();local n=districts:GetNumDistricts()

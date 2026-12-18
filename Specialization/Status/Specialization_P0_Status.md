@@ -1,22 +1,22 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1222
-Implementation Build: develop B572.599 / modinfo599. Installed temporary B568.595 / modinfo595. Stable B528.555 / modinfo555.
+Status Revision: S1223
+Implementation Build: develop B573.600 / modinfo600. Installed temporary B568.595 / modinfo595. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0074
 Latest Accepted Design Revision: D0074
 Design Sync State: D0074_WORDING_SYNCED_LOCAL
-Work State: NET05_HOLD_ALERT_LOCAL
+Work State: B566_AUDIT_CLEANUP_LOCAL
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Source and installation | Develop B572.599 / modinfo599：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动 ＋ B566 [专业管理容量替代总督门槛](#management-capacity)（B565 探针已撤除）＋ B567 [B566 审计修正](#b566-audit-follow-up) ＋ B568 [容量顶栏易主刷新与开发日志](#management-capacity) ＋ B569 [洞见突破只由已确认合格的最早准备城市消耗](#b566-audit-follow-up) ＋ B570 [商路待确认期间商业化不加钱](#b566-audit-follow-up) ＋ B571 [科研指导来源等级不可读时不误撤](#b566-audit-follow-up) ＋ B572 [网络保留超时提示](#b566-audit-follow-up)。本机临时安装 B568.595；main 稳定包 B528.555。 |
+| Source and installation | Develop B573.600 / modinfo600：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动 ＋ B566 [专业管理容量替代总督门槛](#management-capacity)（B565 探针已撤除）＋ B567 [B566 审计修正](#b566-audit-follow-up) ＋ B568 [容量顶栏易主刷新与开发日志](#management-capacity) ＋ B569 [洞见突破只由已确认合格的最早准备城市消耗](#b566-audit-follow-up) ＋ B570 [商路待确认期间商业化不加钱](#b566-audit-follow-up) ＋ B571 [科研指导来源等级不可读时不误撤](#b566-audit-follow-up) ＋ B572 [网络保留超时提示](#b566-audit-follow-up) ＋ B573 [审计低风险清理](#b566-audit-follow-up)。本机临时安装 B568.595；main 稳定包 B528.555。 |
 | Recovery | 临时安装回执 `B568.595-43bfe3f-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
-| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。B566 容量切换与 B567 审计修正 `USER_GAME_TEST_PASS`（Owner 2026-12-17 新开局，[S1216](#management-capacity)）；B568 顶栏刷新 `LOCAL_SIMULATION_PASS`，随后续实测顺带验收；B569、B570、B571 `LOCAL_SIMULATION_PASS`，正常游戏难以触发，不安排实测；B572 `LOCAL_SIMULATION_PASS`，下次安装后顺带观察；容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | B569.596–B572.599 本地完成（旧存档可用，随下次安装装入；B572 顺带观察：正常游戏不应出现“专业网络长时间未确认”通知，出现即保留日志）。Owner 批准的 [B566 审计后续顺序](#b566-audit-follow-up)：B573 S2/S1/S3/S6 低风险清理 → 其余先验证；每批先给计划。 |
+| Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。B566 容量切换与 B567 审计修正 `USER_GAME_TEST_PASS`（Owner 2026-12-17 新开局，[S1216](#management-capacity)）；B568 顶栏刷新 `LOCAL_SIMULATION_PASS`，随后续实测顺带验收；B569、B570、B571 `LOCAL_SIMULATION_PASS`，正常游戏难以触发，不安排实测；B572 `LOCAL_SIMULATION_PASS`，下次安装后顺带观察；B573 清理 `LOCAL_SIMULATION_PASS`，正常结果不变，不安排实测；容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
+| Next action | B569.596–B573.600 本地完成（旧存档可用，随下次安装装入；B572 顺带观察：正常游戏不应出现“专业网络长时间未确认”通知，出现即保留日志）。Owner 批准的 [B566 审计后续顺序](#b566-audit-follow-up)：其余先验证项（C6、C3/C7、S4/S5/S7、S8–S12）；每批先给计划。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -61,7 +61,7 @@ Runtime Impact Contract：新增一个自动依赖：Gameplay 监听 `Events.Cit
 
 ### B566 audit follow-up
 
-滚动记录，最近修订 S1222。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
+滚动记录，最近修订 S1223。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
 
 **B567.594 审计修正**（S1214，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`，**需要新开局**：新增一个内部建筑，数据库变化）：
 - C0 学以致用金币编码：商业中心与港口各按 3×深度给金币、先合并再取整，两区深度各 10 时每名专家 60；原金币载体只有 1–16 五档（上限 31），超过即整座城该能力五种产出都拒绝更新（自 B556 系数 K 0.5→1 起存在）。新增金币第六档（32），每种产出按各自位数编码，超范围仍拒绝、不截断，配置与规则不变。
@@ -105,6 +105,16 @@ Runtime Impact Contract：生产者 `NetworkBridge`（科研批次多一个只�
 - 测试：新增 `test_network_hold_overdue` 6 项（健康网络无提示、同回合恢复只记日志、T+1 不报、满一回合报一次并定位到城市且概况有严重行、恢复后重新计时、整网保留定位到首都），纳入 `CurrentGameplay`。已有测试中两处场景本就让网络保留跨过完整回合，现会发出提示：`test_network_turn_recovery_boundary`（负向保留持续 3 回合）补通知替身并断言恰好提示一次、商路恢复后严重行消失；`test_o7_runtime_gc` 的读档无商路与慢回收场景补通知替身。检查放在原有回合入口内（刷新失败也执行），不新增事件处理器，o7 工作计数不变。
 
 Runtime Impact Contract：生产者 `NetworkBridge`（会话内保留计时、已有 `PlayerTurnActivated` 钩子上的检查、网络概况报告一行）与 `NetworkInput`（诊断字段）；新增数据库通知类型 `NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE` 及文本。各网络消费方不变；无新事件、轮询或存档字段。验证：`CurrentGameplay` 83/83 `LOCAL_SIMULATION_PASS`；全量 504 个测试文件与 B571 结果逐项对比（含子测试与旧式脚本输出），除新增 6 项外无变化；`test_b244_capital_storage` 既有不稳定项本次通过。未安装：随下一次安装一起装入。
+
+**B573.600 审计低风险清理 S2/S1/S3/S6**（S1223，`LOCAL_SIMULATION_PASS`；旧存档可用；正常结果不变，不安排实测）：
+- S2 总督残留：ACTIVE 读取成功即为已知 0–4，`UNKNOWN_GOVERNOR` 已不再产生。删去 `CurrentSpecializationFacts` 的负向锚点阶段与 `AnchorUnavailable`，以及科研指导兜底、学以致用、跨区、学术交流、学术基建和商业的对应分支；投资待定、读取失败、学院确实缺失照旧。`activeStatus=='KNOWN'` 检查保留（投资待定仍需要该字段）。
+- S2 专家支持顺序：已确认 ACTIVE 为 0 时，在读区域之前直接撤除支持；此前区域读取出错会把已确认的撤除变成保留。ACTIVE 为正仍须锚点证据（D0067：ACTIVE 0 无支持，规则未变）。
+- S1：城市记录只有 schema 2/3，`NativeDescribe` 一律转 `Describe`；删去走不到的旧 E2 往返报告与“旧City账本冻结”迁移文字，以及只供其显示的 `exitReads`、`eventNames`。`nativeEvents`（首次失败记录仍用）、退出确认与 `[SPC][E2_NATIVE]` 打印保留。
+- S3：`UnitSiteFacts.TargetCity` 只调用真实接口 `ReadAtSite`，删去退回全局 `Refresh` 快照的路径；6 个测试替身补上 `ReadAtSite`，无兼容垫片。
+- S6：商业 `set()` 去掉“捕获后立即重抛”的包装（错误原样交给外层）。专业重组单位事件改用 `teamUnit` 过滤：已移除或其他类型单位正常忽略，查询故障与异常结果直接报错；团队指令的严格检查与回合末清除未配对事件不变。
+- 测试：新增 `test_contract_cleanup_b573` 13 项（专家支持 4、目标城市 3、重组事件 4、商业写入失败与恢复 2），纳入 `CurrentGameplay`；其中 3 项在旧代码上失败（ACTIVE 0 先撤除、只认 `ReadAtSite`、查询故障暴露）。
+
+Runtime Impact Contract：生产者 `EffectiveFacts` 不变；消费者只删去不可达分支，另有专家支持读取顺序与重组事件过滤方式两处变化。无新增自动依赖、钩子、数据库内容或存档字段；ACTIVE 为 0 时少读一次区域。验证：`CurrentGameplay` 96/96；全量回归与 B572 逐项（含子测试）对比，505 个测试文件中原有的失败项完全相同（3342＝3342），无新增失败，脚本式输出一致。
 
 已结束的工作线：易主收回诊断与修复（B558–B564，S1192–S1207），全文见下方 S1200–S1206 链接。
 

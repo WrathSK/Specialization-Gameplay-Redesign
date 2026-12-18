@@ -48,7 +48,7 @@ def panel():
       Game={GetLocalPlayer=function()return 0 end,GetCurrentGameTurn=function()return turn end}
       Map={GetPlot=function(x,y)return {GetIndex=function()return x end}end}
       shared={Version=P.VERSION,UnitTargetSnapshot={token='KEEP'},
-       UnitTargets={Refresh=function()shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}}end},
+       UnitTargets={Refresh=function()shared.UnitTargetSnapshot={plots={{plot=10,cityID=8}}}end,ReadAtSite=function()return {plots={{plot=10,cityID=8}}}end},
        ConstructionProbe={ReadSnapshot=function()return {target=target,kind='Buildings',cost=cost,progress=progress}end}}
       -- Investment is an unchanged business dependency; this fixture exercises only
       -- its structured UI contract, while crew preparation/consumption runs actual code.

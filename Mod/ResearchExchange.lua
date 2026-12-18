@@ -73,7 +73,6 @@ function M.Start(P,shared)
    assert(f.validity=='VERIFIED' and type(f.identity)=='string','EXCHANGE_FACTS_UNKNOWN')
    p.active=f.active
    if f.identity~='RESEARCH' then return p end
-   if SPCCurrentSpecializationFacts.AnchorUnavailable(P,shared,pid,c,f,anchors)then return p end
    assert(integer(f.active) and f.active<=4,'EXCHANGE_ACTIVE_UNKNOWN')
    if f.active<4 then return p end
    local v=shared.DistrictCompleteness.ReadFacts(pid,c,f.token)

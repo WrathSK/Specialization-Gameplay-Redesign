@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "1d34599786e9ff575ae6b285f8021244d860f62b7bea3aa1c3db47eacb87f50f",
+      "sha256": "f1404a72dbf578529a8bbac4459e39d8d8dc98a1026bc5069bc76064dfb3d14c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -87,9 +87,9 @@
       "provenance": "S0890/B411.438:2project marker owners separate UNKNOWN/confirmed-negative/positive,era output validated;20new/92localPASS.Governor algorithm unchanged.Probe/modinfo labels only.No native/deploy."
     },
     "Mod/Commerce.lua": {
-      "sha256": "180de2058cf9539cbdb8133836c26e0fe982da75e46eb5827b38d9d2170586c8",
+      "sha256": "5858ab115274a8f6b840dd1c2dadc8a40c4bd1a709f0cd6cdf6fa1876d4ae9bb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B570 Commercialization era frozen during pending topology (B566 audit C1) or build identity; S1220."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -164,9 +164,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CurrentSpecializationFacts.lua": {
-      "sha256": "3566c87cf440d5bed2dd535eb5471d06eff987866988ab02fb138d68df702da1",
+      "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/Data/ClaimProjects.sql": {
       "sha256": "5d704c476ddb10b853d855dee8c751734bda1976251ca4bc55012e386f4f216d",
@@ -639,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "2b1e26d66f1a48bf931974dea87248d25362d08ed41d9ae7c1c0c2a319e4b53c",
+      "sha256": "26b4609d8519aed8e916e31d65c79de20e76c2004bf87e5b1ab4f10918476e9e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -649,9 +649,9 @@
       "provenance": "S1088 confirms in the actual local package that the existing load-close and supported-turn callbacks take over B055 Great Work cleanup with the old startup UI absent."
     },
     "Mod/ResearchApply.lua": {
-      "sha256": "0cda3dd78c8c6924e84d10a2b9f7f1aa556433a09e36102fb5ce1cc7404be150",
+      "sha256": "bf5bd50108f9fafe3c952ebb0187274a379633b2e8b422bed1a6784124701888",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchApplyModel.lua": {
       "sha256": "9d314384af5328a577ebc5d1e4188cd51ae69f1f8d5160f32ba8b42aadb0a49e",
@@ -659,9 +659,9 @@
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "3d6345775c27f284530b72796e6e8f450850e5546e54747b5ddf6197673d282a",
+      "sha256": "24fb1c197aab306a56bc4cf91ff1bb0c2ee4f9e5c37b04261d6b5fb2d8f98954",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B571 Research Guidance holds receivers of an UNKNOWN source level (B566 audit C4) or build identity; S1221."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchChairModel.lua": {
       "sha256": "6eed6c8090d9836166c44250e585f45dda3368bcb0edd8380c716eaef5012485",
@@ -670,14 +670,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "83f39e30db4f3a6dd0df43f308137a41661d79337759c667cd816b3f853ca914",
+      "sha256": "b80bd9974e83bea36145b596f6bed6f5e3bc4b3d767d27b81052ff62c4567de7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchCross.lua": {
-      "sha256": "8a4dea30198825fd205a1462464425bc6b7744808e39b502d28c69b534809f33",
+      "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0923 B429.456 verifies ordered receipts for Research Cross and Industry Support, with their existing independent sample recovery."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchCrossModel.lua": {
       "sha256": "5db2c93ba1a1560584350a652a4eee5e31684a438bfe3f40559afb795e601166",
@@ -691,9 +691,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B373_Refactor_S9e2.md"
     },
     "Mod/ResearchInfrastructure.lua": {
-      "sha256": "f45cc038c96f9589177ad295a3055018e5452316583872e73d93e4e194faf6be",
+      "sha256": "dba7fe1efc28e76e15e205bb6ce5ca6d1647ab8ee16f88241b4de7bbd7d74542",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchInfrastructureShadow.lua": {
       "sha256": "868635ee04efe5b6b202eaf75026901e79eb563a2224d0593b60f9bd4a49cc80",
@@ -732,9 +732,9 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Restructuring.lua": {
-      "sha256": "afcb624f8a2878a4ef6a36455c9bca8d86dbc103e0e9ab2996dd507295bc8ead",
+      "sha256": "0b0ae8c5abde67495c68c1a43385e32b8f9d2b1f8cea9e650e6a43d74b4b667e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/RestructuringModel.lua": {
       "sha256": "5d0893c5a2e8c717a8e8677428c7c82a1c1166f061facf51a16e9162e32b22b3",
@@ -768,9 +768,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/SpecialistSupport.lua": {
-      "sha256": "476341541fc0284fe1164ac4c155593b9bb883342679106ccceebe37c9126ea9",
+      "sha256": "73bde4341420c0abea763180fa1e6353f2b798c84b2e0ba15c72b25ef373cc2e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0919 B425.452 verifies basic specialist support ordered receipts, confirmed anchor changes and independent wakes."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/Specialization.dep": {
       "sha256": "77b56743d8848d681829a7cc4dc908c824672de86a6be2dbffd1cae3a6edba3b",
@@ -778,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "de2c25a6b386acc1197b164a6f783ffcbe7df93d33066d9e08d74881c50216f2",
+      "sha256": "571f52eac2cd78463aa5237da8c09ac58d8cc1811d762b25c6cc124703cd2536",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1424,9 +1424,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B306_Refactor_S6d.md"
     },
     "Mod/UnitSiteFacts.lua": {
-      "sha256": "c0fa76322f2e6f7189424137bc2d68cdf7b37244f0821b312cf77b186d0347d1",
+      "sha256": "38c81193773028f672d5eb6ec81c03476221739d7e1b43c6eb3fda63f8734787",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0943 B441 samples an exact current Wonder in the native UI and retains Gameplay confirmation. Native use pending."
+      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/CarrierSet.lua": {
       "sha256": "c338c177088e9e0fa22601b1d5a8f93b07a15e76557178dcf93a08c094395421",

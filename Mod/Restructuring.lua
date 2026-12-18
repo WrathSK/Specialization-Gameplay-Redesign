@@ -28,6 +28,14 @@ function SPCRestructuring.Start(P,shared)
   local u=Players[pid] and Players[pid]:GetUnits():FindID(id);local row=u and P.Info('Units',u:GetType())
   assert(u and u:GetOwner()==pid and row and row.UnitType==M.UNIT,'REST_TEAM_UNAVAILABLE');return u
  end
+ -- Event filter: nil = removed or confirmed other unit type. Lookup faults and
+ -- malformed results propagate instead of looking like an unrelated unit.
+ local function teamUnit(pid,id)
+  local u=Players[pid]:GetUnits():FindID(id);if u==nil then return nil end
+  local row=assert(P.Info('Units',u:GetType()),'REST_UNIT_TYPE_UNKNOWN')
+  if row.UnitType~=M.UNIT then return nil end
+  assert(u:GetOwner()==pid,'REST_TEAM_OWNER_MISMATCH');return u
+ end
  local function binding(u)
   local b=u:GetProperty(M.UNIT_KEY)
   assert(type(b)=='table' and b.version==1 and b.owner==u:GetOwner() and b.id==u:GetID() and type(b.uid)=='string'
@@ -296,7 +304,7 @@ function SPCRestructuring.Start(P,shared)
   if not list or not queue then return end
   -- Match by native city tile first. A displaced birth is accepted only when
   -- one completion and one birth remain in this publish batch, never by nearest city.
-  local remaining={};for id in pairs(list)do local ok,u=pcall(unit,pid,id);if ok and u:GetProperty(M.UNIT_KEY)==nil then remaining[#remaining+1]=u end end
+  local remaining={};for id in pairs(list)do local u=teamUnit(pid,id);if u and u:GetProperty(M.UNIT_KEY)==nil then remaining[#remaining+1]=u end end
   local orders={};for cid,count in pairs(queue)do for i=1,count do orders[#orders+1]=cid end end
   if #orders~=#remaining then return end
   while #remaining>0 do
@@ -315,7 +323,7 @@ function SPCRestructuring.Start(P,shared)
  local function hook(name,fn)local e=P.Field(Events,name);if e and e.Add then e.Add(fn)end end
  hook('UnitAddedToMap',function(pid,id)
   if not P.IsTestPlayer(pid)then return end
-  local ok,u=pcall(unit,pid,id);if not ok or u:GetProperty(M.UNIT_KEY)~=nil then return end
+  local u=teamUnit(pid,id);if not u or u:GetProperty(M.UNIT_KEY)~=nil then return end
   births[pid]=births[pid] or {};births[pid][id]=true
  end)
  hook('CityProductionCompleted',function(pid,cid,kind,index,cancelled)
@@ -334,7 +342,7 @@ function SPCRestructuring.Start(P,shared)
   if births[pid] or completed[pid]then log('REST_TRAINING_HELD',pid,nil,nil,'REST_TRAINING_EVENT_PAIR_INCOMPLETE')end
   births[pid]=nil;completed[pid]=nil -- unmatched event pairs never survive a turn boundary
  end)
- for _,event in ipairs({'UnitMoveComplete','UnitMovementPointsChanged'})do hook(event,function(pid,id)if P.IsTestPlayer(pid)then local ok=pcall(unit,pid,id);if ok then d.Read(pid,id)end end end)end
+ for _,event in ipairs({'UnitMoveComplete','UnitMovementPointsChanged'})do hook(event,function(pid,id)if P.IsTestPlayer(pid)and teamUnit(pid,id)then d.Read(pid,id)end end)end
  local function playerChanged(pid)
   if not P.IsTestPlayer(pid)then return end;mark(pid);d.Flush('PLAYER_EVENT')
   if not d.ready then return end
