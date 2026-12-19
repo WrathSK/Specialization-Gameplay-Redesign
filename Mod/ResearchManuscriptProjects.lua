@@ -102,6 +102,12 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   if not qualificationOnly then rounds.Defer(pid,id)end
   if not c or c:GetOwner()~=pid then rounds.Forget(pid,id);publish(pid,id,nil);return end
   local ok,s,known,eligible=pcall(read,pid,c)
+  -- B575 (Advisor C7): a confirmed loss is committed before the access marker is
+  -- read or changed, so a marker failure cannot keep a lost round or Prepared alive.
+  if ok and known and not eligible and s.value and (s.value.pending or s.value.prepared)then
+   trace('RESEARCH_MANUSCRIPT_LOSS_FIRST',{owner=pid,city=id,pending=s.value.pending~=nil,prepared=s.value.prepared~=nil})
+   s=cancel(pid,c,s,interrupted[k] and s.value.pending and 'RMS_PRODUCTION_INTERRUPTED' or 'RMS_QUALIFICATION_LOST')
+  end
   local a=availability(pid)
   local p=ok and s.value and s.value.pending
   local prepared=ok and s.value and s.value.prepared
@@ -366,9 +372,24 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   if P.IsTestPlayer(pid)then d.beginClosedTurns[pid]=nil;d.beginOpenTurns[pid]=Game.GetCurrentGameTurn()end
   d.Flush();advance(pid,false)
  end)
- shared.NativeFacts.OnCapacity(function(pid)
+ -- B575 (Advisor C3): a changed city holding Prepared is checked here, once, like an
+ -- ordered round, so IV->III->IV before the next publish still loses it (D0073).
+ local function preparedChanged(p,cities)
+  if type(cities)~='table' then return end
+  for _,id in ipairs(cities)do local c=city(p,id)
+   if c and store.Owns(c) and not rounds.Has(p,id)then
+    local ok,s=pcall(store.ManuscriptState,p,c)
+    if ok and s.value and s.value.prepared then
+     trace('RESEARCH_MANUSCRIPT_PREPARED_CAPACITY',{owner=p,city=id})
+     safe(p,id,function()audit(p,id,true)end)
+    end
+   end
+  end
+ end
+ shared.NativeFacts.OnCapacity(function(pid,cities)
   for p in pairs(Players)do if P.IsTestPlayer(p) and (type(pid)~='number' or pid<0 or p==pid)then
-   for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end;markPlayer(p,true)
+   for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end
+   if p==pid then preparedChanged(p,cities)end;markPlayer(p,true)
   end end
  end)
  hook('CityInitialized',wake);hook('CityRemovedFromMap',function(pid,id)wake(pid,id);markPlayer(pid)end)

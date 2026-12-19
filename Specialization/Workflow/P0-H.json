@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1224",
-    "runtime": "B574.601 / modinfo601",
+    "status": "S1225",
+    "runtime": "B575.602 / modinfo602",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B574: a returned Culture IV city the Store has proved trains Expedition teams even without its native binding property (B566 audit C6).",
+  "goal": "B575: a confirmed loss of 研究手稿 or 时代对话 qualification is not hidden by event delivery order (IV->III->IV before a publish) or by an access-marker failure (B566 audit C3/C7).",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, deployment of B569 to B574, writing back a missing binding property, rebinding an unresolved unit, and B566 audit verify-first items (C3/C7, S4/S5/S7, S8 to S12)."
+    "Main promotion, game launch, deployment of B569 to B575, a level-change history or replay layer, changing the breakthrough spending order, and B566 audit verify-first items (S4/S5/S7, S8 to S12)."
   ],
   "validation": [
-    "Real Store, Gate and Training with a token-less gift return (training to birth with the Store-proved source reference, Gate CREATE passes the identity check, conflicting property rejected, replacement city has no identity, ordinary reference unchanged, source change after reservation stops training, SYNC reason code), CurrentGameplay regressions, full-suite comparison against B573, package and publication checks. No native test."
+    "Real 研究手稿/时代对话 modules and Store: Prepared IV->III->IV with and without a publish loses Prepared and leaves an unrelated city alone; unreadable level keeps Prepared; marker failure still cancels 时代对话 and 研究手稿 (pending and Prepared); unreadable 时代对话 level holds. 4 of 7 reproduce on the old code. CurrentGameplay 110/110; full suite compared to B574 with no new failures."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."

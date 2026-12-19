@@ -3,6 +3,8 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_qualification_loss_ordering.PreparedCapacity",
+      "test_qualification_loss_ordering.MarkerFailure",
       "test_expedition_returned_source.ReturnedSource",
       "test_contract_cleanup_b573.SpecialistSupportZero",
       "test_contract_cleanup_b573.TargetCityReadsAtSite",

@@ -472,9 +472,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "d8c88c6dbd0e70c5acc3ffd1822fc1feb6e453db77f33143d4c85bd032c3188f",
+      "sha256": "5f79d16760e5c5dded8ab152d45f1dab636d09073e076b4ea92bb034aa81d203",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
@@ -639,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "0201acac0c0da95d8c899e0394eabf1c70b52777c99f0dee63cf56c52aef0be9",
+      "sha256": "9a1a8a4ada5d2948e34f5f1e5c1a775076b015ae0aa5658193aeb90c63554cb8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
+      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -711,9 +711,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "4a1bdd260dd2894d9090d5efa810634f700b8f9f55040a20f184d324c267d415",
+      "sha256": "ef58e55034d797ec8192ab77214612806d695b144b78645c496753b2b57a1163",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B569 Insight Breakthrough proven-eligible head (B566 audit C2) or build identity; S1219."
+      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -778,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "bd30169e4bc1bbf4a7be537e6b6790d9f4357d19bdbe06fe9c558922ad8df6dd",
+      "sha256": "88d15b0e54d60bd513ce6b7701ae9d3359e85e59465d2efc0237614358e74153",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
+      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",

@@ -90,6 +90,13 @@ function SPCDialogueProjects.Start(P,shared)
   if not qualificationOnly then rounds.Defer(pid,id)end
   if not c or c:GetOwner()~=pid then rounds.Forget(pid,id);publish(pid,id,nil);return end
   local ok,s,f,known,eligible=pcall(read,pid,c)
+  -- B575 (Advisor C7): a confirmed loss is committed before the access marker or era
+  -- is read, so a marker failure cannot hold a lost round until qualification returns.
+  if ok and known and not eligible and s.value and s.value.pending then
+   cultureObserve('DIALOGUE_LOSS_FIRST',function()return {owner=pid,city=id,interrupted=interrupted[k]==true}end)
+   cancel(pid,c,s,interrupted[k] and '生产已中断；本轮取消，未消耗时代机会' or '资格已失效；本轮取消，未消耗时代机会')
+   s=store.DialogueState(pid,c)
+  end
   local eOK,e=pcall(era)
   -- Independent reliable negatives withdraw; a required UNKNOWN preserves the
   -- installed marker but cannot grant access or qualify Request/completion.
