@@ -1,22 +1,22 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1227
-Implementation Build: develop B577.604 / modinfo604. Installed temporary B568.595 / modinfo595. Stable B528.555 / modinfo555.
+Status Revision: S1228
+Implementation Build: develop B577.604 / modinfo604. Installed temporary B577.604 / modinfo604. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0074
 Latest Accepted Design Revision: D0074
 Design Sync State: D0074_WORDING_SYNCED_LOCAL
-Work State: B566_AUDIT_FOLLOW_UP_DONE_LOCAL
+Work State: B566_AUDIT_FOLLOW_UP_INSTALLED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
 | Source and installation | Develop B577.604 / modinfo604：B557.584 [科研网络](../Design/Research.md)（含 B556.583 平衡、住房与商路方向）＋ B558.585 [城市易主情形补全](../Reports/Technical/City_Ownership_Case_Handling.md) ＋ B563 [NetworkBridge 退出修复](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) ＋ B564 撤除 B559–B562 诊断改动 ＋ B566 [专业管理容量替代总督门槛](#management-capacity)（B565 探针已撤除）＋ B567 [B566 审计修正](#b566-audit-follow-up) ＋ B568 [容量顶栏易主刷新与开发日志](#management-capacity) ＋ B569 [洞见突破只由已确认合格的最早准备城市消耗](#b566-audit-follow-up) ＋ B570 [商路待确认期间商业化不加钱](#b566-audit-follow-up) ＋ B571 [科研指导来源等级不可读时不误撤](#b566-audit-follow-up) ＋ B572 [网络保留超时提示](#b566-audit-follow-up) ＋ B573 [审计低风险清理](#b566-audit-follow-up) ＋ B574 [收回的文化城可训练人文考察团](#b566-audit-follow-up) ＋ B575 [降级取消不受事件时机与入口读取故障影响](#b566-audit-follow-up) ＋ B576 [审计残留撤除与首个错误原因保留](#b566-audit-follow-up) ＋ B577 [正常流程少做重复工作](#b566-audit-follow-up)。本机临时安装 B568.595；main 稳定包 B528.555。 |
-| Recovery | 临时安装回执 `B568.595-43bfe3f-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
+| Recovery | 临时安装回执 `B577.604-2781fde-playtest.json` 绑定已核对的 B528.555 原包；每次换装先按上一回执还原。B489、B527 回退凭据见[稳定版部署记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b528555-stable-playtest-package-deployed--s1123)。 |
 | Validation | 易主：同回合与隔回合夷平后原址重建 `USER_GAME_TEST_PASS`；多次易主后收回 B563 `USER_GAME_TEST_PASS`（[记录](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)）。B557.584（含 B556.583）合并短测 `USER_GAME_TEST_PASS`（[S1191](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#b556b557-combined-native-smoke--s1191)）。洞见突破第一批 `USER_GAME_TEST_PASS`（[S1179](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#insight-breakthrough-batch-1-native-smoke--s1179)）。B566 容量切换与 B567 审计修正 `USER_GAME_TEST_PASS`（Owner 2026-12-17 新开局，[S1216](#management-capacity)）；B568 顶栏刷新 `LOCAL_SIMULATION_PASS`，随后续实测顺带验收；B569、B570、B571 `LOCAL_SIMULATION_PASS`，正常游戏难以触发，不安排实测；B572 `LOCAL_SIMULATION_PASS`，下次安装后顺带观察；B573 清理 `LOCAL_SIMULATION_PASS`，正常结果不变，不安排实测；B574 `LOCAL_SIMULATION_PASS`，需文化四级城失而复得且标记丢失才触发，随易主实测顺带；B575 `LOCAL_SIMULATION_PASS`，正常游戏难以触发，不安排实测；B576、B577 `LOCAL_SIMULATION_PASS`，正常结果不变，不安排实测；容量窗口外观冻结于 B545，发布前打磨；考察团归档沿用[本地证据边界](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138)。其余待实机项见 [Playtest Backlog](Playtest_Backlog.md)。 |
-| Next action | B569.596–B577.604 本地完成（旧存档可用，随下次安装装入；B572 顺带观察：正常游戏不应出现“专业网络长时间未确认”通知，出现即保留日志）。[B566 审计后续](#b566-audit-follow-up)已全部处理（B569–B577）；其余七项简化登记为待办，待有实测开销再做。 |
+| Next action | B577.604（含 B569.596–B576.603）已安装，旧存档可用；随正常游戏顺带观察：不应出现“专业网络长时间未确认”通知（出现即保留日志），易主收回的文化城可训练人文考察团。[B566 审计后续](#b566-audit-follow-up)已全部处理；其余七项简化登记为待办，待有实测开销再做。 |
 
 Use [Authority](../Workflow/Authority.json) for the active task and version pointers and the [resumption guide](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) when picking up after a pause.
 
@@ -61,7 +61,7 @@ Runtime Impact Contract：新增一个自动依赖：Gameplay 监听 `Events.Cit
 
 ### B566 audit follow-up
 
-滚动记录，最近修订 S1227。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
+滚动记录，最近修订 S1228。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
 
 **B567.594 审计修正**（S1214，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`，**需要新开局**：新增一个内部建筑，数据库变化）：
 - C0 学以致用金币编码：商业中心与港口各按 3×深度给金币、先合并再取整，两区深度各 10 时每名专家 60；原金币载体只有 1–16 五档（上限 31），超过即整座城该能力五种产出都拒绝更新（自 B556 系数 K 0.5→1 起存在）。新增金币第六档（32），每种产出按各自位数编码，超范围仍拒绝、不截断，配置与规则不变。
@@ -147,6 +147,10 @@ Runtime Impact Contract：`ExpeditionSpyGate`（撤除锁；任务读取记录�
 - 登记待办（无实测开销前不做）：S10 学术交流按批合并、未用事件字段（transfers、revisions）删除、商路伙伴结果少复制；S8 Store 基础值与投资值合并读取；S11 标准化只排队真正收件城、开发投资少重建与少复制；S12 界面列表少深复制、考察团目标少重复选择。
 
 Runtime Impact Contract：`FactChanges`（零重试跳过翻找）、`EffectiveFacts`（新增只读 `PhaseToken`）、`ManagementCapacity`（阶段内共用一次记录读取）、`DialogueProjects`／`EngineeringStudyProjects`／`ResearchManuscriptProjects`（容量监听只复查变化城市）。无新增钩子、数据库内容或存档字段；正常结果不变。验证：`CurrentGameplay` 121/121；全量回归与 B576 逐项（含子测试）对比无新增失败（B576 首轮因考察团夹具未载入 `SafeCallbacks` 的 15 项现均通过；对 B575 仅多出已登记不稳定的 `test_b244_capital_storage` 一项）。
+
+安装（S1228，2026-12-19）：按 B568 回执还原 B528.555 原包（`STABLE_RESTORED`）后以 `temporary_playtest.py activate` 装入 B577.604（`DEVELOP_ACTIVE`，回执 `B577.604-2781fde-playtest.json`），运行时 314/314 与源码一致 `edf09e8e3f16087df5f873c9e730516a8d402e69313b26e9b30f1020df9e886c`；审核删除 15 项（B568 已审 14 项＋B576 退役的 `UI/ExpeditionMovementProbe.xml`）。旧存档可用。
+
+Git 元数据事故（已修复）：B574 前的 B573 基线回归以 `GIT_DIR`／`GIT_WORK_TREE` 环境变量运行全量测试，`test_temporary_playtest` 在临时目录执行的 `git init`／`git config` 因环境变量覆盖 `-C` 写入了共享 `.git/config`（`core.worktree` 指向草稿目录、本地 `user.name`/`user.email` 为测试身份）。后果：B574–B577 四个已推送提交作者显示为 `Fixture`，main 工作区一度显示为全部改动；无额外提交、分支或文件改动。S1228 已删除这三项配置，main 工作区恢复干净。已发布提交不改写历史。以后基线对比改用独立检出目录，不再导出 git 环境变量。
 
 已结束的工作线：易主收回诊断与修复（B558–B564，S1192–S1207），全文见下方 S1200–S1206 链接。
 
