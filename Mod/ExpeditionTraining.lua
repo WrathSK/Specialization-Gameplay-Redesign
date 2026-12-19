@@ -45,7 +45,7 @@ function SPCExpeditionTraining.Start(P,shared)
  end
  local function exact(s)
   local c=city(s.owner,s.sourceCity)
-  assert(c and c:GetOwner()==s.owner and SPCNetworkInput.Reference(c)==s.sourceRef,'TRAINING_SOURCE_CHANGED')
+  assert(c and c:GetOwner()==s.owner and SPCExpeditionSpyGate.SourceReference(shared,c)==s.sourceRef,'TRAINING_SOURCE_CHANGED')
   return c
  end
  local function marker(c,wanted)
@@ -66,23 +66,6 @@ function SPCExpeditionTraining.Start(P,shared)
   assert(type(v)=='table' and v.owner==c:GetOwner() and v.city==c:GetID() and v.turn==Game.GetCurrentGameTurn() and
    type(v.count)=='number' and v.count>=0 and v.count%1==0,'TRAINING_QUEUE_UNKNOWN')
   return v.count
- end
- -- Passive observation only; never substitutes for the original final getter.
- local function finalBinding(c,f)
-  local store=shared.CityProgressionStore;local ticket
-  local begin=store and store.BeginTrainingBindingObservation;local finish=store and store.FinishTrainingBindingObservation
-  local live=shared.ExpeditionTraining==d
-  if live and type(begin)=='function'and type(finish)=='function'then
-   local ok,value=pcall(begin,f.owner,f.cityID,f.x,f.y,f.token);if ok then ticket=value end
-  end
-  local ok,value=pcall(c.GetProperty,c,'SPC_DEV_BINDING_B013_TOKEN') -- original single native read
-  if ticket and shared.ExpeditionTraining==d and shared.CityProgressionStore==store
-   and store.BeginTrainingBindingObservation==begin and store.FinishTrainingBindingObservation==finish then
-   local good=pcall(finish,f.owner,f.cityID,f.x,f.y,ticket,ok,value)
-   d.bindingObservationError=not good and 'TRAINING_BINDING_OBSERVATION_FAILED'or nil
-  end
-  if not ok then error(value,0)end
-  return value
  end
  local function integer(v)return type(v)=='number'and v==v and v>=0 and v<1000000000 and v%1==0 end
  -- Same-turn input stamps only. Module tables and methods are not swapped at
@@ -111,7 +94,7 @@ function SPCExpeditionTraining.Start(P,shared)
    observation.active=f.active;observation.activeStatus=f.activeStatus
   end
   assert(f.specialization=='CULTURE' and f.active==4 and not f.investmentPending,'CULTURE_ACTIVE_IV_REQUIRED')
-  assert(f.token and finalBinding(c,f)==f.token,'SOURCE_REFERENCE_UNKNOWN')
+  assert(f.token,'SOURCE_REFERENCE_UNKNOWN');SPCExpeditionSpyGate.SourceReference(shared,c,f.token)
  end
  local function failure(pid,err)
   local s=T.Read(pid)
@@ -150,7 +133,8 @@ function SPCExpeditionTraining.Start(P,shared)
    if p.Action=='SYNC' then
     local sample={owner=pid,city=p.CityID,requestKey=p.Token}
     local sampled,a=pcall(syncInputs,pid,p.CityID,c);if sampled then inputObservation=a end
-    local valid=pcall(eligible,pid,c,sample)
+    local valid,why=pcall(eligible,pid,c,sample)
+    if not valid then sample.readErrorCode=tostring(why):match('[A-Z][A-Z0-9]*_[A-Z0-9_]+')or 'FACTS_READ_ERROR'end
     if inputObservation then
      local good,stamp,core=pcall(shared.CityProgressionStore.TrainingInputStamp,pid,p.CityID,inputObservation.x,inputObservation.y)
      if good and core==inputObservation.core then inputObservation.after=stamp end

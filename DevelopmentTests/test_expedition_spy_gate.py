@@ -53,6 +53,11 @@ def gate(ui=False, window=False):
       PlayerConfigurations[4]={GetCivilizationTypeName=function()return 'CIVILIZATION_SECOND' end}
       insightRecords={};insightWrites=0
       shared.CityProgressionStore=shared.CityProgressionStore or {RegisterExit=function()end}
+      -- Live Store interface (B574): an ordinary city's proved identity is its matching binding.
+      shared.CityProgressionStore.HistoricalReference=shared.CityProgressionStore.HistoricalReference or function(c)
+       local t=c:GetProperty('SPC_DEV_BINDING_B013_TOKEN');assert(t,'PROGRESSION_BINDING_UNAVAILABLE')
+       return {token=t,owner=c:GetOwner(),cityID=c:GetID(),x=c:GetX(),y=c:GetY()}
+      end
       shared.CityProgressionStore.ExpeditionInsights=function(pid,c)local o={};for k,v in pairs(insightRecords)do o[k]=v end;return o end
       shared.CityProgressionStore.AddExpeditionInsight=function(pid,c,civ,cat,turn)
        local k=civ..':'..cat;if insightRecords[k] then return false end

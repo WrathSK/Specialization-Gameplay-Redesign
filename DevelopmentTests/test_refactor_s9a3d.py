@@ -104,8 +104,10 @@ class Differential(unittest.TestCase):
    with before()if old else nullcontext():v=runtime()
    v.execute("count={};for _,name in ipairs({'GetOwner','GetID','GetX','GetY','GetProperty'})do local get=source[name];source[name]=function(...)count[name]=(count[name]or 0)+1;return get(...)end end;local now=Game.GetCurrentGameTurn;Game.GetCurrentGameTurn=function(...)count.clock=(count.clock or 0)+1;return now(...)end;local r=train('SYNC','DIFF');business=tostring(r.eligible)..':'..r.phase;bytes=T.encode(T.record(source))")
    out.append((v.globals().business,v.globals().bytes,dict(v.globals().count)))
-  self.assertEqual(out[0][:2],out[1][:2]);delta={k:out[1][2][k]-v for k,v in out[0][2].items()};self.assertEqual(delta,{'GetOwner':0,'GetID':1,'GetX':1,'GetY':1,'GetProperty':0,'clock':2})
-  measure('S9a3d_actual_Training_SYNC',{'baseline':BASE,'same_business_values_saved_bytes':True,'additional_ref_scalar_getters':3,'additional_clock_getters':2,'extra_fact_samples':0,'extra_unit_enumerations':0,'receipt_is_admission_authority':False,'UI_migrated':False})
+  self.assertEqual(out[0][:2],out[1][:2]);delta={k:out[1][2][k]-v for k,v in out[0][2].items()};# B574 (C6): eligibility reads the Store-proved source identity (HistoricalReference) instead of the raw property:
+  # 14 owner/ID/X/Y scalar getters in all (was 3), no extra property read, fact sample or unit enumeration.
+  self.assertEqual(delta,{'GetOwner':3,'GetID':3,'GetX':4,'GetY':4,'GetProperty':0,'clock':2})
+  measure('S9a3d_actual_Training_SYNC',{'baseline':BASE,'same_business_values_saved_bytes':True,'additional_ref_scalar_getters':14,'additional_clock_getters':2,'extra_fact_samples':0,'extra_unit_enumerations':0,'receipt_is_admission_authority':False,'UI_migrated':False})
 
 
 def load_tests(loader,standard,pattern):

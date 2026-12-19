@@ -279,7 +279,8 @@ class SourcePreflight(unittest.TestCase):
         for ref in ("nil", "''", "string.rep('x',2049)"):
             with self.subTest(reference=ref):
                 lua = fixture()
-                lua.execute("SPCNetworkInput.Reference=function()return " + ref + " end;local r=create();assert(r.error=='SOURCE_REFERENCE_UNKNOWN' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
+                # B574: the source reference is built from the Store-proved identity via ReferenceParts.
+                lua.execute("SPCNetworkInput.ReferenceParts=function()return " + ref + " end;local r=create();assert(r.error=='SOURCE_REFERENCE_UNKNOWN' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
 
     def test_occupancy_reader_source_mutation_never_reserves_or_spawns(self):
         for change in ("city.token=nil", "city.token='replacement'", "city.owner=3", "city.id=9", "city.x=2"):

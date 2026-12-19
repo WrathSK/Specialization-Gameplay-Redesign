@@ -504,9 +504,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B182_Expedition_Spy0_Local.md"
     },
     "Mod/ExpeditionSpyGate.lua": {
-      "sha256": "f7b78f5b22b90a00b19d31458fc6cddca19c2b396a3b480175fa5e408a8c6a09",
+      "sha256": "7dfceebe411268652612ac0abdee34c3ef91a6dac94652fde3a68ef1602b4125",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
+      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ExpeditionSpyRead.lua": {
       "sha256": "74b1960a96970f0ee5bc80e59499ccff490eb27ad97f56b1d346872aabbce305",
@@ -526,9 +526,9 @@
       "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
     },
     "Mod/ExpeditionTraining.lua": {
-      "sha256": "fd9a0e9c84bac30ff470a257ecc9065b5ace78a53e8f5b38f9fa08b7b8a20e08",
+      "sha256": "7ae3f7b1b5d6a5e8cc9d288c325d1f7dd0a702611f70963b2f8dcee063ddddde",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
       "sha256": "3b64475bc51603ff14c03df9262360e5cf4f0a3b8a121e7c665f16603ece53f0",
@@ -639,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "26b4609d8519aed8e916e31d65c79de20e76c2004bf87e5b1ab4f10918476e9e",
+      "sha256": "0201acac0c0da95d8c899e0394eabf1c70b52777c99f0dee63cf56c52aef0be9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -778,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "571f52eac2cd78463aa5237da8c09ac58d8cc1811d762b25c6cc124703cd2536",
+      "sha256": "bd30169e4bc1bbf4a7be537e6b6790d9f4357d19bdbe06fe9c558922ad8df6dd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",

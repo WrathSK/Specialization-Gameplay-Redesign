@@ -10,6 +10,7 @@ end
 -- Native unit/travel/activity are fresh facts; no native mission or reward.
 -- Native name assignment and travel survival remain explicit user-game gates.
 if include and not SPCGreatWorkCatalog then include('GreatWorkCatalog')end
+if include and not SPCNetworkInput then include('NetworkInput')end -- source references
 if include and not SPCExpeditionTrainingDiagnostics then include('ExpeditionTrainingDiagnostics')end
 -- B399 optional observer. Removing its module/startup leaves this tap inert.
 local function boundaryObserve(point,build)
@@ -20,6 +21,15 @@ local function boundaryObserve(point,build)
 end
 SPCExpeditionSpyGate={KIND='UNIT_SPC_EXPEDITION_SPY',LEGACY='UNIT_SPC_EXPEDITION_GATE',ZERO='UNIT_SPC_EXPEDITION_ZERO'}
 if include and not SPCExpeditionEntry then include('ExpeditionEntry')end
+-- Store-proved source identity (B566 audit C6): the Store's own binding rule
+-- (matching property, or a verified return without one). A conflicting property,
+-- another city at the site or an unknown record fails. Location alone never matches.
+function SPCExpeditionSpyGate.SourceReference(shared,c,token)
+ local h=shared.CityProgressionStore.HistoricalReference(c)
+ -- h carries this city's current owner/ID/plot, read by the Store under its binding check.
+ assert(type(h.token)=='string' and #h.token>0 and (token==nil or h.token==token),'SOURCE_REFERENCE_UNKNOWN')
+ return SPCNetworkInput.ReferenceParts(h.owner,h.cityID,h.x,h.y,h.token)
+end
 function SPCExpeditionSpyGate.Start(P,shared)
  local M=SPCExpeditionSpyGate
  local selectEntry=assert(SPCExpeditionEntry and SPCExpeditionEntry.Select,'ENTRY_RULE_UNAVAILABLE')
@@ -162,10 +172,8 @@ function SPCExpeditionSpyGate.Start(P,shared)
   assert(state.stop~=archiveLost and c and c:GetOwner()==state.owner and type(state.sourceRef)=='string','SOURCE_REFERENCE_CHANGED')
   if SPCNetworkInput.Reference(c)~=state.sourceRef then
    -- A verified return can retain its city history with no native binding property.
-   local store=shared.CityProgressionStore
-   assert(c:GetProperty('SPC_DEV_BINDING_B013_TOKEN')==nil and store and store.HistoricalReference,'SOURCE_REFERENCE_CHANGED')
-   local ok,h=pcall(store.HistoricalReference,c)
-   assert(ok and h and SPCNetworkInput.ReferenceParts(h.owner,h.cityID,h.x,h.y,h.token)==state.sourceRef,'SOURCE_REFERENCE_CHANGED')
+   local ok,ref=pcall(SPCExpeditionSpyGate.SourceReference,shared,c)
+   assert(ok and ref==state.sourceRef,'SOURCE_REFERENCE_CHANGED')
   end
   return c
  end
@@ -686,7 +694,8 @@ function SPCExpeditionSpyGate.Start(P,shared)
    assert(c and c:GetOwner()==pid and c:GetID()==p.CityID,'OWN_CITY_REQUIRED')
    local f=shared.EffectiveFacts.Read(pid,c)
    assert(f.specialization=='CULTURE' and f.active==4 and not f.investmentPending,'CULTURE_ACTIVE_IV_REQUIRED')
-   assert(type(f.token)=='string' and #f.token>0 and c:GetProperty('SPC_DEV_BINDING_B013_TOKEN')==f.token,'SOURCE_REFERENCE_UNKNOWN')
+   assert(type(f.token)=='string' and #f.token>0,'SOURCE_REFERENCE_UNKNOWN')
+   SPCExpeditionSpyGate.SourceReference(shared,c,f.token)
    local r=P.Info('Units',M.KIND)
    assert(r and flag(r.Spy) and flag(r.IgnoreMoves) and flag(r.Stackable)
     and (r.CanRetreatWhenCaptured==false or r.CanRetreatWhenCaptured==0)
@@ -696,9 +705,9 @@ function SPCExpeditionSpyGate.Start(P,shared)
    local function currentSource(expectedRef)
     local current=Players[pid]:GetCities():FindID(p.CityID)
     assert(current and current:GetOwner()==pid and current:GetID()==p.CityID
-     and current:GetX()==x and current:GetY()==y
-     and current:GetProperty('SPC_DEV_BINDING_B013_TOKEN')==f.token,'SOURCE_REFERENCE_CHANGED')
-    local ref=SPCNetworkInput.Reference(current)
+     and current:GetX()==x and current:GetY()==y,'SOURCE_REFERENCE_CHANGED')
+    local ok,ref=pcall(SPCExpeditionSpyGate.SourceReference,shared,current,f.token)
+    assert(ok,'SOURCE_REFERENCE_CHANGED')
     assert(type(ref)=='string' and #ref>0 and #ref<=2048,'SOURCE_REFERENCE_UNKNOWN')
     assert(not expectedRef or ref==expectedRef,'SOURCE_REFERENCE_CHANGED')
     return current,ref
@@ -963,9 +972,9 @@ function SPCExpeditionSpyGate.Start(P,shared)
   assert(c and c:GetOwner()==pid,'OWN_CITY_REQUIRED')
   local f=shared.EffectiveFacts.Read(pid,c)
   assert(f.specialization=='CULTURE' and f.active==4 and not f.investmentPending,'CULTURE_ACTIVE_IV_REQUIRED')
-  assert(f.token and c:GetProperty('SPC_DEV_BINDING_B013_TOKEN')==f.token,'SOURCE_REFERENCE_UNKNOWN')
+  assert(f.token,'SOURCE_REFERENCE_UNKNOWN')
   namePool(pid)
-  local ref=SPCNetworkInput.Reference(c);assert(type(ref)=='string' and #ref>0,'SOURCE_REFERENCE_UNKNOWN')
+  local ref=SPCExpeditionSpyGate.SourceReference(shared,c,f.token)
   state={owner=pid,phase='TRAINING',sourceCity=cid,sourceName=c:GetName(),sourceRef=ref,x=c:GetX(),y=c:GetY(),trainingToken=token,trainingTurn=Game.GetCurrentGameTurn()}
   save(true);source();publishActivity()
  end
