@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1228
+Status Revision: S1229
 Implementation Build: develop B577.604 / modinfo604. Installed temporary B577.604 / modinfo604. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
 Design Revision Reviewed: D0074
@@ -61,7 +61,7 @@ Runtime Impact Contract：新增一个自动依赖：Gameplay 监听 `Events.Cit
 
 ### B566 audit follow-up
 
-滚动记录，最近修订 S1228。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
+滚动记录，最近修订 S1229。Advisor 对 B566 的契约与快速失败审计（`Reports/Advisory/Architecture_Engineering_Audit/Contract_Audit_B566.md` 及两份附录，本地报告，不构成 Design 接受或实施授权）列出 C0–C7 结果问题与 S1–S12 简化项；Primary 已核对 C0、C5 与两处 Status 误记属实。Owner 2026-12-12 选择先做 B567 小批，再与 B566 一起新开局实测。
 
 **B567.594 审计修正**（S1214，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED`，**需要新开局**：新增一个内部建筑，数据库变化）：
 - C0 学以致用金币编码：商业中心与港口各按 3×深度给金币、先合并再取整，两区深度各 10 时每名专家 60；原金币载体只有 1–16 五档（上限 31），超过即整座城该能力五种产出都拒绝更新（自 B556 系数 K 0.5→1 起存在）。新增金币第六档（32），每种产出按各自位数编码，超范围仍拒绝、不截断，配置与规则不变。
@@ -150,7 +150,7 @@ Runtime Impact Contract：`FactChanges`（零重试跳过翻找）、`EffectiveF
 
 安装（S1228，2026-12-19）：按 B568 回执还原 B528.555 原包（`STABLE_RESTORED`）后以 `temporary_playtest.py activate` 装入 B577.604（`DEVELOP_ACTIVE`，回执 `B577.604-2781fde-playtest.json`），运行时 314/314 与源码一致 `edf09e8e3f16087df5f873c9e730516a8d402e69313b26e9b30f1020df9e886c`；审核删除 15 项（B568 已审 14 项＋B576 退役的 `UI/ExpeditionMovementProbe.xml`）。旧存档可用。
 
-Git 元数据事故（已修复）：B574 前的 B573 基线回归以 `GIT_DIR`／`GIT_WORK_TREE` 环境变量运行全量测试，`test_temporary_playtest` 在临时目录执行的 `git init`／`git config` 因环境变量覆盖 `-C` 写入了共享 `.git/config`（`core.worktree` 指向草稿目录、本地 `user.name`/`user.email` 为测试身份）。后果：B574–B577 四个已推送提交作者显示为 `Fixture`，main 工作区一度显示为全部改动；无额外提交、分支或文件改动。S1228 已删除这三项配置，main 工作区恢复干净。已发布提交不改写历史。以后基线对比改用独立检出目录，不再导出 git 环境变量。
+Git 元数据事故（已修复）：B574 前的 B573 基线回归以 `GIT_DIR`／`GIT_WORK_TREE` 环境变量运行全量测试，`test_temporary_playtest` 在临时目录执行的 `git init`／`git config` 因环境变量覆盖 `-C` 写入了共享 `.git/config`（`core.worktree` 指向草稿目录、本地 `user.name`/`user.email` 为测试身份）。后果：B574–B577 四个已推送提交作者显示为 `Fixture`，main 工作区一度显示为全部改动；无额外提交、分支或文件改动。S1228 已删除这三项配置，main 工作区恢复干净。Owner 2026-12-19 授权改写作者：B574–B577 与安装记录提交以原树、原信息、原时间重建，仅作者改为 Owner 身份，`--force-with-lease` 推送；新旧对应 ddb3d0b6→e9bc200c（B574）、149334cc→688635d5（B575）、2f1680f0→55217972（B576）、2781fdee→82cfd81b（B577）、df213016→8f3569ec（S1228 安装记录）。安装回执 `B577.604-2781fde-playtest.json` 内记录的是旧提交号，回执冻结不改；其源码哈希不变。以后基线对比改用独立检出目录，不再导出 git 环境变量。
 
 已结束的工作线：易主收回诊断与修复（B558–B564，S1192–S1207），全文见下方 S1200–S1206 链接。
 

@@ -10,7 +10,7 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1228",
+    "status": "S1229",
     "runtime": "B577.604 / modinfo604",
     "military": "D0071",
     "harbor": "D0074",
@@ -34,7 +34,7 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "2781fdeef58606b188eb52d5198f44b19debb07e",
+  "runtime_commit": "82cfd81bcc1d9326f04e1b835212213dd615f49a",
   "current_batch": "B577_INSTALLED_ACCEPT_DURING_PLAY",
   "next_batch": "B577.604 (with B569.596 to B576.603) installed, old saves usable. Checked in passing during normal play: no network hold alert (keep logs if one appears) and a returned Culture city can train Expedition teams. B566 audit follow-up done; seven simplifications deferred until measured cost (Status S1227).",
   "manifest": "Specialization/Workflow/P0-H.json",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1228 D0074 A0192. B577.604 S8/S9/S10: empty retry snapshot skipped, one capacity ledger read per read-only fact phase, capacity listeners audit only the changed cities. B576.603 S4/S5/S7, B575.602 C3/C7 loss ordering, B574.601 C6 returned Culture source, B573.600 audit cleanup, B572.599 NET05 hold alert, B571 C4, B570 C1, B569 C2 local. B577.604 installed (S1228); shared git config leak from the B573 baseline run repaired.",
+  "context_review_status": "S1229 D0074 A0192. B577.604 S8/S9/S10: empty retry snapshot skipped, one capacity ledger read per read-only fact phase, capacity listeners audit only the changed cities. B576.603 S4/S5/S7, B575.602 C3/C7 loss ordering, B574.601 C6 returned Culture source, B573.600 audit cleanup, B572.599 NET05 hold alert, B571 C4, B570 C1, B569 C2 local. B577.604 installed (S1228); shared git config leak from the B573 baseline run repaired; B574 to B577 authors rewritten with Owner approval (S1229).",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
