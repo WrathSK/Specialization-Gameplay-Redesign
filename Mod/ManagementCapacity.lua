@@ -86,6 +86,17 @@ function M.Start(P,shared)
   if v==nil then return nil end
   v=copy(v);M.Validate(v);return v
  end
+ -- B577 (Advisor S8): one verified ledger per player within one read-only fact phase.
+ -- Dropped on any capacity write, fact invalidation, write window or phase end.
+ local phaseLedger={}
+ local function phaseRead(pid)
+  local ef=shared.EffectiveFacts;local token,generation
+  if ef and ef.PhaseToken then token,generation=ef.PhaseToken()end
+  if not token then return read(pid)end
+  local m=phaseLedger[pid]
+  if m and m.token==token and m.generation==generation then return m.ledger end
+  local ledger=read(pid);phaseLedger[pid]={token=token,generation=generation,ledger=ledger};return ledger
+ end
  -- A city that left (lost, razed, traded) never keeps its entry: city IDs change
  -- on every ownership hop, so a recaptured city starts from zero.
  local function live(pid,ledger)
@@ -101,7 +112,7 @@ function M.Start(P,shared)
  end
  function d.Effective(pid,city)
   assert(P.IsTestPlayer(pid) and city:GetOwner()==pid,'CAPACITY_OWNER_CHANGED')
-  local ledger=read(pid);local e=ledger and ledger.cities[tostring(city:GetID())]
+  local ledger=phaseRead(pid);local e=ledger and ledger.cities[tostring(city:GetID())]
   return e and e.effective or 0
  end
  local function publish(pid,cause)
@@ -113,7 +124,7 @@ function M.Start(P,shared)
    capacityTotal=shared.CapacitySummary.total,capacityUsed=shared.CapacitySummary.used,cityCount=n})
  end
  local function write(pid,value)
-  M.Validate(value)
+  M.Validate(value);phaseLedger[pid]=nil
   P.SetProperty(Game,key(pid),copy(value))
   assert(same(copy(Game:GetProperty(key(pid))),value),'CAPACITY_WRITE_UNCONFIRMED')
  end

@@ -36,6 +36,9 @@ function SPCEffectiveFacts.Start(P,shared)
   return false
  end
  function data.Invalidate()invalidate()end
+ -- B577 (Advisor S8): identity of the current read-only phase for per-phase reuse by
+ -- fact providers. nil outside a phase or during a write; generation moves on any invalidation.
+ function data.PhaseToken()if phase and writes==0 then return phase,generation end end
  function data.BeginWrite(_,carrier)
   local dc=shared.DistrictCompleteness
   local scope=false

@@ -472,9 +472,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "5f79d16760e5c5dded8ab152d45f1dab636d09073e076b4ea92bb034aa81d203",
+      "sha256": "373402d097fc0aa772aea622c72b8cee7df5fb031b79e248546e966c3e7925c5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
@@ -482,9 +482,9 @@
       "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
     },
     "Mod/EffectiveFacts.lua": {
-      "sha256": "39b490ee21af2ab6360d16a5dfad03c8b836546c02f71f41c4d0afd5fa0a4035",
+      "sha256": "5bf5d1436edcac1a0a179d44e70e03d490e00862a1fed34e09333d9105a0a877",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/EngineeringStudyModel.lua": {
       "sha256": "1b0007f81580827c627193fb859de97c47187698a9b1bbc86e09920df4daf060",
@@ -492,9 +492,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/EngineeringStudyProjects.lua": {
-      "sha256": "011bd102060b38cb3ded7cfd633bb1223361acae9e302afe16b04991e40216bb",
+      "sha256": "8b6318d67800dd9cac8f5da6259deb33cac2698287a0b1e196ca883c19b15c52",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212.",
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/ExpeditionGateRead.lua": {
@@ -639,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "65def8cf551a96471f0f8bed84a07822da4fc67bae9c8bd55c1a6ae3ec918098",
+      "sha256": "af92b67328322446869434b043434ec95c9fa4532b67622a99f6d37999c3fb3f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -711,9 +711,9 @@
       "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
     },
     "Mod/ResearchManuscriptProjects.lua": {
-      "sha256": "ef58e55034d797ec8192ab77214612806d695b144b78645c496753b2b57a1163",
+      "sha256": "0c934906199dafb9ed0ac8a79f5436a6c06aece4acc657272facbdef0540d8dd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/ResearchSupport.lua": {
       "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
@@ -778,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "28d38523be8b9d4778ca09fccc715d52011332a75fd54d1d4971c4582c04bcd3",
+      "sha256": "ae32e35f036a2fd5aac9cebd2d00c20998714471014f783d0650487d859303a0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1397,9 +1397,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "fb0e5bd3d598d3c50329855fa6f0f5c7a59edc5c5f3be4f89c24a45da19031d1",
+      "sha256": "79e0d71a7d1804ee13d27301d7c44722c1e6a233f57fbf500869c2f9e8111931",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/FactConsumerBindings.lua": {
       "sha256": "d06d9087fb8312b27ab6a6f9b038f1545bb579861c0a591fd78a325118f3e096",
@@ -1677,9 +1677,9 @@
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
     },
     "Mod/ManagementCapacity.lua": {
-      "sha256": "6678e6fe727cf6f51273180dc0451e72d2799d6400b32b9fa06ec779274424a0",
+      "sha256": "d1891b931999d30b59ccd5a131143fe9b6c6e1e03f4d69ed760d0973f31e0139",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
+      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     }
   },
   "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",

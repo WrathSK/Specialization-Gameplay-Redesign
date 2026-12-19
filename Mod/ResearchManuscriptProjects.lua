@@ -387,6 +387,13 @@ function SPCResearchManuscriptProjects.Start(P,shared)
   end
  end
  shared.NativeFacts.OnCapacity(function(pid,cities)
+  if P.IsTestPlayer(pid) and type(cities)=='table' then
+   -- B577 (Advisor S9): changed cities only; a cancelled round marks the player itself.
+   for _,id in ipairs(cities)do
+    if rounds.Has(pid,id)then safe(pid,id,function()audit(pid,id,true)end)end;mark(pid,id,true)
+   end
+   preparedChanged(pid,cities);return
+  end
   for p in pairs(Players)do if P.IsTestPlayer(p) and (type(pid)~='number' or pid<0 or p==pid)then
    for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end
    if p==pid then preparedChanged(p,cities)end;markPlayer(p,true)

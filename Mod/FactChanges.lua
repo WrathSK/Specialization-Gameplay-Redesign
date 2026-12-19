@@ -370,9 +370,12 @@ function M.New(shared)
   busy=true
   local work,sequence=queue,keys;queue={};keys={};d.pending=0
   local retry={}
-  for _,name in ipairs(order)do local consumer=consumers[name]
-   if consumer.responsibility then
-    local rows={};for _,entry in pairs(consumer.deliveries)do if entry.armed then rows[#rows+1]=entry end end;retry[name]=rows
+  -- B577 (Advisor S10): the exact armed counter proves an empty snapshot; skip the walk.
+  if d.retryReady>0 then
+   for _,name in ipairs(order)do local consumer=consumers[name]
+    if consumer.responsibility then
+     local rows={};for _,entry in pairs(consumer.deliveries)do if entry.armed then rows[#rows+1]=entry end end;retry[name]=rows
+    end
    end
   end
   d.flushRevision=d.flushRevision+1;local initialCount=#sequence;activeWork=work;activeKeys=sequence

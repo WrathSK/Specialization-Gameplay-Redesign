@@ -3,6 +3,9 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_success_path_work_b577.RetrySnapshot",
+      "test_success_path_work_b577.CapacityPhase",
+      "test_success_path_work_b577.LocalCapacity",
       "test_audit_residue_b576.Residue",
       "test_audit_residue_b576.CapacityStartup",
       "test_audit_residue_b576.FirstCause",

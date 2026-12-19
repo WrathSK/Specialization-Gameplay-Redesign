@@ -330,8 +330,16 @@ function SPCDialogueProjects.Start(P,shared)
   local ok,e=pcall(era);if ok and e~=lastEra then lastEra=e;markPlayer(pid,true);d.Flush()end
   advance(pid,false)
  end)
- shared.NativeFacts.OnCapacity(function(pid)
+ shared.NativeFacts.OnCapacity(function(pid,cities)
   if not ready then return end
+  -- B577 (Advisor S9): a notice naming its changed cities stays local; national effects
+  -- (released reservations, credits, era) mark the player at their own commit sites.
+  if P.IsTestPlayer(pid) and type(cities)=='table' then
+   for _,id in ipairs(cities)do
+    if rounds.Has(pid,id)then safe(pid,id,function()audit(pid,id,true)end)end;mark(pid,id,true)
+   end
+   return
+  end
   for p in pairs(Players)do if P.IsTestPlayer(p) and (type(pid)~='number' or pid==p or pid<0)then
    -- Ordered qualification changes cannot be coalesced away across a loss/return burst.
    for _,v in pairs(rounds.All())do if v[1]==p then safe(p,v[2],function()audit(p,v[2],true)end)end end
