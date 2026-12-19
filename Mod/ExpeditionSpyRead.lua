@@ -22,6 +22,12 @@ function M.WorksCity(observer,owner,id,x,y)
  local sample={owner=owner,city=id,x=x,y=y,turn=turn,status='INVALID'}
  local b=c:GetBuildings();local ds=c:GetDistricts();local uncertain=false;local checked,slots=0,0
  local adapter={Info=function(name,key)local t=GameInfo[name];return t and t[key]end}
+ -- B576 (Advisor S7): an internal error is not unavailable native evidence. Keep the
+ -- first one with the sample; the award stays withheld either way.
+ local function unsure(err)
+  uncertain=true;local text=tostring(err)
+  if not sample.firstError and not text:match('MISSION_[A-Z_]+')then sample.firstError=(text:gsub('[\r\n]+',' ')):sub(1,180)end
+ end
  local function building(kind)
   local def=assert(GameInfo.Buildings[kind],'MISSION_BUILDING_UNKNOWN')
   local present=b:HasBuilding(def.Index);assert(type(present)=='boolean','MISSION_BUILDING_UNKNOWN')
@@ -39,7 +45,7 @@ function M.WorksCity(observer,owner,id,x,y)
     assert(why=='UNSUPPORTED_TYPE','MISSION_WORK_TYPE_UNAVAILABLE')
     return false
    end)
-   if not ok then uncertain=true elseif found then return true end
+   if not ok then unsure(found) elseif found then return true end
   end
  end
  for _,district in ds:Members()do
@@ -50,10 +56,10 @@ function M.WorksCity(observer,owner,id,x,y)
    local plot=assert(Map.GetPlot(district:GetX(),district:GetY()),'MISSION_WORK_REFERENCE_UNKNOWN')
    local at=b:GetBuildingsAtLocation(plot:GetIndex());assert(type(at)=='table' and #at<=512,'MISSION_BUILDING_UNKNOWN');return at
   end)
-  if not ok then uncertain=true
+  if not ok then unsure(list)
   else for _,kind in ipairs(list)do
    local read,found=pcall(building,kind)
-   if not read then uncertain=true
+   if not read then unsure(found)
    elseif found then break end
   end end
   if sample.status=='VALID' then break end

@@ -1,5 +1,6 @@
 -- B394 optional observer: deleting/disabling its module leaves this tap inert.
 pcall(include,'CultureDiagnostics')
+if include and not SPCSafeCallbacks then include('SafeCallbacks')end -- B576: first-cause log
 local function cultureObserve(point,build)
  pcall(function()
   local d=SPCCultureDiagnostics
@@ -39,7 +40,8 @@ function SPCNativeFacts.New(P,shared)
  end
  local function guarded(slot,scope,cause,kind)
   local ok,err=pcall(mark,scope,cause,kind)
-  if not ok then local safe,text=pcall(tostring,err);d.errors[slot]=safe and text:sub(1,180) or 'NATIVE_FACT_MARK_FAILED'end
+  if not ok then SPCSafeCallbacks.Record(shared,'NativeFacts:'..slot,err)
+   local safe,text=pcall(tostring,err);d.errors[slot]=safe and text:sub(1,180) or 'NATIVE_FACT_MARK_FAILED'end
   return ok
  end
  function d.Workers(scope,cause)
@@ -64,7 +66,8 @@ function SPCNativeFacts.New(P,shared)
   for _,cid in ipairs(cities)do guarded('CAPACITY',{player=pid,city=cid},'CAPACITY_CHANGED','ACTIVE')end
   for _,fn in ipairs(capacityListeners)do
    local ok,err=pcall(fn,pid,cities)
-   if not ok then local safe,text=pcall(tostring,err);d.errors.CAPACITY_LISTENER=safe and text:sub(1,180) or 'CAPACITY_LISTENER_FAILED'end
+   if not ok then SPCSafeCallbacks.Record(shared,'NativeFacts:CAPACITY_LISTENER',err) -- B576: each listener's own cause
+    local safe,text=pcall(tostring,err);d.errors.CAPACITY_LISTENER=safe and text:sub(1,180) or 'CAPACITY_LISTENER_FAILED'end
   end
  end
  return d

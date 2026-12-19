@@ -23,9 +23,9 @@ class Busy(unittest.TestCase):
          end;return value
         end
         net.Refresh(0);assert(net.players[0].queuedWork and ownedGold(cities[2])==gold and not pcall(net.CurrentCapitalSources,0,cities[2],'RESEARCH'))
-        assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='UNKNOWN')
+        assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')
         net.FlushPending();assert(net.players[0].seq==beforeSeq+11 and net.players[0].acceptedSeq==beforeSeq+11 and not net.players[0].queuedWork)
-        local partners=net.CurrentOutgoingDomestic(0,cities[2]).partners;assert(#partners==2 and partners[1]==3 and partners[2]==5)
+        local partners=net.CurrentDomesticPartners(0,cities[2]).partners;assert(#partners==3 and partners[1]==3 and partners[2]==4 and partners[3]==5) -- B576: either direction
         assert(not net.FlushPending() and captures==2)
         """)
     def test_many_busy_refreshes_merge_once_then_thousand_idle_do_nothing(self):
@@ -37,7 +37,7 @@ class Busy(unittest.TestCase):
         cities[2].GetOwner=function()if once then once=false;net.Receive(0,packet(beforeSeq+21,'0,4,0,2,10;0,2,0,3,11;0,2,0,5,12'));assert(net.players[0].seq==beforeSeq+20 and net.players[0].acceptedSeq==beforeAccepted)end;return get()end
         net.Receive(0,packet(beforeSeq+20));assert(net.players[0].seq==beforeSeq+20 and not net.players[0].receiving)
         net.FlushPending();assert(net.players[0].acceptedSeq==beforeSeq+21 and not net.players[0].receiving)
-        local p=net.CurrentOutgoingDomestic(0,cities[2]).partners;assert(p[1]==3 and p[2]==5)
+        local p=net.CurrentDomesticPartners(0,cities[2]).partners;assert(p[1]==3 and p[2]==4 and p[3]==5) -- B576: either direction
         """)
     def test_stale_queued_turn_or_signal_revalidates_without_success(self):
         for stale in ('turn=turn+1','shared.RouteSignalRevision=shared.RouteSignalRevision+1'):

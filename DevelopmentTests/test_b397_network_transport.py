@@ -107,7 +107,7 @@ class SignalCatchUp(unittest.TestCase):
          complete(4,2);cn.SourceChanged(0,4)
          assert(amount(cities[1])==old and not net.TransactionCurrent(0))
          assert(not pcall(net.CurrentCapitalSources,0,cities[1],'CULTURE'))
-         assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='UNKNOWN')
+         assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')
          UP.GameCoreEventPublishComplete.Fire();idle(20)
          assert(requests==1 and amount(cities[1])==old and not net.TransactionCurrent(0))
          deliver(1);gpDrain();UP.GameCoreEventPublishComplete.Fire()

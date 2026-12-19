@@ -504,14 +504,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B182_Expedition_Spy0_Local.md"
     },
     "Mod/ExpeditionSpyGate.lua": {
-      "sha256": "7dfceebe411268652612ac0abdee34c3ef91a6dac94652fde3a68ef1602b4125",
+      "sha256": "096dfaea25752191ff24012b332be46f581fbd2c2533f9e29d82737aba233221",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/ExpeditionSpyRead.lua": {
-      "sha256": "74b1960a96970f0ee5bc80e59499ccff490eb27ad97f56b1d346872aabbce305",
+      "sha256": "514747faf29cdd37fe620cc196008fcf37b4c9e08c8134b4e53b2eb6f4949961",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B355.382 Select Expedition entry cities from raw UI facts in Gameplay; local/static evidence only; no deployment/native PASS.",
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B355_Refactor_S9b3.md"
     },
     "Mod/ExpeditionSpyStore.lua": {
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "a8ee2e96fc2930c94e943d8506107f36d476d07747b4555dba5b7e2c25e60db7",
+      "sha256": "5935e29b31e8f290e57277ffa5274e0549d0442dea144896614012a3db493dda",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "c4a1b099ff082314b57e46154af7758e5bd64e9d00e212b8263fd0521e876336",
@@ -639,9 +639,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "9a1a8a4ada5d2948e34f5f1e5c1a775076b015ae0aa5658193aeb90c63554cb8",
+      "sha256": "65def8cf551a96471f0f8bed84a07822da4fc67bae9c8bd55c1a6ae3ec918098",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -778,9 +778,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "88d15b0e54d60bd513ce6b7701ae9d3359e85e59465d2efc0237614358e74153",
+      "sha256": "28d38523be8b9d4778ca09fccc715d52011332a75fd54d1d4971c4582c04bcd3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B575 confirmed qualification loss ordering (B566 audit C3/C7) or build identity; S1225."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1154,11 +1154,6 @@
       "provenance": "B181 authorized UI-only sizing/caption/copy and build-stamp repair, actual source reviewed;42 gate +10 panel local methods PASS. Gameplay unit/reader unchanged; B180 native observation is separate.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B180_N1_Native_and_B181_Panel.md"
     },
-    "Mod/UI/ExpeditionMovementProbe.xml": {
-      "sha256": "91593e59267da919a9b433b67e4f0d4b22ede5544005f32469f0c7d078edfdea",
-      "review_source": "Specialization/Status/Validation/Results/Specialization_B219_Movement_Comparison.md",
-      "provenance": "B219 authorized explicit movement comparison, exact source/type/idle admission and transient Gate suspension; no normal relocation or permanent-state change. Direct callers and targeted tests reviewed; native pending."
-    },
     "Mod/UI/ExpeditionSpyActivity.lua": {
       "sha256": "ffb41a3f0a2381c36528bba0d4d7bbcf792aead94b00776ff0c41ba84e4f39eb",
       "review_source": "Specialization/Historical/README.md",
@@ -1386,9 +1381,9 @@
       "provenance": "B271 authorized bounded diagnostics or explicit internal-carrier Pillage=0 decision. Local checks only; not deployed."
     },
     "Mod/RuntimeComposition.lua": {
-      "sha256": "87b281c2dd2e3b99871bdf03db40124ed0d111b58423fbcd0dcd4f4e4645fa51",
+      "sha256": "539494af4aa6f7e9338c3ed5e2a6b9bf7ff11ec76575ee90d2dcea2d0dbcf6db",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0930 verifies the audited native subscription boundary and the local evidence for the fixed official-profile load smoke candidate."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/SafeCallbacks.lua": {
       "sha256": "1e9fdf2e72bfade3fd566d8c390486f806d54822aabcfaf57c8d7df4fd6843a7",
@@ -1402,19 +1397,19 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "93e482db5d48bc1820b7bb54995c3c3e5afa0aaea9bb162713e4729134756e62",
+      "sha256": "fb0e5bd3d598d3c50329855fa6f0f5c7a59edc5c5f3be4f89c24a45da19031d1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1028 B482 capacity-driven proof notification registration after the ordered fact drain."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "0d7f09d6ff358d9dd3360c0802ea1b26a5c3cbeec299cb8ba2009a66b7058410",
+      "sha256": "d06d9087fb8312b27ab6a6f9b038f1545bb579861c0a591fd78a325118f3e096",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
     },
     "Mod/NativeFacts.lua": {
-      "sha256": "315a51adc9d1744c61d5e1bd44106d86aeedd5dd4eae86d23f891708d9d6117d",
+      "sha256": "4a0e02be72676186c3a4dfaf5473b6ad5cac8470fa0be241283796a6dcd85b12",
       "review_source": "Specialization/Historical/README.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212.",
+      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/ReverseDependencies.lua": {

@@ -87,7 +87,7 @@ def exercise_proof(g, u):
         function deliver(packet)GameEvents.SPC_P0_Request.Fire(0,packet);publish()end
         function verify(open,partner)
          assert(net.TransactionCurrent(0)==open)
-         local result=net.CurrentOutgoingDomestic(0,city1)
+         local result=net.CurrentDomesticPartners(0,city1)
          assert(result.validity==(open and 'VERIFIED' or 'UNKNOWN'),result.reason)
          if open then
           assert(#net.players[0].routes==1)
@@ -112,7 +112,8 @@ def exercise_proof(g, u):
         assert packets[-1]['Count'] == 1 and packets[-1]['Valid'] == 1
         g.execute('verify(false)')
         assert u.eval('ExposedMembers.SPC_NetworkRequestInFlight') is True
-        g.execute('deliver(...);verify(true,select(2,...))', g.table(packets[-1]), i != 3)
+        # B576: partners are either-direction, so the reversed route keeps city 2 as partner.
+        g.execute('deliver(...);verify(true,select(2,...))', g.table(packets[-1]), True)
         mirror_bridge(g, u)
         u.execute('for j=1,100 do publish()end')
         assert len(packets) == i

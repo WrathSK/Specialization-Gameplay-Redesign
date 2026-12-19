@@ -11,6 +11,7 @@ end
 -- Native name assignment and travel survival remain explicit user-game gates.
 if include and not SPCGreatWorkCatalog then include('GreatWorkCatalog')end
 if include and not SPCNetworkInput then include('NetworkInput')end -- source references
+if include and not SPCSafeCallbacks then include('SafeCallbacks')end -- B576: first-cause log
 if include and not SPCExpeditionTrainingDiagnostics then include('ExpeditionTrainingDiagnostics')end
 -- B399 optional observer. Removing its module/startup leaves this tap inert.
 local function boundaryObserve(point,build)
@@ -44,7 +45,6 @@ function SPCExpeditionSpyGate.Start(P,shared)
  end
  local state={};local envelope;local loaded=false;local storeBlocked=false;local restored=false;local loadReady=false;local recovering=false;local busy=false;local mutating=false;local lastToken;local lastReply;local lastActivityToken;local lastActivityReply;local step='REQUEST'
  local preparingKey,preparingTurn -- Session observation only; never a saved clock or native permission.
- local movementProbeLocked=false
  local missionStatus,missionReason,missionRetryKey,missionUnknownReads
  local Store=SPCExpeditionSpyStore
  local fields={'trainingToken','trainingBorn','trainingReceiptTurn','trainingTurn','trainingQueued','trainingCompleted','owner','phase','unitID','createdID','sourceCity','sourceName','sourceRef','x','y','expectedName','nameVerified','teamKey','startTurn','dueTurn','taskStart','taskDue','taskCompleted','taskCompletions','taskCount','missionCategory','missionX','missionY','missionEvidence','missionWorkID','missionCompletionUnknownTurn','taskOutcome','entryX','entryY','activityKey','activityMode','activityOwned','activityPending','sleepConfirmed','stop','errorStep','errorDetail'}
@@ -250,6 +250,7 @@ function SPCExpeditionSpyGate.Start(P,shared)
    missionAssert(sample.owner==t.owner and sample.city==t.id and sample.x==t.x and sample.y==t.y
     and sample.turn==Game.GetCurrentGameTurn(),'UNKNOWN','MISSION_WORK_REFERENCE_CHANGED')
    missionAssert(sample.status=='VALID' or sample.status=='INVALID' or sample.status=='UNKNOWN','UNKNOWN','MISSION_WORK_READER_UNAVAILABLE')
+   if sample.status=='UNKNOWN' and sample.firstError then SPCSafeCallbacks.Record(shared,'ExpeditionMission:works',sample.firstError)end
    missionAssert(sample.status~='UNKNOWN','UNKNOWN','MISSION_WORK_READER_UNAVAILABLE')
    missionAssert(sample.status=='VALID','INVALID','MISSION_TARGET_INVALID')
    local eligible=type(sample.work)=='string' and SPCGreatWorkCatalog.Resolve(P,sample.work)
@@ -292,6 +293,8 @@ function SPCExpeditionSpyGate.Start(P,shared)
   local ok,value,workID=pcall(readMission,pid,t,m)
   if ok then return 'VALID',value,workID end
   if type(value)=='table' and value.missionStatus then return value.missionStatus,value.code end
+  -- B576 (Advisor S7): an internal fault keeps its cause; the award stays withheld.
+  SPCSafeCallbacks.Record(shared,'ExpeditionMission:read',value)
   return 'UNKNOWN','MISSION_FACT_UNAVAILABLE'
  end
  local function missionOf()
@@ -899,21 +902,6 @@ function SPCExpeditionSpyGate.Start(P,shared)
    and raw.turn==Game.GetCurrentGameTurn(),'ENTRY_RAW_STALE')
   return selectEntry(raw)
  end
- -- B219 disposable-save experiment: read exact idle binding, then suspend this
- -- Gate in memory before movement. Never amend saved coordinates or history.
- function data.MovementProbeRead(pid)
-  load(pid)
-  assert(not movementProbeLocked and not busy and not storeBlocked and not recovering,'PROBE_GATE_NOT_IDLE')
-  assert(state.owner==pid and (state.phase=='CREATED' or state.phase=='ARRIVED')
-   and (not state.activityMode or state.activityMode=='NONE') and not state.activityOwned and not state.activityPending,'PROBE_TEAM_NOT_IDLE')
-  source();local u=owned(pid,state.unitID)
-  assert(state.nameVerified and u:GetName()==state.expectedName and u:GetX()==state.x and u:GetY()==state.y,'PROBE_BINDING_CHANGED')
-  return {unitID=state.unitID,sourceCity=state.sourceCity,teamKey=state.teamKey}
- end
- function data.MovementProbeLock(pid,id)
-  assert(data.MovementProbeRead(pid).unitID==id,'PROBE_BINDING_CHANGED')
-  movementProbeLocked=true
- end
  -- Training shares this exact saved reservation with creation/travel. The
  -- adapter owns native event correlation; it cannot write this record directly.
  data.Training={}
@@ -1037,10 +1025,6 @@ function SPCExpeditionSpyGate.Start(P,shared)
 
  function data.Request(pid,p)
   if not P.IsTestPlayer(pid) or type(p)~='table' or type(p.Token)~='string' or #p.Token==0 or #p.Token>100 then return end
-  if movementProbeLocked then
-   ExposedMembers.SPC_ExpeditionGateReply={owner=pid,token=p.Token,phase=state.phase,error='MOVEMENT_PROBE_RELOAD_REQUIRED'}
-   return
-  end
   local function ingress(reason)
    if p.Action=='ACTIVITY'then cultureObserve('EXPEDITION_ACK_INGRESS',function()return {owner=pid,eventUnit=p.UnitID,
     activityKey=p.ActivityKey,requestKey=p.Token,requestResult=p.Result,reason=reason}end)end
@@ -1110,7 +1094,6 @@ function SPCExpeditionSpyGate.Start(P,shared)
   traceState('ACTIVITY_UNARMED_EXIT',u,{requestKey=oldKey,reason='ACTIVITY_START_NOT_ARMED'})
  end
  function data.Turn(pid,loadOnly)
-  if movementProbeLocked then return end
   if placementWatch and pid==placementWatch.owner then closePlacement('TURN_CLOSE')end
   if P.IsTestPlayer(pid)then load(pid)end
   cultureObserve('EXPEDITION_TURN_STATE',function()
@@ -1140,7 +1123,7 @@ function SPCExpeditionSpyGate.Start(P,shared)
  end)end
  Events.PlayerTurnActivated.Add(function(pid)data.Turn(pid,false)end) -- Owned endpoints/unit; pending travel adds one player-unit collection read; no task-turn scan.
  if Events.CityTransfered then Events.CityTransfered.Add(function()
-  if not movementProbeLocked and not busy and state.unitID and state.phase~='ENDED' and state.phase~='HELD' then
+  if not busy and state.unitID and state.phase~='ENDED' and state.phase~='HELD' then
    missionRetryKey=nil;missionUnknownReads=0
    step='REFERENCE';local ok,err=pcall(function()observe();if state.phase=='TRAVELLING' then target(state.owner,state.target)end end);if not ok then hold(err)end
    publishActivity()

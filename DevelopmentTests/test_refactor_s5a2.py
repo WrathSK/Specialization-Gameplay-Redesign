@@ -110,7 +110,7 @@ class Freshness(unittest.TestCase):
         local changes=SPCFactChanges.New(shared);assert(toggle(2,'DISTRICT_CAMPUS',true));assert(com.TransactionCurrent(0,2))
         local n=created+removed;local old=ownedGold(cities[2]);changes.Emit({owner=0,cityID=1,kinds={'ACTIVE'},cause='COMMITTED'})
         assert(not com.TransactionCurrent(0,2) and not pcall(net.CurrentCapitalSources,0,cities[2],'RESEARCH'))
-        assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='UNKNOWN' and created+removed==n and ownedGold(cities[2])==old)
+        assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN' and created+removed==n and ownedGold(cities[2])==old)
         changes.Flush();assert(not com.TransactionCurrent(0,2));net.Refresh(0);com.SourceChanged(0,2);assert(com.TransactionCurrent(0,2))
         """)
     def test_failed_consumer_drain_never_recovers_authority_or_retries(self):
@@ -141,8 +141,8 @@ class Freshness(unittest.TestCase):
         l=commerce();l.execute((ROOT/'Mod/FactChanges.lua').read_text());l.execute("""
         local changes=SPCFactChanges.New(shared);local read=shared.EffectiveFacts.Read;local once=true
         shared.EffectiveFacts.Read=function(...)if once then once=false;changes.Emit({owner=0,cityID=2,kinds={'ACTIVE'},cause='COMMITTED'})end;return read(...)end
-        net.Refresh(0);assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='UNKNOWN')
-        shared.EffectiveFacts.Read=read;net.Refresh(0);assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='VERIFIED')
+        net.Refresh(0);assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')
+        shared.EffectiveFacts.Read=read;net.Refresh(0);assert(net.CurrentDomesticPartners(0,cities[2]).validity=='VERIFIED')
         """)
     def test_second_commit_during_commerce_capture_not_certified_as_first(self):
         l=commerce();l.execute((ROOT/'Mod/FactChanges.lua').read_text());l.execute("""

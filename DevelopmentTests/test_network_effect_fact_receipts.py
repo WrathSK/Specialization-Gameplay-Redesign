@@ -205,7 +205,7 @@ Locale={Lookup=function(s)return s end}
 fire('TradeRouteActivityChanged',0);drain()
 assert(net.ProofRevision(0)>revision and net.Input(0).inputVersion==version)
 assert(not net.TransactionCurrent(0) and not pcall(net.CurrentCapitalSources,0,c,'CULTURE'))
-assert(net.CurrentOutgoingDomestic(0,c).validity=='UNKNOWN')
+assert(net.CurrentDomesticPartners(0,c).validity=='UNKNOWN')
 assert(audits.CultureNetwork==0 and audits.StandardizationEffects==0 and fc.retained==0)
 assert(requests==1 and amount(c)==1 and stdValue(1)==14 and created+removed==before)
 for _,name in ipairs({'Commerce','CapitalInvestment','DevelopmentInvestment'})do

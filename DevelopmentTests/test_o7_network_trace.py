@@ -85,7 +85,7 @@ def outcomes(ctx):
         local accepted=net.players[0].acceptedSeq
         Events.UnitOperationStarted.Fire(0,10);net.CheckEvidence(false);settle()
         assert(not net.TransactionCurrent(0))
-        assert(net.CurrentOutgoingDomestic(0,cities[1]).validity=='UNKNOWN')
+        assert(net.CurrentDomesticPartners(0,cities[1]).validity=='UNKNOWN')
         assert(not pcall(net.CurrentCapitalSources,0,cities[1],'CULTURE'))
         complete(4,2);cn.SourceChanged(0,4)
         assert(amount(cities[1])==1 and created+removed==begin)

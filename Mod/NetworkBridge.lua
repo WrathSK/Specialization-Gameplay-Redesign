@@ -224,11 +224,10 @@ function SPCNetworkBridge.Start(P,shared)
   end
   -- B239 Commerce uses direct pairs, not center distribution or reachability.
   -- Keep this projection private and rebuild it only with a new verified input.
-  local directDomestic,directOutgoing,references={},{},{}
+  local directDomestic,references={},{}
   for id,f in pairs(input.cities) do references[id]=f.reference end
   for _,r in ipairs(rows) do
    if r.op==pid and r.dp==pid and r.oc~=r.dc then
-    directOutgoing[r.oc]=directOutgoing[r.oc] or {};directOutgoing[r.oc][r.dc]=true
     directDomestic[r.oc]=directDomestic[r.oc] or {};directDomestic[r.oc][r.dc]=true
     directDomestic[r.dc]=directDomestic[r.dc] or {};directDomestic[r.dc][r.oc]=true
    end
@@ -238,7 +237,7 @@ function SPCNetworkBridge.Start(P,shared)
   local cultureIndex=SPCReverseDependencies.New()
   for cid,set in pairs(recipients.CULTURE or {})do if not cultureIndex.Replace(pid,cid,set)then break end end
   return {sources=sources,centers=centers,recipients=recipients,connected=connected,national=national,
-   directDomestic=directDomestic,directOutgoing=directOutgoing,references=references,cultureIndex=cultureIndex,
+   directDomestic=directDomestic,references=references,cultureIndex=cultureIndex,
    rolesPending=pendingRoles(pid,rows,input,sources,centers),researchPending=pendingResearch(pid,rows,input,sources,centers)}
  end
  local function bucket(pid)
@@ -841,7 +840,7 @@ function SPCNetworkBridge.Start(P,shared)
  end
  -- B239 read-only per-city direct route projection. No Refresh, proof request,
  -- all-city scan or reference retention by the caller. UNKNOWN has no partners.
- local function domesticPartners(pid,selected,outgoing,effects)
+ local function domesticPartners(pid,selected,effects)
   local b=d.players[pid];local v=views[pid]
   local out={validity='UNKNOWN',reason='NETWORK_NO_INPUT'}
   if b then out.input=d.Input(pid) end
@@ -865,8 +864,7 @@ function SPCNetworkBridge.Start(P,shared)
    local id=selected:GetID();local ref=assert(v.references[id],'NETWORK_SELECTED_NOT_SAMPLED')
    assert(SPCNetworkInput.Reference(city(pid,id))==ref and SPCNetworkInput.Reference(selected)==ref,'NETWORK_SELECTED_REFERENCE_CHANGED')
    local keys,refs={},{}
-   local projection=outgoing and v.directOutgoing or v.directDomestic
-   for cid in pairs(projection[id] or {}) do
+   for cid in pairs(v.directDomestic[id] or {}) do
     local partner=assert(v.references[cid],'NETWORK_PARTNER_NOT_SAMPLED')
     if not effects then assert(SPCNetworkInput.Reference(city(pid,cid))==partner,'NETWORK_PARTNER_REFERENCE_CHANGED')end
     keys[#keys+1]=cid;refs[cid]=partner
@@ -877,9 +875,8 @@ function SPCNetworkBridge.Start(P,shared)
   out.validity='VERIFIED';out.reason='NETWORK_AVAILABLE';out.cityID=selected:GetID();out.reference=reference
   out.partners=ids;out.references=references;out.provenance=copy(b.input.provenance);out.continuityOnly=b.continuityOnly==true;return out
  end
- function d.CurrentEffectPartners(pid,selected)return domesticPartners(pid,selected,false,true)end
- function d.CurrentDomesticPartners(pid,selected)return domesticPartners(pid,selected,false)end
- function d.CurrentOutgoingDomestic(pid,selected)return domesticPartners(pid,selected,true)end
+ function d.CurrentEffectPartners(pid,selected)return domesticPartners(pid,selected,true)end
+ function d.CurrentDomesticPartners(pid,selected)return domesticPartners(pid,selected)end
  local function confirmedRecipients(pid,selected,kind,referenceError)
   local v=currentView(pid,true);local id=selected:GetID()
   assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(city(pid,id)),referenceError)

@@ -45,7 +45,7 @@ function checkGate(ready)
  assert(net.TransactionCurrent(0)==ready)
  local ok,capital=pcall(net.CurrentCapitalSources,0,home,'RESEARCH')
  assert(ok==ready and (ready or tostring(capital):find('CAPITAL_NETWORK_PENDING',1,true)))
- local outgoing=net.CurrentOutgoingDomestic(0,home)
+ local outgoing=net.CurrentDomesticPartners(0,home)
  if ready then
   assert(outgoing.validity=='VERIFIED' and #outgoing.partners==1 and outgoing.partners[1]==partner:GetID())
  else

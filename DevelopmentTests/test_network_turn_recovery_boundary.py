@@ -380,7 +380,7 @@ b.players[0]={seq=seq,acceptedSeq=accepted,fingerprint=fp,revalidation=revalidat
             game.execute("""
 function deliver(packet)GameEvents.SPC_P0_Request.Fire(0,packet);publish()end
 function routeState()
- local view=net.CurrentOutgoingDomestic(0,city1)
+ local view=net.CurrentDomesticPartners(0,city1)
  return {ready=net.TransactionCurrent(0),route_count=#net.players[0].routes,
   city_one_partners=#assert(view.partners),trader=net.players[0].routes[1].trader}
 end
@@ -425,7 +425,8 @@ assert(p.generation==beforeLossSample and p.snapshot.count==2)
             self.assertEqual(len(packets), 2 if ui_activation else 1)
             self.assertFalse(ui.eval('ExposedMembers.SPC_NetworkRequestInFlight'))
         self.assertEqual(outcomes, {
-            'ui_turn': {'ready': True, 'route_count': 1, 'city_one_partners': 0, 'trader': 11,
+            # B576: the surviving route ends at city 1; either-direction partners count it.
+            'ui_turn': {'ready': True, 'route_count': 1, 'city_one_partners': 1, 'trader': 11,
                         'new_packets': 1, 'lifecycle_scans': 1},
             'neither_turn': {'ready': True, 'route_count': 2, 'city_one_partners': 1, 'trader': 10,
                              'new_packets': 0, 'lifecycle_scans': 0},

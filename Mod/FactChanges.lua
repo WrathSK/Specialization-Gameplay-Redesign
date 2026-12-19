@@ -1,4 +1,5 @@
 -- Declared per-Gameplay fact propagation. No native reads, persistent state or timer.
+if include and not SPCSafeCallbacks then include('SafeCallbacks')end -- B576: first-cause log
 SPCFactChanges={}
 local M=SPCFactChanges
 local SCOPE_LIMIT=2048
@@ -329,7 +330,10 @@ function M.New(shared)
   if ok and d.AcceptsReceipt(event,result)then
    remove(consumer,entry)
   else
-   if not entry.error then consumer.failures=consumer.failures+1 end
+   if not entry.error then consumer.failures=consumer.failures+1
+    -- B576 (Advisor S5): the ticket's first cause, once, before a later generic summary.
+    SPCSafeCallbacks.Record(shared,'FactDelivery:'..consumer.name,ok and 'FACT_DELIVERY_UNACKNOWLEDGED' or result)
+   end
    local safe,text=pcall(tostring,result)
    entry.error=not ok and (safe and text:sub(1,180) or 'FACT_CALLBACK_FAILED') or 'FACT_DELIVERY_UNACKNOWLEDGED'
    entry.state='HELD'

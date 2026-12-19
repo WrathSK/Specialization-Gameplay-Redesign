@@ -1,4 +1,5 @@
 -- Explicit propagation edges. Collected scopes are disposable scalars; gameplay policy stays in each owner.
+if include and not SPCSafeCallbacks then include('SafeCallbacks')end -- B576: first-cause log
 SPCFactConsumerBindings={}
 function SPCFactConsumerBindings.New(shared)
  local d={errors={}};shared.FactBindings=d
@@ -221,7 +222,9 @@ function SPCFactConsumerBindings.New(shared)
     local covered=row.ordered and (collapse and owners or {q}) or nil
     local ok,err=pcall(invoke,row,q,covered)
     if covered then complete(covered,false)end -- any unvisited receipt stays held
-    if ok then d.errors[row.target]=nil else local safe,value=pcall(tostring,err);d.errors[row.target]=safe and value:sub(1,180) or 'FACT_BINDING_FAILED'end
+    -- B576 (Advisor S5): the slot shows the latest outcome; the original cause stays in ErrorLog.
+    if ok then d.errors[row.target]=nil else SPCSafeCallbacks.Record(shared,'FactBinding:'..row.target..'.'..tostring(row.ordered or row.method),err)
+     local safe,value=pcall(tostring,err);d.errors[row.target]=safe and value:sub(1,180) or 'FACT_BINDING_FAILED'end
    end
   end
   d.busy=false;return true

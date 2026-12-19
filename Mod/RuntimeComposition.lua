@@ -108,6 +108,16 @@ function M.New(shared)
   registration(shared.FactChanges,'RegisterConsumer')
   registration(shared.DistrictCompleteness,'RegisterConsumer')
   registration(shared.NetworkBridge,'RegisterConsumer')
+  -- B576 (Advisor S5): OnCapacity(fn) has no label. Guard it with its own signature so a
+  -- listener installed before a later startup failure cannot run for the failed owner.
+  if shared.NativeFacts and type(shared.NativeFacts.OnCapacity)=='function'then
+   local owner=shared.NativeFacts;local native=owner.OnCapacity
+   local wrapped=function(fn)
+    assert(type(fn)=='function','START_REGISTRATION_TYPE')
+    return native(function(...)assert(not failed(entry),'STARTUP_FAILED_'..name);return fn(...)end)
+   end
+   methods[#methods+1]={owner,'OnCapacity',native,wrapped};owner.OnCapacity=wrapped
+  end
   Events=facade(original.Events);GameEvents=facade(original.GameEvents);LuaEvents=facade(original.LuaEvents)
   local ok,err=pcall(fn)
   Events=original.Events;GameEvents=original.GameEvents;LuaEvents=original.LuaEvents

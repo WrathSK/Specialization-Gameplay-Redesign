@@ -203,9 +203,10 @@ class AdditionalGuards(unittest.TestCase):
   finally:sys.path.remove(str(R/'tools'))
 
 class Network(unittest.TestCase):
- def test_direct_outgoing_only_not_reverse_or_transitive(self):
-  l=network_fixture(False);l.execute("send('0,4,0,2,10;0,2,0,1,11;0,1,0,5,12',3);local x=net.CurrentOutgoingDomestic(0,cities[2]);assert(x.validity=='VERIFIED' and #x.partners==1 and x.partners[1]==1);local old=net.CurrentDomesticPartners(0,cities[2]);assert(#old.partners==2)")
+ def test_direct_either_direction_not_transitive(self):
+  # B576: the outgoing-only projection is retired; partners are direct pairs in either direction.
+  l=network_fixture(False);l.execute("send('0,4,0,2,10;0,2,0,1,11;0,1,0,5,12',3);local x=net.CurrentDomesticPartners(0,cities[2]);assert(x.validity=='VERIFIED' and #x.partners==2 and x.partners[1]==1 and x.partners[2]==4)")
  def test_pending_and_copied_projection(self):
-  l=network_fixture(False);l.execute("send('0,2,0,1,11',1);local x=net.CurrentOutgoingDomestic(0,cities[2]);x.partners[1]=999;assert(net.CurrentOutgoingDomestic(0,cities[2]).partners[1]==1);net.CheckEvidence(false);assert(net.CurrentOutgoingDomestic(0,cities[2]).validity=='UNKNOWN')")
+  l=network_fixture(False);l.execute("send('0,2,0,1,11',1);local x=net.CurrentDomesticPartners(0,cities[2]);x.partners[1]=999;assert(net.CurrentDomesticPartners(0,cities[2]).partners[1]==1);net.CheckEvidence(false);assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')")
 
 if __name__=='__main__':unittest.main()

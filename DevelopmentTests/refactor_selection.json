@@ -3,6 +3,9 @@
   "profile": "Lua 5.1; explicit events; no-frame default",
   "stages": {
     "CurrentGameplay": [
+      "test_audit_residue_b576.Residue",
+      "test_audit_residue_b576.CapacityStartup",
+      "test_audit_residue_b576.FirstCause",
       "test_qualification_loss_ordering.PreparedCapacity",
       "test_qualification_loss_ordering.MarkerFailure",
       "test_expedition_returned_source.ReturnedSource",
