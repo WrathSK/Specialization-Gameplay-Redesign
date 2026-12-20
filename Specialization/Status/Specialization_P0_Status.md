@@ -1,12 +1,12 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1229
+Status Revision: S1230
 Implementation Build: develop B577.604 / modinfo604. Installed temporary B577.604 / modinfo604. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0074
-Latest Accepted Design Revision: D0074
-Design Sync State: D0074_WORDING_SYNCED_LOCAL
+Design Revision Reviewed: D0075
+Latest Accepted Design Revision: D0075
+Design Sync State: D0075_NAMES_NETWORK_SECTION_ACCEPTED
 Work State: B566_AUDIT_FOLLOW_UP_INSTALLED
 
 ## CURRENT AUTHORITATIVE STATE

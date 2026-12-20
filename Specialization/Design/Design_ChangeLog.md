@@ -3,8 +3,22 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0074
+Latest Accepted Design Revision: D0075
 Document State: ACCEPTED
+
+## Accepted D0075 — 2026-12-20
+
+负责人确认名称并决定网络能力的显示位置，玩法不变：
+
+- 科研四级合并能力正式中文名为“科研基础设施”；科研网络两项效果正式中文名为“科研指导”“学术协作”。英文名仍为工作参考。
+- 城市详情的机构列表在一至四级机构下方增设“网络”小节：按网络列出本城实际参与的网络（来源、接收或贸易中心分发），工作名“科研网络”“工业网络”“文化网络”；商业城不设“商业网络”，显示“贸易中心”一行。行内只放简短状态，数值放悬停说明；未参与网络的城市不显示该小节。不放进专业管理容量窗口，该窗口的等级位只用于分配容量。
+
+本修订不授权部署或实机测试；网络小节的实施见 Status B578。[科研名称](Research.md#科研网络学术指导与协作) · [网络小节](Shared.md#机构与能力如何呈现)
+
+Accepted Spec SHA256: `b1bd6b175100e6f7216cf8cac85c93dbc4ddde85afba145897206776d27704dc`
+- [Research D0075](Content/Research_D0075.json) SHA256 `e87c80086f497a073cf1f1af8d0d2795090790031a6715b2878bcff7a9070892`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/cbf8183be2b37d43d67c47d4defac384c5e39876/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0074 — 2026-12-17
 

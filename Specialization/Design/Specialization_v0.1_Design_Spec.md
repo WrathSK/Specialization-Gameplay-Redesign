@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0074
+Design Revision: D0075
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-17
-Acceptance Evidence: 负责人批准D0074：写明专业管理容量的草稿确认、尚未专业化城市预先分配与易主退回额度（均为B566实施时负责人已作的决定），并把“总督离开／调走”作为等级下降原因的旧措辞改为专业管理容量。玩法不变。
-Previous Accepted Revision: [D0073原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4fd67d1d2de033952f87ffdfe68b27c8e2bf55e2/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0074
+Acceptance Date: 2026-12-20
+Acceptance Evidence: 负责人批准D0075：确认科研四级合并能力名“科研基础设施”与科研网络两项效果中文名“科研指导”“学术协作”；城市详情机构列表在一至四级机构下方增设网络小节（工作名“xx网络”，商业城显示“贸易中心”）。玩法不变。
+Previous Accepted Revision: [D0074原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/cbf8183be2b37d43d67c47d4defac384c5e39876/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0075
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0075）** 确认科研四级合并能力名“科研基础设施”与科研网络两项中文名“科研指导”“学术协作”（[Research D0075](Content/Research_D0075.json)），城市详情机构列表下方增设网络小节（[Shared](Shared.md#机构与能力如何呈现)）。玩法不变。
 
 **SCOPE-001（D0074）** 专业管理容量写明草稿确认、尚未专业化城市预先分配与易主退回额度，见PROG-003与[Shared D0074](Content/Shared_D0074.json)；各专业及本Spec中把“总督离开／调走”当作ACTIVE下降原因的旧措辞改为专业管理容量。原生总督点、总督头衔、Neutralize Governor等指原版机制的内容，以及“不按总督就任时间排序”等否定句保留。玩法不变；各专业内容的 `shared_contract_ref` 仍为 Shared D0069。
 
@@ -203,7 +205,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0074.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0075.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -217,7 +219,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **RES-LIFECYCLE-001 — ACCEPTED D0040** 学术传统合格年龄为城市历史，无原Owner分账；原起算／速度门槛保持。支持Owner且仍有科研身份时ACTIVE下降不暂停年龄；身份退出暂停保留；未支持Owner冻结且不补失城年龄。任何enabled Owner重新满足科研ACTIVE IV按同一保留账本利用；不推导其它科研长期记录。
 
-**RES-006（D0072）** 科研网络＝科研指导＋学术协作，完整合同见Research Content `contracts.network_effect`。科研指导：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑在Tier≤L时获得+Tier基础科技（L＝该城可用有效来源最高ACTIVE），逐座独立、不要求Tier唯一、多来源不叠加同一建筑。学术协作：每个ACTIVE IV来源按其现有网络接收城（不含本城、按城去重）的共同学院D之和，获得K×ΣD大科学家基础点数，K＝0.5，先求和后乘K；多来源各自完整计算、不分摊，接收城不扣点数；原生小数点数实施时调查，不另建小数账本。保持方向拓扑，接收不使城市成为来源或转发点，只读当前事实，不随机触发或增加尤里卡。两项名称为工作名。
+**RES-006（D0072）** 科研网络＝科研指导＋学术协作，完整合同见Research Content `contracts.network_effect`。科研指导：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑在Tier≤L时获得+Tier基础科技（L＝该城可用有效来源最高ACTIVE），逐座独立、不要求Tier唯一、多来源不叠加同一建筑。学术协作：每个ACTIVE IV来源按其现有网络接收城（不含本城、按城去重）的共同学院D之和，获得K×ΣD大科学家基础点数，K＝0.5，先求和后乘K；多来源各自完整计算、不分摊，接收城不扣点数；原生小数点数实施时调查，不另建小数账本。保持方向拓扑，接收不使城市成为来源或转发点，只读当前事实，不随机触发或增加尤里卡。两项中文名称由D0075确认，英文名仍为工作参考。
 
 **RES-005（D0072已取代）** v0.1 隔离科研网络鼓舞。科研城市仍参加公共商路拓扑，本城能力照常工作；当前网络不发放额外市政鼓舞。NET-RC 的旧公式留作重设计参考（B234）。D0028仅将RES_L4_INFRA输入替换为Shared区域完善度及其10上限；主持仍逐普通建筑生效，遵守共享被掠夺资格，不反向增加完善度。D0026 content作为历史冻结保留。
 
