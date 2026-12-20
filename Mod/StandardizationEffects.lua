@@ -412,6 +412,16 @@ function SPCStandardizationEffects.Start(P,shared)
    and type(q.progress)=='number' and q.progress>=0 and q.progress<math.huge,'STD_PROGRESS_INVALID')
   return q
  end
+ -- D0075 network row: the last committed record for this exact city; no plan, audit or carrier read.
+ function d.Summary(pid,c)
+  local k=key(pid,c:GetID());local r=d.records[k];local out={error=d.errors[k] or d.error}
+  if r and sameReceiver(c,r)then
+   out.targets=0;for _ in pairs(r.applied or {})do out.targets=out.targets+1 end
+   out.unconfirmed=r.writeUnconfirmed~=nil;out.sources={}
+   for id in pairs(r.sources or {})do if id~=c:GetID()then out.sources[#out.sources+1]=id end end;table.sort(out.sources)
+  end
+  return out
+ end
  function d.Describe(pid,c,page)
   local r=d.records[key(pid,c:GetID())];local reason=d.errors[key(pid,c:GetID())] or d.error
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]

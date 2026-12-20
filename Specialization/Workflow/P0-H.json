@@ -11,14 +11,14 @@
     "shared": "D0074",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1230",
-    "runtime": "B577.604 / modinfo604",
+    "status": "S1231",
+    "runtime": "B578.605 / modinfo605",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B577: remove repeated success-path work with unchanged results: empty retry snapshot, per-phase capacity ledger read, local capacity notices (B566 audit S8/S9/S10).",
+  "goal": "B578: D0075 network section under the city institutions, read-only from the accepted network view and each consumer's last written result.",
   "implementation_authorized": true,
   "context": [
     {
@@ -50,10 +50,10 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, deployment of B569 to B577, eliding the per-turn capacity clock write, an enduring capacity cache, and the deferred S8 Store pair, S10 Academic Exchange batching, payload pruning and partner copies, S11 and S12."
+    "Main promotion, game launch, deployment of B578, the management capacity window, new icons, English names, and the deferred B566 S8 to S12 simplifications."
   ],
   "validation": [
-    "test_success_path_work_b577: zero armed retries skip the retained walk; armed retries still deliver; one capacity read per phase, fresh after write, generation or new phase; only the changed city is audited; a released reservation still reopens another city. 3 of 5 fail on the old code. CurrentGameplay 121/121; full suite compared to B576."
+    "test_network_section_b578 (18): bridge role without derivation, output thresholds, no row without effect, pending keeps last result, one failed summary isolated, copies, UI rows and tooltips, reply copy and limits, capital self access. CurrentGameplay 139/139 LOCAL_SIMULATION_PASS; full suite matches B577."
   ],
   "full_audit_triggers": [
     "Stop only the affected operation for a genuine gameplay/architecture/authority/support or preservation-policy choice, irreplaceable evidence without reliable preservation, or unresolved ownership/safety. A stale historical instruction does not reopen completed work or authorize a new audit."

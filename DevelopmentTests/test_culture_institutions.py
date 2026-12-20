@@ -37,16 +37,18 @@ def display(language="zh_Hans_CN"):
        return c
       end
       sizes=0;parents=0;nativeRenders=0;resets=0
-      Controls={InstitutionContainer=control(),InstitutionRows=control(),InstitutionHeader=control(),PanelBreakdown=control()}
+      Controls={InstitutionContainer=control(),InstitutionRows=control(),InstitutionHeader=control(),PanelBreakdown=control(),
+       NetworkHeaderGrid=control(),NetworkHeader=control(),NetworkRows=control()}
       parent=control();parent.GetChildren=function()return {Controls.InstitutionContainer}end
       parent.SortChildren=function()error('already first; no re-sort')end
       ContextPtr={SetHide=function()end,LookUpControl=function()return parent end,
        SetInitHandler=function(self,f)init=f end,SetShutdown=function(self,f)shutdown=f end}
       InstanceManager={new=function()local m={items={}}
        function m:GetInstance()local row={Top=control(),Icon=control(),Stage=control(),Name=control(),State=control()};self.items[#self.items+1]=row;return row end
-       function m:ResetInstances()resets=resets+1;self.items={}end
+       function m:ResetInstances()if self==rows then resets=resets+1 end;self.items={}end -- one count per rebuild
        function m:DestroyInstances()self.items={}end
-       rows=m;return m
+       -- The first manager is the institution list; the second the D0075 network section.
+       if rows then networkRows=m else rows=m end;return m
       end}
       local buildings={{BuildingType='BUILDING_SPC_OWN',InternalOnly=true},{BuildingType='BUILDING_OTHER_MOD',InternalOnly=true}}
       GameInfo={Buildings=function()return ipairs(buildings)end}

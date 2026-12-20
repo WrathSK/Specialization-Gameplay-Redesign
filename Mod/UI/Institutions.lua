@@ -4,6 +4,7 @@ include('InstitutionPresentation')
 local M=SPCInstitutionPresentation
 local parent,last
 local rows=InstanceManager:new('InstitutionRowInstance','Top',Controls.InstitutionRows)
+local networks=InstanceManager:new('InstitutionRowInstance','Top',Controls.NetworkRows) -- D0075 network section
 local function top()
  local children=parent:GetChildren()
  local own=tostring(Controls.InstitutionContainer)
@@ -15,7 +16,7 @@ local function top()
  parent:SortChildren(function(a,b)return ranks[tostring(a)]<ranks[tostring(b)] end)
 end
 local function size()
- Controls.InstitutionRows:CalculateSize();Controls.InstitutionContainer:CalculateSize()
+ Controls.InstitutionRows:CalculateSize();Controls.NetworkRows:CalculateSize();Controls.InstitutionContainer:CalculateSize()
  if parent then
   parent:CalculateSize();parent:ReprocessAnchoring()
   local stack=ContextPtr:LookUpControl('/InGame/CityPanelOverview/PanelStack')
@@ -29,7 +30,7 @@ local function render(data,v)
   Controls.InstitutionContainer:ChangeParent(parent)
  end
  top()
- if not v then Controls.InstitutionContainer:SetHide(true);rows:ResetInstances();last=nil;size();return end
+ if not v then Controls.InstitutionContainer:SetHide(true);rows:ResetInstances();networks:ResetInstances();last=nil;size();return end
  local signature=tostring(v.owner)..':'..v.cityID..':'..M.Signature(v)
  if signature==last then return end;last=signature
  Controls.InstitutionContainer:SetHide(false)
@@ -56,7 +57,19 @@ local function render(data,v)
   row.State:SetAlpha(state=='ENABLED' and .65 or state=='PREVIEW' and .7 or 1)
   row.Top:SetToolTipString(M.Tooltip(index,v))
  end
+ networks:ResetInstances()
+ local list=M.NetworkRows(v)
+ Controls.NetworkHeaderGrid:SetHide(#list==0)
+ Controls.NetworkHeader:SetText(Locale.Lookup('LOC_SPC_NETWORK_HEADER'))
+ for _,entry in ipairs(list)do
+  local row=networks:GetInstance()
+  row.Icon:SetIcon(M.NetworkIcon(entry),32);row.Icon:SetSizeVal(32,32)
+  row.Name:SetText(M.NetworkName(entry));row.State:SetText(M.NetworkState(entry))
+  row.Name:SetColorByName('White');row.State:SetColorByName('White')
+  row.Name:SetAlpha(.9);row.Icon:SetAlpha(1);row.State:SetAlpha(entry.pending and 1 or .8)
+  row.Top:SetToolTipString(M.NetworkTooltip(entry,v))
+ end
  size()
 end
 ContextPtr:SetInitHandler(function() ContextPtr:SetHide(false);Controls.InstitutionContainer:SetHide(true);LuaEvents.SPC_InstitutionOverview.Add(render) end)
-ContextPtr:SetShutdown(function() LuaEvents.SPC_InstitutionOverview.Remove(render);last=nil;rows:DestroyInstances();if parent then parent:DestroyChild(Controls.InstitutionContainer);parent=nil end end)
+ContextPtr:SetShutdown(function() LuaEvents.SPC_InstitutionOverview.Remove(render);last=nil;rows:DestroyInstances();networks:DestroyInstances();if parent then parent:DestroyChild(Controls.InstitutionContainer);parent=nil end end)

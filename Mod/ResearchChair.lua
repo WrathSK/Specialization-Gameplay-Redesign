@@ -17,6 +17,7 @@ function M.Start(P,shared)
  local data={ready=false,busy=false,errors={},changes=0};shared.ResearchChair=data
  local ownedRegistry
  local applied={} -- applied[pid][receiver]={[source]=true}; rebuilt by full audits after load
+ local last={} -- last[pid][receiver]: the last written plan, read by the D0075 network row
  local health=SPCRuntimeWork.NativeHealth(P,shared,data,function(index)return ownedRegistry~=nil and ownedRegistry.Owns(index) end,function(scope)data.MarkAudit(scope)end)
  local definitions,targets
  local function validate()
@@ -103,6 +104,9 @@ function M.Start(P,shared)
    {observedRemoval=true,removeError='CHAIR_REMOVE_FAILED',createError='CHAIR_CREATE_FAILED'},function()data.changes=data.changes+1 end)
   local set={};for _,v in ipairs(p.sources)do set[v.city]=true end
   applied[pid]=applied[pid] or {};applied[pid][c:GetID()]=set
+  local total,sources=0,{};for _,n in pairs(p.amounts)do total=total+n end
+  for i,v in ipairs(p.sources)do sources[i]={city=v.city,active=v.active}end
+  last[pid]=last[pid] or {};last[pid][c:GetID()]={level=p.level,count=p.count,total=total,sources=sources}
  end
  -- A source city's role/ACTIVE change also moves L for the cities receiving it:
  -- previously applied receivers plus current network receivers, never the whole player.
@@ -130,6 +134,12 @@ function M.Start(P,shared)
   return ok and accepted
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchChair',audit,{receipts=true})
+ -- D0075 network row: the last written plan plus this city's pending reason; no audit or carrier read.
+ function data.Summary(pid,cid)
+  local r=last[pid] and last[pid][cid];local out={error=data.definitionError or data.errors[pid] and data.errors[pid][cid]}
+  if r then out.level,out.count,out.total=r.level,r.count,r.total;out.sources={};for i,v in ipairs(r.sources)do out.sources[i]={city=v.city,active=v.active}end end
+  return out
+ end
  function data.Describe(pid,c,detail)
   local ok,text=pcall(function()
    assert(data.ready,'CHAIR_NOT_READY');validate();batch=nil;local p=inspect(pid,c,true);batch=nil;local rows,amounts=installed(c)

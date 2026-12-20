@@ -119,6 +119,24 @@ function SPCPlayerActionReplies.New(epoch,version,scope)
    end
    out.institutionSummary=v
   end
+  local net=s.network
+  if net~=nil then
+   local v=copy(net,{'pending'},{error=512});v.rows={}
+   for i,r in ipairs(net.rows or {})do
+    if i>4 then over=true;break end
+    local row=copy(r,{'source','receiver','pending','level','received','count','total','points','exchangeReceivers','exchangeSum','n','targets'},{kind=16,error=512})
+    for _,k in ipairs({'sources','kinds'})do
+     if r[k]~=nil then row[k]={}
+      for j,x in ipairs(r[k])do
+       if j>64 then over=true;break end
+       row[k][j]=type(x)=='table'and copy(x,{'city','active'})or x
+      end
+     end
+    end
+    v.rows[i]=row
+   end
+   out.network=v
+  end
   if over or budget>32768 then return false,'PRESENTATION_TEXT_BUDGET'end
   return put(pid,p,{presentation=out})
  end

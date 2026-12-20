@@ -19,6 +19,7 @@ end
 function M.Start(P,shared)
  local data={ready=false,busy=false,errors={},changes=0};shared.ResearchExchange=data
  local definitions;local ownedRegistry
+ local last={} -- last[pid][source]: the last written points, read by the D0075 network row
  local health=SPCRuntimeWork.NativeHealth(P,shared,data,function(id)return ownedRegistry~=nil and ownedRegistry.Owns(id) end,function(scope)data.MarkAudit(scope)end)
  local function validate()
   if definitions then return end
@@ -111,6 +112,7 @@ function M.Start(P,shared)
   for _,r in ipairs(rows)do r.want=math.floor(p.points/2^r.bit)%2==1 end
   SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
    {observedRemoval=true,removeError='EXCHANGE_REMOVE_FAILED',createError='EXCHANGE_CREATE_FAILED'},function()data.changes=data.changes+1 end)
+  last[pid]=last[pid] or {};last[pid][c:GetID()]={points=p.points,sum=p.sum,receivers=#p.receivers,ready=p.status=='READY'}
  end
  local function audit(scope,taking)
   -- A receiver's D or route changes its source's sum: always audit the whole player.
@@ -124,6 +126,11 @@ function M.Start(P,shared)
   return ok and accepted
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchExchange',audit,{receipts=true})
+ function data.Summary(pid,cid)
+  local r=last[pid] and last[pid][cid];local out={error=data.definitionError or data.errors[pid] and data.errors[pid][cid]}
+  if r then out.points,out.sum,out.receivers,out.ready=r.points,r.sum,r.receivers,r.ready end
+  return out
+ end
  function data.Describe(pid,c)
   local ok,text=pcall(function()
    assert(data.ready,'EXCHANGE_NOT_READY');validate();batch=nil;local p=inspect(pid,c);batch=nil;local _,points=installed(c)

@@ -875,6 +875,28 @@ function SPCNetworkBridge.Start(P,shared)
   out.validity='VERIFIED';out.reason='NETWORK_AVAILABLE';out.cityID=selected:GetID();out.reference=reference
   out.partners=ids;out.references=references;out.provenance=copy(b.input.provenance);out.continuityOnly=b.continuityOnly==true;return out
  end
+ -- D0075 network row: this city's role in the accepted view only. No Refresh, derivation or whole-table copy.
+ function d.CitySummary(pid,selected)
+  assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
+  local v=currentView(pid,true);local b=d.players[pid];local id=selected:GetID()
+  assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(selected),'NETWORK_SELECTED_REFERENCE_CHANGED')
+  local own=b.input.cities[id];local out={kind=v.sources[id],receives={},self={},levels={},continuityOnly=b.continuityOnly==true,
+   available=b.effectAvailability=='AVAILABLE'}
+  if out.kind then for _,set in pairs(v.centers)do if set[id]then out.reaches=true;break end end end
+  for kind,rows in pairs(v.recipients)do
+   -- Capital self access (Network.md) is reception too, kept apart from other sources.
+   if rows[id] and rows[id][id] then out.self[kind]=true end
+   local list={};for src in pairs(rows[id] or {})do if src~=id then list[#list+1]=src
+    local f=b.input.cities[src];if kind=='RESEARCH'and f then out.levels[src]=f.provenance~='UNKNOWN'and f.active or nil end end end
+   if #list>0 then table.sort(list);out.receives[kind]=list end
+  end
+  if own and own.specialization=='COMMERCE'and v.centers[id]then
+   local kinds={};for kind in pairs(v.connected[id] or {})do kinds[#kinds+1]=kind end;table.sort(kinds);out.hub=kinds
+  end
+  local pending=v.rolesPending or {};out.pending=v.researchPending and v.researchPending[id]==true or nil
+  for _,set in pairs(pending)do if set[id]then out.pending=true end end
+  return out
+ end
  function d.CurrentEffectPartners(pid,selected)return domesticPartners(pid,selected,true)end
  function d.CurrentDomesticPartners(pid,selected)return domesticPartners(pid,selected)end
  local function confirmedRecipients(pid,selected,kind,referenceError)

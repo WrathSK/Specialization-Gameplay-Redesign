@@ -6,6 +6,10 @@
 <Label ID="InstitutionHeader" Anchor="C,C" Style="CityPanelSubPanelTitle" Align="Center" WrapWidth="parent" String="" />
 </Grid>
 <Stack ID="InstitutionRows" Size="parent,auto" StackGrowth="Bottom" StackPadding="3" />
+<Grid ID="NetworkHeaderGrid" Anchor="L,T" Size="parent,24" Style="DivHeader" Hidden="1">
+<Label ID="NetworkHeader" Anchor="C,C" Style="CityPanelSubPanelTitle" Align="Center" WrapWidth="parent" String="" />
+</Grid>
+<Stack ID="NetworkRows" Size="parent,auto" StackGrowth="Bottom" StackPadding="3" />
 </Stack>
 <Instance Name="InstitutionRowInstance">
 <Grid ID="Top" Size="parent,32" Style="CityPanelSubPanelContainer">

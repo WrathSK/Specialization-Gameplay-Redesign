@@ -34,6 +34,12 @@ function M.Signature(v)
   local t=s[k];parts[#parts+1]=tostring(type(t))
   for _,field in ipairs({'age','state','cursor','percent','nextAge'})do parts[#parts+1]=tostring(type(t)=='table' and t[field] or nil)end
  end
+ for _,r in ipairs(M.NetworkRows(v))do
+  local ids={};for _,x in ipairs(r.sources or {})do ids[#ids+1]=tostring(type(x)=='table'and x.city or x)end
+  parts[#parts+1]=table.concat({tostring(r.kind),tostring(r.source),tostring(r.receiver),tostring(r.pending),tostring(r.level),tostring(r.received),
+   tostring(r.count),tostring(r.total),tostring(r.points),tostring(r.exchangeReceivers),tostring(r.exchangeSum),tostring(r.n),tostring(r.targets),tostring(r.error),
+   table.concat(ids,','),table.concat(r.kinds or {},',')},'/')
+ end
  return table.concat(parts,':')
 end
 function M.Label(entry,key)
@@ -139,4 +145,49 @@ function M.Tooltip(index,v)
  return M.Label(entry,'name')..'[NEWLINE]'..loc('CATEGORY',kind,level)
   ..'[NEWLINE][NEWLINE]'..help(entry,v)
   ..'[NEWLINE][NEWLINE]'..loc('REQUIREMENT',kind,level)..'[NEWLINE]'..loc('STATE',state)
+end
+-- D0075 network section: rows come ready-made from Gameplay; this only formats them.
+local roman={'I','II','III','IV'}
+local function net(key,...)return Locale.Lookup('LOC_SPC_NETWORK_'..key,...)end
+function M.NetworkRows(v)return v and v.network and v.network.rows or {}end
+function M.NetworkName(row)return net(row.kind)end
+function M.NetworkIcon(row)
+ return ({RESEARCH='ICON_DISTRICT_CAMPUS',INDUSTRY='ICON_DISTRICT_INDUSTRIAL_ZONE',CULTURE='ICON_DISTRICT_THEATER',HUB='ICON_DISTRICT_COMMERCIAL_HUB'})[row.kind]
+end
+function M.NetworkState(row)
+ if row.pending then return net('STATE_PENDING')end
+ if row.kind=='HUB' then return net('STATE_HUB',#(row.kinds or {}))end
+ if row.source and row.receiver then return net('STATE_BOTH')end
+ if row.source then return row.level and net('STATE_SOURCE_LEVEL',roman[row.level] or tostring(row.level)) or net('STATE_SOURCE')end
+ if row.kind=='RESEARCH' and row.received then return net('STATE_RECEIVER_LEVEL',roman[row.received] or tostring(row.received))end
+ return net('STATE_RECEIVER')
+end
+local function names(owner,ids)
+ local out={};local player=Players and Players[owner];local cities=player and player:GetCities()
+ for _,x in ipairs(ids or {})do
+  local id=type(x)=='table' and x.city or x;local c=cities and cities:FindID(id)
+  out[#out+1]=c and Locale.Lookup(c:GetName()) or ('#'..tostring(id))
+ end
+ return #out>0 and table.concat(out,'、') or net('NONE')
+end
+function M.NetworkTooltip(row,v)
+ local lines={M.NetworkName(row)}
+ local level=function(n)return roman[n] or tostring(n or 0)end
+ if row.kind=='HUB' then
+  local kinds={};for _,k in ipairs(row.kinds or {})do kinds[#kinds+1]=net(k)end
+  lines[#lines+1]=net('HUB_HELP',table.concat(kinds,'、'))
+ elseif row.kind=='RESEARCH' then
+  if row.source then lines[#lines+1]=net('RESEARCH_SOURCE',level(row.level))
+   if row.points then lines[#lines+1]=net('EXCHANGE',row.exchangeReceivers or 0,row.exchangeSum or 0,row.points)end end
+  if row.receiver then lines[#lines+1]=net('RESEARCH_RECEIVER',names(v.owner,row.sources),level(row.received),row.count or 0,row.total or 0)end
+ elseif row.kind=='CULTURE' then
+  if row.source then lines[#lines+1]=net('CULTURE_SOURCE')end
+  if row.receiver then lines[#lines+1]=net('CULTURE_RECEIVER',names(v.owner,row.sources),row.n or 0)end
+ else
+  if row.source then lines[#lines+1]=net('INDUSTRY_SOURCE',level(type(v.active)=='number' and v.active or nil))end
+  if row.receiver then lines[#lines+1]=net('INDUSTRY_RECEIVER',names(v.owner,row.sources),row.targets or 0)end
+ end
+ if row.pending then lines[#lines+1]=net('PENDING_HELP')end
+ if row.error then lines[#lines+1]=net('ERROR_HELP')end
+ return table.concat(lines,'[NEWLINE][NEWLINE]')
 end

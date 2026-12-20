@@ -519,6 +519,15 @@ function M.Start(P,shared)
   end
   p.diagnosticSignature=signature
  end
+ -- D0075 network row: the last committed record for this exact city; no plan, audit or carrier read.
+ function d.Summary(pid,c)
+  local k=key(pid,c:GetID());local r=d.records[k];local out={error=d.errors[k] or d.error or d.playerError and d.playerError[pid]}
+  if r and r.reference==ref(c)then
+   out.n=r.n;out.retained=r.retained==true;out.unconfirmed=r.writeUnconfirmed~=nil;out.sources={}
+   for id in pairs(r.sources or {})do if id~=c:GetID()then out.sources[#out.sources+1]=id end end;table.sort(out.sources)
+  end
+  return out
+ end
  function d.Describe(pid,c)
   local k=key(pid,c:GetID());local p=d.records[k];local error=d.errors[k] or d.error or d.playerError and d.playerError[pid]
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]
