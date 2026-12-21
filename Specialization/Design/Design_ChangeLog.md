@@ -6,6 +6,17 @@ Latest Draft Design Revision: NONE
 Latest Accepted Design Revision: D0076
 Document State: ACCEPTED
 
+## Accepted D0077 — 2026-12-21
+
+负责人决定D0076未决项：本城已作为来源或中心／首都持有某类网络、开关带回内容不增加任何东西而免代价时，该类在任何用途上都不算经开关接收；它不计作科研四级来源“学术协作”的接收城。其它规则不变。
+
+本修订不授权实施、部署或实机测试；下一步仍为宜居度修改器原生探针（B579）。[网络正文](Network.md#接收代价宜居度d0076)
+
+Accepted Spec SHA256: `1f459a8d21f2df98bdf46856c8e4d075ad0481bd80af37c2926fc6b6004f4f16`
+- [Shared D0077](Content/Shared_D0077.json) SHA256 `0b157e1bb3d4b9363fdeb17b18a282865bd138820da4a123ccf36f016e308153`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/39c95e318e625d1da89d5fa72774628a9a1b97e4/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+
 ## Accepted D0076 — 2026-12-20
 
 负责人决定共同网络改为“贡献＋接收开关”，取代贸易中心→目的城分发接收：

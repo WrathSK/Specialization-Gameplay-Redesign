@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0076
+Design Revision: D0077
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-20
-Acceptance Evidence: 负责人批准D0076：每条到贸易中心的国内商路都贡献；贸易中心→目的城的分发接收被城市级接收开关取代，打开后经本城发出的商路接收中心整包网络；每类经开关接收的网络宜居度−1，本城已持有且不增加任何东西的同类不计；入口为城市项目列表中的即时切换。
-Previous Accepted Revision: [D0075原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/67b1e04dae6757b5724f309c5a1cddc8550f9210/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0076
+Acceptance Date: 2026-12-21
+Acceptance Evidence: 负责人决定D0076未决项：本城已持有、开关带回内容不增加任何东西而免代价的同类，在任何用途上都不算经开关接收，不计入科研学术协作接收城。
+Previous Accepted Revision: [D0076原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/39c95e318e625d1da89d5fa72774628a9a1b97e4/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0077
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0077）** 决定D0076未决项：NET-007中本城已持有且开关不增加任何东西而免代价的同类，在任何用途上都不算经开关接收，不计入科研学术协作接收城（[Shared D0077](Content/Shared_D0077.json)）。其它规则不变。
 
 **SCOPE-001（D0076）** 共同网络改为贡献与接收开关：NET-002改为每条到中心的商路贡献、中心免费接收；NET-003改为城市级接收开关，取代中心→目的城分发接收；新增NET-007接收宜居度代价；NET-001、004、005、006相应措辞（[Network](Network.md#接收开关经由本城发出的商路接收d0076)，[Shared D0076](Content/Shared_D0076.json)，[Culture D0076](Content/Culture_D0076.json)）。各专业网络强度公式与合并规则不变。
 
@@ -337,7 +339,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的贡献与接收都沿本城发出的路线方向（城市→中心），接收由本城开关决定（D0076）；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
 
-**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。未决：免代价同类是否计入科研学术协作接收城（DESIGN_DECISION_REQUIRED，B580实施前确定）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
+**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。免代价同类在任何用途上都不算经开关接收，不计入科研学术协作接收城（D0077）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
 
 ### Research旧网络 / Culture旧网络历史 — NET-RC
 
