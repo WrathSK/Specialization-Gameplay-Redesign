@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0075
+Design Revision: D0076
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
 Acceptance Date: 2026-12-20
-Acceptance Evidence: 负责人批准D0075：确认科研四级合并能力名“科研基础设施”与科研网络两项效果中文名“科研指导”“学术协作”；城市详情机构列表在一至四级机构下方增设网络小节（工作名“xx网络”，商业城显示“贸易中心”）。玩法不变。
-Previous Accepted Revision: [D0074原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/cbf8183be2b37d43d67c47d4defac384c5e39876/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0075
+Acceptance Evidence: 负责人批准D0076：每条到贸易中心的国内商路都贡献；贸易中心→目的城的分发接收被城市级接收开关取代，打开后经本城发出的商路接收中心整包网络；每类经开关接收的网络宜居度−1，本城已持有且不增加任何东西的同类不计；入口为城市项目列表中的即时切换。
+Previous Accepted Revision: [D0075原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/67b1e04dae6757b5724f309c5a1cddc8550f9210/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0076
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0076）** 共同网络改为贡献与接收开关：NET-002改为每条到中心的商路贡献、中心免费接收；NET-003改为城市级接收开关，取代中心→目的城分发接收；新增NET-007接收宜居度代价；NET-001、004、005、006相应措辞（[Network](Network.md#接收开关经由本城发出的商路接收d0076)，[Shared D0076](Content/Shared_D0076.json)，[Culture D0076](Content/Culture_D0076.json)）。各专业网络强度公式与合并规则不变。
 
 **SCOPE-001（D0075）** 确认科研四级合并能力名“科研基础设施”与科研网络两项中文名“科研指导”“学术协作”（[Research D0075](Content/Research_D0075.json)），城市详情机构列表下方增设网络小节（[Shared](Shared.md#机构与能力如何呈现)）。玩法不变。
 
@@ -144,7 +146,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 当新Owner为Specialization-enabled Player时，按新主人的本城生效容量、潜力及共同资格计算ACTIVE。例如潜力四级的城市在本城生效容量为零时，当前为零级。旧主人的ACTIVE不作为可继承的城市历史。
 
-旧Owner的Trade Center连接、source资格、recipient资格和distribution routes不作为永久成果继承。征服后ACTIVE、Network connection、recipient status、从其它来源接收的当前Industry Template Set、Network Strength、当前折扣和跨城输出均依新Owner真实状态重算。永久掌握模板不等于永久接收全国模板并集。若新Owner未启用，则按ELIG-005休眠，仅保留永久成果，不运行ACTIVE（包括Lv1）、网络或专业效果；重新由enabled Owner取得时再按上述规则重算。
+旧Owner的Trade Center连接、source资格、recipient资格和接收开关（D0076）不作为永久成果继承。征服后ACTIVE、Network connection、recipient status、从其它来源接收的当前Industry Template Set、Network Strength、当前折扣和跨城输出均依新Owner真实状态重算。永久掌握模板不等于永久接收全国模板并集。若新Owner未启用，则按ELIG-005休眠，仅保留永久成果，不运行ACTIVE（包括Lv1）、网络或专业效果；重新由enabled Owner取得时再按上述规则重算。
 
 本规则仅决定游戏继承语义；跨owner/cityID变化识别同一城市的永久UID问题标记`IMPLEMENTATION_FEASIBILITY_TO_BE_REVIEWED_BY_DEVELOPMENT`，不在Design调查或设计实现，也不能因识别困难改变继承决定。旧档首次加载Mod时已有城市的身份/Potential初始化仍保留为Implementation/Future Compatibility事项，不从现有区域猜测，不再将其与已确定的参与资格或征服语义混为核心玩法未决。完成通知先后沿用已接受的PROG-005。
 
@@ -317,23 +319,25 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 重组团队首版500Production、仅生产训练，明确不可捕获／转Owner，敌方原可捕获／消灭的交互保护撤回且无主动删除；沿用P→P−1及至少5完整混乱回合（v0.1只支持标准速度）、非Food产出/净余粮各−75%。配置前目标被征服立即销毁本次事务/未完成账本/旧当前身份并解散团队；原玩家后续夺回按PROG-011例外重新snapshot/Claim，不恢复半成品。
 
-五域及主要公式/初值已定，不再沿用D0032对应TBD；初值仍可Balance调整。D0050已关闭资本领域/S候选与等级/空池、同域并发作用域、保护组合与跨Owner、X聚合与发展参考态等剩余项；v0.1只支持标准速度。永久毁城按 PROG-013 处理。D0055仅增加来源身份过滤及港口总粮食映射；D0054逐领域Floor保留，无其它新增floor或上限。旧5F5P、网络类型专家加成、20%汇聚、单双向50/100等持续退出；共同中心接收分发不变。
+五域及主要公式/初值已定，不再沿用D0032对应TBD；初值仍可Balance调整。D0050已关闭资本领域/S候选与等级/空池、同域并发作用域、保护组合与跨Owner、X聚合与发展参考态等剩余项；v0.1只支持标准速度。永久毁城按 PROG-013 处理。D0055仅增加来源身份过滤及港口总粮食映射；D0054逐领域Floor保留，无其它新增floor或上限。旧5F5P、网络类型专家加成、20%汇聚、单双向50/100等持续退出；共同中心贡献与开关接收按NET-002／003（D0076）。
 
 **COM-LIFECYCLE-002 — ACCEPTED D0042** 商业化选择域及activation order是持久配置：容量减少LIFO暂停而非删除，容量恢复按原顺序前N项自动恢复；主动关闭删除，重开最新。保有Commerce Identity时ACTIVE下降保留配置；Identity退出或易主清空；同Owner同身份读档先恢复配置、再按当前事实派生效果，信誉Owner保留规则独立。已训练重组团队不因训练来源管理容量／ACTIVE／Identity／Owner变化删除或转交；绑定后随目标REALLOCATING事务，训练来源仅provenance，其易主不能取消另一目标事务。目标易主仍执行既定销毁。
 
 ## 9. Trade Center与Network核心 — NET
 
-**NET-001 — Capital self-connection / ACCEPTED（D0009纠正）** Trade Route Capacity本身就是网络带宽；不额外创建每路线载荷分配、round-robin或手动网络选择界面。首都与商业专业城市为Trade Center。当首都拥有Specialization Identity，其自身专业天然direct self-connect到本首都Trade Center，同时使首都成为该网络合法recipient并获得效果；可沿合法outgoing distribution routes继续分发。不要求虚构Capital→Capital或额外自接收资格。天然自身专业接入仍是首都规则，不泛化为所有中心自身专业自动接入；任何中心一旦直接接入网络，均适用NET-002的自然接收规则。
+**NET-001 — Capital self-connection / ACCEPTED（D0009纠正，D0076措辞）** Trade Route Capacity本身就是网络带宽；不额外创建每路线载荷分配、round-robin或逐领域网络选择界面。首都与商业专业城市为Trade Center。当首都拥有Specialization Identity，其自身专业天然self-connect到本首都Trade Center，同时使首都成为该网络合法recipient并获得效果，不付宜居度代价；这份网络可供其它城市经NET-003开关接收。不要求虚构Capital→Capital或额外自接收资格。天然自身专业接入仍是首都规则，不泛化为所有中心或来源城市自身专业自动接入；任何中心一旦被贡献，均适用NET-002的免费接收规则。
 
-**NET-002 — Direct connection = receive + may distribute / ACCEPTED** 己方专业源S→己方Trade Center H的有效direct connection，使H接入该类型network set、自动成为该类型合法recipient并获得network effects，同时可作为分发中心。首都天然self-connection同样适用。无须H→H路线、Commerce IV或额外self-reception资格。H→己方城市D的每条有效distribution route自动携带H当前全部直接接入网络。H自身按city UID去重，只计一次。
+**NET-002 — Contribution = center receives free / ACCEPTED（D0076取代分发部分）** 己方城市S→己方Trade Center H的每条有效国内商路，只要S满足该专业当前来源资格，即把S的专业网络贡献给H；贡献不需要开关，也不受S的接收开关影响。H随之持有该类network set、自动成为合法recipient并获得network effects，不付宜居度代价。首都天然self-connection同样适用。无须H→H路线、Commerce IV或额外self-reception资格。H自身按city UID去重，只计一次。D0076起H→己方城市D的路线不再携带接收资格。
 
-**NET-003 — Distribution reception = receive only / ACCEPTED** 一条distribution route可同时使目的城进入Research/Culture/Industry等接收集合；外贸、道路或贸易站本身不等于这种己方direct接入。目的城即使也是Trade Center，也不会仅因收到distribution取得原source的direct connection、继续转发该网络或对原source进行Convergence，保持non-recursive relay。Direct接入、distribution接收及其它明确合法资格共存；失去一种而仍有其它有效资格时保留接收，但不会据接收资格反推直接来源。
+**NET-003 — Reception switch / ACCEPTED（D0076取代distribution reception）** 每座城市有一个城市级接收开关，默认关闭。打开后，本城发出的每条到己方Trade Center H的有效国内商路，把H当前可供接收的网络整包带回本城：H被直接贡献的网络，及H为首都时的首都自身接入；不含H自己经开关收到的网络（non-recursive）。同类按种类去重，效果按各专业规则合并；整包不可逐领域选择。本城自己的贡献不经开关回到本城。开关不影响贡献；切换立即生效，无冷却、费用或最短期限；城市易主时清除，重新取得从关闭开始。入口为城市项目列表中的即时切换行（工作名“接收网络”），不进入生产队列。外贸、道路或贸易站本身不构成贡献或接收。被贡献的免费接收、首都自接入与开关接收共存；失去一种而仍有其它有效资格时保留接收，但不会据接收资格反推贡献。
 
-**NET-004** 确认路线结束、取消、战争/征服/端点失效等使路线不再有效时，相关接入/接收资格撤销，不能仅因过去曾建立过路线而继续享受网络。读档后应反映当前真实集合，无需玩家打开贸易界面恢复网络；待确认期间的临时载体处理依NET-005，不把未知当确认空网。
+**NET-004** 确认路线结束、取消、战争/征服/端点失效等使路线不再有效时，相关贡献/接收资格及开关接收的宜居度代价撤销，不能仅因过去曾建立过路线而继续享受网络。读档后应反映当前真实集合，无需玩家打开贸易界面恢复网络；待确认期间的临时载体处理依NET-005，不把未知当确认空网。
 
-**NET-005 — 正常恢复、待确认保持与逐来源隔离（D0059）** 同一受支持构建的正常读档恢复等价的引擎事实、真实Mod历史与原生效果；Lua缓存／索引重建不构成业务变化。路线拓扑PENDING／UNKNOWN或必要事实／历史／拓扑尚未完整可消费时，不撤除、部分重算或改写已恢复的网络派生载体；标准化本城与网络共用物理载体整体保持。首个完整可靠可消费快照按现行公式幂等对账，旧输出不是当前网络事实或新不可逆交易资格。会话内拓扑已确认、单来源暂不可读时，仅保留引用仍有效的上次可靠贡献，其它可读来源使用新事实；逐来源区分confirmed／retained／unknown，无可靠见证不造贡献，不默认持久化派生来源。可靠负事实立即撤销相应严格资格并登记被动撤除责任；冷加载不可拆分整体且无可靠来源见证时，不猜拆减项，首个完整可消费快照执行撤除。接收城自身已确认身份／资格／Owner／reference／REALLOCATING退出仍按原有精确规则优先处理。事实恢复由相关事件、可用性／初始化完成交付触发，不增加轮询。超出正常初始化窗口仍不可恢复时，临时no-write、原输出标为未对账且显示严重错误、严格交易禁止；这不是永久旧全额支付、K-only或清空政策，真实新取舍交用户决定。资本／发展既有确认、余额、收据与已签合同存续规则不变。 完整解释见[Network](Network.md#未确认不等于失效)。
+**NET-005 — 正常恢复、待确认保持与逐来源隔离（D0059）** 同一受支持构建的正常读档恢复等价的引擎事实、真实Mod历史与原生效果；Lua缓存／索引重建不构成业务变化。路线拓扑PENDING／UNKNOWN或必要事实／历史／拓扑尚未完整可消费时，不撤除、部分重算或改写已恢复的网络派生载体；标准化本城与网络共用物理载体整体保持。首个完整可靠可消费快照按现行公式幂等对账，旧输出不是当前网络事实或新不可逆交易资格。会话内拓扑已确认、单来源暂不可读时，仅保留引用仍有效的上次可靠贡献，其它可读来源使用新事实；逐来源区分confirmed／retained／unknown，无可靠见证不造贡献，不默认持久化派生来源。可靠负事实立即撤销相应严格资格并登记被动撤除责任；冷加载不可拆分整体且无可靠来源见证时，不猜拆减项，首个完整可消费快照执行撤除。接收城自身已确认身份／资格／Owner／reference／REALLOCATING退出仍按原有精确规则优先处理。事实恢复由相关事件、可用性／初始化完成交付触发，不增加轮询。超出正常初始化窗口仍不可恢复时，临时no-write、原输出标为未对账且显示严重错误、严格交易禁止；这不是永久旧全额支付、K-only或清空政策，真实新取舍交用户决定。资本／发展既有确认、余额、收据与已签合同存续规则不变。 完整解释见[Network](Network.md#未确认不等于失效)。 开关接收的宜居度代价属于网络派生载体，待确认期间随之保持（D0076）。
 
-**NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的接入与分发保持方向规则；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
+**NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的贡献与接收都沿本城发出的路线方向（城市→中心），接收由本城开关决定（D0076）；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
+
+**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。未决：免代价同类是否计入科研学术协作接收城（DESIGN_DECISION_REQUIRED，B580实施前确定）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
 
 ### Research旧网络 / Culture旧网络历史 — NET-RC
 
@@ -612,7 +616,7 @@ D奖励已完善的就业、教育、商业、工业、文化及城市服务，�
 
 ### Spaceport — SPACE
 
-**SPACE-001** 玩家完成Launch Earth Satellite后，仅拥有Spaceport的己方城市自动双向参加国家专业网络：其自身专业自动接入Trade Center，同时自动接收Trade Center当前全部已接入网络。不占Trade Route Capacity，不要求实际distribution route。
+**SPACE-001** 玩家完成Launch Earth Satellite后，仅拥有Spaceport的己方城市自动双向参加国家专业网络：其自身专业自动接入Trade Center，同时自动接收Trade Center当前全部已接入网络。不占Trade Route Capacity，不要求实际商路；自动接收是否计NET-007代价留待未来实施时决定。
 
 **SPACE-002** 不是全帝国所有城市自动联网。它主要服务very-late-game network automation/QoL，不增加Space Project Production、Science、Production或Laser Station效率。自动接收城市进入NET-RC的同一去重N集合。
 

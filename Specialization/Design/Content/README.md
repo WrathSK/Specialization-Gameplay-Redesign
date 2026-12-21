@@ -27,19 +27,21 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0072--d0071--d0070--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+## Current accepted content — D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
 | 内容 | 当前正文 |
 |---|---|
-| 共同规则／容量／Tier／网络／恢复 | [Shared D0074](Shared_D0074.json) |
+| 共同规则／容量／Tier／网络／恢复 | [Shared D0076](Shared_D0076.json) |
 | 科研 | [Research D0075](Research_D0075.json) |
-| 文化 | [Culture D0074](Culture_D0074.json) |
+| 文化 | [Culture D0076](Culture_D0076.json) |
 | 商业 | [Commerce D0074](Commerce_D0074.json) |
 | 工业 | [Industry D0074](Industry_D0074.json) |
 
 军事、港口现行内容：[Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。
+
+D0076 在 Shared 网络层加入贡献、接收开关与宜居度代价，取代贸易中心→目的城分发接收；Culture 仅网络归属一句随之改写。[接受记录](../Design_ChangeLog.md#accepted-d0076--2026-12-20)
 
 D0075 确认科研中文名“科研基础设施”“科研指导”“学术协作”（英文仍为工作参考），并在 Shared 机构呈现中加入网络小节；玩法不变。[接受记录](../Design_ChangeLog.md#accepted-d0075--2026-12-20)
 

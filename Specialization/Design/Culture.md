@@ -177,7 +177,7 @@ ACTIVE四级可以训练人文考察团，首测生产成本**沿用当前间谍
 
 每名接收城市**自身单一专业身份对应的工作专家**额外获得K_C×C_receiver文化，首测**K_C=1**。不是全城所有领域的专家；没有专业身份就没有相应受益专家。5个完整文明即每名+5文化，11个完整文明即每名+11文化。
 
-接收城不获得见闻所有权，不能把收到的成果当自己的新来源继续递归传播；合法贸易中心分发仍保留。文化旧尤里卡效果已退出，不与这套网络叠加，也不套科研L×√N。
+接收城不获得见闻所有权，不能把收到的成果当自己的新来源继续递归传播；合法贸易中心贡献与开关接收仍保留（D0076）。文化旧尤里卡效果已退出，不与这套网络叠加，也不套科研L×√N。
 
 待确认／冷加载时的当前效果按[网络保持规则](Network.md#未确认不等于失效)处理；来源四级、接收专家等既有资格的确认退出仍及时生效。保留临时效果不创建见闻、不合并不完整考察，也不改变当前文明并集公式。
 
@@ -214,7 +214,7 @@ ACTIVE四级可以训练人文考察团，首测生产成本**沿用当前间谍
 [返回Design导航](README.md)。本页为阅读呈现，不新增独立权威或实现授权。
 
 - [文化正式内容](Content/Culture_D0074.json)：全部能力、作品池、领域、任务、城市历史及当前Owner过滤与网络并集。
-- [当前Spec](Specialization_v0.1_Design_Spec.md)：CUL及GW取代关系；[Shared](Content/Shared_D0074.json)解释D和产出份额。
+- [当前Spec](Specialization_v0.1_Design_Spec.md)：CUL及GW取代关系；[Shared](Content/Shared_D0076.json)解释D和产出份额。
 - [A–D接受与替代](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：明确取代原Owner见闻分账，不改作品／意义延展规则。
 - [原冻结审阅](../Historical/Design/Reviews/Culture_D0028_Review.md)（只引用未被取代部分）、[边界接受审阅](../Historical/Design/Reviews/Culture_D0029_Review.md)、[Hybrid D正式方向](../Historical/Design/Records/Culture_Era_Presentation_D0032.md)、[接受记录](Design_ChangeLog.md)。
 

@@ -85,7 +85,7 @@ v0.1只开放以下五个领域；商业中心自身不属于目标，军事、�
 
 本城免除对应专业身份要求，但仍须拥有该领域的本地区域。外部来源不要求最低ACTIVE、专业管理容量、Potential或对应区域当前存在；身份不等于ACTIVE。
 
-商路**任意方向**即可：商业城→另一城，或另一城→商业城。无需双向路线、历史合作关系或“深度合作”。仅通过网络间接收到分发，不能替代这里的直接商路资格。
+商路**任意方向**即可：商业城→另一城，或另一城→商业城。无需双向路线、历史合作关系或“深度合作”。仅通过网络开关接收，不能替代这里的直接商路资格。
 
 对每个已开启领域，从当前合法候选中选取该领域**价值最高的来源**，不是把所有来源相加。来源城市不损失原产出，商业城市也不是直接复制其科技／文化／生产力。
 
@@ -356,11 +356,11 @@ ACTIVE低于IV或专家变化，不清零，也不停止身份年龄增长；但
 
 D按[Shared](Shared.md#区域基础设施深度)计算，普通建筑、Tier与掠夺统一；同领域取最高单区域，不求和。商业化与资本基本面都明确用绝对D；发展投资按下一级建筑理论购买价定价（D0050），界面展示D不代表采用D收益公式。二级住房仍读Tier存在性。
 
-商业专业仍是贸易中心，共同[Network](Network.md)接入、接收、分发保持；不恢复旧汇聚收益。三个路线用途分开：
+商业专业仍是贸易中心，共同[Network](Network.md)贡献、免费接收与开关接收保持；不恢复旧汇聚收益。三个路线用途分开：
 
 | 用途 | 路线资格 | 失效含义 |
 |---|---|---|
-| 共同网络 | 来源→中心接入，中心→接收城分发 | 当前资格重算，不重放旧集合 |
+| 共同网络 | 城市→中心：贡献；本城接收开关决定是否接收（D0076） | 当前资格重算，不重放旧集合 |
 | 商业化 | 本城，或与本城任意方向有效直接国内商路连接且持有对应专业身份的本国城市 | 路线不再提供候选资格，择其它合法最高X |
 | 发展投资 | 签约时ACTIVE IV商业来源与目标之间任意方向的有效直接国内商路（D0072） | 已确认合同不变；没有合格路线不能签新 |
 
@@ -430,7 +430,7 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 - [商业D0074正式内容](Content/Commerce_D0074.json)（[D0056](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0056.json)保留）（[D0055](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0055.json)保留）（[D0050](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0050.json)与[D0045](Content/Commerce_D0045.json)保留为历史）：本轮公式、初值、明确Legacy与剩余边界；机构／能力ID和名称沿D0032。
 - [A–D生命周期接受审阅](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)及[D0039公式收口](../Historical/Design/Reviews/Commerce_D0039_Review.md)与[ChangeLog](Design_ChangeLog.md)：关闭项、代数解释和真实未决；不在Review另设公式权威。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
-- [Shared D0074](Content/Shared_D0074.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
+- [Shared D0076](Content/Shared_D0076.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
 - [D0032历史冻结](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0032.json)及[历史审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)：主体接受与旧效果退出；其中本轮已关闭的TBD不再当前。
 - [工业当前内容](Content/Industry_D0074.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
 

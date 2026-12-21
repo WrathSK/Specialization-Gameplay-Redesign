@@ -3,8 +3,25 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0075
+Latest Accepted Design Revision: D0076
 Document State: ACCEPTED
+
+## Accepted D0076 — 2026-12-20
+
+负责人决定共同网络改为“贡献＋接收开关”，取代贸易中心→目的城分发接收：
+
+- 每条到贸易中心（首都或商业城）的有效国内商路都贡献，起点城达到该专业来源资格即可；中心被贡献、首都自身接入均免费接收。
+- 城市级“接收网络”开关（工作名），默认关闭。打开后，本城发出的每条到中心的商路把该中心可供接收的网络整包带回本城；不含中心自己经开关收到的网络，本城自己的贡献不回到本城。切换即时，无冷却或费用，易主清除；入口在城市项目列表，不进生产队列。
+- 经开关接收的每一类网络宜居度−1，按种类去重，即使无实际效果也计。本城已作为来源或中心／首都持有该类、且开关带回内容不增加任何东西（科研无更高来源等级，文化无新文明，工业无新模板或更高效率）时不计，并视为未经开关接收。
+- 各专业网络强度公式与合并规则不变。未决：免代价同类是否计入科研学术协作接收城（`DESIGN_DECISION_REQUIRED`，B580前定）。
+
+本修订不授权实施、部署或实机测试；下一步为宜居度修改器原生探针（B579）。[网络正文](Network.md#接收开关经由本城发出的商路接收d0076)
+
+Accepted Spec SHA256: `25202704b2361cb6e73ee43f26301cf21a7f3a8a2ddcba73409ef6eb2a727537`
+- [Shared D0076](Content/Shared_D0076.json) SHA256 `f1134e09b1f7bb2475759620bf63ca60af85b02f8f55f0733a9a6f79317f980c`
+- [Culture D0076](Content/Culture_D0076.json) SHA256 `de2ca99f399175d76d9fe47c813bbeef076550e59640fb90297d95904c6c5928`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/67b1e04dae6757b5724f309c5a1cddc8550f9210/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0075 — 2026-12-20
 
