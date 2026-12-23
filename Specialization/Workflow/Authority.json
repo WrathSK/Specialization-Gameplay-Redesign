@@ -10,7 +10,7 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1235",
+    "status": "S1236",
     "runtime": "B579.606 / modinfo606",
     "military": "D0071",
     "harbor": "D0074",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "82cfd81bcc1d9326f04e1b835212213dd615f49a",
-  "current_batch": "B579_AMENITY_PROBE_LOCAL",
-  "next_batch": "D0076 accepted and D0077 resolved its open item (a free non-adding type is not received by switch and is not an Academic Exchange receiver); D0078 gives every qualified source city its own network effect free without a route (never its own Academic Exchange receiver); Design only. B579.606 isolated amenity probe local; next: install with B578.605, Owner short native check on a save copy, then plan B580. Until installed B577.604 stays installed.",
+  "runtime_commit": "c43243a2b94837823c446dad7bd063afded97d78",
+  "current_batch": "B579_AMENITY_PROBE_INSTALLED",
+  "next_batch": "D0076 accepted and D0077 resolved its open item (a free non-adding type is not received by switch and is not an Academic Exchange receiver); D0078 gives every qualified source city its own network effect free without a route (never its own Academic Exchange receiver); Design only. B579.606 isolated amenity probe installed with B578.605. Next: Owner short native check on a save copy, then plan B580.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B577.604 / modinfo604 temporary, 314/314 MATCH at edf09e8e3f16087df5f873c9e730516a8d402e69313b26e9b30f1020df9e886c. Receipt B577.604-2781fde-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B579.606 / modinfo606 temporary, 318/318 MATCH at 97b6088ac0c7f5dd9fc70bc380a787503261d2e1adfe615a0fefec91d4e92895. Receipt B579.606-c43243a-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1235 D0078 A0192. B579.606: three internal -1 amenity carriers and a deletable click probe; no gameplay reader. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added. B578.605 network section local. B577.604 installed (S1228).",
+  "context_review_status": "S1236 D0078 A0192. B579.606: three internal -1 amenity carriers and a deletable click probe; no gameplay reader. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added. B578.605 and B579.606 installed (S1236).",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

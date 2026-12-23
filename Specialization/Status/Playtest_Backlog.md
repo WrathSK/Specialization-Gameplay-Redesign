@@ -23,9 +23,9 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 
 **Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
 
-**Amenity probe (B579.606).** On a copy of a save, follow the four steps in [Status](Specialization_P0_Status.md#network-section-d0075): three clicks, one turn, save and reload, full withdrawal.
+**Amenity probe (B579.606, installed).** On a copy of a save, follow the four steps in [Status](Specialization_P0_Status.md#network-section-d0075): three clicks, one turn, save and reload, full withdrawal.
 
-**Network section (D0075, B578.605 local).** The Owner placed network abilities in a new section under the I–IV institutions of city details (working names “xx网络”, a “贸易中心” row for Commerce hubs). After the next install, open a Research source, a Research receiver, a Culture or Industry receiver and a Commerce hub and check that the rows and tooltips match. See [Status](Specialization_P0_Status.md#network-section-d0075).
+**Network section (D0075, B578.605, installed with B579.606).** The Owner placed network abilities in a new section under the I–IV institutions of city details (working names “xx网络”, a “贸易中心” row for Commerce hubs). Open a Research source, a Research receiver, a Culture or Industry receiver and a Commerce hub and check that the rows and tooltips match. See [Status](Specialization_P0_Status.md#network-section-d0075).
 
 **Optional, not scheduled: city-card emblem.** The city card currently shows the native district icon (Campus, Theater Square and so on). Possible alternatives are the emblem from the city banner, or the ordinary profession level badge for the city's current level. Recorded on 2026-11-25 as an option for the polish pass. Nothing has changed yet.
 
