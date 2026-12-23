@@ -6,6 +6,7 @@ include("InspirationReadout")
 include("Lv4CopyRead")
 local P=SPCP0
 local projectReadPulse
+local amenityProbe
 local pendingToken
 local readings={}
 local localReport
@@ -310,10 +311,25 @@ initialize=function()
  end
  Controls.PerformanceReadButton:RegisterCallback(Mouse.eLClick,function()projectAction(timer.Read)end)
  Controls.PerformanceReadButton:RegisterCallback(Mouse.eRClick,function()projectAction(timer.Cancel)end)
+ -- B579 amenity probe, isolated from the panel; delete with UI/NetworkAmenityProbe_UI.lua.
+ Controls.AmenityProbeCaption:SetText('宜居度探针')
+ Controls.AmenityProbeButton:SetToolTipString('左键：选中城市多扣1点宜居度，第四次点击全部撤回；右键：只读，与上次读取对比。仅供测试，请用存档副本。')
+ local loaded,why=pcall(function()
+  include("NetworkAmenityProbe_UI")
+  amenityProbe=SPCNetworkAmenityProbeUI.New(P,function(s)localReport=s;status((s:gsub("\n","[NEWLINE]")))end,function(...)return UI.RequestPlayerOperation(...)end)
+ end)
+ if not loaded then print('[SPC][B579][AMENITY_UI] '..tostring(why))end
+ local function amenityAction(name)projectAction(function()
+  if not amenityProbe then status('宜居度探针未能启动。');return end
+  local ok,err=pcall(amenityProbe[name])
+  if not ok then ContextPtr:ClearUpdate();print('[SPC][B579][AMENITY_UI] '..tostring(err));status('宜居度探针出错：'..tostring(err))end
+ end)end
+ Controls.AmenityProbeButton:RegisterCallback(Mouse.eLClick,function()amenityAction('Step')end)
+ Controls.AmenityProbeButton:RegisterCallback(Mouse.eRClick,function()amenityAction('Read')end)
  Controls.PerformanceReadButton:SetToolTipString('左键只读计时报告；右键取消计时，不清空生产。已调用完成后不重试。')
 
 end
 ContextPtr:SetInitHandler(initialize)
 Events.LoadScreenClose.Add(showRoot)
 Events.SystemUpdateUI.Add(placeEntry)
-ContextPtr:SetShutdown(function() if projectReadPulse then Events.GameCoreEventPublishComplete.Remove(projectReadPulse) end;Controls.OpenButton:SetHide(true);Events.SystemUpdateUI.Remove(placeEntry);ContextPtr:ClearUpdate();Events.LoadScreenClose.Remove(showRoot) end)
+ContextPtr:SetShutdown(function() if amenityProbe then amenityProbe.Stop() end;if projectReadPulse then Events.GameCoreEventPublishComplete.Remove(projectReadPulse) end;Controls.OpenButton:SetHide(true);Events.SystemUpdateUI.Remove(placeEntry);ContextPtr:ClearUpdate();Events.LoadScreenClose.Remove(showRoot) end)

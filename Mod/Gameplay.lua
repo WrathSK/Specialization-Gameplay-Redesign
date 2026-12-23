@@ -810,3 +810,5 @@ pcall(function()include('PlaytestBoundaryDiagnostics');SPCPlaytestBoundaryDiagno
 -- B558 optional city-ownership probe; reads shared.OwnershipFailures only, deletable.
 pcall(function()include('OwnershipDiagnostics');SPCOwnershipDiagnostics.Start(P,shared)end)
 
+-- B579 isolated amenity probe; acts only on its own panel button, deletable.
+pcall(function()include('NetworkAmenityProbe');SPCNetworkAmenityProbe.Start(P)end)

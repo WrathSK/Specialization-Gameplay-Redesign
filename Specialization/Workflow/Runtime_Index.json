@@ -531,9 +531,9 @@
       "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "3b64475bc51603ff14c03df9262360e5cf4f0a3b8a121e7c665f16603ece53f0",
+      "sha256": "5a4eba9668871dac53ec2fb44502a5370a11a1862fbc591241f787653a846350",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B568 capacity HUD refresh on city removal and capacity development trace, or build identity; S1216."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "32d15086d7c9342dd818e39601a664db3ae309833067eb319597130c3ce9ea76",
+      "sha256": "80006c619d2103add2e2f7c83a10f780c72dfca29df0d8564af74d150587285f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -618,6 +618,21 @@
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
     },
+    "Mod/Data/NetworkReceptionCost.sql": {
+      "sha256": "b21f0e386968b7263c3689bb7351b17b69d6d260e521b611b3877fc754f0bad4",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B579 amenity probe or build identity; S1235."
+    },
+    "Mod/NetworkAmenityProbe.lua": {
+      "sha256": "1890860dbfa9f5233fcef77ffcad21d80d17b4645c8d34eb42a586268e9076d5",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B579 amenity probe or build identity; S1235."
+    },
+    "Mod/UI/NetworkAmenityProbe_UI.lua": {
+      "sha256": "d4cbf7e775f7e194ec49eba06a8233a065c48386bb0402e816bb6c04ca36f9f5",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B579 amenity probe or build identity; S1235."
+    },
     "Mod/NetworkPresentation.lua": {
       "sha256": "36ce6f2d4688df3a0bebac9941be65711ea56d0c8aed0235bb8140642521e085",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
@@ -644,9 +659,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "3f674d4bf1bfecf60f5bdc68dbf70d684c60d9df4d990ae998f745cffcf902b5",
+      "sha256": "a20e98b23fb77038eb9b0be5774deec3c8ad7d8e1937ef8e94498df4adb70d60",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -783,9 +798,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "26d8d9faa8a51c25147beaced6957103be552a53e70e31aac99c0006f3b9e85c",
+      "sha256": "703a58f0ec2a72dd5628b2e15e54522d2b0ef5b13454c84e345f864036d283ce",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1272,14 +1287,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "b0e5dbc5454a6204cc730778871a70cfd8ee3122fe329718ca379b8e572a0518",
+      "sha256": "abc37c52b3c0f3134d3bb613d7f72f68fe2c6908389877b29fe6f6742ba430c3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "ee8efd086ff758903c128ce0267784543ba728288ca36c164d292f6aeddd9389",
+      "sha256": "b5c649a8f89492678c36374d6f900f333e996dd734880322da8373a8aad9e16f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B579 amenity probe or build identity; S1235."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="605">
+<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="606">
   <Properties>
     <Name>LOC_SPC_MOD_TITLE</Name>
     <Description>LOC_SPC_MOD_DESCRIPTION</Description>
@@ -72,6 +72,7 @@
     <AddUserInterfaces id="SPC_ExpeditionActivityUI"><Properties><Context>InGame</Context></Properties><File>UI/ExpeditionSpyActivity.xml</File></AddUserInterfaces>
     <AddUserInterfaces id="SPC_ExpeditionGateUI"><Properties><Context>InGame</Context></Properties><File>UI/ExpeditionSpyWindow.xml</File></AddUserInterfaces>
     <UpdateDatabase id="SPC_CultureNetwork"><Properties><LoadOrder>10001034</LoadOrder></Properties><File>Data/CultureNetwork.sql</File></UpdateDatabase>
+    <UpdateDatabase id="SPC_NetworkReceptionCost"><Properties><LoadOrder>10001034</LoadOrder></Properties><File>Data/NetworkReceptionCost.sql</File></UpdateDatabase>
     <UpdateDatabase id="SPC_CultureInsightsTourism"><Properties><LoadOrder>10001033</LoadOrder></Properties><File>Data/CultureInsightsTourism.sql</File></UpdateDatabase>
     <UpdateDatabase id="SPC_CultureInspiration"><Properties><LoadOrder>10001032</LoadOrder></Properties><File>Data/CultureInspiration.sql</File></UpdateDatabase>
     <UpdateDatabase id="SPC_CultureInspirationProbe"><Properties><LoadOrder>10001031</LoadOrder></Properties><File>Data/CultureInspirationProbe.sql</File></UpdateDatabase>
@@ -212,6 +213,8 @@
       <File>EventTimingDiagnostics.lua</File>
     <File>PlaytestBoundaryDiagnostics.lua</File>
     <File>OwnershipDiagnostics.lua</File>
+    <File>NetworkAmenityProbe.lua</File>
+    <File>UI/NetworkAmenityProbe_UI.lua</File>
     <File>CrewCompletionDiagnostics.lua</File>
       <File>RuntimeAuditCore.lua</File>
       <File>UI/RuntimeAudit.lua</File>
@@ -509,8 +512,11 @@
     <File>EventTimingDiagnostics.lua</File>
     <File>PlaytestBoundaryDiagnostics.lua</File>
     <File>OwnershipDiagnostics.lua</File>
+    <File>NetworkAmenityProbe.lua</File>
+    <File>UI/NetworkAmenityProbe_UI.lua</File>
     <File>CrewCompletionDiagnostics.lua</File>
     <File>Data/InternalCarrierPillage.sql</File>
+    <File>Data/NetworkReceptionCost.sql</File>
     <File>Restructuring.lua</File>
     <File>RestructuringModel.lua</File>
     <File>RestructuringUI.lua</File>

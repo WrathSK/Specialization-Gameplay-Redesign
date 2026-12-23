@@ -13,7 +13,7 @@ from retired_crew_sources import B535, package
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / 'Mod' / 'UI'
 ROWS = (
-    ('CommerceREADButton', 'TemplatesButton'),
+    ('CommerceREADButton', 'TemplatesButton', 'AmenityProbeButton'),  # B579 probe slot, removed with B580
     ('CultureInsightsButton', 'NetworkButton', 'CarrierStepButton'),
     ('SourceYieldButton', None, 'SpecialistsButton'),  # B566: governor diagnostic slot removed, left empty
     ('GWReadButton', 'AestheticButton', 'MeaningProbeButton'),
