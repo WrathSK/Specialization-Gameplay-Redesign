@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0077
+Design Revision: D0078
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-21
-Acceptance Evidence: 负责人决定D0076未决项：本城已持有、开关带回内容不增加任何东西而免代价的同类，在任何用途上都不算经开关接收，不计入科研学术协作接收城。
-Previous Accepted Revision: [D0076原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/39c95e318e625d1da89d5fa72774628a9a1b97e4/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0077
+Acceptance Date: 2026-12-22
+Acceptance Evidence: 负责人决定每座达到网络来源资格的专业城市自动获得自身产生的网络效果，不要求商路、不消耗宜居度；唯一例外是科研城不计作自身学术协作的接收城。
+Previous Accepted Revision: [D0077原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/be092f74d24e40f01a5ec0929a30306105360831/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0078
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0078）** 新增NET-008：每座达到网络来源资格的专业城市免费获得自身网络效果，不要求商路；科研城不计作自身学术协作的接收城。NET-001、NET-007、RES-006相应措辞（[Network](Network.md#来源城的自身效果d0078)，[Shared D0078](Content/Shared_D0078.json)，[Research D0078](Content/Research_D0078.json)，[Culture D0078](Content/Culture_D0078.json)）。公式与合并规则不变。
 
 **SCOPE-001（D0077）** 决定D0076未决项：NET-007中本城已持有且开关不增加任何东西而免代价的同类，在任何用途上都不算经开关接收，不计入科研学术协作接收城（[Shared D0077](Content/Shared_D0077.json)）。其它规则不变。
 
@@ -209,7 +211,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0075.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0078.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -223,7 +225,7 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **RES-LIFECYCLE-001 — ACCEPTED D0040** 学术传统合格年龄为城市历史，无原Owner分账；原起算／速度门槛保持。支持Owner且仍有科研身份时ACTIVE下降不暂停年龄；身份退出暂停保留；未支持Owner冻结且不补失城年龄。任何enabled Owner重新满足科研ACTIVE IV按同一保留账本利用；不推导其它科研长期记录。
 
-**RES-006（D0072）** 科研网络＝科研指导＋学术协作，完整合同见Research Content `contracts.network_effect`。科研指导：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑在Tier≤L时获得+Tier基础科技（L＝该城可用有效来源最高ACTIVE），逐座独立、不要求Tier唯一、多来源不叠加同一建筑。学术协作：每个ACTIVE IV来源按其现有网络接收城（不含本城、按城去重）的共同学院D之和，获得K×ΣD大科学家基础点数，K＝0.5，先求和后乘K；多来源各自完整计算、不分摊，接收城不扣点数；原生小数点数实施时调查，不另建小数账本。保持方向拓扑，接收不使城市成为来源或转发点，只读当前事实，不随机触发或增加尤里卡。两项中文名称由D0075确认，英文名仍为工作参考。
+**RES-006（D0072）** 科研网络＝科研指导＋学术协作，完整合同见Research Content `contracts.network_effect`。科研指导：有效科研来源ACTIVE I起，接收城每座合格学院普通建筑在Tier≤L时获得+Tier基础科技（L＝该城可用有效来源最高ACTIVE，来源城含自身，D0078），逐座独立、不要求Tier唯一、多来源不叠加同一建筑。学术协作：每个ACTIVE IV来源按其现有网络接收城（不含本城、按城去重）的共同学院D之和，获得K×ΣD大科学家基础点数，K＝0.5，先求和后乘K；多来源各自完整计算、不分摊，接收城不扣点数；原生小数点数实施时调查，不另建小数账本。保持方向拓扑，接收不使城市成为来源或转发点，只读当前事实，不随机触发或增加尤里卡。两项中文名称由D0075确认，英文名仍为工作参考。
 
 **RES-005（D0072已取代）** v0.1 隔离科研网络鼓舞。科研城市仍参加公共商路拓扑，本城能力照常工作；当前网络不发放额外市政鼓舞。NET-RC 的旧公式留作重设计参考（B234）。D0028仅将RES_L4_INFRA输入替换为Shared区域完善度及其10上限；主持仍逐普通建筑生效，遵守共享被掠夺资格，不反向增加完善度。D0026 content作为历史冻结保留。
 
@@ -327,7 +329,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 ## 9. Trade Center与Network核心 — NET
 
-**NET-001 — Capital self-connection / ACCEPTED（D0009纠正，D0076措辞）** Trade Route Capacity本身就是网络带宽；不额外创建每路线载荷分配、round-robin或逐领域网络选择界面。首都与商业专业城市为Trade Center。当首都拥有Specialization Identity，其自身专业天然self-connect到本首都Trade Center，同时使首都成为该网络合法recipient并获得效果，不付宜居度代价；这份网络可供其它城市经NET-003开关接收。不要求虚构Capital→Capital或额外自接收资格。天然自身专业接入仍是首都规则，不泛化为所有中心或来源城市自身专业自动接入；任何中心一旦被贡献，均适用NET-002的免费接收规则。
+**NET-001 — Capital self-connection / ACCEPTED（D0009纠正，D0076措辞）** Trade Route Capacity本身就是网络带宽；不额外创建每路线载荷分配、round-robin或逐领域网络选择界面。首都与商业专业城市为Trade Center。当首都拥有Specialization Identity，其自身专业天然self-connect到本首都Trade Center，同时使首都成为该网络合法recipient并获得效果，不付宜居度代价；这份网络可供其它城市经NET-003开关接收。不要求虚构Capital→Capital或额外自接收资格。无需商路即可供其它城市接收的自身接入仍是首都规则；所有来源城的自身效果见NET-008（D0078）。任何中心一旦被贡献，均适用NET-002的免费接收规则。
 
 **NET-002 — Contribution = center receives free / ACCEPTED（D0076取代分发部分）** 己方城市S→己方Trade Center H的每条有效国内商路，只要S满足该专业当前来源资格，即把S的专业网络贡献给H；贡献不需要开关，也不受S的接收开关影响。H随之持有该类network set、自动成为合法recipient并获得network effects，不付宜居度代价。首都天然self-connection同样适用。无须H→H路线、Commerce IV或额外self-reception资格。H自身按city UID去重，只计一次。D0076起H→己方城市D的路线不再携带接收资格。
 
@@ -339,7 +341,9 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的贡献与接收都沿本城发出的路线方向（城市→中心），接收由本城开关决定（D0076）；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
 
-**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。免代价同类在任何用途上都不算经开关接收，不计入科研学术协作接收城（D0077）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
+**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源（依NET-008已免费享有自身效果）或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。来源自身效果、首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。免代价同类在任何用途上都不算经开关接收，不计入科研学术协作接收城（D0077）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
+
+**NET-008 — 来源自身效果 / ACCEPTED（D0078）** 每座当前达到所属专业网络来源资格的城市，自动获得自身网络的效果；不要求商路，不付宜居度代价，与接收开关无关。唯一例外：科研来源城不计入自身学术协作的接收城。自身效果不使其它城市取得接收资格，其它城市仍依NET-001的首都接入、NET-002的贡献与NET-003的开关。失去来源资格即撤销；与其它来源按各专业规则合并，同一来源只计一次。适用于全部专业网络，含未来专业。完整解释见[Network](Network.md#来源城的自身效果d0078)。
 
 ### Research旧网络 / Culture旧网络历史 — NET-RC
 

@@ -143,7 +143,7 @@ D0072 起，科研网络表现城市之间的学术关系：早期由先进的�
 
 ### 科研指导（Research Guidance）
 
-科研来源ACTIVE I起生效。接收城中每座合格的学院普通建筑，若其Tier不超过该城可用的有效科研来源最高ACTIVE（记为L），就额外获得等于Tier的基础科技；超过L的建筑不获得。
+科研来源ACTIVE I起生效。来源城自己也免费获得，不需要商路，自身等级计入L（D0078）。接收城中每座合格的学院普通建筑，若其Tier不超过该城可用的有效科研来源最高ACTIVE（记为L），就额外获得等于Tier的基础科技；超过L的建筑不获得。
 
 | 来源ACTIVE | T1 | T2 | T3 | T4 |
 |---|---:|---:|---:|---:|
@@ -156,7 +156,7 @@ D0072 起，科研网络表现城市之间的学术关系：早期由先进的�
 
 ### 学术协作（Academic Exchange）
 
-每个科研ACTIVE IV来源城各自计算：经由本城现有专业网络关系接收其科研网络的城市（不含本城，同城只计一次），各自的学院区域基础设施深度D相加，来源城获得
+每个科研ACTIVE IV来源城各自计算：经由本城现有专业网络关系接收其科研网络的城市（不含本城，同城只计一次；本城虽获得自身的科研指导，仍不计入，D0078），各自的学院区域基础设施深度D相加，来源城获得
 
 `额外大科学家基础点数 = 0.5 × ΣD`
 
@@ -201,7 +201,7 @@ D沿用共同定义，不按环境另行归一。先把全部D相加，再乘K�
 
 [返回Design导航](README.md)。本页呈现正式规则及明确标出的临时例外，不是独立Design权威。
 
-- [科研正式内容](Content/Research_D0075.json)：全部机构、能力、九领域、传统与洞见突破合同。
+- [科研正式内容](Content/Research_D0078.json)：全部机构、能力、九领域、传统与洞见突破合同。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：RES及仍有效的NET-RC-001至005、OPEN-06；[Shared](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Shared_D0042.json)统一解释旧D用语。
 - [A–D生命周期接受](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：学术传统跨Owner随城，身份暂停和数值保持。
 - [学以致用修订](../Historical/Design/Reviews/Research_D0030_Review.md)、[传统身份暂停](../Historical/Design/Reviews/Boundary_D0031_Review.md)、[接受记录](Design_ChangeLog.md)。旧Review的无上限V或领域数量算法不覆盖当前内容。

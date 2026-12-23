@@ -47,7 +47,7 @@ ACTIVE至少二级时，工业区本体**+1住房**，区域内每座合格普�
 
 可以在ACTIVE三级之前积累。拆除、掠夺或暂时失效不使学过的标准消失；来源城自身永久知识随城，不绑定原Owner；离开工业身份后仍保留，任何enabled Owner满足当前资格可再利用。当前源资格与网络贡献不永久保留。特色替代归一到基础区域／建筑Tier或明确分组，不凭特色名制造重复标准。
 
-当前使用要求本地ACTIVE至少三级，或具有有效工业网络接收资格，并且目标合法、属于当前可用模板。只有**当前有效、ACTIVE至少三级的工业来源**向网络提供标准；降级或断开时撤回它的当前贡献，不删除其账本，也不把旧接收并集永久留下。
+当前使用要求本地ACTIVE至少三级（即来源城使用自身网络的效果，免费且不需商路，D0078），或具有有效工业网络接收资格，并且目标合法、属于当前可用模板。只有**当前有效、ACTIVE至少三级的工业来源**向网络提供标准；降级或断开时撤回它的当前贡献，不删除其账本，也不把旧接收并集永久留下。
 
 ### 多来源合并
 
@@ -207,7 +207,7 @@ L属于**A类城市历史账本**，与文明历史B的E、城市真实完成数
 [返回Design导航](README.md)。正文是阅读呈现，正式来源保持原权威。
 
 - [工业当前内容](Content/Industry_D0074.json)：全部本地效果、目录、历史、网络、队伍与容量。
-- [当前Spec](Specialization_v0.1_Design_Spec.md)：IND引用与取代边界；[Shared](Content/Shared_D0077.json)。
+- [当前Spec](Specialization_v0.1_Design_Spec.md)：IND引用与取代边界；[Shared](Content/Shared_D0078.json)。
 - [A–D生命周期接受](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：模板与工程实践随城，工程传统属实际完成文明。
 - [冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)、[容量接受记录](Design_ChangeLog.md)：D0032关闭容量2，旧D0031未决描述不覆盖它。
 - [旧施工合同](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Revisions/Specialization_Design_Spec_D0026.md)：只用当前内容明确保留的成本／速度／劳动力／拒绝与溢出规则，不恢复旧解锁和目标。

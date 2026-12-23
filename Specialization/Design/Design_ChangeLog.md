@@ -6,6 +6,24 @@ Latest Draft Design Revision: NONE
 Latest Accepted Design Revision: D0076
 Document State: ACCEPTED
 
+## Accepted D0078 — 2026-12-22
+
+负责人新增规则：
+
+- 每座达到网络来源资格的专业城市，自动获得自身产生的网络效果，不要求商路，不消耗宜居度。
+- 唯一例外：科研城享受自身的科研指导，但不将自己计入学术协作的接收城；学术协作强调跨城市的科研合作。
+
+因此NET-007的例外现在有一致依据：来源城已免费享有同级效果，开关没有带来新东西时不计代价。首都仍独有“无需商路即可供其它城市接收”的自身接入。工业沿用三级使用自身模板，结果不变。未来军事网络的旧“不发明免费自接收”措辞被取代。公式与合并规则不变。
+
+本修订不授权实施、部署或实机测试；随B580实施。[网络正文](Network.md#来源城的自身效果d0078)
+
+Accepted Spec SHA256: `26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab`
+- [Shared D0078](Content/Shared_D0078.json) SHA256 `410bc973453a030b48af0e2db01d8e1bd297b778f7881c25ec9e658736e7576e`
+- [Research D0078](Content/Research_D0078.json) SHA256 `f5f42fda6727a94769d17d742c78685a055237987eba0aa3b82ee70837c99d81`
+- [Culture D0078](Content/Culture_D0078.json) SHA256 `ae947e75d6e67b2d020c1fd42e42770a610d5c703572615e5f23afcc630c5475`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/be092f74d24e40f01a5ec0929a30306105360831/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+
 ## Accepted D0077 — 2026-12-21
 
 负责人决定D0076未决项：本城已作为来源或中心／首都持有某类网络、开关带回内容不增加任何东西而免代价时，该类在任何用途上都不算经开关接收；它不计作科研四级来源“学术协作”的接收城。其它规则不变。

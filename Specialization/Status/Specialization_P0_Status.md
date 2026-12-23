@@ -1,12 +1,12 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1233
+Status Revision: S1234
 Implementation Build: develop B578.605 / modinfo605. Installed temporary B577.604 / modinfo604. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0192
-Design Revision Reviewed: D0077
-Latest Accepted Design Revision: D0077
-Design Sync State: D0077_FREE_TYPE_NOT_RECEIVED_ACCEPTED
+Design Revision Reviewed: D0078
+Latest Accepted Design Revision: D0078
+Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
 Work State: NETWORK_SECTION_LOCAL
 
 ## CURRENT AUTHORITATIVE STATE
@@ -154,7 +154,7 @@ Git 元数据事故（已修复）：B574 前的 B573 基线回归以 `GIT_DIR`�
 
 ### Network section (D0075)
 
-滚动记录，最近修订 S1233。Owner 2026-12-20 确认科研中文名（科研基础设施、科研指导、学术协作）并决定网络能力的显示位置（[D0075](../Design/Design_ChangeLog.md#accepted-d0075--2026-12-20)，S1230）。
+滚动记录，最近修订 S1234。Owner 2026-12-20 确认科研中文名（科研基础设施、科研指导、学术协作）并决定网络能力的显示位置（[D0075](../Design/Design_ChangeLog.md#accepted-d0075--2026-12-20)，S1230）。
 
 **B578.605 城市详情网络小节**（S1231，`LOCAL_SIMULATION_PASS`，`USER_GAME_TEST_REQUIRED` 顺带查看；旧存档可用：只新增界面读取，存档形状不变）：
 - 城市详情的专业机构列表下方新增“网络”小节，按本城实际参与的网络列行：科研网络、工业网络、文化网络（工作名），商业城另有“贸易中心”一行。行内只显示来源／接收（科研带等级）／分发 N 类／待确认，悬停说明给本城数字：科研指导来源城、最高等级、合格建筑数与合计科技；四级来源的学术协作点数；文化网络完整文明数与每名专家加成；工业网络模板来源与匹配项数；贸易中心正在分发的网络。没参与任何网络的城市不显示小节。
@@ -163,7 +163,7 @@ Git 元数据事故（已修复）：B574 前的 B573 基线回归以 `GIT_DIR`�
 - 测试：新增 `test_network_section_b578` 18 项纳入 `CurrentGameplay`：网络桥角色与不推导、来源门槛、无效果不显示、待确认沿用、单模块失败隔离、科研摘要为副本、界面行与说明、回复复制与上限、首都自身接入。
 - 顺带修正：`CurrentGameplay` 要求登记方法名，B573–B577 登记的是类名，stage 一直报 `FAIL`（测试本身全部通过，此前汇报为通过有误）；现已展开为方法名，stage 为 `LOCAL_SIMULATION_PASS` 139/139。新测试借用的科研夹具会替换全局 Lua 运行时，已在调用后还原。
 
-**D0076 网络接收开关**（S1232，仅 Design）：负责人决定每条到贸易中心的商路都贡献，城市级接收开关取代中心→目的城分发接收，经开关接收的每类网络宜居度−1（本城已持有且不增加任何东西时不计）；入口为城市项目列表即时切换（参照商业化项目，不用HD徭役式政策建筑）。[接受记录](../Design/Design_ChangeLog.md#accepted-d0076--2026-12-20)。B578 的“分发”显示随 B580 改写。下一步 B579：独立可删的宜居度探针，验证 `MODIFIER_SINGLE_CITY_ADJUST_ENTERTAINMENT` −1 的挂上、撤下、叠加、读档与易主。负责人 2026-12-21 决定（[D0077](../Design/Design_ChangeLog.md#accepted-d0077--2026-12-21)，S1233）：免代价同类在任何用途上都不算经开关接收，不计入学术协作接收城；D0076 再无未决项。
+**D0076 网络接收开关**（S1232，仅 Design）：负责人决定每条到贸易中心的商路都贡献，城市级接收开关取代中心→目的城分发接收，经开关接收的每类网络宜居度−1（本城已持有且不增加任何东西时不计）；入口为城市项目列表即时切换（参照商业化项目，不用HD徭役式政策建筑）。[接受记录](../Design/Design_ChangeLog.md#accepted-d0076--2026-12-20)。B578 的“分发”显示随 B580 改写。下一步 B579：独立可删的宜居度探针，验证 `MODIFIER_SINGLE_CITY_ADJUST_ENTERTAINMENT` −1 的挂上、撤下、叠加、读档与易主。负责人 2026-12-21 决定（[D0077](../Design/Design_ChangeLog.md#accepted-d0077--2026-12-21)，S1233）：免代价同类在任何用途上都不算经开关接收，不计入学术协作接收城；D0076 再无未决项。负责人 2026-12-22 新增（[D0078](../Design/Design_ChangeLog.md#accepted-d0078--2026-12-22)，S1234）：达到来源资格的城市免费获得自身网络效果，不需商路；科研城不计作自身学术协作接收城。随 B580 实施，当前代码只有首都自身接入（工业三级使用自身模板除外）。
 
 Runtime Impact Contract：新增一个自动依赖——城市展示读取（打开或刷新城市详情时）读取网络桥本城角色与四个网络模块的只读摘要。不写入、不新增每回合工作、无新事件；四个模块只在已有写入路径上多记一份本城结果（会话内，不入存档）。展示签名加入网络字段，网络结果变化后面板重建，未变化不重建。验证：`CurrentGameplay` 139/139 `LOCAL_SIMULATION_PASS`；全量回归与 B577 逐项对比无新增失败。
 
