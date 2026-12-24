@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "PLANNED_NOT_AUTHORIZED",
   "authority_versions": {
     "design": "D0078",
     "research": "D0078",
@@ -11,15 +11,15 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1240",
+    "status": "S1241",
     "runtime": "B579.607 / modinfo607",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B579.607: compare A Modifier and B direct Entertainment=-1, Gameplay/UI reads, turn boundaries, reload and individual withdrawal. B580 remains out of scope. B578: D0075 network section under the city institutions, read-only from the accepted network view and each consumer's last written result.",
-  "implementation_authorized": true,
+  "goal": "Review B580 D0076–D0078 reception plan using A. No implementation or deployment in this review.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -28,32 +28,32 @@
       "reason": "Current source, installed package and verified scope"
     },
     {
-      "path": "Specialization/Design/Shared.md",
+      "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
-      "selector": "### 开拓者投资与专业管理容量",
-      "reason": "Player-facing allocation, withdrawal and Potential examples"
+      "selector": "### B580 接收开关计划（S1241，待审核）",
+      "reason": "Proposed batch and native gates"
     },
     {
       "path": "Specialization/Design/Content/Shared_D0078.json",
       "kind": "json",
-      "selector": "/concepts/SPECIALIZATION_MANAGEMENT_CAPACITY",
-      "reason": "Accepted shared rule and turn-by-turn examples"
+      "selector": "/concepts/NETWORK_LAYER",
+      "reason": "Contribution, self effects, reception and cost"
     }
   ],
   "dependencies": [
-    "Existing test-player UI scope, native TopPanel/LaunchBar and the four institution emblems."
+    "NetworkInput, NetworkBridge, professional consumers, ownership, project list and city presentation. Review full Design and caller closure before implementation."
   ],
   "old_writers": [
-    "ManagementCapacity is the sole capacity ledger writer; ACTIVE = min(Potential, arrived capacity). The governor gate is retired."
+    "NetworkBridge still derives outgoing hub distribution. Only the temporary probe writes the three A and three B carriers."
   ],
   "conditional_context": [
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Main promotion, game launch, the reception switch itself (B580), the management capacity window, new icons, English names, and the deferred B566 S8 to S12 simplifications."
+    "Implementation pending review, main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
-    "B579.607 probe 13/13, current panel 11/11, CurrentGameplay 139/139, six carriers on HD database copy. USER_GAME_TEST_REQUIRED.",
+    "B579.607 local probe 13/13, panel 11/11, CurrentGameplay 139/139. A immediate total and individual withdrawal USER_GAME_TEST_PASS, B immediate cost USER_GAME_TEST_FAIL. B580 integration untested.",
     "test_network_section_b578 (18): bridge role without derivation, output thresholds, no row without effect, pending keeps last result, one failed summary isolated, copies, UI rows and tooltips, reply copy and limits, capital self access. CurrentGameplay 139/139 LOCAL_SIMULATION_PASS; full suite matches B577."
   ],
   "full_audit_triggers": [
