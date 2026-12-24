@@ -10,7 +10,7 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1243",
+    "status": "S1244",
     "runtime": "B580.608 / modinfo608",
     "military": "D0071",
     "harbor": "D0074",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "ec8578bf7f1f5ac4afb1aaf1a56877a83af98210",
+  "runtime_commit": "bf187b471bc1935b3fc53285d87167a5a730f697",
   "current_batch": "B580_IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "Receipt-bound temporary playtest after clean publication and confirmed exit. Owner tests B580.608 reception and lifecycle. No game launch or main promotion.",
+  "next_batch": "Owner tests B580.608 network reception, benefit, cost, reload and ownership changes. Read NETWORK_PUBLIC on request. No game launch or main promotion.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B579.607 / modinfo607 temporary, 318/318 MATCH at 672048ac8f633d50f0791c4283b0213ee40a6fc82d5c03a77a35917f7b8013ac. Receipt B579.607-ec8578b-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B580.608 / modinfo608 temporary, 318/318 MATCH at 8830778ec8cc4b31da49f1018cdcc8bce46bc26b1b676ab0c853309daa4df63b. Receipt B580.608-bf187b4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1243 D0078 A0192. B580.608 implemented. Native test pending. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added.",
+  "context_review_status": "S1244 D0078 A0192. B580.608 installed. Native test pending. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
