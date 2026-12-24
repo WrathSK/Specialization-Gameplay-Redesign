@@ -90,6 +90,7 @@ Collector sessions for B565 (2026-12-08 UTC): `session-20261208T003738Z-66f5fe` 
 
 | Behaviour | Evidence | Source | Limits |
 |---|---|---|---|
+| B579.606 T9: after successive hidden building additions, counts 1/2/3 gave UI CityGrowth entertainment and total 1/0/−1 (baseline 1). Reload with 3 gave −2. Full removal returned 1. | NATIVE-LOG | B205 sessions `session-20261224T175002Z-0a4064`, `session-20261224T175552Z-0b0eb6` | Two sequences, one city. No T10 sample. Cause, Gameplay timing, settlement and single withdrawal unknown. |
 | `city:GetYield` follows specialist changes at once; the city panel lags until an action refreshes it. | UGTP | [R/B038](../../Status/Validation/Results/Specialization_B038_Population_User_Result.md) | — |
 | Within one turn, `GetYield(Culture)` did not follow changes in `GetBuildingYieldFromGreatWorks`. | UGTP (accepted discrepancy) | [R/B176](../../Status/Validation/Results/Specialization_B176_Dialogue_Carrier_Native_Result.md) §6 | Getters differ; compare with the row above. |
 | After a cold load the city banner showed a stale project state until the production list was opened. | UGTP observation | [R/B126](../../Status/Validation/Results/Specialization_B126_Claim_Core_Pass.md) | Cause not located. |

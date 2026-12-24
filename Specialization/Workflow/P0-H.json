@@ -11,14 +11,14 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1238",
-    "runtime": "B579.606 / modinfo606",
+    "status": "S1239",
+    "runtime": "B579.607 / modinfo607",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B579: prove natively that a hidden city carrier can apply, stack, persist and withdraw -1 amenity before the D0076 reception switch (B580). B578: D0075 network section under the city institutions, read-only from the accepted network view and each consumer's last written result.",
+  "goal": "B579.607: compare A Modifier and B direct Entertainment=-1, Gameplay/UI reads, turn boundaries, reload and individual withdrawal. B580 remains out of scope. B578: D0075 network section under the city institutions, read-only from the accepted network view and each consumer's last written result.",
   "implementation_authorized": true,
   "context": [
     {
@@ -53,7 +53,7 @@
     "Main promotion, game launch, the reception switch itself (B580), the management capacity window, new icons, English names, and the deferred B566 S8 to S12 simplifications."
   ],
   "validation": [
-    "test_network_amenity_probe (8), panel modules equal to the B578 baseline, trial load on a copy of the game database; native result USER_GAME_TEST_REQUIRED.",
+    "B579.607 probe 13/13, current panel 11/11, CurrentGameplay 139/139, six carriers on HD database copy. USER_GAME_TEST_REQUIRED.",
     "test_network_section_b578 (18): bridge role without derivation, output thresholds, no row without effect, pending keeps last result, one failed summary isolated, copies, UI rows and tooltips, reply copy and limits, capital self access. CurrentGameplay 139/139 LOCAL_SIMULATION_PASS; full suite matches B577."
   ],
   "full_audit_triggers": [
@@ -61,8 +61,8 @@
   ],
   "result": {
     "runtime_identity": {
-      "source": "B567.594 / modinfo594 adds B566 audit fixes on top of the B566 management capacity cutover (D0067+D0073): Applied Research Gold gets a weight-32 carrier so Commercial Hub + Harbor coefficients up to 60 encode (C0); a capacity SET that applied stays applied when the fresh view fails, and unreadable city facts show as unknown, not unspecialized (C5). Capacity and Gold range suites join CurrentGameplay. New game required.",
-      "installed": "B567.594 / modinfo594 temporary, 313/313 MATCH at f63980e9650c2d9622bd6eb947b88f91d116231906a333f40a6482955d7ac60b. Receipt B567.594-9cc13e8-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "source": "B579.607 / modinfo607 adds the isolated A/B amenity comparison. B578.605 on top of B577.604: city presentation adds a read-only network section (role from the accepted network view, figures from each consumer's last written result; no refresh, derivation, audit or carrier read; one failed read only affects its row). CurrentGameplay selection lists methods (B573 to B577 had class names).",
+      "installed": "B579.606 / modinfo606 temporary, 318/318 MATCH at 97b6088ac0c7f5dd9fc70bc380a787503261d2e1adfe615a0fefec91d4e92895. Receipt B579.606-c43243a-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {

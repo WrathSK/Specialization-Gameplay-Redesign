@@ -23,7 +23,7 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 
 On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. Scope stays Research, Culture, Commerce and Industry, playable only with the dedicated civilization (Owner, 2026-12-24); the player guide states this limit. The order below is a proposal; each batch still needs its own plan and approval. Batch numbers after B580 are assigned when planned.
 
-1. **Network rules.** Native amenity check (B579.606), then B580: D0076–D0078 reception switch, amenity cost, source self effect, ownership withdrawal, probe removal. Then an Owner native test.
+1. **Network rules.** Native amenity comparison (B579.607), then B580: D0076–D0078 reception switch, amenity cost, source self effect, ownership withdrawal, probe removal. Then an Owner native test.
 2. **Rule decisions, then one balance and rules batch.** `DESIGN_DECISION_REQUIRED`:
    - 意义延展: Design lists nine domains; the runtime counts seven, without Government Plaza and Diplomatic Quarter Culture. Implement them, or record seven for v0.1.
    - Which first-test values (Commerce era base, capital profit rate, crew strength, 时代对话) are tuned before release.
@@ -45,7 +45,7 @@ After v0.1: support for other civilizations (its own work line), seven deferred 
 
 **Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
 
-**Amenity probe (B579.606, installed).** On a copy of a save, follow the four steps in [Status](Specialization_P0_Status.md#network-section-d0075): three clicks, one turn, save and reload, full withdrawal.
+**Amenity comparison (B579.607).** Follow the [A/B steps](Specialization_P0_Status.md#amenity-comparison) on a save copy. Compare native reads, turn boundaries, reload and individual removals.
 
 **Network section (D0075, B578.605, installed with B579.606).** The Owner placed network abilities in a new section under the I–IV institutions of city details (working names “xx网络”, a “贸易中心” row for Commerce hubs). Open a Research source, a Research receiver, a Culture or Industry receiver and a Commerce hub and check that the rows and tooltips match. See [Status](Specialization_P0_Status.md#network-section-d0075).
 

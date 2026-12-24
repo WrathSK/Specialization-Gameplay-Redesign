@@ -11,3 +11,10 @@ INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,Citizen
 INSERT INTO Modifiers(ModifierId,ModifierType) SELECT BuildingType,'MODIFIER_SINGLE_CITY_ADJUST_ENTERTAINMENT' FROM SPC_NetworkReceptionCost;
 INSERT INTO ModifierArguments(ModifierId,Name,Value) SELECT BuildingType,'Amount',-1 FROM SPC_NetworkReceptionCost;
 INSERT INTO BuildingModifiers(BuildingType,ModifierId) SELECT BuildingType,BuildingType FROM SPC_NetworkReceptionCost;
+
+-- B579.607 experiment B only. Never attach the group A modifiers to these rows.
+INSERT INTO Types(Type,Kind)
+ SELECT 'BUILDING_SPC_AMENITY_TEST_' || Kind,'KIND_BUILDING' FROM SPC_NetworkReceptionCost;
+INSERT INTO Buildings(BuildingType,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing,Entertainment)
+ SELECT 'BUILDING_SPC_AMENITY_TEST_' || Kind,'Amenity B (test)',1,'DISTRICT_CITY_CENTER',1,0,0,-1
+ FROM SPC_NetworkReceptionCost;

@@ -1,4 +1,4 @@
-"""B579 amenity probe: three -1 carriers, the click cycle, report and log. LOCAL only;
+"""B579 amenity probe: two sets of three carriers, the click cycle, report and log. LOCAL only;
 the native amenity result is USER_GAME_TEST_REQUIRED."""
 from pathlib import Path
 import sqlite3
@@ -16,8 +16,8 @@ function include(n) if n=='ExpeditionTrainingDiagnostics' then
 local function event()local e={fns={}};function e.Add(f)e.fns[#e.fns+1]=f end
  function e.Remove(f)for i,g in ipairs(e.fns)do if g==f then table.remove(e.fns,i)end end end
  function e.Fire(...)for _,f in ipairs(e.fns)do f(...)end end;return e end
-Events={LocalPlayerTurnBegin=event(),LoadScreenClose=event()}
-GameEvents={SPC_NetworkAmenityProbe=event()}
+Events={PlayerTurnDeactivated=event(),LocalPlayerTurnEnd=event(),LocalPlayerTurnBegin=event(),LoadScreenClose=event()}
+GameEvents={PlayerTurnStarted=event(),SPC_NetworkAmenityProbe=event()}
 turn=10;Game={GetCurrentGameTurn=function()return turn end,GetLocalPlayer=function()return 0 end}
 Locale={Lookup=function(s)return s end};GameInfo={Happinesses={[1]={Name='CONTENT'},[2]={Name='SAD'}}}
 PlayerOperations={EXECUTE_SCRIPT=1}
@@ -25,7 +25,7 @@ live=true -- native total follows the carriers
 local function city(id,name,base)
  local c={id=id,present={},luxury=2,base=base}
  local function count()local n=0;for _ in pairs(c.present)do n=n+1 end;return n end
- local growth={GetAmenities=function()return c.base+c.luxury-(live and count() or 0)end,GetAmenitiesNeeded=function()return 3 end,
+ local growth={GetHappinessGrowthModifier=function()return -15 end,GetAmenities=function()return c.base+c.luxury-(live and count() or 0)end,GetAmenitiesNeeded=function()return 3 end,
   GetHappiness=function()return count()>1 and 2 or 1 end,GetAmenitiesFromLuxuries=function()return c.luxury end,
   GetAmenitiesFromEntertainment=function()return live and -count() or 0 end}
  function c:GetID()return id end;function c:GetOwner()return 0 end;function c:GetName()return name end
@@ -43,7 +43,7 @@ P={IsTestPlayer=function(pid)return pid==0 end,Info=function(_,n)return {Index=n
  HasBuilding=function(b,i)return b.present[i]==true end,
  CreateBuilding=function(q,i)if not stuck then q.present[i]=true end end,RemoveBuilding=function(b,i)b.present[i]=nil end}
 function dispatch(pid,op,params)pending=function()GameEvents[params.OnStart].Fire(pid,params)end end
-function click()api.Step();pending();for i=1,8 do if update then update(0.5)end end end
+function click(group)pending=nil;api.Step(group);if pending then pending()end;for i=1,8 do if update then update(0.5)end end end
 """
 
 
@@ -64,10 +64,67 @@ class Probe(unittest.TestCase):
             self.assertIn('当前扣减：−%d' % count, self.shown())
             self.assertIn('本次应变化 -1，实测 -1：符合', self.shown())
             self.assertIn('其他城市：无变化', self.shown())
-        self.lua.execute('click()')
-        self.assertIn('当前扣减：0', self.shown())
-        self.assertIn('本次应变化 +3，实测 +3：符合', self.shown())
+        for count in (2, 1, 0):
+            self.lua.execute('click()')
+            self.assertIn('当前扣减：' + ('−%d' % count if count else '0'), self.shown())
+            self.assertIn('本次应变化 +1，实测 +1：符合', self.shown())
         self.lua.execute('assert(next(cities[1].present)==nil and next(cities[2].present)==nil and update==nil)')
+
+    def test_b_reverse_subsets_reload_and_conflict(self):
+        self.lua.execute("""
+        click('B');assert(cities[1].present.BUILDING_SPC_AMENITY_TEST_RESEARCH)
+        click();assert(not pending and shown:find('请先'))
+        click('B');click('B');click('B')
+        assert(logs[#logs].amenityMask==6)
+        api.Stop();ExposedMembers={};api=SPCNetworkAmenityProbeUI.New(P,function(s)shown=s end,dispatch)
+        Events.LoadScreenClose.Fire();click('B');assert(logs[#logs].amenityMask==4)
+        click('B');assert(next(cities[1].present)==nil);click();assert(logs[#logs].amenityGroup=='A')
+        """)
+
+    def test_boundary_scope_and_unavailable_metrics(self):
+        self.lua.execute("""
+        Events.LocalPlayerTurnEnd.Fire();Events.PlayerTurnDeactivated.Fire(0);assert(#logs==0)
+        click('B');local n=#logs
+        Events.PlayerTurnDeactivated.Fire(1);GameEvents.PlayerTurnStarted.Fire(1);assert(#logs==n)
+        Events.PlayerTurnDeactivated.Fire(0);assert(logs[#logs].point=='GP_END')
+        Events.LocalPlayerTurnEnd.Fire();turn=11;GameEvents.PlayerTurnStarted.Fire(0)
+        assert(logs[#logs].point=='GP_TURN');Events.LocalPlayerTurnBegin.Fire()
+        local points={};for _,d in ipairs(logs) do if d.city==1 then
+          assert(d.amenityGrowth==-15 and d.amenityYield=='NA');points[d.point]=true end end
+        for _,k in ipairs({'BEFORE','GP_BEFORE','GP_STEP','STEP','GP_END','END','GP_TURN','TURN'})do assert(points[k],k)end
+        n=#logs;cities[1].GetOwner=function()return 1 end;Events.PlayerTurnDeactivated.Fire(0);assert(#logs==n)
+        api.Stop();assert(#Events.LocalPlayerTurnEnd.fns==0)
+        """)
+
+    def test_no_second_write_while_waiting(self):
+        self.lua.execute("""
+        api.StepB();local first=pending;api.Step();assert(first==pending);first();update(0.5);update(0.5)
+        assert(logs[#logs].amenityGroup=='B' and logs[#logs].carrierCount==1)
+        """)
+
+    def test_shared_update_interrupt_does_not_replay_or_latch(self):
+        self.lua.execute('''
+        api.StepB();pending();assert(api.Busy())
+        api.CancelWait();ContextPtr:ClearUpdate();assert(not api.Busy())
+        api.Read();assert(logs[#logs].carrierCount==1)
+        click('B');assert(logs[#logs].carrierCount==2)
+        ''')
+
+    def test_real_trace_retains_both_contexts(self):
+        self.lua.execute('include=function()end;print=function()end')
+        self.lua.execute((M / 'ExpeditionTrainingDiagnostics.lua').read_text())
+        self.lua.execute('''
+        GameEvents.SPC_NetworkAmenityProbe.fns={};api.Stop()
+        SPCNetworkAmenityProbe.Start(P);api=SPCNetworkAmenityProbeUI.New(P,function(s)shown=s end,dispatch)
+        click('B');local seen={}
+        for _,r in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries)do
+         if r.point then seen[r.point]=r end
+        end
+        for _,k in ipairs({'GP_STEP','STEP'})do local r=seen[k]
+         assert(r.amenityGroup=='B' and r.amenityEntertainment=='-1' and r.amenityGrowth=='-15')
+         assert(r.amenityYield=='NA' and r.line:find('stage=NETWORK_AMENITY'))
+        end
+        ''')
 
     def test_delayed_effect_and_luxury_shift_are_shown_not_hidden(self):
         self.lua.execute('live=false;click()')
@@ -106,7 +163,7 @@ class Package(unittest.TestCase):
     def test_three_independent_minus_one_carriers(self):
         d = sqlite3.connect(':memory:')
         d.executescript("""CREATE TABLE Types(Type TEXT PRIMARY KEY,Kind);
-        CREATE TABLE Buildings(BuildingType TEXT PRIMARY KEY,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing);
+        CREATE TABLE Buildings(BuildingType TEXT PRIMARY KEY,Name,Cost,PrereqDistrict,InternalOnly,CitizenSlots,Housing,Entertainment INTEGER DEFAULT 0);
         CREATE TABLE Modifiers(ModifierId TEXT PRIMARY KEY,ModifierType);
         CREATE TABLE ModifierArguments(ModifierId,Name,Value);CREATE TABLE BuildingModifiers(BuildingType,ModifierId);""")
         d.executescript((M / 'Data/NetworkReceptionCost.sql').read_text())
@@ -115,6 +172,10 @@ class Package(unittest.TestCase):
         self.assertEqual({r[0] for r in rows}, {'BUILDING_SPC_NETWORK_COST_' + k for k in ('RESEARCH', 'CULTURE', 'INDUSTRY')})
         self.assertEqual({r[1:] for r in rows}, {(1, 'MODIFIER_SINGLE_CITY_ADJUST_ENTERTAINMENT', 'Amount', -1)})
         self.assertEqual(len(rows), 3)
+        self.assertEqual(d.execute("SELECT count(*) FROM Buildings").fetchone(), (6,))
+        self.assertEqual(d.execute("""SELECT count(*) FROM Buildings LEFT JOIN BuildingModifiers USING(BuildingType)
+          WHERE BuildingType LIKE 'BUILDING_SPC_AMENITY_TEST_%' AND InternalOnly=1 AND Entertainment=-1
+          AND ModifierId IS NULL""").fetchone(), (3,))
 
     def test_packaged_once_per_section(self):
         info = (M / 'SpecializationP0.modinfo').read_text()
