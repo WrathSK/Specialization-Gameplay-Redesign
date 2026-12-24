@@ -21,14 +21,13 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 
 ## v0.1 public release checklist
 
-On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. Scope stays Research, Culture, Commerce and Industry. The order below is a proposal; each batch still needs its own plan and approval. Batch numbers after B580 are assigned when planned.
+On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. Scope stays Research, Culture, Commerce and Industry, playable only with the dedicated civilization (Owner, 2026-12-24); the player guide states this limit. The order below is a proposal; each batch still needs its own plan and approval. Batch numbers after B580 are assigned when planned.
 
 1. **Network rules.** Native amenity check (B579.606), then B580: D0076–D0078 reception switch, amenity cost, source self effect, ownership withdrawal, probe removal. Then an Owner native test.
 2. **Rule decisions, then one balance and rules batch.** `DESIGN_DECISION_REQUIRED`:
    - 意义延展: Design lists nine domains; the runtime counts seven, without Government Plaza and Diplomatic Quarter Culture. Implement them, or record seven for v0.1.
    - Which first-test values (Commerce era base, capital profit rate, crew strength, 时代对话) are tuned before release.
    - 洞见突破: the random pick among several eligible technologies is still provisional.
-   - Civilization scope: keep the dedicated civilization and state the limit (Primary recommendation), or open other civilizations (a separate large work line).
 3. **Player-facing cleanup.**
    - Hide or remove the 专业化诊断 panel and the Expedition test window behind it; decide what happens to development logging.
    - Give every reachable text real English: 73 `en_US` rows contain Chinese (69 in `Text/ExpeditionGate.sql`, some only for the test window). Official English names for 科研指导 and 学术协作 are open.
@@ -40,7 +39,7 @@ On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. 
 
 Checks to make during ordinary play: network section rows; capacity HUD after losing a city; no network hold alert in normal play; the counter on stacked 洞见突破 notifications; Expedition training in a returned Culture city; Claim after peaceful acquisition or Free City conquest; the exact HD Engineering Study uplift; reload after positive Culture Network benefit.
 
-After v0.1: seven deferred performance simplifications, the optional city-card emblem, other game speeds for Commerce investments.
+After v0.1: support for other civilizations (its own work line), seven deferred performance simplifications, the optional city-card emblem, other game speeds for Commerce investments.
 
 ## Pre-release polish
 
