@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "runtime_commit": "c43243a2b94837823c446dad7bd063afded97d78",
-  "runtime": "B579.606 / modinfo606 temporary, 318/318 MATCH at 97b6088ac0c7f5dd9fc70bc380a787503261d2e1adfe615a0fefec91d4e92895. Receipt B579.606-c43243a-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "runtime_commit": "ec8578bf7f1f5ac4afb1aaf1a56877a83af98210",
+  "runtime": "B579.607 / modinfo607 temporary, 318/318 MATCH at 672048ac8f633d50f0791c4283b0213ee40a6fc82d5c03a77a35917f7b8013ac. Receipt B579.607-ec8578b-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "historical_inventory": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/28e257c4598ff1169444a13d1482acef40c6991c/Specialization/Architecture/v2/D0032_Runtime_Inventory.json",
   "role": "Canonical Mod source review hashes; runtime/runtime_commit identify last verified deployed package, separately confirmed by receipt. No new full audit.",
   "files": {

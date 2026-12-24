@@ -11,7 +11,7 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0192",
-    "status": "S1239",
+    "status": "S1240",
     "runtime": "B579.607 / modinfo607",
     "military": "D0071",
     "harbor": "D0074",
@@ -62,7 +62,7 @@
   "result": {
     "runtime_identity": {
       "source": "B579.607 / modinfo607 adds the isolated A/B amenity comparison. B578.605 on top of B577.604: city presentation adds a read-only network section (role from the accepted network view, figures from each consumer's last written result; no refresh, derivation, audit or carrier read; one failed read only affects its row). CurrentGameplay selection lists methods (B573 to B577 had class names).",
-      "installed": "B579.606 / modinfo606 temporary, 318/318 MATCH at 97b6088ac0c7f5dd9fc70bc380a787503261d2e1adfe615a0fefec91d4e92895. Receipt B579.606-c43243a-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+      "installed": "B579.607 / modinfo607 temporary, 318/318 MATCH at 672048ac8f633d50f0791c4283b0213ee40a6fc82d5c03a77a35917f7b8013ac. Receipt B579.607-ec8578b-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
       "stable": "main B528.555. B489.516 retained for rollback."
     },
     "engineering_closeout": {
