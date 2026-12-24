@@ -19,6 +19,29 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 - **Return through another owner — native PASS (B563).** After the B563 NetworkBridge exit fix, recapturing a city that passed through Germany, a Free City and Japan restored its Industry specialization at once. See [Status](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics).
 - **Razing and refoundation — native PASS.** Same-turn (B558) and later-turn (B559) refoundation after a raze passed.
 
+## v0.1 public release checklist
+
+On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. Scope stays Research, Culture, Commerce and Industry. The order below is a proposal; each batch still needs its own plan and approval. Batch numbers after B580 are assigned when planned.
+
+1. **Network rules.** Native amenity check (B579.606), then B580: D0076–D0078 reception switch, amenity cost, source self effect, ownership withdrawal, probe removal. Then an Owner native test.
+2. **Rule decisions, then one balance and rules batch.** `DESIGN_DECISION_REQUIRED`:
+   - 意义延展: Design lists nine domains; the runtime counts seven, without Government Plaza and Diplomatic Quarter Culture. Implement them, or record seven for v0.1.
+   - Which first-test values (Commerce era base, capital profit rate, crew strength, 时代对话) are tuned before release.
+   - 洞见突破: the random pick among several eligible technologies is still provisional.
+   - Civilization scope: keep the dedicated civilization and state the limit (Primary recommendation), or open other civilizations (a separate large work line).
+3. **Player-facing cleanup.**
+   - Hide or remove the 专业化诊断 panel and the Expedition test window behind it; decide what happens to development logging.
+   - Give every reachable text real English: 73 `en_US` rows contain Chinese (69 in `Text/ExpeditionGate.sql`, some only for the test window). Official English names for 科研指导 and 学术协作 are open.
+   - Replace the test title “City Specialization (Bull Moose Test)” and the author “Local development”.
+   - Remove unused experiment files, checking each one; some files named Probe supply current effects.
+   - Finish the [polish items](#pre-release-polish) below.
+4. **Release documents.** Player guide with supported scope (Gathering Storm, single player, dedicated civilization, Commerce investments at Standard speed only, new game per version), known limits, a refreshed README roadmap, and a license choice (the repository has none).
+5. **Release candidate.** Full regression with the known unstable `test_b244_capital_storage` case explained, a cold start in the official environment and in HD, one complete Owner game, then promotion to `main`. Publishing to a public platform is the Owner's own step.
+
+Checks to make during ordinary play: network section rows; capacity HUD after losing a city; no network hold alert in normal play; the counter on stacked 洞见突破 notifications; Expedition training in a returned Culture city; Claim after peaceful acquisition or Free City conquest; the exact HD Engineering Study uplift; reload after positive Culture Network benefit.
+
+After v0.1: seven deferred performance simplifications, the optional city-card emblem, other game speeds for Commerce investments.
+
 ## Pre-release polish
 
 **Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
