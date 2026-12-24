@@ -104,19 +104,19 @@ class Bridge(unittest.TestCase):
     def fixture(self):
         from test_culture_network import fixture
         l = fixture()
-        # City 4 is a Research source (ACTIVE III) routed to hub 2, which distributes to 1 and 5.
-        l.execute("cities[4].kind='RESEARCH';cities[4].potential=4;cities[4].active=3;send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3)")
+        # City 4 is a Research IV routed to hub 2. Cities 1 and 5 send their own routes.
+        l.execute("cities[4].kind='RESEARCH';cities[4].potential=4;cities[4].active=4;send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3)")
         return l
 
     def test_research_batch_recipients_and_levels(self):
         l = self.fixture()
         l.execute("""b=net.CurrentResearchBatch(0)
         function from(cid)local t={};for src in pairs(b.recipients[cid] or {})do t[#t+1]=src end;table.sort(t);return table.concat(t,',')end""")
-        self.assertEqual(l.eval('from(2)'), '4')       # hub receives its direct source
-        self.assertEqual(l.eval('from(5)'), '4')       # distribution receiver
-        self.assertEqual(l.eval('from(1)'), '1,4')     # capital Research self-access plus distribution
+        self.assertEqual(l.eval('from(2)'), '1,4')       # hub receives its direct source
+        self.assertEqual(l.eval('from(5)'), '1,4')       # opted-in receiver
+        self.assertEqual(l.eval('from(1)'), '1,4')     # capital Research self-access plus a higher level
         self.assertEqual(l.eval('from(3)'), '')
-        self.assertEqual(l.eval('b.levels[4]'), 3)
+        self.assertEqual(l.eval('b.levels[4]'), 4)
         self.assertEqual(l.eval('b.levels[1]'), 3)
         self.assertIsNone(l.eval('b.levels[2]'))       # Commerce is not a Research level
         self.assertEqual(l.eval('b.input.effectAvailability'), 'AVAILABLE')
@@ -124,12 +124,12 @@ class Bridge(unittest.TestCase):
     def test_batch_is_a_copy(self):
         l = self.fixture()
         l.execute("local b=net.CurrentResearchBatch(0);b.recipients[5]=nil;b.levels[4]=0")
-        self.assertEqual(l.eval('net.CurrentResearchBatch(0).levels[4]'), 3)
+        self.assertEqual(l.eval('net.CurrentResearchBatch(0).levels[4]'), 4)
         self.assertTrue(l.eval('net.CurrentResearchBatch(0).recipients[5][4]'))
 
     def test_route_removal_drops_reception(self):
         l = self.fixture()
-        l.execute("send('0,2,0,1,11;0,2,0,5,12',2)")
+        l.execute("send('0,4,0,2,10;0,1,0,2,11',2)")
         self.assertIsNone(l.eval('net.CurrentResearchBatch(0).recipients[5]'))
 
     def test_unavailable_network_raises_for_hold(self):

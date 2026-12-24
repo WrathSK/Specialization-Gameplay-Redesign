@@ -600,7 +600,7 @@ end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},{'CityProgressionStore'},function()
  include('CityProgressionStore');SPCCityProgressionStore.Start(P,shared)
- -- Current production duties only:30 exits,23 returns. Exact cleanup stays in
+ -- Current production duties only:31 exits,24 returns. Exact cleanup stays in
  -- each existing owner; retired positive writers/optional observers add no gate.
  for _,row in ipairs({
   {'LegacyCleanup','LegacyCleanup'},
@@ -611,6 +611,7 @@ composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},
   {'Lv2Housing','Lv2Housing'},
   {'Lv2GPP','Lv2GPP'},
   {'NetworkBridge','NetworkBridge','NetworkBridge'},
+  {'NetworkReception','NetworkReception','NetworkReception'},
   {'IndustrySupport','IndustrySupport','IndustrySupport'},
   {'CrewProjects','CrewProjects','CrewProjects'},
   {'ResearchInfrastructure','ResearchInfrastructure'},
@@ -792,6 +793,7 @@ composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts','Native
 composition.Run('LevelBannerState',{'CityProgressionStore','EffectiveFacts'},{'LevelBanners'},function() include('LevelBannerState');SPCLevelBannerState.Start(P,shared) end)
 
 
+composition.Run('NetworkReception',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'NetworkReception'},function() include('NetworkReception');SPCNetworkReception.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 composition.Run('FactConsumerBindings',{'FactChanges'},{'FactBindings'},function()include('FactConsumerBindings');SPCFactConsumerBindings.New(shared)end)
 
 -- Composition completion is diagnostic; it does not assert Store/effects readiness.
@@ -809,6 +811,3 @@ pcall(function()include('PlaytestBoundaryDiagnostics');SPCPlaytestBoundaryDiagno
 
 -- B558 optional city-ownership probe; reads shared.OwnershipFailures only, deletable.
 pcall(function()include('OwnershipDiagnostics');SPCOwnershipDiagnostics.Start(P,shared)end)
-
--- B579 isolated amenity probe; acts only on its own panel button, deletable.
-pcall(function()include('NetworkAmenityProbe');SPCNetworkAmenityProbe.Start(P)end)

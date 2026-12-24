@@ -5,7 +5,7 @@ include('CarrierSet')
 -- Research source gains floor(0.5 x sum D) base Great Scientist points, summing
 -- the Campus D of every other city that currently receives its Research network.
 -- Native base GPP is integer-only (B168 GPP investigation), so the half point is
--- floored; no fractional ledger. Receivers are not charged; sources do not share.
+-- floored; no fractional ledger. Exchange never charges a second cost or counts the source itself.
 SPCResearchExchange={Bits=10,K=.5}
 local M=SPCResearchExchange
 local function name(i) return 'BUILDING_SPC_RESEARCH_EXCHANGE_'..i end
@@ -112,13 +112,25 @@ function M.Start(P,shared)
   for _,r in ipairs(rows)do r.want=math.floor(p.points/2^r.bit)%2==1 end
   SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
    {observedRemoval=true,removeError='EXCHANGE_REMOVE_FAILED',createError='EXCHANGE_CREATE_FAILED'},function()data.changes=data.changes+1 end)
-  last[pid]=last[pid] or {};last[pid][c:GetID()]={points=p.points,sum=p.sum,receivers=#p.receivers,ready=p.status=='READY'}
+  local ids={};for _,r in ipairs(p.receivers)do ids[r.city]=true end
+  last[pid]=last[pid] or {};last[pid][c:GetID()]={ids=ids,points=p.points,sum=p.sum,receivers=#p.receivers,ready=p.status=='READY'}
  end
  local function audit(scope,taking)
-  -- A receiver's D or route changes its source's sum: always audit the whole player.
-  if type(scope)=='table' and scope.player~=nil and scope.city~=nil then scope={player=scope.player}end
+  -- Only a switch has a known single receiver. Other changes retain owner scope.
+  local single=type(scope)=='table' and scope.player~=nil and scope.city~=nil
+  local receiver=single and scope.switchOnly and scope.city
+  if single then scope={player=scope.player}end
   local ok,accepted=pcall(function()
    validate();data.definitionError=nil;batch=nil
+   if receiver then
+    local pid=scope.player;local v=network(pid);local ids={};local accepted=true
+    for id,r in pairs(last[pid] or {})do if r.ids[receiver]then ids[id]=true end end
+    for id in pairs(v.recipients[receiver] or {})do if id~=receiver and (v.levels[id] or 0)>=4 then ids[id]=true end end
+    for id in pairs(ids)do
+     accepted=SPCRuntimeWork.AuditCities(P,{player=pid,city=id},data.errors,reconcile,taking) and accepted
+    end
+    return accepted
+   end
    return SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
   end)
   batch=nil

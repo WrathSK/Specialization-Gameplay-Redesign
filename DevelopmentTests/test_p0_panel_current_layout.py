@@ -13,7 +13,7 @@ from retired_crew_sources import B535, package
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / 'Mod' / 'UI'
 ROWS = (
-    ('CommerceREADButton', 'TemplatesButton', 'AmenityProbeButton', 'AmenityProbeBButton'),  # B579 probe slot, removed with B580
+    ('CommerceREADButton', 'TemplatesButton'),
     ('CultureInsightsButton', 'NetworkButton', 'CarrierStepButton'),
     ('SourceYieldButton', None, 'SpecialistsButton'),  # B566: governor diagnostic slot removed, left empty
     ('GWReadButton', 'AestheticButton', 'MeaningProbeButton'),
@@ -141,10 +141,8 @@ class CurrentPanelTests(unittest.TestCase):
                     continue
                 button = buttons[control_id]
                 self.assertEqual(button.get('Anchor'), 'L,B')
-                split = control_id in ('AmenityProbeButton', 'AmenityProbeBButton')
-                left = 666 if control_id == 'AmenityProbeBButton' else 18 + column * 262
-                self.assertEqual(button.get('Offset'), f'{left},{178 - row_number * 40}')
-                self.assertEqual(button.get('Size'), '116,32' if split else '240,32')
+                self.assertEqual(button.get('Offset'), f'{18 + column * 262},{178 - row_number * 40}')
+                self.assertEqual(button.get('Size'), '240,32')
                 x, bottom = map(int, button.get('Offset').split(','))
                 control = controls[control_id]
                 if control.offsetX is not None:

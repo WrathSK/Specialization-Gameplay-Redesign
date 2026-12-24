@@ -1565,10 +1565,38 @@ local function CreateProgressionRecord(P,shared,storage)
  return d
 end
 
+-- D0076: a preference belongs to the current holder only. Keep it separate
+-- from permanent professional history. Loss carries the original ID even
+-- after recapture, so use the stable token as key and the live ID as value.
+function SPCCityProgressionStore.BindReception(P,store)
+ local function key(pid,token)return 'SPC_NETWORK_RECEPTION_'..pid..'_'..token end
+ local function read(name)
+  local saved=Game:GetProperty(name)
+  assert(saved==nil or type(saved)=='number' and saved>=0 and saved%1==0,'RECEPTION_INVALID_SAVE')
+  return saved
+ end
+ function store.ReceptionEnabled(pid,id,token)return read(key(pid,token))==id end
+ function store.SetReception(c,token,enabled,loss)
+  local pid,id=c:GetOwner(),c:GetID()
+  assert(type(token)=='string' and token==store.ReferenceToken(c) and type(enabled)=='boolean','RECEPTION_TARGET_CHANGED')
+  if loss then
+   assert(not enabled and store.IsExitTarget(c,loss),'EXIT_NOT_CONFIRMED')
+   pid=loss.origin.owner
+  else
+   assert(P.IsTestPlayer(pid) and store.Base(pid,c).token==token,'RECEPTION_OWNER_CHANGED')
+  end
+  local name,value=key(pid,token),enabled and id or nil
+  if read(name)==value then return end
+  local result=SPCPropertyCell.WriteReadback(function()P.SetProperty(Game,name,value)end,function()return Game:GetProperty(name)end)
+  assert(result.readReturned and result.observed==value,'RECEPTION_SAVE_UNCONFIRMED')
+ end
+end
+
 -- Production new-game authority. Current-build new games and same-build saves only.
 function SPCCityProgressionStore.Start(P,shared)
  local M=SPCCityIdentityRead;local cp=M.Copy;local KEY=SPCCityProgressionStore.KEY
  local store={};shared.CityProgressionStore=store
+ SPCCityProgressionStore.BindReception(P,store)
  local envelope,fault,writing;local workers={};local exits,returns={},{}
  -- A terminal first-selection fault is session-local, not a saved recovery log.
  -- It never changes another city's record or disables established ability reads.

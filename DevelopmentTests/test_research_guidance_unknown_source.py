@@ -1,13 +1,13 @@
 """B571 (audit C4): an UNKNOWN Research source level never becomes a confirmed zero.
 
 Real NetworkBridge + NetworkInput + ResearchChair carrier writer in one runtime.
-Topology: source 4 -> hub 2 -> receivers 1 and 5; capital 1 (Research) -> 3.
-City 3 receives only city 1, so it is the unrelated receiver. LOCAL only.
+Topology: source 4 -> hub 2, receivers 1 and 5 -> hub 2, city 3 has its own Research.
+City 3 is the unrelated self receiver (D0078). LOCAL only.
 """
 import unittest
 from test_culture_network import fixture
 
-ROUTES = "'0,4,0,2,10;0,2,0,1,11;0,2,0,5,12;0,1,0,3,13',4"
+ROUTES = "'0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3"
 CHAIR = r"""
 shared.CityProgressionStore.Base=function(pid,c)return {owner=pid,cityID=c.id,specialization=c.kind,potential=c.potential}end
 local targets={{BuildingType='BUILDING_LIBRARY'},{BuildingType='BUILDING_UNIVERSITY'},{BuildingType='BUILDING_RESEARCH_LAB'}}
@@ -34,6 +34,7 @@ function err(id)return chair.errors[0] and chair.errors[0][id] or false end
 def runtime(source_readable):
     l = fixture(False)
     l.execute("cities[4].kind='RESEARCH';cities[4].potential=4;cities[4].active=3")
+    l.execute("cities[1].kind='INDUSTRY';cities[3].kind='RESEARCH';cities[3].active=3;cities[3].potential=4")
     l.execute(CHAIR)
     if not source_readable:
         # Cold load: the Store base keeps identity and potential, ACTIVE is unreadable, no prior row.
@@ -49,7 +50,7 @@ class ColdUnknownSource(unittest.TestCase):
         self.assertEqual(l.eval("net.Input(0).effectAvailability"), 'AVAILABLE')
         self.assertEqual(l.eval("net.CurrentResearchBatch(0).levels[4]"), 0)
         self.assertTrue(l.eval("net.CurrentResearchBatch(0).levelUnknown[4]"))
-        self.assertIsNone(l.eval("net.CurrentResearchBatch(0).levelUnknown[1]"))
+        self.assertIsNone(l.eval("net.CurrentResearchBatch(0).levelUnknown[3]"))
 
     def test_receivers_of_the_unknown_source_keep_restored_carriers(self):
         l = runtime(False)
@@ -60,10 +61,10 @@ class ColdUnknownSource(unittest.TestCase):
 
     def test_unrelated_receiver_still_updates(self):
         l = runtime(False)
-        # City 3 receives only capital 1 (ACTIVE 3): Library 1 + University 2.
+        # City 3 receives its own Research (ACTIVE 3): Library 1 + University 2.
         self.assertEqual(l.eval("guide(cities[3])"), 3)
         self.assertFalse(l.eval("err(3)"))
-        l.execute(f"cities[1].active=1;send({ROUTES});chair.Audit()")
+        l.execute(f"cities[3].active=1;send({ROUTES});chair.Audit()")
         self.assertEqual(l.eval("guide(cities[3])"), 1)
         self.assertEqual(l.eval("guide(cities[5])"), 3)
 
@@ -76,7 +77,7 @@ class ColdUnknownSource(unittest.TestCase):
     def test_confirmed_route_exit_removes_despite_unknown_level(self):
         l = runtime(False)
         # Source 4 no longer reaches hub 2: receiver 5 has no Research source at all.
-        l.execute("send('0,2,0,1,11;0,2,0,5,12;0,1,0,3,13',3);chair.Audit()")
+        l.execute("send('0,1,0,2,11;0,5,0,2,12',2);chair.Audit()")
         self.assertEqual(l.eval("guide(cities[5])"), 0)
         self.assertFalse(l.eval("err(5)"))
 

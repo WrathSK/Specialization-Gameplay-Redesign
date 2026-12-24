@@ -49,7 +49,9 @@ function M.Start(P,shared)
  end
  local function level(pid,c)
   local v=network(pid);local id=c:GetID()
-  assert(not(v.rolesPending and v.rolesPending[id]),'CHAIR_NETWORK_ROLE_PENDING')
+  if v.rolesPending and v.rolesPending[id]then
+   error(v.levelUnknown and next(v.levelUnknown) and 'CHAIR_SOURCE_LEVEL_UNKNOWN' or 'CHAIR_NETWORK_ROLE_PENDING')
+  end
   local L,sources=0,{}
   for src in pairs(v.recipients[id] or {})do
    local a=v.levels[src]
@@ -122,7 +124,7 @@ function M.Start(P,shared)
   local ok,accepted=pcall(function()
    validate();data.definitionError=nil;batch=nil
    local accepted=SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
-   if type(scope)=='table' and scope.player~=nil and scope.city~=nil then
+   if type(scope)=='table' and scope.player~=nil and scope.city~=nil and not scope.switchOnly then
     for _,cid in ipairs(dependents(scope.player,scope.city))do
      accepted=SPCRuntimeWork.AuditCities(P,{player=scope.player,city=cid},data.errors,reconcile,taking) and accepted
     end

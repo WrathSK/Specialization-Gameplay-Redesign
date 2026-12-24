@@ -17,11 +17,14 @@ function SPCFactConsumerBindings.New(shared)
  end,{kinds=role,phase=0})
  shared.FactChanges.RegisterConsumer('NetworkBridge',function(e)
   local value=target('NetworkBridge');local revision=shared.FactChanges.flushRevision
-  if value and networkDrains[e.player]~=revision then
+  if value and (e.kinds.IDENTITY or e.kinds.POTENTIAL or e.kinds.ACTIVE) and networkDrains[e.player]~=revision then
    networkDrains[e.player]=revision
    value.RoleFactsChanged(e.player)
   end
- end,{kinds=role,phase=0})
+  if value and value.ContentChanged and e.kinds.HISTORY and (e.topics.INSIGHTS or e.topics.TEMPLATES or e.topics.ENGINEERING)then
+   value.ContentChanged(e.player,e.city and {[e.city]=true} or nil)
+  end
+ end,{kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'INSIGHTS','TEMPLATES','ENGINEERING'},phase=0})
  local declarations={
   {target='Standardization',method='Refresh',cityOnly=true,kinds={'IDENTITY'}},
   {target='ResearchSupport',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
@@ -49,6 +52,9 @@ function SPCFactConsumerBindings.New(shared)
   {target='CapitalInvestment',takeover='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','NETWORK','HISTORY'},topics={'CAPITAL_RECOVERY'}},
   {target='DevelopmentInvestment',takeover='AcceptFact',kinds={'NETWORK'}},
  }
+ if shared.NetworkReception and shared.NetworkReception.AcceptFact or shared.StartStatus and shared.StartStatus.NetworkReception then
+  declarations[#declarations+1]={target='NetworkReception',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','NETWORK'}}
+ end
  local function ownerAllowed(row,e)
   if not row.ownerCauses then return false end
   for cause in pairs(row.ownerCauses)do if e.causes[cause]then return true end end
@@ -92,6 +98,12 @@ function SPCFactConsumerBindings.New(shared)
   end
  end
  local function takeover(row,e)
+  -- A switch/content comparison changes no domestic pair or outgoing route.
+  local cause=next(e.causes)
+  if (row.target=='Commerce' or row.target=='DevelopmentInvestment') and e.city~=nil
+   and (cause=='NETWORK_SWITCH' or cause=='NETWORK_CONTENT') and not next(e.causes,cause)then
+   return registry.Receipt(e,'IRRELEVANT','DOMESTIC_ROUTES_UNCHANGED')
+  end
   local value=target(row.target);local receipt
   local ok,err=pcall(function()
    assert(value and type(value[row.takeover])=='function','FACT_BINDING_TARGET_UNAVAILABLE')
@@ -188,7 +200,8 @@ function SPCFactConsumerBindings.New(shared)
    end
    if failure then error(failure,0)end;return
   end
-  if row.source then
+  local switchOnly=not q.all and next(q.causes)=='NETWORK_SWITCH' and not next(q.causes,'NETWORK_SWITCH')
+  if row.source and not switchOnly then
    local accepted=call({player=q.player,changed=not q.all and q.cities or nil})
    complete(covered,accepted)
    if q.requestProof then
@@ -200,7 +213,7 @@ function SPCFactConsumerBindings.New(shared)
     if row.ordered then complete(covered,accepted)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
-    local accepted=call({player=q.player,city=id,investment=proof})
+    local accepted=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil})
     if row.ordered then complete(covered,accepted,id)end
    end end
   elseif row.method=='CreditChanged' then call(q.player)

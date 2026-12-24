@@ -6,11 +6,6 @@ include("InspirationReadout")
 include("Lv4CopyRead")
 local P=SPCP0
 local projectReadPulse
-local amenityProbe
-local function clearPanelWait()
-  if amenityProbe then amenityProbe.CancelWait()end
-  ContextPtr:ClearUpdate()
-end
 local pendingToken
 local readings={}
 local localReport
@@ -84,7 +79,7 @@ local function waitForResponse()
   end)
 end
 request=function(action,advance)
-  clearPanelWait()
+  ContextPtr:ClearUpdate()
   local playerID=Game.GetLocalPlayer()
   local eligible,reason=P.IsTestPlayer(playerID)
   if not eligible then trace("玩家资格检查未通过："..tostring(reason));return end
@@ -157,7 +152,7 @@ local function placeEntry()
 end
 local function cancelMeaningReply()
   if pendingAction and pendingAction:match('^CULTURE_MEANING_') then
-    clearPanelWait();pendingToken=nil;pendingAction=nil;localReport=nil
+    ContextPtr:ClearUpdate();pendingToken=nil;pendingAction=nil;localReport=nil
     readings.CULTURE_MEANING=nil
   end
 end
@@ -242,7 +237,7 @@ local function initialize()
   Controls.NetworkButtonCaption:SetText('网络概况')
   Controls.NetworkButton:RegisterCallback(Mouse.eLClick,function() request('NETWORK_READ') end)
   Controls.NetworkButton:RegisterCallback(Mouse.eRClick,function() request('NETWORK_DETAIL') end)
-  Controls.NetworkButton:SetToolTipString('只读公共网络商路与拓扑，并单独显示文化收益状态；文化模块失败仍可查看。右键查看来源，明细按钮翻页。')
+  Controls.NetworkButton:SetToolTipString('只读商路、接收开关、已核对的宜居度代价和文化收益。右键查看来源，明细按钮翻页。')
   Controls.Lv4PercentButton:RegisterCallback(Mouse.eLClick,function() request("LV4_PERCENT_READ") end)
   Controls.ResearchReadButton:RegisterCallback(Mouse.eLClick,function() request("RESEARCH_READ") end)
   Controls.MeaningConfigButton:RegisterCallback(Mouse.eLClick,function() request('INSPIRE_STATUS') end)
@@ -261,7 +256,7 @@ local function initialize()
   Controls.TemplatesButton:RegisterCallback(Mouse.eRClick,function() request("DISCOUNT_READ",true) end)
   Controls.Lv4CopyButton:RegisterCallback(Mouse.eLClick,function() request("LV4_COPY_READ") end)
   Controls.BackgroundRoutesButton:RegisterCallback(Mouse.eLClick,function()
-    clearPanelWait();pendingToken=nil
+    ContextPtr:ClearUpdate();pendingToken=nil
     if not P.IsTestPlayer(Game.GetLocalPlayer()) then return end
     local data=ExposedMembers.SPC_P0_BackgroundRoutes
     localReport=P.VERSION.." | 后台路线（只看已有缓存）\n"
@@ -311,36 +306,14 @@ initialize=function()
  end)
  Controls.PerformanceSnapshotButton:SetToolTipString('受控自动GC试运行。左键只读结果；右键开启/关闭本次加载的自动调用，不会立即回收。不修改专业数据；失败后保持停用。')
  local function projectAction(fn)
-  clearPanelWait();pendingToken=nil;pendingAction=nil;fn()
+  ContextPtr:ClearUpdate();pendingToken=nil;pendingAction=nil;fn()
  end
  Controls.PerformanceReadButton:RegisterCallback(Mouse.eLClick,function()projectAction(timer.Read)end)
  Controls.PerformanceReadButton:RegisterCallback(Mouse.eRClick,function()projectAction(timer.Cancel)end)
- -- B579 amenity probe, isolated from the panel; delete with UI/NetworkAmenityProbe_UI.lua.
- local tips='左键逐项增减：0→1→2→3→2→1→0，清空后换组。右键只读。等简报出现再点，仅用存档副本。'
- Controls.AmenityProbeCaption:SetText('宜居度 A')
- Controls.AmenityProbeBCaption:SetText('宜居度 B')
- Controls.AmenityProbeButton:SetToolTipString('A 组（修改器）'..tips)
- Controls.AmenityProbeBButton:SetToolTipString('B 组（建筑属性）'..tips)
- local loaded,why=pcall(function()
-  include("NetworkAmenityProbe_UI")
-  amenityProbe=SPCNetworkAmenityProbeUI.New(P,function(s)localReport=s;status((s:gsub("\n","[NEWLINE]")))end,function(...)return UI.RequestPlayerOperation(...)end)
- end)
- if not loaded then print('[SPC][B579][AMENITY_UI] '..tostring(why))end
- local function amenityAction(name)
-  if amenityProbe and amenityProbe.Busy()then status('等待上次操作完成。');return end
-  projectAction(function()
-  if not amenityProbe then status('宜居度探针未能启动。');return end
-  local ok,err=pcall(amenityProbe[name])
-  if not ok then clearPanelWait();print('[SPC][B579][AMENITY_UI] '..tostring(err));status('宜居度探针出错：'..tostring(err))end
- end)end
- Controls.AmenityProbeButton:RegisterCallback(Mouse.eLClick,function()amenityAction('Step')end)
- Controls.AmenityProbeBButton:RegisterCallback(Mouse.eLClick,function()amenityAction('StepB')end)
- Controls.AmenityProbeBButton:RegisterCallback(Mouse.eRClick,function()amenityAction('Read')end)
- Controls.AmenityProbeButton:RegisterCallback(Mouse.eRClick,function()amenityAction('Read')end)
  Controls.PerformanceReadButton:SetToolTipString('左键只读计时报告；右键取消计时，不清空生产。已调用完成后不重试。')
 
 end
 ContextPtr:SetInitHandler(initialize)
 Events.LoadScreenClose.Add(showRoot)
 Events.SystemUpdateUI.Add(placeEntry)
-ContextPtr:SetShutdown(function() if amenityProbe then amenityProbe.Stop() end;if projectReadPulse then Events.GameCoreEventPublishComplete.Remove(projectReadPulse) end;Controls.OpenButton:SetHide(true);Events.SystemUpdateUI.Remove(placeEntry);ContextPtr:ClearUpdate();Events.LoadScreenClose.Remove(showRoot) end)
+ContextPtr:SetShutdown(function() if projectReadPulse then Events.GameCoreEventPublishComplete.Remove(projectReadPulse) end;Controls.OpenButton:SetHide(true);Events.SystemUpdateUI.Remove(placeEntry);ContextPtr:ClearUpdate();Events.LoadScreenClose.Remove(showRoot) end)

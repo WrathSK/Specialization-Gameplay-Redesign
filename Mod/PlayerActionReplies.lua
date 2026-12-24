@@ -121,10 +121,10 @@ function SPCPlayerActionReplies.New(epoch,version,scope)
   end
   local net=s.network
   if net~=nil then
-   local v=copy(net,{'pending'},{error=512});v.rows={}
+   local v=copy(net,{'enabled','cost','costPending','pending'},{error=512});v.rows={}
    for i,r in ipairs(net.rows or {})do
     if i>4 then over=true;break end
-    local row=copy(r,{'source','receiver','pending','level','received','count','total','points','exchangeReceivers','exchangeSum','n','targets'},{kind=16,error=512})
+    local row=copy(r,{'source','receiver','paid','pending','level','received','count','total','points','exchangeReceivers','exchangeSum','n','targets'},{kind=16,error=512})
     for _,k in ipairs({'sources','kinds'})do
      if r[k]~=nil then row[k]={}
       for j,x in ipairs(r[k])do

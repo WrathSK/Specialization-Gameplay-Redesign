@@ -30,8 +30,8 @@ def pipeline(*, cold=False, hold=False, active=True, restricted=False):
       PlayerOperations={EXECUTE_SCRIPT=1};packets={};requests=0;proofFailures=0
       routeRows={
        {OriginCityPlayer=0,OriginCityID=4,DestinationCityPlayer=0,DestinationCityID=2,TraderUnitID=10},
-       {OriginCityPlayer=0,OriginCityID=2,DestinationCityPlayer=0,DestinationCityID=1,TraderUnitID=11},
-       {OriginCityPlayer=0,OriginCityID=2,DestinationCityPlayer=0,DestinationCityID=5,TraderUnitID=12}}
+       {OriginCityPlayer=0,OriginCityID=1,DestinationCityPlayer=0,DestinationCityID=2,TraderUnitID=11},
+       {OriginCityPlayer=0,OriginCityID=5,DestinationCityPlayer=0,DestinationCityID=2,TraderUnitID=12}}
       routeCount=#routeRows
       for _,c in pairs(cities)do c.GetTrade=function()return {GetOutgoingRoutes=function()
         if uiReadFail then error('NATIVE_ROUTE_READ_UNAVAILABLE')end

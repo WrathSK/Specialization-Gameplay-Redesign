@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "f1404a72dbf578529a8bbac4459e39d8d8dc98a1026bc5069bc76064dfb3d14c",
+      "sha256": "3705a03c28273c52c0456de2a7af2eb507889a1222f91301b3b9122b0e7db792",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -159,9 +159,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "d6ce7f10b2b598da88255b6d09f22d00e79d35955a388a8a64fbd9637f4d0fe6",
+      "sha256": "16e02c8bda23e733db6fb3fea060835258fea04724cab169359557d76fb62723",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
@@ -531,9 +531,9 @@
       "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "f218441415137f6b3895a0026ecede99aa70996eb5f5bbd82e62c622544ae9d5",
+      "sha256": "e10aee56774751e8b50f7649d6c6b2815562502bcd564559a528af3e307e5f0a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "80006c619d2103add2e2f7c83a10f780c72dfca29df0d8564af74d150587285f",
+      "sha256": "85da9a333de24a16e7c0a07a28ef57b0491c7af0038c521c3e345ba55ccbd6ac",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579 amenity probe or build identity; S1235."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -578,9 +578,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B172_Inspiration_Automatic_Local.md"
     },
     "Mod/InstitutionPresentation.lua": {
-      "sha256": "41d6db6d8fc394e8dcc67d93f7f869dc68b08f1e81a323fcfeb785172ce17095",
+      "sha256": "292ccf945bb11f1439ef1104e99eb274920744e106353c79f8c65224e9498a44",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/InvestmentAction.lua": {
       "sha256": "da1d254912d2856924acaa1153a0498b9a4b0bcb083555b6d0222b3184e066a9",
@@ -609,34 +609,24 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "0ab1c77ac819207f9b3bd7eaf4520a3d65d37b5607b2bcf7fe24f6749888ea50",
+      "sha256": "202486119e2521d81c6512d27c8ea7eea1ad0c0b9c23c4e6a448eb4c59bed06c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NetworkInput.lua": {
-      "sha256": "c4a1b099ff082314b57e46154af7758e5bd64e9d00e212b8263fd0521e876336",
+      "sha256": "936c5886007c3115b7d71729fd996f01517807cd7c7a01799c6b03a0a9f761d3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/Data/NetworkReceptionCost.sql": {
-      "sha256": "46551049f17365bcaff35e72d638225287fd9406981a8fa3d238ec9a3ade7459",
+      "sha256": "b21f0e386968b7263c3689bb7351b17b69d6d260e521b611b3877fc754f0bad4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
-    },
-    "Mod/NetworkAmenityProbe.lua": {
-      "sha256": "15388391f61f772d506e1c2190e3a7925ce72f64eebae15026c2da54346c2550",
-      "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
-    },
-    "Mod/UI/NetworkAmenityProbe_UI.lua": {
-      "sha256": "da58cd5510f5b50d195f1fad8d4b043bea9d7a95caa37893e54fe436433a2570",
-      "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NetworkPresentation.lua": {
-      "sha256": "36ce6f2d4688df3a0bebac9941be65711ea56d0c8aed0235bb8140642521e085",
+      "sha256": "e2ff7f7f5c63e965fb567d4215820df120a1beef741e0303800cb049e6f33ddc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NetworkSender.lua": {
       "sha256": "7c8cd5237215aeb09345e9ac15b7356b83b3389d68f9957df36d8ead1a201675",
@@ -659,9 +649,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "5d14633a264967a223fafdb2f8004db1f4eb67817290b4a08f50c14fb230829d",
+      "sha256": "86cb93ecd0e3f5eb74e8f0a68e7ab622296e7f8e95d4fbd1c9f4b4af3b653871",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -679,9 +669,9 @@
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "57d9f662608848fbba66e5b149842cea47de3d1dd0a95d287a62e98fdf4fc0a8",
+      "sha256": "47c1c083fbe9e6c2b615256926607a2e8e5461257434a3fc6baecf6dac09129d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/ResearchChairModel.lua": {
       "sha256": "6eed6c8090d9836166c44250e585f45dda3368bcb0edd8380c716eaef5012485",
@@ -690,9 +680,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "6b6c936c0882f9a84bf39fe55ae14909be569674e4f8431164983dd0e9d6acec",
+      "sha256": "46f81553e11559cb07251867dbd377d9025b70a8fa89b8dc32dc4ff9c14ae857",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -798,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "822e8f223f779a41bc07aeed820a17aeb1dfd9a8d52649c5865f8e96ed388e19",
+      "sha256": "fd1a84a9719920758b6db05a89134fd26911dee8061666e7876e70f80be34722",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -814,9 +804,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "47d4641c58dc084ad29ce9b09ddf59a5ca1c363ab5eb6d9e704ebb5a14b6cf56",
+      "sha256": "012e2335f2ae0e4208180a356c3084c096fb3b2aac391649e5c6adcdcd3ad030",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -874,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "f88c9e6456e3f375e4dbc590cea72b32757b15852e0c18386785902c6e197ee2",
+      "sha256": "6b3aaab0e300b72ac20bd73b80c3b2b306dc56020b2d5e24f86e38a0af77cab6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1116,9 +1106,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B352_Refactor_S9a2.md"
     },
     "Mod/UI/CrewProjectOrder.lua": {
-      "sha256": "b982a04063b27801e21b0534448ad652736cddf89ce3b6f6cc49cb3521f026bc",
+      "sha256": "5022d06ee18c55713108ba50a65a3c4cfcb658263244a942bb9535030255c8d2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/UI/CrewProjectUI.lua": {
       "sha256": "cd9e915db1b6b33ce67d2ac3fa4d74d836c82db32823d700c50e158315293e1b",
@@ -1257,9 +1247,9 @@
       "provenance": "S0944 B442 connects the existing city presentation to the selected official and HD bases. Native interaction pending."
     },
     "Mod/UI/Institutions.lua": {
-      "sha256": "56fa042bfc6468812e394c11d3d76e91cb2ba8c9b0ca9c649e953c3e45073eda",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B578 D0075 network section or build identity; S1231.",
+      "sha256": "e8bc86fff475fc1098cc50af5885f71194125ba397a052eb7b01ccfcf1e57cbf",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B256_Icon_Size_Repair.md"
     },
     "Mod/UI/Institutions.xml": {
@@ -1287,14 +1277,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "b9a8ddec955e8f0a7567fc46ea32b535b147a5a8621ab1265ec348471fb220cb",
+      "sha256": "d69af64ea6a67b51076ef66a7b6c17ce7e61f5eaa1a827d2b93851e069552062",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "680688c8f96d0de39d252fbc5f94105ebb722389a6a52c4f41dec776a171bd83",
+      "sha256": "ee8efd086ff758903c128ce0267784543ba728288ca36c164d292f6aeddd9389",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B579.607 amenity comparison or build identity; S1239."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",
@@ -1422,9 +1412,9 @@
       "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "d06d9087fb8312b27ab6a6f9b038f1545bb579861c0a591fd78a325118f3e096",
+      "sha256": "2510e5bad1e391b9226204a0c5f4b7b6177cf87cf5cffbc02b7e78306162d1d5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "4a0e02be72676186c3a4dfaf5473b6ad5cac8470fa0be241283796a6dcd85b12",
@@ -1526,9 +1516,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B355_Refactor_S9b3.md"
     },
     "Mod/PlayerActionReplies.lua": {
-      "sha256": "e37d0153148d394f12040de217d59c55abcd77f1f1247c9c27942195010580fa",
+      "sha256": "549754e137b0699519895b45deef878bd4d477a5a51cc8017cf52c5ed43a9342",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B578 D0075 network section or build identity; S1231.",
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B363_Refactor_S9c6a.md"
     },
     "Mod/StoreDeferredLifecycle.lua": {
@@ -1700,9 +1690,19 @@
       "sha256": "d1891b931999d30b59ccd5a131143fe9b6c6e1e03f4d69ed760d0973f31e0139",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
+    },
+    "Mod/NetworkReception.lua": {
+      "sha256": "e0d3b44a81e1d40d54aea882092b9ce26ae19e3c20315b874018268dfba890f0",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+    },
+    "Mod/UI/NetworkReceptionUI.lua": {
+      "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     }
   },
-  "source_review": "S1153 scoped Lua 5.1 capacity states, sizing, atlas and packaging checks; native result pending.",
-  "source_runtime": "B544.571 / modinfo571 develop, 302 files.",
-  "tested_source_snapshot_sha256": "3237727c503f567b35735ed9ff05fc6243f4ddca12f291d83a28617c2de21dad"
+  "source_review": "S1243 D0076-D0078. CurrentGameplay 153/153. Targeted 220/220. Native playtest required.",
+  "source_runtime": "B580.608 / modinfo608 develop, 318 files.",
+  "tested_source_snapshot_sha256": "c67de34462796aa22aca1a8f6aff5d6ed7367bef881d633e16db9b4102dc93a4"
 }

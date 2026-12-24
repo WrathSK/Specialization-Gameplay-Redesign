@@ -146,6 +146,15 @@ function M.Start(P,shared)
   local plot=assert(Map.GetPlot(found:GetX(),found:GetY()),'CN_PLOT_UNKNOWN'):GetIndex()
   assert(int(plot),'CN_PLOT_UNKNOWN');return f.identity,plot
  end
+ -- NET-007 comparison reads only the source ledger, never a receiving city's workers.
+ function d.NetworkPayload(pid,c)
+  validate()
+  local config=PlayerConfigurations and PlayerConfigurations[pid]
+  local own=config and config:GetCivilizationTypeName();assert(d.allowedCivilizations[own],'CN_OWNER_CIV_UNKNOWN')
+  local set=M.Source(store.ExpeditionInsights(pid,c),own)
+  for civ in pairs(set)do assert(d.allowedCivilizations[civ],'CN_HISTORY_CIV_UNKNOWN')end
+  return set
+ end
  local function source(batch,pid,id)
   if batch.sources[id]then return batch.sources[id]end
   local out={set={},eligible=false,provenance='CONFIRMED'};batch.sources[id]=out
@@ -160,10 +169,7 @@ function M.Start(P,shared)
    assert(f.activeStatus=='KNOWN' and int(f.active),'CN_SOURCE_ACTIVE_UNKNOWN')
    if f.active<4 then return end
    assert(f.active==4 and f.potential==4,'CN_SOURCE_LEVEL_INVALID');out.eligible=true
-   local config=PlayerConfigurations and PlayerConfigurations[pid]
-   local own=config and config:GetCivilizationTypeName();assert(d.allowedCivilizations[own],'CN_OWNER_CIV_UNKNOWN')
-   out.set=M.Source(store.ExpeditionInsights(pid,c),own)
-   for civ in pairs(out.set)do assert(d.allowedCivilizations[civ],'CN_HISTORY_CIV_UNKNOWN')end
+   out.set=d.NetworkPayload(pid,c)
    assert(c:GetOwner()==pid and ref(c)==out.reference,'CN_SOURCE_CHANGED')
   end)
   local k=key(pid,id);local old=sourceSamples[k]
@@ -390,6 +396,7 @@ function M.Start(P,shared)
     phase='PLAYER_RECONCILIATION';failureOwner=pid;failureCity=nil
     local changed=scope and (scope.changed or scope.city~=nil and {[scope.city]=true})
     local affected={};local indexed=true
+    if scope and scope.switchOnly then affected[scope.city]=true;changed={} end
     if changed then for source,isChanged in pairs(changed)do if isChanged then
      affected[source]=true;local prior=dependents.Dependents(pid,source)
      if prior then for cid in pairs(prior)do affected[cid]=true end else indexed=false end

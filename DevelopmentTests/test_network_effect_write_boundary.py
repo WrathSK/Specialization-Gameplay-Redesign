@@ -248,7 +248,7 @@ assert(created+removed==writes and cn.records['0:1'].writeUnconfirmed.n==2 and a
 for i=1,100 do fixturePublication()end
 assert(created+removed==writes)
 restoreCultureWriter()
-send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3)
+send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3)
 assert(amount(c)==6 and not cn.records['0:1'].writeUnconfirmed and not cn.errors['0:1'])
 assert(cn.records['0:1'].contributions[4].provenance=='CONFIRMED')
 """)
@@ -297,7 +297,7 @@ P.CreateBuilding=function(q,id)
  if q.city==c and id=='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_2'then return end
  return create(q,id)
 end
-local routes='0,4,0,2,10;0,2,0,1,11;0,2,0,5,12'
+local routes='0,4,0,2,10;0,1,0,2,11;0,5,0,2,12'
 send(routes,3)
 local r=cn.records['0:1']
 assert(amount(c)==2 and r.n==3 and r.loaded and r.writeUnconfirmed.n==2)
@@ -328,7 +328,7 @@ assert(not cn.errors['0:1'] and amount(cities[5])==6 and not net.TransactionCurr
 local c=cities[1]
 cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4
 complete(4,1);complete(4,2);complete(3,7)
-send('0,4,0,2,10;0,3,0,2,13;0,2,0,1,11',3)
+send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
 assert(amount(c)==3)
 local create=P.CreateBuilding
 P.CreateBuilding=function(q,id)
@@ -375,7 +375,7 @@ SPCStandardizationCatalog.Build=function(P)
 end
 knowledge[3].learned.BUILDING_MONUMENT={district='DISTRICT_CITY_CENTER',tier=1}
 Locale={Lookup=function(s)return s end}
-standardRoutes='0,3,0,2,10;0,2,0,1,11'
+standardRoutes='0,3,0,2,10;0,1,0,2,11'
 function monument(c)
  for _,n in ipairs({10,12,14})do
   if c.present['BUILDING_SPC_STD_MONUMENT_'..n]then return n end
@@ -435,7 +435,7 @@ P.HasBuilding=function(b,id)
  if b.city==ai and id:find('BUILDING_SPC_STD_',1,true)then foreignReads=foreignReads+1 end
  return read(b,id)
 end
-send('0,5,0,2,10;0,3,0,2,11;0,2,0,1,12',3);fire('LoadScreenClose')
+send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3);fire('LoadScreenClose')
 local before=foreignReads
 for i=1,20 do fixturePublication()end
 fire('PlayerTurnActivated',0)

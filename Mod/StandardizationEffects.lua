@@ -217,6 +217,14 @@ function SPCStandardizationEffects.Start(P,shared)
   if not ok then result.error=code(why);result.targets={}end
   return result
  end
+ -- For each eligible template, construction = 10 + 2L and purchase = 2L.
+ -- These strictly co-vary, so the existing per-target ceiling compares both.
+ function d.NetworkPayload(pid,c)
+  validate()
+  local s=source({sources={}},pid,c:GetID())
+  assert(s.eligible and not s.error and not s.warning,s.error or s.warning or 'STD_PAYLOAD_PENDING')
+  return s.targets
+ end
  local function network(batch,pid)
   local bridge=assert(shared.NetworkBridge,'STD_NETWORK_UNAVAILABLE')
   local input=bridge.Input(pid)
@@ -350,14 +358,16 @@ function SPCStandardizationEffects.Start(P,shared)
     if ok then batch.view=view else batch.networkError=code(view)end
     local changed=scope and (scope.changed or scope.city~=nil and {[scope.city]=true});local live={}
     local affected={};local indexed=true
-    if changed then
+    local single=scope and scope.switchOnly and scope.city
+    if single then affected[single]=true
+    elseif changed then
      for source,isChanged in pairs(changed)do if isChanged then
       affected[source]=true;local prior=dependents.Dependents(pid,source)
       if prior then for cid in pairs(prior)do affected[cid]=true end else indexed=false end
      end end
      if ok and indexed then for cid,sources in pairs(view.recipients)do for source in pairs(sources)do if changed[source]then affected[cid]=true;break end end end end
     end
-    for _,c in p:GetCities():Members()do
+    for _,c in SPCRuntimeWork.Cities(p:GetCities(),single and scope or nil)do
      local cid=c:GetID();local k=key(pid,cid);live[k]=true;local old=d.records[k]
      local visit=not changed or affected[cid] or not old
      if changed and not indexed then
@@ -373,7 +383,7 @@ function SPCStandardizationEffects.Start(P,shared)
       end
      end
     end
-    for k,r in pairs(d.records)do if r.owner==pid and not live[k]then d.records[k]=nil;dependents.Remove(pid,r.city);d.errors[k]=nil;cleaned[k]=nil end end
+    for k,r in pairs(d.records)do if r.owner==pid and (not single or r.city==single) and not live[k]then d.records[k]=nil;dependents.Remove(pid,r.city);d.errors[k]=nil;cleaned[k]=nil end end
     return accepted
    end,taking)
   end)

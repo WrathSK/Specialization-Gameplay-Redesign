@@ -34,9 +34,11 @@ function M.Signature(v)
   local t=s[k];parts[#parts+1]=tostring(type(t))
   for _,field in ipairs({'age','state','cursor','percent','nextAge'})do parts[#parts+1]=tostring(type(t)=='table' and t[field] or nil)end
  end
+ local network=v.network or {}
+ parts[#parts+1]=table.concat({tostring(network.enabled),tostring(network.cost),tostring(network.costPending)},'/')
  for _,r in ipairs(M.NetworkRows(v))do
   local ids={};for _,x in ipairs(r.sources or {})do ids[#ids+1]=tostring(type(x)=='table'and x.city or x)end
-  parts[#parts+1]=table.concat({tostring(r.kind),tostring(r.source),tostring(r.receiver),tostring(r.pending),tostring(r.level),tostring(r.received),
+  parts[#parts+1]=table.concat({tostring(r.kind),tostring(r.source),tostring(r.receiver),tostring(r.paid),tostring(r.pending),tostring(r.level),tostring(r.received),
    tostring(r.count),tostring(r.total),tostring(r.points),tostring(r.exchangeReceivers),tostring(r.exchangeSum),tostring(r.n),tostring(r.targets),tostring(r.error),
    table.concat(ids,','),table.concat(r.kinds or {},',')},'/')
  end
@@ -49,7 +51,7 @@ end
 function M.Matches(v,pid,cid,x,y)
  -- Identity and freshness only; the Gameplay presentation producer owns the shape.
  return v~=nil and not v.error and v.owner==pid and v.cityID==cid and v.x==x and v.y==y
-  and (M.BySpecialization[v.specialization]~=nil or v.institutionArchive~=nil)
+  and (M.BySpecialization[v.specialization]~=nil or v.institutionArchive~=nil or #M.NetworkRows(v)>0 or v.network and v.network.enabled==true)
 end
 function M.Filter(data,owned)
  -- Copy only display tables we change; never edit CitySupport's shared data.
@@ -150,12 +152,18 @@ end
 local roman={'I','II','III','IV'}
 local function net(key,...)return Locale.Lookup('LOC_SPC_NETWORK_'..key,...)end
 function M.NetworkRows(v)return v and v.network and v.network.rows or {}end
+function M.NetworkHeader(v)
+ local b=v.network
+ if not b or b.enabled==nil then return net('HEADER')end
+ return net('HEADER')..' · '..net(b.enabled and 'ON' or 'OFF')..' · '..net('PRICE',0-(b.cost or 0))..(b.costPending and ' …' or '')
+end
 function M.NetworkName(row)return net(row.kind)end
 function M.NetworkIcon(row)
  return ({RESEARCH='ICON_DISTRICT_CAMPUS',INDUSTRY='ICON_DISTRICT_INDUSTRIAL_ZONE',CULTURE='ICON_DISTRICT_THEATER',HUB='ICON_DISTRICT_COMMERCIAL_HUB'})[row.kind]
 end
 function M.NetworkState(row)
  if row.pending then return net('STATE_PENDING')end
+ if row.paid then return net('PAID')end
  if row.kind=='HUB' then return net('STATE_HUB',#(row.kinds or {}))end
  if row.source and row.receiver then return net('STATE_BOTH')end
  if row.source then return row.level and net('STATE_SOURCE_LEVEL',roman[row.level] or tostring(row.level)) or net('STATE_SOURCE')end
@@ -187,6 +195,7 @@ function M.NetworkTooltip(row,v)
   if row.source then lines[#lines+1]=net('INDUSTRY_SOURCE',level(type(v.active)=='number' and v.active or nil))end
   if row.receiver then lines[#lines+1]=net('INDUSTRY_RECEIVER',names(v.owner,row.sources),row.targets or 0)end
  end
+ if row.paid then lines[#lines+1]=net('PAID')end
  if row.pending then lines[#lines+1]=net('PENDING_HELP')end
  if row.error then lines[#lines+1]=net('ERROR_HELP')end
  return table.concat(lines,'[NEWLINE][NEWLINE]')

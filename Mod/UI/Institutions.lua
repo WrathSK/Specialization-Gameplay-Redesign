@@ -59,8 +59,8 @@ local function render(data,v)
  end
  networks:ResetInstances()
  local list=M.NetworkRows(v)
- Controls.NetworkHeaderGrid:SetHide(#list==0)
- Controls.NetworkHeader:SetText(Locale.Lookup('LOC_SPC_NETWORK_HEADER'))
+ Controls.NetworkHeaderGrid:SetHide(#list==0 and not (v.network and v.network.enabled))
+ Controls.NetworkHeader:SetText(M.NetworkHeader(v))
  for _,entry in ipairs(list)do
   local row=networks:GetInstance()
   row.Icon:SetIcon(M.NetworkIcon(entry),32);row.Icon:SetSizeVal(32,32)

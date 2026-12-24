@@ -171,6 +171,30 @@ class ProductionPanelProfiles(unittest.TestCase):
                 self.assertEqual(bases, ['DL_ProductionPanel' if hd else
                     ('ProductionPanel_Babylon_Heroes' if heroes else 'ProductionPanel')])
 
+    def test_receive_networks_is_a_single_instant_action_in_each_profile(self):
+        for hd,heroes in ((False,False),(False,True),(True,False)):
+            with self.subTest(hd=hd,heroes=heroes):
+                panel(hd,heroes)[0].execute("""
+                    local shared=ExposedMembers.SPC_P0
+                    shared.NetworkBridge={epoch=17}
+                    local v={owner=0,city=9,x=10,y=11,enabled=false,revision=3,token='city-token',preview={'CULTURE'}}
+                    shared.NetworkReception={views={['0:9']=v},revision=3,ready=true}
+                    local data=GetData()
+                    local item=data.ProjectItems[7]
+                    assert(#data.ProjectItems==7 and item.Type=='PROJECT_SPC_NETWORK_RECEPTION')
+                    assert(item.Cost==0 and item.TurnsLeft==0 and item.ToolTip:find('CULTURE') and not item.Disabled)
+                    local n=#sent
+                    AdvanceProject(c,item)
+                    local p=sent[n+1]
+                    assert(#sent==n+1 and p.OnStart=='SPC_SetNetworkReception' and p.CityID==9 and p.Turn==6)
+                    assert(p.Token==v.token and p.Epoch==17 and p.Enabled==1 and p.Revision==3 and #nativeOps==0)
+                    v.enabled=true;v.revision=4
+                    queueSelected=true;AdvanceProject(c,item)
+                    assert(#sent==n+1 and #nativeOps==0)
+                    AdvanceProject(c,GetData().ProjectItems[7])
+                    assert(#nativeOps==0 and #sent==n+2 and sent[n+2].Enabled==0)
+                """)
+
     def test_official_action_rows_open_once_and_never_enqueue(self):
         panel()[0].execute("""
             local data=GetData()

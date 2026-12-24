@@ -4,7 +4,7 @@
 SPCNetworkPresentation={}
 local M=SPCNetworkPresentation
 -- Output thresholds: Research guides from ACTIVE I, Industry templates from III,
--- Culture records from IV. Lower levels reach the hub but carry nothing.
+-- Culture records from IV. Only eligible sources contribute.
 M.SourceLevel={RESEARCH=1,INDUSTRY=3,CULTURE=4}
 M.Order={'RESEARCH','INDUSTRY','CULTURE'}
 local function summary(service,...)
@@ -25,6 +25,11 @@ function M.Read(shared,pid,c,identity,active)
  local exchange=summary(shared.ResearchExchange,pid,cid)
  local culture=summary(shared.CultureNetwork,pid,c)
  local std=summary(shared.StandardizationEffects,pid,c)
+ local service=shared.NetworkReception
+ local v=service and service.views and service.views[pid..':'..cid]
+ if v and (v.owner~=pid or v.city~=cid or v.x~=c:GetX() or v.y~=c:GetY() or ok and net.token~=v.token)then v=nil end
+ local failed=service and service.errors and service.errors[pid] and service.errors[pid][cid]
+ local paid={};for _,kind in ipairs(v and v.charged or {})do paid[kind]=true end
  local rows={}
  local function add(row)
   if ok and net.pending then row.pending=true end
@@ -36,7 +41,7 @@ function M.Read(shared,pid,c,identity,active)
   local row={kind=kind}
   local outputs=identity==kind and level>=M.SourceLevel[kind]
   if ok then
-   row.source=outputs and net.kind==kind and net.reaches==true
+   row.source=outputs and net.kind==kind
    row.receiver=net.receives[kind]~=nil or net.self[kind]==true
   end
   if kind=='RESEARCH' then
@@ -57,9 +62,17 @@ function M.Read(shared,pid,c,identity,active)
    if ok then row.receiver=row.receiver and ((std.targets or 0)>0 or std.failed==true)else row.receiver=(std.targets or 0)>0 end
    if std.unconfirmed or std.failed then row.pending=true end
   end
+  if row.source and row.receiver and kind~='RESEARCH' then
+   row.sources[#row.sources+1]=cid;table.sort(row.sources)
+  end
+  if paid[kind]then
+   row.paid=true;row.receiver=true
+   if failed or v.pending then row.pending=true end
+   if ok and net.receives[kind] and (not row.sources or #row.sources==0)then row.sources=list(net.receives[kind])end
+  end
   if kind=='RESEARCH' and chair.failed and row.receiver then row.pending=true end
   if row.source or row.receiver then add(row)end
  end
  if ok and net.hub and #net.hub>0 then add({kind='HUB',kinds=list(net.hub)})end
- return {rows=rows,pending=pending or nil,error=not ok and tostring(net) or nil}
+ return {rows=rows,enabled=v and v.enabled,cost=v and #v.charged,costPending=(v and v.pending or failed~=nil) and true or nil,pending=pending or nil,error=not ok and tostring(net) or nil}
 end

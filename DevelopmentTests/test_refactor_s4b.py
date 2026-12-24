@@ -46,7 +46,7 @@ def standard(ready=True,cold=False):
     """)
     if cold:l.execute("cities[1].present.BUILDING_SPC_STD_14=true")
     l.execute((ROOT/'Mod/StandardizationEffects.lua').read_text());l.execute('SPCStandardizationEffects.Start(P,shared);std=shared.StandardizationEffects')
-    if ready:l.execute("send('0,5,0,2,10;0,3,0,2,11;0,2,0,1,12',3);fire('LoadScreenClose')")
+    if ready:l.execute("send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3);fire('LoadScreenClose')")
     return l
 
 
@@ -75,7 +75,7 @@ class NetworkProof(unittest.TestCase):
 local c=cities[1];local id='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_0'
 c.present[id]=true;c.locations[id]=100
 cities[3].fail=true
-send('0,3,0,2,10;0,2,0,1,11',2)
+send('0,3,0,2,10;0,1,0,2,11',2)
 local v=net.CurrentCultureBatch(0)
 assert(v.input.routeValidity=='VERIFIED' and v.input.provenance[3].status=='UNKNOWN')
 assert(not net.TransactionCurrent(0))
@@ -86,7 +86,7 @@ v.rolesPending[1]=nil
 assert(net.CurrentCultureBatch(0).rolesPending[1])
 """)
     def test_confirmed_route_loss_prunes_only_its_paths(self):
-        l=culture();l.execute("cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4;complete(4,1);complete(3,2);send('0,4,0,2,10;0,3,0,2,11;0,2,0,1,12',3);assert(amount(cities[1])==2);units[10]=nil;net.CheckEvidence(false);assert(amount(cities[1])==1 and net.Input(0).validity=='VERIFIED' and net.Input(0).continuityOnly);assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')")
+        l=culture();l.execute("cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4;complete(4,1);complete(3,2);send('0,4,0,2,10;0,3,0,2,11;0,1,0,2,12',3);assert(amount(cities[1])==2);units[10]=nil;net.CheckEvidence(false);assert(amount(cities[1])==1 and net.Input(0).validity=='VERIFIED' and net.Input(0).continuityOnly);assert(net.CurrentDomesticPartners(0,cities[2]).validity=='UNKNOWN')")
     def test_known_center_loss_survives_other_fact_failure(self):
         l=culture();l.execute("complete(4,1);cn.SourceChanged(0,4);assert(amount(cities[1])==1);cities[2].kind='NONE';cities[2].potential=0;cities[2].active=nil;net.Refresh(0);assert(amount(cities[1])==0)")
     def test_unknown_owner_is_not_negative_and_numeric_owner_loss_is(self):
@@ -316,9 +316,9 @@ assert(ownedGold(cities[2])==6 and view(2).stage=='RETAINED')
 
 class CultureRetention(unittest.TestCase):
     def test_mixed_union_and_equal_history_recovery(self):
-        l=culture();l.execute("cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4;complete(3,1);complete(4,2);send('0,4,0,2,10;0,3,0,2,11;0,2,0,1,12',3);assert(amount(cities[1])==2);cities[4].historyUnknown=true;complete(3,3);cn.SourceChanged(0,3);assert(amount(cities[1])==3);assert(cn.records['0:1'].provenance[4].status=='RETAINED');cities[4].historyUnknown=false;cn.SourceChanged(0,4);assert(cn.records['0:1'].provenance[4].status=='CONFIRMED')")
+        l=culture();l.execute("cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4;complete(3,1);complete(4,2);send('0,4,0,2,10;0,3,0,2,11;0,1,0,2,12',3);assert(amount(cities[1])==2);cities[4].historyUnknown=true;complete(3,3);cn.SourceChanged(0,3);assert(amount(cities[1])==3);assert(cn.records['0:1'].provenance[4].status=='RETAINED');cities[4].historyUnknown=false;cn.SourceChanged(0,4);assert(cn.records['0:1'].provenance[4].status=='CONFIRMED')")
     def test_confirmed_source_loss_then_unknown_cannot_resurrect(self):
-        l=culture();l.execute("complete(4,1);cn.SourceChanged(0,4);assert(amount(cities[1])==1);net.CheckEvidence(false);cities[4].active=3;cn.SourceChanged(0,4);assert(amount(cities[1])==0);cities[4].active=nil;send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3);assert(amount(cities[1])==0)")
+        l=culture();l.execute("complete(4,1);cn.SourceChanged(0,4);assert(amount(cities[1])==1);net.CheckEvidence(false);cities[4].active=3;cn.SourceChanged(0,4);assert(amount(cities[1])==0);cities[4].active=nil;send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);assert(amount(cities[1])==0)")
     def test_unknown_source_reference_preserves_completed_civilizations(self):
         l=culture();l.execute("complete(4,1);cn.SourceChanged(0,4);local read=cities[4].GetProperty;cities[4].GetProperty=function()error('REFERENCE_UNAVAILABLE')end;cn.SourceChanged(0,4);assert(amount(cities[1])==1 and cn.records['0:1'].provenance[4].status=='RETAINED');cities[4].GetProperty=read;cn.SourceChanged(0,4);assert(amount(cities[1])==1)")
     def test_whole_hold_demotes_source_provenance(self):
@@ -331,7 +331,7 @@ c.present[id]=true;c.locations[id]=100
 cities[4].historyUnknown=true
 fire('LoadScreenClose')
 assert(not net.TransactionCurrent(0))
-send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3)
+send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3)
 assert(net.TransactionCurrent(0))
 local restored=cn.records['0:1']
 assert(amount(c)==1 and restored.loaded and restored.retained)
@@ -361,7 +361,7 @@ class StandardizationRetention(unittest.TestCase):
         l=standard(ready=False)
         l.execute("""
 knowledge[3]=false
-send('0,5,0,2,10;0,3,0,2,11;0,2,0,1,12',3)
+send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3)
 assert(net.TransactionCurrent(0) and stdValue(1)==0)
 assert(std.records['0:1'].loaded and std.records['0:1'].retained)
 knowledge[3]={learned={},districts={learned={}}}
@@ -370,7 +370,7 @@ assert(stdValue(1)==14 and not std.records['0:1'].loaded and propertyWrites==0)
 """)
 
     def test_cold_exception_A_exact_hold_then_event_recompute(self):
-        l=standard(False,True);l.execute("cities[3].active=2;knowledge[5]=false;send('0,5,0,2,10;0,3,0,2,11;0,2,0,1,12',3);assert(stdValue(1)==14 and std.records['0:1'].loaded and std.records['0:1'].retained);knowledge[5]={learned={},districts={learned={}}};std.SourceChanged(0,5);assert(stdValue(1)==0 and not std.records['0:1'].loaded and propertyWrites==0)")
+        l=standard(False,True);l.execute("cities[3].active=2;knowledge[5]=false;send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3);assert(stdValue(1)==14 and std.records['0:1'].loaded and std.records['0:1'].retained);knowledge[5]={learned={},districts={learned={}}};std.SourceChanged(0,5);assert(stdValue(1)==0 and not std.records['0:1'].loaded and propertyWrites==0)")
 
 
 class DevelopmentContainment(unittest.TestCase):

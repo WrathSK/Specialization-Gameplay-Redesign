@@ -20,13 +20,13 @@ for _,name in ipairs({'Commerce','CapitalInvestment','DevelopmentInvestment','Re
  shared[name]={AcceptFact=outside}
 end
 for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','IndustrySupport','ResearchInfrastructure',
- 'ResearchCross','ResearchApply','ResearchChair','CultureAesthetic','CultureMeaning','CultureInspiration',
+ 'ResearchCross','ResearchApply','ResearchChair','ResearchExchange','CultureAesthetic','CultureMeaning','CultureInspiration',
  'CultureInsightsTourism','DialogueEffects'})do shared[name]={AcceptFact=function()return true end}end
 function historyFact(id,topic)
  fc.Emit({owner=0,cityID=id,kinds={'HISTORY'},topic=topic,cause='HISTORY_COMMITTED'})
 end
 function drain()fc.Flush();bindings.Flush()end
-routes='0,4,0,2,10;0,5,0,2,11;0,2,0,1,12'
+routes='0,4,0,2,10;0,5,0,2,11;0,1,0,2,12'
 """)
     if ready:
         lua.execute("send(routes,3);drain();assert(net.TransactionCurrent(0) and stdValue(1)==14)")
@@ -45,19 +45,19 @@ local rawCreate,rawRemove=P.CreateBuilding,P.RemoveBuilding
 local writes=0
 P.CreateBuilding=function(q,id)if id:find('CULTURE_NETWORK',1,true) then writes=writes+1 end;return rawCreate(q,id)end
 P.RemoveBuilding=function(b,id)if id:find('CULTURE_NETWORK',1,true) then writes=writes+1 end;return rawRemove(b,id)end
-send('0,3,0,2,10;0,4,0,2,11;0,2,0,1,12',3);drain()
-assert(net.TransactionCurrent(0) and amount(c)==2 and amount(cities[2])==0 and writes==0)
+send('0,3,0,2,10;0,4,0,2,11;0,1,0,2,12',3);drain()
+assert(net.TransactionCurrent(0) and amount(c)==2 and amount(cities[2])==0 and amount(cities[3])==1 and writes==1)
 assert(cn.records['0:1'].loaded and next(cn.records['0:1'].contributions)==nil)
 local n=historyReads[4]
 for i=1,100 do drain()end
-assert(historyReads[4]==n and writes==0)
+assert(historyReads[4]==n and writes==1)
 cities[4].historyUnknown=false
 historyFact(4,'INSIGHTS');drain()
-assert(amount(c)==2 and amount(cities[2])==2 and writes==1)
+assert(amount(c)==2 and amount(cities[2])==2 and amount(cities[4])==1 and writes==3)
 assert(not cn.records['0:1'].loaded and not cn.errors['0:1'])
 assert(cn.records['0:1'].provenance[3].status=='CONFIRMED' and cn.records['0:1'].provenance[4].status=='CONFIRMED')
 complete(4,3);historyFact(4,'INSIGHTS');drain()
-assert(amount(c)==3 and amount(cities[2])==3 and writes==3 and propertyWrites==0)
+assert(amount(c)==3 and amount(cities[2])==3 and amount(cities[4])==2 and writes==7 and propertyWrites==0)
 """)
 
     def test_confirmed_route_loss_fences_proof_before_the_cold_aggregate_can_reconcile(self):
@@ -67,7 +67,7 @@ cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4
 complete(3,1);complete(4,2);cities[4].historyUnknown=true
 local c=cities[1];local id='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_1'
 c.present[id]=true;c.locations[id]=100
-send('0,3,0,2,10;0,4,0,2,11;0,2,0,1,12',3);drain()
+send('0,3,0,2,10;0,4,0,2,11;0,1,0,2,12',3);drain()
 assert(amount(c)==2 and cn.records['0:1'].loaded and net.TransactionCurrent(0))
 units[10]=nil
 net.CheckEvidence(false);drain()
@@ -75,7 +75,7 @@ assert(not net.TransactionCurrent(0) and net.Input(0).continuityOnly and amount(
 cities[4].historyUnknown=false
 historyFact(4,'INSIGHTS');drain()
 assert(not net.TransactionCurrent(0) and amount(c)==2 and cn.records['0:1'].loaded)
-send('0,4,0,2,11;0,2,0,1,12',2);drain()
+send('0,4,0,2,11;0,1,0,2,12',2);drain()
 assert(net.TransactionCurrent(0) and amount(c)==1 and not cn.records['0:1'].loaded)
 assert(not cn.records['0:1'].contributions[3] and propertyWrites==0)
 """)
@@ -102,7 +102,7 @@ cities[2].present[id]=true
 cities[3].fail=true
 complete(4,1)
 units[13]={}
-send('0,4,0,1,10;0,5,0,2,11;0,3,0,2,12;0,2,0,5,13',4);drain()
+send('0,4,0,1,10;0,5,0,2,11;0,3,0,2,12;0,5,0,2,13',4);drain()
 local culture,industry=net.CurrentCultureBatch(0),net.CurrentIndustryBatch(0)
 assert(amount(cities[1])==1 and not cn.records['0:1'].loaded)
 assert(stdValue(5)==0 and not net.TransactionCurrent(0))
@@ -122,7 +122,7 @@ local c=cities[2];local id='BUILDING_SPC_CULTURE_NETWORK_COMMERCE_0'
 c.present[id]=true;c.locations[id]=200
 complete(4,1)
 cities[3].kind='COMMERCE';cities[3].potential=nil;cities[3].active=0
-send('0,4,0,3,10;0,3,0,2,11;0,2,0,5,12',3);drain()
+cities[2].reception=true;send('0,4,0,3,10;0,2,0,3,11;0,5,0,2,12',3);drain()
 local v=net.CurrentCultureBatch(0)
 assert(amount(c)==1 and cn.records['0:2'].loaded and amount(cities[5])==0)
 assert(v.rolesPending[3] and v.rolesPending[2] and not v.rolesPending[5])
@@ -140,7 +140,7 @@ assert(amount(c)==1 and not cn.records['0:2'].loaded and amount(cities[5])==0)
         lua.execute("""
 local c=cities[3]
 c.kind='CULTURE';c.potential=nil;c.active=0
-send('0,3,0,2,10;0,2,0,1,11',2);drain()
+send('0,3,0,2,10;0,1,0,2,11',2);drain()
 assert(cn.records['0:1'].loaded and net.CurrentCultureBatch(0).rolesPending[1])
 local revision=net.Input(0).inputVersion
 local reads=counts.city_scan
@@ -174,7 +174,8 @@ assert(amount(c)==1 and amount(capital)==1 and not cn.records['0:2'].loaded)
         lua.execute("""
 cities[3].fail=true;complete(4,1)
 send(routes,3);drain()
-assert(not net.CurrentCultureBatch(0).rolesPending and not net.CurrentIndustryBatch(0).rolesPending)
+local cul,ind=net.CurrentCultureBatch(0).rolesPending,net.CurrentIndustryBatch(0).rolesPending
+assert(cul[3] and ind[3] and not cul[1] and not ind[1] and not cul[2] and not ind[2])
 assert(amount(cities[1])==1 and stdValue(1)==14 and not net.TransactionCurrent(0))
 """)
 

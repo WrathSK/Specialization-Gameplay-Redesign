@@ -13,7 +13,7 @@ R = Path(__file__).resolve().parents[1]
 M = R/'Mod'
 
 # Real NetworkBridge + CultureNetwork fixture: city 4 (Culture IV) routes to the
-# Commerce hub 2, which distributes to 1 and 5. City 1 is the Research capital
+# Commerce hub 2, where 1 and 5 opt in via their own routes. City 1 is the Research capital
 # (self access, ACTIVE III); city 3 has no specialization.
 def culture():
     from test_culture_network import fixture
@@ -33,7 +33,7 @@ class BridgeRole(unittest.TestCase):
     def test_roles_from_accepted_view(self):
         l = culture()
         l.execute("s2=net.CitySummary(0,cities[2]);s4=net.CitySummary(0,cities[4]);s5=net.CitySummary(0,cities[5]);s3=net.CitySummary(0,cities[3])")
-        self.assertEqual(l.eval("joined(s2.hub)"), 'CULTURE')            # Commerce hub distributes what reaches it
+        self.assertEqual(l.eval("joined(s2.hub)"), 'CULTURE,INDUSTRY,RESEARCH')            # All three cities contribute
         self.assertEqual(l.eval("joined(s2.receives.CULTURE)"), '4')
         self.assertTrue(l.eval("s4.kind=='CULTURE' and s4.reaches"))     # source routed to a hub
         self.assertIsNone(l.eval("s4.hub"))
@@ -47,7 +47,7 @@ class BridgeRole(unittest.TestCase):
         self.assertIsNone(l.eval("counts.derive_executed"))
         self.assertIsNone(l.eval("counts.derived_cache_miss"))
         self.assertEqual(l.eval("joined(net.CitySummary(0,cities[2]).receives.CULTURE)"), '4')
-        self.assertEqual(l.eval("joined(net.CitySummary(0,cities[2]).hub)"), 'CULTURE')
+        self.assertEqual(l.eval("joined(net.CitySummary(0,cities[2]).hub)"), 'CULTURE,INDUSTRY,RESEARCH')
 
     def test_unavailable_view_raises(self):
         from test_culture_network import fixture
@@ -67,7 +67,7 @@ class Rows(unittest.TestCase):
         # Source: Culture IV routed to a hub.
         self.assertTrue(l.eval("find(r4,'CULTURE').source"))
         # Hub row for the Commerce center, plus what it receives itself.
-        self.assertEqual(l.eval("joined(find(r2,'HUB').kinds)"), 'CULTURE')
+        self.assertEqual(l.eval("joined(find(r2,'HUB').kinds)"), 'CULTURE,INDUSTRY,RESEARCH')
         self.assertTrue(l.eval("find(r2,'CULTURE').receiver"))
         # No participation, no section.
         self.assertEqual(l.eval("#r3.rows"), 0)
@@ -76,12 +76,14 @@ class Rows(unittest.TestCase):
     def test_output_needs_the_design_level(self):
         l = culture()
         # Culture outputs from IV only; a lower level reaching the hub is no source row.
+        l.execute("cities[4].active=3;net.Refresh(0);cn.Audit()")
         self.assertIsNone(l.eval("find(rows(4,'CULTURE',3),'CULTURE')"))
         # Research outputs from I: the capital self-access makes city 1 a source.
         l.execute("r=rows(1,'RESEARCH',3)")
         self.assertTrue(l.eval("find(r,'RESEARCH').source and find(r,'RESEARCH').level==3"))
-        # Industry outputs from III; city 5 is Industry III but routes to no hub.
-        self.assertIsNone(l.eval("find(rows(5,'INDUSTRY',3),'INDUSTRY')"))
+        # D0078 Industry III is a source even after all routes close.
+        l.execute("send('',0)")
+        self.assertTrue(l.eval("find(rows(5,'INDUSTRY',3),'INDUSTRY').source"))
 
     def test_receiver_without_effect_shows_no_row(self):
         l = culture()
@@ -115,7 +117,8 @@ class Rows(unittest.TestCase):
         self.assertTrue(l.eval(culture_row + ".receiver and " + culture_row + ".pending"))
         self.assertIn('CN_BROKEN', l.eval(culture_row + ".error"))
         self.assertFalse(l.eval("find(r,'HUB').pending==true"))
-        self.assertIsNone(l.eval("find(r,'INDUSTRY')"))  # not reached by Industry: no row
+        self.assertTrue(l.eval("find(r,'INDUSTRY').pending"))
+        self.assertIn('STD_BROKEN', l.eval("find(r,'INDUSTRY').error"))
 
     def test_presentation_failure_blanks_only_the_section(self):
         source = (M/'Gameplay.lua').read_text()
@@ -174,7 +177,7 @@ class Display(unittest.TestCase):
         self.assertEqual(l.eval("networkRows.items[1].State.text"), '接收 III')
         self.assertEqual(l.eval("networkRows.items[2].State.text"), '来源')
         self.assertEqual(l.eval("networkRows.items[3].Name.text"), '贸易中心')
-        self.assertEqual(l.eval("networkRows.items[3].State.text"), '分发 2 类')
+        self.assertEqual(l.eval("networkRows.items[3].State.text"), '可供接收 2 类')
         tip = l.eval("networkRows.items[1].Top.tip")
         self.assertIn('合计 +6 科技', tip)
         self.assertIn('取最高 III 级', tip)

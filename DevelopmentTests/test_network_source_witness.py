@@ -43,7 +43,7 @@ STANDARD_SPLIT_SOURCES = """
 local fails=...
 knowledge[5].learned.BUILDING_GRANARY=nil
 knowledge[5].learned.BUILDING_MONUMENT={district='DISTRICT_CITY_CENTER',tier=1}
-splitRoutes='0,5,0,2,10;0,3,0,2,11;0,2,0,1,12'
+splitRoutes='0,5,0,2,10;0,3,0,2,11;0,1,0,2,12'
 send(splitRoutes,3)
 assert(stdValue(1)==12 and monument(cities[1])==14)
 local create=P.CreateBuilding
@@ -63,7 +63,7 @@ class Standardization(unittest.TestCase):
                 game.execute(STANDARD_SPLIT_SOURCES, fails)
                 result = scalars(game.execute("""
 local fails=...
-send('0,3,0,2,11;0,2,0,1,12',2)
+send('0,3,0,2,11;0,1,0,2,12',2)
 assert(monument(cities[1])==(fails and 0 or 12))
 restoreStandardizationWrite()
 net.CheckEvidence(false);cities[3].kind='NONE';std.SourceChanged(0,3)
@@ -103,7 +103,7 @@ knowledge[3].learned.BUILDING_MONUMENT=nil
 knowledge[5].learned.BUILDING_GRANARY=nil
 knowledge[5].learned.BUILDING_MONUMENT={district='DISTRICT_CITY_CENTER',tier=1}
 studies[5]=1
-local routes='0,5,0,2,10;0,3,0,2,11;0,2,0,1,12'
+local routes='0,5,0,2,10;0,3,0,2,11;0,1,0,2,12'
 send(routes,3)
 assert(stdValue(1)==12 and monument(cities[1])==12)
 local create=P.CreateBuilding
@@ -134,14 +134,14 @@ local fails=...
 local c=cities[1]
 cities[3].kind='CULTURE';cities[3].potential=4;cities[3].active=4
 complete(4,1);complete(4,2);complete(3,7)
-send('0,4,0,2,10;0,3,0,2,13;0,2,0,1,11',3)
+send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
 assert(amount(c)==3)
 local remove=P.RemoveBuilding
 if fails then P.RemoveBuilding=function(b,id)
  if b.city==c and id=='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_0'then return end
  return remove(b,id)
 end end
-send('0,4,0,2,10;0,2,0,1,11',2)
+send('0,4,0,2,10;0,1,0,2,11',2)
 assert(amount(c)==(fails and 3 or 2))
 assert((idx.Dependents(0,3)[1]==true)==fails)
 P.RemoveBuilding=remove

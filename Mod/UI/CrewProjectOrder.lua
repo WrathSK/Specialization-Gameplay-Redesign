@@ -10,7 +10,13 @@ pcall(include,'RestructuringUI')
 -- rows receive a hide request for every non-claim item.
 local baseGenericItem=PopulateGenericItemData
 function PopulateGenericItemData(instance,item)
- local result=baseGenericItem(instance,item)
+ -- Resolve a stock icon on a render-only copy. The click keeps the synthetic type.
+ local display=item
+ if item.Type=='PROJECT_SPC_NETWORK_RECEPTION' then
+  display={};for k,v in pairs(item)do display[k]=v end
+  display.Type='PROJECT_ENHANCE_DISTRICT_COMMERCIAL_HUB'
+ end
+ local result=baseGenericItem(instance,display)
  pcall(function()LuaEvents.SPC_ClaimIconDecorate(instance.Icon,'ICON_'..item.Type)end)
  return result
 end
@@ -144,6 +150,9 @@ end,{Render={50,'Items'},Before={20,'Before',true},Publish={20,'Publish'}})
 commerceSelection=adapters.Add('CommerceUI',one('PROJECT_SPC_COMMERCIALIZATION'),{},function()
  include('CommerceUI');return SPCCommerceUI.New(SPCP0,notify,SPCSafeAdapters.NewViewObserver())
 end,{Render={60,'Items'},Before={30,'Before',true},Publish={30,'Publish'}})
+adapters.Add('NetworkReceptionUI',one('PROJECT_SPC_NETWORK_RECEPTION'),{},function()
+ include('NetworkReceptionUI');return SPCNetworkReceptionUI.New(SPCP0,send,notify,SPCSafeAdapters.NewViewObserver())
+end,{Render={65,'Items'},Before={35,'Before',true},Publish={35,'Publish'}})
 crewSelection=adapters.Add('CrewProjectUI',crew,{'SPC_CrewNativeRead','SPC_CrewTargetRead'},function()
  include('CrewProjectUI');return SPCCrewProjectUI.New(SPCP0,send,notify,baseAdvance)
 end,{Render={30,'Items'},Before={40,'Before',true},Publish={40,'Publish'}})

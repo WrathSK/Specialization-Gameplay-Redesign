@@ -154,58 +154,42 @@ function SPCNetworkBridge.Start(P,shared)
   if type(v)~='table' then return v end
   local out={};for k,x in pairs(v) do out[k]=copy(x) end;return out
  end
- -- An unreadable role only affects a possible direct source, hub, or one-hop receiver.
- -- Resolve this from the already validated route rows, without another native capture.
- local function pendingRoles(pid,rows,input,sources,centers)
-  local roles=input.unconfirmedRoles
-  if not roles or not next(roles)then return end
-  local hubs={}
-  local function mark(id,kind)
-   if kind~='CULTURE' and kind~='INDUSTRY' and kind~='UNKNOWN'then return end
-   local set=hubs[id] or {};hubs[id]=set
-   if kind~='INDUSTRY'then set.CULTURE=true end
-   if kind~='CULTURE'then set.INDUSTRY=true end
+ -- A possible source affects itself, its hub and the cities sending to that hub.
+ -- Preview uncertainty also matters with the switch off, but cannot suspend free effects.
+ local function pendingRoles(pid,rows,input,sources,centers,plans)
+  local unknown=input.unconfirmedRoles or {}
+  local hubs,roles={},{RESEARCH={},CULTURE={},INDUSTRY={}}
+  local function mark(hub,role)
+   if not role then return end
+   local set=hubs[hub] or {};hubs[hub]=set
+   for kind in pairs(roles)do if role==kind or role=='UNKNOWN'then set[kind]=true end end
   end
-  if input.capital then mark(input.capital,roles[input.capital])end
-  for _,r in ipairs(rows)do
-   if r.dp==pid then
-    local role=roles[r.dc];local maybeHub=role=='UNKNOWN' or role=='COMMERCE'
-    if centers[r.dc] or maybeHub then mark(r.dc,roles[r.oc])end
-    if maybeHub and r.dc~=input.capital then mark(r.dc,sources[r.oc])end
+  for id,role in pairs(unknown)do
+   for kind,set in pairs(roles)do if role==kind or role=='UNKNOWN'then set[id]=true end end
+   if id==input.capital then mark(id,role)end
+  end
+  for _,r in ipairs(rows)do if r.op==pid and r.dp==pid then
+   local dest=unknown[r.dc];local possible=dest=='UNKNOWN' or dest=='COMMERCE'
+   if centers[r.dc] or possible then mark(r.dc,unknown[r.oc])end
+   if possible and r.dc~=input.capital then mark(r.dc,sources[r.oc])end
+  end end
+  for hub,kinds in pairs(hubs)do for k in pairs(kinds)do roles[k][hub]=true end end
+  for _,r in ipairs(rows)do if r.op==pid and r.dp==pid and hubs[r.dc]then
+   for kind in pairs(hubs[r.dc])do plans[r.oc].pending[kind]=true end
+  end end
+  for id,plan in pairs(plans)do
+   for k,set in pairs(roles)do
+    if set[id]then plan.pending[k]=true end
+    if plan.enabled and plan.pending[k]then set[id]=true end
    end
   end
-  if not next(hubs)then return end
-  local targets={CULTURE={},INDUSTRY={}}
-  local function receive(id,kinds)
-   for kind in pairs(kinds)do targets[kind][id]=true end
-  end
-  for id,kinds in pairs(hubs)do receive(id,kinds)end
-  for _,r in ipairs(rows)do if r.dp==pid and hubs[r.oc]then receive(r.dc,hubs[r.oc])end end
-  return targets
+  local research=roles.RESEARCH;roles.RESEARCH=nil
+  return (next(roles.CULTURE) or next(roles.INDUSTRY) or next(research)) and roles or nil,next(research) and research or nil
  end
- -- D0072: RESEARCH receivers whose reception depends on an unconfirmed role.
- -- Mirrors pendingRoles for one kind without changing the Culture/Industry projection.
- local function pendingResearch(pid,rows,input,sources,centers)
-  local roles=input.unconfirmedRoles
-  if not roles or not next(roles)then return end
-  local function research(kind)return kind=='RESEARCH' or kind=='UNKNOWN' end
-  local hubs={}
-  if input.capital and research(roles[input.capital])then hubs[input.capital]=true end
-  for _,r in ipairs(rows)do
-   if r.dp==pid then
-    local role=roles[r.dc];local maybeHub=role=='UNKNOWN' or role=='COMMERCE'
-    if (centers[r.dc] or maybeHub) and research(roles[r.oc])then hubs[r.dc]=true end
-    if maybeHub and r.dc~=input.capital and sources[r.oc]=='RESEARCH' then hubs[r.dc]=true end
-   end
-  end
-  if not next(hubs)then return end
-  local targets={};for id in pairs(hubs)do targets[id]=true end
-  for _,r in ipairs(rows)do if r.dp==pid and hubs[r.oc]then targets[r.dc]=true end end
-  return targets
- end
- local function buildView(pid,rows,input)
+ local function buildView(pid,rows,input,prior,changed)
   P.Count('derive_requested');P.Count('derived_cache_miss')
-  local sources,centers,recipients=derive(pid,rows,input)
+  local sources,centers,recipients,plans,dependencies,waiting=derive(pid,rows,input,prior,changed)
+  local roles,research=pendingRoles(pid,rows,input,sources,centers,plans)
   local connected,national={},{}
   for id,set in pairs(centers) do
    connected[id]={};for src in pairs(set) do connected[id][sources[src]]=true end
@@ -238,7 +222,18 @@ function SPCNetworkBridge.Start(P,shared)
   for cid,set in pairs(recipients.CULTURE or {})do if not cultureIndex.Replace(pid,cid,set)then break end end
   return {sources=sources,centers=centers,recipients=recipients,connected=connected,national=national,
    directDomestic=directDomestic,references=references,cultureIndex=cultureIndex,
-   rolesPending=pendingRoles(pid,rows,input,sources,centers),researchPending=pendingResearch(pid,rows,input,sources,centers)}
+   rolesPending=roles,researchPending=research,plans=plans,dependencies=dependencies,contentPending=waiting}
+ end
+ local function changedComparisons(v,view)
+  local first
+  for id,plan in pairs(view.plans)do
+   local old=v.plans[id]
+   if old.adds.CULTURE~=plan.adds.CULTURE or old.adds.INDUSTRY~=plan.adds.INDUSTRY then
+    if first then return true,nil end
+    first=id
+   end
+  end
+  return first~=nil,first
  end
  local function bucket(pid)
   if not d.players[pid] then d.players[pid]={seq=-1,revision=0,inputRevision=0,derivedRevision=0,validity='UNKNOWN',availability='UNAVAILABLE'} end
@@ -307,12 +302,14 @@ function SPCNetworkBridge.Start(P,shared)
   end
   return registered
  end
- notify=function(pid,cause)
+ notify=function(pid,cause,changedCity)
   local b=bucket(pid);track(pid,b);local signature=proofSignature(b);local intent=b.notificationIntent
   if not intent and b.lastNotifiedProof==signature then return false end
   if not intent or intent.signature~=signature then
    d.proofRevisions[pid]=(d.proofRevisions[pid] or 0)+1
-   intent={signature=signature,event={owner=pid,kinds={'NETWORK'},cause=cause or 'NETWORK_PROOF_PUBLISHED',revision=d.proofRevisions[pid],
+   -- A superseded undelivered proof may cover other cities; retain its owner scope.
+   if intent then changedCity=nil;cause=nil end
+   intent={signature=signature,event={owner=pid,cityID=changedCity,kinds={'NETWORK'},cause=cause or 'NETWORK_PROOF_PUBLISHED',revision=d.proofRevisions[pid],
     evidence={epoch=d.epoch,inputVersion=b.inputRevision,proofRevision=d.proofRevisions[pid],validity=b.validity,
      availability=(b.queuedWork or b.negativeHeld) and 'NEEDS_REVALIDATION' or b.availability,effectAvailability=(b.queuedWork or b.negativeHeld) and 'PENDING' or b.effectAvailability,revalidation=b.revalidation,continuityOnly=b.continuityOnly==true}}}
    b.notificationIntent=intent -- one scalar latest-proof intent per existing owner bucket
@@ -375,7 +372,7 @@ function SPCNetworkBridge.Start(P,shared)
   end
   return out
  end
- local function publish(pid,b,input,view,withdrawal)
+ local function publish(pid,b,input,view,withdrawal,changedCity,cause)
   if b.inputSignature==input.signature then P.Count('input_duplicate');return false end
   b.inputRevision=b.inputRevision+1;b.inputSignature=input.signature;b.input=input
   b.validity=input.validity;b.withdrawal=withdrawal==true
@@ -391,7 +388,7 @@ function SPCNetworkBridge.Start(P,shared)
   else b.derivedFor=nil end
   P.Count('fact_change');P.Count('input_version_change');P.Count('input_publication')
   if withdrawal then P.Count('withdrawal') end
-  notify(pid);return true
+  notify(pid,cause or changedCity and "NETWORK_SWITCH" or nil,changedCity);return true
  end
  local function withdraw(pid,b,reason)
   if isolated(pid) then return false end
@@ -533,10 +530,18 @@ function SPCNetworkBridge.Start(P,shared)
   end)
   local changed=false
   if ok then
+   local current=views[pid]
    local duplicate=b.inputSignature==input.signature
    local good,view=true,nil
-   if not duplicate then good,view=pcall(buildView,pid,rows,input) end
+   if not duplicate or current and (b.contentDirty or current.contentPending)then
+    good,view=pcall(buildView,pid,rows,input)
+    if good and duplicate and changedComparisons(current,view)then
+     input.contentRevision=(input.contentRevision or 0)+1
+     input.signature=SPCNetworkInput.Signature(input);duplicate=false
+    end
+   end
    if good then
+    b.contentDirty=nil
     local withdrawal=false
     if not duplicate then
      withdrawal=b.input and b.input.capital~=nil and b.input.capital~=input.capital or false
@@ -739,39 +744,51 @@ function SPCNetworkBridge.Start(P,shared)
  end
  local publishEvent=P.Field(Events,'GameCoreEventPublishComplete')
  if publishEvent and publishEvent.Add then publishEvent.Add(d.FlushPending)end
- derive=function(pid,rows,input)
-  P.Count("derive");P.Count("derive_executed")
-  local sources,centers,recipients={},{},{}
-  input=input or assert(d.players[pid].input,'NETWORK_INPUT_UNAVAILABLE')
-  local capital=input.capital
-  for id,f in pairs(input.cities) do
-   if f.potential>=1 then
-    if f.specialization=="RESEARCH" or f.specialization=="CULTURE" or f.specialization=="INDUSTRY" then sources[id]=f.specialization end
-    if f.specialization=="COMMERCE" then centers[id]={} end
-   end
+ derive=function(pid,rows,input,prior,changed)
+  P.Count('derive');P.Count('derive_executed')
+  local function payload(kind,id,f)
+   local service=kind=='CULTURE' and shared.CultureNetwork or shared.StandardizationEffects
+   local c=city(pid,id)
+   assert(f.provenance=='CONFIRMED' and SPCNetworkInput.Reference(c)==f.reference,'NETWORK_CONTENT_PENDING')
+   return service.NetworkPayload(pid,c)
   end
-  if capital then centers[capital]=centers[capital] or {} end
-  for _,r in ipairs(rows) do
-   if r.dp==pid and centers[r.dc] and sources[r.oc] then centers[r.dc][r.oc]=true end
+  return SPCNetworkInput.Relations(pid,rows,input,payload,prior,changed,views[pid])
+ end
+
+ -- Only a free/paid overlap depends on history. A change can make a formerly
+ -- redundant source relevant, so follow comparison dependencies too.
+ function d.ContentChanged(pid,changed)
+  local b,v=d.players[pid],views[pid]
+  if not v or not b or isolated(pid)then return end
+  if changed then
+   local relevant=false
+   for id in pairs(changed)do if v.dependencies[id]then relevant=true;break end end
+   if not relevant then return end
+  elseif not next(v.dependencies)then return end
+  if b.refreshing or b.receiving or b.effectAvailability~='AVAILABLE' or not currentGeneration(pid,b)then
+   b.contentDirty=true;return
   end
-  if capital and sources[capital] then centers[capital][capital]=true end
-  -- D0009: direct connection grants reception, independently of distribution.
-  -- Recipient keys merge direct, capital-self and outgoing-route qualifications.
-  for centerID,sourceSet in pairs(centers) do
-   for src in pairs(sourceSet) do
-    local kind=sources[src];recipients[kind]=recipients[kind] or {}
-    local set=recipients[kind];set[centerID]=set[centerID] or {};set[centerID][src]=true
-   end
+  local input=copy(b.input)
+  local view=buildView(pid,b.routes,input,v.plans,changed)
+  local different,only=changedComparisons(v,view)
+  if not different then return end
+  input.contentRevision=(input.contentRevision or 0)+1
+  input.signature=SPCNetworkInput.Signature(input)
+  publish(pid,b,input,view,false,only,'NETWORK_CONTENT')
+ end
+ -- Reuse verified route rows and content decisions only. No endpoint scan or
+ -- history read on a switch. Ordinary captures re-witness the saved preference.
+ function d.SwitchChanged(pid,id,token,enabled)
+  local b,v=d.players[pid],views[pid]
+  local f=v and b.input.cities[id]
+  if not f or f.token~=token or b.refreshing or b.receiving or not currentGeneration(pid,b)then
+   return d.RefreshFacts(pid)
   end
-  for _,r in ipairs(rows) do
-   if r.dp==pid and centers[r.oc] then
-    for src in pairs(centers[r.oc]) do
-     local kind=sources[src];recipients[kind]=recipients[kind] or {}
-     local set=recipients[kind];set[r.dc]=set[r.dc] or {};set[r.dc][src]=true
-    end
-   end
-  end
-  return sources,centers,recipients
+  if f.reception==enabled then return false end
+  local input=copy(b.input);input.cities[id].reception=enabled
+  input.signature=SPCNetworkInput.Signature(input)
+  local view=buildView(pid,b.routes,input,v.plans,{})
+  return publish(pid,b,input,view,not enabled,id)
  end
  -- Refresh remains the Batch A fact boundary (its scans are not cached in Batch B).
  local function currentView(pid,confirmedOnly)
@@ -876,21 +893,30 @@ function SPCNetworkBridge.Start(P,shared)
   out.partners=ids;out.references=references;out.provenance=copy(b.input.provenance);out.continuityOnly=b.continuityOnly==true;return out
  end
  -- D0075 network row: this city's role in the accepted view only. No Refresh, derivation or whole-table copy.
+ function d.ReceptionPlan(pid,selected)
+  local v=currentView(pid,true);local b=d.players[pid];local id=selected:GetID()
+  assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(selected),'NETWORK_SELECTED_REFERENCE_CHANGED')
+  local out=copy(v.plans[id]);out.token=b.input.cities[id].token
+  out.negativeOnly=b.continuityOnly and b.effectAvailability=='RETAINED_NEGATIVE' and not b.queuedWork and not b.negativeHeld
+  out.available=b.effectAvailability=='AVAILABLE' and not b.continuityOnly and not b.queuedWork and not b.negativeHeld
+    and not b.contentDirty and b.signal==shared.RouteSignalRevision
+  return out
+ end
  function d.CitySummary(pid,selected)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
   local v=currentView(pid,true);local b=d.players[pid];local id=selected:GetID()
   assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(selected),'NETWORK_SELECTED_REFERENCE_CHANGED')
-  local own=b.input.cities[id];local out={kind=v.sources[id],receives={},self={},levels={},continuityOnly=b.continuityOnly==true,
+  local own=b.input.cities[id];local out={token=own.token,kind=v.sources[id],receives={},self={},levels={},continuityOnly=b.continuityOnly==true,
    available=b.effectAvailability=='AVAILABLE'}
   if out.kind then for _,set in pairs(v.centers)do if set[id]then out.reaches=true;break end end end
   for kind,rows in pairs(v.recipients)do
-   -- Capital self access (Network.md) is reception too, kept apart from other sources.
+   -- Source self effect is independent of contribution or capital access.
    if rows[id] and rows[id][id] then out.self[kind]=true end
    local list={};for src in pairs(rows[id] or {})do if src~=id then list[#list+1]=src
     local f=b.input.cities[src];if kind=='RESEARCH'and f then out.levels[src]=f.provenance~='UNKNOWN'and f.active or nil end end end
    if #list>0 then table.sort(list);out.receives[kind]=list end
   end
-  if own and own.specialization=='COMMERCE'and v.centers[id]then
+  if v.centers[id]then
    local kinds={};for kind in pairs(v.connected[id] or {})do kinds[#kinds+1]=kind end;table.sort(kinds);out.hub=kinds
   end
   local pending=v.rolesPending or {};out.pending=v.researchPending and v.researchPending[id]==true or nil
@@ -902,6 +928,8 @@ function SPCNetworkBridge.Start(P,shared)
  local function confirmedRecipients(pid,selected,kind,referenceError)
   local v=currentView(pid,true);local id=selected:GetID()
   assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(city(pid,id)),referenceError)
+  local plan=v.plans[id]
+  assert(not (plan.enabled and plan.pending[kind]) and not d.players[pid].contentDirty,'CAPITAL_NETWORK_PENDING')
   local out={};for sid in pairs((v.recipients[kind] or {})[id] or {})do
    assert(v.references[sid]==SPCNetworkInput.Reference(city(pid,sid)),referenceError)
    out[#out+1]=sid
@@ -973,7 +1001,20 @@ function SPCNetworkBridge.Start(P,shared)
   local lines={'公共网络｜'..safeName(pid,id)..'｜'..header,
    '输入 '..tostring(b and b.validity or 'UNKNOWN')..' / '..tostring(b and b.availability or 'UNAVAILABLE')
     ..'；版本 '..tostring(b and b.inputRevision or '无')..' → '..tostring(b and b.derivedFor or '无')}
+  -- The existing manual report uses the last native readback. It never
+  -- samples an amenity panel or requests an extra reconciliation.
+  local service=shared.NetworkReception
+  local cost=service and service.views and service.views[pid..':'..id]
+  local f=coherent and b.input.cities[id]
+  if cost and (not f or f.token~=cost.token or selected:GetX()~=cost.x or selected:GetY()~=cost.y)then cost=nil end
+  local pending=cost and (cost.pending or service.errors[pid] and service.errors[pid][id]~=nil or f.reception~=cost.enabled)
+  if cost then
+   lines[#lines+1]='接收开关 '..(cost.enabled and '开启' or '关闭')..'｜宜居度 '..tostring(0-#cost.charged)
+    ..(pending and '（上次核对，当前待确认）' or '（已核对）')
+  end
   emit('NETWORK_PUBLIC',{owner=pid,city=id,ready=d.ready,reason=reason,
+   networkSwitch=cost and cost.enabled,networkCost=cost and (0-#cost.charged),
+   networkCostKinds=cost and table.concat(cost.charged,','),networkCostPending=pending,
    networkValidity=b and b.validity,networkAvailability=b and b.availability,
    networkInputRevision=b and b.inputRevision,networkDerivedFor=b and b.derivedFor,
    routeCount=b and b.routes and #b.routes,sourceCount=coherent and size(sources),
@@ -1083,10 +1124,9 @@ function SPCNetworkBridge.Start(P,shared)
     return table.concat(lines,"\n")
    end
    detailPage[pid..":"..id]=nil
-   local dist=0
-   for _,route in ipairs(b.routes) do if route.oc==id and route.dp==pid and centers[id] and next(centers[id]) then dist=dist+1 end end
+   local receiving=v.plans[id].enabled and "开启" or "关闭"
    local lines={title.." | 当前商路总数="..#b.routes,
-    "本城来源类型="..(labels[sources[id]] or (centers[id] and "贸易中心/非来源" or "非网络来源")).." | 贸易中心="..(centers[id] and "是" or "否").." | 分发路线="..dist}
+    "本城来源类型="..(labels[sources[id]] or (centers[id] and "贸易中心/非来源" or "非网络来源")).." | 贸易中心="..(centers[id] and "是" or "否").." | 接收开关="..receiving}
    for _,k in ipairs(kinds) do
     local connected=0;for src in pairs(centers[id] or {}) do if sources[src]==k then connected=connected+1 end end
     local set=recipients[k] or {}

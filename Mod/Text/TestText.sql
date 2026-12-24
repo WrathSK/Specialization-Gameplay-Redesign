@@ -97,15 +97,15 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LO
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_STATE_RECEIVER_LEVEL','接收 {1}');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_STATE_BOTH','来源/接收');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_STATE_PENDING','待确认');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_STATE_HUB','分发 {1} 类');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_RESEARCH_SOURCE','本城科研{1}级，经贸易中心向其它城市提供科研指导。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_STATE_HUB','可供接收 {1} 类');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_RESEARCH_SOURCE','本城免费享有{1}级科研指导，可经贸易中心提供给其他城市。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_EXCHANGE','学术协作：接收本城科研网络的城市 {1} 座，学院深度合计 {2}，每回合 +{3} 大科学家点数。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_RESEARCH_RECEIVER','接收来源：{1}（取最高 {2} 级）[NEWLINE]科研指导：Tier 不超过 {2} 的学院建筑 {3} 座，每座 +Tier 科技，本城合计 +{4} 科技。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_CULTURE_SOURCE','本城文化四级，向接收城提供本城完整考察的文明。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_CULTURE_RECEIVER','来源：{1}[NEWLINE]完整考察的文明 {2} 个：本城专业的每名工作专家 +{2} 文化。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_INDUSTRY_SOURCE','本城工业{1}级，向接收城传播已掌握的标准化模板。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_INDUSTRY_RECEIVER','模板来源：{1}[NEWLINE]本城匹配的建筑与区域 {2} 项，获得标准化建造加成。');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_HUB_HELP','本城是贸易中心，正在分发：{1}。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_HUB_HELP','本城免费持有{1}。其他城市向本城派出商路并开启接收，即可获得这些网络。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_NONE','无');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_PENDING_HELP','网络正在确认，以上为上次生效的结果。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_ERROR_HELP','部分结果暂不可读，保留上次配置。');
@@ -120,15 +120,15 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_STATE_RECEIVER_LEVEL','Receiving {1}');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_STATE_BOTH','Source/Receiving');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_STATE_PENDING','Pending');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_STATE_HUB','Distributes {1}');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_RESEARCH_SOURCE','This city (Research level {1}) gives Research Guidance to other cities through the trade hub.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_STATE_HUB','Offers {1}');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_RESEARCH_SOURCE','This city receives level {1} Research Guidance for free and can share it through a hub.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_EXCHANGE','Academic Exchange: {1} receiving cities, Campus depth {2}, +{3} Great Scientist points per turn.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_RESEARCH_RECEIVER','Sources: {1} (highest level {2}).[NEWLINE]Research Guidance: {3} Campus buildings with Tier up to {2}, +Tier Science each, +{4} Science in total.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_CULTURE_SOURCE','This Culture level-4 city shares the civilizations it has fully studied.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_CULTURE_RECEIVER','Sources: {1}[NEWLINE]{2} fully studied civilizations: +{2} Culture per working specialist of this city.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_INDUSTRY_SOURCE','This Industry level-{1} city spreads its mastered standardization templates.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_INDUSTRY_RECEIVER','Template sources: {1}[NEWLINE]{2} matching buildings and districts receive the standardization bonus.');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_HUB_HELP','This city is a trade hub distributing: {1}.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_HUB_HELP','This hub holds {1} for free. Cities sending a trade route here can opt in to receive them.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_NONE','none');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_PENDING_HELP','The network is being confirmed; figures are from the last applied result.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_ERROR_HELP','Some results are unreadable; the last configuration is kept.');
@@ -448,8 +448,8 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_INST_COMMERCE','Commerce'),
 ('zh_Hans_CN','LOC_SPC_RESEARCH_INSTITUTION_1','学者结社'),
 ('en_US','LOC_SPC_RESEARCH_INSTITUTION_1','Scholarly Circle'),
-('zh_Hans_CN','LOC_SPC_RESEARCH_INSTITUTION_1_HELP','学者在此结社研习，为城市的科研事业奠定基础。[NEWLINE][NEWLINE]基础专家支持：[NEWLINE]每名在岗科研专家额外提供 +3 [ICON_Food] 食物和 +3 [ICON_Production] 生产力。[NEWLINE][NEWLINE]科研指导（科研网络）：[NEWLINE][ICON_BULLET] 接收本城科研网络的城市（经贸易中心分发，或首都自身），其学院中每座等级不超过本城启用等级的普通建筑，额外获得等于其等级的基础 [ICON_Science] 科技值。多个来源只取最高等级，不叠加。'),
-('en_US','LOC_SPC_RESEARCH_INSTITUTION_1_HELP','Scholars gather here to study and lay the groundwork for the city''s research.[NEWLINE][NEWLINE]Basic Specialist Support:[NEWLINE]Each working Research specialist provides +3 [ICON_Food] Food and +3 [ICON_Production] Production.[NEWLINE][NEWLINE]Research Guidance (Research network):[NEWLINE][ICON_BULLET] In cities that receive this city''s Research network (distributed by a trade hub, or the capital itself), each ordinary Campus building whose tier does not exceed this city''s Active Level gains base [ICON_Science] Science equal to its tier. With several sources only the highest level applies; they do not stack.'),
+('zh_Hans_CN','LOC_SPC_RESEARCH_INSTITUTION_1_HELP','学者在此结社研习，为城市的科研事业奠定基础。[NEWLINE][NEWLINE]基础专家支持：[NEWLINE]每名在岗科研专家额外提供 +3 [ICON_Food] 食物和 +3 [ICON_Production] 生产力。[NEWLINE][NEWLINE]科研指导（科研网络）：[NEWLINE][ICON_BULLET] 本城、接收本城贡献的贸易中心，以及通过开关接收本城科研网络的城市，其学院中每座等级不超过本城启用等级的普通建筑，额外获得等于其等级的基础 [ICON_Science] 科技值。多个来源只取最高等级，不叠加。'),
+('en_US','LOC_SPC_RESEARCH_INSTITUTION_1_HELP','Scholars gather here to study and lay the groundwork for the city''s research.[NEWLINE][NEWLINE]Basic Specialist Support:[NEWLINE]Each working Research specialist provides +3 [ICON_Food] Food and +3 [ICON_Production] Production.[NEWLINE][NEWLINE]Research Guidance (Research network):[NEWLINE][ICON_BULLET] In this city, hubs receiving its contribution and cities opting in to its Research network, each ordinary Campus building whose tier does not exceed this city''s Active Level gains base [ICON_Science] Science equal to its tier. With several sources only the highest level applies; they do not stack.'),
 ('zh_Hans_CN','LOC_SPC_RESEARCH_INSTITUTION_2','研修院'),
 ('en_US','LOC_SPC_RESEARCH_INSTITUTION_2','Institute of Inquiry'),
 ('zh_Hans_CN','LOC_SPC_RESEARCH_INSTITUTION_2_HELP','系统的研修与人才培养，让科研成为城市的长期事业。[NEWLINE][NEWLINE]人才培养：[NEWLINE][ICON_BULLET] 每名在岗科研专家额外提供 +2 基础 [ICON_GreatScientist] 大科学家点数。[NEWLINE][ICON_BULLET] 本城学院 +1 [ICON_Housing] 住房，每座合格普通建筑再 +1（同级建筑分别计算）。'),
@@ -664,3 +664,21 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_UNIT_ACTION_CONFIRM_LABEL','Confirm'),
 ('zh_Hans_CN','LOC_SPC_UNIT_ACTION_CONFIRM_LABEL','确认');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_ON','接收已开');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_ON','Reception on');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_OFF','接收已关');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_OFF','Reception off');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_PRICE','宜居度 {1}');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_PRICE','Amenities {1}');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_PAID','开关接收 · 宜居度 −1');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_PAID','Switched on · −1 Amenity');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_ENABLE','接收网络 · 点击开启');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_ENABLE','Receive networks · Turn on');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_DISABLE','接收网络 · 点击关闭');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_DISABLE','Receive networks · Turn off');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_OFFER','开启后新增：{1}[NEWLINE]宜居度变化：{2}');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_OFFER','Added when on: {1}[NEWLINE]Amenity change: {2}');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_ACTION','向己方首都或商业城市派出商路，可整包接收该中心的网络。每个新增类别消耗 1 宜居度。点击立即切换，不占生产队列。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_ACTION','Send a trade route to your capital or a Commerce city to receive all networks offered there. Each added type costs 1 Amenity. Click to toggle immediately without using production.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_CHECKING','网络尚待核实，接收预览暂不可用。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_CHECKING','Network verification pending. Preview unavailable.');

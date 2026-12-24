@@ -10,6 +10,9 @@ def literal(file,name):
  return ast.literal_eval(next(n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id==name for x in n.targets)))
 BASE=literal('test_arch_v2_batch_a.py','FIXTURE')
 ADAPT=r'''
+-- D0076: the two tested receivers explicitly opt in; every other city is off.
+cities[1].reception=true;cities[5].reception=true
+shared.NetworkReception={Enabled=function(pid,id,token)return cities[id].reception==true and cities[id].token==token end}
 Game.GetLocalPlayer=function()return 0 end
 Players[0].GetEra=function()return era or -1 end -- E=0 isolates the D0070 era base (covered by test_b556_balance)
 families={RESEARCH='DISTRICT_CAMPUS',CULTURE='DISTRICT_THEATER',INDUSTRY='DISTRICT_INDUSTRIAL_ZONE',COMMERCE='DISTRICT_COMMERCIAL_HUB'}
@@ -91,7 +94,7 @@ def fixture(ready=True):
  l.globals().include=lambda name:l.execute((M/(name+'.lua')).read_text())
  l.execute((M/'NetworkBridge.lua').read_text());l.execute('SPCNetworkBridge.Start(P,shared);net=shared.NetworkBridge;net.ready=true;cities[4].active=4')
  l.execute((M/'CultureNetwork.lua').read_text());l.execute('SPCCultureNetwork.Start(P,shared);cn=shared.CultureNetwork')
- if ready:l.execute("send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3);fire('LoadScreenClose')")
+ if ready:l.execute("send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);fire('LoadScreenClose')")
  return l
 
 class Projection(unittest.TestCase):
@@ -107,7 +110,7 @@ class Projection(unittest.TestCase):
   l=fixture();l.execute("""
    complete(4,1);capitalID=4;send('',0);cn.SourceChanged(0,4);assert(amount(cities[4])==1)
    capitalID=1;cities[3].kind='COMMERCE';cities[3].potential=1;cities[3].active=0
-   send('0,4,0,2,10;0,2,0,3,11;0,3,0,1,12',3)
+   cities[3].reception=true;send('0,4,0,2,10;0,3,0,2,11;0,1,0,3,12',3);cn.Audit()
    assert(amount(cities[3])==1 and amount(cities[1])==0)
   """)
  def test_changed_source_only_reconciles_related_receivers(self):
@@ -122,7 +125,7 @@ class Projection(unittest.TestCase):
   l=fixture();l.execute("""
    cities[3].kind='CULTURE';cities[3].active=4;cities[3].potential=4
    for n=1,40 do complete(4,n)end;for n=35,70 do complete(3,n)end
-   send('0,4,0,2,10;0,3,0,2,13;0,2,0,1,11',3)
+   send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
    assert(amount(cities[1])==70)
    ownCiv='CIVILIZATION_TEST_1';cn.Audit({player=0});assert(amount(cities[1])==69)
   """)
@@ -148,7 +151,7 @@ class Projection(unittest.TestCase):
   l=fixture();l.execute("""
    complete(4,1);cn.SourceChanged(0,4)
    cities[3].kind='CULTURE';cities[3].active=3;cities[3].potential=4
-   send('0,4,0,2,10;0,3,0,2,13;0,2,0,1,11',3)
+   send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
    cities[4].historyUnknown=true;local n=created+removed;cn.Audit({player=0})
    assert(amount(cities[1])==1 and created+removed==n and cn.errors['0:1'])
   """)
@@ -180,7 +183,7 @@ class Projection(unittest.TestCase):
  def test_initial_load_saved_carriers_cleanup_no_history_or_property_write(self):
   l=fixture(False);l.execute("""
    cities[1].present.BUILDING_SPC_CULTURE_NETWORK_RESEARCH_7=true;cities[1].locations.BUILDING_SPC_CULTURE_NETWORK_RESEARCH_7=100
-   cities[1].present.KEEP=true;complete(4,1);send('0,4,0,2,10;0,2,0,1,11',2)
+   cities[1].present.KEEP=true;complete(4,1);send('0,4,0,2,10;0,1,0,2,11',2)
    fire('LoadScreenClose');assert(amount(cities[1])==1 and cities[1].present.KEEP and propertyWrites==0)
   """)
  def test_return_only_marks_then_uses_committed_facts(self):
@@ -274,7 +277,7 @@ class GateIntegration(unittest.TestCase):
   l=fixture();l.execute("""
    local n=0;shared.Commerce={Audit=function()n=n+1 end}
    shared.CultureNetwork.Audit=function()error('CN_TEST_FAILURE')end
-   send('0,4,0,2,10;0,2,0,1,11',2)
+   send('0,4,0,2,10;0,1,0,2,11',2)
    assert(n==1 and net.Input(0).validity=='VERIFIED' and net.players[0].consumerError)
   """)
 
