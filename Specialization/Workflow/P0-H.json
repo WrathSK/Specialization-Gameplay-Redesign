@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0201",
-    "status": "S1258",
-    "runtime": "B586.614 / modinfo614",
+    "architecture": "A0202",
+    "status": "S1259",
+    "runtime": "B587.615 / modinfo615",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "D3.1 complete. Continue approved D3.2 UI log isolation and D3.3 production service split on develop. Verify and publish each step. Stop after D3.3. Preserve B580. No installation, launch or main action.",
+  "goal": "D3.1 and D3.2 complete. Finish approved D3.3 production service separation, manual requests and joint removal on develop. Verify and publish, then stop. Preserve B580. No installation, launch or main action.",
   "implementation_authorized": true,
   "context": [
     {
@@ -156,7 +156,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
-    "PerformanceCounters owns diagnostic route totals. NetworkBridge owns proof and NetworkSender owns pending delivery and the GC guard. Probe still owns production services pending D3.3.",
+    "GPP owns unsent worker scopes and Dialogue owns pending samples. Only the optional log formats and deduplicates their messages. Probe separation remains for D3.3.",
     "D2 production services no longer import the shared trace. Gameplay and UI entry points attach optional observers. The mixed duties in Probe are outside D2.",
     "Capital no longer imports its observers or requires a formatter. The existing Treasury and Store writers and readbacks remain authoritative.",
     "NetworkBridge retains the full publication counter. Its domestic proof replaces the full counter for Commerce freshness and adjacency. No save or effect writer changed.",
@@ -171,7 +171,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
-    "B586.614 local CurrentGameplay 229/229 including RuntimeIsolation 8/8. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
+    "B587.615 local CurrentGameplay 233/233 including RuntimeIsolation 12/12. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
     "B585.613 local CurrentGameplay 221/221, SharedDiagnostics 32/32, D1 20/20, C2 15/15. See Status #d2-isolation for source, controls and limits. No new native PASS.",
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
     "S1250 B581.609 LOCAL_SIMULATION_PASS for C2. Both B580 counterexamples retired. CurrentGameplay 169/169 includes NetworkReceptionCapital 15/15. Separate comparisons against 0706227b reproduced the same ten historical failures on both sides. See Status #b581-c2 for controls, observer isolation and native limits.",
@@ -235,7 +235,7 @@
       "accepted_design": "D0076/D0077/D0078",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B586 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B587 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

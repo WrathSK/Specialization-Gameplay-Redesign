@@ -77,6 +77,8 @@ Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage 
 
 Compare the real sender, receiver, event delivery, worker scopes, write invalidation and GC controls. Force a single error in the observer and separately exercise an engine write that applies and then throws. Check the original exception, revision and lock release, saved wonder history after reload, the next change and enabled metrics. The two missing import modes use a manifest with the optional file removed from both lists. Failure injection tests isolation, without estimating the probability of native errors.
 
+For UI logs, exercise actual GPP and Dialogue initializers with logging enabled, disabled, omitted and failing at construction or emission. Check the original cause after recovery. Failed city deliveries keep their scope for the existing three attempts. A different city then merges with that work until a successful delivery. Dialogue retains its two retries and replaces a stale input on a new revision. The worker fixture loads the real package entry to cover the production failure formatter.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

@@ -71,8 +71,8 @@ class Package(unittest.TestCase):
         info = (M / 'SpecializationP0.modinfo').read_text()
         for name in ['NetworkReception.lua', 'UI/NetworkReceptionUI.lua', 'Data/NetworkReceptionCost.sql']:
             self.assertEqual(info.count('<File>' + name + '</File>'), 2)
-        self.assertIn('version="614"', info)
-        self.assertIn('P.VERSION = "P0-B-586.614"', (M / 'Probe.lua').read_text())
+        self.assertIn('version="615"', info)
+        self.assertIn('P.VERSION = "P0-B-587.615"', (M / 'Probe.lua').read_text())
         for f in M.rglob('*'):
             if f.suffix in ('.lua', '.xml', '.modinfo', '.sql'):
                 text = f.read_text()

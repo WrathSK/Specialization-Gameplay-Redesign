@@ -3,14 +3,18 @@ pcall(include,'CultureDiagnostics')
 local function cultureObserve(point,build)
  pcall(function()local d=SPCCultureDiagnostics;if d and d.ENABLED then d.Emit('CULTURE_GPP_DIRTY',point,build)end end)
 end
-include('DiagnosticLog')
-local print=SPCDiagnosticLog and SPCDiagnosticLog.For('GPPRefresh') or print
+local logFailure
+pcall(function()
+ include('DiagnosticLog')
+ if SPCDiagnosticLog then logFailure=SPCDiagnosticLog.For('GPPRefresh') end
+end)
 -- Background dirty notification only. Never sends worker counts, yields or city facts.
 include("Probe")
 local P=SPCP0
 local active=false
 local dirty=true
 local busy=false
+local lastFailure
 local seq=0;local tries=0;local lastTurn;local factsDirty=true
 local workerOnly=false -- initial batch is conservative; true requires positive local provenance
 local workerCity -- one scalar; conflicting/unknown scopes conservatively widen to owner
@@ -49,6 +53,7 @@ local function flush()
  -- Detach this batch before sending: synchronous callbacks belong to the next batch.
  local sentFacts,sentWorkers,sentCity=factsDirty,workerOnly,workerCity
  busy=true;dirty=false;factsDirty=false;workerOnly=true;workerCity=nil;seq=seq+1;tries=tries+1
+ local attempt=tries -- a reentrant mark can rearm the next batch during the send
  observe('send')
  local packet={OnStart="SPC_P0_Request",Action="LV2_GPP_DIRTY",Token=P.VERSION..":gpp:"..seq,FactsChanged=sentFacts,WorkerOnly=sentWorkers,CityID=sentWorkers and not sentFacts and sentCity or nil}
  cultureObserve('GPP_DIRTY_SEND',function()return {owner=pid,city=packet.CityID,requestKey=packet.Token,observerSide='UI',
@@ -60,7 +65,13 @@ local function flush()
  if not ok then
   -- Retry the entire failed cause set, merging any callbacks received during send.
   retain(sentWorkers,sentCity);factsDirty=factsDirty or sentFacts
-  print("[SPC][B035][GPP_SEND_ERROR] "..tostring(err))
+  local message=P.Scalar(err)
+  if attempt==1 then
+   lastFailure={phase='GPP_SEND',owner=pid,city=packet.CityID,token=packet.Token,
+    workerOnly=packet.WorkerOnly,factsChanged=sentFacts,error=message:sub(1,160)}
+   ExposedMembers.SPC_GPPRefreshFailure=lastFailure
+  end
+  if logFailure then pcall(logFailure,message) end
  end
  busy=false
 end
@@ -95,6 +106,8 @@ ContextPtr:SetInitHandler(function()
 end)
 ContextPtr:SetShutdown(function()
  active=false
+ if ExposedMembers.SPC_GPPRefreshFailure==lastFailure then ExposedMembers.SPC_GPPRefreshFailure=nil end
+ lastFailure=nil
  for _,h in ipairs(hooks) do if h.event.Remove then h.event.Remove(h.fn) end end
  hooks={}
 end)

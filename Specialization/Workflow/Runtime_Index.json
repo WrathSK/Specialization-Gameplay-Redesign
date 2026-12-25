@@ -457,9 +457,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B322_Refactor_S7b2.md"
     },
     "Mod/DiagnosticLog.lua": {
-      "sha256": "fd4c52434a868a69f74177321a8588aef51ea3e55cc4b0e5d53715ca0b780db3",
-      "review_source": "Specialization/Architecture/v2/D0032_Runtime_Archaeology.md",
-      "provenance": "B076 unchanged inherited inventory"
+      "sha256": "073e4190e19ffa16508a98bb75db3effa6574815ee67b87de9e6197b1c8ae251",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
       "sha256": "041b711fe64a783cb4e29be4bfbd23abcf099ed0cc8e0e55bbf4f0e4adc861bf",
@@ -649,9 +649,9 @@
       "provenance": "B586.614 D3.1. Observe route metrics and isolate armed memory sampling. S1258."
     },
     "Mod/Probe.lua": {
-      "sha256": "d25f5e72899d61cfdca7965d0b072557a5f0774f8dea17fd2a3c62a51d5907b6",
+      "sha256": "03d7a9ff3c0147028f9990e6822d4e3cd8f7e8bd126eb2f3201aef7d8a9b7b3c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B586.614 D3.1. Isolate scalar observations from production delivery, network metrics and native writes. S1258."
+      "provenance": "B587.615 D3.2. Build identity only. S1259."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "4e336efc8be8da37aadf45414bcc500dc7f0965fa7d09f6521301d4ed614e977",
+      "sha256": "0622083239d6d9404c061fd4eca78dbdeb5eeb03a9b49077dc93d48a80150424",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B586.614 D3.1. Build identity only. S1258."
+      "provenance": "B587.615 D3.2. Build identity only. S1259."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1144,9 +1144,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "e8ac128e0ac00aeb306923b5aa048779a7bde07e4477ab7a68893c5994ecc64c",
+      "sha256": "ff391fdf4d04ecca38c4a6cc30cc0156fae11bdffb2254dc8ba277140b401ce6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B587.615 D3.2. Keep GPP and Dialogue requests, failure context and recovery independent of UI logging. S1259."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1220,9 +1220,9 @@
       "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
     },
     "Mod/UI/GPPRefresh.lua": {
-      "sha256": "06e8a2200c787731bdd8ea1eb10d6cb51aae74884064cfe3a5a7b52453efec04",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B396.423 removable four-profession GPP observation transport and budget repair;business differential/local/static evidence only,native semantics pending.",
+      "sha256": "217605f64cd0bbcbbfa98f93599f63923e7139fb3a9058c54d976986a5987095",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B587.615 D3.2. Keep GPP and Dialogue requests, failure context and recovery independent of UI logging. S1259.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/UI/GPPRefresh.xml": {
@@ -1702,7 +1702,7 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     }
   },
-  "source_review": "S1258 D0078 A0201. CurrentGameplay 229/229 including RuntimeIsolation 8/8. Local evidence only. See Status #d3-isolation.",
-  "source_runtime": "B586.614 / modinfo614 develop, 318 files.",
-  "tested_source_snapshot_sha256": "5476f8b061a4509a3e40a2eaf20d09946fdff794a20e9bba7d93801782439b2e"
+  "source_review": "S1259 D0078 A0202. CurrentGameplay 233/233 including RuntimeIsolation 12/12. Local evidence only. See Status #d3-isolation.",
+  "source_runtime": "B587.615 / modinfo615 develop, 318 files.",
+  "tested_source_snapshot_sha256": "8ad16886bda49be9a61732be6b2540fd4144dbbcf6589bd60afe4673f57ffb8b"
 }

@@ -301,3 +301,155 @@ class CounterIsolation(unittest.TestCase):
                 self.assertEqual(outcomes, expected)
                 if mode not in PROFILES:
                     self.assertEqual(ctx.eval('faults'), 1)
+
+
+LOG_PROFILES = (*PROFILES, 'factory', 'emit')
+LOG_FAULTS = """
+local m=SPCDiagnosticLog
+local create=m.For
+function m.For(...)
+ if target=='disabled' then return nil end
+ hit('factory')
+ local write=create(...)
+ return function(...) hit('emit');return write(...)end
+end
+"""
+
+
+def logging_entry(name, mode):
+    fault = (mode, 'DiagnosticLog', LOG_FAULTS) if mode in ('disabled', 'factory', 'emit') else None
+    return entry('UI/' + name, 'enabled', profile=stripped(mode, 'DiagnosticLog'), fault=fault)
+
+
+DIALOGUE_SETUP = """
+data={Version=SPCP0.VERSION,Dialogue={generation=1,seq={},ready=true},
+ GreatWorkFacts={epoch=1,ack=0,inputRevision=10}}
+ExposedMembers.SPC_P0=data
+sent={}
+function UI.RequestPlayerOperation(pid,op,p)
+ assert(pid==0 and op==1 and p.Action=='DIALOGUE_SAMPLE')
+ sent[#sent+1]=p
+ if not hold then data.Dialogue.seq[pid]=p.Seq;data.GreatWorkFacts.ack=p.Seq end
+end
+public=ExposedMembers.SPC_DialogueBackground
+"""
+
+
+class UILogIsolation(unittest.TestCase):
+    def check_observer(self, ctx, mode):
+        if mode in ('factory', 'emit'):
+            self.assertEqual(ctx.eval('faults'), 1)
+        elif mode in ABSENT:
+            self.assertIsNone(ctx.globals().SPCDiagnosticLog)
+            self.assertTrue(any(r['module'] == 'DiagnosticLog.lua' and r['status'] == 'NOT_PACKAGED'
+                                for r in ctx.loads))
+        if mode in (*ABSENT, 'disabled', 'factory'):
+            self.assertIsNone(ctx.eval('ExposedMembers.SPC_UILog'))
+
+    def test_gpp_first_cause_retry_limit_and_next_city(self):
+        for mode in LOG_PROFILES:
+            with self.subTest(mode=mode):
+                ctx = logging_entry('GPPRefresh', mode)
+                ctx.execute("""
+                  ExposedMembers.SPC_P0={Version=SPCP0.VERSION,Lv2GPP={ready=true}}
+                  calls=0;packets={}
+                  function UI.RequestPlayerOperation(pid,op,p)
+                   calls=calls+1;packets[calls]=p
+                   if calls==2 then error('FIRST_SEND_FAILURE',0)end
+                   if calls==3 or calls==4 then error('LATER_SEND_FAILURE',0)end
+                  end
+                  init()
+                  Events.CityWorkerChanged.Fire(0,4)
+                  for i=1,1000 do publish()end
+                  assert(calls==4)
+                  for i=2,4 do assert(packets[i].CityID==4 and packets[i].WorkerOnly)end
+                  Events.CityWorkerChanged.Fire(0,5);publish();publish()
+                  -- City 4 is still dirty. Merge with city 5, then narrow after success.
+                  assert(calls==5 and packets[5].CityID==nil and packets[5].WorkerOnly)
+                  Events.CityWorkerChanged.Fire(0,5);publish();publish()
+                  assert(calls==6 and packets[6].CityID==5 and packets[6].WorkerOnly)
+                  local f=ExposedMembers.SPC_GPPRefreshFailure
+                  assert(f.owner==0 and f.city==4 and f.phase=='GPP_SEND' and f.token==packets[2].Token)
+                  assert(f.error=='FIRST_SEND_FAILURE' and f.workerOnly and not f.factsChanged)
+                """)
+                self.check_observer(ctx, mode)
+                if mode == 'enabled':
+                    ctx.execute("""
+                      local rows=ExposedMembers.SPC_UILog.GPPRefresh.rows
+                      assert(rows['[SPC][B035][GPP_SEND_ERROR] FIRST_SEND_FAILURE'].count==1)
+                      assert(rows['[SPC][B035][GPP_SEND_ERROR] LATER_SEND_FAILURE'].count==2)
+                    """)
+                ctx.execute("""
+                  shutdown();publish()
+                  assert(not ExposedMembers.SPC_GPPRefreshFailure and Events.CityWorkerChanged.Count()==0)
+                """)
+
+    def test_gpp_reentrant_worker_merge_survives_failed_log(self):
+        ctx = logging_entry('GPPRefresh', 'emit')
+        ctx.execute("""
+          ExposedMembers.SPC_P0={Version=SPCP0.VERSION,Lv2GPP={ready=true}}
+          packets={}
+          function UI.RequestPlayerOperation(pid,op,p)
+           packets[#packets+1]=p
+           if #packets==2 then Events.CityWorkerChanged.Fire(0,5);error('MERGED_FAILURE',0)end
+          end
+          init();Events.CityWorkerChanged.Fire(0,4);publish();publish();publish()
+          assert(faults==1 and #packets==3)
+          assert(packets[2].CityID==4 and packets[3].CityID==nil and packets[3].WorkerOnly)
+          assert(ExposedMembers.SPC_GPPRefreshFailure.error=='MERGED_FAILURE')
+          shutdown()
+        """)
+
+    def test_dialogue_retains_first_error_releases_busy_and_delivers_next_input(self):
+        for mode in LOG_PROFILES:
+            with self.subTest(mode=mode):
+                ctx = logging_entry('DialogueRefresh', mode)
+                ctx.execute(DIALOGUE_SETUP + """
+                  local collect=SPCGreatWorkFacts.Collector
+                  function SPCGreatWorkFacts.Collector()
+                   SPCGreatWorkFacts.Collector=collect;error('GW_FIRST_COLLECTOR_ERROR',0)
+                  end
+                  init()
+                  assert(public.state=='ERROR' and public.collectionError=='GW_FIRST_COLLECTOR_ERROR')
+                  assert(#sent==0)
+                  data.GreatWorkFacts.inputRevision=11;publish()
+                  data.GreatWorkFacts.inputRevision=12;publish()
+                  for i=1,100 do publish()end
+                  assert(public.scans==2 and public.sends==2 and public.retries==0 and public.state=='IDLE')
+                  assert(#sent==2 and sent[1].FactsInput==11 and sent[2].FactsInput==12)
+                  assert(sent[2].Seq>sent[1].Seq and public.collectionError==nil)
+                  local f=public.lastFailure
+                  assert(f.phase=='DIALOGUE_REFRESH' and f.owner==0 and f.inputRevision==10)
+                  assert(f.epoch==1 and f.generation==1 and f.error=='GW_FIRST_COLLECTOR_ERROR')
+                """)
+                self.check_observer(ctx, mode)
+                if mode == 'enabled':
+                    ctx.execute("""
+                      local rows=ExposedMembers.SPC_UILog.DialogueRefresh.rows
+                      assert(rows['[SPC][K][UI] GW_FIRST_COLLECTOR_ERROR'].count==1)
+                    """)
+                ctx.execute("""
+                  shutdown();publish()
+                  assert(not ExposedMembers.SPC_DialogueBackground and Events.GreatWorkMoved.Count()==0)
+                """)
+
+    def test_dialogue_unchanged_transport_ack_and_retry_budget(self):
+        expected = None
+        for mode in (*PROFILES, 'factory'):
+            with self.subTest(mode=mode):
+                ctx = logging_entry('DialogueRefresh', mode)
+                ctx.execute(DIALOGUE_SETUP + """
+                  hold=true;init()
+                  for i=1,1000 do publish()end
+                  assert(public.state=='ACK_TIMEOUT' and public.scans==1 and public.sends==3 and public.retries==2)
+                  assert(sent[1].Token==sent[2].Token and sent[2].Token==sent[3].Token)
+                  hold=false;data.GreatWorkFacts.inputRevision=11;publish();publish()
+                  assert(public.state=='IDLE' and public.scans==2 and public.sends==4)
+                  assert(sent[4].FactsInput==11 and sent[4].Token~=sent[1].Token)
+                  shutdown()
+                """)
+                self.check_observer(ctx, mode)
+                result = scalars(ctx.eval('sent'))
+                if expected is None:
+                    expected = result
+                self.assertEqual(result, expected)

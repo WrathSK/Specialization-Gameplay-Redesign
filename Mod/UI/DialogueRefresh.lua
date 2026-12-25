@@ -1,5 +1,8 @@
-include('DiagnosticLog')
-local print=SPCDiagnosticLog and SPCDiagnosticLog.For('DialogueRefresh') or print
+local logFailure
+pcall(function()
+ include('DiagnosticLog')
+ if SPCDiagnosticLog then logFailure=SPCDiagnosticLog.For('DialogueRefresh') end
+end)
 include('Probe')
 include('GreatWorkFacts')
 local P=SPCP0
@@ -24,9 +27,10 @@ end
 local function acknowledged(s,pid,flight)
  return (s.Dialogue.seq[pid] or 0)>=flight.seq and s.GreatWorkFacts and s.GreatWorkFacts.ack>=flight.seq
 end
-local safe
+local safe,refreshOwner
 local function refresh()
  local s=ExposedMembers.SPC_P0;local pid=Game.GetLocalPlayer()
+ refreshOwner=pid
  if busy or not s or s.Version~=P.VERSION or not s.Dialogue or not s.GreatWorkFacts or not P.IsTestPlayer(pid) then return end
  if epoch~=s.GreatWorkFacts.epoch or generation~=s.Dialogue.generation then
   epoch=s.GreatWorkFacts.epoch;generation=s.Dialogue.generation
@@ -98,8 +102,16 @@ local function refresh()
  busy=false
 end
 safe=function()
+ refreshOwner=nil
  local ok,err=pcall(refresh)
- if not ok then busy=false;public.state='ERROR';public.collectionError=tostring(err):sub(1,160);print('[SPC][K][UI] '..tostring(err)) end
+ if not ok then
+  busy=false;public.state='ERROR'
+  local message=P.Scalar(err)
+  public.collectionError=message:sub(1,160)
+  public.lastFailure={phase='DIALOGUE_REFRESH',owner=refreshOwner,epoch=epoch,generation=generation,
+   inputRevision=inputRevision,reason=public.reason,error=public.collectionError}
+  if logFailure then pcall(logFailure,message) end
+ end
 end
 -- Generic pulses drain a finite pending packet/dirty scope, never schedule new scans.
 local function pulse()

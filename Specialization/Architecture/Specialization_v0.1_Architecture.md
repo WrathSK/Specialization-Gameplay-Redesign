@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0201
+# Specialization v0.1 Architecture — A0202
 
 Document Owner: Codex
-Architecture Revision: A0201
+Architecture Revision: A0202
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -309,6 +309,8 @@ The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the
 [City presentation](../../Mod/UI/CityPotential.lua) and [capacity preview](../../Mod/UI/ManagementCapacityPreview.lua) keep bounded failure details in their UI contexts with the [production classifier](../../Mod/ReadFailure.lua). [The sender](../../Mod/NetworkSender.lua) keeps the last unconfirmed delivery and distinguishes a conflicting route fingerprint from a send exception. Only the existing receipt rules determine confirmation and recovery. No new persistent field, subscription for business work or retry path. See the [D2 removal checks](../Status/Specialization_P0_Status.md#d2-isolation) for the exact coverage and remaining native limits.
 
 **Performance observations (B586).** Each context binds its optional scalar count and event callbacks once. The protected call ends before the native operation or business callback. If no observer attaches, these notifications have no effect. [NetworkBridge](../../Mod/NetworkBridge.lua) publishes the route count and revision to an optional listener. [NetworkSender](../../Mod/NetworkSender.lua) owns the in-flight flag, including shutdown. Only [PerformanceCounters](../../Mod/PerformanceCounters.lua) updates the diagnostic metrics. A recording failure leaves the route proof, delivery budget, fact tickets, original write error and the next event with their existing owners. An armed memory sample cannot prevent later listeners from running. See [D3](../Status/Specialization_P0_Status.md#d3-isolation).
+
+**UI log isolation (B587).** [GPPRefresh](../../Mod/UI/GPPRefresh.lua) retains the first failed send of the latest failed batch, including the original token and worker scope. Merging dirty work, rearming after a new event and releasing the send guard stay local. [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) keeps its latest exceptional refresh with the input revision, epoch and generation even after its current error clears. Each retains one bounded scalar record for that context. [DiagnosticLog](../../Mod/DiagnosticLog.lua) owns formatting and deduplication. Failure to load, construct or deliver a log cannot block startup, consume a retry or acknowledge work.
 
 ### Runtime integration contract — P01–P10
 

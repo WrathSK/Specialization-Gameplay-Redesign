@@ -8,10 +8,20 @@ from test_refactor_s5d4b1 import native
 
 
 def ui(extra=''):
-    c=Context('UI');c.execute("P={VERSION='WORKER_TEST',Field=function(t,k)return t and t[k]end,IsTestPlayer=function(pid)return pid==0 end,Observe=function()end};SPCP0=P;SPCDiagnosticLog={For=function()return function()end end};ExposedMembers.SPC_P0={Version=P.VERSION,Lv2GPP={ready=true}};PlayerOperations={EXECUTE_SCRIPT=1};sends=0;packets={};UI={RequestPlayerOperation=function(pid,op,p)sends=sends+1;packets[sends]=p;if onSend then onSend(p)end end}")
-    c.globals().include=lambda name:None
+    from refactor_harness import PackageVFS
+    from test_pu11_package_absence import NATIVE
+    c=Context('UI',vfs=PackageVFS())
+    c.execute(NATIVE)
+    c.load('UI/GPPRefresh')
+    c.execute("""
+      ExposedMembers.SPC_P0={Version=SPCP0.VERSION,Lv2GPP={ready=true}}
+      sends=0;packets={}
+      function UI.RequestPlayerOperation(pid,op,p)
+       sends=sends+1;packets[sends]=p;if onSend then onSend(p)end
+      end
+    """)
     if extra:c.execute(extra)
-    c.load('UI/GPPRefresh');c.execute('init()');return c
+    c.execute('init()');return c
 
 
 def load_request(l):
