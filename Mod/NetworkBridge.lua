@@ -21,7 +21,14 @@ function SPCNetworkBridge.Start(P,shared)
  local notify
  local pending,dormant={},{};local draining=false
  local capacityWait={} -- index of already retained proof intents blocked by scope limits
+ -- The full sequence identifies each publication. Commerce needs the sequence
+ -- of proofs that can change direct domestic access, including revalidation.
+ local domesticProofRevisions={}
  function d.ProofRevision(pid)return d.proofRevisions[pid] or 0 end
+ function d.DomesticProofRevision(pid)return domesticProofRevisions[pid] or 0 end
+ function d.IsReceptionOnly(cityID,cause)
+  return cityID~=nil and (cause=='NETWORK_SWITCH' or cause=='NETWORK_CONTENT')
+ end
  function d.TransactionCurrent(pid)
   local b=d.players[pid]
   return b~=nil and b.availability=='AVAILABLE' and b.revalidation=='VERIFIED'
@@ -306,9 +313,13 @@ function SPCNetworkBridge.Start(P,shared)
   local b=bucket(pid);track(pid,b);local signature=proofSignature(b);local intent=b.notificationIntent
   if not intent and b.lastNotifiedProof==signature then return false end
   if not intent or intent.signature~=signature then
-   d.proofRevisions[pid]=(d.proofRevisions[pid] or 0)+1
    -- A superseded undelivered proof may cover other cities; retain its owner scope.
    if intent then changedCity=nil;cause=nil end
+   -- Invalidate before registration. Retrying this intent reuses both revisions.
+   d.proofRevisions[pid]=d.ProofRevision(pid)+1
+   if not d.IsReceptionOnly(changedCity,cause)then
+    domesticProofRevisions[pid]=d.DomesticProofRevision(pid)+1
+   end
    intent={signature=signature,event={owner=pid,cityID=changedCity,kinds={'NETWORK'},cause=cause or 'NETWORK_PROOF_PUBLISHED',revision=d.proofRevisions[pid],
     evidence={epoch=d.epoch,inputVersion=b.inputRevision,proofRevision=d.proofRevisions[pid],validity=b.validity,
      availability=(b.queuedWork or b.negativeHeld) and 'NEEDS_REVALIDATION' or b.availability,effectAvailability=(b.queuedWork or b.negativeHeld) and 'PENDING' or b.effectAvailability,revalidation=b.revalidation,continuityOnly=b.continuityOnly==true}}}

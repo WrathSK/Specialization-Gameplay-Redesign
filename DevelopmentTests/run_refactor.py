@@ -40,7 +40,8 @@ def main():
     expected=selection['counterexamples'];counterexamples=[];unexpected=[];passed=[];failure_details={};started=0
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     current = args.stage == 'CurrentGameplay'
-    baseline = args.stage == 'NetworkReceptionCapital'
+    focused = args.stage == 'NetworkReceptionCapital'
+    baseline = focused and any(item['owner_stage'] == args.stage for item in expected.values())
     report={'schema':2,'stage':args.stage,'source_head':head,'source_dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)),
       'python':platform.python_version(),'lupa':'UNAVAILABLE','environment':{},'lua_versions_by_test':{},'tests_run':0,'passing_properties':passed,
       'counterexamples':counterexamples,'failures':[],'errors':[],'unexpected':unexpected,
@@ -76,13 +77,13 @@ def main():
             external_before=external_identity(ROOT);report['external_input']=external_before
             import lupa,lupa.lua51
             report['lupa']=lupa.__version__
-            with record_lua(lupa, harness, report, current or baseline):
+            with record_lua(lupa, harness, report, current or focused):
                 phase='discovery';suite=unittest.defaultTestLoader.loadTestsFromNames(names)
                 with current_fixtures(harness.NativeLua51) if current else contextlib.nullcontext():
                     phase='execution';result=unittest.TextTestRunner(resultclass=Result,verbosity=0).run(suite)
             report['failures']=[t.id()for t,_ in result.failures];report['errors']=[t.id()for t,_ in result.errors]
             report['skipped']=[{'test': t.id(), 'reason': reason} for t,reason in result.skipped]
-            if current or baseline:
+            if current or focused:
                 check_lua(report, names, selection['current_non_lua'] if current else [])
                 check_outcomes(report, names, expected, baseline)
             phase='post_validation'

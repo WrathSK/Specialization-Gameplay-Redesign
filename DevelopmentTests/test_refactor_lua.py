@@ -140,6 +140,18 @@ class RuntimeEvidence(FixtureRepository):
         self.assertEqual(r['passing_properties'], ['vm_probe.Probe.test_control'])
         self.assertEqual([x['code'] for x in r['counterexamples']], ['KNOWN'])
 
+    def test_retired_baseline_counts_as_a_normal_pass(self):
+        def active(case):
+            case.assertEqual(harness.NativeLua51().eval('_VERSION'), 'Lua 5.1')
+
+        r = self.run_cases({'test_case': active}, stage='NetworkReceptionCapital', expected_exit=0)
+        self.assertEqual(r['status'], 'LOCAL_SIMULATION_PASS')
+        self.assertEqual(r['counterexamples'], [])
+
+    def test_retired_baseline_still_requires_lua_evidence(self):
+        r = self.run_cases({'test_case': lambda case: None}, stage='NetworkReceptionCapital')
+        self.assertTrue(any('instance missing' in e['reason'] for e in r['unexpected']))
+
     def test_baseline_rejects_a_different_failure(self):
         r = self.baseline(failure='UNRELATED')
         self.assertEqual(r['counterexamples'], [])

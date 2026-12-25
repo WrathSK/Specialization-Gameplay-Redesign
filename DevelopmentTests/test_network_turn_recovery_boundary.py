@@ -177,11 +177,11 @@ return {ready=net.TransactionCurrent(0),proof_advanced=net.ProofRevision(0)>proo
         for owner_turn in (True, False):
             lua = warm_commerce()
             lua.execute("""
-local proofRevision=net.ProofRevision
-net.ProofRevision=function()error('INJECTED_COMMERCE_AUDIT_FAILURE')end
+local proofRevision=net.DomesticProofRevision
+net.DomesticProofRevision=function()error('INJECTED_COMMERCE_AUDIT_FAILURE')end
 cities[2].workers=0
 assert(shared.NativeFacts.Workers({player=0,city=2},'NATIVE_WORKER_CHANGED'))
-fixturePublication();net.ProofRevision=proofRevision
+fixturePublication();net.DomesticProofRevision=proofRevision
 assert(com.error and ownedGold(cities[2])==15)
 for i=1,100 do fixturePublication()end;assert(ownedGold(cities[2])==15)
 """)

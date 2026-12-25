@@ -98,10 +98,10 @@ function SPCFactConsumerBindings.New(shared)
   end
  end
  local function takeover(row,e)
-  -- A switch/content comparison changes no domestic pair or outgoing route.
+  -- Use the producer's scope rule. A merged cause still needs normal delivery.
   local cause=next(e.causes)
-  if (row.target=='Commerce' or row.target=='DevelopmentInvestment') and e.city~=nil
-   and (cause=='NETWORK_SWITCH' or cause=='NETWORK_CONTENT') and not next(e.causes,cause)then
+  if (row.target=='Commerce' or row.target=='DevelopmentInvestment') and e.kinds.NETWORK
+   and not next(e.causes,cause) and shared.NetworkBridge.IsReceptionOnly(e.city,cause)then
    return registry.Receipt(e,'IRRELEVANT','DOMESTIC_ROUTES_UNCHANGED')
   end
   local value=target(row.target);local receipt

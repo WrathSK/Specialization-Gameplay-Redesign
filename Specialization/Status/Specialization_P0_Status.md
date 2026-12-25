@@ -1,28 +1,44 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1248
-Implementation Build: develop B580.608 / modinfo608. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0195
+Status Revision: S1250
+Implementation Build: develop B581.609 / modinfo609. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0196
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B580_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B581_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | Validate [network reception](#b580-plan). The Owner plans a public v0.1 with four professions for the dedicated civilization. The [release checklist](Playtest_Backlog.md#v01-public-release-checklist) separates this decision from proposed work. |
-| Source and installation | Develop B580.608 / modinfo608, runtime commit [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Last verified temporary installation matches that source. Stable main B528.555 / modinfo555. |
+| Objective | [C2 domestic proof and capital quotes](#b581-c2) is complete locally. The [four-profession release checklist](Playtest_Backlog.md#v01-public-release-checklist) remains separate. |
+| Source and installation | Develop B581.609 / modinfo609 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | `LOCAL_SIMULATION_PASS` · `USER_GAME_TEST_REQUIRED`. Check the switch, free and paid types, withdrawal, reload and ownership in the [short test](#b580-plan). [A was selected](#amenity-comparison). No repeat comparison. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 has local evidence only. Its [native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Review supplied evidence, including `NETWORK_PUBLIC` on request. No further runtime implementation, package switch, game launch or promotion follows from this checkpoint. [Authority](../Workflow/Authority.json) · [Active manifest](../Workflow/P0-H.json) · [Resumption](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) |
+| Current boundary | The approved batch ends at develop publication. Preserve the installation. No further implementation, package switch, launch or promotion is included. [Authority](../Workflow/Authority.json) · [Active manifest](../Workflow/P0-H.json) · [Resumption](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="b581-c2"></a>
+### B581 · Domestic route proof and capital quotes
+
+**Owner approval (S1249).** Correct C2 on develop and publish after local verification. On [0706227b](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/0706227bd24ab1be38a7ad82f3ab9a8119fee5de), switching an unrelated city on or back off leaves the network verified, the commercial carrier at 18 and all three offers blocked by `CAPITAL_COMMERCE_PENDING`. The five-case Lua 5.1 baseline has two registered failures and three passing controls.
+
+**Runtime impact (L3, T01/T02/T08).** NetworkBridge owns proof publication. Keep the full event sequence. Advance a separate per-player domestic revision before registration except on single-city reception switches and content comparisons. A superseded undelivered intent keeps player scope. Retrying one intent consumes no new revision. Commerce samples and rechecks the domestic revision alongside its existing owner, source and write barriers. Retain real yield and building updates, the ordered delivery budget and confirmed exits. Capital still reads the current receiver set and rechecks terms and cash at confirmation. Development still needs a direct domestic pair in either direction. D0059 holds installed passive effects and matching costs during normal uncertainty and blocks new transactions. One scalar per player per Gameplay session, constant work per publication, no saved fields, new scans, fallback, timer or expanded exception. Test both C2 failures, two commercial cities, content, changed sources, pending and confirmed loss, failed delivery, reload and ownership.
+
+**B581.609 (S1250) · LOCAL_SIMULATION_PASS for C2.** [NetworkBridge](../../Mod/NetworkBridge.lua) and [FactConsumerBindings](../../Mod/FactConsumerBindings.lua) share one classification. [Commerce](../../Mod/Commerce.lua) checks the full event number for pending delivery and consecutive domestic numbers for retaining a current view without sampling. See [A0196](../Architecture/Specialization_v0.1_Architecture.md#commerce-and-irreversible-actions).
+
+- [C2](../../DevelopmentTests/test_reception_capital.py) used the production network, commercial and capital services, UI actions and panel, plus Gameplay and Store publication fragments. Engine objects, delivery order, controls, storage and treasury were simulated. The B580 expanded baseline had 7 failures in 13 cases (`NetworkReceptionCapital-8e0f800cff784e3ebf5000b44589c871`). The final 15 include mixed worker loss and multi-city content. Opening and reverting an unrelated switch advanced the full revision from 1 to 2 to 3 while the domestic and commercial revisions stayed at 1. All three quotes remained available, with zero additional Commerce audits, route scans or building writes for either switch.
+- A changed capital source rejected the old terms. Delayed route confirmation retained the commercial carrier at 18 and both existing costs. Confirmed loss reduced the carrier to 13 and removed only the lost Culture cost. The stale confirmation spent nothing. The subsequent valid contract debited 250 once. Registration refusals, delivery order and delay were injected. These checks do not establish native timing, amenity readback or income posting.
+- Python 3.14 / Lupa 2.8, [runner](../../DevelopmentTests/README.md#reception-and-capital-investment) stages `NetworkReceptionCapital` 15/15 and `CurrentGameplay` 169/169 including those 15, 187 Lua 5.1 instances. No open cases, skips or new static alarms. Input SHA256 `69b2b386d3813786fb5478c7876533d9ece2e51a4d2fbcc00109b99eded37d6a`. Local artifacts `NetworkReceptionCapital-949bd1ae4f334a6d8cc1cbb32802e869` and `CurrentGameplay-7309a43d5c784f6da0d5581d77419ebe`. Runner/evidence tests 23/23. Four changed scripts compiled in Lua 5.1. All 317 referenced files resolved. Only the package and runtime version identifiers changed outside the three production modules.
+- **Separate historical comparisons** against a Git archive of 0706227b used identical test names and Lua 5.1 on each side. Both had 212/220 passes (`C2Comparison-yoxi17uj`) and 34/36 passes (`C2Comparison-0lyfn6dg`, current fixture constructors). The same ten failures remain open. Two route fixtures reverse two routes relative to the initial fingerprint, three depend on retired Inspect fallbacks or CommerceConvergence, one injects NaN into a required integer, one counts 13 recipients after a 14th was added, and one expects retired isolation requests. Independent controls with matching routes preserved the input version and completed acknowledgment. With 14 recipients, 2,048 scopes delivered all 28,672 receipts. The other two cases check historical include counts and [observer absence](../../DevelopmentTests/test_o7_network_trace.py). With a throwing loader, removing ExpeditionTrainingDiagnostics prevents NetworkBridge startup (`PACKAGE_ABSENT`) in both builds. Keep this [isolation gap](Playtest_Backlog.md#v01-public-release-checklist) open. No observer repair or release claim in C2.
+
+**待实机（仅限已包含 C2 的构建）。** 标准速度下，选择一座有三个可报价领域的商业城，左键打开「资本投资」并记录报价。在另一座没有相关商路的城市左键点击「接收网络 · 点击开启」，同回合回到商业城重新打开「资本投资」。再点击「接收网络 · 点击关闭」并复核。其它条件不变时三项报价均应保留，无需过回合。如果选择签约，核对只扣一次本金。B580 不能验证本次修复。
 
 <a id="b580-plan"></a>
 

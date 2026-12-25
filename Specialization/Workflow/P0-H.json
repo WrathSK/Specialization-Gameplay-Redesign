@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0195",
-    "status": "S1248",
-    "runtime": "B580.608 / modinfo608",
+    "architecture": "A0196",
+    "status": "S1250",
+    "runtime": "B581.609 / modinfo609",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B580 D0076-D0078 implemented. Await Owner playtest of the switch, network effects, cost A, reload, route loss and ownership change.",
+  "goal": "C2 corrected and locally verified in B581.609 on develop. Keep the B580 installation and its open playtest separate.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,24 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### B581 · Domestic route proof and capital quotes",
+      "reason": "C2 scope, proof boundaries and required regressions"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Commerce and irreversible actions",
+      "reason": "Commercial sources, strict investment lookups and confirmation"
+    },
+    {
+      "path": "Specialization/Design/Content/Commerce_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/pending_network_rule",
+      "reason": "Limits on retaining passive effects and authorizing transactions"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -41,18 +59,22 @@
     }
   ],
   "dependencies": [
+    "NetworkBridge, FactChanges and FactConsumerBindings publish and route proofs. Commerce owns its commercial snapshots. CapitalInvestment and DevelopmentInvestment retain their separate transaction rules.",
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "NetworkBridge retains the full publication counter. Its domestic proof replaces the full counter for Commerce freshness and adjacency. No save or effect writer changed.",
     "Hub-outbound distribution and both B579 probes retired. B group SQL removed. A carrier IDs retained under NetworkReception only."
   ],
   "conditional_context": [
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "C2 excludes deployment, save changes, new recovery paths, repricing signed contracts and changing capital source selection.",
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1250 B581.609 LOCAL_SIMULATION_PASS for C2. Both B580 counterexamples retired. CurrentGameplay 169/169 includes NetworkReceptionCapital 15/15. Separate comparisons against 0706227b reproduced the same ten historical failures on both sides. See Status #b581-c2 for controls, observer isolation and native limits.",
     "S1243 B580.608 LOCAL_SIMULATION_PASS. CurrentGameplay 153/153 including 14 new cases. Overlapping targeted regression 220/220. Separate historical comparison 57 non-passes vs 58 on ffff9777, no new case. B413, B434 and B435 in-memory cost SQL and bilingual text checked. USER_GAME_TEST_REQUIRED.",
     "B579 comparison only. A was selected. See result.current_checkpoint.owner_decision for the scoped PASS and FAIL. Integrated B580 still needs the Owner test.",
     "City detail rows and earlier local evidence are in Specialization/Status/Specialization_P0_Status.md#network-section-d0075. Observe them during ordinary play."
@@ -107,12 +129,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b581-c2",
+      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See the checkpoint report for the source commit, equality and recovery basis."
+      "deployment": "B581 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

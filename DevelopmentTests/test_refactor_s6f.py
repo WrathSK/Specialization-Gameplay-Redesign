@@ -88,6 +88,7 @@ def combined():
       shared.NetworkBridge.CurrentEffectPartners=function()return {validity='VERIFIED',partners={},references={}}end
       -- B549: Commerce calls these directly; the real bridge always defines them.
       shared.NetworkBridge.ProofRevision=shared.NetworkBridge.ProofRevision or function()return 0 end
+      shared.NetworkBridge.DomesticProofRevision=shared.NetworkBridge.DomesticProofRevision or function()return 0 end
       shared.NetworkBridge.TransactionCurrent=shared.NetworkBridge.TransactionCurrent or function()return true end
       -- Native write doubles retain the same Begin/End fence as production Probe.
       local create,remove=P.CreateBuilding,P.RemoveBuilding

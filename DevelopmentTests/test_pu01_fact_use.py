@@ -99,7 +99,8 @@ def fixture():
       SPCDistrictCompleteness.Start(P,shared);dc=shared.DistrictCompleteness
       local proof=1
       shared.NetworkBridge={CurrentEffectPartners=function()return {validity='VERIFIED',partners={},references={}}end,
-        TransactionCurrent=function()return not networkPending end,ProofRevision=function()return proof end}
+        TransactionCurrent=function()return not networkPending end,ProofRevision=function()return proof end,
+        DomesticProofRevision=function()return proof end}
       function bumpProof()proof=proof+1 end
       function gold()local n=0;for bit=0,30 do if c.markers['BUILDING_SPC_COMMERCE_GOLD_'..bit]then n=n+2^bit end end;return n end
       function dirtyD()dc.MarkDirty(0,c.id,'TEST_BUILDING_CHANGE')end

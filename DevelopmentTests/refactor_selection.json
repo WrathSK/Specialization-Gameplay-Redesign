@@ -168,14 +168,39 @@
       "test_research_manuscript.UndecidedHead.test_pending_investment_head_spends_nothing",
       "test_research_manuscript.UndecidedHead.test_technology_catalog_is_required",
       "test_research_manuscript.UndecidedHead.test_unknown_later_city_does_not_block_a_known_head",
-      "test_research_manuscript.UndecidedHead.test_unreadable_head_spends_draws_and_grants_nothing"
+      "test_research_manuscript.UndecidedHead.test_unreadable_head_spends_draws_and_grants_nothing",
+      "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
+      "test_reception_capital.ReceptionCapital.test_delayed_route_loss_holds_gold_but_blocks_stale_confirmation",
+      "test_reception_capital.ReceptionCapital.test_next_route_publication_allows_a_fresh_contract",
+      "test_reception_capital.ReceptionCapital.test_unrelated_reception_keeps_quotes",
+      "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes",
+      "test_reception_capital.ReceptionCapital.test_two_commercial_cities_only_the_connected_one_needs_yield_reads",
+      "test_reception_capital.ReceptionCapital.test_insight_changes_only_the_disabled_preview_and_relevant_effects",
+      "test_reception_capital.ReceptionCapital.test_changed_capital_source_rejects_old_terms_then_signs_once",
+      "test_reception_capital.ReceptionCapital.test_unchanged_terms_survive_unrelated_switch_during_confirmation",
+      "test_reception_capital.ReceptionCapital.test_pending_after_switch_uses_no_commerce_resample",
+      "test_reception_capital.ReceptionCapital.test_verified_route_loss_blocks_confirmation_before_commerce_delivery",
+      "test_reception_capital.ReceptionCapital.test_unregistered_switch_superseded_by_another_city_keeps_owner_scope",
+      "test_reception_capital.ReceptionCapital.test_retry_registers_the_original_switch_without_advancing_proof",
+      "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
+      "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
       "test_reception_capital.ReceptionCapital.test_delayed_route_loss_holds_gold_but_blocks_stale_confirmation",
       "test_reception_capital.ReceptionCapital.test_next_route_publication_allows_a_fresh_contract",
       "test_reception_capital.ReceptionCapital.test_unrelated_reception_keeps_quotes",
-      "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes"
+      "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes",
+      "test_reception_capital.ReceptionCapital.test_two_commercial_cities_only_the_connected_one_needs_yield_reads",
+      "test_reception_capital.ReceptionCapital.test_insight_changes_only_the_disabled_preview_and_relevant_effects",
+      "test_reception_capital.ReceptionCapital.test_changed_capital_source_rejects_old_terms_then_signs_once",
+      "test_reception_capital.ReceptionCapital.test_unchanged_terms_survive_unrelated_switch_during_confirmation",
+      "test_reception_capital.ReceptionCapital.test_pending_after_switch_uses_no_commerce_resample",
+      "test_reception_capital.ReceptionCapital.test_verified_route_loss_blocks_confirmation_before_commerce_delivery",
+      "test_reception_capital.ReceptionCapital.test_unregistered_switch_superseded_by_another_city_keeps_owner_scope",
+      "test_reception_capital.ReceptionCapital.test_retry_registers_the_original_switch_without_advancing_proof",
+      "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
+      "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery"
     ],
     "O8IntegrationCandidate": [
       "test_o8_integration_candidate",
@@ -2719,18 +2744,7 @@
       "test_p0_panel_current_layout.CurrentPanelTests"
     ]
   },
-  "counterexamples": {
-    "test_reception_capital.ReceptionCapital.test_unrelated_reception_keeps_quotes": {
-      "code": "C2_ENABLE_BLOCKS_CAPITAL",
-      "owner_stage": "NetworkReceptionCapital",
-      "cause": "C2: current network, prior Commerce proof, no capital offers for the unaffected city."
-    },
-    "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes": {
-      "code": "C2_SWITCH_BACK_BLOCKS_CAPITAL",
-      "owner_stage": "NetworkReceptionCapital",
-      "cause": "C2: current network, prior Commerce proof, no capital offers for the unaffected city."
-    }
-  },
+  "counterexamples": {},
   "module_to_tests": {
     "Mod/DistrictCompleteness.lua": [
       "test_refactor_baseline.WorkScope",
@@ -2904,6 +2918,8 @@
       "test_reception_capital.ReceptionCapital"
     ],
     "Mod/CultureNetwork.lua": [
+      "test_reception_capital.ReceptionCapital.test_insight_changes_only_the_disabled_preview_and_relevant_effects",
+      "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery",
       "test_network_source_witness.Culture",
       "test_network_effect_write_boundary.CultureNetworkReadback",
       "test_o7_network_trace",
@@ -3029,6 +3045,7 @@
       "test_reception_capital.ReceptionCapital"
     ],
     "Mod/NativeFacts.lua": [
+      "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
       "test_refactor_s5d4b1",
       "test_refactor_s5d4b2"
     ],

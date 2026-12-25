@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0195
+# Specialization v0.1 Architecture — A0196
 
 Document Owner: Codex
-Architecture Revision: A0195
+Architecture Revision: A0196
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -245,6 +245,8 @@ The actual Settler transaction now returns call-local final-readback evidence th
 ### Commerce and irreversible actions
 
 - [Commerce](../../Mod/Commerce.lua) uses local inputs and direct domestic partners **in either direction** for its commercial value sources. [DevelopmentInvestment](../../Mod/DevelopmentInvestment.lua) requires a direct domestic connection in either direction at signing. An indirect hub path alone is insufficient. The switch does not control this bilateral index.
+- [NetworkBridge](../../Mod/NetworkBridge.lua) owns two per-player revisions for the current Gameplay session. `ProofRevision` identifies the full publication, including reception changes. `DomesticProofRevision` advances before registration for every new proof except a single-city `NETWORK_SWITCH` or `NETWORK_CONTENT`. This includes pending and renewed proof of identical routes. An undelivered intent superseded by a new proof takes player scope before classification. Retrying the same intent advances neither revision.
+- [FactConsumerBindings](../../Mod/FactConsumerBindings.lua) uses the bridge's `IsReceptionOnly` rule to skip Commerce and Development for a sole local reception cause. Mixed causes, player-wide notices and independent building or yield changes keep their existing delivery paths. Commerce samples and rechecks the domestic revision alongside its owner and source generations and the write barrier. A pending-only notice must match the current full publication, and the prior commercial view must be exactly one domestic revision behind to retain it without sampling. Strict transactions also require current verified network facts.
 - [CapitalInvestment](../../Mod/CapitalInvestment.lua) reads the bridge's strictly confirmed `CurrentCapitalSources` receiver set for candidate sources. This describes the implemented lookup. Preserve the [Design boundary for capital candidates](../Design/Commerce.md#如何使用共享规则与网络). Do not infer a general direction rule from that implementation.
 - Keep the D0070 era contribution inside each qualifying commercial domain's calculation and the initial profit rate in the capital quote. Follow [Commerce](../Design/Commerce.md) for formulas, eligibility, lock-in and settlement. A confirmed contract survives ordinary route or ACTIVE loss under its own terms. A confirmed transfer or permanent destruction of a critical city ends the relevant contract. Return never reinstates it. Development investment ends normally on the next qualifying building in the contracted district. Apply [D0066](../Design/Design_ChangeLog.md#accepted-d0066--2026-11-21) without adding speculative end-of-game recovery.
 - Separate quoting, fresh authorization of a transaction, irreversible execution and readback. Preserve the exact request, signed terms, reservations and receipts needed by its contract. An ambiguous payment outcome cannot be replayed from a UI view, a held benefit or a repeat notification.

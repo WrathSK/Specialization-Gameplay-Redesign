@@ -87,9 +87,9 @@
       "provenance": "S0890/B411.438:2project marker owners separate UNKNOWN/confirmed-negative/positive,era output validated;20new/92localPASS.Governor algorithm unchanged.Probe/modinfo labels only.No native/deploy."
     },
     "Mod/Commerce.lua": {
-      "sha256": "5858ab115274a8f6b840dd1c2dadc8a40c4bd1a709f0cd6cdf6fa1876d4ae9bb",
+      "sha256": "69c5434df753493d08672b7d4441521c52c9a6c1c369aa49567a280a2ed69cc6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B581.609 C2. Sample and check domestic proof through reads, passive hold and transaction readiness. S1250."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "202486119e2521d81c6512d27c8ea7eea1ad0c0b9c23c4e6a448eb4c59bed06c",
+      "sha256": "cd647043bd830d9deb13337681989b6475e4c49760842937b558bddc5fbdecca",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B581.609 C2. Full and domestic proof revisions advance at intent creation with final scope. S1250."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "936c5886007c3115b7d71729fd996f01517807cd7c7a01799c6b03a0a9f761d3",
@@ -649,9 +649,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "86cb93ecd0e3f5eb74e8f0a68e7ab622296e7f8e95d4fbd1c9f4b4af3b653871",
+      "sha256": "2a196f9dd25f554d4a96161560820be9e66af31504a24df7d97b38294f661350",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B581.609 C2 runtime version only. S1250."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "fd1a84a9719920758b6db05a89134fd26911dee8061666e7876e70f80be34722",
+      "sha256": "76426098f5f265ddbc1f24b49cd12fe00b573ba8aef9e2c0cf93f63a89f7f46c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B581.609 C2 package version only. S1250."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
@@ -1412,9 +1412,9 @@
       "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "2510e5bad1e391b9226204a0c5f4b7b6177cf87cf5cffbc02b7e78306162d1d5",
+      "sha256": "bf2bdd8e3e2e5f7afcc4feacca9da1010bee30d382de2741f6446ece8839ce6b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B581.609 C2. Apply the NetworkBridge classification only to a single reception cause. Preserve mixed changes. S1250."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "4a0e02be72676186c3a4dfaf5473b6ad5cac8470fa0be241283796a6dcd85b12",

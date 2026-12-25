@@ -32,7 +32,7 @@ function M.Start(P,shared)
   local v=views[key(pid,id)]
   if not v or v.stage~='READY' or (v.factGeneration or 0)~=generation(pid)then return false end
   local bridge=shared.NetworkBridge
-  if (v.networkProofRevision or 0)~=bridge.ProofRevision(pid)then return false end
+  if v.domesticProofRevision~=bridge.DomesticProofRevision(pid)then return false end
   if not bridge.TransactionCurrent(pid)then return false end
   return sourcesCurrent(pid,v)
  end
@@ -370,14 +370,16 @@ function M.Start(P,shared)
   retainProvenance(value)
   x.v=value;x.hold=true;x.rows=nil
  end
- local function publishProofWait(pid,revision)
+ local function publishProofWait(pid,eventRevision)
   local bridge=shared.NetworkBridge
-  if not initialized or not bridge.ProofRevision or bridge.ProofRevision(pid)~=revision then return false end
+  -- The event must still be current. Only domestic proofs count for adjacency.
+  if not initialized or bridge.ProofRevision(pid)~=eventRevision then return false end
+  local revision=bridge.DomesticProofRevision(pid)
   local current=generation(pid);local affected={}
   for k,pair in pairs(known)do if pair[1]==pid then
    local v=views[k]
    if not v or v.factGeneration~=current or not sourcesCurrent(pid,v)then return false end
-   if v.stage=='READY' and v.networkProofRevision==revision-1 then
+   if v.stage=='READY' and v.domesticProofRevision==revision-1 then
     affected[#affected+1]={id=pair[2],view=v}
    elseif v.stage~='INELIGIBLE'then return false end
   end end
@@ -386,7 +388,7 @@ function M.Start(P,shared)
   for _,entry in ipairs(affected)do
    local v=cp(entry.view)
    v.stage='RETAINED';v.reason='COMMERCE_MIXED_FACTS';v.canConfigure=false
-   v.networkProofRevision=revision;retainProvenance(v)
+   v.domesticProofRevision=revision;retainProvenance(v)
    publish(pid,entry.id,v)
   end
   return true
@@ -472,7 +474,11 @@ function M.Start(P,shared)
      end
     end
     readVersion=facts.Version and facts.Version()
-    for _,pair in pairs(ids)do sampledGenerations[pair[1]]=generation(pair[1]);sampledProofs[pair[1]]=shared.NetworkBridge.ProofRevision(pair[1])end
+    for _,pair in pairs(ids)do
+     local pid=pair[1]
+     sampledGenerations[pid]=generation(pid)
+     sampledProofs[pid]=shared.NetworkBridge.DomesticProofRevision(pid)
+    end
    for k,pair in pairs(ids)do
     local pid,id=pair[1],pair[2];local c=city(pid,id)
     if c and c:GetOwner()==pid then
@@ -502,7 +508,7 @@ function M.Start(P,shared)
    -- dismantle effects or write to a remote source merely to sample its yield.
    for k,x in pairs(plans)do
     local stale=writeDuringRead or sampledGenerations[x.pid]~=generation(x.pid)
-     or sampledProofs[x.pid]~=shared.NetworkBridge.ProofRevision(x.pid)
+     or sampledProofs[x.pid]~=shared.NetworkBridge.DomesticProofRevision(x.pid)
     for sid in pairs(x.sources or {[x.id]=true})do
      local before=batch.epochs and batch.epochs[key(x.pid,sid)]
      if before~=nil and before~=generation(x.pid,sid)then stale=true end
@@ -550,7 +556,7 @@ function M.Start(P,shared)
      x.v.stage='HELD';x.v.reason=code(err);x.v.canConfigure=false;x.v.effective={}
      for _,r in ipairs(x.v.domains)do r.effective=false;r.suspended=r.selected;r.reason=x.v.reason;r.raw=0;r.gold=0;r.floor=0 end
     end
-    x.v.factGeneration=sampledGenerations[x.pid];x.v.networkProofRevision=sampledProofs[x.pid];x.v.sourceGenerations={}
+    x.v.factGeneration=sampledGenerations[x.pid];x.v.domesticProofRevision=sampledProofs[x.pid];x.v.sourceGenerations={}
     for sid in pairs(x.sources or {[x.id]=true})do x.v.sourceGenerations[sid]=batch.epochs and batch.epochs[key(x.pid,sid)] or generation(x.pid,sid)end
     publish(x.pid,x.id,x.v)
    end

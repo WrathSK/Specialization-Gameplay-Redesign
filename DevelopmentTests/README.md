@@ -45,11 +45,11 @@ The [three-domain settlement test](test_capital_settlement.py) records each Trea
 
 Keep old stage selections with their original assertions. For example, the B126 Free City exclusion can be reproduced at `4dfa12b63322c074d00be34202b7e7d65878cc38`. Current conquest and Claim use the subsequently accepted ownership rules.
 
-### Open reception and capital investment counterexample
+### Reception and capital investment
 
-Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage NetworkReceptionCapital` separately. The [C2 cases](test_reception_capital.py) follow the project-list action, the Gameplay request and publication fragments, the route sender and the actual panel. They compare a city with no relevant route toggling reception on or back off against normal signing, a new route publication and a deliberately delayed reply after a route loss. City facts, event delivery, controls, treasury and capital storage are doubles. The test observes carrier values, without measuring native gold posting or callback timing.
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage NetworkReceptionCapital` for the [C2 cases](test_reception_capital.py) alone. All 15 are required in `CurrentGameplay` too. Both selections require normal passes under Lua 5.1. The [B580 baseline](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/0706227bd24ab1be38a7ad82f3ab9a8119fee5de/DevelopmentTests/test_reception_capital.py) recorded two open failures and three controls. Its counterexample registrations retired with B581.
 
-On B580 the unaffected city loses all three offers while Commerce still holds the previous proof. Only the exact two registered failures with all controls passing yield `BASELINE_RECORDED_WITH_OPEN_GATES`. Exit zero here means that the open baseline was captured. A skipped control, a different cause or an unexpected pass fails the run. After an authorized repair, retire the registrations and move the same assertions into `CurrentGameplay`.
+The cases exercise the production project-list action, Gameplay request and publication fragments, route sender, commercial effects and capital panel. A single-city switch or content comparison can advance the full network revision while Commerce retains the current domestic proof. Check unrelated quotes and work counts, mixed worker changes, a changed capital source, player-wide content changes, retained costs and effects, and exact debit receipts. City facts, controls, delivery, treasury and storage are doubles. The tests deliberately delay replies, interleave confirmation and refuse registration to check existing boundaries. They measure installed carriers and simulated payments. Native timing and settlement require game evidence.
 
 ## Narrow Pre-U5 review gate
 
