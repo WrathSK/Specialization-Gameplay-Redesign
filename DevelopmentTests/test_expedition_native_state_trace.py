@@ -15,6 +15,10 @@ from test_expedition_trace_reader import reader
 R = Path(__file__).resolve().parents[1]
 SOURCE = R / 'Mod/ExpeditionTrainingDiagnostics.lua'
 READERS = """
+ function submitObservedTravel(pid,id,t,permit)
+  local a=SPCExpeditionTrainingDiagnostics.Open(P,'TRAVEL_UI')
+  return reader.SubmitTravel(pid,id,t,permit,a and a.Unit)
+ end
  function equip(u,moves,activity)
   u.moves=moves;u.activity=activity
   function u:GetMovesRemaining()return self.moves end
@@ -41,7 +45,7 @@ def enable(l, restart=True):
     l.execute(SOURCE.read_text())
     l.execute(READERS)
     if restart:
-        l.execute('SPCExpeditionSpyGate.Start(P,shared)')
+        l.execute("local a=SPCExpeditionTrainingDiagnostics.Open(P,'GATE');SPCExpeditionSpyGate.Start(P,shared,a and a.Unit)")
     return l
 
 
@@ -105,12 +109,12 @@ class TravelAndArrival(unittest.TestCase):
          local r=nativeDispatch('travel');assert(r.nativePermit)
          local original=UnitManager.RequestOperation
          UnitManager.RequestOperation=function(u,op,p)local result=original(u,op,p);u.x=-1;u.y=-1;u.moves=0;u.activity=3;return result end
-         local ok=reader.SubmitTravel(2,40,target,r.nativePermit);assert(ok)
+         local ok=submitObservedTravel(2,40,target,r.nativePermit);assert(ok)
          local pre=latest('DISPATCH_BEFORE');local post=latest('DISPATCH_RETURNED')
          assert(pre.nativeActivity=='1' and pre.movesRemaining=='4' and pre.nativeReady=='true')
          assert(post.nativeActivity=='3' and post.movesRemaining=='0' and post.actualX=='-1')
          assert(post.submitStatus=='CALL_RETURNED' and nativeCalls==1 and nameCalls==0 and properties==0)
-         assert(not reader.SubmitTravel(2,40,target,r.nativePermit) and nativeCalls==1)
+         assert(not submitObservedTravel(2,40,target,r.nativePermit) and nativeCalls==1)
         """)
 
     def test_direct_arrival_keeps_moves_and_binding_and_is_recorded_once(self):
@@ -154,7 +158,7 @@ class TravelAndArrival(unittest.TestCase):
         l=enable(gate(ui=True));l.execute("""
          req('CREATE','create');local r=nativeDispatch('travel')
          SPCExpeditionTrainingDiagnostics.New=function()error('DIAGNOSTIC_UNAVAILABLE')end
-         assert(reader.SubmitTravel(2,40,target,r.nativePermit) and nativeCalls==1 and properties==0)
+         assert(submitObservedTravel(2,40,target,r.nativePermit) and nativeCalls==1 and properties==0)
         """)
 
 

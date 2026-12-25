@@ -190,9 +190,9 @@ local function bind(name,fn)
  local e=P.Field(Events,name)
  if e and e.Add then e.Add(fn);hooks[#hooks+1]={event=e,callback=fn} end
 end
-local function initialize(logger)
+local function initialize(onResult)
  if active then return end;active=true
- sendNetwork,stopSender=SPCNetworkSender.New(P,logger)
+ sendNetwork,stopSender=SPCNetworkSender.New(P,onResult)
  public={version=P.VERSION,status='UNKNOWN',sourceContext='UI',authority='UI_SHADOW_ONLY'}
  public.ReadNormalizedRoutes=function() return normalized:Read() end
  public.StopNetwork=requestStop
@@ -235,14 +235,19 @@ local function initialize(logger)
  -- No recurring full-scan timer. Events and local turn boundaries remain primary.
 end
 ContextPtr:SetInitHandler(function()
- local traceLoaded=pcall(include,'ExpeditionTrainingDiagnostics')
- initialize(traceLoaded and SPCExpeditionTrainingDiagnostics)
- if traceLoaded then
-  pcall(function()include('EventTimingDiagnostics');timingObserver=SPCEventTimingDiagnostics.Start(P,nil,'UI')end)
- end
+ local onResult
+ pcall(function()
+  include('ExpeditionTrainingDiagnostics')
+  onResult=SPCExpeditionTrainingDiagnostics.RouteSender(function(result,failedTurn,turn,active)
+   public.senderResult=result;public.senderFailedTurn=failedTurn
+   public.senderTurn=turn;public.senderTurnActive=active
+  end)
+ end)
+ initialize(onResult)
+ pcall(function()include('EventTimingDiagnostics');timingObserver=SPCEventTimingDiagnostics.Start(P,nil,'UI')end)
 end)
 ContextPtr:SetShutdown(function()
- if timingObserver then timingObserver.Stop()end
+ if timingObserver then pcall(function()timingObserver.Stop()end)end
  active=false;pendingWake=nil;if public then stopSender(public) end;normalized:Reset();ContextPtr:ClearUpdate()
  for _,h in ipairs(hooks) do if h.event.Remove then h.event.Remove(h.callback) end end
  if ExposedMembers.SPC_P0_BackgroundRoutes==public then ExposedMembers.SPC_P0_BackgroundRoutes=nil end

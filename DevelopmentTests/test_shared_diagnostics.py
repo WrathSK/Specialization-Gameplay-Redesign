@@ -16,7 +16,7 @@ from refactor_harness import Context, PackageVFS, ROOT, TrackedLua51, legacy_sou
 from test_b244_capital_storage import plain
 from test_effective_building_tiers import game_rows, lua_value, TABLES
 from test_environment_assembly import prepare_hd_inputs
-from test_pu11_package_absence import NATIVE
+from test_pu11_package_absence import NATIVE, mirror_bridge, scalars
 import test_b235_engineering as study
 import test_b236_crews as crew
 import test_b247_restructuring as restructuring
@@ -35,6 +35,23 @@ FAULTS = {
     'formatter': "SPCExpeditionTrainingDiagnostics.Failure=function()attempts=attempts+1;error('FORMAT_FAILED')end",
     'factory': """SPCExpeditionTrainingDiagnostics.New=function()
         attempts=attempts+1;error('INJECTED_FACTORY',0)end""",
+    'report': "SPCExpeditionTrainingDiagnostics.Report=function()attempts=attempts+1;error('REPORT_FAILED')end",
+    'sender': '''SPCExpeditionTrainingDiagnostics.RouteSender=function()
+                  return function()attempts=attempts+1;error('RESULT_FAILED')end end''',
+    'event': """local create=SPCExpeditionTrainingDiagnostics.New
+      SPCExpeditionTrainingDiagnostics.New=function(...)
+       local a=create(...)
+       a.Event=function(_,_,state)
+        attempts=attempts+1
+        if state then state.phase='BAD';state.trainingToken='BAD' end
+        error('INJECTED_EVENT',0)
+       end
+       a.Unit=function(_,_,row)
+        attempts=attempts+1;row.phase='BAD';error('INJECTED_UNIT',0)
+       end
+       a.Load=function()attempts=attempts+1;error('INJECTED_LOAD',0)end
+       return a
+      end""",
     'record': """SPCExpeditionTrainingDiagnostics.New=function(_,role)
         return {Record=function(stage,row)
           attempts=attempts+1
@@ -57,17 +74,22 @@ def catalogue():
         return game_rows(db, (*TABLES, 'SPC_DevelopmentEffects'))
 
 
-def package(mode):
+# Dedicated registration modules can be left out of the test package as well.
+OBSERVERS = ('ReadinessSummary','CarrierHealthTrace','CapitalInvestmentDiagnostics','EventTimingDiagnostics')
+
+
+def package(mode, *, omit=()):
     if mode not in ABSENT:
         return PackageVFS()
     xml = ET.parse(ROOT/'Mod/SpecializationP0.modinfo')
     for parent in ('./Files', './InGameActions/ImportFiles'):
         part = xml.find(parent)
-        entry, = [e for e in part.findall('File') if e.text == LOGGER+'.lua']
-        part.remove(entry)
+        for name in (LOGGER,*omit):
+            entry, = [e for e in part.findall('File') if e.text == name+'.lua']
+            part.remove(entry)
     with patch('pathlib.Path.read_bytes', return_value=ET.tostring(xml.getroot())):
-        stripped = PackageVFS(missing_include=mode, forbidden_globals=['SPC'+LOGGER])
-    assert LOGGER+'.lua' not in stripped.files | stripped.imports
+        stripped = PackageVFS(missing_include=mode, forbidden_globals=['SPC'+n for n in (LOGGER,*omit)])
+    assert not {n+'.lua' for n in (LOGGER,*omit)} & (stripped.files | stripped.imports)
     return stripped
 
 
@@ -81,8 +103,8 @@ def fault_loader(vm, mode, load):
     vm.globals().include = include
 
 
-def gameplay(mode):
-    ctx = Context(name='Gameplay', vfs=package(mode))
+def gameplay(mode, *, omit=()):
+    ctx = Context(name='Gameplay', vfs=package(mode,omit=omit))
     ctx.globals().tables = lua_value(ctx.lua, catalogue())
     ctx.execute(NATIVE + """
       Map={GetGridSize=function()return 32,24 end}
@@ -632,3 +654,486 @@ class NetworkIsolation(unittest.TestCase):
                     self.assertIn('errorCode=PRESENTATION_CITY_UNAVAILABLE',trace_line(ctx,'INSTITUTION_FACTS'))
                 if mode=='formatter':
                     self.assertGreater(ctx.globals().attempts,0)
+
+    def test_queued_network_receipt_requires_the_actual_route_fingerprint(self):
+        # S5C2 used a current fingerprint with two reversed routes. Exercise
+        # that mismatch separately from the actual current success contract.
+        for mode in ('enabled','disabled',*ABSENT,'sender'):
+            for case in ('current','mismatch','error'):
+                with self.subTest(mode=mode,case=case),legacy_source_observation():
+                    vm=commerce_fixture(mode)
+                    vm.globals().include('NetworkSender')
+                    vm.globals().inject=case
+                    if mode not in ABSENT:
+                        vm.execute("""
+                          onResult=SPCExpeditionTrainingDiagnostics.RouteSender(function(result,failed)
+                           status=result;failedTurn=failed
+                          end)
+                        """)
+                    vm.execute("""
+                      local b=net.players[0];local before=b.seq;local accepted=b.acceptedSeq
+                      ExposedMembers.SPC_P0={Version=P.VERSION,NetworkBridge=net,RouteSignalRevision=shared.RouteSignalRevision}
+                      PlayerOperations={EXECUTE_SCRIPT=1}
+                      local sends=0
+                      UI={RequestPlayerOperation=function(pid,_,p)
+                       sends=sends+1
+                       if inject=='error' then error('NETWORK_SEND_UNCERTAIN',0)end
+                       net.Receive(pid,p)
+                      end}
+                      Game.GetLocalPlayer=function()return 0 end
+                      local public={status='COMPLETE_UI_SHADOW',snapshot={count=3,turn=turn,signal=shared.RouteSignalRevision,
+                       fingerprint=b.fingerprint,keys={'a','b','c'},routes={
+                       a={originPlayer=0,originCityID=4,destinationPlayer=0,destinationCityID=2,traderUnitID=10},
+                       b={originPlayer=0,originCityID=1,destinationPlayer=0,destinationCityID=2,traderUnitID=11},
+                       c={originPlayer=0,originCityID=5,destinationPlayer=0,destinationCityID=2,traderUnitID=12}}}}
+                      if inject=='mismatch' then
+                       local wire=public.snapshot.routes
+                       wire.b.originCityID=2;wire.b.destinationCityID=1;wire.c.originCityID=2;wire.c.destinationCityID=5
+                      end
+                      b.revalidation='NEEDS_REVALIDATION';b.refreshing=true
+                      local pulse=SPCNetworkSender.New(P,onResult)
+                      pulse(public);pulse(public)
+                      assert(b.seq==before and sends==1)
+                      if inject~='error' then assert(ExposedMembers.SPC_NetworkRequestInFlight)end
+                      b.refreshing=false;net.FlushPending()
+                      for i=1,100 do pulse(public)end
+                      assert(not ExposedMembers.SPC_NetworkRequestInFlight and sends==1)
+                      local b=net.players[0]
+                      if inject~='error' then assert(b.acceptedSeq>accepted)end
+                      if inject=='current' then assert(not counts.send_timeout and b.fingerprint==public.snapshot.fingerprint)
+                      else assert(counts.send_timeout==1)end
+                      local f=public.lastDeliveryFailure
+                      if inject=='current' then
+                       assert(f==nil and net.TransactionCurrent(0))
+                      else
+                       assert(f and f.owner==0 and f.turn==turn and f.seq==before+1 and f.epoch==net.epoch)
+                       if inject=='mismatch' then
+                        assert(b.fingerprint~=public.snapshot.fingerprint and f.reason=='NETWORK_ACK_FINGERPRINT_MISMATCH')
+                       else
+                        assert(f.reason=='NETWORK_SEND_ERROR' and f.errorCode=='NETWORK_SEND_UNCERTAIN')
+                       end
+                      end
+                    """)
+                    if mode=='enabled':
+                        self.assertEqual(vm.eval('status'),'DUPLICATE' if case=='current' else 'FAILED_TURN')
+                    if mode=='sender':
+                        self.assertGreater(vm.eval('attempts'),0)
+
+
+EXPEDITION_PROFILES = (*PROFILES,'event')
+
+
+def expedition(mode, *, returned=False):
+    """Real Store/Gate/Training and production queue. Missing profiles get no listener binding."""
+    import test_expedition_returned_source as restored
+    import test_expedition_training_source_loss as source
+
+    with (legacy_source_observation(), patch.object(store,'LuaRuntime',TrackedLua51),
+          patch.object(store,'instrument_store',lambda text:text)):
+        vm = store.fixture()
+        native = vm.globals().include
+        def resolve(name):
+            if name==LOGGER and mode in ABSENT:
+                raise AssertionError('SERVICE_REQUESTED_OBSERVER')
+            return native(name)
+        fault_loader(vm,mode,resolve)
+        if mode not in ABSENT:
+            vm.execute("""
+              function bindListeners(P,out)
+               include('SafeCallbacks')
+               include('ExpeditionTrainingDiagnostics')
+               local observer=SPCExpeditionTrainingDiagnostics
+               observer.BindGameplay(P,out)
+               pcall(function()out.Production=observer.Production(P)end)
+              end
+            """)
+        vm.execute(source.SETUP)
+        if returned:
+            vm.execute(restored.PEACE.replace("T.start()\n",""))
+            vm.execute(restored.RETURN)
+        return vm
+
+
+def ui_context(name,mode,setup=NATIVE, *, omit=()):
+    ctx=Context(name=name,vfs=package(mode,omit=omit))
+    include=ctx.globals().include
+    ctx.execute('print=function()end')
+    ctx.execute(setup)
+    fault_loader(ctx,mode,include)
+    ctx.load(name)
+    return ctx
+
+
+def expedition_ui(name,mode):
+    """Use an existing native/HD fixture. Execute the actual packaged entry and shared include."""
+    import test_expedition_gate as native_gate
+    import test_expedition_spy_gate as gate
+    import test_expedition_spy_activity_ui as activity
+    import test_expedition_training_ui as training
+
+    entry='UI/'+name
+    source=(ROOT/'Mod'/(entry+'.lua')).read_text()
+    ctx=Context(name=entry,vfs=package(mode))
+    ctx.execute("print=function()end")
+    if name=='ExpeditionSpyActivity':
+        # The Python refresh fixture uses Lua 5.2+ tuple packing in its simulated native dispatcher.
+        ctx.execute("table.pack=function(...)return {n=select('#',...),...}end;table.unpack=unpack")
+
+    class Fixture(TrackedLua51):
+        def __init__(self,*args,**kwargs):
+            self._lua=ctx.lua
+            ctx.load('IdentityEqual',included=True)
+        def execute(self,code,*args,**kwargs):
+            if code!=source:
+                return super().execute(code,*args,**kwargs)
+            # The older fixtures supply other modules and native UI functions.
+            # Only the observer lookup uses the package's missing-file behavior.
+            native=self.globals().include
+            def resolve(symbol):
+                if symbol==LOGGER:
+                    return ctx.load(symbol,included=True)
+                return native(symbol)
+            fault_loader(ctx,mode,resolve)
+            return ctx.load(entry)
+
+    factories={'CrewProjectOrder':training.production_adapter,
+               'ExpeditionTrainingName':training.naming,
+               'ExpeditionSpyWindow':lambda:gate.gate(window=True),
+               'ExpeditionSpyActivity':activity.bridge}
+    with (legacy_source_observation(),patch.object(native_gate,'LuaRuntime',Fixture),
+          patch.object(activity,'LuaRuntime',Fixture)):
+        vm=factories[name]()
+    assert vm._lua is ctx.lua and any(r['module']==entry+'.lua' and not r['included'] for r in ctx.loads)
+    assert any(r['module']==LOGGER+'.lua' and r['included'] for r in ctx.loads)
+    return ctx
+
+
+def city_presentation(mode):
+    import test_culture_institutions as institutions
+    from test_b265_city_presentation import presentation
+    ctx=Context(name='UI/CityPotential',vfs=package(mode))
+    def load(vm):
+        assert vm is ctx.lua
+        # The legacy control fixture sets its own player identity and a counting observer.
+        # Remove the latter before exercising real includes, including the missing profiles.
+        ctx.execute('SPCExpeditionTrainingDiagnostics=nil;print=function()end')
+        def resolve(name):
+            if name!='Probe':
+                return ctx.load('UI/'+name if name=='LevelBannerModel' else name,included=True)
+        fault_loader(ctx,mode,resolve)
+        ctx.load('UI/CityPotential')
+    with patch.object(institutions,'LuaRuntime',lambda:ctx.lua):
+        presentation(load=load)
+    return ctx
+
+
+class ExpeditionIsolation(unittest.TestCase):
+    def test_real_startup_delivery_and_shutdown_without_shared_observation(self):
+        # Remove both manifest records and prohibit pre-injected replacements.
+        # Run the full package first, then delete other optional registration modules too.
+        expected=None
+        for mode,omit in [(m,()) for m in (*PROFILES,'sender')]+[(m,OBSERVERS) for m in ABSENT]:
+            with self.subTest(mode=mode,omit=omit):
+                g=gameplay(mode,omit=omit)
+                states={k:v.state for k,v in g.eval('services.StartStatus').items()}
+                self.assertEqual(63,len(states))
+                self.assertEqual({'OK'},set(states.values()))
+                self.assertNotIn('CarrierHealthTrace',states)
+                self.assertTrue({'ExpeditionSpyGate','ExpeditionTraining','NetworkBridge'}<=states.keys())
+                if expected is None:
+                    expected=states
+                self.assertEqual(expected,states)
+                g.execute('Events.LoadScreenClose.Fire();publish();assert(services.NetworkBridge.ready)')
+                u=ui_context('UI/BackgroundRoutes',mode,omit=omit)
+                mirror_bridge(g,u)
+                packets=[]
+                def request(pid,op,p):
+                    assert pid==0 and op==1
+                    packets.append(scalars(p))
+                u.globals().UI.RequestPlayerOperation=request
+                u.execute('turn=...;init()',g.eval('turn'))
+                self.assertEqual(['NETWORK_PUSH'],[p['Action'] for p in packets])
+                g.execute("""
+                   GameEvents.SPC_P0_Request.Fire(0,...);publish()
+                   local n=services.NetworkBridge
+                   assert(n.TransactionCurrent(0) and n.players[0].acceptedSeq==n.players[0].seq)
+                """,g.table(packets[0]))
+                mirror_bridge(g,u)
+                u.execute('for i=1,100 do publish()end;assert(not ExposedMembers.SPC_NetworkRequestInFlight)')
+                if mode=='enabled':
+                    u.execute("assert(ExposedMembers.SPC_P0_BackgroundRoutes.senderResult=='DUPLICATE')")
+                if mode in (*ABSENT,'disabled'):
+                    u.execute('assert(ExposedMembers.SPC_P0_BackgroundRoutes.senderResult==nil)')
+                    g.execute('assert(ExposedMembers.SPC_B205TrainingTrace==nil)')
+                if mode in ABSENT:
+                    for ctx in (g,u):
+                        self.assertIsNone(ctx.globals()['SPC'+LOGGER])
+                        self.assertGreater(ctx.load_counts['missing'],0)
+                        self.assertNotIn(LOGGER+'.lua',ctx.vfs.files|ctx.vfs.imports)
+                        for module in omit:
+                            self.assertIsNone(ctx.globals()['SPC'+module])
+                u.execute('shutdown();publish();assert(ExposedMembers.SPC_P0_BackgroundRoutes==nil)')
+                self.assertEqual(1,len(packets))
+                if mode=='sender':
+                    self.assertGreater(u.globals().attempts,0)
+
+    def test_training_receipts_replay_and_cold_read_have_one_saved_result(self):
+        expected=None
+        for mode in EXPEDITION_PROFILES:
+            for order in ('complete();born()', 'born();complete()'):
+                with self.subTest(mode=mode,order=order),legacy_source_observation():
+                    vm=expedition(mode)
+                    vm.execute("""
+                      reserveHome()
+                      local function verify(...)
+                       assert(select('#',...)==1)
+                       local result=...
+                       assert(result.owner==0 and result.city==home:GetID() and result.count==1)
+                       for key in pairs(result)do assert(key=='owner' or key=='city' or key=='turn' or key=='count')end
+                      end
+                      verify(ExposedMembers.SPC_ExpeditionQueueRead(0,home:GetID(),{}))
+                      local view=capacity.CurrentTraining(0)
+                      assert(view.sourceCity==home:GetID() and view.trainingQueued)
+                      view.trainingToken='CORRUPT'
+                      assert(capacity.CurrentTraining(0).trainingToken=='reserve_A')
+                      function born()Events.UnitAddedToMap.Fire(0,71)end
+                      function complete()Events.CityProductionCompleted.Fire(0,home:GetID(),0,90,false)end
+                      home.trainingCount=0;entity(71)
+                    """)
+                    if mode=='enabled':
+                        self.assertIn('reader=PRODUCTION_UI:',trace_line(vm,'QUEUE_SAMPLE'))
+                    vm.execute(order)
+                    vm.execute("""
+                      Events.GameCoreEventPublishComplete.Fire()
+                      assert(not capacity.CurrentTraining(0) and not home.buildings[777])
+                      assert(capacity.Read(0).phase=='NAMING' and capacity.Read(0).unitID==71)
+                      complete();born();Events.GameCoreEventPublishComplete.Fire()
+                      assert(teamWrites==5)
+                      cold()
+                      local s=capacity.Read(0)
+                      assert(teamWrites==5 and s.phase=='NAMING' and s.unitID==71 and s.trainingToken=='reserve_A')
+                      checkOther(false,'occupied')
+                    """)
+                    saved=plain(vm.eval('T.props().SPC_EXPEDITION_TEAM_P0'))
+                    if expected is None:
+                        expected=saved
+                    self.assertEqual(expected,saved)
+                    if mode in ABSENT:
+                        vm.execute('assert(not bindListeners and not SPCExpeditionTrainingDiagnostics)')
+                    if mode in ('record','factory','event'):
+                        self.assertGreater(vm.globals().attempts,0)
+
+    def test_sync_reason_remains_local_with_no_logger_and_next_city_can_train(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode):
+                vm=expedition(mode,returned=True)
+                vm.execute("""
+                  home.s.values.TOKEN='FOREIGN_TOKEN'
+                  assert(not request(home,'SYNC','conflict').eligible)
+                  local e=shared.ExpeditionTraining.lastSyncFailure
+                  assert(e and e.owner==0 and e.city==902 and e.reason=='PROGRESSION_BINDING_CONFLICT')
+                  assert(e.detail:find(e.reason,1,true) and not capacity.Read(0).blocked and teamWrites==0)
+                  checkOther(true,'clean');assert(request(other,'RESERVE','next').reserved)
+                  assert(teamWrites==1 and other.buildings[777] and capacity.Read(0).sourceCity==other:GetID())
+                """)
+                if mode=='enabled':
+                    self.assertIn('FACTS_INELIGIBLE',vm.eval("""(function()
+                      for _,e in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries)do
+                       if e.stage=='TRAINING_SYNC_FACTS' and e.requestKey=='conflict' then
+                        assert(e.readErrorCode=='PROGRESSION_BINDING_CONFLICT');return e.line
+                       end
+                      end
+                    end)()"""))
+
+    def test_transfer_waits_for_positive_off_map_evidence_and_releases_once(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode),legacy_source_observation():
+                vm=expedition(mode)
+                vm.execute("""
+                  reserveHome();offMap=1;lose();Events.GameCoreEventPublishComplete.Fire()
+                  assert(offReads==1 and capacity.Read(0).stop==capacity.TransferredOrder)
+                  for i=1,50 do Events.PlayerTurnActivated.Fire(0);Events.GameCoreEventPublishComplete.Fire()end
+                  checkOther(false,'waiting');assert(offReads==1)
+                  cold();assert(offReads==2 and capacity.Read(0).phase=='HELD')
+                  local info=P.Info
+                  P.Info=function(t,k)if t=='Units' and k==91 then return GameInfo.Units[91]end;return info(t,k)end
+                  entity(72,91);offMap=0;Events.UnitAddedToMap.Fire(0,72)
+                  Events.GameCoreEventPublishComplete.Fire()
+                  assert(offReads==3 and capacity.Read(0).phase=='ENDED');checkOther(true,'freed')
+                  local writes=teamWrites
+                  Events.UnitAddedToMap.Fire(0,72);Events.GameCoreEventPublishComplete.Fire()
+                  assert(teamWrites==writes and offReads==3)
+                  assert(request(other,'RESERVE','next').reserved and other.buildings[777])
+                """)
+
+    def test_production_panel_submits_one_training_order_and_detaches(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode):
+                c=expedition_ui('CrewProjectOrder',mode)
+                c.execute("""
+                  accessReads=0
+                  GameInfo.Units.UNIT_SPC_RESTRUCTURING_TEAM={Index=4,Hash=999}
+                  GameInfo.Buildings={BUILDING_SPC_RESTRUCTURING_ACCESS={Index=66}}
+                  function city:GetBuildings()
+                   return {HasBuilding=function(_,index)if index==66 then accessReads=accessReads+1 end;return false end}
+                  end
+                  CityCommandResults={FAILURE_REASONS=22};MilitaryFormationTypes={STANDARD_MILITARY_FORMATION=0}
+                  local data=GetDataHelper();GetDataHelper()
+                  assert(#data.UnitItems==1 and data.UnitItems[1].Type==kind)
+                  BuildUnit(city,data.UnitItems[1])
+                  hooks.GameCoreEventPublishComplete()
+                  assert(nativeBuilds==1)
+                  -- Model the chosen unit appearing on the native queue after BuildUnit returns.
+                  entries={{Directive=1,UnitType=100}}
+                  for i=1,20 do hooks.GameCoreEventPublishComplete()end
+                  assert(state().trainingQueued and nativeBuilds==1)
+                  local actions={};for _,p in ipairs(sentPackets)do actions[#actions+1]=p.Action end
+                  assert(table.concat(actions,',')=='SYNC,RESERVE,CONFIRM,SYNC')
+                  assert(ExposedMembers.SPC_ExpeditionQueueRead and ExposedMembers.SPC_ExpeditionOffMapCount)
+                  panelShutdown()
+                  assert(not ExposedMembers.SPC_ExpeditionQueueRead and not ExposedMembers.SPC_ExpeditionOffMapCount)
+                """)
+                if mode in (*ABSENT,'disabled','factory'):
+                    self.assertEqual(0,c.eval('accessReads'))
+                if mode=='enabled':
+                    self.assertEqual(1,c.eval('accessReads'))
+                    for stage in ('UI_ROW','REST_TRAINING_LIST','UI_BUILD_RETURNED'):
+                        self.assertIn('stage='+stage,trace_line(c,stage))
+                if mode in ('factory','record','event'):
+                    self.assertGreater(c.eval('attempts'),0)
+
+    def test_naming_releases_observers_and_submits_exact_team_once(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode):
+                c=expedition_ui('ExpeditionTrainingName',mode)
+                c.execute("""
+                  mirror();hooks.LoadScreenClose();hooks.GameCoreEventPublishComplete()
+                  advanceName(.25);advanceName(.25)
+                  assert(calls==1 and lastName.UnitID==50 and lastName.NameOffmapChecked)
+                  shutdown()
+                  assert(not nameTurn and not nameSelection and not ExposedMembers.SPC_ExpeditionTrainingNameStatus)
+                """)
+                if mode in (*ABSENT,'disabled'):
+                    self.assertIsNone(c.eval('ExposedMembers.SPC_B205TrainingTrace'))
+                if mode in ('event','record','factory'):
+                    self.assertGreater(c.eval('attempts'),0)
+
+    def test_spy_travel_survives_missing_trace_failed_unit_sample_and_failed_report(self):
+        for mode in (*EXPEDITION_PROFILES,'report'):
+            with self.subTest(mode=mode):
+                c=expedition_ui('ExpeditionSpyWindow',mode)
+                c.execute("""
+                  gateOpen();Controls.CreateButton.click();assert(initCalls==1)
+                  Controls.TravelButton.click();assert(Controls.Report.text:find('GAIN_BLOCKED'))
+                  Controls.ArmButton.click();assert(nativeCalls==1 and placeCalls==0)
+                  units[40].x=15;units[40].y=8;currentTurn=85;ownTurn(2)
+                  Controls.RefreshButton.click();assert(Controls.Report.text:find('PHASE_ARRIVED'))
+                  Controls.EndButton.click();assert(destroys==1 and nativeCalls==1)
+                  shutdown();assert(not mission and not publish and not gateOpen and not turnBegin)
+                """)
+                if mode in ('event','factory','report'):
+                    self.assertGreater(c.eval('attempts'),0)
+
+    def test_activity_control_keeps_exact_sleep_and_release(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode):
+                c=expedition_ui('ExpeditionSpyActivity',mode)
+                c.execute("""
+                  publish('SLEEP');assert(sleepCalls==1 and #packets==1 and packets[1].Result=='ASLEEP')
+                  for i=1,100 do Events.GameCoreEventPublishComplete()end
+                  publish('RELEASE',true)
+                  assert(wakeCalls==1 and #packets==2 and packets[2].Result=='RELEASED')
+                  assert(units[42].activity==0 and update==nil)
+                  shutdown();assert(update==nil)
+                """)
+                if mode in ('event','factory','record'):
+                    self.assertGreater(c.eval('attempts'),0)
+
+    def test_city_send_and_layout_causes_survive_next_change_and_listener_failure(self):
+        for mode in PROFILES:
+            with self.subTest(mode=mode):
+                c=city_presentation(mode)
+                c.execute("""
+                  assert(#requests==1 and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_3')
+                  throwing=true;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
+                  local e=ExposedMembers.SPC_CityPresentationFailure
+                  assert(e and e.owner==0 and e.city==4 and e.phase=='READ_REQUEST')
+                  assert(e.reason=='PRESENTATION_SEND_FAILED' and e.token==requests[2].Token)
+                  for i=1,100 do Events.GameCoreEventPublishComplete()end
+                  assert(#requests==2)
+                  throwing=false;nativeActive=4;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
+                  assert(#requests==3 and rows.items[4].State.text=='当前')
+                  local original=Controls.ActiveIcon.SetIcon
+                  Controls.ActiveIcon.SetIcon=function()error('/path/CityPotential.lua:187: PRESENTATION_TEST_FAILED',0)end
+                  nativeActive=3;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
+                  local f=ExposedMembers.SPC_CityPresentationFailure
+                  assert(f.reason=='PRESENTATION_CALLBACK_FAILED' and f.errorCode=='PRESENTATION_TEST_FAILED',tostring(f.reason)..' '..tostring(f.errorCode))
+                  assert(f.owner==0 and f.city==4 and f.errorLine==187 and f.errorFile=='CityPotential.lua')
+                  Controls.ActiveIcon.SetIcon=original
+                  nativeActive=2;LuaEvents.SPC_ManagementCapacityChanged();Events.GameCoreEventPublishComplete()
+                  assert(#requests==5 and Controls.ActiveIcon.icon=='ICON_SPC_LEVEL_CULTURE_2')
+                  stopBridge();assert(actionParent.destroyed==Controls.ActiveShortcut and not ExposedMembers.SPC_CityPresentationFailure)
+                """)
+
+    def test_capacity_timeout_keeps_the_draft_and_never_resends_automatically(self):
+        from test_management_capacity_preview import MODEL,CapacityPreview
+        for mode in PROFILES:
+            with self.subTest(mode=mode):
+                hud=ui_context('UI/ManagementCapacityPreview',mode,MODEL)
+                check=CapacityPreview('test_placement_and_repeat_load_then_shutdown')
+                check.lua=hud.lua
+                check.test_placement_and_repeat_load_then_shutdown()
+                c=ui_context('UI/ManagementCapacityPreview',mode,MODEL)
+                c.execute("""
+                  Events.LoadGameViewStateDone.fire();Controls.OpenButton.click();reply(true,sampleView())
+                  rows[4].Plus.click()
+                  local send=UI.RequestPlayerOperation
+                  UI.RequestPlayerOperation=function(...)send(...);error('CAPACITY_NO_ACK',0)end
+                  Controls.Confirm.click()
+                  local f=ExposedMembers.SPC_CapacityUIFailure
+                  assert(f.owner==0 and f.token==packets[2].Token and f.reason=='CAPACITY_NO_ACK')
+                  assert(f.action=='CAPACITY_SET' and f.outcome=='UNCONFIRMED')
+                  assert(not ContextPtr.update and not Controls.Confirm.disabled and changed==0)
+                  for i=1,100 do Events.GameCoreEventPublishComplete.fire()end
+                  assert(#packets==2 and changed==0)
+                  UI.RequestPlayerOperation=send
+                  Controls.Confirm.click();ContextPtr.update(11)
+                  f=ExposedMembers.SPC_CapacityUIFailure
+                  assert(f.phase=='CAPACITY_UI_TIMEOUT' and f.token==packets[3].Token and f.outcome=='UNCONFIRMED')
+                  assert(not ContextPtr.update and #packets==3 and changed==0)
+                  Controls.Confirm.click();reply(true,sampleView(1))
+                  assert(changed==1 and #packets==4)
+                  ContextPtr.stop();assert(not ExposedMembers.SPC_CapacityUIFailure)
+                """)
+                if mode in ('record','factory'):
+                    self.assertGreater(c.eval('attempts'),0)
+
+    def test_population_observer_cannot_load_the_gate_or_add_idle_scans(self):
+        for mode in EXPEDITION_PROFILES:
+            with self.subTest(mode=mode):
+                vm=expedition(mode)
+                vm.execute("""
+                  local read=Game.GetProperty;local reads=0
+                  Game.GetProperty=function(self,key)
+                   if key=='SPC_EXPEDITION_TEAM_P0' then reads=reads+1 end
+                   return read(self,key)
+                  end
+                  local pop=GameEvents.OnCityPopulationChanged
+                  pop.Fire(0,home:GetID(),1);Events.CityPopulationChanged.Fire(0,home:GetID(),17)
+                  Events.PlayerTurnDeactivated.Fire(0)
+                  assert(reads==0 and teamWrites==0 and capacity.CurrentTraining(0)==nil)
+                  reserveHome();local writes=teamWrites;local before=reads
+                  samples=0;home.GetPopulation=function()samples=samples+1;return 21 end
+                  for i=1,5 do pop.Fire(0,home:GetID(),1)end
+                  Events.PlayerTurnDeactivated.Fire(0)
+                  assert(reads==before and teamWrites==writes and capacity.CurrentTraining(0).trainingQueued)
+                """)
+                active=mode in ('enabled','event')
+                for event in ('Events.CityPopulationChanged','GameEvents.OnCityPopulationChanged',
+                              'Events.PlayerTurnDeactivated'):
+                    self.assertEqual(int(active),vm.eval('#'+event+'.list'))
+                if mode=='enabled':
+                    self.assertIn('popEvents=5',trace_line(vm,'POP_SUMMARY'))
+                    self.assertEqual(5,vm.eval('samples'))  # first, second, fourth, summary, turn end
+                else:
+                    self.assertEqual(0,vm.eval('samples'))

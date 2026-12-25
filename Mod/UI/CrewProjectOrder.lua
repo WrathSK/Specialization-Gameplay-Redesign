@@ -5,7 +5,8 @@ if not official then include('DL_ProductionPanel')end
 include('SafeAdapters')
 local adapters=SPCSafeAdapters.New()
 pcall(include,'TimedProjectDisplay')
-pcall(include,'RestructuringUI')
+local observers
+pcall(function()include('ExpeditionTrainingDiagnostics');observers=SPCExpeditionTrainingDiagnostics end)
 -- Decorate only this Mod's claim projects after native rendering; recycled
 -- rows receive a hide request for every non-claim item.
 local baseGenericItem=PopulateGenericItemData
@@ -37,7 +38,6 @@ function RefreshCurrentProduction(parent,pid,id)
 end
 pcall(include,'CrewModel')
 local ranks=setmetatable({},{__index=function(_,id)if SPCCrewModel and SPCCrewModel.Parse then return SPCCrewModel.Parse(id)end end})
-adapters.Barrier('Render',20,function(data)SPCRestructuringUI.ObserveTraining(SPCP0,data)end)
 local baseGetData
 if official then baseGetData=GetData else baseGetData=GetDataHelper end
 local function getProductionData(...)
@@ -70,6 +70,10 @@ if official then GetData=getProductionData else GetDataHelper=getProductionData 
 
 -- Normal native project operation is retained; start only after the selected target is readable.
 include('Probe')
+if observers then pcall(function()
+ local list=observers.RestructuringList(SPCP0,'UNIT_SPC_RESTRUCTURING_TEAM')
+ if list then adapters.Barrier('Render',20,list)end
+end)end
 local function send(...)return UI.RequestPlayerOperation(...)end
 local function notify(pid,id)LuaEvents.SPC_TimedProjectDisplayChanged(pid,id)end
 local function one(name)return function(item)return item and item.Type==name end end
@@ -186,7 +190,10 @@ end)
 -- B202 exact normal-unit queue admission, preserving the native insert mode.
 local baseBuildUnit=BuildUnit
 trainingSelection=adapters.Add('ExpeditionTrainingUI',one('UNIT_SPC_EXPEDITION_SPY'),{'SPC_ExpeditionQueueRead','SPC_ExpeditionOffMapCount'},function()
- include('ExpeditionTrainingUI');return SPCExpeditionTrainingUI.New(SPCP0,send,notify,baseBuildUnit)
+ include('ExpeditionTrainingUI')
+ local listener
+ if observers then pcall(function()listener=observers.Production(SPCP0)end)end
+ return SPCExpeditionTrainingUI.New(SPCP0,send,notify,baseBuildUnit,listener)
 end,{Render={10,'Items'}})
 function BuildUnit(c,item)
  if item.Type~='UNIT_SPC_EXPEDITION_SPY' then return baseBuildUnit(c,item)end

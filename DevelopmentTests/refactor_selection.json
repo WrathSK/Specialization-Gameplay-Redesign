@@ -223,7 +223,19 @@
       "test_shared_diagnostics.NetworkIsolation.test_commercial_receipts_and_cost_only_sampler",
       "test_shared_diagnostics.NetworkIsolation.test_development_write_and_debit_failure_have_independent_owner_evidence",
       "test_shared_diagnostics.NetworkIsolation.test_capacity_reply_survives_failed_view_then_ticks_and_withdraws",
-      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply"
+      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply",
+      "test_shared_diagnostics.NetworkIsolation.test_queued_network_receipt_requires_the_actual_route_fingerprint",
+      "test_shared_diagnostics.ExpeditionIsolation.test_real_startup_delivery_and_shutdown_without_shared_observation",
+      "test_shared_diagnostics.ExpeditionIsolation.test_training_receipts_replay_and_cold_read_have_one_saved_result",
+      "test_shared_diagnostics.ExpeditionIsolation.test_sync_reason_remains_local_with_no_logger_and_next_city_can_train",
+      "test_shared_diagnostics.ExpeditionIsolation.test_transfer_waits_for_positive_off_map_evidence_and_releases_once",
+      "test_shared_diagnostics.ExpeditionIsolation.test_production_panel_submits_one_training_order_and_detaches",
+      "test_shared_diagnostics.ExpeditionIsolation.test_naming_releases_observers_and_submits_exact_team_once",
+      "test_shared_diagnostics.ExpeditionIsolation.test_spy_travel_survives_missing_trace_failed_unit_sample_and_failed_report",
+      "test_shared_diagnostics.ExpeditionIsolation.test_activity_control_keeps_exact_sleep_and_release",
+      "test_shared_diagnostics.ExpeditionIsolation.test_city_send_and_layout_causes_survive_next_change_and_listener_failure",
+      "test_shared_diagnostics.ExpeditionIsolation.test_capacity_timeout_keeps_the_draft_and_never_resends_automatically",
+      "test_shared_diagnostics.ExpeditionIsolation.test_population_observer_cannot_load_the_gate_or_add_idle_scans"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2825,7 +2837,19 @@
       "test_shared_diagnostics.NetworkIsolation.test_commercial_receipts_and_cost_only_sampler",
       "test_shared_diagnostics.NetworkIsolation.test_development_write_and_debit_failure_have_independent_owner_evidence",
       "test_shared_diagnostics.NetworkIsolation.test_capacity_reply_survives_failed_view_then_ticks_and_withdraws",
-      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply"
+      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply",
+      "test_shared_diagnostics.NetworkIsolation.test_queued_network_receipt_requires_the_actual_route_fingerprint",
+      "test_shared_diagnostics.ExpeditionIsolation.test_real_startup_delivery_and_shutdown_without_shared_observation",
+      "test_shared_diagnostics.ExpeditionIsolation.test_training_receipts_replay_and_cold_read_have_one_saved_result",
+      "test_shared_diagnostics.ExpeditionIsolation.test_sync_reason_remains_local_with_no_logger_and_next_city_can_train",
+      "test_shared_diagnostics.ExpeditionIsolation.test_transfer_waits_for_positive_off_map_evidence_and_releases_once",
+      "test_shared_diagnostics.ExpeditionIsolation.test_production_panel_submits_one_training_order_and_detaches",
+      "test_shared_diagnostics.ExpeditionIsolation.test_naming_releases_observers_and_submits_exact_team_once",
+      "test_shared_diagnostics.ExpeditionIsolation.test_spy_travel_survives_missing_trace_failed_unit_sample_and_failed_report",
+      "test_shared_diagnostics.ExpeditionIsolation.test_activity_control_keeps_exact_sleep_and_release",
+      "test_shared_diagnostics.ExpeditionIsolation.test_city_send_and_layout_causes_survive_next_change_and_listener_failure",
+      "test_shared_diagnostics.ExpeditionIsolation.test_capacity_timeout_keeps_the_draft_and_never_resends_automatically",
+      "test_shared_diagnostics.ExpeditionIsolation.test_population_observer_cannot_load_the_gate_or_add_idle_scans"
     ]
   },
   "counterexamples": {},
@@ -2895,7 +2919,8 @@
       "test_reception_capital.ReceptionCapital",
       "test_capital_isolation.CapitalIsolation",
       "test_shared_diagnostics.IndustryIsolation",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2974,7 +2999,8 @@
       "test_refactor_s7a6"
     ],
     "Mod/CarrierHealthTrace.lua": [
-      "test_refactor_attribution"
+      "test_refactor_attribution",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/RuntimeComposition.lua": [
       "test_refactor_s3",
@@ -2984,7 +3010,8 @@
       "test_refactor_s3"
     ],
     "Mod/ReadinessSummary.lua": [
-      "test_refactor_s3"
+      "test_refactor_s3",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/UI/SafeAdapters.lua": [
       "test_refactor_s3"
@@ -3041,7 +3068,8 @@
       "test_refactor_s4b",
       "test_refactor_s9e1",
       "test_refactor_s9e3",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/CultureInspirationModel.lua": [
       "test_refactor_a8"
@@ -3340,10 +3368,12 @@
       "test_refactor_s9b3"
     ],
     "Mod/ExpeditionSpyGate.lua": [
-      "test_refactor_s9b3"
+      "test_refactor_s9b3",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/ExpeditionSpyRead.lua": [
-      "test_refactor_s9b3"
+      "test_refactor_s9b3",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/PlayerActionReplies.lua": [
       "test_refactor_s9c1",
@@ -3385,7 +3415,8 @@
       "test_environment_assembly.UIBaseSelection",
       "test_refactor_s3.Adapters",
       "test_refactor_s9a3e.ActualUI",
-      "test_o7_production_report"
+      "test_o7_production_report",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/UI/CrewProjectUI.lua": [
       "test_o4_crew_wonder_site",
@@ -3451,7 +3482,9 @@
       "test_reception_capital.ReceptionCapital"
     ],
     "Mod/NetworkSender.lua": [
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/UI/NetworkReceptionUI.lua": [
       "test_reception_capital.ReceptionCapital"
@@ -3465,7 +3498,8 @@
     "Mod/ExpeditionTrainingDiagnostics.lua": [
       "test_capital_isolation.CapitalIsolation",
       "test_shared_diagnostics.IndustryIsolation",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/Standardization.lua": [
       "test_shared_diagnostics.IndustryIsolation"
@@ -3475,6 +3509,30 @@
     ],
     "Mod/IndustryHistory.lua": [
       "test_shared_diagnostics.IndustryIsolation"
+    ],
+    "Mod/ExpeditionTraining.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/ReadFailure.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/CityPotential.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/ExpeditionSpyActivity.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/ExpeditionSpyWindow.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/ExpeditionTrainingName.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/ExpeditionTrainingUI.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
+    ],
+    "Mod/UI/ManagementCapacityPreview.lua": [
+      "test_shared_diagnostics.ExpeditionIsolation"
     ]
   },
   "exclusions": {

@@ -26,13 +26,10 @@ function proven(c,id)return SPCNetworkInput.ReferenceParts(0,id,c:GetX(),c:GetY(
 
 CAPTURE = """
 rows={}
-local inc=include
-include=function(name,...)
- local r=inc(name,...)
- if name=='ExpeditionTrainingDiagnostics' then
-  SPCExpeditionTrainingDiagnostics.New=function()return {Record=function(stage,row)rows[#rows+1]={stage=stage,row=row}end}end
- end
- return r
+function bindListeners(P,out)
+ include('ExpeditionTrainingDiagnostics')
+ SPCExpeditionTrainingDiagnostics.New=function()return {Record=function(stage,row)rows[#rows+1]={stage=stage,row=row}end}end
+ out.Training=SPCExpeditionTrainingDiagnostics.Training(P)
 end
 """
 

@@ -1,10 +1,17 @@
 include('Probe')
 include('ExpeditionSpyRead')
 include('ExpeditionSpyUI')
-include('ExpeditionTrainingDiagnostics')
 include('InstanceManager')
 include('SupportFunctions')
 local P=SPCP0;local R=SPCExpeditionSpyRead;local U=SPCExpeditionSpyUI
+local report,travelUnit
+pcall(function()
+ include('ExpeditionTrainingDiagnostics')
+ local observer=SPCExpeditionTrainingDiagnostics
+ report=observer.Report
+ local travel=observer.Open(P,'TRAVEL_UI')
+ travelUnit=travel and travel.Unit
+end)
 local viewMode='DIAGNOSTIC';local requestedUnitID;local close
 local current,pending,pendingAction,travel,gain,before,audit,comparison
 local diagnosticPhase,diagnosticRevision,diagnosticTurn
@@ -155,9 +162,9 @@ local function setReport(s)
   Controls.NormalFeedback:SetText(s);Controls.NormalFeedback:SetToolTipString(s)
   Controls.NormalPreviewStack:CalculateSize();Controls.NormalMissionScroll:CalculateInternalSize();return
  end
- if SPCExpeditionTrainingDiagnostics then
-  local trace=SPCExpeditionTrainingDiagnostics.Report()
-  if trace~=''then s=s..'[NEWLINE][NEWLINE]'..trace end
+ if report then
+  local ok,trace=pcall(report)
+  if ok and type(trace)=='string' and trace~='' then s=s..'[NEWLINE][NEWLINE]'..trace end
  end
  Controls.Report:SetText(s);Controls.ReportScroll:CalculateSize();Controls.ReportScroll:ReprocessAnchoring()
 end
@@ -366,7 +373,7 @@ local function reply()
  elseif action=='DISPATCH' and not v.error and v.nativePermit and v.nativePermit~=lastNativePermit then
   lastNativePermit=v.nativePermit -- Consume before a native request, including exceptions.
   local target={owner=v.targetOwner,id=v.targetID,x=v.targetX,y=v.targetY,entryX=v.entryX,entryY=v.entryY}
-  local ok,err=R.SubmitTravel(v.owner,v.unitID,target,v.nativePermit)
+  local ok,err=R.SubmitTravel(v.owner,v.unitID,target,v.nativePermit,travelUnit)
   if not ok then request('STOP',err);return true end
   print('[SPC][B191][N1_SPY_REQUEST] submitted unit='..tostring(v.unitID))
   -- Native travel may replace the UnitID. Close this exact-unit view; arrival

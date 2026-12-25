@@ -6,14 +6,23 @@ include('Probe')
 include('InstitutionPresentation')
 include('LevelBannerModel')
 include('SafeCallbacks')
-local traceLoaded=pcall(include,'ExpeditionTrainingDiagnostics')
-local logger=traceLoaded and SPCExpeditionTrainingDiagnostics
+include('ReadFailure')
 local P=SPCP0;local M=SPCInstitutionPresentation;local B=SPCLevelBannerModel
 local parent,key,pending,pendingMeta,view,observed,backend,backendVersion,shown,targetPort
 local stopped=false;local causeVersion=0;local latest;local sourceSequence=0;local deliverySequence=0
 local dirty=true;local pumping=false;local bindings={};local phase='IDLE'
 local failureOwner,failureCity
-local diag=SPCSafeCallbacks.OpenTrace(logger,P,'CITY_PRESENTATION_UI')
+local diag,lastFailure
+local function retainFailure(reason,err,token)
+ local f=SPCReadFailure.Classify(err,phase)
+ f.reason=reason;f.owner=failureOwner;f.city=failureCity;f.token=token;f.sourceSequence=sourceSequence
+ lastFailure=f;ExposedMembers.SPC_CityPresentationFailure=f
+ return f
+end
+pcall(function()
+ include('ExpeditionTrainingDiagnostics')
+ diag=SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics,P,'CITY_PRESENTATION_UI')
+end)
 local function signal()causeVersion=causeVersion+1;dirty=true end
 local function clearPending()
  local m=pendingMeta;pending=nil;pendingMeta=nil
@@ -167,11 +176,13 @@ local function refresh()
    specialization=f.specialization,potential=f.potential,active=f.active,activeStatus=f.activeStatus})
   if stopped or not sameChannel(m)or causeVersion~=cycle then clearPending();return end
   phase='READ_REQUEST'
-  local ok=pcall(UI.RequestPlayerOperation,pid,PlayerOperations.EXECUTE_SCRIPT,
+  local ok,err=pcall(UI.RequestPlayerOperation,pid,PlayerOperations.EXECUTE_SCRIPT,
    {OnStart='SPC_P0_Request',Action='CITY_PRESENTATION_READ',CityID=id,Token=pending,
     ReplyChannel='CITY_PRESENTATION',ReplyEpoch=port.epoch})
   if stopped or not sameIdentity(pendingMeta,m)then return end
-  if not ok then clearPending();view=nil;record('INSTITUTION_UI_SEND_FAILED',c,{readStatus='SEND_ERROR'})
+  if not ok then
+   retainFailure('PRESENTATION_SEND_FAILED',err,pending)
+   clearPending();view=nil;record('INSTITUTION_UI_SEND_FAILED',c,{readStatus='SEND_ERROR'})
   else consume(c)end
  end
  if stopped or causeVersion~=cycle then return end
@@ -184,15 +195,10 @@ local function pump()
  -- Always release, including native-control and subscriber exceptions. This
  -- does not mark facts dirty or retry a request on unchanged publish events.
  pumping=false
- if not ok and diag then
-  local failure={errorCode='PRESENTATION_CALLBACK_FAILED',readStatus='UNAVAILABLE',viewStage=phase,
-   owner=failureOwner,city=failureCity}
-  -- Reuse bounded/redacted diagnostic metadata; never print a raw exception.
-  pcall(function()
-   local details=logger.Failure(err,'CITY_PRESENTATION')
-   failure.errorClass=details.errorClass;failure.errorFile=details.errorFile;failure.errorLine=details.errorLine
-  end)
-  record('INSTITUTION_UI_FAILURE',nil,failure)
+ if not ok and not stopped then
+  local f=retainFailure('PRESENTATION_CALLBACK_FAILED',err,pending)
+  record('INSTITUTION_UI_FAILURE',nil,{errorCode=f.reason,readStatus='UNAVAILABLE',viewStage=f.phase,
+   owner=f.owner,city=f.city,errorClass=f.errorClass,errorFile=f.errorFile,errorLine=f.errorLine})
  end
  phase='IDLE'
 end
@@ -226,6 +232,7 @@ ContextPtr:SetInitHandler(function()
 end)
 ContextPtr:SetShutdown(function()
  stopped=true;clearPending();latest=nil;view=nil
+ if lastFailure and sameIdentity(ExposedMembers.SPC_CityPresentationFailure,lastFailure)then ExposedMembers.SPC_CityPresentationFailure=nil end
  deliverySequence=deliverySequence+1
  pcall(LuaEvents.SPC_PresentationChanged,{status='CLOSED',sourceSequence=sourceSequence,deliverySequence=deliverySequence,version=P.VERSION})
  for _,b in ipairs(bindings)do b[1].Remove(b[2])end

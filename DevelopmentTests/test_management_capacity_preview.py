@@ -48,7 +48,7 @@ end
 -- Probe runs before the panel; the B568 development trace loads its real modules.
 include = function(name)
   if name == "Probe" then return end
-  assert(name == "SafeCallbacks" or name == "ExpeditionTrainingDiagnostics")
+  assert(name == "SafeCallbacks" or name == "ReadFailure" or name == "ExpeditionTrainingDiagnostics")
   assert(loadstring(sources[name]))()
 end
 local control = {}
@@ -169,7 +169,7 @@ class CapacityPreview(unittest.TestCase):
                 texts[tag] = text
         self.lua.globals().texts = texts
         self.lua.execute("sources = {}")
-        for name in ("SafeCallbacks", "ExpeditionTrainingDiagnostics"):
+        for name in ("SafeCallbacks", "ReadFailure", "ExpeditionTrainingDiagnostics"):
             self.lua.globals().sources[name] = (MOD / (name + ".lua")).read_text()
         self.lua.execute(MODEL)
         self.lua.execute((MOD / "Probe.lua").read_text())

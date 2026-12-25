@@ -2,14 +2,10 @@ if not SPCIdentityEqual then include('IdentityEqual')end
 local sameIdentity=SPCIdentityEqual.Same
 -- B202: bounded admission adapter. Native production owns cost/progress/copy
 -- history; this UI never spawns, destroys or teleports the trained unit.
-if include then include('ExpeditionTrainingDiagnostics')end
 SPCExpeditionTrainingUI={KIND='UNIT_SPC_EXPEDITION_SPY'}
-function SPCExpeditionTrainingUI.New(P,send,notify,build)
- local M=SPCExpeditionTrainingUI;local api={};local pending;local selected;local sync;local view;local attempted,covered;local source;local cause=0;local closed=false;local pumping=false;local activeCity;local selectionDeferred=false;local diagnosticRowKey
- local diag=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'PRODUCTION_UI')
- local function observe(stage,c,extra)if diag then pcall(diag.Event,stage,c,nil,extra)end end
- -- Scalar provenance only; admission never depends on these diagnostic fields.
- if diag then pcall(function()ExposedMembers.SPC_B205TrainingTrace.bridge=diag.id end)end
+function SPCExpeditionTrainingUI.New(P,send,notify,build,listener)
+ local M=SPCExpeditionTrainingUI;local api={};local pending;local selected;local sync;local view;local attempted,covered;local source;local cause=0;local closed=false;local pumping=false;local activeCity;local selectionDeferred=false
+ local function observe(stage,c,extra)if listener then pcall(listener.Event,stage,c,nil,extra)end end
  local function request(action,c,reservation,id)
   ExposedMembers.SPC_ExpeditionTrainingSequence=(ExposedMembers.SPC_ExpeditionTrainingSequence or 0)+1
   local token='TRAIN:'..P.VERSION..':'..ExposedMembers.SPC_ExpeditionTrainingSequence
@@ -31,7 +27,7 @@ function SPCExpeditionTrainingUI.New(P,send,notify,build)
   local count=Players[pid]:GetDiplomacy():GetNumSpiesOffMap()
   if not closed then return count end
  end
- ExposedMembers.SPC_ExpeditionQueueRead=function(pid,id)
+ ExposedMembers.SPC_ExpeditionQueueRead=function(pid,id,sample)
   if closed then return nil end
   local c=assert(city(pid,id),'TRAINING_CITY_UNREADABLE');assert(c:GetOwner()==pid)
   local q=c:GetBuildQueue();local n=q:GetSize();assert(type(n)=='number' and n>=0 and n<=100,'TRAINING_QUEUE_SIZE_UNKNOWN')
@@ -43,8 +39,10 @@ function SPCExpeditionTrainingUI.New(P,send,notify,build)
     if r.UnitType==M.KIND then count=count+1 end
    end
   end
-  return {owner=pid,city=id,turn=Game.GetCurrentGameTurn(),count=count,
-   _b205_context=diag and diag.id,_b205_load=diag and diag.loads}
+  local value={owner=pid,city=id,turn=Game.GetCurrentGameTurn(),count=count}
+  -- Optional provenance is written only to the caller's detached scratch table.
+  if listener and sample then pcall(listener.Provenance,sample)end
+  return value
  end
  local function field(o,k)return type(o)=='table'and o[k]or nil end
  local function sources()
@@ -101,7 +99,7 @@ function SPCExpeditionTrainingUI.New(P,send,notify,build)
    and type(input)=='table'and input.version==1 and input.owner==r.owner and input.cityID==r.city and input.x==r.x and input.y==r.y
    and input.turn==r.turn and base==wait.base and input.storeInput==store and input.capacityInput==capacity then
    view={city=r.city,eligible=reply.eligible==true};covered=key;attempted=key
-   if diag then pcall(diag.Record,'TRAINING_UI_APPLIED',{owner=r.owner,city=r.city,requestKey=reply.token,eligibility=reply.eligible})end
+   if listener then pcall(listener.Record,'TRAINING_UI_APPLIED',{owner=r.owner,city=r.city,requestKey=reply.token,eligibility=reply.eligible})end
   end
   notify(r.owner,r.city)
  end
@@ -152,16 +150,7 @@ function SPCExpeditionTrainingUI.New(P,send,notify,build)
   local r=GameInfo.Units[M.KIND];if not r then return end
   local q=c:GetBuildQueue();if not current()then return end
   local nativeCost=q:GetUnitCost(r.Index);if not current()then return end
-  -- Reuse the displayed cost. One disposable selected-row key avoids repeated
-  -- diagnostic native reads on unchanged renders, including pre-training reads.
-  if diag then pcall(function()
-   local trace=ExposedMembers.SPC_B205TrainingTrace or {};local roles=trace.roles or {}
-   local key=table.concat({c:GetID(),Game.GetCurrentGameTurn(),r.Index or -1,r.Cost or -1,
-    nativeCost or -1,trace.loadSequence or 0,roles.GAMEPLAY or '-',roles.LOG_UI or '-'},':')
-   if key~=diagnosticRowKey then
-    diagnosticRowKey=key;observe('UI_ROW',c,{nativeCost=nativeCost})
-   end
-  end)end
+  if listener then pcall(listener.Row,c,r.Index,r.Cost,nativeCost)end
   local tooltip=Locale.Lookup('LOC_SPC_EXPEDITION_TRAINING_HELP')..(ExposedMembers.SPC_ExpeditionTrainingUIError and ('[NEWLINE]'..Locale.Lookup('LOC_SPC_EXPEDITION_SPY_TRAINING_ERROR',ExposedMembers.SPC_ExpeditionTrainingUIError))or '')
   if not current()then return end
   local turns=q:GetTurnsLeft(r.Hash);if not current()then return end
@@ -272,7 +261,7 @@ function SPCExpeditionTrainingUI.New(P,send,notify,build)
  end
  function api.Close()
   if closed then return end;closed=true
-  pending=nil;selected=nil;source=nil;sync=nil;view=nil;attempted=nil;covered=nil;activeCity=nil;diagnosticRowKey=nil
+  pending=nil;selected=nil;source=nil;sync=nil;view=nil;attempted=nil;covered=nil;activeCity=nil
  end
  return api
 end

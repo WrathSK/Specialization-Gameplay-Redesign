@@ -69,6 +69,7 @@ class Access(unittest.TestCase):
 
 def training_ui():
     l=ui()
+    l.execute((M/'ExpeditionTrainingDiagnostics.lua').read_text())
     l.execute("""
     reads=0;writes=0;traces={};present=false;visible=false;allowed=false
     local row={UnitType='UNIT_SPC_RESTRUCTURING_TEAM',Index=5,Hash=155}
@@ -77,7 +78,8 @@ def training_ui():
     P={IsTestPlayer=function(pid)return pid==0 end}
     MilitaryFormationTypes={STANDARD_MILITARY_FORMATION=0};CityCommandResults={FAILURE_REASONS=22}
     ExposedMembers.SPC_P0={Restructuring={ready=true}}
-    SPCExpeditionTrainingDiagnostics={New=function()return {Record=function(stage,v)traces[#traces+1]={stage=stage,v=v}end}end}
+    SPCExpeditionTrainingDiagnostics.New=function()return {Record=function(stage,v)traces[#traces+1]={stage=stage,v=v}end}end
+    observeTraining=SPCExpeditionTrainingDiagnostics.RestructuringList(P,SPCRestructuringUI.KIND)
     local q={CanProduce=function(_,p,exclude,results)
       reads=reads+1;assert(p.UnitType==155 and p.MilitaryFormationType==0)
       if failRead then error('private path must not escape')end
@@ -94,23 +96,23 @@ def training_ui():
 class TrainingEvidence(unittest.TestCase):
     def test_native_hidden_marker_and_reasons_are_observed_without_mutation(self):
         l=training_ui();l.execute("""
-        SPCRestructuringUI.ObserveTraining(P,data);assert(#data.UnitItems==0 and #sent==0)
+        observeTraining(data);assert(#data.UnitItems==0 and #sent==0)
         local v=traces[1].v;assert(v.markerPresent==false and v.count==0 and v.readyToSelect==false and v.eligibility==false)
         assert(v.nativeCost==500 and v.nativeReason1=='LOC_CANNOT_TRAIN_UNIT' and v.nativeReason2=='REDACTED')
-        SPCRestructuringUI.ObserveTraining(P,data);assert(reads==2 and #traces==1)
+        observeTraining(data);assert(reads==2 and #traces==1)
         """)
     def test_visible_and_disabled_are_distinct(self):
         l=training_ui();l.execute("""
         present=true;visible=true;data.UnitItems={{Type='UNIT_SPC_RESTRUCTURING_TEAM',Disabled=true}}
-        SPCRestructuringUI.ObserveTraining(P,data);local v=traces[1].v
+        observeTraining(data);local v=traces[1].v
         assert(v.count==1 and v.paused and v.readyToSelect and not v.eligibility and v.markerPresent)
-        allowed=true;data.UnitItems[1].Disabled=false;SPCRestructuringUI.ObserveTraining(P,data)
+        allowed=true;data.UnitItems[1].Disabled=false;observeTraining(data)
         assert(#traces==2 and traces[2].v.eligibility and not traces[2].v.paused and #sent==0)
         """)
     def test_missing_service_or_failed_reader_not_inferred_ready(self):
-        l=training_ui();l.execute("ExposedMembers.SPC_P0.Restructuring=nil;failRead=true;SPCRestructuringUI.ObserveTraining(P,data);local v=traces[1].v;assert(not v.ready and v.guardStatus=='ABSENT' and v.readStatus=='FAILED' and v.reason=='REST_TRAINING_READ_FAILED' and #sent==0)")
+        l=training_ui();l.execute("ExposedMembers.SPC_P0.Restructuring=nil;failRead=true;observeTraining(data);local v=traces[1].v;assert(not v.ready and v.guardStatus=='ABSENT' and v.readStatus=='FAILED' and v.reason=='REST_TRAINING_READ_FAILED' and #sent==0)")
     def test_other_owner_and_no_city_are_not_sampled(self):
-        l=training_ui();l.execute("SPCRestructuringUI.ObserveTraining(P,{});tc.GetOwner=function()return 3 end;SPCRestructuringUI.ObserveTraining(P,data);assert(reads==0 and #traces==0 and #sent==0)")
+        l=training_ui();l.execute("observeTraining({});tc.GetOwner=function()return 3 end;observeTraining(data);assert(reads==0 and #traces==0 and #sent==0)")
 
 
 class Package(unittest.TestCase):
@@ -155,7 +157,8 @@ class Package(unittest.TestCase):
         for f in ['Restructuring.lua','RestructuringUI.lua']:
             s=(M/f).read_text()
             for t in ['SetUpdate(',"'SystemUpdateUI'",'Automation.GetTime','os.clock','collectgarbage(']:self.assertNotIn(t,s)
-        body=(M/'RestructuringUI.lua').read_text().split('function M.ObserveTraining',1)[1]
+        body=(M/'ExpeditionTrainingDiagnostics.lua').read_text().split('function M.RestructuringList',1)[1].split('function M.RouteSender',1)[0]
+        self.assertNotIn('ExpeditionTrainingDiagnostics',(M/'RestructuringUI.lua').read_text())
         for t in ['RequestPlayerOperation','SetProperty','CreateBuilding','ChangeYield','RequestCommand']:self.assertNotIn(t,body)
 
 if __name__=='__main__':unittest.main()

@@ -667,7 +667,7 @@ composition.Run('Lv2Housing',{'RuntimeRetirement','EffectiveFacts','DistrictComp
 
 composition.Run('Lv2GPP',{'RuntimeRetirement','EffectiveFacts','NativeFacts'},{'Lv2GPP'},function() include('Lv2GPP');SPCLv2GPP.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('CarrierHealthTrace',{},{'CarrierHealthTrace'},function() include('CarrierHealthTrace');SPCCarrierHealthTrace.Start(P,shared) end)
+pcall(function()include('CarrierHealthTrace');SPCCarrierHealthTrace.Start(P,shared)end)
 
 composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold) end)
 
@@ -778,9 +778,9 @@ composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts
 
 composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared,results.CultureNetwork) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared) end)
+composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared,results.GateUnit) end)
 
-composition.Run('ExpeditionTraining',{'ExpeditionSpyGate','CityProgressionStore','EffectiveFacts'},{'ExpeditionTraining'},function() include('ExpeditionTraining');SPCExpeditionTraining.Start(P,shared) end)
+composition.Run('ExpeditionTraining',{'ExpeditionSpyGate','CityProgressionStore','EffectiveFacts'},{'ExpeditionTraining'},function() include('ExpeditionTraining');SPCExpeditionTraining.Start(P,shared,results.Training) end)
 
 composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'Restructuring'},function() include('Restructuring');SPCRestructuring.Start(P,shared,results.Restructuring) end,{{ExposedMembers,'SPC_RestructuringViews'}})
 

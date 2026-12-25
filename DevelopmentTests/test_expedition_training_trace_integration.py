@@ -28,7 +28,8 @@ def runtime(enabled=True):
     info.UNIT_SPY=info.UNIT_SPY or {};info.UNIT_SPY.Index=7
     GameEvents.OnCityPopulationChanged=event('popGame');Events.CityPopulationChanged=event('popEvent')
     Events.PlayerTurnDeactivated=event('PlayerTurnDeactivated')
-    function grow(n,pid,id)for i=1,n do population=population+1;hooks.popGame(pid or 2,id or 1,1);hooks.popEvent(pid or 2,id or 1,population)end end
+    function fireIfBound(k,...)local fn=hooks[k];if fn then fn(...)end end
+    function grow(n,pid,id)for i=1,n do population=population+1;fireIfBound('popGame',pid or 2,id or 1,1);fireIfBound('popEvent',pid or 2,id or 1,population)end end
     function stages(name)local t,n=diagnostic(),{};for _,e in ipairs(t and t.entries or {})do if e.stage==name then n[#n+1]=e end end;return n end
     function diagnostic()return ExposedMembers.SPC_B205TrainingTrace end
     function findStage(stage)
@@ -38,7 +39,11 @@ def runtime(enabled=True):
     ''')
     lua.execute(SOURCE.read_text())
     lua.globals().SPCExpeditionTrainingDiagnostics.ENABLED = enabled
-    lua.execute('SPCExpeditionTraining.Start(P,shared)')
+    lua.execute('SPCExpeditionTraining.Start(P,shared,SPCExpeditionTrainingDiagnostics.Training(P))')
+    if enabled:
+        lua.execute('assert(hooks.popGame and hooks.popEvent and hooks.PlayerTurnDeactivated)')
+    else:
+        lua.execute('assert(not hooks.popGame and not hooks.popEvent and not hooks.PlayerTurnDeactivated)')
     return lua
 
 
@@ -75,7 +80,7 @@ class Integration(unittest.TestCase):
         lua.execute(SOURCE.read_text())
         lua.execute("""
          print=function()end
-         adapter=SPCExpeditionTrainingUI.New(P,send,notify,build)
+         adapter=SPCExpeditionTrainingUI.New(P,send,notify,build,SPCExpeditionTrainingDiagnostics.Production(P))
          adapter.Sync(city);adapter.Pulse()
          function rows()local data={City=city,UnitItems={}};adapter.Items(data);return data end
          rows()
@@ -127,7 +132,7 @@ class Integration(unittest.TestCase):
          assert(#stages('POP_CHANGE')==0 and #stages('POP_SUMMARY')==0)""")
 
     def test_turn_boundaries_flush_and_mark_training_city(self):
-        lua = self.equivalent('reserve();grow(3);hooks.PlayerTurnDeactivated(2);currentTurn=currentTurn+1;grow(1);hooks.PlayerTurnActivated(2)')
+        lua = self.equivalent("reserve();grow(3);fireIfBound('PlayerTurnDeactivated',2);currentTurn=currentTurn+1;grow(1);hooks.PlayerTurnActivated(2)")
         lua.execute("""
          local e=stages('TURN_END');assert(#e==1 and e[1].population=='19' and e[1].phase=='TRAINING')
          local b=stages('TURN_BEGIN');assert(#b==1 and b[1].population=='20')
@@ -146,8 +151,8 @@ class Integration(unittest.TestCase):
         observed = runtime(True)
         observed.execute("""SPCExpeditionTrainingDiagnostics.New=function()return {
           Event=function()error('DIAG_EVENT_FAIL')end,Load=function()end,Record=function()end}end
-          SPCExpeditionTraining.Start(P,shared)""")
-        script = "reserve();grow(5);hooks.PlayerTurnDeactivated(2);complete();born();pulse();confirmName('name',50)"
+          SPCExpeditionTraining.Start(P,shared,SPCExpeditionTrainingDiagnostics.Training(P))""")
+        script = "reserve();grow(5);fireIfBound('PlayerTurnDeactivated',2);complete();born();pulse();confirmName('name',50)"
         baseline.execute(script)
         observed.execute(script)
         self.assertEqual(snapshot(observed), snapshot(baseline))
@@ -178,7 +183,7 @@ class Integration(unittest.TestCase):
         observed = runtime(True)
         observed.execute('''SPCExpeditionTrainingDiagnostics.New=function()return {
           Event=function()error('DIAG_EVENT_FAIL')end,Load=function()end,Record=function()end}end
-          SPCExpeditionTraining.Start(P,shared)''')
+          SPCExpeditionTraining.Start(P,shared,SPCExpeditionTrainingDiagnostics.Training(P))''')
         script = "reserve();born();complete();pulse();confirmName('name',50)"
         baseline.execute(script)
         observed.execute(script)
@@ -190,7 +195,7 @@ class Integration(unittest.TestCase):
         observed.execute('''SPCExpeditionTrainingDiagnostics.New=function()return {
           Event=function()end,Load=function()error('DIAG_LOAD_FAIL')end,
           Record=function()error('DIAG_RECORD_FAIL')end}end
-          SPCExpeditionTraining.Start(P,shared)''')
+          SPCExpeditionTraining.Start(P,shared,SPCExpeditionTrainingDiagnostics.Training(P))''')
         script = 'reserve();hooks.LoadScreenClose()'
         baseline.execute(script)
         observed.execute(script)

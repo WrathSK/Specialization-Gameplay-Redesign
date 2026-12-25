@@ -65,7 +65,11 @@ Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage 
 
 Check Industry history across a fresh VM, templates and Study, Crew receipts, standardization, wonder effects, specialist support and restructuring. Compare a failing observer with a genuine failed ledger readback.
 
-Use current routes for Network and Culture. Verify that a pending proof prevents new transactions, keeps already installed effects and yields to the next confirmed change. Check the overdue warning, commercial turn reads, capital and development receipts, capacity replies and presentation failure details separately. These are local contract and removal checks. They do not establish native timing or the frequency of any injected fault.
+Use current routes for Network and Culture. In the queued sender test compare an exact receipt with a payload whose last two routes disagree with its advertised fingerprint. The historical S5C2 sender sample still pairs those reversed routes with the current fingerprint. Verify that a pending proof prevents new transactions, keeps already installed effects and yields to the next confirmed change. Check the overdue warning, commercial turn reads, capital and development receipts, capacity replies and presentation failure details separately. These are local contract and removal checks. They do not establish native timing or the frequency of any injected fault.
+
+Exercise the actual Expedition, production panel, city presentation, capacity preview and background route entry scripts. Keep the native controls and HD adapters as explicit test doubles. Compare both birth and completion orders, queue output shape, source loss, cold read, one-time travel, sleep and release, drafts and shutdown. The observer may sample published training state but cannot initiate a load. Verify no population subscription without the observer and no automatic resend after uncertain delivery.
+
+For the combined removal also omit ReadinessSummary, CarrierHealthTrace, CapitalInvestmentDiagnostics and EventTimingDiagnostics from both manifest lists. The 63 production startup records must stay identical. This check leaves the mixed duties in Probe intact. It proves the simulated package cases only.
 
 ## Narrow Pre-U5 review gate
 

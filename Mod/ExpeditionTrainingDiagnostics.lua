@@ -241,6 +241,130 @@ local function commerceTurns(P,turnTrace)
   if not ok then pcall(turnTrace,'COMMERCE_TURN_FAILURE',{owner=pid,reason='TURN_READ_ERROR'})end
  end
 end
+-- Extra native reads and the finite training hooks exist only in this file.
+function M.Open(P,role)
+ if not M.ENABLED then return end
+ local ok,a=pcall(M.New,P,role)
+ if ok and type(a)=='table' and a~=noop then return a end
+end
+function M.Training(P)
+ local a=M.Open(P,'GAMEPLAY')
+ if not a then return end
+ local current
+ local function observeAt(stage,pid,id,s,extra)
+  local c=Players[pid]:GetCities():FindID(id)
+  a.Event(stage,c,s,extra)
+ end
+ -- B206 diagnostic only: aggregate source-city population notifications while
+ -- TRAINING. Emits the 1st, 2nd, 4th, 8th... notification per source and turn,
+ -- plus unreported totals at lifecycle/turn boundaries. Never mutates state.
+ local pops={}
+ local function popReport(stage,pid,a)
+  a.reported=a.events
+  observeAt(stage,pid,a.city,current(pid),{popSource=a.source,popEvents=a.events,popDelta=a.delta,popTo=a.to,popSum=a.sum,popMin=a.min,popMax=a.max,popTurn=a.turn})
+ end
+ local function popFlush(stage,pid)
+  pcall(function()for _,a in pairs(pops)do if a.pid==pid and a.events>a.reported then popReport(stage,pid,a)end end end)
+ end
+ local function popWatch(source,pid,id,delta,to)
+  if not P.IsTestPlayer(pid)then return end
+  pcall(function()
+   local s=current(pid);if not s or s.sourceCity~=id then return end
+   local turn=Game.GetCurrentGameTurn();local a=pops[source]
+   if not a or a.turn~=turn or a.city~=id or a.pid~=pid then a={source=source,pid=pid,city=id,turn=turn,events=0,reported=0,sum=0};pops[source]=a end
+   a.events=a.events+1;a.delta=delta;a.to=to
+   if type(delta)=='number'then a.sum=a.sum+delta;a.min=math.min(a.min or delta,delta);a.max=math.max(a.max or delta,delta)end
+   local n=a.events;while n>1 and n%2==0 do n=n/2 end
+   if n==1 then popReport('POP_CHANGE',pid,a)end
+  end)
+ end
+ local function turnMark(stage,pid)
+  if not current or not P.IsTestPlayer(pid)then return end
+  popFlush('POP_SUMMARY',pid)
+  pcall(function()local s=current(pid);if s then observeAt(stage,pid,s.sourceCity,s)end end)
+ end
+ local function bind(read)
+  if not a.Event then return end
+  current=read
+  if GameEvents.OnCityPopulationChanged then GameEvents.OnCityPopulationChanged.Add(function(pid,id,delta)pcall(popWatch,'GAME',pid,id,delta,nil)end)end
+  if Events.CityPopulationChanged then Events.CityPopulationChanged.Add(function(pid,id,to)pcall(popWatch,'EVENT',pid,id,nil,to)end)end
+  if Events.PlayerTurnDeactivated then Events.PlayerTurnDeactivated.Add(function(pid)pcall(turnMark,'TURN_END',pid)end)end
+ end
+ local function queue(c,count,sample)
+  sample.count=count
+  a.Event('QUEUE_SAMPLE',c,nil,sample)
+ end
+ local function sync(sample,valid,allowed)
+  sample.eligibility=allowed;sample.reason=not valid and 'FACTS_INELIGIBLE' or not allowed and 'CAPACITY_UNAVAILABLE' or 'AVAILABLE'
+  a.Record('TRAINING_SYNC_FACTS',sample)
+ end
+ return {Bind=bind,Turn=turnMark,Flush=function(pid)popFlush('POP_SUMMARY',pid)end,
+  Event=a.Event,Record=a.Record,Load=a.Load,Sync=sync,Queue=queue}
+end
+function M.Production(P)
+ local a=M.Open(P,'PRODUCTION_UI')
+ if not a then return end
+ root().bridge=a.id
+ local diagnosticRowKey
+ local function row(c,index,cost,nativeCost)
+   local trace=ExposedMembers.SPC_B205TrainingTrace or {};local roles=trace.roles or {}
+   local key=table.concat({c:GetID(),Game.GetCurrentGameTurn(),index or -1,cost or -1,
+    nativeCost or -1,trace.loadSequence or 0,roles.GAMEPLAY or '-',roles.LOG_UI or '-'},':')
+   if key~=diagnosticRowKey then
+    diagnosticRowKey=key;a.Event('UI_ROW',c,nil,{nativeCost=nativeCost})
+   end
+ end
+ return {Row=row,Event=a.Event,Record=a.Record,Provenance=function(sample)sample.reader=a.id;sample.readerLoad=a.loads end}
+end
+-- One replaceable key for a visible production list. Native visibility is read-only.
+function M.RestructuringList(P,kind)
+ local trainingTrace=M.Open(P,'RESTRUCTURING_UI')
+ if not trainingTrace then return end
+ local trainingStamp
+ return function(data)
+  local c=data and data.City
+  if not c or c:GetOwner()~=Game.GetLocalPlayer() or not P.IsTestPlayer(c:GetOwner())then return end
+  local row=GameInfo.Units[kind];local marker=GameInfo.Buildings.BUILDING_SPC_RESTRUCTURING_ACCESS
+  local found,disabled=false,false
+  for _,item in ipairs(data.UnitItems or {})do if item.Type==kind then found=true;disabled=item.Disabled==true;break end end
+  local svc=ExposedMembers.SPC_P0 and ExposedMembers.SPC_P0.Restructuring
+  local stamp=c:GetOwner()..':'..c:GetID()..':'..Game.GetCurrentGameTurn()..':'..tostring(ExposedMembers.SPC_RuntimeUIRevision)
+   ..':'..tostring(found)..':'..tostring(disabled)..':'..tostring(svc and svc.ready)
+  if stamp==trainingStamp then return end;trainingStamp=stamp
+  local v={owner=c:GetOwner(),city=c:GetID(),count=found and 1 or 0,paused=disabled,
+   ready=svc and svc.ready==true or false,guardStatus=svc and 'PRESENT' or 'ABSENT',readStatus='VERIFIED'}
+  local ok=pcall(function()
+   assert(row and marker,'REST_DEFINITION_MISSING')
+   v.unitIndex=row.Index;v.unitHash=row.Hash;v.markerIndex=marker.Index
+   v.markerPresent=c:GetBuildings():HasBuilding(marker.Index)
+   local q=c:GetBuildQueue();local p={UnitType=row.Hash,MilitaryFormationType=MilitaryFormationTypes.STANDARD_MILITARY_FORMATION}
+   v.readyToSelect=q:CanProduce(p,true) -- native production-list visibility, not a permission override
+   local allowed,results=q:CanProduce(p,false,true);v.eligibility=allowed
+   v.nativeCost=q:GetUnitCost(row.Index)
+   local reasons=results and CityCommandResults and results[CityCommandResults.FAILURE_REASONS]
+   v.nativeReasonStatus=type(reasons)=='table' and 'AVAILABLE' or 'UNAVAILABLE'
+   if type(reasons)=='table'then
+    v.nativeReasonCount=#reasons;v.nativeReasonTruncated=#reasons>4
+    for i=1,math.min(4,#reasons)do
+     local value=reasons[i]
+     v['nativeReason'..i]=type(value)=='string' and #value<=100 and value:match('^LOC_[A-Z0-9_]+$')and value or 'REDACTED'
+    end
+   end
+  end)
+  if not ok then v.readStatus='FAILED';v.reason='REST_TRAINING_READ_FAILED'end
+  trainingTrace.Record('REST_TRAINING_LIST',v)
+ end
+end
+function M.RouteSender(publish)
+ if not M.ENABLED then return end
+ return function(result,failedTurn)
+  if not M.ENABLED then return end
+  local ok,turn=pcall(Game.GetCurrentGameTurn)
+  local activeOK,active=pcall(function()return Players[Game.GetLocalPlayer()]:IsTurnActive()end)
+  local status=activeOK and type(active)=='boolean' and (active and 'YES' or 'NO') or 'UNAVAILABLE'
+  publish(result,failedTurn or 'NONE',ok and turn or 'UNAVAILABLE',status)
+ end
+end
 -- Open only optional result listeners. No service looks up the factory.
 function M.BindGameplay(P,out)
  local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
@@ -260,6 +384,9 @@ function M.BindGameplay(P,out)
  out.CommerceTurn=commerceTurns(P,listen('COMMERCE_TURN'))
  out.DevelopmentInvestment=listen('DEVELOPMENT')
  out.ManagementCapacity=listen('CAPACITY')
+ local gate=M.Open(P,'GATE')
+ out.GateUnit=gate and gate.Unit
+ out.Training=M.Training(P)
  local presentation=listen('PRESENTATION_GAMEPLAY')
  if presentation then
   out.Presentation=function(row,err)
@@ -301,7 +428,7 @@ function M.Sink(P)
   flush()
  end
  function a.Stop()
-  a.Record('UI_SHUTDOWN');flush();stopped=true
+  pcall(a.Record,'UI_SHUTDOWN');flush();stopped=true
   pcall(function()if event and event.Remove then event.Remove(flush)end end)
  end
  return a

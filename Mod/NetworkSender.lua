@@ -6,9 +6,15 @@ local function publishFlight(active)
  local observe=SPCPerformance and SPCPerformance.Flight
  if type(observe)=='function'then pcall(observe,active and 1 or 0)end
 end
-function SPCNetworkSender.New(P,logger)
+function SPCNetworkSender.New(P,onResult)
  local result='NOT_STARTED';local seq=0;local flight;local lastEpoch;local failedTurn;local lastFailure;local stopped=false
  local recoveryTurn;local recoveryUsed={}
+ -- Keep the existing delivery decision available even if the UI observer is absent.
+ local function unconfirmed(public,pid,request,reason,err)
+  local code=type(err)=='string' and err:match('NETWORK_[A-Z0-9_]+')
+  public.lastDeliveryFailure={owner=pid,epoch=lastEpoch,turn=request.turn,seq=request.seq,
+   reason=reason,errorCode=code and code:sub(1,100) or nil}
+ end
  local function stop(public)
   stopped=true;flight=nil;failedTurn=nil;lastEpoch=nil;lastFailure=nil;recoveryTurn=nil;recoveryUsed={}
   public.awaitingNetwork=false;public.awaitingTurn=false;publishFlight(false)
@@ -26,19 +32,29 @@ function SPCNetworkSender.New(P,logger)
   local turn=Game.GetCurrentGameTurn()
   if recoveryTurn~=turn then recoveryTurn=turn;recoveryUsed={} end
   local lifecycle=wake=='LoadScreenClose' or wake=='LocalPlayerTurnBegin'
-  local retry=false
+  local retry
   if flight then
    if b and b.seq>=flight.seq then
-    if flight.valid~=false and (not b.routes or b.fingerprint~=flight.fingerprint or (b.acceptedSeq or -1)<flight.seq) then
-     failedTurn=flight.turn;P.Count('send_timeout')
+    if flight.valid~=false then
+     local reason
+     if not b.routes then reason='NETWORK_ACK_ROUTES_MISSING'
+     elseif b.fingerprint~=flight.fingerprint then reason='NETWORK_ACK_FINGERPRINT_MISMATCH'
+     elseif (b.acceptedSeq or -1)<flight.seq then reason='NETWORK_ACK_NOT_ACCEPTED'end
+     if reason then
+      unconfirmed(public,pid,flight,reason)
+      failedTurn=flight.turn;P.Count('send_timeout')
+     end
     end
     flight=nil;publishFlight(false)
    elseif turn==flight.turn then
     -- Only a new lifecycle witness can replace an unacknowledged request.
     -- Ordinary publish/playback/frame pulses never reopen a flight.
-    if lifecycle and not recoveryUsed[wake] then retry=true
+    if lifecycle and not recoveryUsed[wake] then retry=flight
     else P.Count('send_inflight');result='IN_FLIGHT';return end
-   else P.Count('send_timeout');flight=nil;publishFlight(false) end
+   else
+    unconfirmed(public,pid,flight,'NETWORK_ACK_TURN_PASSED')
+    P.Count('send_timeout');flight=nil;publishFlight(false)
+   end
   end
   public.awaitingNetwork=false
   if public.status~='COMPLETE_UI_SHADOW' or not public.snapshot then result='SHADOW_WAIT';return end
@@ -72,24 +88,24 @@ function SPCNetworkSender.New(P,logger)
   -- At most one send at each named boundary per epoch/local game turn.
   -- Consume only when issuing an operation; never clear a rejected ACK budget.
   if lifecycle then recoveryUsed[wake]=true end
-  if retry then P.Count('send_timeout') end
+  if retry then unconfirmed(public,pid,retry,'NETWORK_ACK_REPLACED');P.Count('send_timeout') end
   seq=math.max(seq,b and b.seq or 0)+1
-  public.awaitingNetwork=true;flight={seq=seq,turn=s.turn,fingerprint=s.fingerprint,valid=not failure};publishFlight(true);P.Count('net_send')
+  local request={seq=seq,turn=s.turn,fingerprint=s.fingerprint,valid=not failure}
+  public.awaitingNetwork=true;flight=request;publishFlight(true);P.Count('net_send')
   result=failure and 'TRANSPORT_LIMIT' or 'SENT'
-  local ok=pcall(UI.RequestPlayerOperation,pid,PlayerOperations.EXECUTE_SCRIPT,
+  local ok,err=pcall(UI.RequestPlayerOperation,pid,PlayerOperations.EXECUTE_SCRIPT,
    {OnStart='SPC_P0_Request',Action='NETWORK_PUSH',Token=P.VERSION..':net:'..seq,
     Epoch=bridge.epoch,Seq=seq,Turn=s.turn,Signal=s.signal,Valid=failure and 0 or 1,Failure=failure,
     Count=s.count,WireCount=not failure and s.count+1 or nil,Data=not failure and payload~='' and payload or 'EMPTY'})
   if stopped then public.awaitingNetwork=false;result='STOPPED';return end
-  if not ok then result='SEND_ERROR';public.awaitingNetwork=false;failedTurn=s.turn;flight=nil;publishFlight(false);P.Count('send_timeout') end
+  if not ok then
+   unconfirmed(public,pid,request,'NETWORK_SEND_ERROR',err)
+   result='SEND_ERROR';public.awaitingNetwork=false;failedTurn=s.turn;flight=nil;publishFlight(false);P.Count('send_timeout')
+  end
  end
- local function observe(public)
-  if not (logger and logger.ENABLED) then return end
-  public.senderResult=result;public.senderFailedTurn=failedTurn or 'NONE'
-  local ok,turn=pcall(Game.GetCurrentGameTurn);public.senderTurn=ok and turn or 'UNAVAILABLE'
-  local activeOK,active=pcall(function()return Players[Game.GetLocalPlayer()]:IsTurnActive()end)
-  public.senderTurnActive=activeOK and type(active)=='boolean' and (active and 'YES' or 'NO') or 'UNAVAILABLE'
+ local function observe()
+  if onResult then pcall(onResult,result,failedTurn)end
  end
- return function(public,wake)send(public,wake);pcall(observe,public)end,
-  function(public)stop(public);result='STOPPED';pcall(observe,public)end
+ return function(public,wake)send(public,wake);observe()end,
+  function(public)stop(public);result='STOPPED';observe()end
 end

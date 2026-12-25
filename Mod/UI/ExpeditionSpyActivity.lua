@@ -9,7 +9,6 @@ end
 -- B201: fresh recovery observations and durable arming before one native Sleep request.
 -- No persistent state, native espionage mission, or dependency on the management window.
 include('Probe')
-include('ExpeditionTrainingDiagnostics')
 include('ExpeditionSpyRead')
 local P=SPCP0
 local KIND='UNIT_SPC_EXPEDITION_SPY'
@@ -542,10 +541,10 @@ local function initialize()
  initialized=true;stopped=false;loadSeen=false
  workReader=SPCExpeditionSpyRead and SPCExpeditionSpyRead.WorksCity
  ExposedMembers.SPC_ExpeditionWorkRead=workReader
- if SPCExpeditionTrainingDiagnostics then
-  local ok,value=pcall(SPCExpeditionTrainingDiagnostics.New,P,'ACTIVITY_UI')
-  if ok then trace=value end
- end
+ pcall(function()
+  include('ExpeditionTrainingDiagnostics')
+  trace=SPCExpeditionTrainingDiagnostics.Open(P,'ACTIVITY_UI')
+ end)
  ExposedMembers.SPC_ExpeditionActivityDiagnostic=nil
  ExposedMembers.SPC_ExpeditionActivityFailureDiagnostic=nil
  Events.GameCoreEventPublishComplete.Add(published)

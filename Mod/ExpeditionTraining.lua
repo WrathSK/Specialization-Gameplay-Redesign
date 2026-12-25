@@ -10,13 +10,16 @@ if not SPCIdentityEqual then include('IdentityEqual')end
 local sameIdentity=SPCIdentityEqual.Same
 -- B202: one saved queue reservation; native queue/completion/birth are evidence,
 -- never an instruction to create a unit. No periodic all-city collection.
-if include then include('ExpeditionTrainingDiagnostics')end
 SPCExpeditionTraining={KIND='UNIT_SPC_EXPEDITION_SPY',MARKER='BUILDING_SPC_EXPEDITION_TRAINING_ACCESS'}
-function SPCExpeditionTraining.Start(P,shared)
+function SPCExpeditionTraining.Start(P,shared,listener)
  local M=SPCExpeditionTraining;local T=assert(shared.ExpeditionGate.Training)
  local d={};shared.ExpeditionTraining=d
- local diag=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'GAMEPLAY')
- local function observe(stage,c,s,extra)if diag then pcall(diag.Event,stage,c,s,extra)end end
+ local function observe(stage,c,s,extra)
+  if not listener then return end
+  local state=s and {phase=s.phase,trainingToken=s.trainingToken,trainingBorn=s.trainingBorn,
+   trainingQueued=s.trainingQueued,trainingCompleted=s.trainingCompleted}
+  pcall(listener.Event,stage,c,state,extra)
+ end
  local busy=false;local dirty=false;local waitingReader;local readerAttempts=0;local lastToken,lastReply,latestRequest
  local lastLossSample
  -- Only the active transaction watches its own source across native calls.
@@ -29,19 +32,7 @@ function SPCExpeditionTraining.Start(P,shared)
  local function noNewReceipt()return watchedOwner~=nil and not positiveReceipt end
  local function city(pid,id)return Players[pid] and Players[pid]:GetCities():FindID(id)end
  local function observeAt(stage,pid,id,s,extra)
-  if diag then pcall(function()observe(stage,id~=nil and city(pid,id) or nil,s,extra)end)end
- end
- -- B206 diagnostic only: aggregate source-city population notifications while
- -- TRAINING. Emits the 1st, 2nd, 4th, 8th... notification per source and turn,
- -- plus unreported totals at lifecycle/turn boundaries. Never mutates state.
- local pops={}
- local function popReport(stage,pid,a)
-  a.reported=a.events
-  observeAt(stage,pid,a.city,T.Read(pid),{popSource=a.source,popEvents=a.events,popDelta=a.delta,popTo=a.to,popSum=a.sum,popMin=a.min,popMax=a.max,popTurn=a.turn})
- end
- local function popFlush(stage,pid)
-  if not diag then return end
-  pcall(function()for _,a in pairs(pops)do if a.pid==pid and a.events>a.reported then popReport(stage,pid,a)end end end)
+  if listener then pcall(function()observe(stage,id~=nil and city(pid,id) or nil,s,extra)end)end
  end
  local function exact(s)
   local c=city(s.owner,s.sourceCity)
@@ -61,8 +52,9 @@ function SPCExpeditionTraining.Start(P,shared)
  local function queue(c)
   local read=assert(ExposedMembers.SPC_ExpeditionQueueRead,'TRAINING_QUEUE_READER_UNAVAILABLE')
   -- GetAt is a UI surface. Read a fresh exact-city sample, not a cached count.
-  local v=read(c:GetOwner(),c:GetID())
-  if type(v)=='table'then observe('QUEUE_SAMPLE',c,nil,{reader=v._b205_context,readerLoad=v._b205_load,count=v.count})end
+  local sample=listener and {}
+  local v=read(c:GetOwner(),c:GetID(),sample)
+  if sample and type(v)=='table'then pcall(listener.Queue,c,v.count,sample)end
   assert(type(v)=='table' and v.owner==c:GetOwner() and v.city==c:GetID() and v.turn==Game.GetCurrentGameTurn() and
    type(v.count)=='number' and v.count>=0 and v.count%1==0,'TRAINING_QUEUE_UNKNOWN')
   return v.count
@@ -131,17 +123,21 @@ function SPCExpeditionTraining.Start(P,shared)
   local ok,value=run(pid,function()
    local s=T.Read(pid);local c=city(pid,p.CityID)
    if p.Action=='SYNC' then
-    local sample={owner=pid,city=p.CityID,requestKey=p.Token}
+    local sample=listener and {owner=pid,city=p.CityID,requestKey=p.Token}
     local sampled,a=pcall(syncInputs,pid,p.CityID,c);if sampled then inputObservation=a end
     local valid,why=pcall(eligible,pid,c,sample)
-    if not valid then sample.readErrorCode=tostring(why):match('[A-Z][A-Z0-9]*_[A-Z0-9_]+')or 'FACTS_READ_ERROR'end
     if inputObservation then
      local good,stamp,core=pcall(shared.CityProgressionStore.TrainingInputStamp,pid,p.CityID,inputObservation.x,inputObservation.y)
      if good and core==inputObservation.core then inputObservation.after=stamp end
     end
     local allowed=valid and T.Available(pid)
-    sample.eligibility=allowed;sample.reason=not valid and 'FACTS_INELIGIBLE' or not allowed and 'CAPACITY_UNAVAILABLE' or 'AVAILABLE'
-    if diag then pcall(diag.Record,'TRAINING_SYNC_FACTS',sample)end
+    if not valid then
+     local text=type(why)=='string' and why:gsub('^.-:%d+: ',''):sub(1,400) or 'FACTS_READ_ERROR'
+     local reason=text:match('[A-Z][A-Z0-9]*_[A-Z0-9_]+') or 'FACTS_READ_ERROR'
+     d.lastSyncFailure={owner=pid,city=p.CityID,reason=reason,detail=text}
+     if sample then sample.readErrorCode=reason end
+    end
+    if sample then pcall(listener.Sync,sample,valid,allowed)end
     return {eligible=allowed,phase=s.phase or 'IDLE'}
    elseif p.Action=='RESERVE' then
     observe('RESERVE_ENTRY',c,s)
@@ -196,7 +192,8 @@ function SPCExpeditionTraining.Start(P,shared)
    local s=T.Read(pid)
    cultureObserve('EXPEDITION_BIRTH_STATE',function()return {owner=pid,eventUnit=id,phase=s.phase,reservation=s.trainingToken,ready=s.phase=='TRAINING'}end)
    if s.phase~='TRAINING' then return end
-   popFlush('POP_SUMMARY',pid);observeAt('BIRTH_ENTRY',pid,s.sourceCity,s,{eventOwner=pid,eventUnit=id})
+   if listener then pcall(listener.Flush,pid)end
+   observeAt('BIRTH_ENTRY',pid,s.sourceCity,s,{eventOwner=pid,eventUnit=id})
    -- B209: an order completed immediately (carried overflow) in the reservation
    -- turn is born before the UI can confirm the queue; matching completion
    -- evidence must still follow. Any later unconfirmed birth stays held.
@@ -216,7 +213,8 @@ function SPCExpeditionTraining.Start(P,shared)
   local r=P.Info('Units',index);if not r or r.UnitType~=M.KIND then return end
   if cancelled~=true and lossReceipt(pid,id)then return end
   run(pid,function()
-   popFlush('POP_SUMMARY',pid);observeAt('COMPLETE_CALLBACK',pid,id,nil,{eventOwner=pid,eventCity=id,eventKind=kind,eventIndex=index,cancelled=cancelled})
+   if listener then pcall(listener.Flush,pid)end
+   observeAt('COMPLETE_CALLBACK',pid,id,nil,{eventOwner=pid,eventCity=id,eventKind=kind,eventIndex=index,cancelled=cancelled})
    local s=T.Read(pid)
    observeAt('COMPLETE_STATE',pid,id,s)
    if s.phase~='TRAINING' then return end
@@ -290,26 +288,7 @@ function SPCExpeditionTraining.Start(P,shared)
   end)
  end
  local function hook(name,fn)if Events[name]then Events[name].Add(fn)end end
- local function popWatch(source,pid,id,delta,to)
-  if not diag or not P.IsTestPlayer(pid)then return end
-  pcall(function()
-   local s=T.Read(pid);if s.phase~='TRAINING' or s.sourceCity~=id then return end
-   local turn=Game.GetCurrentGameTurn();local a=pops[source]
-   if not a or a.turn~=turn or a.city~=id or a.pid~=pid then a={source=source,pid=pid,city=id,turn=turn,events=0,reported=0,sum=0};pops[source]=a end
-   a.events=a.events+1;a.delta=delta;a.to=to
-   if type(delta)=='number'then a.sum=a.sum+delta;a.min=math.min(a.min or delta,delta);a.max=math.max(a.max or delta,delta)end
-   local n=a.events;while n>1 and n%2==0 do n=n/2 end
-   if n==1 then popReport('POP_CHANGE',pid,a)end
-  end)
- end
- if GameEvents.OnCityPopulationChanged then GameEvents.OnCityPopulationChanged.Add(function(pid,id,delta)popWatch('GAME',pid,id,delta,nil)end)end
- if Events.CityPopulationChanged then Events.CityPopulationChanged.Add(function(pid,id,to)popWatch('EVENT',pid,id,nil,to)end)end
- local function turnMark(stage,pid)
-  if not diag or not P.IsTestPlayer(pid)then return end
-  popFlush('POP_SUMMARY',pid)
-  pcall(function()local s=T.Read(pid);if s.phase=='TRAINING' then observeAt(stage,pid,s.sourceCity,s)end end)
- end
- if Events.PlayerTurnDeactivated then Events.PlayerTurnDeactivated.Add(function(pid)turnMark('TURN_END',pid)end)end
+ if listener then pcall(listener.Bind,T.CurrentTraining)end
  GameEvents.SPC_ExpeditionTrainingRequest.Add(d.Request)
  hook('UnitAddedToMap',d.Birth);hook('CityProductionCompleted',d.Complete)
  local function affected(pid,id)
@@ -328,11 +307,14 @@ function SPCExpeditionTraining.Start(P,shared)
    end
   elseif dirty then dirty=false;current(false,true)end
  end)
- hook('PlayerTurnActivated',function(pid)turnMark('TURN_BEGIN',pid);d.Pulse(pid,false)end)
+ hook('PlayerTurnActivated',function(pid)
+  if listener then pcall(listener.Turn,'TURN_BEGIN',pid)end
+  d.Pulse(pid,false)
+ end)
  hook('LoadScreenClose',function()
-  if diag then pcall(diag.Load)end
+  if listener then pcall(listener.Load)end
   current(true)
-  if diag then pcall(diag.Record,'LOAD_RECOVERY_RETURNED')end
+  if listener then pcall(listener.Record,'LOAD_RECOVERY_RETURNED')end
  end)
  hook('CityTransfered',function()current(false)end)
  shared.CityProgressionStore.RegisterExit('ExpeditionTraining',function(c,loss,ticket)

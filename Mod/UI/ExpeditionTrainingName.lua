@@ -1,7 +1,6 @@
 -- B204: event-first exact-team confirmation; timers only follow a pending read/ack.
 include('Probe')
 include('ExpeditionSpyRead')
-include('ExpeditionTrainingDiagnostics')
 local P=SPCP0
 local diag
 local job,record
@@ -151,9 +150,11 @@ local function selection(owner,id,...) -- Read the selected unit, not a guessed 
 end
 local function initialize()
  if initialized then return end;initialized=true
- if SPCExpeditionTrainingDiagnostics then
-  local ok,sink=pcall(SPCExpeditionTrainingDiagnostics.Sink,P);if ok then diag=sink end
- end
+ pcall(function()
+  include('ExpeditionTrainingDiagnostics')
+  local observer=SPCExpeditionTrainingDiagnostics
+  if observer.ENABLED then diag=observer.Sink(P)end
+ end)
  Events.GameCoreEventPublishComplete.Add(published);Events.LoadScreenClose.Add(loaded)
  Events.LocalPlayerTurnBegin.Add(turn);Events.UnitSelectionChanged.Add(selection)
  idle();print('[SPC][B204][TRAIN_NAME] stage=INITIALIZED')

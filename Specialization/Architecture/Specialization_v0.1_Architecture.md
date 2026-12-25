@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0199
+# Specialization v0.1 Architecture — A0200
 
 Document Owner: Codex
-Architecture Revision: A0199
+Architecture Revision: A0200
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -298,11 +298,15 @@ Optional observers may consume published results and failure information. They o
 
 [Gameplay](../../Mod/Gameplay.lua) may attach [CapitalInvestmentDiagnostics](../../Mod/CapitalInvestmentDiagnostics.lua) after production startup. This observer receives detached results. For a failed Store write it can inspect types and scalar values from the existing comparison during that call only, after the Store returns control. The observer selects the fields, formats differences and sends traces. It gets no mutable Store record, takes no additional Property sample and has no return path into the decision.
 
-The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. Other services still import the shared trace. [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Preserve those responsibilities during the remaining [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
+The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Preserve those responsibilities during the remaining [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
 
 **Industry, Crew and restructuring (B583).** [Gameplay](../../Mod/Gameplay.lua) supplies optional result listeners before early history and project publications. The shared observer selects its own roles. Each owner protects just its projection and delivery. Listeners receive scalar fields and no city, unit, ledger or mutable business view. Absent listeners skip template counts and snapshots. [IndustryHistory](../../Mod/IndustryHistory.lua) owns the first failing event, write outcome and existing coverage rule. A failed listener cannot turn a confirmed wonder into a gap. [Restructuring](../../Mod/Restructuring.lua) keeps the operation and cause on the business side. Its settled projection uses the confirmed configuration without an extra Store read. See the [D2 checks](../Status/Specialization_P0_Status.md#d2-isolation).
 
 **Network, Commerce and capacity (B584).** [NetworkBridge](../../Mod/NetworkBridge.lua) owns the hold clock, player warning, required report and current transaction proof. An observer sees a detached projection only. The [Commerce](../../Mod/Commerce.lua) turn sampler lives in [the optional observer](../../Mod/ExpeditionTrainingDiagnostics.lua). It uses scalar readers during that callback and has no authority over the next update. Omission skips registration and the additional city, Treasury and carrier reads. [Development Investment](../../Mod/DevelopmentInvestment.lua) retains the last failed Store comparison outcome and last debit attempt in the session. The saved contract and receipts remain authoritative. Capacity replies, including a successful SET followed by a failed view, and city presentation errors remain available without trace formatting.
+
+**Expedition and UI (B585).** [Gameplay](../../Mod/Gameplay.lua) and the affected UI entry points attach the [shared observer](../../Mod/ExpeditionTrainingDiagnostics.lua) in protected setup. Carrier health stays out of the production startup results. [Training](../../Mod/ExpeditionTraining.lua) keeps the latest rejected SYNC cause. [The Gate](../../Mod/ExpeditionSpyGate.lua) exposes a detached view of an already loaded training reservation. Only the observer subscribes to the training population samples. The [queue reader](../../Mod/UI/ExpeditionTrainingUI.lua) returns the same owner, city, turn and count in every profile. An optional scratch table carries reader provenance for that call. Neither a trace nor a presentation callback acknowledges an order.
+
+[City presentation](../../Mod/UI/CityPotential.lua) and [capacity preview](../../Mod/UI/ManagementCapacityPreview.lua) keep bounded failure details in their UI contexts with the [production classifier](../../Mod/ReadFailure.lua). [The sender](../../Mod/NetworkSender.lua) keeps the last unconfirmed delivery and distinguishes a conflicting route fingerprint from a send exception. Only the existing receipt rules determine confirmation and recovery. No new persistent field, subscription for business work or retry path. See the [D2 removal checks](../Status/Specialization_P0_Status.md#d2-isolation) for the exact coverage and remaining native limits.
 
 ### Runtime integration contract — P01–P10
 

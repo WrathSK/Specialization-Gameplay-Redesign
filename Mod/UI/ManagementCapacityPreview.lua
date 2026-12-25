@@ -3,10 +3,13 @@
 -- or none of it and replies with a fresh view; close and Undo discard the draft.
 include("Probe")
 include("SafeCallbacks")
-include("ExpeditionTrainingDiagnostics")
+include("ReadFailure")
 local P = SPCP0
--- Development trace (B205 ring, diagnostic only; remove with the note(...) calls).
-local trace = SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics, P, "CAPACITY_UI")
+local trace
+pcall(function()
+ include("ExpeditionTrainingDiagnostics")
+ trace = SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics, P, "CAPACITY_UI")
+end)
 local function note(stage, data) if trace then pcall(trace, stage, data) end end
 local function code(text) return type(text) == "string" and text:match("([A-Z][A-Z0-9_]+)%s*$") or nil end
 local perCity = 4
@@ -253,17 +256,30 @@ local function receive()
   return true
 end
 
+-- Delivery is unconfirmed after either boundary. Never infer a failed allocation or resend.
+local lastFailure
+local function unconfirmed(pid, action, token, phase, err)
+  local f = err and SPCReadFailure.Classify(err, phase) or {phase=phase}
+  f.owner, f.action, f.token, f.outcome = pid, action, token, "UNCONFIRMED"
+  f.reason = (code(err) or phase):sub(1, 100)
+  lastFailure = f
+  ExposedMembers.SPC_CapacityUIFailure = f
+end
+
 local function send(action, allocations)
   local pid = Game.GetLocalPlayer()
   ExposedMembers.SPC_P0_UISequence = (ExposedMembers.SPC_P0_UISequence or 0) + 1
   local token = P.VERSION .. ":CAP:" .. tostring(Game.GetCurrentGameTurn()) .. ":" .. tostring(ExposedMembers.SPC_P0_UISequence)
   pending = {token=token, action=action}
   notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_SUBMITTING" or "LOC_SPC_CAP_LOADING")
-  local ok = pcall(UI.RequestPlayerOperation, pid, PlayerOperations.EXECUTE_SCRIPT,
+  local ok, err = pcall(UI.RequestPlayerOperation, pid, PlayerOperations.EXECUTE_SCRIPT,
     {OnStart="SPC_P0_Request", Action=action, Token=token, Allocations=allocations})
-  local count = 0
-  for _ in (allocations or ""):gmatch("[^;]+") do count = count + 1 end
-  note("CAPACITY_UI_SEND", {owner = pid, requestAction = action, requestAccepted = ok, cityCount = count})
+  if not ok then unconfirmed(pid, action, token, "CAPACITY_UI_SEND_FAILED", err) end
+  if trace then
+    local count = 0
+    for _ in (allocations or ""):gmatch("[^;]+") do count = count + 1 end
+    note("CAPACITY_UI_SEND", {owner = pid, requestAction = action, requestAccepted = ok, cityCount = count})
+  end
   if not ok then
     pending = nil
     notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
@@ -277,6 +293,7 @@ local function send(action, allocations)
     if receive() then ContextPtr:ClearUpdate()
     elseif elapsed >= 10 then
       ContextPtr:ClearUpdate()
+      unconfirmed(pid, action, token, "CAPACITY_UI_TIMEOUT")
       note("CAPACITY_UI_REPLY", {requestAction = action, point = "TIMEOUT"})
       pending = nil
       notice = Locale.Lookup("LOC_SPC_CAP_NO_RESPONSE")
@@ -414,6 +431,7 @@ Events.LoadScreenClose.Add(attach)
 Events.GameCoreEventPublishComplete.Add(refreshHud)
 ContextPtr:SetInitHandler(function(isReload) if isReload then attach() end end)
 ContextPtr:SetShutdown(function()
+  if lastFailure and ExposedMembers.SPC_CapacityUIFailure == lastFailure then ExposedMembers.SPC_CapacityUIFailure = nil end
   Events.LoadGameViewStateDone.Remove(attach)
   Events.LoadScreenClose.Remove(attach)
   Events.GameCoreEventPublishComplete.Remove(refreshHud)

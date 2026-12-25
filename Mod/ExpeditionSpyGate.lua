@@ -12,7 +12,6 @@ end
 if include and not SPCGreatWorkCatalog then include('GreatWorkCatalog')end
 if include and not SPCNetworkInput then include('NetworkInput')end -- source references
 if include and not SPCSafeCallbacks then include('SafeCallbacks')end -- B576: first-cause log
-if include and not SPCExpeditionTrainingDiagnostics then include('ExpeditionTrainingDiagnostics')end
 -- B399 optional observer. Removing its module/startup leaves this tap inert.
 local function boundaryObserve(point,build)
  pcall(function()
@@ -31,7 +30,7 @@ function SPCExpeditionSpyGate.SourceReference(shared,c,token)
  assert(type(h.token)=='string' and #h.token>0 and (token==nil or h.token==token),'SOURCE_REFERENCE_UNKNOWN')
  return SPCNetworkInput.ReferenceParts(h.owner,h.cityID,h.x,h.y,h.token)
 end
-function SPCExpeditionSpyGate.Start(P,shared)
+function SPCExpeditionSpyGate.Start(P,shared,onUnit)
  local M=SPCExpeditionSpyGate
  local selectEntry=assert(SPCExpeditionEntry and SPCExpeditionEntry.Select,'ENTRY_RULE_UNAVAILABLE')
  -- v0.1 supports standard speed only; Design floor(2 x speed multiplier) is deferred.
@@ -52,12 +51,6 @@ function SPCExpeditionSpyGate.Start(P,shared)
   local out={};for _,k in ipairs(fields)do out[k]=state[k]end
   if state.target then out.target={};for _,k in ipairs({'name','owner','id','x','y'})do out.target[k]=state.target[k]end end
   return out
- end
- -- B223: one bounded diagnostic producer; never owns team/save decisions.
- local trace
- if SPCExpeditionTrainingDiagnostics then
-  local ok,value=pcall(SPCExpeditionTrainingDiagnostics.New,P,'GATE')
-  if ok then trace=value end
  end
  local function equal(a,b)
   if type(a)~=type(b)then return false end
@@ -93,8 +86,8 @@ function SPCExpeditionSpyGate.Start(P,shared)
   envelope=confirmed
  end
  local function traceState(stage,u,extra)
+  if not onUnit then return end
   pcall(function()
-   if not trace then return end
    if not u then
     local ok,value=pcall(function()
      local player=Players[state.owner];return player and player:GetUnits():FindID(state.unitID)
@@ -110,7 +103,7 @@ function SPCExpeditionSpyGate.Start(P,shared)
     savedMatches=envelope~=nil and equal(savedState(),envelope.state)}
    if state.target then v.targetOwner=state.target.owner;v.targetCity=state.target.id;v.targetX=state.target.x;v.targetY=state.target.y end
    for k,value in pairs(extra or {})do v[k]=value end
-   trace.Unit(stage,u,v)
+   onUnit(stage,u,v)
   end)
  end
  -- Scalar transition mirror, independent of explicit diagnostic snapshots.
@@ -915,6 +908,14 @@ function SPCExpeditionSpyGate.Start(P,shared)
  end
  T.MarkUnitCapacity=unitCapacityChanged
  function T.CapacityObservationFailed(failed)capacityObserverFailed=failed==true end
+ -- Reading a published reservation cannot initiate a load or recovery.
+ function T.CurrentTraining(pid)
+  if loaded and capacityOwner==pid and state.phase=='TRAINING' then
+   return {phase=state.phase,sourceCity=state.sourceCity,trainingToken=state.trainingToken,
+    trainingBorn=state.trainingBorn,trainingQueued=state.trainingQueued,trainingCompleted=state.trainingCompleted}
+  end
+  return nil
+ end
  function T.Read(pid)
   load(pid);local v=savedState();v.blocked=storeBlocked;return v
  end

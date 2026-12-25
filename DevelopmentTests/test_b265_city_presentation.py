@@ -80,6 +80,7 @@ def presentation(setup=None, load=None):
  else:
   l.execute((R/'Mod/IdentityEqual.lua').read_text())
   l.execute((R/'Mod/SafeCallbacks.lua').read_text())
+  l.execute((R/'Mod/ReadFailure.lua').read_text())
   l.execute((R/'Mod/UI/CityPotential.lua').read_text())
  l.execute('startBridge()')
  return l

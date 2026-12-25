@@ -152,7 +152,9 @@ class Namespaces(unittest.TestCase):
 class Sender(unittest.TestCase):
     def test_real_sender_does_not_misclassify_queued_receive_as_failed_ack(self):
         l=fixture()
-        with legacy_source_observation():l.globals().include('NetworkSender')
+        with legacy_source_observation():
+            l.globals().include('NetworkSender')
+            l.globals().include('ExpeditionTrainingDiagnostics')
         l.execute("""
         ExposedMembers.SPC_P0={Version=P.VERSION,NetworkBridge=net,RouteSignalRevision=shared.RouteSignalRevision}
         SPCPerformance={Flight=function(n)flight=n end};PlayerOperations={EXECUTE_SCRIPT=1}
@@ -161,7 +163,11 @@ class Sender(unittest.TestCase):
          a={originPlayer=0,originCityID=4,destinationPlayer=0,destinationCityID=2,traderUnitID=10},
          b={originPlayer=0,originCityID=2,destinationPlayer=0,destinationCityID=1,traderUnitID=11},
          c={originPlayer=0,originCityID=2,destinationPlayer=0,destinationCityID=5,traderUnitID=12}}}}
-        net.players[0].revalidation='NEEDS_REVALIDATION';net.players[0].refreshing=true;local pulse=SPCNetworkSender.New(P,SPCExpeditionTrainingDiagnostics)
+        net.players[0].revalidation='NEEDS_REVALIDATION';net.players[0].refreshing=true
+        local listener=SPCExpeditionTrainingDiagnostics.RouteSender(function(result,failedTurn,turn,active)
+          public.senderResult=result;public.senderFailedTurn=failedTurn;public.senderTurn=turn;public.senderTurnActive=active
+        end)
+        local pulse=SPCNetworkSender.New(P,listener)
         pulse(public);assert(flight==1 and net.players[0].seq==beforeSeq);pulse(public)
         assert(flight==1 and not counts.send_timeout and public.senderFailedTurn=='NONE')
         net.players[0].refreshing=false;net.FlushPending();pulse(public)

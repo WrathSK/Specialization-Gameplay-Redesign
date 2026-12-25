@@ -68,11 +68,13 @@ function entity(id,unitType)
 end
 function bootExpedition()
  ExposedMembers={}
+ local out={}
+ if bindListeners then bindListeners(P,out)end
  include('UI/ExpeditionTrainingUI')
- productionUI=SPCExpeditionTrainingUI.New(P,function()end,function()end,function()end)
+ productionUI=SPCExpeditionTrainingUI.New(P,function()end,function()end,function()end,out.Production)
  include('NetworkInput');include('ExpeditionSpyStore');include('ExpeditionSpyGate');include('ExpeditionTraining')
- SPCExpeditionSpyGate.Start(P,shared)
- SPCExpeditionTraining.Start(P,shared)
+ SPCExpeditionSpyGate.Start(P,shared,out.GateUnit)
+ SPCExpeditionTraining.Start(P,shared,out.Training)
  capacity=shared.ExpeditionGate.Training
 end
 function request(c,action,token,reservation)
