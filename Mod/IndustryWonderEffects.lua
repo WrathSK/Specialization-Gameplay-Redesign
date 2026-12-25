@@ -1,17 +1,15 @@
 include('NetworkInput')
 include('RuntimeWork')
 include('CarrierSet')
-include('ExpeditionTrainingDiagnostics')
 -- Derived ordinary-production effects only. No progress injection, N/E/L ledger
 -- reads, topology or Crew writes. Native effect filters each Wonder's own era.
 SPCIndustryWonderEffects={}
-function SPCIndustryWonderEffects.Start(P,shared)
+function SPCIndustryWonderEffects.Start(P,shared,onResult)
  local d={records={},errors={}};shared.IndustryWonderEffects=d
  local definitions,eras;local dirty,held={},{};local queued=0
  local initialized=false;local busy=false;local playerEra={}
  local facts=shared.FactChanges
  local queueLimit=facts and facts.ReceiptSlotsPerReceiver()or 2048
- local trace=SPCExpeditionTrainingDiagnostics.New(P,'INDUSTRY_WONDER_EFFECT')
  local function key(pid,id)return pid..':'..id end
  local function enqueue(pid,id)
   local q=dirty[pid]or held[pid]or {cities={},count=0}
@@ -77,7 +75,7 @@ function SPCIndustryWonderEffects.Start(P,shared)
   end end
  end
  local function reconcile(pid,c)
-  local k=key(pid,c:GetID());local reference=SPCNetworkInput.Reference(c);local r=d.records[k]
+  local id=c:GetID();local k=key(pid,id);local reference=SPCNetworkInput.Reference(c);local r=d.records[k]
   if not r or r.reference~=reference then r={owner=pid,x=c:GetX(),y=c:GetY(),reference=reference,applied=present(c)};d.records[k]=r end
   local f=shared.EffectiveFacts.Read(pid,c);local want={};local era
   assert(type(f.specialization)=='string','IW_FACTS_UNKNOWN')
@@ -98,15 +96,15 @@ function SPCIndustryWonderEffects.Start(P,shared)
   assert(reference==SPCNetworkInput.Reference(c) and c:GetOwner()==pid,'IW_REFERENCE_CHANGED')
   for id in pairs(r.applied)do r.applied[id]=nil end
   for id in pairs(physical)do r.applied[id]=true end
+  local changed=r.era~=era or r.active~=f.active
   write(c,r.applied,want);r.era=era;r.active=f.active;d.errors[k]=nil
-  local sig=tostring(era)..':'..tostring(f.active)
-  if sig~=r.observed then r.observed=sig;trace.Record('INDUSTRY_WONDER_EFFECT',{owner=pid,city=c:GetID(),count=f.active,eraCount=era,readStatus='VERIFIED',reason='IW_ERA_SCOPED'})end
+  if onResult and changed then pcall(onResult,'INDUSTRY_WONDER_EFFECT',{owner=pid,city=id,count=f.active,eraCount=era,readStatus='VERIFIED',reason='IW_ERA_SCOPED'})end
  end
  local function reportFailure(pid,id,why)
   local safe,text=pcall(tostring,why)
   local reason=safe and text:match('IW_[A-Z_]+')or 'IW_READ_PENDING'
   d.errors[key(pid,id)]=reason
-  if type(id)=='number'then trace.Record('INDUSTRY_WONDER_EFFECT',{owner=pid,city=id,readStatus='PENDING',reason=reason})end
+  if onResult and type(id)=='number'then pcall(onResult,'INDUSTRY_WONDER_EFFECT',{owner=pid,city=id,readStatus='PENDING',reason=reason})end
  end
  local function auditOwner(pid,q)
   local player=Players[pid];local collection=assert(player and player:GetCities(),'IW_CITY_COLLECTION_UNAVAILABLE')

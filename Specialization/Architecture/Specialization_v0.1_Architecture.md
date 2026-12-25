@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0197
+# Specialization v0.1 Architecture — A0198
 
 Document Owner: Codex
-Architecture Revision: A0197
+Architecture Revision: A0198
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -299,6 +299,8 @@ Optional observers may consume published results and failure information. They o
 [Gameplay](../../Mod/Gameplay.lua) may attach [CapitalInvestmentDiagnostics](../../Mod/CapitalInvestmentDiagnostics.lua) after production startup. This observer receives detached results. For a failed Store write it can inspect types and scalar values from the existing comparison during that call only, after the Store returns control. The observer selects the fields, formats differences and sends traces. It gets no mutable Store record, takes no additional Property sample and has no return path into the decision.
 
 The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. Other services still import the shared trace. [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Preserve those responsibilities during the remaining [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
+
+**Industry, Crew and restructuring (B583).** [Gameplay](../../Mod/Gameplay.lua) supplies optional result listeners before early history and project publications. The shared observer selects its own roles. Each owner protects just its projection and delivery. Listeners receive scalar fields and no city, unit, ledger or mutable business view. Absent listeners skip template counts and snapshots. [IndustryHistory](../../Mod/IndustryHistory.lua) owns the first failing event, write outcome and existing coverage rule. A failed listener cannot turn a confirmed wonder into a gap. [Restructuring](../../Mod/Restructuring.lua) keeps the operation and cause on the business side. Its settled projection uses the confirmed configuration without an extra Store read. See the [D2 checks](../Status/Specialization_P0_Status.md#d2-isolation).
 
 ### Runtime integration contract — P01–P10
 

@@ -70,9 +70,12 @@ local function setup()
    T.propsSet(k,v)
   else return setter(o,k,v)end
  end
- SPCIndustryHistory.Start(P,shared);SPCStandardization.Start(P,shared)
+ local out={}
+ if H.bind then H.bind(P,out)end
+ SPCIndustryHistory.Start(P,shared,out.IndustryHistory);SPCStandardization.Start(P,shared,out.Standardization)
 end
-function H.start()
+function H.start(bind)
+ H.bind=bind
  T.start();H.units={};H.native={};H.historyWrites=0;H.failure=nil
  local old=CityManager.GetDistrictAt
  CityManager.GetDistrictAt=function(x,y)return H.native[x..':'..y] or old(x,y)end
@@ -118,10 +121,10 @@ end
 
 def runtime():
     l = fixture()
-    for n in ('StandardizationCatalog', 'Standardization', 'IndustryHistory'):
+    for n in ('SafeCallbacks', 'ExpeditionTrainingDiagnostics', 'StandardizationCatalog', 'Standardization', 'IndustryHistory'):
         l.execute((R / 'Mod' / (n + '.lua')).read_text())
     l.execute(SETUP)
-    l.execute('H.start()')
+    l.execute('H.start(SPCExpeditionTrainingDiagnostics.BindGameplay)')
     return l
 
 

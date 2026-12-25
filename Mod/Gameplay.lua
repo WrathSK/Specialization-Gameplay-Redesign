@@ -19,8 +19,13 @@ ExposedMembers.SPC_P0={Version=P.VERSION,Stage="STARTING",Events={}}
 local shared=ExposedMembers.SPC_P0
 local composition=SPCRuntimeComposition.New(shared)
 -- Diagnostic observers are protected and never control startup or reconciliation.
+local results={}
 local readiness
-pcall(function()include('ExpeditionTrainingDiagnostics');include('ReadinessSummary');readiness=SPCReadinessSummary.Start(P,shared)end)
+pcall(function()
+  include('ExpeditionTrainingDiagnostics')
+  SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)
+end)
+pcall(function()include('ReadinessSummary');readiness=SPCReadinessSummary.Start(P,shared)end)
 local perfOK,counters=pcall(function()if SPCPerformance then return SPCPerformance.New()end end)
 ExposedMembers.SPC_Performance=perfOK and counters or nil
 ExposedMembers.SPC_NetworkRequestInFlight=false
@@ -677,7 +682,7 @@ composition.Run('CarrierHealthTrace',{},{'CarrierHealthTrace'},function() includ
 
 composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared) end)
 
-composition.Run('IndustrySupport',{'RuntimeRetirement','EffectiveFacts','CityProgressionStore','NativeFacts'},{'IndustrySupport'},function() include('IndustrySupport');SPCIndustrySupport.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('IndustrySupport',{'RuntimeRetirement','EffectiveFacts','CityProgressionStore','NativeFacts'},{'IndustrySupport'},function() include('IndustrySupport');SPCIndustrySupport.Start(P,shared,results.IndustrySupport) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('Lv3Support',{'RuntimeRetirement','EffectiveFacts','LegacyCleanup'},{'Lv3Support'},function() SPCLegacyCleanup.StartLv3Support(P,shared) end)
 
@@ -690,7 +695,7 @@ composition.Run('UnitActions',{'CityProgressionStore','InvestmentAction','UnitTa
 -- B412 removable observation seams only; neither result controls Crew startup.
 local crewCompletionObservation
 pcall(function()include('CrewCompletionDiagnostics');crewCompletionObservation=SPCCrewCompletionDiagnostics.Start(P,'GAMEPLAY')end)
-composition.Run('CrewProjects',{'CityProgressionStore','EffectiveFacts'},{'CrewProjects'},function() include('CrewProjects');SPCCrewProjects.Start(P,shared) end)
+composition.Run('CrewProjects',{'CityProgressionStore','EffectiveFacts'},{'CrewProjects'},function() include('CrewProjects');SPCCrewProjects.Start(P,shared,nil,results.CrewProjects) end)
 pcall(function()if crewCompletionObservation then crewCompletionObservation.After()end end)
 
 composition.Run('PlayerActionReplies',{'UnitActions'},{'PlayerActionReplies'},function() include('PlayerActionReplies');SPCPlayerActionReplies.Start(P,shared) end)
@@ -706,16 +711,16 @@ composition.Run('ResearchChair',{'EffectiveFacts','DistrictCompleteness','Networ
 composition.Run('ResearchExchange',{'EffectiveFacts','DistrictCompleteness','NetworkBridge','NativeFacts'},{'ResearchExchange'},function() include('ResearchExchange');SPCResearchExchange.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
 
-composition.Run('IndustryHistory',{'CityProgressionStore'},{'IndustryHistory'},function() include('IndustryHistory');SPCIndustryHistory.Start(P,shared) end)
+composition.Run('IndustryHistory',{'CityProgressionStore'},{'IndustryHistory'},function() include('IndustryHistory');SPCIndustryHistory.Start(P,shared,results.IndustryHistory) end)
 
-composition.Run('Standardization',{'CityProgressionStore','EffectiveFacts'},{'Standardization'},function() include('StandardizationCatalog');include('Standardization');SPCStandardization.Start(P,shared) end)
+composition.Run('Standardization',{'CityProgressionStore','EffectiveFacts'},{'Standardization'},function() include('StandardizationCatalog');include('Standardization');SPCStandardization.Start(P,shared,results.Standardization) end)
 
 composition.Run('PurchaseLoadCleanup',{},{},function()
  if not SPCLegacyCleanup then include('LegacyCleanup')end
  SPCLegacyCleanup.InstallPurchaseLoad(P)
 end)
 
-composition.Run('StandardizationEffects',{'CityProgressionStore','Standardization','NetworkBridge','EffectiveFacts','NativeFacts'},{'StandardizationEffects'},function() include('StandardizationEffects');SPCStandardizationEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('StandardizationEffects',{'CityProgressionStore','Standardization','NetworkBridge','EffectiveFacts','NativeFacts'},{'StandardizationEffects'},function() include('StandardizationEffects');SPCStandardizationEffects.Start(P,shared,results.StandardizationEffects) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('GreatWorkLoadCleanup',{},{'GreatWorkLoadCleanup'},function()
  if not SPCLegacyCleanup then include('LegacyCleanup')end
@@ -752,11 +757,11 @@ composition.Run('ClaimProjects',{'CityProgressionStore'},{'ClaimProjects'},funct
 
 composition.Run('IndustrySupportBind',{'IndustrySupport'},{},function() shared.IndustrySupport.BindPermanentWrites() end)
 
-composition.Run('EngineeringStudyProjects',{'CityProgressionStore','EffectiveFacts','IndustryHistory','NativeFacts'},{'EngineeringStudy'},function() include('EngineeringStudyProjects');SPCEngineeringStudyProjects.Start(P,shared) end)
+composition.Run('EngineeringStudyProjects',{'CityProgressionStore','EffectiveFacts','IndustryHistory','NativeFacts'},{'EngineeringStudy'},function() include('EngineeringStudyProjects');SPCEngineeringStudyProjects.Start(P,shared,results.EngineeringStudyProjects) end)
 
 composition.Run('ResearchManuscript',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'ResearchManuscript'},function() include('ResearchManuscriptProjects');SPCResearchManuscriptProjects.Start(P,shared) end)
 
-composition.Run('IndustryWonderEffects',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'IndustryWonderEffects'},function() include('IndustryWonderEffects');SPCIndustryWonderEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('IndustryWonderEffects',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'IndustryWonderEffects'},function() include('IndustryWonderEffects');SPCIndustryWonderEffects.Start(P,shared,results.IndustryWonderEffects) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('CrewProjectsBind',{'CrewProjects'},{},function() shared.CrewProjects.BindPermanentWrites() end)
 
@@ -788,7 +793,7 @@ composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'
 
 composition.Run('ExpeditionTraining',{'ExpeditionSpyGate','CityProgressionStore','EffectiveFacts'},{'ExpeditionTraining'},function() include('ExpeditionTraining');SPCExpeditionTraining.Start(P,shared) end)
 
-composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'Restructuring'},function() include('Restructuring');SPCRestructuring.Start(P,shared) end,{{ExposedMembers,'SPC_RestructuringViews'}})
+composition.Run('Restructuring',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'Restructuring'},function() include('Restructuring');SPCRestructuring.Start(P,shared,results.Restructuring) end,{{ExposedMembers,'SPC_RestructuringViews'}})
 
 composition.Run('LevelBannerState',{'CityProgressionStore','EffectiveFacts'},{'LevelBanners'},function() include('LevelBannerState');SPCLevelBannerState.Start(P,shared) end)
 

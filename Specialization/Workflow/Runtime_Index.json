@@ -119,9 +119,9 @@
       "provenance": "S0876/B404.431 PU05a:separate per-project consumed ordinal/source-order pending grant;one optional explicit queue reader.101local methods pass with documented Lua51 fixture adapter;new campaign for version2 receipt,PU05b native gap OPEN. Probe/modinfo labels only;no deployment/native PASS."
     },
     "Mod/CrewProjects.lua": {
-      "sha256": "7a9be4d5e72668333d2d87410b0704693fca2d2c67c2d0d6904c20a1b25d3961",
+      "sha256": "ec6ecf3d03f2d1a64a3a8f4727d93ae816db4c03a92d739c2a485f7b8d572d58",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/CultureAesthetic.lua": {
       "sha256": "ca47fe950c789bfda85ba8ed93ae1020d6571abe029a52381c89b8e210a923dd",
@@ -492,9 +492,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/EngineeringStudyProjects.lua": {
-      "sha256": "8b6318d67800dd9cac8f5da6259deb33cac2698287a0b1e196ca883c19b15c52",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227.",
+      "sha256": "24fb2c60279c28dbf9f1905540c137eba7fff98007582f4982a5ddeaf5e0db7e",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/ExpeditionGateRead.lua": {
@@ -531,9 +531,9 @@
       "provenance": "B574 returned Culture source identity (B566 audit C6) or build identity; S1224."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "e10aee56774751e8b50f7649d6c6b2815562502bcd564559a528af3e307e5f0a",
+      "sha256": "9e225604921eaad8c39729263ce18bab07eb28c5e3914436c25bf2b1e4b71fb1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "89d41e4adc06633efb00e7fdc129a5cd0e52ca18a424c03e9a3467f1cf29d89a",
+      "sha256": "3ff984d63d468d3b349862d9276667a645a227ad30acdb1b62e39f5c9236f42c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B582.610 D1. Protected observer registration after production startup. S1252."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -556,20 +556,20 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/IndustryHistory.lua": {
-      "sha256": "218c8eb5735418a4c9f5011888049158e93c9129037f094761fa5588a13e6bea",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163.",
+      "sha256": "537dcb3b65f60bdd05928e0ae9a67dd72f18cc2605d99162cc9ca97b87822a34",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
-      "sha256": "97fe829062037dff17745170b975ef6868e0dd4a266b4e6afe5b7bb56b872169",
+      "sha256": "b8277514e32f759397b4481ba0fcbea64827a16473bb6fce2d573521f3b00426",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/IndustryWonderEffects.lua": {
-      "sha256": "66183adb6ff8d5c19a53e4ef9c0afaebaae65a08779d8dae6aa606d3dac3bd01",
+      "sha256": "cc80abb2b8834265c2000b0a89243b27b4449686de5f67f986de6d6066ec7ddc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0925 B431.458 verifies bounded Industry Wonder takeover and original effect order."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/InspirationReadout.lua": {
       "sha256": "ddf00f11702763f6e705056d5aa4481d4aca3eed61edae1e168c23fb5b5d1c69",
@@ -649,9 +649,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "dc173640373b66eadb6bacb54b616f75d50cb465375f35122949ffa9b9b66947",
+      "sha256": "490b8a925b180506fe726310f4f7bb0df52dbf0af92caf97e1897f4bb0d75f01",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B582.610 D1. Runtime version only. S1252."
+      "provenance": "B583.611 D2.1. Build identity only. S1254."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -742,9 +742,9 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Restructuring.lua": {
-      "sha256": "0b0ae8c5abde67495c68c1a43385e32b8f9d2b1f8cea9e650e6a43d74b4b667e",
+      "sha256": "62e2a7b0cd3c428de0c1735d2c44f451d4eabf6f2992df2355bccded0440be95",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/RestructuringModel.lua": {
       "sha256": "5d0893c5a2e8c717a8e8677428c7c82a1c1166f061facf51a16e9162e32b22b3",
@@ -788,14 +788,14 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "293e05aa0cffbd9350bafeaa13b3ed2c638b0fefe73bf72387eb7896262926eb",
+      "sha256": "be43cfeebd89b38264b09b8f1d1330e7309c041703230e3ab3a5c6415286e6c0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B582.610 D1. Package version only. S1252."
+      "provenance": "B583.611 D2.1. Build identity only. S1254."
     },
     "Mod/Standardization.lua": {
-      "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163.",
+      "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/StandardizationCatalog.lua": {
@@ -804,9 +804,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "012e2335f2ae0e4208180a356c3084c096fb3b2aac391649e5c6adcdcd3ad030",
+      "sha256": "c2ad261dc877b50922df4bd1162405fa42d0dfb38830d0f20135f7c4f76ffae2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",

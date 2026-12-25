@@ -1,6 +1,6 @@
 -- B233: retained building knowledge plus typed District experience. No new effects.
 SPCStandardization={}
-function SPCStandardization.Start(P,shared)
+function SPCStandardization.Start(P,shared,onResult)
  local data={ready=false,busy=false,errors={},writes=0,scans=0,pending={},hooks={},last={},warnings={}};shared.Standardization=data
  local function clone(t) if type(t)~='table' then return t end;local o={};for k,v in pairs(t) do o[k]=clone(v) end;return o end
  local function same(a,b)
@@ -26,16 +26,17 @@ function SPCStandardization.Start(P,shared)
  end
  data.ValidateHistory=history -- Store recovery checks provenance, not effect availability.
  data.ValidateRetained=validate -- Legacy effect consumer retains its stricter boundary.
- local trace=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'INDUSTRY_TEMPLATES')
- local function log(stage,c,v,reason)
-  if not trace then return end
+ local function project(stage,c,v,reason)
   local buildings,districts=0,0
   if v then
    for _ in pairs(v.learned)do buildings=buildings+1 end
    if v.districts then for _ in pairs(v.districts.learned)do districts=districts+1 end end
   end
-  trace.Record(stage,{owner=c:GetOwner(),city=c:GetID(),templateCount=buildings,districtTemplateCount=districts,
+  onResult(stage,{owner=c:GetOwner(),city=c:GetID(),templateCount=buildings,districtTemplateCount=districts,
    historyRevision=v and v.revision or 0,readStatus=v and v.districts and v.districts.coverage or 'UNAVAILABLE',reason=reason or 'OK'})
+ end
+ local function log(stage,c,v,reason)
+  if onResult then pcall(project,stage,c,v,reason)end
  end
  -- The Store is the only template ledger authority (City Property ledger retired B547).
  local function read(c)return shared.CityProgressionStore.ReadTemplates(c)end

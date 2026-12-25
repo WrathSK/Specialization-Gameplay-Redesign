@@ -11,10 +11,10 @@ from test_b248_training_entry import investment
 
 TRACE = """
 traces={}
-SPCExpeditionTrainingDiagnostics={New=function()return {Record=function(stage,v)
+local function capture(stage,v)
  traces[#traces+1]={stage=stage,v=v}
-end}end}
-function startService()SPCRestructuring.Start(P,shared);svc=shared.Restructuring end
+end
+function startService()SPCRestructuring.Start(P,shared,capture);svc=shared.Restructuring end
 function ready()
  assert(svc.ready and source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)
  assert(not c.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)

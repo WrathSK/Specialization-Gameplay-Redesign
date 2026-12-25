@@ -2,12 +2,11 @@ include('SafeCallbacks')
 include('UnitSiteFacts')
 if not SPCPropertyCell then include('PropertyCell')end
 include('CrewModel')
-include('ExpeditionTrainingDiagnostics')
 -- B239: paid native projects retain one capacity admission while paused; actual queue entries stay separate.
 -- Saved admission/grant proof and native living inventory remain the only capacity sources.
 -- This writer never guesses a source from a new unit's position or name.
 SPCCrewProjects={}
-function SPCCrewProjects.Start(P,shared,readQueue)
+function SPCCrewProjects.Start(P,shared,readQueue,onResult)
  local M=SPCCrewModel;local cp,same=M.Copy,M.Same;local store=assert(shared.CityProgressionStore)
  local queueReader=readQueue
  if queueReader==nil then queueReader=function(pid,id)return assert(ExposedMembers.SPC_CrewNativeRead,'CREW_UI_READER_UNAVAILABLE')(pid,id)end end
@@ -17,7 +16,7 @@ function SPCCrewProjects.Start(P,shared,readQueue)
  -- After the first receipt, this writer advances the project watermark strictly by one.
  -- Its first observed ordinal bounds what this load can prove, including after a unit is spent.
  local firstReceipt={}
- local dirty,settling,failed,issued={}, {}, {}, {};local knownUnits={};local lastRequest,lastReply;local trace=SPCExpeditionTrainingDiagnostics.New(P,'CREW')
+ local dirty,settling,failed,issued={}, {}, {}, {};local knownUnits={};local lastRequest,lastReply
  local function key(pid,id)return pid..':'..id end
  local function city(pid,id)return Players[pid] and Players[pid]:GetCities():FindID(id)end
  local function mark(pid,id)if P.IsTestPlayer(pid) and M.Int(id)then dirty[key(pid,id)]={pid,id}end end
@@ -28,8 +27,11 @@ function SPCCrewProjects.Start(P,shared,readQueue)
   if not c then SPCSafeCallbacks.Record(shared,'Crew',e)end
   return c or 'CREW_READ_UNAVAILABLE'
  end
+ local function project(stage,pid,c,v)
+  v.owner=pid;v.city=c:GetID();onResult(stage,v)
+ end
  local function observe(stage,pid,c,v)
-  v=v or {};v.owner=pid;v.city=c and c:GetID();trace.Record(stage,v)
+  if onResult then pcall(project,stage,pid,c,v)end
  end
  local function source(pid,c)
   assert(c and c:GetOwner()==pid and P.IsTestPlayer(pid),'CREW_OWNER_CHANGED')
@@ -105,7 +107,10 @@ function SPCCrewProjects.Start(P,shared,readQueue)
  end
  local function safe(pid,id,fn)
   local ok,err=pcall(fn);local k=key(pid,id)
-  if not ok then d.errors[k]=code(err);observe('CREW_HELD',pid,city(pid,id),{reason=code(err)})else d.errors[k]=failed[k] end
+  if not ok then
+   d.errors[k]=code(err)
+   if onResult then pcall(onResult,'CREW_HELD',{owner=pid,city=id,reason=d.errors[k]})end
+  else d.errors[k]=failed[k] end
   return ok,err
  end
  local function qualified(pid,c,a)
@@ -320,7 +325,9 @@ function SPCCrewProjects.Start(P,shared,readQueue)
    local grant=pid..':'..row.ProjectType..':'..native
    assert(source(pid,c).token==a.token,'CREW_SOURCE_CHANGED_DURING_GRANT')
    local u=UnitManager.InitUnit(pid,'UNIT_SPC_CREW_'..M.IDS[tier],c:GetX(),c:GetY())
-   assert(u and u:GetOwner()==pid and M.Int(u:GetID()) and Players[pid]:GetUnits():FindID(u:GetID()),'CREW_GRANT_RETURN_UNKNOWN')
+   assert(u and u:GetOwner()==pid,'CREW_GRANT_RETURN_UNKNOWN')
+   local uid=u:GetID()
+   assert(M.Int(uid) and Players[pid]:GetUnits():FindID(uid),'CREW_GRANT_RETURN_UNKNOWN')
    assert(source(pid,c).token==a.token,'CREW_SOURCE_CHANGED_DURING_GRANT')
    assert(P.Info('Units',u:GetType()).UnitType=='UNIT_SPC_CREW_'..M.IDS[tier],'CREW_GRANT_TYPE_MISMATCH')
    assert(u:GetProperty(M.UNIT_PROPERTY)==nil,'CREW_GRANT_ALREADY_BOUND')
@@ -333,7 +340,7 @@ function SPCCrewProjects.Start(P,shared,readQueue)
    local current=receipts(pid)
    assert(same(current.pending[request],proof) and current.water[row.ProjectType]>=native,'CREW_STALE_RECEIPT')
    local complete=cp(current);complete.pending[request]=nil;receiptSave(pid,current,complete)
-   observe('CREW_BOUND',pid,c,{born=u:GetID(),count=live+1,expected=binding.capacity,reservation=o.serial,readStatus='VERIFIED'})
+   observe('CREW_BOUND',pid,c,{born=uid,count=live+1,expected=binding.capacity,reservation=o.serial,readStatus='VERIFIED'})
   end)
   if not ok then failed[k]=d.errors[k] or 'CREW_GRANT_UNCONFIRMED' end
   settling[k]=nil;mark(pid,id) -- normal publish handles removal after completion callbacks

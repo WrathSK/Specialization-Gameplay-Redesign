@@ -6,12 +6,11 @@ include('CarrierSet')
 -- B036 IND-001: native per-specialist Food + base Production adjacency.
 -- No actual-adjacency fallback, rounding or city-wide multiplication. Crew access is independently audited.
 SPCIndustrySupport={}
-function SPCIndustrySupport.Start(P,shared)
+function SPCIndustrySupport.Start(P,shared,onResult)
  local batch;local defer
  local pending,armed={},{} -- one current reference per affected city, cleared on success/loss/load
  local data={ready=false,busy=false,changes=0,errors={}};shared.IndustrySupport=data
  SPCSampleLifecycle.Reset(data,'industry')
- local trace=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'INDUSTRY_SUPPORT')
  local function key(pid,cid)return tostring(pid)..':'..tostring(cid)end
  local function reference(c)return SPCCityReference.Key(SPCCityReference.Read(shared,c))end
  local function name(bit) return 'BUILDING_SPC_DEV_INDUSTRY_LV1_'..bit end
@@ -78,10 +77,10 @@ function SPCIndustrySupport.Start(P,shared)
   local k=key(pid,c:GetID());armed[k]=nil -- consume only causes present before this visit
   local before=data.changes;local n=inspect(pid,c)
   SPCSpecialistSupport.Retire(P,c,shared);carriers(c,n,true)
-  local k=pid..':'..c:GetID();local waiting=pending[k]
+  local id=c:GetID();local k=pid..':'..id;local waiting=pending[k]
   local f=waiting and P.IsTestPlayer(pid) and batch.Facts(pid,c) or {specialization='EXIT'}
   if n~=nil or f.specialization~='NONE' or not waiting or reference(c)~=waiting.reference then if not armed[k]then pending[k]=nil end end
-  if trace and data.changes~=before then trace.Record('INDUSTRY_SUPPORT',{owner=pid,city=c:GetID(),expected=n or 0,wanted=n~=nil and 'FOOD_3_PLUS_BASE_PRODUCTION' or 'NONE',readStatus='VERIFIED'})end
+  if onResult and data.changes~=before then pcall(onResult,'INDUSTRY_SUPPORT',{owner=pid,city=id,expected=n or 0,wanted=n~=nil and 'FOOD_3_PLUS_BASE_PRODUCTION' or 'NONE',readStatus='VERIFIED'})end
  end,function(pid,cid,why)data.errors[tostring(pid)..':'..cid]=why;local p=Players[pid];local c=why and P.IsTestPlayer(pid) and p and p:GetCities():FindID(cid);if c then queue(c,false)end end)
  local function audit(scope,taking)
   if P.Observe then P.Observe('audit','IndustrySupport') end

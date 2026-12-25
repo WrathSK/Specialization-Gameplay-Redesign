@@ -193,6 +193,18 @@ function M.New(P,role)
  end)
  return ok and api or noop
 end
+-- Open only optional result listeners. No service looks up the factory.
+function M.BindGameplay(P,out)
+ local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
+ out.IndustryHistory=listen('INDUSTRY_HISTORY')
+ out.IndustrySupport=listen('INDUSTRY_SUPPORT')
+ out.Standardization=listen('INDUSTRY_TEMPLATES')
+ out.StandardizationEffects=listen('INDUSTRY_STANDARDIZATION')
+ out.IndustryWonderEffects=listen('INDUSTRY_WONDER_EFFECT')
+ out.EngineeringStudyProjects=listen('ENGINEERING_STUDY')
+ out.CrewProjects=listen('CREW')
+ out.Restructuring=listen('RESTRUCTURING')
+end
 -- Called in the existing independent UI observer, never from Gameplay.
 function M.Sink(P)
  local a=M.New(P,'LOG_UI');local stopped=false;local busy=false;local emitted=0;local failed=false

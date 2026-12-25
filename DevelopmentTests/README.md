@@ -59,6 +59,12 @@ The populated Capital and Store fixture can omit both CapitalInvestmentDiagnosti
 
 Older tests that inspect field differences now attach the observer and compare its entries with the separate business result. When loading a historical Capital service that calls the old formatter, use the formatter from the same revision. Keep the historical transaction assertions and exact Property checks intact.
 
+### Shared diagnostic isolation
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage SharedDiagnostics` for the [D2 cases](test_shared_diagnostics.py). They also run under Lua 5.1 in `CurrentGameplay`. Build catalogue rows in memory from the configured read-only database. Omit the shared trace from the manifest in memory. Exercise both missing include outcomes at the package entry and omit registration in the service fixtures. Preserve the same business sources and inputs in each comparison.
+
+Check Industry history across a fresh VM, templates and Study, Crew receipts, standardization, wonder effects, specialist support and restructuring. Compare a failing observer with a genuine failed ledger readback. These are local contract and removal checks. They do not establish native timing or the frequency of any injected fault.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

@@ -57,8 +57,8 @@ class Access(unittest.TestCase):
     def test_failed_marker_readback_reports_without_false_success(self):
         l=runtime()
         l.execute("""
-        traces={};SPCExpeditionTrainingDiagnostics={New=function()return {Record=function(stage,v)traces[#traces+1]={stage=stage,v=v}end}end}
-        markerFail=true;Z.service();assert(svc.errors['0:'..source:GetID()]=='REST_MARKER_WRITE_UNCONFIRMED')
+        traces={};local function capture(stage,v)traces[#traces+1]={stage=stage,v=v}end
+        markerFail=true;Z.service(capture);assert(svc.errors['0:'..source:GetID()]=='REST_MARKER_WRITE_UNCONFIRMED')
         for _,x in ipairs(traces)do assert(not(x.stage=='REST_ACCESS' and x.v.city==source:GetID() and x.v.markerPresent))end
         markerFail=false;svc.Refresh(0,source:GetID());assert(source.markers.BUILDING_SPC_RESTRUCTURING_ACCESS)
         """)

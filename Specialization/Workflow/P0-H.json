@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0078",
     "research": "D0078",
@@ -10,16 +10,16 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0197",
-    "status": "S1252",
-    "runtime": "B582.610 / modinfo610",
+    "architecture": "A0198",
+    "status": "S1254",
+    "runtime": "B583.611 / modinfo611",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "D1 capital diagnostic isolation is complete and locally verified on develop B582.610. Preserve the B580 installation and its open playtest.",
-  "implementation_authorized": false,
+  "goal": "D2.1 is complete. Continue approved D2.2 network, Commerce, Development Investment and capacity, then D2.3 Expedition, UI and package checks. Verify and publish each step to develop. Preserve B580. No D3, main, deployment or launch.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -30,14 +30,86 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
-      "selector": "### B582 · Capital diagnostic isolation",
-      "reason": "D1 boundary, first failure, receipts and proof"
+      "selector": "### D2 · Shared diagnostic isolation",
+      "reason": "Approved steps, runtime contract, first causes, failure evidence and release boundary"
     },
     {
       "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
       "kind": "section",
       "selector": "### Diagnostic isolation",
       "reason": "Required production information and observer removal check"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Industry history and typed knowledge (B233)",
+      "reason": "History, legitimate reconciliation and separate effect projections"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/historical_credit",
+      "reason": "Separate city experience and completing civilization history"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/template_knowledge",
+      "reason": "Permanent ledgers and current effects"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/tradition_study",
+      "reason": "Study eligibility, cancellation and settlement"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/teams",
+      "reason": "Locked formation costs and delivery"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/crew_completion_proof",
+      "reason": "One delivery per confirmed receipt"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/pending_network_rule",
+      "reason": "Continuity, confirmed exits and no new transaction on old proof"
+    },
+    {
+      "path": "Specialization/Design/Content/Commerce_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/restructuring",
+      "reason": "Original team binding, disruption and consumption"
+    },
+    {
+      "path": "Specialization/Design/Content/Commerce_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/commercialization",
+      "reason": "Verified effects and pending continuity"
+    },
+    {
+      "path": "Specialization/Design/Content/Commerce_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/development_investment",
+      "reason": "Independent confirmations and receipts"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0078.json",
+      "kind": "json",
+      "selector": "/contracts/network_effect",
+      "reason": "Culture source and recipient rules"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0078.json",
+      "kind": "json",
+      "selector": "/contracts/expedition",
+      "reason": "Training, unit lifecycle and activity"
     },
     {
       "path": "Specialization/Design/Content/Commerce_D0074.json",
@@ -71,11 +143,13 @@
     }
   ],
   "dependencies": [
+    "Gameplay and UI contexts own attachment of optional observers. IndustryHistory owns Wonder history. Store, effect owners, project owners and Expedition keep their existing writes, cleanup and error duties.",
     "CapitalInvestment owns transactions and failure information. CityProgressionStore owns saved receipts. CapitalInvestmentPanel consumes the paused phase. Keep detailed observations outside all three.",
     "NetworkBridge, FactChanges and FactConsumerBindings publish and route proofs. Commerce owns its commercial snapshots. CapitalInvestment and DevelopmentInvestment retain their separate transaction rules.",
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "Eight Industry, Crew and restructuring owners now take optional detached projections. The shared logger is still required elsewhere until D2.2 and D2.3.",
     "Capital no longer imports its observers or requires a formatter. The existing Treasury and Store writers and readbacks remain authoritative.",
     "NetworkBridge retains the full publication counter. Its domestic proof replaces the full counter for Commerce freshness and adjacency. No save or effect writer changed.",
     "Hub-outbound distribution and both B579 probes retired. B group SQL removed. A carrier IDs retained under NetworkReception only."
@@ -84,11 +158,12 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "D1 excludes shared observer retirement in other modules, mixed Probe services, state format changes and gameplay changes.",
+    "D2 excludes mixed Probe responsibilities (D3), gameplay or save changes, new scheduling, general event infrastructure and changes to the B580 installation.",
     "C2 excludes deployment, save changes, new recovery paths, repricing signed contracts and changing capital source selection.",
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "B583.611 local CurrentGameplay 202/202, SharedDiagnostics 13/13, D1 20/20, C2 15/15. See Status #d2-isolation for source, controls and limits. No new native PASS.",
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
     "S1250 B581.609 LOCAL_SIMULATION_PASS for C2. Both B580 counterexamples retired. CurrentGameplay 169/169 includes NetworkReceptionCapital 15/15. Separate comparisons against 0706227b reproduced the same ten historical failures on both sides. See Status #b581-c2 for controls, observer isolation and native limits.",
     "S1243 B580.608 LOCAL_SIMULATION_PASS. CurrentGameplay 153/153 including 14 new cases. Overlapping targeted regression 220/220. Separate historical comparison 57 non-passes vs 58 on ffff9777, no new case. B413, B434 and B435 in-memory cost SQL and bilingual text checked. USER_GAME_TEST_REQUIRED.",
@@ -145,13 +220,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b582-d1",
+      "report": "Specialization/Status/Specialization_P0_Status.md#d2-isolation",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B582 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B583 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

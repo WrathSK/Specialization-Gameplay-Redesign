@@ -1,28 +1,41 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1252
-Implementation Build: develop B582.610 / modinfo610. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0197
+Status Revision: S1254
+Implementation Build: develop B583.611 / modinfo611. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0198
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B582_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B584_D2_2_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [D1 capital diagnostic isolation](#b582-d1) is complete on develop with local verification. Shared trace imports and mixed Probe duties remain in the [four-profession release checklist](Playtest_Backlog.md#v01-public-release-checklist). |
-| Source and installation | Develop B582.610 / modinfo610 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | Continue [D2 shared diagnostic isolation](#d2-isolation) with network, Commerce, Development Investment and management capacity. |
+| Source and installation | Develop B583.611 / modinfo611 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | D1 needs no immediate Owner action. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 and D1 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | The D2 work needs no immediate Owner action. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 and D2 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | The approved batch ends at develop publication. Preserve the installation. No further implementation, package switch, launch or promotion is included. [Authority](../Workflow/Authority.json) · [Active manifest](../Workflow/P0-H.json) · [Resumption](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) |
+| Current boundary | D2.1 verified. Publish D2.2 and D2.3 on develop after local checks at each step. Preserve B580. No D3, installation change, launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="d2-isolation"></a>
+### D2 · Shared diagnostic isolation
+
+**Approval (S1253).** The Owner approved three steps on develop against [B582.610](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/3f9ba70c8ca79683c9cca598e6b8677338655406). Verify and publish each in order. D2.1 covers industry, Crew and restructuring. D2.2 covers the network, Commerce, Development Investment and management capacity. D2.3 covers Expedition, affected UI, final composition and removal checks. Preserve the B580 installation. Mixed Probe duties, gameplay rules, persistent schema, deployment and main are outside this scope.
+
+**Runtime impact (L3, P09, T01/T04/T05/T06/T08).** Keep existing event causes, native reads for decisions, ownership, irreversible receipts, confirmed withdrawals and the same turn's next change. Preserve the network hold rules and fresh transaction checks. Keep error information and required feedback with each business owner. Optional observations must not join a transaction's error path. Share only detached results or a bounded synchronous read. Do not retain engine objects, add new recovery, widen update scope or introduce a general dispatcher. Remove observation-only scans when the observer is absent. Keep enabled trace precision, bounded costs and early observations.
+
+**Required proof.** Exercise actual Gameplay and UI entries with the shared file omitted, including throwing and silent imports, and without its dedicated registration. Compare enabled, disabled, factory, recording and formatting failures against the same inputs. Check initialization, publication, load and exit, exact saved histories, no duplicate payments or deliveries, first causes and later valid work. Keep genuine storage and native failures distinct. Include CurrentGameplay with its original 189 tests and focused tests. All injected cases are local contract tests. They establish neither native loader behavior nor frequency of a failure.
+
+**B583.611 (S1254) · D2.1 · LOCAL_SIMULATION_PASS.** In the B582 fixture a single thrown record after a confirmed wonder write could mark coverage unavailable and prevent the next completion, including after reload. B583 keeps both receipts through a fresh VM. A dropped write still protects history. The first failure identifies the event being consumed. Eight owners start independently of the observer. Study completions, Crew grants and restructuring consumption remain single. Check template maxima and exits, wonder effects, production samples and the next valid change after failed marker readback. A throwing missing import can still stop NetworkBridge and skip StandardizationEffects at the package entry until D2.2. The isolated effect fixture runs in both cases. All exceptional sequences are simulated.
+
+Lua 5.1 on [base 3f9ba70c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/3f9ba70c8ca79683c9cca598e6b8677338655406) with the reviewed changes. [SharedDiagnostics](../../DevelopmentTests/test_shared_diagnostics.py) 13/13, CapitalIsolation 20/20, NetworkReceptionCapital 15/15 and CurrentGameplay 202/202 including those cases. No skips or new static alarms. Stable input SHA256 `afdafb006ac7f96384ff91db3283fef99c2c9ef8a9a4732fd857ac1eaf71c40d`. Local artifacts `SharedDiagnostics-548be2b3596a47299b290a295b0090ab` and `CurrentGameplay-c5b17a3a02c142a6832bcb25d6dc4655`. Runner self-checks 25/25. Separate mixed Lua historical sample against B582 (D2-base1-qh46svf4 and D2-verified1-8qrqop50) retains the same 244 passes, 96 failing methods and 18 skips across 358 tests. The same 130 failure detail IDs remain. Excluded the older test_industry_support fixture with its unavailable inferred database path. Use the current two-producer fixture for specialist support.
 
 <a id="b582-d1"></a>
 ### B582 · Capital diagnostic isolation

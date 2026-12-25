@@ -1,12 +1,10 @@
 -- B233: supported-player completions and city-local Industry-entry reconciliation.
 -- Foreign completions are ignored. Current possession can supply N, never civilization E.
-if not SPCExpeditionTrainingDiagnostics then include('ExpeditionTrainingDiagnostics')end
 SPCIndustryHistory={KEY='SPC_INDUSTRY_WONDER_HISTORY_V1'}
-function SPCIndustryHistory.Start(P,shared)
+function SPCIndustryHistory.Start(P,shared,onResult)
  local M=SPCIndustryHistory;local copy=SPCCityIdentityRead.Copy
  local d={ready=false,writes=0,published=0};shared.IndustryHistory=d
  local root,fault,busy;local queue,queued={},{}
- local trace=SPCExpeditionTrainingDiagnostics.New(P,'INDUSTRY_HISTORY')
  local function int(v)return type(v)=='number' and v>=0 and v<1000000000 and v%1==0 end
  local function same(a,b)
   if type(a)~=type(b)then return false end;if type(a)~='table'then return a==b end
@@ -40,13 +38,19 @@ function SPCIndustryHistory.Start(P,shared)
   end
   assert(v.revision==n+1,'IH_REVISION_INVALID');return v
  end
- local function log(stage,extra)
-  extra=extra or {};extra.historyCoverage=root and root.coverage or 'UNAVAILABLE'
+ local function project(stage,extra,c)
+  extra=extra or {}
+  if c then extra.city=c:GetID()end
+  extra.historyCoverage=root and root.coverage or 'UNAVAILABLE'
   extra.historyRevision=root and root.revision or 0;extra.reason=extra.reason or fault or 'OK'
-  trace.Record(stage,extra)
+  onResult(stage,extra)
  end
- local function hold(err)
+ local function log(stage,extra,c)
+  if onResult then pcall(project,stage,extra,c)end
+ end
+ local function hold(err,stage,owner,id,building)
   fault=code(err);d.ready=false;d.error=fault
+  d.firstFailure=d.firstFailure or {stage=stage,owner=owner,city=id,building=building,reason=fault,detail=tostring(err):sub(1,400)}
   -- A missed completion must not become complete history again on cold load.
   -- Preserve the actual readable value, including a write that threw after saving.
   -- One bounded coverage downgrade; never replay the completion or replace corrupt data.
@@ -82,7 +86,7 @@ function SPCIndustryHistory.Start(P,shared)
    local value={version=1,startTurn=turn,coverage=state=='FRESH' and 'COMPLETE' or 'UNAVAILABLE',revision=1,records={},reconciled={}}
    commit(nil,value);log('INDUSTRY_HISTORY_INITIALIZED')
   end)
-  if not ok then hold(err)end
+  if not ok then hold(err,'INITIALIZE')end
   return d.ready
  end
  local function eraOf(row)
@@ -139,11 +143,13 @@ function SPCIndustryHistory.Start(P,shared)
    local i=1
    while i<=#queue do
     assert(not fault,'IH_REENTRANT_FAILURE')
-    local item=queue[i];consume(item.id,item.event);i=i+1
+    local item=queue[i]
+    owner,cityID,buildingIndex=item.event.owner,item.event.cityID,item.event.index
+    consume(item.id,item.event);i=i+1
    end
    queue={};queued={};busy=false
   end)
-  if not ok then busy=false;queue={};queued={};hold(err)end
+  if not ok then busy=false;queue={};queued={};hold(err,'COMPLETION',owner,cityID,buildingIndex)end
  end
  -- Called only by the existing lawful Industry initialize/return path. A local
  -- scan adds presently verifiable city experience; it cannot manufacture E credit.
@@ -191,9 +197,9 @@ function SPCIndustryHistory.Start(P,shared)
   if additions==0 then reconciledThisSession[a.token]={ownerChanges=a.ownerChanges,industryEpoch=a.industryEpoch};return false end
   local candidate=copy(root);candidate.reconciled[a.token]=value;candidate.revision=candidate.revision+additions
   local ok,err=pcall(commit,root,candidate)
-  if not ok then hold(err);error(fault)end
+  if not ok then hold(err,'RECONCILE',pid,f.cityID);error(fault)end
   reconciledThisSession[a.token]={ownerChanges=a.ownerChanges,industryEpoch=a.industryEpoch}
-  log('INDUSTRY_WONDER_RECONCILED',{owner=pid,city=c:GetID(),readStatus='CURRENT_UNION_RETAINED'})
+  log('INDUSTRY_WONDER_RECONCILED',{owner=pid,readStatus='CURRENT_UNION_RETAINED'},c)
   return true
  end
  -- Ordinary study eligibility reads only civilization credit, not city display
@@ -237,12 +243,12 @@ function SPCIndustryHistory.Start(P,shared)
  function d.Describe(pid,c)
   local ok,value=pcall(d.Read,pid,c)
   if not ok then
-   log('INDUSTRY_HISTORY_REPORT',{owner=pid,city=c:GetID(),readStatus='HELD',reason=fault or code(value)})
+   log('INDUSTRY_HISTORY_REPORT',{owner=pid,readStatus='HELD',reason=fault or code(value)},c)
    return '工业历史：暂不可用（'..tostring(fault or code(value))..'）。未推断旧历史。'
     ..(d.coverageHeld==false and '\n保存未确认；请保留日志并恢复本次完成前的存档。' or '')
   end
-  log('INDUSTRY_HISTORY_REPORT',{owner=pid,city=c:GetID(),wonderCount=value.N,eraCount=value.E,
-   readStatus=value.cityState,eligibilityStatus=value.eraState})
+  log('INDUSTRY_HISTORY_REPORT',{owner=pid,wonderCount=value.N,eraCount=value.E,
+   readStatus=value.cityState,eligibilityStatus=value.eraState},c)
   local eras={};for id in pairs(value.eras)do eras[#eras+1]=label('Eras',id)end;table.sort(eras)
   local wonders={};for id in pairs(value.wonders)do wonders[#wonders+1]=label('Buildings',id)end;table.sort(wonders)
   return table.concat({'工业历史 / '..tostring(c:GetName()),
@@ -262,5 +268,5 @@ function SPCIndustryHistory.Start(P,shared)
   hook('LoadScreenClose',ensure)
   hook('GameCoreEventPublishComplete',function()if not root and not fault then ensure()end end)
  end)
- if not ok then hold(err)else ensure()end
+ if not ok then hold(err,'SUBSCRIBE')else ensure()end
 end

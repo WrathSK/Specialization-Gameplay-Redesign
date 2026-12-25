@@ -60,8 +60,8 @@ end
 function Z.finish()
  Z.units[400]=nil;Z.st().ConfirmRestructuringConsumption(0,c,team);Z.st().FinishRestructuring(0,c,team)
 end
-function Z.service()
- SPCRestructuring.Start(P,shared);svc=shared.Restructuring;Events.LoadScreenClose.Fire()
+function Z.service(onResult)
+ SPCRestructuring.Start(P,shared,onResult);svc=shared.Restructuring;Events.LoadScreenClose.Fire()
 end
 function Z.command(action,token,plan)
  svc.Request(0,{Action=action,UnitID=400,Token=token or action,PlanToken=plan});return svc.lastRequest

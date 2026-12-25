@@ -13,7 +13,7 @@ def culture(ready=True):
     return fact_publication_profile(l)
 
 
-def standard(ready=True,cold=False):
+def standard(ready=True,cold=False, *, listener=None):
     l=culture(False)
     l.globals().include("StandardizationCatalog")
     l.execute(r"""
@@ -45,7 +45,8 @@ def standard(ready=True,cold=False):
       function stdValue(id)for _,n in ipairs({10,12,14})do if cities[id].present['BUILDING_SPC_STD_'..n]then return n end end;return 0 end
     """)
     if cold:l.execute("cities[1].present.BUILDING_SPC_STD_14=true")
-    l.execute((ROOT/'Mod/StandardizationEffects.lua').read_text());l.execute('SPCStandardizationEffects.Start(P,shared);std=shared.StandardizationEffects')
+    l.globals().onStandardizationEffects = listener(l) if listener else None
+    l.execute((ROOT/'Mod/StandardizationEffects.lua').read_text());l.execute('SPCStandardizationEffects.Start(P,shared,onStandardizationEffects);std=shared.StandardizationEffects')
     if ready:l.execute("send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3);fire('LoadScreenClose')")
     return l
 

@@ -34,7 +34,7 @@ def baseline():
  with patch.object(Path,'read_text',lambda p,*a,**kw:old[p]if p in old else previous(p,*a,**kw)),patch.object(TrackedLua51,'execute',run):yield
 
 
-def dual(reverse=False):
+def dual(reverse=False, *, listener=None):
  vm=cross();vm.execute(ADAPT)
  # Use the real Probe factWrite boundary, with native-shaped queue/building doubles.
  c=Context();source=c.fragment('Mod/Probe.lua','local function factWrite(', '-- A live non-trader')
@@ -58,7 +58,8 @@ def dual(reverse=False):
  """)
  vm.execute('local P=P\n'+source)
  vm.execute((ROOT/'Mod/IndustrySupport.lua').read_text())
- vm.execute("SPCIndustrySupport.Start(P,shared);ind=shared.IndustrySupport;ind.ready=true")
+ vm.globals().onIndustrySupport = listener(vm) if listener else None
+ vm.execute("SPCIndustrySupport.Start(P,shared,onIndustrySupport);ind=shared.IndustrySupport;ind.ready=true")
  vm.execute("""
  UI.RequestPlayerOperation=function(pid,op,p)
   sends=sends+1;queue[#queue+1]=p

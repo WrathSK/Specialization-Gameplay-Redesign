@@ -2,27 +2,29 @@ include('SafeCallbacks')
 -- B249 event-driven startup; B247 team admission and transaction rules retained.
 include('RestructuringModel')
 SPCRestructuring={ACCESS='BUILDING_SPC_RESTRUCTURING_ACCESS',DISRUPTION='BUILDING_SPC_REALLOCATING'}
-function SPCRestructuring.Start(P,shared)
+function SPCRestructuring.Start(P,shared,onResult)
  local M=SPCRestructuringModel;local S=SPCRestructuring;local cp=M.Copy;local store=assert(shared.CityProgressionStore)
  local d={views={},errors={},ready=false};shared.Restructuring=d
  local busy=false;local births,completed,dirty={},{},{};local plans={}
  local recovery,cleanupErrors={},{};local initializationStamp
- local trace=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'RESTRUCTURING')
  local function key(pid,id)return pid..':'..id end
  local function city(pid,id)return Players[pid] and Players[pid]:GetCities():FindID(id)end
  local function ref(c)return {owner=c:GetOwner(),cityID=c:GetID(),x=c:GetX(),y=c:GetY()}end
  local function carrierStamp(a,token)return store.CarrierReferenceStamp(a.owner,a.cityID,a.x,a.y,token)end
  -- Designed reasons pass through (own REST_ codes or another module's PREFIX_CODE);
  -- an uncoded error keeps its raw text in the error log.
- local function code(e)
+ local function code(e,operation)
   local c=tostring(e):match('(REST_[A-Z_]+)') or tostring(e):match('([A-Z][A-Z0-9]*_[A-Z0-9_]+)')
-  if not c then SPCSafeCallbacks.Record(shared,'Restructuring',e)end
+  if operation or not c then SPCSafeCallbacks.Record(shared,operation or 'Restructuring',e)end
   return c or 'REST_READ_FAILED'
  end
- local function log(stage,pid,c,s,reason)
-  if trace then trace.Record(stage,{owner=pid,city=c and c:GetID(),phase=s and s.phase,
+ local function project(stage,pid,c,s,reason,settled)
+  onResult(stage,{owner=pid,city=c and c:GetID(),phase=settled and 'SETTLED' or s and s.phase,
    teamKey=s and s.team and s.team.uid,taskStart=s and s.started,taskDue=s and s.started and s.started+5,
-   expected=s and s.potential,previous=s and s.previous,mode=s and s.identity,reason=reason or 'OK'})end
+   expected=s and s.potential,previous=s and s.previous,mode=settled and s.configuration.kind or s and s.identity,reason=reason or 'OK'})
+ end
+ local function log(stage,pid,c,s,reason,settled)
+  if onResult then pcall(project,stage,pid,c,s,reason,settled)end
  end
  local function unit(pid,id)
   local u=Players[pid] and Players[pid]:GetUnits():FindID(id);local row=u and P.Info('Units',u:GetType())
@@ -144,9 +146,10 @@ function SPCRestructuring.Start(P,shared)
   dirty[pid]=dirty[pid] or {};dirty[pid][id or 'all']=true
  end
  local function initialization(stage,reason,status)
+  if not onResult then return end
   local stamp=stage..':'..reason
   if initializationStamp==stamp then return end;initializationStamp=stamp
-  if trace then trace.Record(stage,{reason=reason,storeStatus=status,ready=d.ready})end
+  pcall(onResult,stage,{reason=reason,storeStatus=status,ready=d.ready})
  end
  local function initialize(cause)
   if d.ready then return true end
@@ -164,7 +167,9 @@ function SPCRestructuring.Start(P,shared)
    end end
    assert(found,'REST_PLAYER_UNAVAILABLE');return cities
   end)
-  if not ok then initialization('REST_INIT_HELD',code(seed),status);return false end
+  if not ok then
+   initialization('REST_INIT_HELD',code(seed,'Restructuring.Init'),status);return false
+  end
   if not seed then initialization('REST_INIT_WAIT','REST_STORE_'..status,status);return false end
   for _,r in ipairs(seed)do recovery[key(r.owner,r.cityID)]=r;mark(r.owner,r.cityID)end
   d.ready=true;initialization('REST_INIT_READY',cause or 'FLUSH',status);return true
@@ -184,7 +189,7 @@ function SPCRestructuring.Start(P,shared)
   if request then requireCurrent(c,a,f.token,stamp)end
   local wanted=SPCCommerceModel.IsStandardSpeed() and f.specialization=='COMMERCE' and f.active==4 and not f.investmentPending
   marker(c,S.ACCESS,wanted)
-  if trace then trace.Record('REST_ACCESS',{owner=pid,city=c:GetID(),mode=f.specialization,
+  if onResult then pcall(onResult,'REST_ACCESS',{owner=pid,city=f.cityID,mode=f.specialization,
    expected=f.active,count=f.potential,wanted=wanted,markerPresent=wanted,ready=d.ready})end
   local disrupted=s and (s.phase=='REALLOCATING' or s.phase=='CONSUMING') or false
   if request then requireCurrent(c,a,f.token,stamp)end
@@ -197,7 +202,7 @@ function SPCRestructuring.Start(P,shared)
    -- Intent alone is not a consumed receipt. Never guess from an absent unit.
    if s.consumed==true then
     store.FinishRestructuring(pid,c,s.team);stamp=finishDisruption(c,a or ref(c),f.token)
-    log('REST_RECOVERED_CONFIGURATION',pid,c,store.RestructuringState(pid,c))
+    log('REST_RECOVERED_CONFIGURATION',pid,c,s,nil,true)
    else log('REST_RECOVERY_HELD',pid,c,s,'REST_CONSUMPTION_UNCONFIRMED')end
   end
   if recover and s and s.phase=='REALLOCATING' then
@@ -227,7 +232,7 @@ function SPCRestructuring.Start(P,shared)
      if synced==true then recovery[k]=nil end
      return synced
     end)
-    local reason=not ok and code(result) or nil
+    local reason=not ok and code(result,'Restructuring.Sync.'..k) or nil
     if selected then request.result=ok and result or false;request.reason=reason end
     if not ok then log('REST_SYNC_HELD',pid,c,nil,reason)end
    end
@@ -287,16 +292,17 @@ function SPCRestructuring.Start(P,shared)
     assert(not Players[pid]:GetUnits():FindID(p.UnitID),'REST_CONSUMPTION_UNCONFIRMED')
     store.ConfirmRestructuringConsumption(pid,c,teamRef(b))
     store.FinishRestructuring(pid,c,teamRef(b));finishDisruption(c,b.target.reference,b.target.token);mark(pid,c:GetID())
-    log('REST_CONFIGURED',pid,c,store.RestructuringState(pid,c))
+    log('REST_CONFIGURED',pid,c,s,nil,true)
    end
   end)
   busy=false
+  local reason=not ok and code(err) or nil
   if not ok then
-   d.errors[k]=code(err);log('REST_REQUEST_HELD',pid,nil,nil,code(err))
+   d.errors[k]=reason;log('REST_REQUEST_HELD',pid,nil,nil,reason)
    if irreversible then plans[k]=nil end
   end
   d.Flush();d.Read(pid,p.UnitID)
-  d.lastRequest={owner=pid,unit=p.UnitID,token=p.Token,ok=ok,reason=not ok and code(err) or nil}
+  d.lastRequest={owner=pid,unit=p.UnitID,token=p.Token,ok=ok,reason=reason}
   ExposedMembers.SPC_RestructuringReply=d.lastRequest
  end
  local function admit(pid)
@@ -315,7 +321,7 @@ function SPCRestructuring.Start(P,shared)
    local u=remaining[index];local c=assert(city(pid,orders[order]),'REST_SOURCE_UNAVAILABLE');local a=store.HistoricalReference(c)
    local b={version=1,owner=pid,id=u:GetID(),uid=a.token..':REST:'..u:GetID()..':'..Game.GetCurrentGameTurn(),source=a}
    writeUnit(u,nil,b);list[u:GetID()]=nil;queue[c:GetID()]=queue[c:GetID()]-1
-   table.remove(remaining,index);table.remove(orders,order);log('REST_TRAINED',pid,c,{team=teamRef(b),phase='AVAILABLE'})
+   table.remove(remaining,index);table.remove(orders,order);log('REST_TRAINED',pid,c,{team=b,phase='AVAILABLE'})
    d.Read(pid,u:GetID())
   end
   births[pid]=nil;completed[pid]=nil
@@ -334,7 +340,12 @@ function SPCRestructuring.Start(P,shared)
  hook('GameCoreEventPublishComplete',function()
   if busy then return end
   if not d.ready then d.Flush('EVENT_PUBLISH');if not d.ready then return end end
-  for pid in pairs(births)do local ok,err=pcall(admit,pid);if not ok then log('REST_TRAINING_HELD',pid,nil,nil,code(err))end end
+  for pid in pairs(births)do
+   local ok,err=pcall(admit,pid)
+   if not ok then
+    log('REST_TRAINING_HELD',pid,nil,nil,code(err,'Restructuring.Admit.'..pid))
+   end
+  end
   d.Flush()
  end)
  hook('UnitRemovedFromMap',function(pid,id)plans[key(pid,id)]=nil;d.views[key(pid,id)]=nil;d.errors[key(pid,id)]=nil;if births[pid]then births[pid][id]=nil end end)

@@ -1,16 +1,14 @@
 include('TimedProjects')
 include('SafeCallbacks')
 include('EngineeringStudyModel')
-include('ExpeditionTrainingDiagnostics')
 -- B235: one owner for city study attempts. Reuses Store transaction boundaries
 -- and the proven full-production-turn/FinishProgress primitive, not Dialogue quota.
 SPCEngineeringStudyProjects={}
-function SPCEngineeringStudyProjects.Start(P,shared)
+function SPCEngineeringStudyProjects.Start(P,shared,onResult)
  local M=SPCEngineeringStudyModel;local cp=M.Copy;local store=assert(shared.CityProgressionStore)
  local PROJECT='PROJECT_SPC_ENGINEERING_STUDY';local MARKER='BUILDING_SPC_ENGINEERING_STUDY_ACCESS'
  local d={views={},syncAck={},revision=0,beginClosedTurns={},beginOpenTurns={}};shared.EngineeringStudy=d
  local ready,busy=false,false;local rounds=SPCTimedProjects.WorkSet(cp);local advance;local dirty,settling,interrupted,finishing,armed={},{},{},{},{}
- local trace=SPCExpeditionTrainingDiagnostics.New(P,'ENGINEERING_STUDY')
  local function key(pid,id)return pid..':'..id end
  local function city(pid,id)return Players[pid] and Players[pid]:GetCities():FindID(id)end
  local function ref(c)return {owner=c:GetOwner(),cityID=c:GetID(),x=c:GetX(),y=c:GetY()}end
@@ -26,7 +24,7 @@ function SPCEngineeringStudyProjects.Start(P,shared)
  local function publish(pid,id,v)
   local k=key(pid,id)
   if same(d.views[k],v)then return end;d.views[k]=v;d.revision=d.revision+1
-  if v then trace.Record('ENGINEERING_STUDY',{owner=pid,city=id,phase=v.stage,reason=v.reason,
+  if v and onResult then pcall(onResult,'ENGINEERING_STUDY',{owner=pid,city=id,phase=v.stage,reason=v.reason,
    count=v.L,eraCount=v.E,taskStart=v.start,taskDue=v.start and v.start+1,readStatus=v.stage=='HELD' and 'PENDING' or 'VERIFIED'})end
  end
  local function safe(pid,id,fn)
@@ -206,8 +204,8 @@ function SPCEngineeringStudyProjects.Start(P,shared)
  function d.Describe(pid,c)
   local s=store.EngineeringState(pid,c);local L=s.value and s.value.L or 0;local e=credit(pid)
   local f=shared.EffectiveFacts.Read(pid,c);local effective=f.activeStatus=='KNOWN' and f.specialization=='INDUSTRY' and f.active==4
-  local v=d.views[key(pid,c:GetID())]
-  trace.Record('ENGINEERING_STUDY_REPORT',{owner=pid,city=c:GetID(),count=L,eraCount=e.E,phase=v and v.stage or 'UNKNOWN',reason=v and v.reason or 'EST_NOT_READY'})
+  local id=c:GetID();local v=d.views[key(pid,id)]
+  if onResult then pcall(onResult,'ENGINEERING_STUDY_REPORT',{owner=pid,city=id,count=L,eraCount=e.E,phase=v and v.stage or 'UNKNOWN',reason=v and v.reason or 'EST_NOT_READY'})end
   return '工程传统研习｜本城 L：'..L..' / 全国 E：'..(e.known and e.E or '未知')
    ..'\n历史层数保留；当前增强：'..(effective and ('建造 +'..(2*L)..' 个百分点，建筑购买折扣 '..(2*L)..'%') or '暂停（需要工业 ACTIVE IV）')
    ..'\n研习：'..(v and v.stage=='ACTIVE' and '完整一回合进行中' or v and v.stage=='AVAILABLE' and '可从生产列表选择“工程传统研习”' or v and v.reason=='EST_KNOWLEDGE_REACHED' and '已达到当前可研习知识' or '暂不可开始；'..tostring(v and v.reason or 'EST_NOT_READY'))

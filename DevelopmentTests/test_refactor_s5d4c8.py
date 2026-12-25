@@ -12,7 +12,7 @@ def tables():
     try:return historical.Projection.tables
     finally:historical.Projection.tearDownClass()
 
-def fixture(cold=False):
+def fixture(cold=False, *, listener=None):
     l=TrackedLua51(unpack_returned_tuples=True)
     l.globals().include=lambda n:l.execute((ROOT/'Mod'/(n+'.lua')).read_text())
     with legacy_source_observation():
@@ -35,7 +35,8 @@ def fixture(cold=False):
         function resetVisits()factReads={};local coll=Players[0]:GetCities();Players[0].GetCities=function()return {Members=function()error('UNRELATED_CITY_ENUMERATION')end,FindID=coll.FindID}end end
         """)
         for n in ('FactChanges','NativeFacts','IndustryWonderEffects'):l.globals().include(n)
-        l.execute('SPCFactChanges.New(shared);SPCNativeFacts.New(P,shared);SPCIndustryWonderEffects.Start(P,shared);w=shared.IndustryWonderEffects')
+        l.globals().onIndustryWonderEffects = listener(l) if listener else None
+        l.execute('SPCFactChanges.New(shared);SPCNativeFacts.New(P,shared);SPCIndustryWonderEffects.Start(P,shared,onIndustryWonderEffects);w=shared.IndustryWonderEffects')
         if cold:l.execute("facts[1].activeStatus='UNKNOWN';cities[1].built[idx('ERA_ANCIENT_30')]=true")
         l.execute("emit('LoadScreenClose');assert(not w.error,w.error)")
     return l

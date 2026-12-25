@@ -2,11 +2,10 @@ include('NetworkInput')
 if not SPCSafeCallbacks then include('SafeCallbacks')end
 include('ReverseDependencies')
 include('RuntimeWork')
-include('ExpeditionTrainingDiagnostics')
 -- B235: template-holder-specific III/IV projection. Store owns knowledge/L;
 -- Bridge owns topology. One final-value carrier per target, no purchase unlock.
 SPCStandardizationEffects={}
-function SPCStandardizationEffects.Start(P,shared)
+function SPCStandardizationEffects.Start(P,shared,onResult)
  local d={ready=false,busy=false,records={},errors={},changes=0};shared.StandardizationEffects=d
  local dependents=SPCReverseDependencies.New()
  local function replaceDependencies(pid,cid,sources)
@@ -18,7 +17,6 @@ function SPCStandardizationEffects.Start(P,shared)
  local legacy={changes=0}
  local withdrawDiscount=SPCStandardizationCatalog.LegacyWithdrawal(P,'DISCOUNT',legacy)
  local withdrawCopy=SPCStandardizationCatalog.LegacyWithdrawal(P,'COPY',legacy)
- local trace=SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.New(P,'INDUSTRY_STANDARDIZATION')
  local function key(pid,cid)return tostring(pid)..':'..tostring(cid)end
  local function ref(c)return SPCNetworkInput.Reference(c)end
  local function sameReceiver(c,r)
@@ -162,14 +160,14 @@ function SPCStandardizationEffects.Start(P,shared)
   if firstError then error(firstError,0)end
  end
  local function retire(c)
-  local k=key(c:GetOwner(),c:GetID());local reference=ref(c)
+  local owner,id=c:GetOwner(),c:GetID();local k=key(owner,id);local reference=ref(c)
   if cleaned[k]==reference then return end
   local before=legacy.changes
   withdrawDiscount(c)
   withdrawCopy(c)
   cleaned[k]=reference
   local removed=legacy.changes-before
-  if trace and removed>0 then trace.Record('INDUSTRY_LEGACY_EXIT',{owner=c:GetOwner(),city=c:GetID(),count=removed,readStatus='VERIFIED',reason='EXACT_OWNED_IDS'})end
+  if onResult and removed>0 then pcall(onResult,'INDUSTRY_LEGACY_EXIT',{owner=owner,city=id,count=removed,readStatus='VERIFIED',reason='EXACT_OWNED_IDS'})end
  end
  local function source(batch,pid,id)
   if batch.sources[id]then return batch.sources[id]end
@@ -279,7 +277,7 @@ function SPCStandardizationEffects.Start(P,shared)
   if old.loaded and reason then return old.applied,sources,'STD_COLD_AGGREGATE_RETAINED',true,true end
   return wanted,sources,reason,false,false,continuity
  end
- local function observe(pid,c,r,reason,force)
+ local function project(pid,c,r,reason,force)
   local b,n,src,maxAmount=0,0,0,0
   local changed=false
   for t,amount in pairs(r.applied)do
@@ -289,13 +287,16 @@ function SPCStandardizationEffects.Start(P,shared)
   for _ in pairs(r.sources or {})do src=src+1 end
   local sig=tostring(b)..':'..n..':'..src..':'..tostring(reason)
   if force or changed or sig~=r.observed then
-   if trace then trace.Record('INDUSTRY_STANDARDIZATION',{owner=pid,city=c:GetID(),templateCount=b,districtTemplateCount=n,
-    sourceCount=src,expected=maxAmount,readStatus=reason and 'PENDING' or 'VERIFIED',reason=reason or 'STD_READY'})end
+   onResult('INDUSTRY_STANDARDIZATION',{owner=pid,city=c:GetID(),templateCount=b,districtTemplateCount=n,
+    sourceCount=src,expected=maxAmount,readStatus=reason and 'PENDING' or 'VERIFIED',reason=reason or 'STD_READY'})
    -- Preserve exact diagnostics without rebuilding sorted display strings on
    -- unchanged notifications. This bounded snapshot is replaced, not appended.
    r.observedValues={};for t,amount in pairs(r.applied)do r.observedValues[t]=amount end
   end
   r.observed=sig
+ end
+ local function observe(pid,c,r,reason,force)
+  if onResult then pcall(project,pid,c,r,reason,force)end
  end
  local function reconcile(batch,pid,c)
   local k=key(pid,c:GetID());local reference=ref(c);local old=d.records[k]
@@ -379,7 +380,7 @@ function SPCStandardizationEffects.Start(P,shared)
        if not taking or SPCRuntimeWork.AuditCityOwned(c,pid,true)then reconcile(batch,pid,c)end
       end)
       if not success then accepted=false;d.errors[k]=code(err)
-       if trace then trace.Record('INDUSTRY_STANDARDIZATION',{owner=pid,city=cid,readStatus='PENDING',reason=d.errors[k]})end
+       if onResult then pcall(onResult,'INDUSTRY_STANDARDIZATION',{owner=pid,city=cid,readStatus='PENDING',reason=d.errors[k]})end
       end
      end
     end
@@ -388,7 +389,7 @@ function SPCStandardizationEffects.Start(P,shared)
    end,taking)
   end)
   d.error=not good and code(why) or nil;d.busy=false
-  if d.error and trace then trace.Record('INDUSTRY_STANDARDIZATION',{readStatus='PENDING',reason=d.error})end
+  if d.error and onResult then pcall(onResult,'INDUSTRY_STANDARDIZATION',{readStatus='PENDING',reason=d.error})end
   return good and why==true
  end
  function d.Audit(scope)audit(scope,false)end
@@ -433,7 +434,7 @@ function SPCStandardizationEffects.Start(P,shared)
   return out
  end
  function d.Describe(pid,c,page)
-  local r=d.records[key(pid,c:GetID())];local reason=d.errors[key(pid,c:GetID())] or d.error
+  local id=c:GetID();local r=d.records[key(pid,id)];local reason=d.errors[key(pid,id)] or d.error
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]
   if not reason and b and b.effectAvailability=='PENDING'
    and b.revalidation=='NEEDS_REVALIDATION' and not b.continuityOnly then reason='STD_NETWORK_PENDING'end
@@ -469,10 +470,10 @@ function SPCStandardizationEffects.Start(P,shared)
   local ok,q=pcall(readProgress,pid,c,r)
   if ok then
    out[#out+1]='当前生产进度：'..q.progress..' / '..q.cost
-   if trace then
+   if onResult then
     local prefix=q.kind=='Buildings' and 'BUILDING:' or q.kind=='Districts' and 'DISTRICT:'
     local target=prefix and prefix..q.target
-    trace.Record('INDUSTRY_CONSTRUCTION_REPORT',{owner=pid,city=c:GetID(),eventKind=q.kind,
+    pcall(onResult,'INDUSTRY_CONSTRUCTION_REPORT',{owner=pid,city=id,eventKind=q.kind,
      requested=q.target,nativeProgress=q.progress,nativeCost=q.cost,
      expected=target and failed and failed[target] and 'UNKNOWN' or target and r.applied[target] or 0})
    end

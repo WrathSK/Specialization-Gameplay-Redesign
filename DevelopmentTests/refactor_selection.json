@@ -203,7 +203,20 @@
       "test_capital_isolation.CapitalIsolation.test_activation_receipt_failure_keeps_debit_and_never_repeats_it",
       "test_capital_isolation.CapitalIsolation.test_repeated_held_refreshes_do_not_replay_or_depend_on_log_capacity",
       "test_capital_isolation.CapitalIsolation.test_one_pending_domain_retains_its_stage_until_the_next_quote",
-      "test_capital_isolation.CapitalIsolation.test_postconfirmation_refresh_error_is_separate_from_the_transaction"
+      "test_capital_isolation.CapitalIsolation.test_postconfirmation_refresh_error_is_separate_from_the_transaction",
+      "test_shared_diagnostics.IndustryIsolation.test_gameplay_starts_history_projects_and_restructuring",
+      "test_shared_diagnostics.IndustryIsolation.test_wonder_receipts_and_fresh_vm_agree_in_all_profiles",
+      "test_shared_diagnostics.IndustryIsolation.test_one_observer_exception_cannot_downgrade_coverage",
+      "test_shared_diagnostics.IndustryIsolation.test_real_ledger_failure_still_protects_the_missing_completion",
+      "test_shared_diagnostics.IndustryIsolation.test_second_queued_completion_owns_its_failure",
+      "test_shared_diagnostics.IndustryIsolation.test_control_two_confirmed_wonder_receipts",
+      "test_shared_diagnostics.IndustryIsolation.test_crew_confirmation_grants_once_with_or_without_observation",
+      "test_shared_diagnostics.IndustryIsolation.test_restructuring_configuration_and_consumption_are_independent",
+      "test_shared_diagnostics.IndustryIsolation.test_study_receipts_and_templates_survive_a_failing_recorder",
+      "test_shared_diagnostics.IndustryIsolation.test_restructuring_owns_sync_error_and_next_real_change",
+      "test_shared_diagnostics.IndustryIsolation.test_standardization_records_no_optional_snapshot_without_listener",
+      "test_shared_diagnostics.IndustryIsolation.test_wonder_bonus_has_a_real_pending_cause_then_repairs_the_right_city",
+      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2784,6 +2797,21 @@
       "test_capital_isolation.CapitalIsolation.test_repeated_held_refreshes_do_not_replay_or_depend_on_log_capacity",
       "test_capital_isolation.CapitalIsolation.test_one_pending_domain_retains_its_stage_until_the_next_quote",
       "test_capital_isolation.CapitalIsolation.test_postconfirmation_refresh_error_is_separate_from_the_transaction"
+    ],
+    "SharedDiagnostics": [
+      "test_shared_diagnostics.IndustryIsolation.test_gameplay_starts_history_projects_and_restructuring",
+      "test_shared_diagnostics.IndustryIsolation.test_wonder_receipts_and_fresh_vm_agree_in_all_profiles",
+      "test_shared_diagnostics.IndustryIsolation.test_one_observer_exception_cannot_downgrade_coverage",
+      "test_shared_diagnostics.IndustryIsolation.test_real_ledger_failure_still_protects_the_missing_completion",
+      "test_shared_diagnostics.IndustryIsolation.test_second_queued_completion_owns_its_failure",
+      "test_shared_diagnostics.IndustryIsolation.test_control_two_confirmed_wonder_receipts",
+      "test_shared_diagnostics.IndustryIsolation.test_crew_confirmation_grants_once_with_or_without_observation",
+      "test_shared_diagnostics.IndustryIsolation.test_restructuring_configuration_and_consumption_are_independent",
+      "test_shared_diagnostics.IndustryIsolation.test_study_receipts_and_templates_survive_a_failing_recorder",
+      "test_shared_diagnostics.IndustryIsolation.test_restructuring_owns_sync_error_and_next_real_change",
+      "test_shared_diagnostics.IndustryIsolation.test_standardization_records_no_optional_snapshot_without_listener",
+      "test_shared_diagnostics.IndustryIsolation.test_wonder_bonus_has_a_real_pending_cause_then_repairs_the_right_city",
+      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers"
     ]
   },
   "counterexamples": {},
@@ -2809,7 +2837,8 @@
       "test_refactor_s6c",
       "test_refactor_s7a5",
       "test_refactor_s7f",
-      "test_refactor_s9e2"
+      "test_refactor_s9e2",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/RuntimeWork.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -2850,7 +2879,8 @@
       "test_refactor_s9c4b",
       "test_o8_residual_cleanup",
       "test_reception_capital.ReceptionCapital",
-      "test_capital_isolation.CapitalIsolation"
+      "test_capital_isolation.CapitalIsolation",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2977,7 +3007,8 @@
       "test_refactor_s4b",
       "test_refactor_s6d",
       "test_refactor_s9e3",
-      "test_o7_production_report"
+      "test_o7_production_report",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/DevelopmentInvestment.lua": [
       "test_o7_commercial_trace",
@@ -3195,7 +3226,8 @@
     ],
     "Mod/IndustryWonderEffects.lua": [
       "test_refactor_s5d4c8",
-      "test_refactor_s7a6"
+      "test_refactor_s7a6",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/PropertyCell.lua": [
       "test_refactor_s7b1",
@@ -3212,7 +3244,8 @@
       "test_o4_crew_target_queue",
       "test_refactor_s7b2",
       "test_refactor_s7d5",
-      "test_refactor_s9e1"
+      "test_refactor_s9e1",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/CapitalInvestmentModel.lua": [
       "test_refactor_s7b2",
@@ -3258,7 +3291,8 @@
       "test_refactor_s7d4"
     ],
     "Mod/EngineeringStudyProjects.lua": [
-      "test_refactor_s7d4"
+      "test_refactor_s7d4",
+      "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/CrewModel.lua": [
       "test_refactor_s7d5"
@@ -3409,7 +3443,17 @@
       "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/ExpeditionTrainingDiagnostics.lua": [
-      "test_capital_isolation.CapitalIsolation"
+      "test_capital_isolation.CapitalIsolation",
+      "test_shared_diagnostics.IndustryIsolation"
+    ],
+    "Mod/Standardization.lua": [
+      "test_shared_diagnostics.IndustryIsolation"
+    ],
+    "Mod/Restructuring.lua": [
+      "test_shared_diagnostics.IndustryIsolation"
+    ],
+    "Mod/IndustryHistory.lua": [
+      "test_shared_diagnostics.IndustryIsolation"
     ]
   },
   "exclusions": {
