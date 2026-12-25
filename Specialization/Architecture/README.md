@@ -4,6 +4,7 @@
 
 | 我想了解 | 阅读入口 | 文档角色 |
 |---|---|---|
+| 生产者和消费者各自保证什么？何时应当同步？ | [工程原则](Specialization_v0.1_Architecture.md#engineering-principles) · [接入要求 P01–P10](Specialization_v0.1_Architecture.md#runtime-integration-contract--p01p10) | 事件通知、按需读取、内部错误、派生状态和 UNKNOWN 的边界 |
 | 系统从哪里启动，各层怎样配合？ | [架构总说明](Specialization_v0.1_Architecture.md#系统如何组成) | 当前源码结构说明；明确尚未落地部分 |
 | 城市身份、投资和保存怎样保持？ | [事实、保存与当前资格](Specialization_v0.1_Architecture.md#事实保存与当前资格)、[同构建存档支持范围](Specialization_v0.1_Architecture.md#accepted-convergence-boundaries--2026-11-04) | 当前职责与支持范围。早期切换证据见 [E2 历史记录](v2/P0_E2_Plan.md#current-slice--recovery-and-action-routing) |
 | 商路如何跨UI/Gameplay传递，怎样避免旧数据回放？ | [网络与跨context](Specialization_v0.1_Architecture.md#网络与跨context数据)、[传播合同分组](v2/README.md#事件传播与网络基础合同) | 现行基础合同，不统一各专业收益公式 |

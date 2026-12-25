@@ -8,6 +8,7 @@ Follow [root guidance](../AGENTS.md). The user is the final semantic authority; 
 - Apply [shared advisory boundaries](Workflow/README.md#shared-advisory-boundaries) and each area's AGENTS. Read other roles' outputs only as needed; do not modify their files unless the user explicitly grants a narrow editorial handoff. Stop only the affected operation when ownership or concurrent edits are unclear.
 - Primary stages only explicit batch-owned paths or Stable checkpoint paths reviewed under [W0005 publication authorization](Workflow/README.md#advisory-and-investigation-local-checkpoints). Never use `git add .`, `git add -A` or `git commit -a`; preserve both roles' dirty, ignored and untracked work without incidental staging, stash, reset or clean.
 - [Local checkpoints](Workflow/README.md#advisory-and-investigation-local-checkpoints) keep new reports out of ordinary commits. They do not block ordinary work; tracked changes retain normal review and clean-source gates. Report acceptance for Git does not authorize Design changes or implementation.
+- For authorized parallel work, apply the [delegation limits](Workflow/README.md#task-scope-and-delegation). A read-only audit stays read-only for every participant. Primary checks the evidence and owns the combined result.
 - Only explicitly authorized Primary governance work may maintain these protocols. No automatic report ingestion/hash registration, new branch/worktree, session registry or scheduling layer is introduced.
 
 ## 读取与证据
@@ -15,6 +16,12 @@ Follow [root guidance](../AGENTS.md). The user is the final semantic authority; 
 - [项目导航](README.md)定位Design、Architecture、Status与Validation；当前任务以Status CURRENT块及Authority指向的manifest为准。只读相关合同，不从旧DEV注释/历史报告推断当前完成度。
 - D/A修订、accepted hash及sync按现有流程维护；sync不等于已实现或实机通过。Historical、既有Backups、冻结结果不就地改写；纠正使用新记录并由Status引用。
 - 用户审核计划后才实施；已批准的[文档生命周期持续授权](Workflow/README.md#delegated-document-lifecycle-maintenance--accepted-2026-11-18)允许按职责、依赖与可靠恢复证据逐族清理，不因文件数量重复请批。玩法歧义用`DESIGN_DECISION_REQUIRED`，不因API限制或实现便利静默换规则。README/AGENTS/路径规则变更须用户授权。
+
+## Engineering decisions
+
+- Follow the [engineering principles](Architecture/Specialization_v0.1_Architecture.md#engineering-principles). Trace a change from invalidation through the notification and authoritative read to the owning writer, including confirmed exits. Check independent consumer failures and the next change in the same turn.
+- Identify the cause for each synchronization. Keep documented native uncertainty, confirmed loss and internal failure distinct. Review the [network hold contract](Architecture/Specialization_v0.1_Architecture.md#network-pending-hold-and-confirmation-recovery) before changing a passive benefit or cost. A held effect cannot approve a new transaction.
+- For audits, use the [Workflow evidence policy](Workflow/README.md#w0004-v1--quota-efficient-validation-policy). Explain the real trigger and the test assumptions before assigning urgency. Follow an explicit read-only instruction even when a repair seems obvious.
 
 ## 用户交付与诊断
 
@@ -24,7 +31,7 @@ Follow the [language convention](Workflow/README.md#language-convention). Begin 
 
 Final handoffs state “User decision”, “User testing” and “Primary next” (or none), then stop at the approved batch boundary.
 
-发布前不做任何旧版本或旧存档兼容代码。Owner测试时默认沿用旧存档；若本批改变存档数据形状导致旧存档不可用，User testing须醒目写明“需要新开局”及原因，未写即视为旧存档可用。
+日常定向测试默认可沿用旧存档。若本批改变存档结构、存在已知不兼容或该项验收要求新局，必须在 User testing 醒目写明**需要新开局**及原因。未提示时按可沿用处理。正式支持和发布验收只覆盖本构建新局及同构建读档。发布前不开发跨版本兼容或迁移。详见[存档和实机证据](Architecture/Playtest_Workflow.md#saves-and-native-evidence)。
 
 游戏内面向玩家的验收／使用报告保持中文优先，让用户直接判断：先以简明中文显示本次对象与结果、必要的预期／实际对照、需处理的异常和下一动作，省略无关模块信息、重复警告及原始ID／reference／nil清单。原生接口未定、残留或归属冲突等排障需要时，保留完整技术报告，按当前问题选择简报、明细或简报后附明细；不禁止复杂报告，也不要求每份报告都展开。保留UNKNOWN、残留效果、实验污染等重要信息，区分预期值、载体配置、原生实测；不能为简洁隐藏失败或扩大PASS。若可读报告已足够支持用户判断，不默认要求截图；确需原生证据时仍可使用截图。后续涉及报告的修改沿用此原则，不另开全局UI重构。面板无需固定9按钮，约15以内一般可接受；隐藏暂不用入口并保留可复用代码，优先报告阅读空间，不据此扩张UI范围。
 

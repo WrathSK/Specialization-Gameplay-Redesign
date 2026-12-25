@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0193
+# Specialization v0.1 Architecture — A0194
 
 Document Owner: Codex
-Architecture Revision: A0193
+Architecture Revision: A0194
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -11,7 +11,7 @@ Implementation / live evidence: see Status CURRENT and Workflow/Authority.json; 
 
 ## CURRENT AUTHORITATIVE STATE
 
-Start with [system responsibilities](#系统如何组成) and the [integration contract](#runtime-integration-contract--p01p10). [Status CURRENT](../Status/Specialization_P0_Status.md#current-authoritative-state) identifies the implementation and validation boundary. Sync covers the accepted Design changes relevant to the four-profession architecture. It does not certify implementation, the installed package, native behavior or future specializations.
+Start with the [engineering principles](#engineering-principles), [system responsibilities](#系统如何组成) and [integration contract](#runtime-integration-contract--p01p10). [Status CURRENT](../Status/Specialization_P0_Status.md#current-authoritative-state) identifies the implementation and validation boundary. Sync covers the accepted Design changes relevant to the four-profession architecture. It does not certify implementation, the installed package, native behavior or future specializations.
 
 A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d0078--2026-12-22) since D0065 with the develop source. The [content index](../Design/Content/README.md#current-accepted-content) identifies the current shared rules and the separate profession revisions. D0071 and D0074 preserve the intentional Shared D0069 reference in profession files.
 
@@ -22,7 +22,41 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 | D0068–D0070 | [Research, housing and commercial effects](#收益应用与玩家呈现) consume current facts. Project commitments and signed terms have distinct lifetimes. |
 | D0072, D0075–D0078 | [Route purposes, network contributions and reception](#网络与跨context数据), costs, research roles and published city details. |
 
-**Historical context.** A0184 records the Owner-accepted convergence successor and finite workflow/current-information synchronization (2026-11-04). The reviewed evidence was published at `fcf61e2bbbd74394490cbd40af033c3e3529bf3a`; independent remote retrieval matched all 19 SHA256/byte counts. Current normative contracts below replace candidate routing. Source implementation and native acceptance remain separate in Status. That initial authorization covered PU01. Current slice and validation gates are recorded in Status.
+### Engineering principles
+
+These principles guide implementation, review and repair within approved scope. They also apply to the ordinary path when no new dependency is being added. [P01–P10](#runtime-integration-contract--p01p10) specify the integration requirements. A rule here describes the required behavior. Existing implementations still need evidence of compliance.
+
+#### Design by Contract and fail-fast
+
+| Boundary | Who guarantees what |
+|---|---|
+| Native engine, external requests and persisted bytes | The adapter handles documented context and availability differences. The receiving owner verifies the relevant external identity, format, freshness and write result. Distinguish an unavailable read from an authoritative negative. |
+| Internal fact or action result | The producer guarantees required fields, types, units, reference, validity and the meaning of each allowed state at publication. Required services and methods belong in composition and startup checks. |
+| Internal consumer | Rely on the contract. Branch on declared business states and apply the ability's own eligibility rules. Do not repeatedly validate trusted inputs, test for mandatory methods, or convert malformed values to defaults. For a guaranteed numeric level, read `facts.active` directly. `tonumber(facts.active) or 0` could turn a producer defect into a real withdrawal. |
+| Native effect or irreversible operation | The responsible writer owns eligibility at the point of action, exact IDs, readback, withdrawal and required receipts. Rechecking a mutable balance or holder at confirmation protects against a real intervening change. |
+
+Expose a violated invariant at its source and stop the affected operation. A broad internal `pcall` that discards the failure breaks this contract. Preserve the first failure, operation, stage and relevant object or reference even when optional observers are absent. Never hide the fault with an empty result, a second read, a silent return, a fabricated UNKNOWN or a success acknowledgement. At an engine callback or independent consumer boundary, exception isolation may release busy state and allow unaffected work to continue. Keep any unresolved duty and already committed effects identifiable. A failed observer cannot reverse a committed write or justify repeating an irreversible action. Release temporary guards even if reporting fails.
+
+#### Event-driven updates and fact ownership
+
+1. A native event or committed mutation identifies the cause and affected scope. Invalidate stale reads and strict credentials before a consumer can reuse them. A dirty signal can precede the next reliable value.
+2. The owner publishes the change or availability transition. A notification may carry only cause, scope and ordering information. The ability reads the authoritative projection when needed. This pull is an intended dependency. Keep ability policy out of the shared producer and avoid an independent long-lived copy of the same fact.
+3. Trace actual delivery through [NativeFacts](../../Mod/NativeFacts.lua), [FactChanges](../../Mod/FactChanges.lua), [bindings](../../Mod/FactConsumerBindings.lua) or the relevant direct subscription. Preserve affected former holders and cross-city effects. Follow the [delivery contract](#accepted-convergence-boundaries--2026-11-04) for synchronous work, acknowledgement and pending responsibility. An acknowledgement transfers responsibility only for its generation. It cannot establish successful settlement or swallow the next real change in the same turn.
+
+For example, withdrawing management capacity and restoring it in the same turn can yield the original ACTIVE. Both transitions still matter to a project that cancels on confirmed downgrade. Coalesce only recomputations whose intermediate values have no independent consequence.
+
+#### Recalculation, synchronization and UNKNOWN
+
+Persist authoritative choices, irreproducible history and necessary receipts. Derive current facts and effects from reliable sources. Give temporary caches a named owner, lifetime, invalidation and exit. UI mirrors are disposable. A restored physical effect can be evidence of what is installed, never proof of current eligibility.
+
+- **Synchronize for a reason.** Initialization, same-build load, actual turn-based accrual, relevant changes and recovery of required availability are normal triggers. Trace each to a producer, affected consumers and a completion condition. Keep the Owner-retained route checks at turn boundaries until reliable natural-event evidence and the required review support changing them.
+- **Investigate a broken chain.** Locate the missing invalidation, delivery, ownership transfer or write. Repair the first broken obligation. A general rescan or repeated read can conceal the failure. Apply the evidence rule in [P01–P10](#runtime-integration-contract--p01p10) before adding sampling or recovery.
+- **Define UNKNOWN per operation.** Specify which external fact can be temporarily unavailable, what can remain installed, what must stop, who wakes the work and which confirmed changes override the hold. Reconcile at the first reliable, consumable update, even when the value is unchanged. [Network continuity](#network-pending-hold-and-confirmation-recovery) is a scoped example. Never transfer its hold policy to new transactions or unrelated abilities by default.
+- **Keep damage distinct.** Use [SAFE](../Design/Specialization_v0.1_Design_Spec.md#异常恢复共同边界--safe) for unsafe persisted history. Preserve evidence and valid siblings. Rebuild only from reliable authority. Internal programming errors follow fail-fast even when a callback catches them.
+
+### Historical context
+
+A0184 records the Owner-accepted convergence successor and finite workflow/current-information synchronization (2026-11-04). The reviewed evidence was published at `fcf61e2bbbd74394490cbd40af033c3e3529bf3a`; independent remote retrieval matched all 19 SHA256/byte counts. Current normative contracts below replace candidate routing. Source implementation and native acceptance remain separate in Status. That initial authorization covered PU01. Current slice and validation gates are recorded in Status.
 
 A0186 records the Owner's engineering closeout approval on 2026-11-17 after the Stable B527 scoped audit. It synchronizes the implemented responsibilities and identifies superseded experiment descriptions; it introduces no new gameplay, save contract, recovery policy or environment promise. The closed scope is the approved convergence program on B527.554, not every future Design capability or historical document-cleanup task. Evidence and retained observations remain in [Status CURRENT](../Status/Specialization_P0_Status.md#current-authoritative-state) and the [accepted closeout record](../Reports/Proposals/Architecture_Convergence_Closeout_Review.md). Main promotion and deployment retain separate authorization.
 
@@ -247,7 +281,7 @@ B251 extended the selected-city institution surface: all configured levels of th
 
 ### Runtime integration contract — P01–P10
 
-This contract supplements the existing event-driven, ownership and exact-exit obligations. It governs new or widened automatic paths and scoped repairs; it does not declare the legacy implementation compliant or authorize unrelated migration. Use the [Runtime Impact Contract and T gates](../Workflow/README.md#runtime-impact-contract-and-targeted-gates) in the existing batch plan.
+This contract applies the [engineering principles](#engineering-principles) to updates, ownership and exact exits. It governs new or widened automatic paths and scoped repairs; it does not declare the legacy implementation compliant or authorize unrelated migration. Use the [Runtime Impact Contract and T gates](../Workflow/README.md#runtime-impact-contract-and-targeted-gates) in the existing batch plan.
 
 | Rule | Required contract |
 |---|---|
@@ -257,7 +291,7 @@ This contract supplements the existing event-driven, ownership and exact-exit ob
 | P04 — Usage compatibility | Re-review on a new consumer, manual-to-automatic use, wider working set/frequency, a new recovery path or longer reference lifetime, even if shared bytes are unchanged. Bound the affected closure; do not require an unrelated platform rewrite. |
 | P05 — Work and retention | State bounds for retained state AND executions: dispatches, audits, city visits, captures, native reads, allocations/report trees, effect writes and diagnostics. Test warm working sets around capacity boundaries; an eviction bound alone is not a work bound. |
 | P06 — Recovery | Give pending work an owner, reference/generation, size and attempt budget, meaningful wake conditions and success/failure/load/exit disposal. Availability recovery may wake work even when values do not change. Publish drains eligible pending work; it does not create endless retries. Successful siblings do not rerun without a new cause. Irreversible transactions retain their own readback/no-replay rules. |
-| P07 — Consistent sharing | The existing default remains one synchronous Audit with isolated return copies and no native-object retention. Cross-consumer reuse requires an explicitly accepted read-phase/write-barrier contract: reference/epoch, value and availability versions, relevant invalidation and post-write freshness. Do not cache partial/UNKNOWN reads as success or cross mutation boundaries silently. U1 D-15 authorizes Primary to specify the exact S5 fields/lifetime and prove them with real producer/consumer tests; a new major tradeoff still requires user decision. |
+| P07 — Consistent sharing | The existing default remains one synchronous Audit with isolated return copies and no native-object retention. Cross-consumer reuse requires an explicitly accepted read-phase/write-barrier contract: reference/epoch, value and availability versions, relevant invalidation and post-write freshness. Do not cache partial/UNKNOWN reads as success or cross mutation boundaries silently. Demonstrate the field and lifetime guarantees with actual producers and consumers. A major change in responsibility still requires the Owner's decision. |
 | P08 — Retire responsibilities | Review writers, readers, collectors, transport/ACKs, diagnostics and cleanup independently. Move production duties before removing a Probe/retired module; retain exact owned-ID/former-holder cleanup and uncertain native readback. File names and disabled positive effects do not prove a module dispensable. |
 | P09 — Observer cost | Include diagnostic native reads, copying and formatting in the work model. Normal reports consume published results; deeper inspection is separately bounded. Log deduplication does not eliminate the reads used to produce identical logs. |
 | P10 — Executed proof | Inspect direct, aliased and forwarding callers and execute real producers plus representative real consumers. Preserve same-turn changes, UNKNOWN, recovery and exits. A stub that accepts a scope parameter is not proof of locality, and local work counts are not native memory attribution. |

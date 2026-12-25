@@ -9,8 +9,8 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0193",
-    "status": "S1245",
+    "architecture": "A0194",
+    "status": "S1246",
     "runtime": "B580.608 / modinfo608",
     "military": "D0071",
     "harbor": "D0074",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "2026-11-07 Owner reaffirmed autonomous deployment during the development phase, including focused in-game reproduction and verification. Locally verified, committed and pushed develop packages may be deployed after confirmed game exit, reviewed source and runtime hashes, and receipt-bound recovery checks. The Owner determines when this mode ends. Game launch and main promotion retain separate authorization. 2026-11-08 Owner direction: batches with sufficient local verification go to develop without local deployment.",
-  "context_review_status": "S1245 D0078 A0193. B580.608 installed. Native test pending. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added.",
+  "context_review_status": "S1246 D0078 A0194. B580.608 installed. Native test pending. D0078: every city meeting its network source rules receives its own network effect free, without a route; a Research source is never its own Academic Exchange receiver. D0077: a type the switch brings back without adding anything is free and not received by switch for any purpose. D0076: every route to a center contributes, a city-level reception switch replaces hub-to-destination distribution reception, each type received by switch costs one amenity unless the city already holds it and nothing is added.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
