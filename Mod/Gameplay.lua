@@ -175,16 +175,22 @@ local function request(playerID,params)
     return
   end
   if params.Action=='CULTURE_INSIGHTS_READ' then
-    local ok,text=pcall(function()
-      local c=params.CityID and Players[playerID]:GetCities():FindID(params.CityID)
-      local report=SPCSelectedCityReports.CultureInsights(playerID,c,shared.CityProgressionStore,onHistory)
-      if shared.CultureInsightsTourism and c then report=report..'\n'..shared.CultureInsightsTourism.Describe(playerID,c)end
-      if shared.CultureNetwork and c then report=report..'\n'..shared.CultureNetwork.Describe(playerID,c)end
-      return report
-    end)
-    if not ok and onHistory then pcall(onHistory) end
-    shared.Snapshot=ok and text or '文化见闻暂不可读（UNKNOWN）；请重新选择己方城市。'
-    shared.LastToken=params.Token;return
+    shared.LastToken=nil;shared.RequestToken=params.Token;shared.Action=params.Action;shared.FailureAt=nil
+    local label=params.Action..' '..playerID..':'..P.Scalar(params.CityID)
+    local found,c=pcall(function()return params.CityID and Players[playerID]:GetCities():FindID(params.CityID)end)
+    if not found then SPCSafeCallbacks.Record(shared,label..' CITY_LOOKUP',c);c=nil end
+    stage(label..' HISTORY')
+    local report,reason=SPCSelectedCityReports.CultureInsights(playerID,c,shared.CityProgressionStore,onHistory)
+    if shared.CultureInsightsTourism and c then
+      stage(label..' TOURISM')
+      report=report..'\n'..shared.CultureInsightsTourism.Describe(playerID,c)
+    end
+    if shared.CultureNetwork and c then
+      stage(label..' NETWORK')
+      report=report..'\n'..shared.CultureNetwork.Describe(playerID,c)
+    end
+    shared.Snapshot=report;shared.LastToken=params.Token
+    stage(label..' '..(reason or 'ACK'));return
   end
   if params.Action=='RESEARCH_TRADITION_READ' then
     if not P.IsTestPlayer(playerID) then return end

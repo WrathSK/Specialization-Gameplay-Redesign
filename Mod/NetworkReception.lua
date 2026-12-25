@@ -38,8 +38,8 @@ function M.Start(P,shared)
   local id=c:GetID()
   local token=assert(store.ReferenceToken(c),'RECEPTION_TOKEN_UNKNOWN')
   local enabled=data.Enabled(pid,id,token)
-  local ok,plan=pcall(bridge.ReceptionPlan,pid,c)
-  if not ok or plan.token~=token or plan.enabled~=enabled or not (plan.available or plan.negativeOnly)then plan=nil end
+  local plan=bridge.ReceptionPlan(pid,c)
+  if not (plan.available or plan.negativeOnly) or plan.token~=token or plan.enabled~=enabled then plan=nil end
   local previous=data.views[key(pid,id)]
   local buildings=c:GetBuildings();local actual={}
   local function current()

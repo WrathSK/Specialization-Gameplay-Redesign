@@ -493,20 +493,133 @@ cities[5].noCampus=nil;change();expect5(true)
 """)
         self.assert_settled(lua, 'CONFIRMED_CAMPUS_CHANGE')
 
-    def test_partial_publication_does_not_close_older_work(self):
+    def test_reception_wait_has_an_explicit_reason_and_no_failed_delivery(self):
+        lua = session(cold=True)
+        lua.execute("""
+fire('LoadScreenClose')
+local cold=net.ReceptionPlan(0,cities[5])
+assert(not cold.available and cold.reason=='NETWORK_REFRESH_PENDING')
+assert(view(5).pending and not rc.errors[0][5])
+confirm();click(5,true);expect5(true)
+fc.InvalidateCommitted(0,1,{'ACTIVE'})
+local stale=net.ReceptionPlan(0,cities[5])
+assert(not stale.available and stale.reason=='NETWORK_FACTS_PENDING')
+local writes=created+removed
+assert(rc.AcceptFact({player=0,city=5}))
+assert(view(5).pending and current(5,'RESEARCH') and not rc.errors[0][5])
+assert(created+removed==writes)
+dirty();confirm();expect5(true)
+""")
+        self.assert_settled(lua, 'EXPECTED_RECEPTION_WAIT')
+
+    def test_broken_derived_view_fails_only_the_cost_delivery(self):
+        lua = session()
+        lua.execute("""
+click(5,true);expect5(true)
+local accept=rc.AcceptFact
+rc.AcceptFact=function(scope)
+ -- Break the real cache invariant for one recipient only. No native timing claim.
+ assert(scope.city==5 and net.TransactionCurrent(0))
+ local b=net.players[0];local old=b.derivedFor;b.derivedFor=nil
+ local accepted=accept(scope)
+ b.derivedFor=old;rc.AcceptFact=accept
+ return accepted
+end
+switch(5,0)
+assert(net.TransactionCurrent(0) and not rc.Enabled(0,5,cities[5].token))
+assert(guide(cities[5])==0 and points(1)==2 and points(4)==2)
+assert(current(5,'RESEARCH') and not rc.busy and propertyWrites==2)
+""")
+        self.assertIn('NETWORK_DERIVED_VIEW_UNAVAILABLE', lua.eval('rc.errors[0][5]') or '')
+        lua.execute("""
+assert(fc.retained==1 and fc.errors.Binding_NetworkReception and fc.retryReady==0)
+assert(not fc.errors.Binding_ResearchChair and not fc.errors.Binding_ResearchExchange)
+local writes=created+removed
+for i=1,5 do fixturePublication()end
+assert(fc.retained==1 and created+removed==writes)
+-- Exercise the existing exact wake. No automatic retry is introduced.
+assert(bindings.Wake('NetworkReception','TEST_CORRECTED_VIEW',1,{player=0,city=5}))
+drain();expect5(false)
+assert(not rc.errors[0][5] and not fc.errors.Binding_NetworkReception)
+assert(created+removed==writes+1 and propertyWrites==2)
+""")
+        self.assert_settled(lua, 'RECEPTION_FAILURE_HIDDEN')
+
+    def test_mixed_industry_facts_allow_completed_research_only(self):
         lua = session()
         lua.execute("""
 click(5,true);dirty();click(5,false)
-local active=cities[3].active;cities[3].active=nil
-trackResearchWork();tracking();publishRoutes();ownerCalls()
-assert(reads==0,reads)
-assert(net.Input(0).effectAvailability=='AVAILABLE' and not net.TransactionCurrent(0))
 assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
 assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+local active=cities[3].active;cities[3].active=nil
+trackResearchWork();tracking();publishRoutes();ownerCalls()
+local input=net.Input(0)
+assert(input.effectAvailability=='AVAILABLE' and input.availability=='NEEDS_REVALIDATION')
+assert(cities[3].kind=='INDUSTRY' and input.provenance[3].status=='RETAINED')
+assert(not net.TransactionCurrent(0) and not pcall(net.CurrentCapitalSources,0,cities[5],'RESEARCH'))
+expect5(false)
+assert(visits==10 and reads==2)
+assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
+assert(not fc.errors.Binding_ResearchChair and not fc.errors.Binding_ResearchExchange)
+local writes=created+removed
 cities[3].active=active
 calls={};confirm();ownerCalls();expect5(false)
+assert(created+removed==writes and reads==2)
 """)
         self.assert_settled(lua, 'COMPLETE_AFTER_PARTIAL_PROOF')
+
+    def test_same_district_work_before_and_after_mixed_publication(self):
+        lua = session()
+        lua.execute("""
+local function district()
+ fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+end
+dirty();district()
+assert(fc.retained==2)
+local active=cities[3].active;cities[3].active=nil
+trackResearchWork();tracking();publishRoutes();ownerCalls()
+assert(visits==10 and reads==2 and fc.retained==0)
+local revision=net.ProofRevision(0);local writes=created+removed
+calls={};district()
+assert(table.concat(calls,',')=='ResearchChair:0:5,ResearchExchange:0:5')
+assert(net.ProofRevision(0)==revision and not net.TransactionCurrent(0))
+assert(fc.retained==0 and reads==2 and created+removed==writes)
+cities[3].active=active;confirm();expect5(false)
+""")
+        self.assert_settled(lua, 'MIXED_DISTRICT_DELIVERY')
+
+    def test_mixed_research_facts_keep_failed_exchange_work(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();click(5,false)
+local active=cities[1].active;cities[1].active=nil
+tracking();publishRoutes();ownerCalls()
+assert(net.Input(0).effectAvailability=='AVAILABLE' and not net.TransactionCurrent(0))
+assert(shared.ResearchExchange.errors[0][1]:find('EXCHANGE_ACTIVE_UNKNOWN'))
+assert(guide(cities[5])==0 and points(1)==4 and points(4)==2)
+assert(fc.errors.Binding_ResearchExchange and not fc.errors.Binding_ResearchChair)
+assert(fc.retained==2 and fc.retainedScopes==2 and fc.retryReady==0)
+cities[1].active=active;calls={};confirm();ownerCalls();expect5(false)
+""")
+        self.assert_settled(lua, 'FAILED_EXCHANGE_NEEDS_ITS_OWN_PROOF')
+
+    def test_negative_route_evidence_does_not_close_held_research(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty()
+fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+assert(fc.retained==2 and fc.retainedScopes==1)
+units[12]=nil;units[13]=nil;net.CheckEvidence(false);drain()
+assert(net.Input(0).effectAvailability=='RETAINED_NEGATIVE' and not net.TransactionCurrent(0))
+assert(not net.CoversEffectPublication(0,net.epoch,net.ProofRevision(0)))
+assert(view(5).enabled and cost(5)==0 and not current(5,'RESEARCH'))
+assert(guide(cities[5])==7 and points(1)==4 and points(4)==4)
+assert(fc.retained==4 and fc.retainedScopes==2 and fc.retryReady==0)
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+routes='0,1,0,2,10;0,4,0,2,11';routeN=2;confirm()
+assert(guide(cities[5])==0 and points(1)==2 and points(4)==2 and cost(5)==0)
+""")
+        self.assert_settled(lua, 'NEGATIVE_ONLY_PROOF')
 
     def test_success_without_city_visit_is_not_coverage(self):
         lua = session()

@@ -250,6 +250,29 @@ class CounterIsolation(unittest.TestCase):
                 if mode not in PROFILES:
                     self.assertEqual(ctx.eval('faults'), 1)
 
+    def test_worker_focus_and_audit_use_the_runtime_observer_boundary(self):
+        for mode, profile in gameplay_cases('CityWorkerChanged', 'CityFocusChanged', 'CHECK_OBSERVER'):
+            with self.subTest(mode=mode, joint=profile is not None):
+                ctx = entry('Gameplay', mode, profile=profile)
+                ctx.execute("""
+                  local shared=ExposedMembers.SPC_P0
+                  local facts=shared.NativeFacts;local workers=facts.Workers
+                  local seen={}
+                  facts.Workers=function(s,cause)
+                   seen[#seen+1]={s.player,s.city,cause}
+                   return workers(s,cause)
+                  end
+                  Events.CityWorkerChanged.Fire(0,4);Events.CityFocusChanged.Fire(0,7)
+                  assert(#seen==2 and seen[1][1]==0 and seen[1][2]==4 and seen[1][3]=='NATIVE_WORKER_CHANGED')
+                  assert(seen[2][1]==0 and seen[2][2]==nil and seen[2][3]=='NATIVE_FOCUS_CHANGED')
+                  assert(not facts.errors.WORKERS)
+                  local state={ready=true};local count=0
+                  local audit=SPCRuntimeWork.NewAudit(SPCP0,shared,state,'CHECK_OBSERVER',function()count=count+1 end)
+                  assert(audit({player=0}) and audit({player=0}) and not state.busy and not state.auditError and count==2)
+                """)
+                if mode not in PROFILES:
+                    self.assertEqual(ctx.eval('faults'), 1)
+
     def test_real_dispatch_deduplication_and_order(self):
         for mode in (*PROFILES, 'scope_dispatch', 'PlayerTurnActivated'):
             with self.subTest(mode=mode):
@@ -613,10 +636,10 @@ Map.GetPlot=function()return {GetWorkerCount=function()
  if failWorkers then error('NATIVE_WORKER_READ',0)end
  return 2
 end}end
-function reports.CityProgressionStore.ExpeditionInsights(pid,c)
+function reports.CityProgressionStore.ReadExpeditionInsights(pid,c)
  assert(pid==0 and c==city)
  historyReads=historyReads+1
- if unknown then error('HISTORY_UNKNOWN',0)end
+ if unknown then return nil,'EXPEDITION_INSIGHTS_ISOLATED' end
  return {['CIVILIZATION_SPC_AMERICA:WORKS']={civ='CIVILIZATION_SPC_AMERICA',category='WORKS'},
   ['CIVILIZATION_OTHER:PLACES']={civ='CIVILIZATION_OTHER',category='PLACES'}}
 end
@@ -884,13 +907,64 @@ class ProductionSeparation(unittest.TestCase):
                 unknown = click('CultureInsights', 'CULTURE_INSIGHTS_READ')
                 self.assertIn('UNKNOWN', unknown)
                 self.assertNotIn('历史记录：0', unknown)
-                game.execute('missing=true')
+                game.execute("assert(reports.Stage:find('EXPEDITION_INSIGHTS_ISOLATED'));missing=true")
                 self.assertIn('UNKNOWN', click('CultureInsights', 'CULTURE_INSIGHTS_READ'))
-                game.execute('assert(historyReads==3 and #reports.Events<=32)')
+                game.execute("""
+                  assert(historyReads==3 and #reports.Events<=32)
+                  local e=reports.ErrorLog.entries[#reports.ErrorLog.entries]
+                  assert(e.label=='CULTURE_INSIGHTS_READ 0:4 CITY_LOOKUP' and e.text=='CITY_LOOKUP')
+                """)
                 self.assertEqual(len({p['Token'] for p in packets}), 7)
                 if expected is None:
                     expected = (packets, visible)
                 self.assertEqual((packets, visible), expected)
+
+    def test_insight_exception_is_a_failed_request_even_without_probes(self):
+        for mode in ('enabled', *ABSENT, 'observer', 'sink'):
+            with self.subTest(mode=mode):
+                profile = joint(mode)
+                game = full_game(profile, mode)
+                game.execute(MANUAL)
+                game.globals().breakLogs = mode == 'sink'
+                panel = ui_root('P0Panel', profile)
+                packets = connect_panel(game, panel)
+
+                def read():
+                    panel.execute('Controls.CultureInsightsButton.callbacks[1]()')
+                    self.assertEqual(game.eval('reports.RequestDepth'), 0)
+                    self.assertTrue(panel.eval('frame==nil'))
+                    return panel.eval('Controls.Status.text')
+
+                normal = read()
+                self.assertIn('历史记录：2份', normal)
+                game.execute("""
+                  local store=reports.CityProgressionStore
+                  local original=store.ReadExpeditionInsights
+                  function store.ReadExpeditionInsights(pid,c)
+                   store.ReadExpeditionInsights=original
+                   error('INJECTED_HISTORY_DEFECT',0)
+                  end
+                """)
+                failed = read()
+                self.assertIn('READ FAILED', failed)
+                self.assertIn('INJECTED_HISTORY_DEFECT', failed)
+                self.assertNotIn('历史记录：', failed)
+                self.assertIsNone(game.eval('reports.LastToken'))
+                self.assertEqual(game.eval('reports.RequestToken'), packets[-1]['Token'])
+                game.execute("""
+                  assert(reports.FailureAt:find('CULTURE_INSIGHTS_READ') and reports.FailureAt:find('0:4'))
+                  assert(reports.Stage:find('INJECTED_HISTORY_DEFECT'))
+                """)
+                self.assertEqual(read(), normal)
+                self.assertEqual(game.eval('reports.LastToken'), packets[-1]['Token'])
+                game.execute("""
+                  assert(not reports.FailureAt and historyReads==2)
+                  local found=false
+                  for _,line in ipairs(reports.Events)do
+                   if line:find('INJECTED_HISTORY_DEFECT')then found=true end
+                  end
+                  assert(found and #reports.Events<=32)
+                """)
 
     def test_probe_alone_can_disappear_without_replacing_production_or_counter_services(self):
         omitted = [(mode, stripped(mode, 'Probe')) for mode in ABSENT]

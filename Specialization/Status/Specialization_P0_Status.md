@@ -1,28 +1,47 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1263
-Implementation Build: develop B590.618 / modinfo618. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0204
+Status Revision: S1264
+Implementation Build: develop B591.619 / modinfo619. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0205
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B590_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B591_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [4C](#network-reception-hold) passed local verification. Save the reception choice immediately and keep installed costs with passive effects while the city has no usable route plan. |
-| Source and installation | Develop B590.618 / modinfo618 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [B591](#b591-contracts) completes the four B590 review items. Research receipts now follow the evidence needed by each writer. Internal failures remain visible. |
+| Source and installation | Develop B591.619 / modinfo619 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No special timing test for 4C. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B and 4C have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | No special timing test for 4C or B591. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B, 4C and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Narrow 4C complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B591 follow-ups complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="b591-contracts"></a>
+### B591 · Reception, Research and diagnostic boundaries
+
+**Scope (S1264).** The Owner approved all four follow-ups to the [B590 review baseline](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6e340fdb74c3e138887bbfed9bf63e304f278200). Distinguish an unavailable reception plan from an internal failure. Review why a completed Research audit needs transaction readiness to cover older work. Keep Insight validation with Store and preserve request failures. Rely on the protected RuntimeCore observation interface at the three redundant call sites.
+
+**Runtime impact (L3, T01/T02/T04/T05/T06/T08).** NetworkBridge owns view availability and publication identity. NetworkReception reconciles the same three costs under the saved switch. Propagate failures to the existing city audit and delivery boundary. Only ResearchChair and ResearchExchange may cover older work through their existing owner traversal. Check the actual visit, Store identity, epoch, fresh publication and acceptance by each writer. Preserve independent transactions, real losses, cold hold, ownership, newer tickets and no idle work. No second pass or new recovery path. The manual report reads history once. Gameplay keeps the failure cause without an observer. No changes to passive formulas, permanent data, event sources, strict transactions or deployment.
+
+**Gates.** Compare the B590 cases with the repair under Lua 5.1. Force a broken derived view separately from a legitimate wait. Compare older and fresh district tasks with mixed facts, a failed writer, a changed city and an intervening invalidation. Check real Gameplay and panel handlers with optional observers present, missing and failing. Run the affected NetworkResearchReceipts and RuntimeIsolation cases and CurrentGameplay for shared delivery and startup. Native player timing and settlement remain unverified.
+
+**B591.619 · LOCAL_SIMULATION_PASS.** [Reception](../../Mod/NetworkReception.lua) keeps applied costs for an unavailable plan. Cold input and an invalidated generation return explicit wait reasons. Injecting a broken derived view left the saved choice intact, recorded the actual error for city 5 and held one cost delivery. Both Research writers completed separately. Five idle publications made no writes. The test restored the view and used the existing targeted wake. No production retry was added.
+
+**Research receipts.** With Industry city 3 unreadable, the same district change in city 5 now completes on either side of a valid effect publication. Neither path requires a click during the wait. Two writers visited ten cities in total and checked the two held identities on that pass. Capital access stayed blocked. An unreadable Research source kept the Exchange deliveries open while Chair completed. Negative-only route evidence still leaves Research duties outstanding. This narrows the [4B](#network-research-receipts) publication requirement without changing [4C](#network-reception-hold) loss timing.
+
+**Reports and observations.** The [Store](../../Mod/CityProgressionStore.lua) validates saved history. The [report](../../Mod/SelectedCityReports.lua) reads once. Empty and 192-entry histories displayed normally. Corrupt and 193-entry histories stayed isolated without repair writes. Unavailable history shows UNKNOWN. An injected internal error now fails the panel request with the original cause, stage and no success token. The next request succeeds. Worker and focus events and two consecutive audits passed with observers missing or throwing. Five old fixtures now provide the same no-op `Observe` interface as RuntimeCore without observers.
+
+**Evidence.** Before these changes, the strengthened [network selection](../../DevelopmentTests/test_network_research_receipts.py) passed 29/34. The [report failure test](../../DevelopmentTests/test_runtime_isolation.py) failed in five observer profiles (20/21 methods passed). Removing redundant protection also exposed the incomplete test doubles in 31 methods. The final CurrentGameplay selection passed 286/286 including NetworkResearchReceipts 35/35 and RuntimeIsolation 30/30 with no skips or new static alarms. Run `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` or substitute either focused stage. CPython 3.14.8, Lupa 2.8, Lua 5.1 and the configured read-only HD database. All three used input SHA256 `86c18471d6317303dd4247626ebb48d4cb246110acde3b0cfeefe4878df2edae`. Simulated timing, route loss and injected exceptions establish local behavior only. Player actions during a turn transition and native settlement remain unverified.
+
+Local evidence under `local/refactor/` includes the earlier `NetworkResearchReceipts-cf792b4b79c7441f80c9c470cf4aba91`, `RuntimeIsolation-6fa8d541a6294b56bfc2625a3d3d3916` and `CurrentGameplay-1aa4188969a54c729bb157385b2e6e0b`. Final runs are `NetworkResearchReceipts-7c50238e861d4258997a1fc8a9bc3b5b`, `RuntimeIsolation-0e6f19e550ea41f185320adc4e0791cd` and `CurrentGameplay-79e965eecf354e2891c15d07fa035cc9`.
 
 <a id="network-reception-hold"></a>
 ### 4A–4C · Network research delivery and reception costs

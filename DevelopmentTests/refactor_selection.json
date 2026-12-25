@@ -240,6 +240,7 @@
       "test_runtime_isolation.CounterIsolation.test_gc_uses_transport_guard_and_own_budget",
       "test_runtime_isolation.CounterIsolation.test_memory_read_fault_does_not_abort_later_listeners",
       "test_runtime_isolation.CounterIsolation.test_metric_reports_route_count_and_only_clears_count_on_experiment_stop",
+      "test_runtime_isolation.CounterIsolation.test_worker_focus_and_audit_use_the_runtime_observer_boundary",
       "test_runtime_isolation.CounterIsolation.test_real_dispatch_deduplication_and_order",
       "test_runtime_isolation.CounterIsolation.test_real_writes_returns_and_original_exception",
       "test_runtime_isolation.CounterIsolation.test_two_worker_changes_survive_observer_failure",
@@ -254,6 +255,15 @@
       "test_runtime_isolation.ProductionSeparation.test_production_wrappers_lose_only_crew_diagnostic_hook",
       "test_runtime_isolation.ProductionSeparation.test_route_acknowledgement_and_two_worker_changes_with_no_observers",
       "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
+      "test_runtime_isolation.ProductionSeparation.test_insight_exception_is_a_failed_request_even_without_probes",
+      "test_culture_insights_report.InsightReportTests.test_no_team_and_empty_history",
+      "test_culture_insights_report.InsightReportTests.test_history_owner_filter_and_completed_categories",
+      "test_culture_insights_report.InsightReportTests.test_missing_or_corrupt_history_is_unknown_not_zero",
+      "test_culture_insights_report.InsightReportTests.test_wrong_owner_does_not_read_history",
+      "test_culture_insights_report.InsightReportTests.test_report_deterministic_bounded_without_writes",
+      "test_culture_insights_report.InsightReportTests.test_unregistered_city_is_unknown_only_for_the_report",
+      "test_culture_insights_report.InsightReportTests.test_internal_read_failure_is_not_an_isolation_result",
+      "test_culture_insights_report.InsightReportTests.test_city_lookup_failure_still_acknowledges_request",
       "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
       "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits",
       "test_network_research_receipts.NetworkResearch.test_same_turn_switch_and_free_access",
@@ -278,7 +288,12 @@
       "test_network_research_receipts.NetworkResearch.test_mixed_wait_and_real_change_reach_both_writers",
       "test_network_research_receipts.NetworkResearch.test_one_visit_matches_only_the_current_store_reference",
       "test_network_research_receipts.NetworkResearch.test_confirmed_campus_loss_still_withdraws_during_wait",
-      "test_network_research_receipts.NetworkResearch.test_partial_publication_does_not_close_older_work",
+      "test_network_research_receipts.NetworkResearch.test_reception_wait_has_an_explicit_reason_and_no_failed_delivery",
+      "test_network_research_receipts.NetworkResearch.test_broken_derived_view_fails_only_the_cost_delivery",
+      "test_network_research_receipts.NetworkResearch.test_mixed_industry_facts_allow_completed_research_only",
+      "test_network_research_receipts.NetworkResearch.test_same_district_work_before_and_after_mixed_publication",
+      "test_network_research_receipts.NetworkResearch.test_mixed_research_facts_keep_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_negative_route_evidence_does_not_close_held_research",
       "test_network_research_receipts.NetworkResearch.test_success_without_city_visit_is_not_coverage",
       "test_network_research_receipts.NetworkResearch.test_invalidated_generation_during_success_does_not_cover",
       "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange",
@@ -2906,6 +2921,7 @@
       "test_runtime_isolation.CounterIsolation.test_gc_uses_transport_guard_and_own_budget",
       "test_runtime_isolation.CounterIsolation.test_memory_read_fault_does_not_abort_later_listeners",
       "test_runtime_isolation.CounterIsolation.test_metric_reports_route_count_and_only_clears_count_on_experiment_stop",
+      "test_runtime_isolation.CounterIsolation.test_worker_focus_and_audit_use_the_runtime_observer_boundary",
       "test_runtime_isolation.CounterIsolation.test_real_dispatch_deduplication_and_order",
       "test_runtime_isolation.CounterIsolation.test_real_writes_returns_and_original_exception",
       "test_runtime_isolation.CounterIsolation.test_two_worker_changes_survive_observer_failure",
@@ -2920,6 +2936,15 @@
       "test_runtime_isolation.ProductionSeparation.test_production_wrappers_lose_only_crew_diagnostic_hook",
       "test_runtime_isolation.ProductionSeparation.test_route_acknowledgement_and_two_worker_changes_with_no_observers",
       "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
+      "test_runtime_isolation.ProductionSeparation.test_insight_exception_is_a_failed_request_even_without_probes",
+      "test_culture_insights_report.InsightReportTests.test_no_team_and_empty_history",
+      "test_culture_insights_report.InsightReportTests.test_history_owner_filter_and_completed_categories",
+      "test_culture_insights_report.InsightReportTests.test_missing_or_corrupt_history_is_unknown_not_zero",
+      "test_culture_insights_report.InsightReportTests.test_wrong_owner_does_not_read_history",
+      "test_culture_insights_report.InsightReportTests.test_report_deterministic_bounded_without_writes",
+      "test_culture_insights_report.InsightReportTests.test_unregistered_city_is_unknown_only_for_the_report",
+      "test_culture_insights_report.InsightReportTests.test_internal_read_failure_is_not_an_isolation_result",
+      "test_culture_insights_report.InsightReportTests.test_city_lookup_failure_still_acknowledges_request",
       "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
       "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
     ],
@@ -2946,7 +2971,12 @@
       "test_network_research_receipts.NetworkResearch.test_mixed_wait_and_real_change_reach_both_writers",
       "test_network_research_receipts.NetworkResearch.test_one_visit_matches_only_the_current_store_reference",
       "test_network_research_receipts.NetworkResearch.test_confirmed_campus_loss_still_withdraws_during_wait",
-      "test_network_research_receipts.NetworkResearch.test_partial_publication_does_not_close_older_work",
+      "test_network_research_receipts.NetworkResearch.test_reception_wait_has_an_explicit_reason_and_no_failed_delivery",
+      "test_network_research_receipts.NetworkResearch.test_broken_derived_view_fails_only_the_cost_delivery",
+      "test_network_research_receipts.NetworkResearch.test_mixed_industry_facts_allow_completed_research_only",
+      "test_network_research_receipts.NetworkResearch.test_same_district_work_before_and_after_mixed_publication",
+      "test_network_research_receipts.NetworkResearch.test_mixed_research_facts_keep_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_negative_route_evidence_does_not_close_held_research",
       "test_network_research_receipts.NetworkResearch.test_success_without_city_visit_is_not_coverage",
       "test_network_research_receipts.NetworkResearch.test_invalidated_generation_during_success_does_not_cover",
       "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange",
@@ -3028,7 +3058,8 @@
       "test_shared_diagnostics.NetworkIsolation",
       "test_shared_diagnostics.ExpeditionIsolation",
       "test_runtime_isolation.CounterIsolation",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_culture_insights_report"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -3092,7 +3123,8 @@
       "test_refactor_s8c1",
       "test_reception_capital.ReceptionCapital",
       "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
-      "test_capital_isolation.CapitalIsolation"
+      "test_capital_isolation.CapitalIsolation",
+      "test_culture_insights_report"
     ],
     "Mod/ResearchChair.lua": [
       "test_refactor_baseline.RealConsumers.test_T01_real_chair_honors_city_scope",
@@ -3294,7 +3326,8 @@
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
       "test_refactor_s5d4b1",
-      "test_refactor_s5d4b2"
+      "test_refactor_s5d4b2",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/UI/GPPRefresh.lua": [
       "test_refactor_s5d4b2",
@@ -3488,7 +3521,8 @@
     "Mod/StoreSubrecords.lua": [
       "test_refactor_s8a",
       "test_refactor_s8b1",
-      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
+      "test_culture_insights_report"
     ],
     "Mod/DevelopmentInvestmentTargets.lua": [
       "test_refactor_s9b1"

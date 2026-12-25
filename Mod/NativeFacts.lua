@@ -54,7 +54,7 @@ function SPCNativeFacts.New(P,shared)
  if focus and focus.Add then focus.Add(function(pid)
   -- Current evidence establishes the owner, not a narrower second argument.
   local scope={player=valid(pid) and pid or nil}
-  if P.Observe then pcall(P.Observe,'dispatch','CityFocusChanged')end
+  P.Observe('dispatch','CityFocusChanged')
   pcall(SPCRuntimeWork.NoteScope,P,Events,scope)
   d.Workers(scope,'NATIVE_FOCUS_CHANGED')
  end)end

@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0204",
-    "status": "S1263",
-    "runtime": "B590.618 / modinfo618",
+    "architecture": "A0205",
+    "status": "S1264",
+    "runtime": "B591.619 / modinfo619",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Narrow 4C complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "goal": "B591 follow-ups complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### B591 · Reception, Research and diagnostic boundaries",
+      "reason": "Four approved follow-ups, mixed publication coverage, failure boundaries and validation"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -113,8 +119,8 @@
     }
   ],
   "dependencies": [
-    "NetworkBridge owns proof identity and freshness. Only ResearchChair and ResearchExchange opt into matching older held city receipts through the existing FactChanges, FactConsumerBindings and RuntimeWork traversal. Preserve independent causes, other consumers, earlier holders, newer tickets and failure evidence.",
-    "RuntimeCore provides production services at 19 context entries. Gameplay uses SelectedCityReports for specialist and insight requests. Probe, PerformanceCounters and DiagnosticLog are optional. Preserve route confirmation, GC scheduling, native error and dirty delivery contracts.",
+    "NetworkBridge owns proof identity, effect availability, pending reception plans and separate transaction readiness. Only ResearchChair and ResearchExchange opt into matching older held city receipts through the existing FactChanges, FactConsumerBindings and RuntimeWork traversal. Preserve independent causes, other consumers, earlier holders, newer tickets and failure evidence.",
+    "RuntimeCore provides production services at 19 context entries. Gameplay uses SelectedCityReports for specialist and insight requests. Store validates saved Insight history. Gameplay preserves request failures. RuntimeCore protects optional scalar observations. Probe, PerformanceCounters and DiagnosticLog are optional. Preserve route confirmation, GC scheduling, native error and dirty delivery contracts.",
     "Gameplay and UI contexts own attachment of optional observers. IndustryHistory owns Wonder history. Store, effect owners, project owners and Expedition keep their existing writes, cleanup and error duties.",
     "CapitalInvestment owns transactions and failure information. CityProgressionStore owns saved receipts. CapitalInvestmentPanel consumes the paused phase. Keep detailed observations outside all three.",
     "NetworkBridge, FactChanges and FactConsumerBindings publish and route proofs. Commerce owns its commercial snapshots. CapitalInvestment and DevelopmentInvestment retain their separate transaction rules.",
@@ -132,12 +138,14 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B591 leaves passive rules, strict transactions, persisted format and event sources unchanged. No new automatic retries or deployment. Stop before 4D.",
     "4C leaves the confirmed-loss rules, passive writers, Culture receipts, transactions, storage and UI unchanged. No new lock, retry, polling, probe or deployment. Stop before 4D.",
     "D3 excludes gameplay, schema, new scheduling, general event infrastructure, retirement of player feedback, deployment and changes to the B580 installation.",
     "C2 excludes deployment, save changes, new recovery paths, repricing signed contracts and changing capital source selection.",
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "B591.619 CurrentGameplay 286/286 including NetworkResearchReceipts 35/35 and RuntimeIsolation 30/30. Local evidence only. See Status #b591-contracts.",
     "B590.618 local CurrentGameplay 271/271 including NetworkResearchReceipts 30/30. Four methods reproduced early cost removal on B589. See Status #network-reception-hold for timing assumptions, measured outputs and the separate partial-proof observation.",
     "B589.617 local CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Seven 4A counterexamples closed. Historical comparison unchanged. See Status #network-research-receipts for bounds and limits.",
     "B588.616 local CurrentGameplay 241/241 including RuntimeIsolation 20/20. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
@@ -198,13 +206,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#network-reception-hold",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b591-contracts",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B590 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B591 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

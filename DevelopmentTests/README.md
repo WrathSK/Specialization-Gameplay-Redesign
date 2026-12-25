@@ -51,6 +51,12 @@ Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage 
 
 The cases exercise the production project-list action, Gameplay request and publication fragments, route sender, commercial effects and capital panel. A single-city switch or content comparison can advance the full network revision while Commerce retains the current domestic proof. Check unrelated quotes and work counts, mixed worker changes, a changed capital source, player-wide content changes, retained costs and effects, and exact debit receipts. City facts, controls, delivery, treasury and storage are doubles. The tests deliberately delay replies, interleave confirmation and refuse registration to check existing boundaries. They measure installed carriers and simulated payments. Native timing and settlement require game evidence.
 
+### Network delivery and reception costs
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage NetworkResearchReceipts` for the [Research and reception cases](test_network_research_receipts.py). Compare the same district change before and after a publication with an unrelated Industry fact pending. Strict transactions must still wait. Only a successful Research writer that visited the original city on the current publication can cover its own earlier work. Repeat with an unreadable Research source, negative route evidence, a changed identity and an intervening invalidation.
+
+Check cold and stale inputs separately from an injected broken view. The latter must leave an error and an outstanding cost delivery. The fixture explicitly wakes that delivery after restoring the view. It does not establish a native event order or the ability to click while waiting.
+
 ### Capital diagnostic isolation
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage CapitalIsolation` for the [D1 cases](test_capital_isolation.py). All 20 also run under Lua 5.1 in `CurrentGameplay`. The Gameplay check removes CapitalInvestmentDiagnostics from a temporary in-memory manifest and exercises both throwing and silent missing imports. The empty catalogue lets us compare startup status, load and the next turn. It cannot establish that every other service starts with a real game catalogue.
@@ -82,6 +88,8 @@ For UI logs, exercise actual GPP and Dialogue initializers with logging enabled,
 For the [production split](test_runtime_isolation.py), load [RuntimeCore](../Mod/RuntimeCore.lua) at the Gameplay entry and the 18 UI roots in `UI_ROOTS`. Gameplay also loads [SelectedCityReports](../Mod/SelectedCityReports.lua). Test Probe alone, then remove every module in `OBSERVERS` from both manifest lists and both UI pairs in `DEDICATED` with their AddUserInterfaces actions. The package exists only in memory. Both missing import modes forbid preloaded replacements. Keep the production scripts identical across profiles.
 
 Check all 63 startup records, route acknowledgement, consecutive worker changes, native write errors and GC. Compare production panel startup and shutdown under HD, stock and Heroes base doubles, including a control removing only CrewCompletionDiagnostics. Connect actual specialist and culture buttons to Gameplay with synchronous scalar transport. Compare tokens, visible replies, history reads, pending and confirmed data, a failed worker read and the next request. This covers the handlers with simulated native inputs. It leaves rendering, native timing, settlement and release packaging open.
+
+[Insight report cases](test_culture_insights_report.py) in RuntimeIsolation and CurrentGameplay reload simulated saved records through the real Store. Check an authoritative empty history, 192 valid entries and isolation of a malformed or oversized record without writes. Compare an unavailable result with an injected internal failure through the panel. Exercise worker and focus delivery and consecutive audits with each optional observation failing at RuntimeCore.
 
 ## Narrow Pre-U5 review gate
 

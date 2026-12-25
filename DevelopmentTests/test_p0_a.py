@@ -16,7 +16,7 @@ function db(rows,key)
  local t={};for _,r in ipairs(rows) do t[r[key]]=r;if r.Index~=nil then t[r.Index]=r end end
  return setmetatable(t,{__call=function() local i=0;return function() i=i+1;return rows[i] end end})
 end
-P={VERSION='P0-B-078.105',IsTestPlayer=function(p) return p==0 or p==1 end,Field=function(t,k) return t[k] end,
+P={Observe=function()end,VERSION='P0-B-078.105',IsTestPlayer=function(p) return p==0 or p==1 end,Field=function(t,k) return t[k] end,
  Count=function(n) counters[n]=(counters[n] or 0)+1 end,CreateBuilding=bomb,RemoveBuilding=bomb,SetProperty=bomb}
 function P.Info(t,k) return k~=nil and GameInfo[t][k] or nil end
 local types={'CAMPUS','THEATER','INDUSTRIAL_ZONE','COMMERCIAL_HUB','HARBOR','ENCAMPMENT','HOLY_SITE','GOVERNMENT','DIPLOMATIC_QUARTER','NEIGHBORHOOD','CITY_CENTER','SEOWON','UNKNOWN'}

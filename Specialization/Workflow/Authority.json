@@ -9,9 +9,9 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0204",
-    "status": "S1263",
-    "runtime": "B590.618 / modinfo618",
+    "architecture": "A0205",
+    "status": "S1264",
+    "runtime": "B591.619 / modinfo619",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -35,8 +35,8 @@
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "bf187b471bc1935b3fc53285d87167a5a730f697",
-  "current_batch": "B590_IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "Narrow 4C complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "current_batch": "B591_IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "next_batch": "B591 follow-ups complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B580.608 / modinfo608 temporary, 318/318 MATCH at 8830778ec8cc4b31da49f1018cdcc8bce46bc26b1b676ab0c853309daa4df63b. Receipt B580.608-bf187b4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1263 D0078 A0204. B590.618 completes the approved 4C cost timing correction. Stop before 4D. See Status #network-reception-hold.",
+  "context_review_status": "S1264 D0078 A0205. B591.619 completes the four B590 review items. Stop before 4D. See Status #b591-contracts.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B590.618 / modinfo618 develop. CurrentGameplay 271/271 including NetworkResearchReceipts 30/30. Local evidence only. See Status #network-reception-hold. The live and runtime_commit fields identify B580.608.",
+  "source_status": "B591.619 / modinfo619 develop. CurrentGameplay 286/286 including NetworkResearchReceipts 35/35 and RuntimeIsolation 30/30. Local evidence only. See Status #b591-contracts. The live and runtime_commit fields identify B580.608.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

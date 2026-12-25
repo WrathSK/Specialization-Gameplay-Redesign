@@ -146,7 +146,7 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
    if not taking then mark(scope)end
    return false
   end
-  data.busy=true;pcall(P.Observe,'audit',label)
+  data.busy=true;P.Observe('audit',label)
   local ok,why=pcall(run,scope,taking);data.busy=false
   local safe,text=pcall(tostring,why)
   data.auditError=not ok and (safe and text:sub(1,180) or 'RUNTIME_AUDIT_FAILED') or nil
@@ -537,7 +537,7 @@ function SPCRuntimeWork.TargetHook(P,source,name,fn)
  local function scope(pid,cid)
   return {player=valid(pid) and pid or nil,city=valid(pid) and valid(cid) and cid or nil}
  end
- local function scoped(value)pcall(P.Observe,'dispatch',name);pcall(SPCRuntimeWork.NoteScope,P,source,value);return fn(value)end
+ local function scoped(value)P.Observe('dispatch',name);pcall(SPCRuntimeWork.NoteScope,P,source,value);return fn(value)end
  if gameplay then
   if name=='BuildingConstructed' or name=='BuildingPillageStateChanged' or name=='CityBuilt'then
    e.Add(function(pid,cid)scoped(scope(pid,cid))end)

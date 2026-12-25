@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "3705a03c28273c52c0456de2a7af2eb507889a1222f91301b3b9122b0e7db792",
+      "sha256": "8f0f8550423b45d7c702327b3264c468e4cfa76e4633bacc293ffb2ec5ec7141",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B591.619 Expose unavailable Insight history to reports and preserve the strict effect getter. S1264."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "53949c0cdadc2f3c0a68ec2784d588b247c4a631f14c9b514c95c831e7ed7da2",
+      "sha256": "bfd50e7c91759becf643f4fa887e983939393147abeb841380156d1c8de35ad4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Bind the core, selected-city readers and optional scalar observers independently. S1260."
+      "provenance": "B591.619 Distinguish native lookup failure from internal failure on manual Insight requests. S1264."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "4e932a997bf2f7777aae6b1cc6dd2f1a8d537ec5bc3ab18182036e97c68c7872",
+      "sha256": "a7acbd451a4d7d7ff1a968e5ae3e6e9084bf6328bf103cec7a3851475049544f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Expose current publication checks and the affected city token on scoped notifications. S1262."
+      "provenance": "B591.619 Separate effect coverage from transaction readiness and return explicit reception waits. S1264."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "936c5886007c3115b7d71729fd996f01517807cd7c7a01799c6b03a0a9f761d3",
@@ -762,9 +762,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "146b99c4ee982448f1127b6460390f981caa4f8583537dfea8127980b4a924e9",
+      "sha256": "441f361750bb95cd228effc4653a2a40d07815b07628eb58b90f2e170c07a90e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Capture scalar Store locators on refusal and witness requested cities in the existing traversal. S1262."
+      "provenance": "B591.619 Use the protected RuntimeCore callback for audits and targeted dispatch. S1264."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "2da51a00e9e87dc6b6e7dcdad570c317e4318f8089a5259fa368bd9173381348",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "461245158f3b1323d80adbcb78421c87917d020b2ffc5946263e45415b178cd4",
+      "sha256": "5b409faaf48cdccd1953cde0fdbdf3470aed24bb12341732a30fb30906b08015",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B590.618 4C. Package version 618. S1263."
+      "provenance": "B591.619 Package version 619. S1264."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1412,14 +1412,14 @@
       "provenance": "B589.617 4B. Keep prior held entries private and retire only matching covered tickets on accepted ordered delivery. S1262."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "cb44353c249a5c241b78b7dba7f83dcb419b7a9ebd663c0a1d0fc168a230827e",
+      "sha256": "1b24411c42489434026f3baae46bbd8c8ebf4bc5c7b165c72c3448e38598330b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Skip pure waiting for the two Research writers and account for confirmed older duties separately. S1262."
+      "provenance": "B591.619 Match earlier Research work to an available effect publication and each successful writer. S1264."
     },
     "Mod/NativeFacts.lua": {
-      "sha256": "4a0e02be72676186c3a4dfaf5473b6ad5cac8470fa0be241283796a6dcd85b12",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226.",
+      "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B591.619 Use the protected RuntimeCore callback for focus notifications. S1264.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/ReverseDependencies.lua": {
@@ -1692,9 +1692,9 @@
       "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
     },
     "Mod/NetworkReception.lua": {
-      "sha256": "3e8afb67a3ba766ea8f430ab00b5b76724a66f16c953b6ce87c5a5e544b7cbea",
+      "sha256": "2eb5a79444fd611cb7a3cb7774829957986c1c6fe24b2b8e97e3c6b41472b9d7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B590.618 4C. Hold installed costs without a usable route plan and apply the saved switch through existing proof delivery. S1263."
+      "provenance": "B591.619 Keep costs during expected waits and let internal plan failures reach city delivery. S1264."
     },
     "Mod/UI/NetworkReceptionUI.lua": {
       "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
@@ -1702,17 +1702,17 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "3539b7554410aca296e051ea046653268c20de862210bf9391c078935858aaaa",
+      "sha256": "10e51bcd46f3409e92cd1a7b0a667451322fbedebb6c1a8e0f7b9a48e3a60659",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B590.618 4C. Develop build identity. S1263."
+      "provenance": "B591.619 Runtime identity. S1264."
     },
     "Mod/SelectedCityReports.lua": {
-      "sha256": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3",
+      "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Required manual specialist and culture history readers. S1260."
+      "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1263 D0078 A0204. CurrentGameplay 271/271 including NetworkResearchReceipts 30/30. Local evidence only. See Status #network-reception-hold.",
-  "source_runtime": "B590.618 / modinfo618 develop, 320 files.",
-  "tested_source_snapshot_sha256": "96133391881c0e7b8f7e97724771431bb9ae976c5a07a92dd84ec3fe2fe2112d"
+  "source_review": "S1264 D0078 A0205. CurrentGameplay 286/286 including NetworkResearchReceipts 35/35 and RuntimeIsolation 30/30. Local evidence only. See Status #b591-contracts.",
+  "source_runtime": "B591.619 / modinfo619 develop, 320 files.",
+  "tested_source_snapshot_sha256": "86c18471d6317303dd4247626ebb48d4cb246110acde3b0cfeefe4878df2edae"
 }

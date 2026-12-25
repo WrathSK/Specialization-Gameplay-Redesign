@@ -28,16 +28,19 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  function d.IsReceptionOnly(cityID,cause)
   return cityID~=nil and (cause=='NETWORK_SWITCH' or cause=='NETWORK_CONTENT')
  end
- local function currentProof(pid)
-  local b=d.players[pid]
-  return b~=nil and b.availability=='AVAILABLE' and b.revalidation=='VERIFIED'
+ local function currentTopology(pid,b)
+  return b.revalidation=='VERIFIED'
    and b.signal==shared.RouteSignalRevision and currentGeneration(pid,b) and not b.queuedWork and not b.negativeHeld and not isolatedForProof(pid)
  end
- d.TransactionCurrent=currentProof
- -- An intervening invalidation disqualifies even a successful traversal.
- function d.CoversPublication(pid,epoch,revision)
+ function d.TransactionCurrent(pid)
   local b=d.players[pid]
-  return epoch==d.epoch and revision==d.ProofRevision(pid) and currentProof(pid)
+  return b~=nil and b.availability=='AVAILABLE' and currentTopology(pid,b)
+ end
+ -- The writer decides whether it could apply its effect. Recheck the exact
+ -- publication after its traversal, without requiring unrelated transaction facts.
+ function d.CoversEffectPublication(pid,epoch,revision)
+  local b=d.players[pid]
+  return epoch==d.epoch and revision==d.ProofRevision(pid) and b~=nil and currentTopology(pid,b)
    and b.validity=='VERIFIED' and b.effectAvailability=='AVAILABLE' and not b.continuityOnly
  end
  -- Display evidence for an already blocked investment. Reads only this player's accepted input.
@@ -805,19 +808,26 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   return publish(pid,b,input,view,not enabled,id)
  end
  -- Refresh remains the Batch A fact boundary (its scans are not cached in Batch B).
- local function currentView(pid,confirmedOnly)
+ local function lookupView(pid,confirmedOnly)
   assert(not isolated(pid),'NETWORK_EXPERIMENT_ISOLATED')
   P.Count('derive_requested')
   if not confirmedOnly then d.Refresh(pid) end
   local b=d.players[pid]
-  assert(b and b.input and b.validity=='VERIFIED' and (confirmedOnly or d.Verified(pid)),'NETWORK_REFRESH_PENDING')
-  assert(currentGeneration(pid,b),'NETWORK_FACTS_PENDING')
+  if not (b and b.input and b.validity=='VERIFIED' and (confirmedOnly or d.Verified(pid)))then
+   return nil,'NETWORK_REFRESH_PENDING'
+  end
+  if not currentGeneration(pid,b)then return nil,'NETWORK_FACTS_PENDING' end
   local v=views[pid]
   local matches=v and v.contract==1 and v.epoch==d.epoch and v.player==pid
    and v.validity=='VERIFIED' and v.inputVersion==b.inputRevision and v.derivedFor==b.inputRevision
    and b.derivedFor==b.inputRevision and v.signature==b.inputSignature
   if not matches then P.Count('derived_cache_miss');error('NETWORK_DERIVED_VIEW_UNAVAILABLE') end
   P.Count('derived_cache_hit');return v
+ end
+ local function currentView(pid,confirmedOnly)
+  local v,reason=lookupView(pid,confirmedOnly)
+  if not v then error(reason)end
+  return v
  end
  -- D1: one synchronous consumer batch, copied projection; never retain across batches.
  -- Performs the complete A/B confirmation once, not once per recipient query.
@@ -908,7 +918,9 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  end
  -- D0075 network row: this city's role in the accepted view only. No Refresh, derivation or whole-table copy.
  function d.ReceptionPlan(pid,selected)
-  local v=currentView(pid,true);local b=d.players[pid];local id=selected:GetID()
+  local v,reason=lookupView(pid,true)
+  if not v then return {available=false,reason=reason} end
+  local b=d.players[pid];local id=selected:GetID()
   assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(selected),'NETWORK_SELECTED_REFERENCE_CHANGED')
   local out=copy(v.plans[id]);out.token=b.input.cities[id].token
   out.negativeOnly=b.continuityOnly and b.effectAvailability=='RETAINED_NEGATIVE' and not b.queuedWork and not b.negativeHeld

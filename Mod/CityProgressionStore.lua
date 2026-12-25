@@ -630,7 +630,8 @@ local function CreateProgressionRecord(P,shared,storage)
  end
  -- B212: Expedition Insight history shares the record's commit/readback boundary.
  function d.ExpeditionInsights(pid,c)
-  local r=active(pid,c);assert(not isolated.expeditionInsights,'EXPEDITION_INSIGHTS_ISOLATED')
+  local r=active(pid,c)
+  if isolated.expeditionInsights then return nil,'EXPEDITION_INSIGHTS_ISOLATED' end
   local e=r.expeditionInsights;return cp(e and e.records or {})
  end
  function d.AddExpeditionInsight(pid,c,civ,category,turn)
@@ -1869,7 +1870,18 @@ function SPCCityProgressionStore.Start(P,shared)
  function store.Base(pid,c)return requireCity(c).Base(pid,c)end
  function store.Investment(pid,c)return requireCity(c).Investment(pid,c)end
  function store.WriteInvestment(pid,c,old,value)return requireCity(c).WriteInvestment(pid,c,old,value)end
- function store.ExpeditionInsights(pid,c)return requireCity(c).ExpeditionInsights(pid,c)end
+ -- A report can show unavailable history. The effect and expedition callers
+ -- still require a successful read, including for an authoritative empty set.
+ function store.ReadExpeditionInsights(pid,c)
+  local w=find(c)
+  if not w then return nil,'CITY_NOT_REGISTERED' end
+  return w.ExpeditionInsights(pid,c)
+ end
+ function store.ExpeditionInsights(pid,c)
+  local records,reason=store.ReadExpeditionInsights(pid,c)
+  if reason then error(reason)end
+  return records
+ end
  function store.AddExpeditionInsight(pid,c,civ,category,turn)return requireCity(c).AddExpeditionInsight(pid,c,civ,category,turn)end
  function store.CommerceState(pid,c)return requireCity(c).CommerceState(pid,c)end
  function store.WriteCommerce(pid,c,old,value)return requireCity(c).WriteCommerce(pid,c,old,value)end

@@ -49,21 +49,21 @@ end
 
 -- B213: explicit selected-city report only. No team, effect writer or event scan.
 function M.CultureInsights(pid,city,store,onHistory)
- local ok,report,ownCiv,effectiveCount,detail=pcall(function()
-  assert(city and city:GetOwner()==pid,'INSIGHT_CITY_UNAVAILABLE')
-  assert(store and type(store.ExpeditionInsights)=='function','INSIGHT_STORE_UNAVAILABLE')
+  local function unavailable(reason)
+   if onHistory then pcall(onHistory) end
+   return '文化见闻暂不可读（UNKNOWN）；未将未知历史显示为0。请选中己方城市后再读取。',reason
+  end
+  if not city or city:GetOwner()~=pid then return unavailable('INSIGHT_CITY_UNAVAILABLE') end
   local cfg=PlayerConfigurations and PlayerConfigurations[pid]
   local own=cfg and cfg:GetCivilizationTypeName()
-  assert(type(own)=='string' and own:match('^CIVILIZATION_[A-Z0-9_]+$'),'INSIGHT_OWNER_UNKNOWN')
-  local records=store.ExpeditionInsights(pid,city)
-  assert(type(records)=='table','INSIGHT_HISTORY_UNKNOWN')
+  if type(own)~='string' or not own:match('^CIVILIZATION_[A-Z0-9_]+$')then return unavailable('INSIGHT_OWNER_UNKNOWN') end
+  local records,reason=store.ReadExpeditionInsights(pid,city)
+  if reason then return unavailable(reason) end
   local total,groups,keys=0,{},onHistory and {}
   local labels={PEOPLE='风土考察',WORKS='艺文采撷',PLACES='奇观巡礼'}
   local effective=0
   for key,v in pairs(records)do
-   assert(type(v)=='table' and type(v.civ)=='string' and v.civ:match('^CIVILIZATION_[A-Z0-9_]+$')
-    and labels[v.category] and key==v.civ..':'..v.category,'INSIGHT_HISTORY_INVALID')
-   total=total+1;assert(total<=192,'INSIGHT_HISTORY_LIMIT')
+   total=total+1
    if keys then keys[total]=key end
    groups[v.civ]=groups[v.civ] or {};groups[v.civ][v.category]=true
    if v.civ~=own then effective=effective+1 end
@@ -86,12 +86,6 @@ function M.CultureInsights(pid,city,store,onHistory)
    lines[#lines+1]=label(row and row.Name or civ)..(civ==own and '（自身文明，暂不计入）' or '')
    lines[#lines+1]=table.concat(names,'　')
   end
-  return table.concat(lines,'\n'),own,effective,keys
- end)
- if not ok then
-  if onHistory then pcall(onHistory) end
-  return '文化见闻暂不可读（UNKNOWN）；未将未知历史显示为0。请选中己方城市后再读取。'
- end
- if onHistory then pcall(function()onHistory(pid,city:GetID(),ownCiv,effectiveCount,detail)end)end
- return report
+  if onHistory then pcall(function()onHistory(pid,city:GetID(),own,effective,keys)end)end
+  return table.concat(lines,'\n')
 end

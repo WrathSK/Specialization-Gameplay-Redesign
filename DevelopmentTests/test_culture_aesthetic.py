@@ -92,7 +92,7 @@ end
 function building(c,kind,d,yes)
  local id=GameInfo.Buildings[kind].Index;c.present[id]=yes~=false;c.locations[id]=d.x;c.pillaged[id]=false
 end
-P={VERSION='P0-B-149.176',IsTestPlayer=function(pid)return pid==0,nil,pid==0 and 'ELIGIBLE' or 'INELIGIBLE' end,Field=function(t,k)return t and t[k]end,
+P={Observe=function()end,VERSION='P0-B-149.176',IsTestPlayer=function(pid)return pid==0,nil,pid==0 and 'ELIGIBLE' or 'INELIGIBLE' end,Field=function(t,k)return t and t[k]end,
  Count=function(k)counts[k]=(counts[k] or 0)+1 end}
 function P.Info(name,k)return GameInfo[name] and GameInfo[name][k]end
 function P.Rows(name)local out={};for row in GameInfo[name]()do out[#out+1]=row end;return out end

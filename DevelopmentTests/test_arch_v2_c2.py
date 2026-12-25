@@ -7,7 +7,7 @@ FIX=r"""
 turn=1;ExposedMembers={};hooks={};Game={GetCurrentGameTurn=function() return turn end,GetLocalPlayer=function() return 0 end}
 Events=setmetatable({},{__index=function(t,k) local e={Add=function(f) hooks[k]=hooks[k] or {};table.insert(hooks[k],f) end,Remove=function() end};rawset(t,k,e);return e end});GameEvents=Events
 function fire(n) for _,f in ipairs(hooks[n] or {}) do f(0) end end
-P={VERSION='C2',IsTestPlayer=function(pid) return pid==0 end,Field=function(t,k) return t[k] end};SPCP0=P
+P={Observe=function()end,VERSION='C2',IsTestPlayer=function(pid) return pid==0 end,Field=function(t,k) return t[k] end};SPCP0=P
 P.Info=function(t,k) if t=='Buildings' then return {Index=k} elseif t=='Yields' then return {Index=k:gsub('YIELD_','')} else return {DistrictType=k} end end
 writes=0;P.HasBuilding=function(b,i) return b[i]==true end
 P.CreateBuilding=function(b,i) assert(not b[i]);b[i]=true;writes=writes+1 end

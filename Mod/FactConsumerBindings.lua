@@ -81,7 +81,7 @@ function SPCFactConsumerBindings.New(shared)
   local key=tostring(e.player);local q=owners[key]
   if not q then q={player=e.player,cities={},order={},proofs={},references={},topics={},causes={}};owners[key]=q end
   if signal then q[signal]=true;return end
-  if held and e.evidence and e.evidence.availability=='AVAILABLE' and e.evidence.effectAvailability=='AVAILABLE'then
+  if held and e.evidence and e.evidence.effectAvailability=='AVAILABLE'then
    q.recovery={cities=held,epoch=e.evidence.epoch,revision=e.revisions.NETWORK}
   end
   if e.city==nil then q.all=true;q.proofs={}
@@ -178,7 +178,7 @@ function SPCFactConsumerBindings.New(shared)
  -- changed incarnation or old reference leaves the earlier duty intact.
  local function confirmCoverage(q)
   local recovery=q.recovery
-  if not shared.NetworkBridge.CoversPublication(q.player,recovery.epoch,recovery.revision)then return end
+  if not shared.NetworkBridge.CoversEffectPublication(q.player,recovery.epoch,recovery.revision)then return end
   for _,group in pairs(recovery.cities)do
    if group.token then
     for _,claim in ipairs(group)do
