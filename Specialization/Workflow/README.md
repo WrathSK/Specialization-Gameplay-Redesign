@@ -209,6 +209,27 @@ Choose L1/L2/L3 from the actual changed path and failure cost before implementat
 
 `GAME_TEST_LOCAL` = static/mock, never engine PASS. `GAME_TEST_COMPUTER_USE` = UNRESOLVED / DEFERRED; requires reliable capability and explicit game/test authorization, does not override prohibition. `GAME_TEST_USER` covers remaining native behavior only; compress assertions into one minimal test after local verification. No game test for W0001.
 
+### Audit findings and trigger evidence
+
+Use the existing evidence labels. `STATIC_CONFIRMED` covers the inspected source or data. `LOCAL_SIMULATION_PASS` covers the executed local assertions and fixtures. `USER_GAME_TEST_PASS` and `USER_GAME_TEST_FAIL` cover only the Owner's tested scenario. `USER_GAME_TEST_REQUIRED` marks a remaining native question that actually needs a test. `BLOCKED` identifies the specific dependency, technical limit or decision. A passing test of a failure path may establish a guard's behavior without showing that the game ever triggers it.
+
+For a material finding, separate **what the code does**, **whether the triggering inputs or order can occur** and **what the player experienced**. Use plain language alongside the existing labels in the report or conversation. No additional score, registry or form is required.
+
+| Basis for the trigger | Supported conclusion and next action |
+|---|---|
+| Owner observed the failure in a game | Identify the build, action, evidence, actual consequence and limits. Keep an unproved cause open. |
+| Native trace shows the prerequisites and the source implies a failure | Trace the complete path, including intervening invalidation and exits. Distinguish the predicted consequence from the observed prerequisites. |
+| Ordinary legal inputs deterministically violate the contract | Show the reachable input and code path. A targeted local counterexample can justify correcting that logic within authorization. Preserve unrelated native uncertainties. |
+| A particular native callback order, omission or API result is unverified | State exactly what is unknown. Consult existing evidence and counterexamples first. Ask for a minimal distinguishing observation only if it would change a decision. |
+| Test double, invented ordering or injected failure | State what the test forces and what it proves. Use it to check no replay, preservation, isolation, failure context and release of resources. Do not infer native frequency or add recovery solely from that scenario. |
+| Independent engineering violation | Demonstrate the dependency or invariant directly. An internal contract violation can warrant correction without evidence of player harm. |
+
+Before assigning high urgency, name the violated contract, the necessary conditions, which were observed or forced, contrary evidence, and the demonstrated or conditional impact. Explain whether correcting the ordinary path suffices. Money or permanent history raises the cost of failure and can justify deeper testing. Severity still needs a credible path or an independently established safety violation. Keep receipt and no-replay requirements even when incidence is unknown.
+
+**Example.** A simulation that forces three failed UI route reads tests [the retry boundary](../../Mod/UI/BackgroundRoutes.lua). A Gameplay city-fact read failure, an ordinary turn transition or a stale city panel cannot establish those three UI failures. To claim that specific sequence, identify the same UI context, signal, attempts and result. A proven stale-publication error can be addressed on its own invariant.
+
+**Before inferring absence from logs**, verify that the build includes the emitter, it is enabled and registered, and the right context and interval were captured. Check dropped samples, deduplication, caps, disconnections and remaining visibility gaps. Match [probe capabilities](../../tools/README.md#fixed-expedition-diagnostic-read-b205) and [native observations](../Reports/Technical/Native_Engine_Observations.md) to the claim. Distinguish UI refresh, Gameplay readback, installed effect and actual settlement. An observation of one does not establish the others.
+
 ### Runtime Impact Contract and targeted gates
 
 This is Primary’s internal engineering responsibility, not an additional routine user-approval step. New Design, major shared-contract tradeoffs or scope expansion still need user decision. For a new or widened automatic runtime dependency, add this compact statement to the existing batch plan/result; reference unchanged accepted contracts instead of creating a parallel per-module manifest. Select L1/L2/L3 above and the relevant gates below before implementation. Changed usage assumptions require review even when a shared file's hash is unchanged.
@@ -235,9 +256,22 @@ This is Primary’s internal engineering responsibility, not an additional routi
 
 Use a faithful Lua 5.1 profile, ordered multi-listener events, hidden contexts without frames by default and explicit cold-load behavior where relevant. Each real defect needs a baseline counterexample that fails before and passes after; gates already satisfied at baseline are retained positive evidence, not forced failures. Frozen assertions are not weakened to accommodate a refactor. Record actual executed closure, not merely every imported filename. Risk-matched regression follows W0004; these gates are not a mandatory all-history suite for every edit.
 
+For a diagnostic dependency change, retirement or release candidate, apply the [diagnostic isolation check](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation). Select the affected T gates and record the observed difference with optional modules absent. This adds no blanket full-suite requirement.
+
 **Static alarms, reviewed with the actual caller:** unavailable native event names in the measured build/context; scope accepted then discarded by a player scan; business calls through aliases into detailed/diagnostic readers; publish/frame retries without a progress budget; producer writes missing declared invalidation/exit ownership; uncounted observer reads/new labels. Mechanically provable violations can fail a check; ambiguous patterns require human review and scoped exceptions. Do not ban every city enumeration or silently rewrite an unverified native signature. Missing-event fallbacks need live-trigger coverage tests.
 
 **Dependency-triggered re-review:** new consumer; manual-to-automatic transition; enlarged working set or frequency; new recovery path; longer retained-reference lifetime; changed native availability/lifecycle; observed regression. "Before the next profession" is only one possible trigger, not a grace period for widening current four-profession usage. Use the existing scheduling record for disposition; Report B's P1 means before the next dependent use, not automatically before every feature or completion of the whole backlog.
+
+### Build and acceptance scope
+
+| Stage | Evidence and boundary |
+|---|---|
+| Development | Match checks to the affected contract. Keep [current regression and historical comparisons](../../DevelopmentTests/README.md#select-tests-by-task) separate. Identify any enabled diagnostic or experiment that affects interpretation. |
+| Owner playtest | Identify the installed package from the transaction evidence, actual save origin and relevant probes. Follow the [save scope](../Architecture/Playtest_Workflow.md#saves-and-native-evidence) and the native delta below. |
+| Release candidate | Test the exact candidate in its intended configuration. Review optional diagnostics and experiment removal, logging, player-visible names and text, supported players, environments and same-build saves. Use the approved release plan for regression, cold-load and gameplay gates. Distinguish an open proposal from a required check. |
+| Public release | Owner acceptance of a test, authorization to promote to main, deployment and publication are separate decisions. The Owner controls platform publication. |
+
+The [v0.1 checklist](../Status/Playtest_Backlog.md#v01-public-release-checklist) owns the release scope and open choices. Follow the Owner's decisions before scheduling work or choosing gameplay, presentation or logging policy.
 
 ### Verification evidence storage — accepted 2026-10-24
 

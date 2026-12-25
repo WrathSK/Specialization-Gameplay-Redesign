@@ -21,7 +21,7 @@ Follow [root guidance](../AGENTS.md). The user is the final semantic authority; 
 
 - Follow the [engineering principles](Architecture/Specialization_v0.1_Architecture.md#engineering-principles). Trace a change from invalidation through the notification and authoritative read to the owning writer, including confirmed exits. Check independent consumer failures and the next change in the same turn.
 - Identify the cause for each synchronization. Keep documented native uncertainty, confirmed loss and internal failure distinct. Review the [network hold contract](Architecture/Specialization_v0.1_Architecture.md#network-pending-hold-and-confirmation-recovery) before changing a passive benefit or cost. A held effect cannot approve a new transaction.
-- For audits, use the [Workflow evidence policy](Workflow/README.md#w0004-v1--quota-efficient-validation-policy). Explain the real trigger and the test assumptions before assigning urgency. Follow an explicit read-only instruction even when a repair seems obvious.
+- For audits, use the [audit evidence policy](Workflow/README.md#audit-findings-and-trigger-evidence). Explain the real trigger and the test assumptions before assigning urgency. Follow an explicit read-only instruction even when a repair seems obvious.
 
 ## 用户交付与诊断
 

@@ -18,7 +18,9 @@ Cite repository-relative files with symbols/line references and the inspected co
 
 Reuse STATIC_CONFIRMED, LOCAL_SIMULATION_PASS and USER_GAME_TEST_PASS/FAIL/REQUIRED with their original scopes. Static API/DB presence is not native behavior or AI consumption; “not found” is not “unsupported.” A report may cite existing local/native results without claiming a rerun. Unknown interfaces, inference confidence and alternative explanations remain explicit. Native checks are suggestions for user/Primary review, not automatically scheduled tests.
 
-Adapt this template to the question; no additional template file or mandatory audit system is required:
+Apply [W0004 trigger evidence](../../Workflow/README.md#audit-findings-and-trigger-evidence) before assigning urgency. Separate native observations from simulated conditions and source-level consequences. A directly proved engineering violation can stand on its own. Cite existing runs within scope. This guidance grants no test execution permission.
+
+Adapt the following template to the question.
 
 ```markdown
 # <Review question>
@@ -30,7 +32,7 @@ Scope: <authorized question and exclusions>
 Basis: <repository commit, relevant dirty inputs, external source/version/context>
 
 ## Findings and evidence
-<Facts, exact citations, evidence scope and impact; no unsupported PASS>
+<Violated contract, required conditions, evidence for each, exact citations, observed or conditional impact>
 
 ## Inferences and unresolved boundaries
 <Confidence, counterevidence, alternative explanations, missing evidence>

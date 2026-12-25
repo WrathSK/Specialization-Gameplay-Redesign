@@ -52,7 +52,7 @@ Root AGENTS/README remain tracked; new topic Markdown is ignored by default. Inv
 
 ## 报告模板
 
-按实际问题删去不适用小节；不强制每主题相同文件数量，不另建模板文件。
+按实际问题删去不适用小节。涉及潜在故障时，遵循[触发条件与证据要求](../../../Workflow/README.md#audit-findings-and-trigger-evidence)，分别说明已经观察到的条件、测试预设、源码推论和仍缺的证据。调查范围与实验权限保持不变。
 
 ```markdown
 # <主题 / 问题>

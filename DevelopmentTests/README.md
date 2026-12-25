@@ -9,6 +9,20 @@ Document Owner: Codex
 3. Run targeted tests and relevant subsystem regressions at [W0004 risk depth](../Specialization/Workflow/README.md#w0004-v1--quota-efficient-validation-policy). Old broad wrappers are optional scoped regression, not the default suite.
 4. [Test_Catalog.json](Test_Catalog.json) classifies retained legacy entry/support roles; it is not an exhaustive dynamic inventory. Current task manifests remain the test selection authority.
 
+| Purpose | Selection and result |
+|---|---|
+| Current contract | Run the affected real modules and relevant tests. Use [CurrentGameplay](#current-gameplay-regression) for its named coverage. Report skips, failures and incomplete prerequisites explicitly. |
+| Historical regression or counterexample | Keep the original assertions and identify the old contract, exact revision and fixture. Explain supersession and compare against the matching baseline before attributing a regression. Report historical non-passes separately. An unexplained new failure stays open. |
+| Release acceptance | Verify the candidate package and approved profiles, player actions and saves under the [release scope](../Specialization/Workflow/README.md#build-and-acceptance-scope). A development run cannot certify a different package or a native outcome. |
+
+Use [trigger evidence](../Specialization/Workflow/README.md#audit-findings-and-trigger-evidence) to record which modules ran, which native responses or orders were injected, and what was actually observed. Report each set of results separately and avoid adding overlapping checks. For example, [B580 at S1244](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#b580-plan) records overlapping current and targeted checks, a separate historical comparison and pending native verification.
+
+### Testing optional diagnostics
+
+For a change to an observer dependency or removal, run the [isolation check](../Specialization/Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation) with the actual affected entry points. Omit the optional files and dedicated registrations in a disposable fixture. Do not edit production modules, the external installation or frozen inputs to make the comparison work. If a test loader models missing imports by raising or returning no module, identify which behaviors ran. Never count optional-off alone as removal. A mixed module with startup, reference, error or cleanup duties needs a responsibility review before removal.
+
+### Tool checks
+
 For context-helper maintenance: `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/test_context_helper.py`, then `context.py check/self-test <active batch>` as relevant. These checks do not run gameplay tests.
 
 For deployment-tool changes only, `test_deployment.py` exercises temporary directories, never live runtime. Deployment itself follows the separate authorized workflow.

@@ -32,10 +32,10 @@ On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. 
    - Hide or remove the 专业化诊断 panel and the Expedition test window behind it; decide what happens to development logging.
    - Give every reachable text real English: 73 `en_US` rows contain Chinese (69 in `Text/ExpeditionGate.sql`, some only for the test window). Official English names for 科研指导 and 学术协作 are open.
    - Replace the test title “City Specialization (Bull Moose Test)” and the author “Local development”.
-   - Remove unused experiment files, checking each one; some files named Probe supply current effects.
+   - Review each experiment and its actual production duties. Before release, apply the [diagnostic isolation check](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation) with optional modules and dedicated registrations removed. Keep required gameplay services and error information. The B580 capital error formatter dependency remains open.
    - Finish the [polish items](#pre-release-polish) below.
 4. **Release documents.** Player guide with supported scope (Gathering Storm, single player, dedicated civilization, Commerce investments at Standard speed only, new game per version), known limits, a refreshed README roadmap, and a license choice (the repository has none).
-5. **Release candidate.** Full regression with the known unstable `test_b244_capital_storage` case explained, a cold start in the official environment and in HD, one complete Owner game, then promotion to `main`. Publishing to a public platform is the Owner's own step.
+5. **Release candidate.** Follow the [build and acceptance boundaries](../Workflow/README.md#build-and-acceptance-scope). Full regression with the known unstable `test_b244_capital_storage` case explained, a cold start in the official environment and in HD, one complete Owner game, then promotion to `main`. Publishing to a public platform is the Owner's own step.
 
 Checks to make during ordinary play: network section rows; capacity HUD after losing a city; no network hold alert in normal play; the counter on stacked 洞见突破 notifications; Expedition training in a returned Culture city; Claim after peaceful acquisition or Free City conquest; the exact HD Engineering Study uplift; reload after positive Culture Network benefit.
 

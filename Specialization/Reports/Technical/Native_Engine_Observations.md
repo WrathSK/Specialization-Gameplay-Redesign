@@ -8,6 +8,8 @@ This file collects Civilization VI engine behaviour that this project has seen i
 
 **Evidence labels.** `UGTP`/`UGTF` = USER_GAME_TEST_PASS/FAIL. `NATIVE-LOG` = records from the Owner-run collector. `USER-REPORTED` = the Owner's statement during a native run. Static or community-only claims are not listed here.
 
+**Interpreting a trace.** Match the build, observer, context and sampling window to the claim. Verify registration, limits and gaps before using a missing row as evidence. Keep UI observations, Gameplay reads and settlement distinct. A simulated sequence belongs in its local result. See [W0004 trigger evidence](../../Workflow/README.md#audit-findings-and-trigger-evidence).
+
 **Adding entries.** When a native run shows a new engine behaviour, add one row to the matching section in the same batch that records the result in Status. Cite the result file, the Status permalink or the collector session (`local/diagnostics/B205/<session>`, local only). Keep "cause unknown" and single-sample limits visible. When later evidence contradicts a row, keep the row and add the contradiction to it.
 
 Paths: `R/` = [`Status/Validation/Results/`](../../Status/Validation/Results/), `T/` = this folder.
