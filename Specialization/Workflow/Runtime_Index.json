@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "c7f3d3736f5b1197332166a11f0af1a0846af57b1d69c86916d76010be280c68",
+      "sha256": "4e932a997bf2f7777aae6b1cc6dd2f1a8d537ec5bc3ab18182036e97c68c7872",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B586.614 D3.1. Isolate scalar observations from production delivery, network metrics and native writes. S1258."
+      "provenance": "B589.617 4B. Expose current publication checks and the affected city token on scoped notifications. S1262."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "936c5886007c3115b7d71729fd996f01517807cd7c7a01799c6b03a0a9f761d3",
@@ -762,9 +762,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "a0de41d1e1c55a96ca16f59da53be21a57cf1e7f566955fd02c14b9869c13235",
+      "sha256": "146b99c4ee982448f1127b6460390f981caa4f8583537dfea8127980b4a924e9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
+      "provenance": "B589.617 4B. Capture scalar Store locators on refusal and witness requested cities in the existing traversal. S1262."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "2da51a00e9e87dc6b6e7dcdad570c317e4318f8089a5259fa368bd9173381348",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "42ac3ce5cc5af348da7af8a9484ea0c1eb644d67a42bd7dd1fedf307f10a5bb6",
+      "sha256": "e87a11e5b118b766fd1769bd0f3f61500e629f4769027f96352df082f65b5eb8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Build identity and both production imports. S1260."
+      "provenance": "B589.617 4B. Package version 617. S1262."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1407,14 +1407,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "79e0d71a7d1804ee13d27301d7c44722c1e6a233f57fbf500869c2f9e8111931",
+      "sha256": "1091019c643a8ffad0f982fe7cac0ac884dc690a0a3219c3a2bf90bb1df71636",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
+      "provenance": "B589.617 4B. Keep prior held entries private and retire only matching covered tickets on accepted ordered delivery. S1262."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "bf2bdd8e3e2e5f7afcc4feacca9da1010bee30d382de2741f6446ece8839ce6b",
+      "sha256": "cb44353c249a5c241b78b7dba7f83dcb419b7a9ebd663c0a1d0fc168a230827e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B581.609 C2. Apply the NetworkBridge classification only to a single reception cause. Preserve mixed changes. S1250."
+      "provenance": "B589.617 4B. Skip pure waiting for the two Research writers and account for confirmed older duties separately. S1262."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "4a0e02be72676186c3a4dfaf5473b6ad5cac8470fa0be241283796a6dcd85b12",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "08397ca65a6da81bf3dc27e829051713598fa1ffa2d9f58fd900da5205c88680",
+      "sha256": "102362be5593e4391832492174fb5c3d858b2e89655a1059f574cc40f77ab679",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Per-context SPCP0, eligibility, read APIs, Crew values, route relevance and original write fences. S1260."
+      "provenance": "B589.617 4B. Develop build identity. S1262."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3",
@@ -1712,7 +1712,7 @@
       "provenance": "B588.616 D3.3. Required manual specialist and culture history readers. S1260."
     }
   },
-  "source_review": "S1260 D0078 A0203. CurrentGameplay 241/241 including RuntimeIsolation 20/20. Local evidence only. See Status #d3-isolation.",
-  "source_runtime": "B588.616 / modinfo616 develop, 320 files.",
-  "tested_source_snapshot_sha256": "564b699e2f8e709d5bff4c781f4efc2b233494496066115e5259063ab989ada1"
+  "source_review": "S1262 D0078 A0204. CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Local evidence only. See Status #network-research-receipts.",
+  "source_runtime": "B589.617 / modinfo617 develop, 320 files.",
+  "tested_source_snapshot_sha256": "53d74501139ddbc00fb0461df6eb55716702b5fb775d0693a6995d3a01ae1d0e"
 }

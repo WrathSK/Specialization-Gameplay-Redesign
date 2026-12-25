@@ -28,10 +28,17 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  function d.IsReceptionOnly(cityID,cause)
   return cityID~=nil and (cause=='NETWORK_SWITCH' or cause=='NETWORK_CONTENT')
  end
- function d.TransactionCurrent(pid)
+ local function currentProof(pid)
   local b=d.players[pid]
   return b~=nil and b.availability=='AVAILABLE' and b.revalidation=='VERIFIED'
    and b.signal==shared.RouteSignalRevision and currentGeneration(pid,b) and not b.queuedWork and not b.negativeHeld and not isolatedForProof(pid)
+ end
+ d.TransactionCurrent=currentProof
+ -- An intervening invalidation disqualifies even a successful traversal.
+ function d.CoversPublication(pid,epoch,revision)
+  local b=d.players[pid]
+  return epoch==d.epoch and revision==d.ProofRevision(pid) and currentProof(pid)
+   and b.validity=='VERIFIED' and b.effectAvailability=='AVAILABLE' and not b.continuityOnly
  end
  -- Display evidence for an already blocked investment. Reads only this player's accepted input.
  function d.InvestmentNotice(pid)
@@ -317,6 +324,7 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
    end
    intent={signature=signature,event={owner=pid,cityID=changedCity,kinds={'NETWORK'},cause=cause or 'NETWORK_PROOF_PUBLISHED',revision=d.proofRevisions[pid],
     evidence={epoch=d.epoch,inputVersion=b.inputRevision,proofRevision=d.proofRevisions[pid],validity=b.validity,
+     cityToken=changedCity and b.input.cities[changedCity].token,
      availability=(b.queuedWork or b.negativeHeld) and 'NEEDS_REVALIDATION' or b.availability,effectAvailability=(b.queuedWork or b.negativeHeld) and 'PENDING' or b.effectAvailability,revalidation=b.revalidation,continuityOnly=b.continuityOnly==true}}}
    b.notificationIntent=intent -- one scalar latest-proof intent per existing owner bucket
   end

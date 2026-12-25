@@ -2,7 +2,7 @@
 -- The native accessors and write fences share this table with EffectiveFacts.
 SPCP0 = {}
 local P = SPCP0
-P.VERSION = "P0-B-588.616"
+P.VERSION = "P0-B-589.617"
 P.Families = {DISTRICT_CAMPUS="RESEARCH", DISTRICT_THEATER="CULTURE",
   DISTRICT_INDUSTRIAL_ZONE="INDUSTRY", DISTRICT_COMMERCIAL_HUB="COMMERCE"}
 P.Specs = {{id=250,cost=390,charge=260},{cost=630,charge=420},{cost=1125,charge=750},

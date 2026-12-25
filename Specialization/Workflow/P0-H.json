@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "AUTHORIZED",
+  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
     "design": "D0078",
     "research": "D0078",
@@ -10,16 +10,16 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0203",
-    "status": "S1261",
-    "runtime": "B588.616 / modinfo616",
+    "architecture": "A0204",
+    "status": "S1262",
+    "runtime": "B589.617 / modinfo617",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "4A baseline recorded. Implement the approved 4B research delivery repair, verify and publish on develop, then stop before 4C. No deployment, game launch or main action.",
-  "implementation_authorized": true,
+  "goal": "4A and 4B complete on develop. Stop before 4C. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -113,7 +113,7 @@
     }
   ],
   "dependencies": [
-    "NetworkBridge publishes pending and renewed proof through FactChanges. FactConsumerBindings orders the two Research writers. Preserve independently owned delivery, same-turn changes, exit scope and failure evidence.",
+    "NetworkBridge owns proof identity and freshness. Only ResearchChair and ResearchExchange opt into matching older held city receipts through the existing FactChanges, FactConsumerBindings and RuntimeWork traversal. Preserve independent causes, other consumers, earlier holders, newer tickets and failure evidence.",
     "RuntimeCore provides production services at 19 context entries. Gameplay uses SelectedCityReports for specialist and insight requests. Probe, PerformanceCounters and DiagnosticLog are optional. Preserve route confirmation, GC scheduling, native error and dirty delivery contracts.",
     "Gameplay and UI contexts own attachment of optional observers. IndustryHistory owns Wonder history. Store, effect owners, project owners and Expedition keep their existing writes, cleanup and error duties.",
     "CapitalInvestment owns transactions and failure information. CityProgressionStore owns saved receipts. CapitalInvestmentPanel consumes the paused phase. Keep detailed observations outside all three.",
@@ -138,7 +138,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
-    "NetworkResearchReceipts 4A on B588.616 has 8 passing controls and 7 open counterexamples. Require all 15 and the existing 241 CurrentGameplay cases after 4B. See Status #network-research-receipts.",
+    "B589.617 local CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Seven 4A counterexamples closed. Historical comparison unchanged. See Status #network-research-receipts for bounds and limits. Stop before 4C.",
     "B588.616 local CurrentGameplay 241/241 including RuntimeIsolation 20/20. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
     "B585.613 local CurrentGameplay 221/221, SharedDiagnostics 32/32, D1 20/20, C2 15/15. See Status #d2-isolation for source, controls and limits. No new native PASS.",
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
@@ -201,9 +201,9 @@
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
-      "status": "BASELINE_RECORDED_WITH_OPEN_GATES",
+      "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B588 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B589 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

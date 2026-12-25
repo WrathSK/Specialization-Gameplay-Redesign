@@ -36,8 +36,8 @@ function SPCFactConsumerBindings.New(shared)
   {target='ResearchInfrastructure',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS'}},
   {target='ResearchCross',method='Audit',ordered='AcceptFact',sample=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='ResearchApply',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS'}},
-  {target='ResearchChair',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
-  {target='ResearchExchange',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
+  {target='ResearchChair',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverCities=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
+  {target='ResearchExchange',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverCities=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
   {target='CultureAesthetic',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='CultureMeaning',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='CultureInspiration',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
@@ -66,7 +66,7 @@ function SPCFactConsumerBindings.New(shared)
   return e.city==nil and next(e.kinds)=='NETWORK' and not next(e.kinds,'NETWORK')
    and next(e.causes)=='NETWORK_PROOF_PENDING' and not next(e.causes,'NETWORK_PROOF_PENDING')
  end
- local function collect(row,e,resolve,signal)
+ local function collect(row,e,resolve,signal,held)
   if resolve and row.skipPendingProof and proofStatusOnly(e)then
    return registry.Receipt(e,'IRRELEVANT','PROOF_STATUS_ONLY')
   end
@@ -81,6 +81,9 @@ function SPCFactConsumerBindings.New(shared)
   local key=tostring(e.player);local q=owners[key]
   if not q then q={player=e.player,cities={},order={},proofs={},references={},topics={},causes={}};owners[key]=q end
   if signal then q[signal]=true;return end
+  if held and e.evidence and e.evidence.availability=='AVAILABLE' and e.evidence.effectAvailability=='AVAILABLE'then
+   q.recovery={cities=held,epoch=e.evidence.epoch,revision=e.revisions.NETWORK}
+  end
   if e.city==nil then q.all=true;q.proofs={}
   elseif not q.cities[e.city]then
    assert(#q.order<2048,'FACT_BINDING_SCOPE_LIMIT');q.cities[e.city]=true;q.order[#q.order+1]=e.city;q.references[e.city]=e.reference
@@ -92,7 +95,14 @@ function SPCFactConsumerBindings.New(shared)
    local receipt=registry.Receipt(e,'REGISTERED')
    local key=e.city or false;q.receipts=q.receipts or {}
    local group=q.receipts[key] or {};q.receipts[key]=group
-   group[#group+1]=function(accepted)resolve(accepted and receipt or nil)end
+   local unbound=row.coverCities and key and not e.reference
+   if unbound then
+    q.holders=q.holders or {}
+    q.holders[key]=e.evidence and e.evidence.cityToken or false
+   end
+   group[#group+1]=function(accepted)
+    resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key])
+   end
    receiptCounts[row.target]=(receiptCounts[row.target] or 0)+1
    return true
   end
@@ -136,9 +146,10 @@ function SPCFactConsumerBindings.New(shared)
    deliveryNames[row.target]=registry.RegisterConsumer('Binding_'..row.target,
     function(e)return takeover(row,e)end,{kinds=row.kinds,topics=row.topics,delivery='RESPONSIBILITY'})
   elseif row.ordered then
-   deliveryNames[row.target]=registry.RegisterConsumer('Binding_'..row.target,function(e,resolve)
-    return collect(row,e,resolve)
-   end,{kinds=row.kinds,topics=row.topics,delivery='RESPONSIBILITY',ordered=true})
+   deliveryNames[row.target]=registry.RegisterConsumer('Binding_'..row.target,function(e,resolve,held)
+    return collect(row,e,resolve,nil,held)
+   end,{kinds=row.kinds,topics=row.topics,delivery='RESPONSIBILITY',ordered=true,
+    coverOn=row.coverCities and 'NETWORK_PROOF_PUBLISHED'})
    -- Keep the existing sampler dirty signal tied to new producer causes.
    -- A held effect audit waking on availability must not ask UI to resample.
    if row.sample then subscribeLegacy(row,function(e)collect(row,e,nil,'sample')end,'_Source')end
@@ -160,6 +171,19 @@ function SPCFactConsumerBindings.New(shared)
    elseif receipts then
     for _,group in pairs(receipts)do for _,resolve in ipairs(group)do resolve(accepted)end end
     q.receipts=nil
+   end
+  end
+ end
+ -- The full audit and its publication must both succeed. A missing city,
+ -- changed incarnation or old reference leaves the earlier duty intact.
+ local function confirmCoverage(q)
+  local recovery=q.recovery
+  if not shared.NetworkBridge.CoversPublication(q.player,recovery.epoch,recovery.revision)then return end
+  for _,group in pairs(recovery.cities)do
+   if group.token then
+    for _,claim in ipairs(group)do
+     claim.covered=claim.reference==group.reference or not claim.reference and claim.token==group.token
+    end
    end
   end
  end
@@ -188,7 +212,8 @@ function SPCFactConsumerBindings.New(shared)
    if registry.closed or shared.FactChanges~=registry then return false end
    local ok,result=pcall(fn,...)
    if not ok then local safe,text=pcall(tostring,result);failure=safe and text:sub(1,180) or 'FACT_BINDING_FAILED'
-   elseif row.ordered and result~=true then failure='FACT_BINDING_NOT_REGISTERED'end
+   -- A later refusal must not hide an earlier city's specific exception.
+   elseif row.ordered and result~=true and not failure then failure='FACT_BINDING_NOT_REGISTERED'end
    return ok and result==true
   end
   if row.cityOnly and q.all and not ownerAllowed(row,q)then
@@ -209,11 +234,12 @@ function SPCFactConsumerBindings.New(shared)
    end
   elseif row.method=='Audit'then
    if q.all then
-    local accepted=call({player=q.player})
+    local accepted=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities})
+    if accepted and q.recovery then confirmCoverage(q)end
     if row.ordered then complete(covered,accepted)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
-    local accepted=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil})
+    local accepted=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil,holders=q.holders})
     if row.ordered then complete(covered,accepted,id)end
    end end
   elseif row.method=='CreditChanged' then call(q.player)

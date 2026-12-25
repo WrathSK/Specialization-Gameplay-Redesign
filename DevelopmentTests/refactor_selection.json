@@ -255,7 +255,35 @@
       "test_runtime_isolation.ProductionSeparation.test_route_acknowledgement_and_two_worker_changes_with_no_observers",
       "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
       "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
-      "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
+      "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits",
+      "test_network_research_receipts.NetworkResearch.test_same_turn_switch_and_free_access",
+      "test_network_research_receipts.NetworkResearch.test_pure_wait_preserves_output_and_strict_barrier",
+      "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery",
+      "test_network_research_receipts.NetworkResearch.test_switch_off_then_same_routes_complete_both_writers",
+      "test_network_research_receipts.NetworkResearch.test_switch_on_waits_for_proof_then_completes",
+      "test_network_research_receipts.NetworkResearch.test_repeated_same_turn_changes_do_not_multiply_work",
+      "test_network_research_receipts.NetworkResearch.test_source_downgrade_uses_remaining_source",
+      "test_network_research_receipts.NetworkResearch.test_district_change_during_wait_remains_deliverable",
+      "test_network_research_receipts.NetworkResearch.test_duplicate_paths_and_last_route_loss",
+      "test_network_research_receipts.NetworkResearch.test_cold_load_mixed_outputs_and_no_replay",
+      "test_network_research_receipts.NetworkResearch.test_cold_switch_off_keeps_independent_local_effects",
+      "test_network_research_receipts.NetworkResearch.test_reused_city_id_cannot_complete_the_old_switch",
+      "test_network_research_receipts.NetworkResearch.test_cold_capacity_change_before_first_route_proof",
+      "test_network_research_receipts.NetworkResearch.test_cold_capacity_change_keeps_original_holder",
+      "test_network_research_receipts.NetworkResearch.test_district_notice_without_reference_keeps_the_original_holder",
+      "test_network_research_receipts.NetworkResearch.test_failed_store_locator_keeps_the_cause_and_other_city_runs",
+      "test_network_research_receipts.NetworkResearch.test_unrelated_reference_remains_held",
+      "test_network_research_receipts.NetworkResearch.test_mixed_wait_and_real_change_reach_both_writers",
+      "test_network_research_receipts.NetworkResearch.test_one_visit_matches_only_the_current_store_reference",
+      "test_network_research_receipts.NetworkResearch.test_confirmed_campus_loss_still_withdraws_during_wait",
+      "test_network_research_receipts.NetworkResearch.test_partial_publication_does_not_close_older_work",
+      "test_network_research_receipts.NetworkResearch.test_success_without_city_visit_is_not_coverage",
+      "test_network_research_receipts.NetworkResearch.test_invalidated_generation_during_success_does_not_cover",
+      "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange",
+      "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next",
+      "test_network_research_receipts.NetworkResearch.test_identity_reads_only_for_held_cities_no_second_traversal",
+      "test_network_research_receipts.OrderedCoverage.test_capacity_by_player_consumer_and_held_reference",
+      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2906,48 +2934,25 @@
       "test_network_research_receipts.NetworkResearch.test_cold_load_mixed_outputs_and_no_replay",
       "test_network_research_receipts.NetworkResearch.test_cold_switch_off_keeps_independent_local_effects",
       "test_network_research_receipts.NetworkResearch.test_reused_city_id_cannot_complete_the_old_switch",
+      "test_network_research_receipts.NetworkResearch.test_cold_capacity_change_before_first_route_proof",
+      "test_network_research_receipts.NetworkResearch.test_cold_capacity_change_keeps_original_holder",
+      "test_network_research_receipts.NetworkResearch.test_district_notice_without_reference_keeps_the_original_holder",
+      "test_network_research_receipts.NetworkResearch.test_failed_store_locator_keeps_the_cause_and_other_city_runs",
       "test_network_research_receipts.NetworkResearch.test_unrelated_reference_remains_held",
+      "test_network_research_receipts.NetworkResearch.test_mixed_wait_and_real_change_reach_both_writers",
+      "test_network_research_receipts.NetworkResearch.test_one_visit_matches_only_the_current_store_reference",
+      "test_network_research_receipts.NetworkResearch.test_confirmed_campus_loss_still_withdraws_during_wait",
+      "test_network_research_receipts.NetworkResearch.test_partial_publication_does_not_close_older_work",
+      "test_network_research_receipts.NetworkResearch.test_success_without_city_visit_is_not_coverage",
+      "test_network_research_receipts.NetworkResearch.test_invalidated_generation_during_success_does_not_cover",
       "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange",
-      "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next"
+      "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next",
+      "test_network_research_receipts.NetworkResearch.test_identity_reads_only_for_held_cities_no_second_traversal",
+      "test_network_research_receipts.OrderedCoverage.test_capacity_by_player_consumer_and_held_reference",
+      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters"
     ]
   },
-  "counterexamples": {
-    "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery": {
-      "code": "WAIT_REPORTED_AS_FAILURE",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Pure warm proof wait logs two failures per research consumer without a change to apply."
-    },
-    "test_network_research_receipts.NetworkResearch.test_switch_off_then_same_routes_complete_both_writers": {
-      "code": "OFF_RECEIPTS_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Unchanged routes reconcile both outputs, leaving both city receipts after switch-off."
-    },
-    "test_network_research_receipts.NetworkResearch.test_switch_on_waits_for_proof_then_completes": {
-      "code": "ON_RECEIPTS_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Unchanged routes install both outputs, leaving both city receipts after switch-on."
-    },
-    "test_network_research_receipts.NetworkResearch.test_repeated_same_turn_changes_do_not_multiply_work": {
-      "code": "MULTI_CITY_RECEIPTS_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Three cities keep six obligations after the two successful player audits."
-    },
-    "test_network_research_receipts.NetworkResearch.test_source_downgrade_uses_remaining_source": {
-      "code": "SOURCE_RECEIPTS_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "The remaining source supplies the receiver, but the downgraded source scope is still held."
-    },
-    "test_network_research_receipts.NetworkResearch.test_district_change_during_wait_remains_deliverable": {
-      "code": "DISTRICT_RECEIPTS_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Both source point amounts reflect the changed Campus depth while the old delivery is held."
-    },
-    "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange": {
-      "code": "SUCCESSFUL_SIBLING_RETAINED",
-      "owner_stage": "NetworkResearchReceipts",
-      "cause": "Under an injected Chair removal failure, the successful Exchange consumer retains a city ticket."
-    }
-  },
+  "counterexamples": {},
   "module_to_tests": {
     "Mod/DistrictCompleteness.lua": [
       "test_refactor_baseline.WorkScope",
@@ -3229,7 +3234,8 @@
       "test_refactor_s5a",
       "test_refactor_s6j",
       "test_reception_capital.ReceptionCapital",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_network_research_receipts.OrderedCoverage"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3797,6 +3803,41 @@
       "code": "S6_D_CACHE_THRASH",
       "owner_stage": "S6",
       "resolution": "S6a preserves frozen strict zero-capture expectation at8/9/16/32 and adds15 independent cache/UNKNOWN/lifecycle tests; business2048 separated from raw/detail8, overflow degrades only uncached target. Original B272 evidence remains in published history via Refactor_Closure_History.md."
+    },
+    "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery": {
+      "code": "WAIT_REPORTED_AS_FAILURE",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_switch_off_then_same_routes_complete_both_writers": {
+      "code": "OFF_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_switch_on_waits_for_proof_then_completes": {
+      "code": "ON_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_repeated_same_turn_changes_do_not_multiply_work": {
+      "code": "MULTI_CITY_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_source_downgrade_uses_remaining_source": {
+      "code": "SOURCE_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_district_change_during_wait_remains_deliverable": {
+      "code": "DISTRICT_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
+    },
+    "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange": {
+      "code": "SUCCESSFUL_SIBLING_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "resolution": "B589.617 (4B). Original failure at 84526d55. The unchanged 4A assertion now gates both NetworkResearchReceipts and CurrentGameplay."
     }
   },
   "reviewed_alarm_changes": [

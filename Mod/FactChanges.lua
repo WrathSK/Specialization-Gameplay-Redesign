@@ -202,7 +202,8 @@ function M.New(shared)
   assert(options.ordered==nil or options.ordered==true and options.delivery=='RESPONSIBILITY','FACT_ORDERED_DELIVERY_MODE')
   assert(options.delivery==nil or not busy,'FACT_DELIVERY_REGISTER_DURING_FLUSH')
   local consumer={name=name,callback=callback,kinds=kinds,topics=topics,phase=phase,order=#order+1,
-   responsibility=options.delivery~=nil,ordered=options.ordered,deliveries={},byScope={},failures=0}
+   responsibility=options.delivery~=nil,ordered=options.ordered,coverOn=options.coverOn,
+   deliveries={},byScope={},failures=0}
   local reserved={}
   if consumer.responsibility then
    local scopes=0
@@ -323,11 +324,16 @@ function M.New(shared)
   end
   return woke
  end
- local function finish(consumer,entry,ok,result)
+ local function finish(consumer,entry,ok,result,prior)
   -- Reentrant Emit/Close owns the newer entry.
   if d.closed or consumer.deliveries[entry.key]~=entry then return end
   local event={delivery={epoch=d.epoch,consumer=consumer.name,ticket=entry.row.sequence}}
   if ok and d.AcceptsReceipt(event,result)then
+   if prior and result.status=='REGISTERED'then
+    for _,item in ipairs(prior)do
+     if item.claim.covered and item.entry.state=='HELD'then remove(consumer,item.entry)end
+    end
+   end
    remove(consumer,entry)
   else
    if not entry.error then consumer.failures=consumer.failures+1
@@ -340,21 +346,58 @@ function M.New(shared)
   end
   if consumer.ordered then d.errors[consumer.name]=consumer.failures>0 and 'FACT_DELIVERY_UNACKNOWLEDGED' or nil end
  end
- local function attempt(consumer,entry)
+ -- A wider ordered audit may account for older city deliveries. Keep the
+ -- tickets private and expose only the cities that actually need a witness.
+ local function priorCities(consumer,entry,snapshot)
+  -- Build this index at most once per participating writer and flush,
+  -- even if several players renew proof together.
+  if not snapshot.held then
+   snapshot.held={}
+   for _,old in pairs(consumer.deliveries)do
+    local pid=old.row.player
+    if old.state=='HELD' and old.row.city~=nil and (old.row.reference or old.holder)then
+     local list=snapshot.held[pid] or {};snapshot.held[pid]=list
+     list[#list+1]=old
+    end
+   end
+  end
+  local list=snapshot.held[entry.row.player]
+  if not list then return end
+  local cities,prior
+  for _,old in ipairs(list)do
+   local row=old.row
+   if old.state=='HELD' and old.batch<entry.batch and consumer.deliveries[old.key]==old then
+    if not cities then cities={};prior={}end
+    local group=cities[row.city] or {};cities[row.city]=group
+    local claim={reference=row.reference,token=old.holder}
+    group[#group+1]=claim
+    prior[#prior+1]={entry=old,claim=claim}
+   end
+  end
+  return cities,prior
+ end
+ local function attempt(consumer,entry,snapshot)
   if consumer.deliveries[entry.key]~=entry then return end
   if entry.armed then entry.armed=false;d.retryReady=d.retryReady-1 end
-  local resolve,resolved
+  local resolve,resolved,cities,prior
   if consumer.ordered then
    local name,key,ticket=consumer.name,entry.key,entry.row.sequence
-   resolve=function(receipt)
+   if snapshot and entry.row.player~=nil and entry.row.city==nil
+    and entry.row.causes[consumer.coverOn]then
+    cities,prior=priorCities(consumer,entry,snapshot)
+   end
+   resolve=function(receipt,holder)
     if resolved then return end;resolved=true
     local current=consumers[name];local received=current and current.deliveries[key]
-    if received and received.row.sequence==ticket then finish(current,received,true,receipt)end
+    if received and received.row.sequence==ticket then
+     if holder and not received.holder then received.holder=holder end
+     finish(current,received,true,receipt,prior)
+    end
    end
   end
   local ok,result=pcall(function()
    local event=clone(entry.row);event.delivery={epoch=d.epoch,consumer=consumer.name,ticket=entry.row.sequence}
-   if resolve then return consumer.callback(event,resolve)end
+   if resolve then return consumer.callback(event,resolve,cities)end
    return consumer.callback(event)
   end)
   d.delivered=d.delivered+1
@@ -383,6 +426,7 @@ function M.New(shared)
   for phase=0,1 do activePhase=phase;for _,name in ipairs(order)do local consumer=consumers[name]
    if consumer and consumer.phase==phase then
     local failure;local attempted=false;local seen={}
+    local snapshot=consumer.coverOn and consumer.failures>0 and {}
     for index=1,(phase==0 and initialCount or #sequence)do
      local key=sequence[index]
      if d.closed then busy=false;activeWork=nil;activeKeys=nil;activeConsumer=nil;activePhase=nil;return true end
@@ -391,7 +435,7 @@ function M.New(shared)
       activeConsumer=name
       if consumer.responsibility then
        local entry=consumer.deliveries[slot(key,row.deliveryBatch)]
-       if entry and entry.row.sequence==row.sequence then attempted=true;seen[entry]=true;attempt(consumer,entry)end
+       if entry and entry.row.sequence==row.sequence then attempted=true;seen[entry]=true;attempt(consumer,entry,snapshot)end
       else
        attempted=true;local ok,err=pcall(function()return consumer.callback(clone(row))end);d.delivered=d.delivered+1
        if not ok then local read,message=pcall(tostring,err);failure=read and message:sub(1,180) or 'FACT_CALLBACK_FAILED'end
@@ -402,7 +446,7 @@ function M.New(shared)
     for _,entry in ipairs(retry[name] or {})do
      if d.closed then break end
      if not seen[entry] and consumer.deliveries[entry.key]==entry and entry.armed then
-      attempted=true;activeConsumer=name;attempt(consumer,entry);activeConsumer=nil
+      attempted=true;activeConsumer=name;attempt(consumer,entry,snapshot);activeConsumer=nil
      end
     end
     if consumer.responsibility then

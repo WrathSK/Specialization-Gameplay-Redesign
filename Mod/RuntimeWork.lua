@@ -64,6 +64,28 @@ function SPCRuntimeWork.AuditCityOwned(city,pid,taking)
  if taking then assert(type(owner)=='number','RUNTIME_AUDIT_OWNER_UNAVAILABLE')end
  return owner==pid
 end
+-- A refused id-only delivery can predate the first Network input. Capture
+-- the Store locator at refusal, never by looking up the id during renewal.
+local function captureHolder(shared,scope,id)
+ if scope.holders[id]~=false then return end
+ local pid=scope.player
+ local player=Players[pid];local cities=player and player:GetCities()
+ local c=cities and cities:FindID(id)
+ if c and c:GetOwner()==pid then scope.holders[id]=shared.CityProgressionStore.ReferenceToken(c)end
+end
+-- Record only scalar Store identity, and only for requested cities that
+-- the writer actually reconciled. Use the same reference as Store.publishFact.
+local function witnessCities(shared,requested)
+ return function(pid,c,id)
+  local group=requested[id]
+  if not group then return end
+  local r=SPCCityReference.Read(shared,c)
+  if r.owner==pid and r.cityID==id and r.token then
+   group.token=r.token
+   group.reference=table.concat({r.owner,r.cityID,r.x,r.y,r.token},':')
+  end
+ end
+end
 -- The two Research city writers share traversal and scope accounting.
 function SPCRuntimeWork.AuditCities(P,scope,errors,reconcile,taking)
  return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
@@ -72,10 +94,14 @@ function SPCRuntimeWork.AuditCities(P,scope,errors,reconcile,taking)
   local cities=player:GetCities();if not cities then return false end
   local accepted=true
   for _,c in SPCRuntimeWork.Cities(cities,scope)do
+   local id=c:GetID()
    local ok,why=pcall(function()
-    if SPCRuntimeWork.AuditCityOwned(c,pid,taking)then P.Count('city_scan');reconcile(pid,c)end
+    if SPCRuntimeWork.AuditCityOwned(c,pid,taking)then
+     P.Count('city_scan');reconcile(pid,c)
+     if taking and scope and scope.onReconciled then scope.onReconciled(pid,c,id)end
+    end
    end)
-   errors[pid][c:GetID()]=not ok and tostring(why) or nil
+   errors[pid][id]=not ok and tostring(why) or nil
    if not ok then accepted=false end
   end
   return accepted
@@ -142,7 +168,15 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
  local e=P.Field(Events,'GameCoreEventPublishComplete');if e and e.Add then e.Add(flush)end
  local load=P.Field(Events,'LoadScreenClose');if load and load.Add then load.Add(function()pending={};transfers={};total=0 end)end
  local accept
- if options and options.receipts then accept=function(scope)return runAudit(scope,true)end end
+ if options and options.receipts then accept=function(scope)
+  if scope and scope.coverage then scope.onReconciled=witnessCities(shared,scope.coverage)end
+  local accepted=runAudit(scope,true)
+  if not accepted and scope and scope.holders then
+   if scope.city~=nil then captureHolder(shared,scope,scope.city)
+   else for id in pairs(scope.holders)do captureHolder(shared,scope,id)end end
+  end
+  return accepted
+ end end
  return audit,mark,flush,accept
 end
 -- Only a named, committed investment result may narrow these two writers.

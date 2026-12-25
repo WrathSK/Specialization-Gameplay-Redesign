@@ -5,7 +5,7 @@ owners are doubles. No settlement, native player timing or UI freshness claim.
 """
 import unittest
 
-from refactor_harness import legacy_source_observation, measure
+from refactor_harness import Context, legacy_source_observation, measure
 from test_network_reception_b580 import reception
 
 
@@ -53,13 +53,16 @@ function click(id,want)
  local before=dispatched
  assert(not ui.Before(c,item,false) and dispatched==before+1 and view(id).enabled==want)
 end
-function confirm()
+function publishRoutes()
  -- The inherited fixture flushes inside Refresh and again after Receive.
  -- Model the one publication after the route operation returns.
  fixtureDrain=true
  send(routes,routeN)
  fixtureDrain=false
  fixturePublication()
+end
+function confirm()
+ publishRoutes()
  assert(net.TransactionCurrent(0))
 end
 function dirty()
@@ -99,6 +102,26 @@ function tracking()
   writer.AcceptFact=function(scope,...)
    calls[#calls+1]=name..':'..tostring(scope.player)..':'..tostring(scope.city)
    return accept(scope,...)
+  end
+ end
+end
+function trackResearchWork()
+ local current
+ reads,visits=0,0
+ local token=shared.CityProgressionStore.ReferenceToken
+ shared.CityProgressionStore.ReferenceToken=function(c)
+  if current then reads=reads+1 end
+  return token(c)
+ end
+ local count=P.Count
+ P.Count=function(k,...)
+  if current and k=='city_scan' then visits=visits+1 end
+  return count(k,...)
+ end
+ for _,name in ipairs({'ResearchChair','ResearchExchange'})do
+  local accept=shared[name].AcceptFact
+  shared[name].AcceptFact=function(...)
+   current=name;local ok=accept(...);current=nil;return ok
   end
  end
 end
@@ -305,6 +328,74 @@ assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
 assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
 """)
 
+    def test_cold_capacity_change_before_first_route_proof(self):
+        lua = session(cold=True)
+        lua.execute("""
+fire('LoadScreenClose')
+assert(not net.TransactionCurrent(0))
+shared.NativeFacts.Capacity(0,{5});drain()
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+tracking();confirm();ownerCalls();expect5(false)
+assert(fc.pending==0 and fc.retryReady==0 and propertyWrites==0)
+""")
+        # This change also reaches CultureNetwork. Its independent duty is outside 4B.
+        self.assertEqual(lua.eval("fc.errors.Binding_ResearchChair,fc.errors.Binding_ResearchExchange"),
+                         (None, None), 'COLD_CAPACITY_RESEARCH_RECEIPTS')
+
+    def test_cold_capacity_change_keeps_original_holder(self):
+        lua = session(cold=True)
+        lua.execute("""
+fire('LoadScreenClose')
+shared.NativeFacts.Capacity(0,{5});drain()
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+cities[5].token='REPLACEMENT'
+tracking();confirm();ownerCalls()
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+assert(fc.retryReady==0 and fc.pending==0)
+""")
+
+    def test_district_notice_without_reference_keeps_the_original_holder(self):
+        lua = session()
+        lua.execute("""
+dirty()
+fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+drain()
+-- The original Store holder matters even for an id-only D event.
+cities[5].token='REPLACEMENT'
+tracking();confirm();ownerCalls()
+assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+""")
+
+    def test_failed_store_locator_keeps_the_cause_and_other_city_runs(self):
+        lua = session()
+        lua.execute("""
+dirty();tracking()
+local token=shared.CityProgressionStore.ReferenceToken
+shared.CityProgressionStore.ReferenceToken=function(c)
+ if c.id==5 then error('STORE_REFERENCE_NOT_READY')end
+ return token(c)
+end
+local function district(id)
+ fc.Emit({owner=0,cityID=id,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+end
+district(5);district(3);drain()
+assert(table.concat(calls,',')==
+ 'ResearchChair:0:5,ResearchChair:0:3,ResearchExchange:0:5,ResearchExchange:0:3')
+assert(fc.retained==4 and fc.retainedScopes==2 and fc.retryReady==0)
+for _,name in ipairs({'ResearchChair','ResearchExchange'})do
+ assert(bindings.errors[name]:find('STORE_REFERENCE_NOT_READY'),bindings.errors[name])
+end
+shared.CityProgressionStore.ReferenceToken=token
+trackResearchWork();calls={};confirm();ownerCalls()
+assert(reads==2,reads) -- No identity to compare for city 5.
+assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+-- Only a real change to the unlocated city can now complete its own work.
+district(5);drain();expect5(false)
+""")
+        self.assert_settled(lua, 'STORE_LOCATOR_ISOLATION')
+
     def test_unrelated_reference_remains_held(self):
         lua = session()
         lua.execute("""
@@ -315,6 +406,102 @@ tracking();confirm();ownerCalls()
 assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
 assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
 """)
+
+    def test_mixed_wait_and_real_change_reach_both_writers(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();click(5,false)
+fc.Emit({owner=0,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+fc.Emit({owner=0,kinds={'NETWORK'},cause='NETWORK_PROOF_PENDING'})
+tracking();drain();ownerCalls()
+assert(fc.retained==4 and fc.retainedScopes==2 and fc.retryReady==0)
+calls={};confirm();ownerCalls();expect5(false)
+""")
+        self.assert_settled(lua, 'REAL_DIRTY_WITH_PENDING')
+
+    def test_one_visit_matches_only_the_current_store_reference(self):
+        lua = session()
+        lua.execute("""
+dirty()
+local refs={'0:5:5:10:FORMER','0:5:5:10:CITY5','0:5:4:10:CITY5'}
+for _,ref in ipairs(refs)do
+ fc.Emit({owner=0,cityID=5,reference=ref,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+end
+drain()
+assert(fc.retained==6 and fc.retainedScopes==3)
+trackResearchWork();tracking();confirm();ownerCalls()
+assert(visits==10 and reads==2 and fc.retained==4 and fc.retainedScopes==2)
+for _,name in ipairs({'ResearchChair','ResearchExchange'})do
+ assert(not bindings.Wake(name,'CHECK',1,{player=0,city=5,reference=refs[2]}))
+end
+assert(fc.retryReady==0 and fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+""")
+
+    def test_confirmed_campus_loss_still_withdraws_during_wait(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();cities[5].noCampus=true
+local function change()
+ fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+end
+change()
+assert(guide(cities[5])==0 and not net.TransactionCurrent(0))
+assert(fc.retained==1 and not fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+confirm()
+assert(guide(cities[5])==0 and fc.retained==0)
+cities[5].noCampus=nil;change();expect5(true)
+""")
+        self.assert_settled(lua, 'CONFIRMED_CAMPUS_CHANGE')
+
+    def test_partial_publication_does_not_close_older_work(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();click(5,false)
+local active=cities[3].active;cities[3].active=nil
+trackResearchWork();tracking();publishRoutes();ownerCalls()
+assert(reads==0,reads)
+assert(net.Input(0).effectAvailability=='AVAILABLE' and not net.TransactionCurrent(0))
+assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+cities[3].active=active
+calls={};confirm();ownerCalls();expect5(false)
+""")
+        self.assert_settled(lua, 'COMPLETE_AFTER_PARTIAL_PROOF')
+
+    def test_success_without_city_visit_is_not_coverage(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();click(5,false)
+local accept=chair.AcceptFact
+chair.AcceptFact=function()return true end
+confirm()
+assert(guide(cities[5])==7 and points(1)==2 and points(4)==2)
+assert(fc.retained==1 and fc.retainedScopes==1 and fc.retryReady==0)
+assert(fc.errors.Binding_ResearchChair and not fc.errors.Binding_ResearchExchange)
+chair.AcceptFact=accept
+dirty();confirm();expect5(false)
+""")
+        self.assert_settled(lua, 'UNVISITED_CITY')
+
+    def test_invalidated_generation_during_success_does_not_cover(self):
+        lua = session()
+        lua.execute("""
+click(5,true);dirty();click(5,false)
+local accept=chair.AcceptFact
+chair.AcceptFact=function(scope,...)
+ local ok=accept(scope,...)
+ assert(ok)
+ fc.InvalidateCommitted(0,1,{'ACTIVE'})
+ chair.AcceptFact=accept
+ return ok
+end
+publishRoutes()
+assert(guide(cities[5])==0 and not net.TransactionCurrent(0))
+assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
+assert(fc.retainedScopes==2 and fc.retryReady==0)
+dirty();confirm();expect5(false)
+""")
+        self.assert_settled(lua, 'GENERATION_CHANGED_DURING_SUCCESS')
 
     def test_failed_native_removal_isolated_from_exchange(self):
         lua = session()
@@ -362,3 +549,113 @@ assert(table.concat(calls,',')==
 expect5(false)
 """)
         self.assert_settled(lua, 'REENTRANT_CITY_CHANGE')
+
+    def test_identity_reads_only_for_held_cities_no_second_traversal(self):
+        observed = {}
+        for held, setup in [(0, "click(5,true);click(1,true);click(4,true);dirty()"),
+                            (1, "dirty();click(5,true)"),
+                            (3, "dirty();click(5,true);click(1,true);click(4,true)")]:
+            lua = session()
+            lua.execute(setup + """
+trackResearchWork()
+tracking();confirm();ownerCalls();expect5(true)
+""")
+            observed[str(held)] = lua.eval("visits,reads")
+            self.assertEqual(observed[str(held)], (10, 2 * held))
+            self.assert_settled(lua, 'RENEWAL_WORK')
+        measure('4B_research_city_visits_and_token_reads', observed)
+
+
+def ordered_registry():
+    ctx = Context('Ordered city coverage')
+    ctx.load('FactChanges')
+    ctx.execute("""
+fc=SPCFactChanges.New(shared)
+function listen(name,accept)
+ fc.RegisterConsumer(name,accept,{kinds={'NETWORK','D'},delivery='RESPONSIBILITY',
+  ordered=true,coverOn='NETWORK_PROOF_PUBLISHED'})
+end
+function change(pid,id)
+ return fc.Emit({owner=pid,cityID=id,reference=pid..':'..id,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+end
+function renew(pid)
+ return fc.Emit({owner=pid,kinds={'NETWORK'},cause='NETWORK_PROOF_PUBLISHED'})
+end
+""")
+    return ctx
+
+
+class OrderedCoverage(unittest.TestCase):
+    """Injected registry contracts. These are bounds and isolation checks only."""
+
+    def test_capacity_by_player_consumer_and_held_reference(self):
+        lua = ordered_registry()
+        lua.execute("""
+local owners,claims=0,0
+listen('First',function(e,resolve,held)
+ if e.city then return false end
+ owners=owners+1
+ for id,group in pairs(held)do
+  assert(#group==1 and group[1].reference==e.player..':'..id)
+  group[1].covered=(id~=1);claims=claims+1
+ end
+ resolve(fc.Receipt(e,'REGISTERED'))
+end)
+listen('Second',function(e,resolve,held)
+ if e.city then return false end
+ for id,group in pairs(held)do
+  assert(#group==1 and not group[1].covered)
+  group[1].covered=true
+ end
+ -- The consumer has no new duty. This cannot complete the older cities.
+ return fc.Receipt(e,'IRRELEVANT','NO_WORK')
+end)
+for pid=0,31 do for id=1,63 do change(pid,id)end end
+fc.Flush()
+assert(fc.retained==4032 and fc.retainedScopes==2016 and fc.retryReady==0)
+for pid=0,31 do renew(pid)end
+assert(fc.retained==4096 and fc.retainedScopes==2048 and not fc.HasScopeCapacity())
+local ok,why=pcall(renew,32)
+assert(not ok and tostring(why):find('FACT_DELIVERY_SCOPE_LIMIT'))
+fc.Flush()
+assert(owners==32 and claims==2016 and fc.pending==0 and fc.retryReady==0)
+assert(fc.retained==2048 and fc.retainedScopes==2016 and fc.HasScopeCapacity())
+assert(not fc.WakeConsumer('First','CHECK',1,{player=0,city=2}))
+assert(fc.WakeConsumer('First','CHECK',1,{player=0,city=1}))
+assert(fc.WakeConsumer('Second','CHECK',1,{player=0,city=2}))
+assert(fc.retryReady==2)
+fc.Close()
+assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
+""")
+        measure('4B_coverage_at_scope_limit', {'owners': 32, 'city_scopes': 2016,
+                                               'peak_scopes': 2048, 'peak_receipts': 4096})
+
+    def test_wrong_ack_replacement_and_armed_counters(self):
+        lua = ordered_registry()
+        lua.execute("""
+local finish,ack
+listen('Reader',function(e,resolve,held)
+ if e.city then return false end
+ for _,group in pairs(held)do group[1].covered=true end
+ finish=resolve;ack=fc.Receipt(e,'REGISTERED')
+ return true
+end)
+change(0,5);change(1,5);fc.Flush()
+renew(0);fc.Flush()
+ack.ticket=ack.ticket+1;finish(ack)
+assert(fc.retained==3 and fc.retainedScopes==3)
+renew(0);fc.Flush()
+local stale,old=finish,ack
+renew(0);stale(old) -- Another proof superseded the unresolved owner.
+assert(fc.retained==3 and fc.pending==1)
+fc.Flush()
+change(0,5);finish(ack) -- The matching city has also been superseded.
+assert(fc.retained==2 and fc.pending==1 and fc.errors.Reader)
+fc.Flush();renew(0);fc.Flush()
+assert(fc.WakeConsumer('Reader','CHECK',1,{player=0,city=5}) and fc.retryReady==1)
+finish(ack)
+assert(fc.retained==1 and fc.retainedScopes==1 and fc.retryReady==0 and fc.errors.Reader)
+assert(not fc.Flush())
+renew(1);fc.Flush();finish(ack)
+assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0 and not fc.errors.Reader)
+""")
