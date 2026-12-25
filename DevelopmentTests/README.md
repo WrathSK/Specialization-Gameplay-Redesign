@@ -41,6 +41,8 @@ Run each stage in a fresh Python process. The [Lua profile](refactor_lua.py) rea
 
 The [cold-load scenarios](test_current_cold_effects.py) require all six installed effects to match the saved values throughout a simulated same-build reload. They check the first load, idle events and the first reliable reconciliation, including zero unnecessary effect writes, confirmed exits and incomplete investment records. The B531 comparison and its earlier recovery-only gate are recorded in [Status](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#same-build-cold-effect-continuity--s1131). Native timing and payouts require game evidence.
 
+The [three-domain settlement test](test_capital_settlement.py) records each Treasury call, restores the signed contracts in a fresh Lua 5.1 VM and checks the exact debit and credit receipts against the quoted terms. It uses the B244 simulated binary32 Capital Property boundary. The [historical case](test_b244_capital_storage.py) still sums floating-point amounts in Lua table iteration order, which can differ from the observed payment order. Preserve that case for historical comparison. The current test uses no extra monetary tolerance.
+
 Keep old stage selections with their original assertions. For example, the B126 Free City exclusion can be reproduced at `4dfa12b63322c074d00be34202b7e7d65878cc38`. Current conquest and Claim use the subsequently accepted ownership rules.
 
 ### Open reception and capital investment counterexample

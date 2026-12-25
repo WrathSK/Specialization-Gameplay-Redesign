@@ -125,6 +125,7 @@
       "test_crew_cancel_receipts.CancellationProof.test_paid_progress_and_queued_order_keep_their_admission",
       "test_crew_cancel_receipts.CancellationProof.test_unresolved_own_grant_is_never_released_or_replayed",
       "test_crew_cancel_receipts.CancellationProof.test_single_receipt_survives_cold_load_and_loss_of_unit",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -2846,7 +2847,8 @@
       "test_refactor_s7c",
       "test_refactor_s7f",
       "test_refactor_s8c1",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/ResearchChair.lua": [
       "test_refactor_baseline.RealConsumers.test_T01_real_chair_honors_city_scope",
@@ -3079,7 +3081,8 @@
       "test_refactor_s6e.RetainedCapital",
       "test_refactor_s6e.RetainedReceipts",
       "test_refactor_s6e.RetainedGuards",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/UI/CapitalInvestmentPanel.lua": [
       "test_refactor_s6e.UIQuotes",
@@ -3135,7 +3138,8 @@
       "test_refactor_s7b1",
       "test_refactor_s5b.Authority",
       "test_refactor_s5b.Phase",
-      "test_refactor_s7b2"
+      "test_refactor_s7b2",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/ExpeditionSpyStore.lua": [
       "test_refactor_s7b1"
@@ -3149,7 +3153,8 @@
     ],
     "Mod/CapitalInvestmentModel.lua": [
       "test_refactor_s7b2",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/DevelopmentInvestmentModel.lua": [
       "test_refactor_s7b2"
@@ -3205,7 +3210,8 @@
     ],
     "Mod/StoreSubrecords.lua": [
       "test_refactor_s8a",
-      "test_refactor_s8b1"
+      "test_refactor_s8b1",
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/DevelopmentInvestmentTargets.lua": [
       "test_refactor_s9b1"
@@ -3343,7 +3349,8 @@
     "synthetic owner/city/district/building methods",
     "explicit catalogue stub for D workload fixtures",
     "B270 seven real writers with native doubles",
-    "NetworkReceptionCapital uses city and district facts, control widgets, event delivery, treasury and capital storage doubles. Gameplay runs its request and publication fragments."
+    "NetworkReceptionCapital uses city and district facts, control widgets, event delivery, treasury and capital storage doubles. Gameplay runs its request and publication fragments.",
+    "CapitalSettlement uses simulated binary32 Capital Property conversion, a double-precision treasury, fixed draws and saved Property copies in a fresh Lua 5.1 VM."
   ],
   "external_prerequisites": [
     "A8 only: explicit SPC_DEBUG_GAMEPLAY_DB or local debug_gameplay_db path; read-only source copied to memory, no silent prerequisite skip.",
