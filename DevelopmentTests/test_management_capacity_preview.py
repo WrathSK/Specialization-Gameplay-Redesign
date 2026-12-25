@@ -45,9 +45,9 @@ function reply(ok,view,reason)
   ExposedMembers.SPC_P0.CapacityReply={token=packets[#packets].Token,ok=ok,view=view,reason=reason}
   ContextPtr.update(0.1)
 end
--- Probe runs before the panel; the B568 development trace loads its real modules.
+-- RuntimeCore runs before the panel; the B568 development trace loads its real modules.
 include = function(name)
-  if name == "Probe" then return end
+  if name == "RuntimeCore" then return end
   assert(name == "SafeCallbacks" or name == "ReadFailure" or name == "ExpeditionTrainingDiagnostics")
   assert(loadstring(sources[name]))()
 end
@@ -172,7 +172,7 @@ class CapacityPreview(unittest.TestCase):
         for name in ("SafeCallbacks", "ReadFailure", "ExpeditionTrainingDiagnostics"):
             self.lua.globals().sources[name] = (MOD / (name + ".lua")).read_text()
         self.lua.execute(MODEL)
-        self.lua.execute((MOD / "Probe.lua").read_text())
+        self.lua.execute((MOD / "RuntimeCore.lua").read_text())
         self.lua.execute(PANEL.with_suffix(".lua").read_text())
 
     def test_placement_and_repeat_load_then_shutdown(self):

@@ -8,7 +8,7 @@ local function cultureObserve(point,build)
 end
 -- B201: fresh recovery observations and durable arming before one native Sleep request.
 -- No persistent state, native espionage mission, or dependency on the management window.
-include('Probe')
+include('RuntimeCore')
 include('ExpeditionSpyRead')
 local P=SPCP0
 local KIND='UNIT_SPC_EXPEDITION_SPY'

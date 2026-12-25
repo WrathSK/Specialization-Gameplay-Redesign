@@ -9,7 +9,7 @@ pcall(function()
  if SPCDiagnosticLog then logFailure=SPCDiagnosticLog.For('GPPRefresh') end
 end)
 -- Background dirty notification only. Never sends worker counts, yields or city facts.
-include("Probe")
+include("RuntimeCore")
 local P=SPCP0
 local active=false
 local dirty=true

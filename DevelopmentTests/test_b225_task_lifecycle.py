@@ -93,7 +93,7 @@ class SaleConsumers(unittest.TestCase):
   from test_p0_k import m
   l=consumers.CultureIntegrationTests().runtime()
   l.execute("""
-   local sourceInclude=include;include=function(n)if n~='Probe' and n~='DiagnosticLog'then sourceInclude(n)end end
+   local sourceInclude=include;include=function(n)if n~='RuntimeCore' and n~='DiagnosticLog'then sourceInclude(n)end end
    SPCP0=P;Game.GetLocalPlayer=function()return 0 end;shared.Version=P.VERSION;ExposedMembers.SPC_P0=shared
    for _,name in ipairs({'DiplomacyDealEnacted','SystemUpdateUI','GameCoreEventPublishComplete'})do
     Events[name]={list={}};Events[name].Add=function(f)table.insert(Events[name].list,f)end

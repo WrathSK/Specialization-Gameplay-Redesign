@@ -5,7 +5,7 @@ from test_refactor_s5a2 import actual_store
 
 
 def probe(l):
-    c=Context();l.execute('ExposedMembers=ExposedMembers or {}');l.execute('local P=P\n'+c.fragment('Mod/Probe.lua','local function factWrite(', '-- A live non-trader'))
+    c=Context();l.execute('ExposedMembers=ExposedMembers or {}');l.execute('local P=P\n'+c.fragment('Mod/RuntimeCore.lua','local function factWrite(', '-- A live non-trader'))
 
 
 def store():
@@ -94,6 +94,6 @@ class ActualWriters(unittest.TestCase):
         """)
         with legacy_source_observation():l.globals().include('Lv2Housing');l.globals().include('Lv2GPP')
         l.execute("SPCLv2Housing.Start(P,shared);SPCLv2GPP.Start(P,shared);shared.Lv2Housing.ready=true;shared.Lv2GPP.ready=true;reads=0;counts={};f.WithPhase('WRITERS',function()shared.Lv2Housing.Audit({player=0,city=c:GetID()});shared.Lv2GPP.Audit({player=0,city=c:GetID()})end);assert(reads==1 and not next(shared.Lv2Housing.errors) and not next(shared.Lv2GPP.errors) and not counts.building_create and not counts.building_remove);reads=0;c.values[P.Info('Buildings','BUILDING_SPC_DEV_LV2_HOUSING_0').Index]=true;f.WithPhase('REMOVAL',function()shared.Lv2Housing.Audit({player=0,city=c:GetID()});shared.Lv2GPP.Audit({player=0,city=c:GetID()})end);assert(reads==2 and counts.building_remove==1)")
-        measure('S5b_real_Store_and_writers',{'no_write_captures':1,'real_removal_captures':2,'native_doubles':'catalogue and carrier presence; actual Store/Flow/EffectiveFacts/Housing/GPP/Probe'})
+        measure('S5b_real_Store_and_writers',{'no_write_captures':1,'real_removal_captures':2,'native_doubles':'catalogue and carrier presence; actual Store/Flow/EffectiveFacts/Housing/GPP/RuntimeCore'})
 
 if __name__=='__main__':unittest.main()

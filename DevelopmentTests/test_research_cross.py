@@ -22,7 +22,7 @@ end} end
 """
 def runtime():
  l=LuaRuntime(unpack_returned_tuples=True)
- l.globals().include=lambda n: None if n=='Probe' else l.execute((M/(n+'.lua')).read_text())
+ l.globals().include=lambda n: None if n=='RuntimeCore' else l.execute((M/(n+'.lua')).read_text())
  l.execute(FIX);l.execute(SETUP)
  l.execute((M/'PerformanceCounters.lua').read_text());l.execute('ExposedMembers.SPC_Performance=SPCPerformance.New();P.Count=SPCPerformance.Count')
  l.execute((M/'CurrentSpecializationFacts.lua').read_text())

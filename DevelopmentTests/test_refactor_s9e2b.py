@@ -36,8 +36,8 @@ def baseline():
 
 def dual(reverse=False, *, listener=None):
  vm=cross();vm.execute(ADAPT)
- # Use the real Probe factWrite boundary, with native-shaped queue/building doubles.
- c=Context();source=c.fragment('Mod/Probe.lua','local function factWrite(', '-- A live non-trader')
+ # Use the RuntimeCore factWrite boundary, with native-shaped queue/building doubles.
+ c=Context();source=c.fragment('Mod/RuntimeCore.lua','local function factWrite(', '-- A live non-trader')
  vm.execute("""
  P.Families={DISTRICT_CAMPUS='RESEARCH',DISTRICT_INDUSTRIAL_ZONE='INDUSTRY'};P.Family=function(k)return P.Families[k]end
  for _,city in pairs(cities)do

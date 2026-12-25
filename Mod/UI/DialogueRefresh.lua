@@ -3,7 +3,7 @@ pcall(function()
  include('DiagnosticLog')
  if SPCDiagnosticLog then logFailure=SPCDiagnosticLog.For('DialogueRefresh') end
 end)
-include('Probe')
+include('RuntimeCore')
 include('GreatWorkFacts')
 local P=SPCP0
 local busy,dirty,revision=false,true,0

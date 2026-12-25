@@ -20,7 +20,7 @@ function M.Plan(f,records,ownCiv)
  end
  assert(total<=M.Max,'INSIGHT_RANGE_UNKNOWN');return n
 end
-function M.Start(P,shared)
+function M.Start(P,shared,onTourism)
  local store=assert(shared.CityProgressionStore,'INSIGHT_STORE_REQUIRED')
  local d={records={},errors={},ready=false,busy=false};shared.CultureInsightsTourism=d
  local ownedIndex={}
@@ -157,7 +157,7 @@ function M.Start(P,shared)
   local k=key(c);local p=d.records[k];local err=d.errors[k] or d.error
   local known=p and p.n~=nil and p.reference==ref(c) and not err
   local percent=known and 2*p.n or nil
-  print('[SPC][B191][N1_INSIGHT] kind=TOURISM owner='..pid..' city='..c:GetID()..' status='..(known and 'KNOWN' or 'UNKNOWN')..' percent='..tostring(percent))
+  if onTourism then pcall(function()onTourism(pid,c:GetID(),percent)end)end
   return known and Locale.Lookup('LOC_SPC_INSIGHT_TOURISM_CURRENT',percent) or Locale.Lookup('LOC_SPC_INSIGHT_TOURISM_UNKNOWN')
  end
  local function bind(name,fn)local e=P.Field(Events,name);if e and e.Add then e.Add(fn)end end

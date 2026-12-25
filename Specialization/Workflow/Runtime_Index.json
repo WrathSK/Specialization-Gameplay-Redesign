@@ -134,9 +134,9 @@
       "provenance": "B148 authorized L1 scoped source review;13 targeted and26 K local tests; native Tourism gate pending"
     },
     "Mod/CultureInsightsTourism.lua": {
-      "sha256": "9b6a57ecc5a5e758bb304ecfe03efe9e26202ca0347ea2f9a1a8cb3a29c25651",
+      "sha256": "800f1d68252cf8dfd19a29d002fdf0cfca0629253dcf01027bc1cc51d142209a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1132 B532. Retain the loaded Insight tourism carrier until the ledger and qualification can be reconciled."
+      "provenance": "B588.616 D3.3. Optional scalar tourism output after determining the answer. S1260."
     },
     "Mod/CultureInspiration.lua": {
       "sha256": "004278ff5c6127c6db4a34abd47923fbd0241fcae30c7a0b36b6c636c18d945f",
@@ -159,9 +159,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "f547fea7c1bc5f06c3ff521f39abd7b6d3dc6b3099c34265195d725ce9b88962",
+      "sha256": "e4801cc1b95852399407571061ae572b24b6dec7e9821eefcf735fab6dcfb00d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
+      "provenance": "B588.616 D3.3. Separate optional network report output from the pending and confirmed answers. S1260."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "98b046483d54f7ad0cf9879056cd0346fd5acf9eccd073c38fad7743b6c2a303",
+      "sha256": "53949c0cdadc2f3c0a68ec2784d588b247c4a631f14c9b514c95c831e7ed7da2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B586.614 D3.1. Isolate scalar observations from production delivery, network metrics and native writes. S1258."
+      "provenance": "B588.616 D3.3. Bind the core, selected-city readers and optional scalar observers independently. S1260."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -649,9 +649,9 @@
       "provenance": "B586.614 D3.1. Observe route metrics and isolate armed memory sampling. S1258."
     },
     "Mod/Probe.lua": {
-      "sha256": "03d7a9ff3c0147028f9990e6822d4e3cd8f7e8bd126eb2f3201aef7d8a9b7b3c",
+      "sha256": "ff1d0f260ca43107c8626d8d3487b9683dc23d9621a5ecb4426d2376acf1abd2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B587.615 D3.2. Build identity only. S1259."
+      "provenance": "B588.616 D3.3. Optional developer tools and protected manual report sinks under SPCProbe. S1260."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "0622083239d6d9404c061fd4eca78dbdeb5eeb03a9b49077dc93d48a80150424",
+      "sha256": "42ac3ce5cc5af348da7af8a9484ea0c1eb644d67a42bd7dd1fedf307f10a5bb6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B587.615 D3.2. Build identity only. S1259."
+      "provenance": "B588.616 D3.3. Build identity and both production imports. S1260."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1028,9 +1028,9 @@
       "provenance": "B123 authorized bounded queue confirmation/diagnostic repair; local112; native pending"
     },
     "Mod/UI/BackgroundRoutes.lua": {
-      "sha256": "b491772fa7642308e64919d37c17043cbb34b29b6b9fe9c8651eb760758bdd34",
+      "sha256": "ea5f6385ce70b09c66709fd00cf477a79a957ef5616dd6902eac0e23dbb71183",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B586.614 D3.1. Attach the optional flight observer independently. S1258."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/BackgroundRoutes.xml": {
       "sha256": "d86bed8bc82700a8571bca01f429d8a0ed382ed9fa46f10555f9eea0102b8547",
@@ -1038,9 +1038,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UI/CapitalInvestmentPanel.lua": {
-      "sha256": "5f9a8d28a81f78a95dbbc1dbc97dffcd1b7e12cead8bae68cdd9d93b75430b78",
+      "sha256": "ddaa0f78d0a5e374156292ce3e2cdfe0b2da199daf3af05f9dec66cf1dc767df",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1133 B533. Explain confirmed network blockers in investment views without changing strict admission."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/CapitalInvestmentPanel.xml": {
       "sha256": "ff0bcf91a2c7725fa69f717f55b1305d97bac389c9617442d311d8e59b1d4dfc",
@@ -1067,9 +1067,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/CityPotential.lua": {
-      "sha256": "acf601bb3dda0579c4d7ea0ab8b72cf1ad6f92b03037fe639065f745d38ac692",
+      "sha256": "08edc98b44a82eb801ff01b5f1de5d7163828773c380642daf52feba799ac078",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/CityPotential.xml": {
       "sha256": "ee21aabc5a688151475978bc1fbd261edfeb64368c8f73e7f91789ed35e24043",
@@ -1089,9 +1089,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/CommercePanel.lua": {
-      "sha256": "244b77b6b3bef22734dcd8cd945aea010f1cd92e0a2539d4a2cb26e68704983d",
+      "sha256": "2e621d58a5b3a8c7041b033db9d49631d1b93e2496c4d091cc4acdb4bfbec6b1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1035 completes the local S1032 follow-up through B488. The cold startup, confirmed-source and status cases remain covered. The current turn duties and live B476 remain."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/CommercePanel.xml": {
       "sha256": "0ed8ca0ccec0289637c39110edec10cf75413c559549ee8e1789a61ec1f28396",
@@ -1106,9 +1106,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B352_Refactor_S9a2.md"
     },
     "Mod/UI/CrewProjectOrder.lua": {
-      "sha256": "f5eb0a7c7d39cba3629ea82653b026d666ed152adf21c4512667b94c06317864",
+      "sha256": "3968142c9b90210d0cc8055d9d9389708b1bf61bcd7c7e2a49a91d5a651607a1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/CrewProjectUI.lua": {
       "sha256": "cd9e915db1b6b33ce67d2ac3fa4d74d836c82db32823d700c50e158315293e1b",
@@ -1116,9 +1116,9 @@
       "provenance": "S0943 B441 samples an exact current Wonder in the native UI and retains Gameplay confirmation. Native use pending."
     },
     "Mod/UI/DevelopmentInvestmentPanel.lua": {
-      "sha256": "536c0000fdd5e6db9db0e1f93e76a3a659415285f42188241c16880a0cac327a",
+      "sha256": "81bbdfa81ad5e08afca59d38a53522c95dfb7230bfe084fdd9101d7b0d439632",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1133 B533. Explain confirmed network blockers in investment views without changing strict admission."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/DevelopmentInvestmentPanel.xml": {
       "sha256": "48035d87eabd91a3df41c4c0c09274c4314f37e7a40aa6b5b1b73008ff433ec6",
@@ -1144,9 +1144,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "ff391fdf4d04ecca38c4a6cc30cc0156fae11bdffb2254dc8ba277140b401ce6",
+      "sha256": "6a618bad2549a70d61d6f5035a3247439a065785333bd6b3507b7e251990cf18",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B587.615 D3.2. Keep GPP and Dialogue requests, failure context and recovery independent of UI logging. S1259."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1165,9 +1165,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B180_N1_Native_and_B181_Panel.md"
     },
     "Mod/UI/ExpeditionSpyActivity.lua": {
-      "sha256": "d2353c44cad8da81d79956e4be93eee9a0be1c676563d8fa934d237ce611dac2",
+      "sha256": "696d17e58286fdc0c9ecc507b4d299b3e14782454925c381fed170c23a011c53",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256.",
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B395_Culture_Recovery.md"
     },
     "Mod/UI/ExpeditionSpyActivity.xml": {
@@ -1194,9 +1194,9 @@
       "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
     },
     "Mod/UI/ExpeditionSpyWindow.lua": {
-      "sha256": "15f63c7107690c0de57e25819e3a58e7fdf5ef35ca86b86048b0d0a444d7d0bc",
+      "sha256": "578445d331f3f8c3285bb2d24ea812b1a067bf18325f787c71770f0da6af53c9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/ExpeditionSpyWindow.xml": {
       "sha256": "8a9b2f5ee3d27541f2880bf412ada76f19b5e265f6a8fae92a6fad6bc4109ec3",
@@ -1205,9 +1205,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/ExpeditionTrainingName.lua": {
-      "sha256": "e4b265f2d7bf7b5c87915e93c6d18126191e854093bbcd1e63772464d9dde6f0",
+      "sha256": "1457802273890eaa6255378d2f50a1a1e52e84d76bd8d24b72fef580cc791d65",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/ExpeditionTrainingName.xml": {
       "sha256": "e0e9aedef6807f84f4028d03ca9defd52bee6040b978ed040a7c533e6f205c4e",
@@ -1220,9 +1220,9 @@
       "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
     },
     "Mod/UI/GPPRefresh.lua": {
-      "sha256": "217605f64cd0bbcbbfa98f93599f63923e7139fb3a9058c54d976986a5987095",
+      "sha256": "e0ca942ccea8f5f87366772cf3c07053153119bb5cacdaf114ca1e91c9971a1c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B587.615 D3.2. Keep GPP and Dialogue requests, failure context and recovery independent of UI logging. S1259.",
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B396_GPP_Diagnostic_Wiring.md"
     },
     "Mod/UI/GPPRefresh.xml": {
@@ -1231,9 +1231,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UI/IndustryRefresh.lua": {
-      "sha256": "f2ccea01405828a5c89c6aabac6b0920f3668a9f850773704bf33c651d413d31",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B374.401 Reuse native base Production across the two scoped UI producers; local/static evidence only; no deployment/native PASS.",
+      "sha256": "b3df8d3d7f125a8f246477c8eb1980f1dc7cfb646da63f9de255007289e2fcd1",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B374_Refactor_S9e2b.md"
     },
     "Mod/UI/IndustryRefresh.xml": {
@@ -1277,9 +1277,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "d69af64ea6a67b51076ef66a7b6c17ce7e61f5eaa1a827d2b93851e069552062",
+      "sha256": "ff44c711d8aff5549a016f540055bd5017a79de18ac041fe796fa1c4da211a76",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/P0Panel.xml": {
       "sha256": "ee8efd086ff758903c128ce0267784543ba728288ca36c164d292f6aeddd9389",
@@ -1292,9 +1292,9 @@
       "provenance": "S0975 B455 exact observer retirement and retained queue-reader registration."
     },
     "Mod/UI/ResearchCrossRefresh.lua": {
-      "sha256": "eaa746ed4fb69620442ebef640d0569d9ff7e6899794073242b249c64d29f5de",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B374.401 Reuse native base Production across the two scoped UI producers; local/static evidence only; no deployment/native PASS.",
+      "sha256": "680db8a423b7e35c569b543e3e459105510fea19537091193e2c29fdca679cbd",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B374_Refactor_S9e2b.md"
     },
     "Mod/UI/ResearchCrossRefresh.xml": {
@@ -1338,9 +1338,9 @@
       "provenance": "B273 S3 approved ordered startup/callback/adapter failure containment and readiness latch; current commit/schema/formulas retained. Scope-specific local/static evidence; no native acceptance/deployment."
     },
     "Mod/UI/UnitPanelActions.lua": {
-      "sha256": "8095f76d04e060959b5685029611a017f30a0de222c228dce5714e9c6eb1973b",
+      "sha256": "5f93999188256e2289e48276f26cacc3f4422093c749e0de055528f0f94e0e75",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/UnitPanelActions.xml": {
       "sha256": "3a2731ea36f269dc5e834061c5b27c6e27822ccab18a04e6fe946c486eb6adf6",
@@ -1348,9 +1348,9 @@
       "provenance": "S1063/B502.529 Terra construction and settler action copy with positional operands and original control layout."
     },
     "Mod/UI/UnitSites.lua": {
-      "sha256": "68c0bf8d13363564a85bfaba9f84eccc642f4fdf13af3d0956ede3188fe2dcfe",
+      "sha256": "06c5b40b031e0702a65b21503fc51d3d6f55696301eba0137218c3d38f492c6b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0957 B447 exact site diagnostic retirement and retained City Sequence routing."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/UI/UnitSites.xml": {
       "sha256": "6b8377a6fafe10534c24acc2195e1b664232b0dc33b497258c557e5e5a7927ad",
@@ -1358,9 +1358,9 @@
       "provenance": "S0957 B447 exact site diagnostic retirement and retained City Sequence routing."
     },
     "Mod/UI/UnitTargetMarkers.lua": {
-      "sha256": "01d4a722684fe71b5a92afcd13cd37fbc9e072a09ee8516a6ce2317fcf735883",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B392 restricted identity compatibility;scoped local regression;native recovery pending.",
+      "sha256": "0986dedca98d3d1f567086b84e7d9a083be78ac9dd65ac4df043062b88093107",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/UI/UnitTargetMarkers.xml": {
@@ -1657,9 +1657,9 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "e703ee308cdc9c1d011929ba4b2bbd65c673f5fac0bc34888124235ebf8419f1",
+      "sha256": "c618caf28bd33aca2245bee0a558c4a97602c0c3820761fdead03ca9b2c7e9a9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
       "sha256": "bb2c6d87088a9d3485aad0ebc030aa5fc9d368f81e481e7cd887236dd60c3d0f",
@@ -1700,9 +1700,19 @@
       "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+    },
+    "Mod/RuntimeCore.lua": {
+      "sha256": "08397ca65a6da81bf3dc27e829051713598fa1ffa2d9f58fd900da5205c88680",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B588.616 D3.3. Per-context SPCP0, eligibility, read APIs, Crew values, route relevance and original write fences. S1260."
+    },
+    "Mod/SelectedCityReports.lua": {
+      "sha256": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B588.616 D3.3. Required manual specialist and culture history readers. S1260."
     }
   },
-  "source_review": "S1259 D0078 A0202. CurrentGameplay 233/233 including RuntimeIsolation 12/12. Local evidence only. See Status #d3-isolation.",
-  "source_runtime": "B587.615 / modinfo615 develop, 318 files.",
-  "tested_source_snapshot_sha256": "8ad16886bda49be9a61732be6b2540fd4144dbbcf6589bd60afe4673f57ffb8b"
+  "source_review": "S1260 D0078 A0203. CurrentGameplay 241/241 including RuntimeIsolation 20/20. Local evidence only. See Status #d3-isolation.",
+  "source_runtime": "B588.616 / modinfo616 develop, 320 files.",
+  "tested_source_snapshot_sha256": "564b699e2f8e709d5bff4c781f4efc2b233494496066115e5259063ab989ada1"
 }

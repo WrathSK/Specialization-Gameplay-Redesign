@@ -71,7 +71,7 @@ def attach_background(lua, *, active=True, hold=False, restricted=False):
       Events=UP
     ''')
     def include(name):
-        if name != 'Probe':
+        if name != 'RuntimeCore':
             lua.execute((MOD / (name + '.lua')).read_text())
     lua.globals().include = include
     if restricted:

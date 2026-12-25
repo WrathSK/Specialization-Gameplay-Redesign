@@ -1,4 +1,4 @@
-"""O1 scoped D invalidation using actual Probe, EffectiveFacts and D owner."""
+"""O1 scoped D invalidation using actual RuntimeCore, EffectiveFacts and D owner."""
 import unittest
 
 from refactor_fixtures import depth_context
@@ -10,7 +10,7 @@ def install_native_wrappers(lua):
     """Only engine-facing objects are doubles. Run the packaged write boundary."""
     lua.execute((ROOT / 'Mod/PerformanceCounters.lua').read_text())
     lua.execute("previousInclude=include;include=function()end")
-    for module in ('Probe', 'EffectiveFacts'):
+    for module in ('RuntimeCore', 'EffectiveFacts'):
         lua.execute((ROOT / 'Mod' / (module + '.lua')).read_text())
     lua.execute("""
 include=previousInclude;previousInclude=nil

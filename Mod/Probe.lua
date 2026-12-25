@@ -1,60 +1,13 @@
--- P0 probes only. A successful getter is evidence of a call, not its semantics.
-SPCP0 = {}
-local P = SPCP0
-P.VERSION = "P0-B-587.615"
-P.Families = {DISTRICT_CAMPUS="RESEARCH", DISTRICT_THEATER="CULTURE",
-  DISTRICT_INDUSTRIAL_ZONE="INDUSTRY", DISTRICT_COMMERCIAL_HUB="COMMERCE"}
-P.WorkTypes = {GREATWORKOBJECT_WRITING=true, GREATWORKOBJECT_MUSIC=true,
+-- Optional manual probes and diagnostic sinks. No production registration or writes.
+SPCProbe={}
+local M=SPCProbe
+local P=SPCP0
+M.WorkTypes = {GREATWORKOBJECT_WRITING=true, GREATWORKOBJECT_MUSIC=true,
   GREATWORKOBJECT_LANDSCAPE=true, GREATWORKOBJECT_PORTRAIT=true,
   GREATWORKOBJECT_RELIGIOUS=true, GREATWORKOBJECT_SCULPTURE=true,
   GREATWORKOBJECT_ARTIFACT=true}
-P.Specs = {{id=250,cost=390,charge=260},{cost=630,charge=420},{cost=1125,charge=750},
-  {cost=1500,charge=1000},{cost=2040,charge=1360}}
--- D0012: shared denomination catalog; floor speed-scaled Crew Production for display and execution.
-function P.CrewBase(kind)
- for _,s in ipairs(P.Specs) do if kind=='UNIT_SPC_CREW_'..(s.id or s.charge) then return s.charge end end
-end
-function P.CrewAmount(kind)
- local base=P.CrewBase(kind);assert(base,'CREW_TYPE_UNKNOWN')
- local speed=GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
- local n=speed and speed.CostMultiplier
- assert(type(n)=='number' and n>0 and n<math.huge,'GAME_SPEED_UNKNOWN')
- return math.floor(base*n/100)
-end
-P.Discounts = {10,20,30,40}
 
--- Do not traverse engine tables, invoke __tostring, or print unbounded values.
-function P.Scalar(value)
-  local kind=type(value)
-  if kind=="string" then return value:sub(1,512) end
-  if kind=="nil" or kind=="boolean" or kind=="number" then return tostring(value) end
-  return "<"..kind..":not-inspected>"
-end
-
--- Player.IsHuman is available in Gameplay and UI; configuration methods differ by context.
--- IDs identify players, not human status: never infer eligibility from playerID == 0.
-function P.IsTestPlayer(playerID)
-  local config=PlayerConfigurations and PlayerConfigurations[playerID]
-  local ok,civ=P.Call(config,"GetCivilizationTypeName")
-  local leaderOK,leader=P.Call(config,"GetLeaderTypeName")
-  if not ok or not leaderOK then return false,"玩家配置暂不可读","UNKNOWN" end
-  -- B263: exact identity pairs; legacy pair remains valid for preserved saves.
-  local matched=(civ=="CIVILIZATION_SPC_AMERICA" and leader=="LEADER_SPC_T_ROOSEVELT")
-    or (civ=="CIVILIZATION_SPC_TEST" and leader=="LEADER_SPC_TEST")
-  if not matched then
-    local known=type(civ)=="string" and #civ>0 and type(leader)=="string" and #leader>0
-    return false,"非测试文明或领袖",known and "INELIGIBLE" or "UNKNOWN"
-  end
-  local humanOK,human=P.Call(Players and Players[playerID],"IsHuman")
-  if not humanOK or type(human)~="boolean" then return false,"玩家人类身份暂不可读（Player.IsHuman）","UNKNOWN" end
-  if not human then return false,"AI玩家未启用","INELIGIBLE" end
-  local modeOK,multi=pcall(function() return GameConfiguration.IsAnyMultiplayer() end)
-  if not modeOK or type(multi)~="boolean" then return false,"单人模式暂不可读（IsAnyMultiplayer）","UNKNOWN" end
-  if multi then return false,"多人模式未支持","INELIGIBLE" end
-  return true,nil,"ELIGIBLE"
-end
-
-function P.Summary(playerID,cityID)
+function M.Summary(playerID,cityID)
   local out={}
   if not P.IsTestPlayer(playerID) then return "OUTSIDE_TEST_CIV" end
   local city=cityID and Players[playerID]:GetCities():FindID(cityID)
@@ -79,26 +32,7 @@ function P.Summary(playerID,cityID)
   return table.concat(out,"\n")
 end
 
-function P.Field(object, key)
-  if object == nil then return nil end
-  local ok, value = pcall(function() return object[key] end)
-  if ok then return value end
-end
-function P.Call(object, method, ...)
-  local f = P.Field(object, method)
-  if type(f) ~= "function" then return false, "ABSENT" end
-  return pcall(f, object, ...)
-end
-function P.Rows(name)
-  local info = P.Field(GameInfo, name)
-  if info == nil then return nil, "TABLE_ABSENT" end
-  local rows = {}
-  local ok, err = pcall(function() for row in info() do rows[#rows+1] = row end end)
-  if not ok then return nil, tostring(err) end
-  return rows
-end
-function P.Info(name, key) return P.Field(P.Field(GameInfo, name), key) end
-function P.Encode(v, seen)
+function M.Encode(v, seen)
   if type(v) ~= "table" then return tostring(v) end
   seen = seen or {}
   if seen[v] then return "<cycle>" end
@@ -106,29 +40,13 @@ function P.Encode(v, seen)
   local keys, out = {}, {}
   for k in pairs(v) do keys[#keys+1] = k end
   table.sort(keys, function(a,b) return tostring(a)<tostring(b) end)
-  for _,k in ipairs(keys) do out[#out+1] = tostring(k).."="..P.Encode(v[k],seen) end
+  for _,k in ipairs(keys) do out[#out+1] = tostring(k).."="..M.Encode(v[k],seen) end
   seen[v] = nil
   return "{"..table.concat(out,",").."}"
 end
-function P.Family(districtType)
-  -- Direct families already won before replacement traversal; avoid allocating
-  -- the replacement table for that common, fully determined result.
-  if districtType and P.Families[districtType] then return P.Families[districtType] end
-  local seen = {}
-  local replacements = P.Rows("DistrictReplaces") or {}
-  while districtType and not seen[districtType] do
-    if P.Families[districtType] then return P.Families[districtType] end
-    seen[districtType] = true
-    local nextType
-    for _,r in ipairs(replacements) do
-      if r.CivUniqueDistrictType == districtType then nextType=r.ReplacesDistrictType; break end
-    end
-    districtType = nextType
-  end
-end
 
 -- Base-input oracle only; no injection or prediction of native modifiers/overflow.
-function P.CrewPreview(charge, cost, progress, kind)
+function M.CrewPreview(charge, cost, progress, kind)
   if kind~="DISTRICT" and kind~="BUILDING" and kind~="WONDER" then return nil,"INVALID_TARGET" end
   local values={charge,cost,progress}
   for i=1,3 do
@@ -140,14 +58,14 @@ function P.CrewPreview(charge, cost, progress, kind)
   return {applied=applied,wasted=charge-applied,nextTarget=0}
 end
 
-function P.Snapshot(context, playerID, reason, cityID)
+function M.Snapshot(context, playerID, reason, cityID)
   if not P.IsTestPlayer(playerID) then return "OUTSIDE_TEST_CIV: capture refused",false end
   local lines = {}
   local unavailable, traversalErrors = 0, 0
   local turn = Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or "?"
   local function log(key, value)
     lines[#lines+1] = "[SPC]["..P.VERSION.."]["..context.."][turn="..tostring(turn)
-      .."][player="..tostring(playerID).."] "..key.." "..P.Encode(value)
+      .."][player="..tostring(playerID).."] "..key.." "..M.Encode(value)
   end
   local function read(key, object, method, ...)
     local ok,v = P.Call(object,method,...)
@@ -241,7 +159,7 @@ function P.Snapshot(context, playerID, reason, cityID)
           local cost=read(key.." TARGET_COST",queue,"Get"..stem.."Cost",row.Index)
           local progress=read(key.." TARGET_PROGRESS",queue,"Get"..stem.."Progress",row.Index)
           for _,spec in ipairs(P.Specs) do
-            local preview,status=P.CrewPreview(spec.charge,cost,progress,kind)
+            local preview,status=M.CrewPreview(spec.charge,cost,progress,kind)
             log(key.." CREW_DRY_RUN",{kind=kind,spec=spec,result=preview,error=status,status="BASE_INPUT_ONLY_NO_NATIVE_PREDICTION"})
           end
         else log(key.." CREW_TARGET","INVALID_OR_UNRESOLVED_NO_INJECTION") end
@@ -274,7 +192,7 @@ function P.Snapshot(context, playerID, reason, cityID)
                 local work=P.Info("GreatWorks",typeID)
                 log(key.." WORK",{instance=instance,typeID=typeID,type=work and work.GreatWorkType,
                   objectType=work and work.GreatWorkObjectType,era=work and work.EraType,slot=slot,
-                  building=b.BuildingType,plot=location,standardCulture=work and P.WorkTypes[work.GreatWorkObjectType]==true})
+                  building=b.BuildingType,plot=location,standardCulture=work and M.WorkTypes[work.GreatWorkObjectType]==true})
                 if work then
                   for _,yr in ipairs(P.Rows("GreatWork_YieldChanges") or {}) do
                     if yr.GreatWorkType==work.GreatWorkType then log(key.." WORK_INTRINSIC",yr) end
@@ -294,7 +212,7 @@ function P.Snapshot(context, playerID, reason, cityID)
 end
 
 -- Selected-city role facts only. No history reconstruction, defaults or writes.
-function P.CityRoleFacts(city)
+function M.CityRoleFacts(city)
   local facts={status="PARTIAL_ROLE_FACTS",sourceContext="GAMEPLAY_PROBE",
     specializationStatus="UNKNOWN_NO_PERSISTENT_WRITER",potentialStatus="UNKNOWN_NO_PERSISTENT_WRITER",
     activeStatus="UNKNOWN_SPECIALIZATION_AND_POTENTIAL",capitalStatus="UNKNOWN",centerStatus="UNKNOWN"}
@@ -326,156 +244,34 @@ function P.CityRoleFacts(city)
   return facts
 end
 
--- Isolated, read-only A004 probes. Never serialize engine objects or call Snapshot.
-function P.FocusProbe(city,action,stage)
-  local function get(object,method,...)
-    stage("BEFORE_"..method)
-    local ok,value=P.Call(object,method,...)
-    if not ok then error(method..":"..P.Scalar(value)) end
-    return value
-  end
-  local out={"city="..P.Scalar(get(city,"GetID")).." mode="..action}
-  if action=="SPECIALISTS" then
-    local owner=get(city,"GetOwner")
-    local cityID=get(city,"GetID")
-    local districts=get(Players[owner],"GetDistricts")
-    stage("BEFORE_PLAYER_DISTRICT_MEMBERS")
-    local method=P.Field(districts,"Members")
-    if type(method)~="function" then error("PLAYER_DISTRICT_MEMBERS_ABSENT") end
-    local iterator,state,key=method(districts)
-    if type(iterator)~="function" then error("PLAYER_DISTRICT_ITERATOR_INVALID") end
-    local scanned,count=0,0
-    for _,d in iterator,state,key do
-      scanned=scanned+1
-      if scanned>512 then error("PLAYER_DISTRICT_SCAN_LIMIT") end
-      local districtCity=get(d,"GetCity")
-      if districtCity and get(districtCity,"GetOwner")==owner and get(districtCity,"GetID")==cityID then
-      local info=P.Info("Districts",get(d,"GetType"))
-      if not info then error("DISTRICT_DEFINITION_MISSING") end
-      if info.RequiresPopulation==true or info.RequiresPopulation==1 or P.Families[info.DistrictType] then
-        count=count+1
-        if count>6 then error("DISPLAY_LIMIT: choose city with at most 6 specialty districts") end
-        local x,y=get(d,"GetX"),get(d,"GetY")
-        stage("BEFORE_GetPlot")
-        local plot=Map.GetPlot(x,y)
-        local workers=get(plot,"GetWorkerCount")
-        if type(workers)~="number" or workers<0 or workers%1~=0 then error("WORKERS_INVALID") end
-        local complete=get(d,"IsComplete")
-        if type(complete)~="boolean" then error("IsComplete:NON_BOOLEAN") end
-        out[#out+1]=P.Scalar(info.DistrictType).." workers="..workers.." complete="..tostring(complete)
-      end
-    end
-    end -- selected city filter
-    if count==0 then out[#out+1]="NO_SPECIALTY_DISTRICT (not a specialist test pass)" end
-  else error("UNKNOWN_FOCUS_ACTION") end
-  out[#out+1]="RAW_API_ONLY | USER_GAME_TEST_REQUIRED"
-  return table.concat(out,"\n")
-end
+function M.Stage(line)print(line)end
+local function insight(line)print('[SPC][B191][N1_INSIGHT] '..line)end
 
--- Attach once per Lua context. Protect only the optional scalar notification,
--- never the native read, write, or consumer that follows it.
-local function noObservation()end
-local function tap(fn)
- if not fn then return noObservation end
- return function(key,value)pcall(fn,key,value)end
-end
-P.Count,P.Observe=noObservation,noObservation
-pcall(function()
- include('PerformanceCounters')
- local m=SPCPerformance
- if m then P.Count,P.Observe=tap(m.Count),tap(m.Observe) end
-end)
-function P.HasBuilding(object,id) P.Count('building_check');return object:HasBuilding(id) end
--- Native mutations can reenter or apply and then throw. Both boundaries invalidate read windows.
-local function factWrite(carrier,fn,...)
- local service=P.FactReadService;local ticket=service and service.BeginWrite('NATIVE_MUTATION',carrier)
- local function pack(...)return {n=select('#',...),...}end
- local result=pack(pcall(fn,...))
- if ticket then service.EndWrite(ticket)end
- if not result[1]then error(result[2],0)end
- ExposedMembers.SPC_RuntimeUIRevision=(ExposedMembers.SPC_RuntimeUIRevision or 0)+1
- return unpack(result,2,result.n)
-end
-local function carrierScope(id,witness)
- if not witness or witness.index~=id then return end
- local row=P.Info('Buildings',id)
- if row and row.Index==id and (row.InternalOnly==true or row.InternalOnly==1)
-  and type(row.BuildingType)=='string' and row.BuildingType:match('^BUILDING_SPC_')then return witness end
-end
-function P.CreateBuilding(object,id,witness)
- P.Count('building_create');return factWrite(carrierScope(id,witness),object.CreateBuilding,object,id)
-end
-function P.RemoveBuilding(object,id,witness)
- P.Count('building_remove');return factWrite(carrierScope(id,witness),object.RemoveBuilding,object,id)
-end
-function P.SetProperty(object,key,value)
- P.Count('property_write');return factWrite(nil,object.SetProperty,object,key,value)
-end
--- A live non-trader is a reliable negative. Missing/removed/unknown unit is not.
-function P.RouteUnitRelevant(pid,id,acceptedTraders)
- if type(pid)~='number' or type(id)~='number' then return true end
- -- Removed units cannot be classified from FindID. A complete accepted snapshot,
- -- including the empty set, is routing evidence only; it grants no route facts.
- -- Use only for removal, since a newly starting trader may not be in that set.
- if type(acceptedTraders)=='table' then return acceptedTraders[id]~=nil end
- local player=Players and Players[pid]
- if not player then return true end
- local ok,u=pcall(function() return player:GetUnits():FindID(id) end)
- if not ok or not u then return true end
- local good,info=pcall(function() return P.Info('Units',u:GetType()) end)
- if not good or not info or info.MakeTradeRoute==nil then return true end
- return info.MakeTradeRoute==true or info.MakeTradeRoute==1
-end
-
--- B213: explicit selected-city report only. No team, effect writer or event scan.
-function P.DescribeCultureInsights(pid,city,store)
- local ok,report,logs=pcall(function()
-  assert(city and city:GetOwner()==pid,'INSIGHT_CITY_UNAVAILABLE')
-  assert(store and type(store.ExpeditionInsights)=='function','INSIGHT_STORE_UNAVAILABLE')
-  local cfg=PlayerConfigurations and PlayerConfigurations[pid]
-  local own=cfg and cfg:GetCivilizationTypeName()
-  assert(type(own)=='string' and own:match('^CIVILIZATION_[A-Z0-9_]+$'),'INSIGHT_OWNER_UNKNOWN')
-  local records=store.ExpeditionInsights(pid,city)
-  assert(type(records)=='table','INSIGHT_HISTORY_UNKNOWN')
-  local keys,groups={},{}
-  local labels={PEOPLE='风土考察',WORKS='艺文采撷',PLACES='奇观巡礼'}
-  local effective=0
-  for key,v in pairs(records)do
-   assert(type(v)=='table' and type(v.civ)=='string' and v.civ:match('^CIVILIZATION_[A-Z0-9_]+$')
-    and labels[v.category] and key==v.civ..':'..v.category,'INSIGHT_HISTORY_INVALID')
-   keys[#keys+1]=key;assert(#keys<=192,'INSIGHT_HISTORY_LIMIT')
-   groups[v.civ]=groups[v.civ] or {};groups[v.civ][v.category]=true
-   if v.civ~=own then effective=effective+1 end
-  end
-  table.sort(keys)
-  local civs={};for civ in pairs(groups)do civs[#civs+1]=civ end;table.sort(civs)
-  local function label(key)
-   local found=Locale and Locale.Lookup and Locale.Lookup(key)
-   return found or key
-  end
-  local lines={label('LOC_SPC_CULTURE_INSIGHTS_TITLE')..' · '..label(city:GetName()),
-   '历史记录：'..#keys..'份　当前有效：'..effective..'份',
-   '自身文明的记录保留，但不计入当前有效数量。',
-   '历史记录不等于当前网络收益；旅游倍率和网络接收状态分别显示。'}
-  if #keys==0 then lines[#lines+1]='本城尚无成功考察记录。' end
-  for _,civ in ipairs(civs)do
-   local row=GameInfo and GameInfo.Civilizations and GameInfo.Civilizations[civ]
-   local names={};for _,category in ipairs({'PEOPLE','WORKS','PLACES'})do
-    names[#names+1]=labels[category]..(groups[civ][category] and '：已完成' or '：未完成')
-   end
-   lines[#lines+1]=label(row and row.Name or civ)..(civ==own and '（自身文明，暂不计入）' or '')
-   lines[#lines+1]=table.concat(names,'　')
-  end
-  local out={'status=KNOWN owner='..pid..' city='..city:GetID()..' historical='..#keys..' effective='..effective}
-  for _,key in ipairs(keys)do local v=records[key]
-   out[#out+1]='civ='..v.civ..' category='..v.category..' effective='..tostring(v.civ~=own)
-  end
-  return table.concat(lines,'\n'),out
- end)
- if not ok then
-  print('[SPC][B191][N1_INSIGHT] status=UNKNOWN')
-  return '文化见闻暂不可读（UNKNOWN）；未将未知历史显示为0。请选中己方城市后再读取。'
+-- Only validated scalar keys leave the selected-city report. Sort this detached list.
+function M.History(pid,cid,own,effective,keys)
+ if not keys then insight('status=UNKNOWN');return end
+ table.sort(keys)
+ insight('status=KNOWN owner='..pid..' city='..cid..' historical='..#keys..' effective='..effective)
+ for _,key in ipairs(keys)do
+  local civ,category=key:match('^([^:]+):(.+)$')
+  insight('civ='..civ..' category='..category..' effective='..tostring(civ~=own))
  end
- for _,line in ipairs(logs)do print('[SPC][B191][N1_INSIGHT] '..line)end
- return report
+end
+
+function M.Tourism(pid,cid,percent)
+ insight('kind=TOURISM owner='..pid..' city='..cid..' status='..(percent~=nil and 'KNOWN' or 'UNKNOWN')..' percent='..tostring(percent))
+end
+
+function M.Network(pid,cid,n,workers)
+ insight('kind=NETWORK owner='..pid..' city='..cid..' civilizations='..n..' workers='..workers..' expected='..n*workers)
+end
+
+function M.NetworkWait(v)
+ local key=' owner='..v.owner..' city='..v.city
+ insight('kind=NETWORK_WAIT'..key..' layer='..v.networkLayer..' reason='..v.reason
+  ..' phase='..v.phase..' errorClass='..v.errorClass..' errorFile='..v.errorFile
+  ..' errorLine='..tostring(v.errorLine or 'NONE')..' ready='..tostring(v.ready)..' bridgeReady='..tostring(v.bridgeReady))
+ insight('kind=NETWORK_INPUT'..key..' validity='..v.networkValidity..' availability='..v.networkAvailability
+  ..' inputRevision='..v.networkInputRevision..' derivedFor='..v.networkDerivedFor
+  ..' revalidation='..v.networkRevalidation..' error='..v.networkError)
 end

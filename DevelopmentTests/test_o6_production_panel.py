@@ -103,7 +103,7 @@ def panel(hd=False, heroes=False, *, without_global_table=False):
                 context.execute('local RightClickProductionItem_BASE=RightClickProductionItem\n' +
                                 function(raw.decode(), 'function RightClickProductionItem('))
             return
-        if name == 'Probe':
+        if name in ('Probe', 'RuntimeCore'):
             return  # The Commerce fixture provides this context's identity double.
         hits = [p for p in vfs.imports if PurePosixPath(p).name == name + '.lua']
         if len(hits) != 1:

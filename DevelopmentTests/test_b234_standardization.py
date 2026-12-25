@@ -252,7 +252,7 @@ class Support(unittest.TestCase):
         tree=ast.parse((R/'DevelopmentTests/test_arch_v2_c2.py').read_text())
         fix=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIX' for t in n.targets))
         self.l=LuaRuntime(unpack_returned_tuples=True)
-        self.l.globals().include=lambda n:self.l.execute((M/(n+'.lua')).read_text()) if n!='Probe' else None
+        self.l.globals().include=lambda n:self.l.execute((M/(n+'.lua')).read_text()) if n!='RuntimeCore' else None
         self.l.execute(fix)
         self.l.execute("P.Count=function()end;P.Families={DISTRICT_CAMPUS='RESEARCH',DISTRICT_INDUSTRIAL_ZONE='INDUSTRY'};P.Family=function(t)return P.Families[t]end;for _,v in pairs(districts)do v.IsPillaged=function()return false end end")
         self.l.execute((M/'IndustrySupport.lua').read_text())

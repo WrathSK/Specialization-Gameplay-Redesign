@@ -321,7 +321,8 @@ class Wiring(unittest.TestCase):
         self.assertEqual(modinfo.count('<File>ManagementCapacity.lua</File>'), 2)
         self.assertNotIn('GovernorProbe', modinfo)
         self.assertFalse((M / 'Data' / 'GovernorProbe.sql').exists())
-        self.assertNotIn('GovernorGate', (M / 'Probe.lua').read_text())
+        for module in ('Probe.lua', 'RuntimeCore.lua'):
+            self.assertNotIn('GovernorGate', (M / module).read_text())
         for name in ['EngineeringStudyProjects', 'ResearchManuscriptProjects', 'DialogueProjects', 'CrewProjects',
                      'LevelBannerState', 'Restructuring', 'UI/CityPotential', 'UI/UnitPanelActions',
                      'UI/CrewProjectOrder', 'UI/DialogueRefresh']:

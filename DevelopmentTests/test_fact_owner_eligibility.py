@@ -1,4 +1,4 @@
-"""Real Probe eligibility and O2 responsibility consumers with engine doubles."""
+"""RuntimeCore eligibility and O2 responsibility consumers with engine doubles."""
 import unittest
 
 from refactor_harness import ROOT, legacy_source_observation
@@ -8,7 +8,7 @@ from test_investment_fact_responsibility import composition
 def actual_eligibility():
     lua = composition()
     with legacy_source_observation():
-        lua.globals().include('Probe')
+        lua.globals().include('RuntimeCore')
     lua.execute("""
 local oldGameConfiguration=GameConfiguration
 GameConfiguration=setmetatable({IsAnyMultiplayer=function()

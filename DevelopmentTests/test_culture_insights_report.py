@@ -7,7 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 def fixture():
     lua=LuaRuntime(unpack_returned_tuples=True)
     lua.execute('include=function()end;SPCPerformance={Count=function()end,Observe=function()end}')
-    lua.execute((ROOT/'Mod/Probe.lua').read_text())
+    for module in ('RuntimeCore', 'SelectedCityReports', 'Probe'):
+        lua.execute((ROOT/'Mod'/f'{module}.lua').read_text())
     lua.execute("""
     logs={};print=function(s)logs[#logs+1]=s end
     Locale={Lookup=function(k)return k end};GameInfo={Civilizations={}}
@@ -15,7 +16,7 @@ def fixture():
     city={GetOwner=function()return 2 end,GetID=function()return 9 end,GetName=function()return 'Archive City' end}
     records={};reads=0;store={ExpeditionInsights=function(pid,c)assert(pid==2 and c==city);reads=reads+1;return records end}
     function add(civ,cat)records[civ..':'..cat]={civ=civ,category=cat,turn=5}end
-    function read()return SPCP0.DescribeCultureInsights(2,city,store)end
+    function read()return SPCSelectedCityReports.CultureInsights(2,city,store,SPCProbe.History)end
     """)
     return lua
 
@@ -55,7 +56,7 @@ class InsightReportTests(unittest.TestCase):
     def test_gameplay_action_only_routes_to_reader(self):
         source=(ROOT/'Mod/Gameplay.lua').read_text()
         block=source.split("if params.Action=='CULTURE_INSIGHTS_READ' then",1)[1].split("if params.Action=='RESEARCH_TRADITION_READ'",1)[0]
-        self.assertIn('P.DescribeCultureInsights',block)
+        self.assertIn('SPCSelectedCityReports.CultureInsights',block)
         for forbidden in ['AddExpeditionInsight','Import(','.Request(','.Refresh(','.Write(']:self.assertNotIn(forbidden,block)
 
 if __name__=='__main__':unittest.main()

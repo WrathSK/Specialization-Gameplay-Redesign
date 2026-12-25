@@ -32,7 +32,7 @@ end
   if type(value)~='string'then return 'UNKNOWN'end
   return (value:match('(CN_[A-Z0-9_]+)') or value:match('([A-Z][A-Z0-9_]+)$') or 'READ_ERROR'):sub(1,48)
  end
-function M.Start(P,shared,trace)
+function M.Start(P,shared,trace,onNetwork,onWait)
  local store=assert(shared.CityProgressionStore,'CN_STORE_REQUIRED')
  local d={ready=false,busy=false,records={},errors={},changes=0};shared.CultureNetwork=d
  local dependents=SPCReverseDependencies.New()
@@ -480,26 +480,23 @@ function M.Start(P,shared,trace)
   local failure=d.failure or classifyFailure(err or workerError,
    layer=='CITY' and 'CITY_RECONCILIATION' or layer=='NETWORK' and 'NETWORK_INPUT' or 'REPORT_FACTS')
   local reason=err and failure.errorCode or not d.ready and 'CN_NOT_READY' or diagnosticCode(workerError or 'CN_REPORT_PENDING')
-  local fields={'kind=NETWORK_WAIT','owner='..pid,'city='..c:GetID(),
-   'layer='..layer,'reason='..reason,'phase='..failure.phase,'errorClass='..failure.errorClass,
-   'errorFile='..failure.errorFile,'errorLine='..tostring(failure.errorLine or 'NONE'),'ready='..tostring(d.ready),
-   'bridgeReady='..tostring(bridge and bridge.ready==true)}
-  if not quiet then print('[SPC][B191][N1_INSIGHT] '..table.concat(fields,' '))end
-  fields={'kind=NETWORK_INPUT','owner='..pid,'city='..c:GetID()}
-  for _,k in ipairs({'validity','availability','inputRevision','derivedFor','revalidation','error'})do
-   fields[#fields+1]=k..'='..diagnosticCode(b and b[k])
+  -- Observers receive separate projections. Neither receives the record or its failure table.
+  local function projection()
+   return {owner=pid,city=c:GetID(),networkLayer=layer,
+    reason=reason,ready=d.ready,bridgeReady=bridge and bridge.ready==true,
+    phase=failure.phase,errorCode=failure.errorCode,errorClass=failure.errorClass,errorFile=failure.errorFile,errorLine=failure.errorLine,
+    networkValidity=diagnosticCode(b and b.validity),networkAvailability=diagnosticCode(b and b.availability),
+    networkInputRevision=diagnosticCode(b and b.inputRevision),networkDerivedFor=diagnosticCode(b and b.derivedFor),
+    networkRevalidation=diagnosticCode(b and b.revalidation),networkError=diagnosticCode(b and b.error)}
   end
-  if not quiet then print('[SPC][B191][N1_INSIGHT] '..table.concat(fields,' '))end
+  if not quiet and onWait then pcall(function()onWait(projection())end)end
   -- One replaceable signature, no per-city history. Existing ring/budget only.
   if trace then pcall(function()
-   local signature=pid..':'..c:GetID()..':'..layer..':'..reason..':'..tostring(d.ready)..':'..tostring(bridge and bridge.ready==true)..':'..table.concat(fields,' ')
+   local v=projection()
+   local signature=table.concat({pid,v.city,layer,reason,tostring(v.ready),tostring(v.bridgeReady),
+    v.networkValidity,v.networkAvailability,v.networkInputRevision,v.networkDerivedFor,v.networkRevalidation,v.networkError},':')
    if signature~=lastWait then
-    trace('NETWORK_WAIT',{owner=pid,city=c:GetID(),networkLayer=layer,
-     reason=reason,ready=d.ready,bridgeReady=bridge and bridge.ready==true,
-     phase=failure.phase,errorCode=failure.errorCode,errorClass=failure.errorClass,errorFile=failure.errorFile,errorLine=failure.errorLine,
-     networkValidity=diagnosticCode(b and b.validity),networkAvailability=diagnosticCode(b and b.availability),
-     networkInputRevision=diagnosticCode(b and b.inputRevision),networkDerivedFor=diagnosticCode(b and b.derivedFor),
-     networkRevalidation=diagnosticCode(b and b.revalidation),networkError=diagnosticCode(b and b.error)})
+    trace('NETWORK_WAIT',v)
     lastWait=signature
    end
   end)end
@@ -555,7 +552,7 @@ function M.Start(P,shared,trace)
   end
   if trace then pcall(observe,pid,c,nil,workers)end
   lastWait=nil -- Permit a later report; the shared ring still applies its own dedup/budget.
-  print('[SPC][B191][N1_INSIGHT] kind=NETWORK owner='..pid..' city='..c:GetID()..' civilizations='..p.n..' workers='..workers..' expected='..p.n*workers)
+  if onNetwork then pcall(onNetwork,pid,cityID,p.n,workers)end
   return '文化网络｜完整文明 '..p.n..'｜本专业工作专家 '..workers..'\n每名额外 +'..p.n..' 文化；本城预期 +'..p.n*workers..' 文化。'
  end
  function d.Report(pid,c,details)

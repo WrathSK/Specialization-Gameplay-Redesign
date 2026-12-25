@@ -80,7 +80,7 @@ def city_view(mode):
         # Keep the existing city/eligibility and native control doubles. The
         # actual UI code, reply ports, view logic and observer includes run.
         ctx.execute('SPCExpeditionTrainingDiagnostics=nil;recordAttempts=0')
-        observer_include(ctx,mode,skip=('Probe',))
+        observer_include(ctx,mode,skip=('Probe','RuntimeCore'))
         ctx.load('UI/CityPotential')
 
     with patch.object(test_culture_institutions,'LuaRuntime',lambda:ctx.lua):

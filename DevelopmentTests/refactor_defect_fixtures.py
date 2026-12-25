@@ -78,7 +78,7 @@ end
     # Includes are isolated module doubles except the composition helper introduced by S3.
     def include(name):
         if name in ('RuntimeComposition','SafeCallbacks','ReadinessLatch','FactChanges','FactConsumerBindings','EffectiveFacts','RuntimeWork','NativeFacts','TimedProjectReaders') and (c.root/'Mod'/f'{name}.lua').exists():return c.load(name)
-        if name=='Probe':return
+        if name in ('Probe','RuntimeCore'):return
         if name=='ReadinessSummary':
             c.execute('SPCReadinessSummary={Start=function()return {Seal=function()sealed=true end}end}')
         elif name=='ExpeditionTrainingDiagnostics':

@@ -108,10 +108,10 @@ def fixture():
       function view()return com.views['0:'..c.id]end
     ''')
     # Execute the actual native write/barrier seam, not a mock that accepts a fence.
-    probe = (MOD/'Probe.lua').read_text()
-    start = probe.index('local function factWrite(')
-    end = probe.index('-- A live non-trader', start)
-    v.execute('local P=P\n'+probe[start:end])
+    core = (MOD/'RuntimeCore.lua').read_text()
+    start = core.index('local function factWrite(')
+    end = core.index('-- A live non-trader', start)
+    v.execute('local P=P\n'+core[start:end])
     with legacy_source_observation():
         v.globals().include('Commerce')
     v.execute("SPCCommerce.Start(P,shared);com=shared.Commerce")

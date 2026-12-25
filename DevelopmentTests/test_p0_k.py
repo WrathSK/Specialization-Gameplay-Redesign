@@ -193,9 +193,9 @@ class Fixture:
         self.loaded = set()
 
         def include(name):
-            # The test owns P and engine stubs; the production Probe has unrelated
+            # The test owns P and engine stubs; RuntimeCore has unrelated
             # game APIs. DiagnosticLog is not required for assertions here.
-            if name in {"Probe", "DiagnosticLog"} or name in self.loaded:
+            if name in {"RuntimeCore", "Probe", "DiagnosticLog"} or name in self.loaded:
                 return
             self.loaded.add(name)
             self.lua.execute((m / (name + ".lua")).read_text())

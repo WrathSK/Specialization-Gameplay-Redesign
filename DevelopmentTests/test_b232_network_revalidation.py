@@ -37,7 +37,7 @@ def pipeline(async_send=False):
     ''')
     l.globals().asyncSend = async_send
     def include(name):
-        if name != 'Probe':
+        if name != 'RuntimeCore':
             l.execute((M / (name + '.lua')).read_text())
     l.globals().include = include
     l.execute((M / 'UI/BackgroundRoutes.lua').read_text())

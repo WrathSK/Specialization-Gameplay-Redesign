@@ -69,7 +69,7 @@ end
 if official then GetData=getProductionData else GetDataHelper=getProductionData end
 
 -- Normal native project operation is retained; start only after the selected target is readable.
-include('Probe')
+include('RuntimeCore')
 if observers then pcall(function()
  local list=observers.RestructuringList(SPCP0,'UNIT_SPC_RESTRUCTURING_TEAM')
  if list then adapters.Barrier('Render',20,list)end

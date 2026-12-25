@@ -2,7 +2,7 @@ if not SPCIdentityEqual then include('IdentityEqual')end
 local sameIdentity=SPCIdentityEqual.Same
 -- B266: event-driven selected-city reads isolated from native layout failures. The legacy context name
 -- is retained for package continuity; no WorldTracker badge or update timer.
-include('Probe')
+include('RuntimeCore')
 include('InstitutionPresentation')
 include('LevelBannerModel')
 include('SafeCallbacks')

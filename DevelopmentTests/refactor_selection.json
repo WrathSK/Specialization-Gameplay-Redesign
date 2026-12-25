@@ -247,7 +247,15 @@
       "test_runtime_isolation.UILogIsolation.test_dialogue_retains_first_error_releases_busy_and_delivers_next_input",
       "test_runtime_isolation.UILogIsolation.test_dialogue_unchanged_transport_ack_and_retry_budget",
       "test_runtime_isolation.UILogIsolation.test_gpp_first_cause_retry_limit_and_next_city",
-      "test_runtime_isolation.UILogIsolation.test_gpp_reentrant_worker_merge_survives_failed_log"
+      "test_runtime_isolation.UILogIsolation.test_gpp_reentrant_worker_merge_survives_failed_log",
+      "test_runtime_isolation.ProductionSeparation.test_one_production_table_per_context_and_all_startup_records",
+      "test_runtime_isolation.ProductionSeparation.test_player_gate_family_crew_and_route_evidence_survive_joint_removal",
+      "test_runtime_isolation.ProductionSeparation.test_probe_alone_can_disappear_without_replacing_production_or_counter_services",
+      "test_runtime_isolation.ProductionSeparation.test_production_wrappers_lose_only_crew_diagnostic_hook",
+      "test_runtime_isolation.ProductionSeparation.test_route_acknowledgement_and_two_worker_changes_with_no_observers",
+      "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
+      "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
+      "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2875,7 +2883,15 @@
       "test_runtime_isolation.UILogIsolation.test_dialogue_retains_first_error_releases_busy_and_delivers_next_input",
       "test_runtime_isolation.UILogIsolation.test_dialogue_unchanged_transport_ack_and_retry_budget",
       "test_runtime_isolation.UILogIsolation.test_gpp_first_cause_retry_limit_and_next_city",
-      "test_runtime_isolation.UILogIsolation.test_gpp_reentrant_worker_merge_survives_failed_log"
+      "test_runtime_isolation.UILogIsolation.test_gpp_reentrant_worker_merge_survives_failed_log",
+      "test_runtime_isolation.ProductionSeparation.test_one_production_table_per_context_and_all_startup_records",
+      "test_runtime_isolation.ProductionSeparation.test_player_gate_family_crew_and_route_evidence_survive_joint_removal",
+      "test_runtime_isolation.ProductionSeparation.test_probe_alone_can_disappear_without_replacing_production_or_counter_services",
+      "test_runtime_isolation.ProductionSeparation.test_production_wrappers_lose_only_crew_diagnostic_hook",
+      "test_runtime_isolation.ProductionSeparation.test_route_acknowledgement_and_two_worker_changes_with_no_observers",
+      "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
+      "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
+      "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
     ]
   },
   "counterexamples": {},
@@ -2948,13 +2964,15 @@
       "test_shared_diagnostics.IndustryIsolation",
       "test_shared_diagnostics.NetworkIsolation",
       "test_shared_diagnostics.ExpeditionIsolation",
-      "test_runtime_isolation.CounterIsolation"
+      "test_runtime_isolation.CounterIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
       "test_refactor_s4a",
       "test_refactor_s5d3",
-      "test_runtime_isolation.UILogIsolation"
+      "test_runtime_isolation.UILogIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/PerformanceCounters.lua": [
       "test_o7_runtime_gc",
@@ -3060,7 +3078,8 @@
     "Mod/UI/IndustryRefresh.lua": [
       "test_refactor_s4a",
       "test_refactor_s9e2",
-      "test_refactor_s9e2b"
+      "test_refactor_s9e2b",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/NetworkInput.lua": [
       "test_refactor_s4b",
@@ -3076,7 +3095,8 @@
       "test_refactor_s4b",
       "test_refactor_s6d",
       "test_refactor_s6g.ScopedTopology",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3102,7 +3122,8 @@
       "test_refactor_s9e3",
       "test_reception_capital.ReceptionCapital",
       "test_shared_diagnostics.ExpeditionIsolation",
-      "test_runtime_isolation.CounterIsolation"
+      "test_runtime_isolation.CounterIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/CultureInspirationModel.lua": [
       "test_refactor_a8"
@@ -3207,7 +3228,8 @@
     "Mod/UI/GPPRefresh.lua": [
       "test_refactor_s5d4b2",
       "test_runtime_isolation.CounterIsolation",
-      "test_runtime_isolation.UILogIsolation"
+      "test_runtime_isolation.UILogIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/ResearchInfrastructure.lua": [
       "test_refactor_s5d4c2.TargetKernel",
@@ -3232,7 +3254,8 @@
       "test_refactor_s5d4c5"
     ],
     "Mod/CultureInsightsTourism.lua": [
-      "test_refactor_s5d4c6"
+      "test_refactor_s5d4c6",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/ResearchTraditionEffects.lua": [
       "test_refactor_s5d4c7"
@@ -3263,7 +3286,8 @@
       "test_refactor_s6e.UIQuotes",
       "test_refactor_s6e.RetainedSidebar",
       "test_reception_capital.ReceptionCapital",
-      "test_capital_isolation.CapitalIsolation"
+      "test_capital_isolation.CapitalIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/UnitPanelActions.lua": [
       "test_refactor_s6h.Panel",
@@ -3271,13 +3295,15 @@
       "test_refactor_s6h.ActualTargets",
       "test_refactor_s6h.ActualConsumption",
       "test_refactor_s9c3",
-      "test_refactor_s9c4b"
+      "test_refactor_s9c4b",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/UnitTargetMarkers.lua": [
       "test_refactor_s6h.Panel",
       "test_refactor_s6h.Markers",
       "test_refactor_s6h.ActualTargets",
-      "test_refactor_s6h.ActualConsumption"
+      "test_refactor_s6h.ActualConsumption",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UnitTargets.lua": [
       "test_o4_crew_wonder_site",
@@ -3416,18 +3442,20 @@
       "test_refactor_s9c4a",
       "test_refactor_s9c4b"
     ],
-    "Mod/Probe.lua": [
+    "Mod/RuntimeCore.lua": [
       "test_o7_runtime_gc",
       "test_refactor_s9e1",
       "test_o8_residual_cleanup",
-      "test_runtime_isolation.CounterIsolation"
+      "test_runtime_isolation.CounterIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/ResearchCrossSample.lua": [
       "test_refactor_s9e2"
     ],
     "Mod/UI/ResearchCrossRefresh.lua": [
       "test_refactor_s9e2",
-      "test_refactor_s9e2b"
+      "test_refactor_s9e2b",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/NetworkBoost.lua": [
       "test_refactor_s9e3"
@@ -3452,7 +3480,8 @@
       "test_refactor_s3.Adapters",
       "test_refactor_s9a3e.ActualUI",
       "test_o7_production_report",
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/CrewProjectUI.lua": [
       "test_o4_crew_wonder_site",
@@ -3493,7 +3522,8 @@
       "test_environment_assembly.UIBaseSelection"
     ],
     "Mod/UI/P0Panel.lua": [
-      "test_o8_residual_cleanup"
+      "test_o8_residual_cleanup",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/SpecializationP0.modinfo": [
       "test_o8_residual_cleanup"
@@ -3554,25 +3584,47 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/UI/CityPotential.lua": [
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/ExpeditionSpyActivity.lua": [
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/ExpeditionSpyWindow.lua": [
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/ExpeditionTrainingName.lua": [
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/ExpeditionTrainingUI.lua": [
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/UI/ManagementCapacityPreview.lua": [
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/DiagnosticLog.lua": [
       "test_runtime_isolation.UILogIsolation"
+    ],
+    "Mod/Probe.lua": [
+      "test_culture_insights_report",
+      "test_runtime_isolation.ProductionSeparation"
+    ],
+    "Mod/SelectedCityReports.lua": [
+      "test_culture_insights_report",
+      "test_runtime_isolation.ProductionSeparation"
+    ],
+    "Mod/UI/CommercePanel.lua": [
+      "test_runtime_isolation.ProductionSeparation"
+    ],
+    "Mod/UI/DevelopmentInvestmentPanel.lua": [
+      "test_runtime_isolation.ProductionSeparation"
+    ],
+    "Mod/UI/UnitSites.lua": [
+      "test_runtime_isolation.ProductionSeparation"
     ]
   },
   "exclusions": {
@@ -3626,7 +3678,7 @@
     "Mod/Lv2Housing.lua|MEASURED_MISSING_EVENT": 3,
     "Mod/Lv3Effects.lua|SCOPED_WRAPPER_PLAYER_LOOP": 1,
     "Mod/Lv3Support.lua|SCOPED_WRAPPER_PLAYER_LOOP": 1,
-    "Mod/Probe.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
+    "Mod/RuntimeCore.lua|PROPERTY_PRODUCER_OWNERSHIP": 1,
     "Mod/ResearchApply.lua|MEASURED_MISSING_EVENT": 3,
     "Mod/ResearchApply.lua|SCOPED_WRAPPER_PLAYER_LOOP": 1,
     "Mod/ResearchChair.lua|MEASURED_MISSING_EVENT": 3,
@@ -3740,6 +3792,22 @@
       "after": 1,
       "reason": "Registered at the first full regression after the B558-B564 probe batches (targeted tests only). The isolated ownership probe observes CityConquered/CityBuilt read-only and feeds no business module; deleting the file and its pcall startup line leaves production unchanged.",
       "evidence": "DevelopmentTests/test_city_ownership_cases.py probe cases; native sessions listed in Native_Engine_Observations city ownership section."
+    },
+    {
+      "stage": "B588",
+      "key": "Mod/Probe.lua|PROPERTY_PRODUCER_OWNERSHIP",
+      "before": 1,
+      "after": 0,
+      "reason": "The existing P.SetProperty native write fence moves intact from Probe to RuntimeCore. One site total. No change to property keys, tickets, UI revision or automatic writers.",
+      "evidence": "B587.615 and B588.616 have identical text from P.HasBuilding through P.SetProperty. DevelopmentTests/test_runtime_isolation.py exercises the production fence with and without observers."
+    },
+    {
+      "stage": "B588",
+      "key": "Mod/RuntimeCore.lua|PROPERTY_PRODUCER_OWNERSHIP",
+      "before": 0,
+      "after": 1,
+      "reason": "The existing P.SetProperty native write fence moves intact from Probe to RuntimeCore. One site total. No change to property keys, tickets, UI revision or automatic writers.",
+      "evidence": "B587.615 and B588.616 have identical text from P.HasBuilding through P.SetProperty. DevelopmentTests/test_runtime_isolation.py exercises the production fence with and without observers."
     }
   ],
   "supported_state_changes": {

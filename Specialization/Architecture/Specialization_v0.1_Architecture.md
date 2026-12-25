@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0202
+# Specialization v0.1 Architecture — A0203
 
 Document Owner: Codex
-Architecture Revision: A0202
+Architecture Revision: A0203
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -160,7 +160,8 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 
 | 职责 | 当前直接入口/模块 | 实际边界 |
 |---|---|---|
-| 参与资格和引擎读数 | [Probe](../../Mod/Probe.lua) | 核对专用文明与领袖组合、单人模式和本地人类玩家。这里有生产职责，不能按文件名整组删除 |
+| 参与资格和原生接口 | [RuntimeCore](../../Mod/RuntimeCore.lua) | 每个上下文各自持有一份 SPCP0。核对专用文明与领袖组合、单人模式和人类玩家，提供原生读写、写入前后失效和 UI 修订号 |
+| 手动查询选中城市 | [SelectedCityReports](../../Mod/SelectedCityReports.lua)、[Gameplay](../../Mod/Gameplay.lua) | 按请求读取专家岗位和文化见闻。Gameplay 保留应答令牌、失败阶段和现有服务的补充报告。移除诊断后仍可使用 |
 | 持久进度与行动 | CityProgressionStore、InvestmentAction | Game侧逐城记录与投资收据；保存失败保持可诊断状态，不补造成功 |
 | 当前专业事实 | CityProgressionStore.Base、ManagementCapacity → EffectiveFacts → CurrentSpecializationFacts | 根据永久进度和已到位容量计算当前等级。档案与临时资格各有自己的有效期 |
 | 变化传播 | NativeFacts、FactChanges、FactConsumerBindings、RuntimeWork | 标记失效，通知受影响的消费者。各能力按需读取权威事实并负责更新和退出 |
@@ -298,7 +299,7 @@ Optional observers may consume published results and failure information. They o
 
 [Gameplay](../../Mod/Gameplay.lua) may attach [CapitalInvestmentDiagnostics](../../Mod/CapitalInvestmentDiagnostics.lua) after production startup. This observer receives detached results. For a failed Store write it can inspect types and scalar values from the existing comparison during that call only, after the Store returns control. The observer selects the fields, formats differences and sends traces. It gets no mutable Store record, takes no additional Property sample and has no return path into the decision.
 
-The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Preserve those responsibilities during the remaining [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
+The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. Preserve the production services below in the [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
 
 **Industry, Crew and restructuring (B583).** [Gameplay](../../Mod/Gameplay.lua) supplies optional result listeners before early history and project publications. The shared observer selects its own roles. Each owner protects just its projection and delivery. Listeners receive scalar fields and no city, unit, ledger or mutable business view. Absent listeners skip template counts and snapshots. [IndustryHistory](../../Mod/IndustryHistory.lua) owns the first failing event, write outcome and existing coverage rule. A failed listener cannot turn a confirmed wonder into a gap. [Restructuring](../../Mod/Restructuring.lua) keeps the operation and cause on the business side. Its settled projection uses the confirmed configuration without an extra Store read. See the [D2 checks](../Status/Specialization_P0_Status.md#d2-isolation).
 
@@ -311,6 +312,12 @@ The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the
 **Performance observations (B586).** Each context binds its optional scalar count and event callbacks once. The protected call ends before the native operation or business callback. If no observer attaches, these notifications have no effect. [NetworkBridge](../../Mod/NetworkBridge.lua) publishes the route count and revision to an optional listener. [NetworkSender](../../Mod/NetworkSender.lua) owns the in-flight flag, including shutdown. Only [PerformanceCounters](../../Mod/PerformanceCounters.lua) updates the diagnostic metrics. A recording failure leaves the route proof, delivery budget, fact tickets, original write error and the next event with their existing owners. An armed memory sample cannot prevent later listeners from running. See [D3](../Status/Specialization_P0_Status.md#d3-isolation).
 
 **UI log isolation (B587).** [GPPRefresh](../../Mod/UI/GPPRefresh.lua) retains the first failed send of the latest failed batch, including the original token and worker scope. Merging dirty work, rearming after a new event and releasing the send guard stay local. [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) keeps its latest exceptional refresh with the input revision, epoch and generation even after its current error clears. Each retains one bounded scalar record for that context. [DiagnosticLog](../../Mod/DiagnosticLog.lua) owns formatting and deduplication. Failure to load, construct or deliver a log cannot block startup, consume a retry or acknowledge work.
+
+**Shared services and manual reports (B588).** Gameplay and the 18 affected UI roots load [RuntimeCore](../../Mod/RuntimeCore.lua). It owns the per-context SPCP0 table, player gate, district families, Crew values, route relevance, native access and mutation fences. EffectiveFacts attaches to the same table. A failed native mutation closes its write ticket and propagates the original error. Only a successful return advances the UI revision. Counter delivery cannot affect either path.
+
+[SelectedCityReports](../../Mod/SelectedCityReports.lua) answers the existing specialist and culture history requests. Gameplay owns the request depth, response token, failure stage and bounded stage history. CultureInsightsTourism and CultureNetwork still describe their own committed results and pending state. A failed history read remains unknown. No new subscriptions, scans on startup, retries, save fields or gameplay rules.
+
+Only Gameplay attaches [Probe](../../Mod/Probe.lua) through a protected import. Its manual developer tools live under SPCProbe. Optional report callbacks receive scalars or detached values. The observer sorts and formats history keys and prints stage, tourism and network details. Building those details is limited to existing requests or trace points. The [joint removal check](../Status/Specialization_P0_Status.md#d3-isolation) removes the observers and their dedicated UI registrations in memory while retaining the same production code.
 
 ### Runtime integration contract — P01–P10
 

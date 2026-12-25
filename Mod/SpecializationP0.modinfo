@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="615">
+<Mod id="df9efdad-dd48-40a7-b868-87f0617bc16d" version="616">
   <Properties>
     <Name>LOC_SPC_MOD_TITLE</Name>
     <Description>LOC_SPC_MOD_DESCRIPTION</Description>
@@ -251,6 +251,8 @@
       <File>UI/ResearchCrossRefresh.xml</File>
 
       <File>Lv4CopyRead.lua</File>
+      <File>RuntimeCore.lua</File>
+      <File>SelectedCityReports.lua</File>
       <File>Probe.lua</File>
       <File>ResearchSupport.lua</File><File>SpecialistSupport.lua</File><File>CarrierSet.lua</File><File>PropertyCell.lua</File><File>TurnLedger.lua</File><File>TimedProjectModel.lua</File><File>TimedProjects.lua</File><File>TimedProjectReaders.lua</File>
       <File>IndustrySupport.lua</File>
@@ -693,6 +695,8 @@
     <File>UI/GPPRefresh.lua</File>
     <File>Data/Lv2Housing.sql</File>
     <File>Data/YieldCarrierProbe.sql</File>
+    <File>RuntimeCore.lua</File>
+    <File>SelectedCityReports.lua</File>
     <File>Probe.lua</File>
     <File>ResearchSupport.lua</File><File>SpecialistSupport.lua</File><File>CarrierSet.lua</File><File>PropertyCell.lua</File><File>TurnLedger.lua</File><File>TimedProjectModel.lua</File><File>TimedProjects.lua</File><File>TimedProjectReaders.lua</File>
     <File>IndustrySupport.lua</File>

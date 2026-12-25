@@ -6,15 +6,22 @@ local function cultureObserve(point,build)
   if d and d.ENABLED then d.Emit('CULTURE_GP',point,build)end
  end)
 end
-include("Probe")
+include("RuntimeCore")
+include("SelectedCityReports")
 include("RuntimeGC")
 include("SafeCallbacks")
 include("RuntimeComposition")
 include("Lv4CopyRead")
 include("NetworkPresentation")
 local P=SPCP0
--- Legacy requests remain isolated: no broad snapshot, district history, or engine-object encoding.
--- B004 adds bounded automatic trader-operation diagnostics at the bottom.
+local onStage,onHistory,onTourism,onNetwork,onNetworkWait
+pcall(function()
+  include('Probe')
+  local m=SPCProbe
+  if m then
+    onStage,onHistory,onTourism,onNetwork,onNetworkWait=m.Stage,m.History,m.Tourism,m.Network,m.NetworkWait
+  end
+end)
 ExposedMembers.SPC_P0={Version=P.VERSION,Stage="STARTING",Events={}}
 local shared=ExposedMembers.SPC_P0
 local composition=SPCRuntimeComposition.New(shared)
@@ -39,9 +46,9 @@ ExposedMembers.SPC_NetworkRequestInFlight=false
 local function stage(value)
   shared.Stage=value
   local line="[SPC]["..P.VERSION.."][GAMEPLAY] "..value
-  print(line)
   shared.Events[#shared.Events+1]=line
   if #shared.Events>32 then table.remove(shared.Events,1) end
+  if onStage then pcall(onStage,line) end
 end
 -- Request-caused dirty notification; committed receipts are revalidated by the real action.
 local function refreshInvestmentSupport(playerID,result)
@@ -170,12 +177,12 @@ local function request(playerID,params)
   if params.Action=='CULTURE_INSIGHTS_READ' then
     local ok,text=pcall(function()
       local c=params.CityID and Players[playerID]:GetCities():FindID(params.CityID)
-      local report=P.DescribeCultureInsights(playerID,c,shared.CityProgressionStore)
+      local report=SPCSelectedCityReports.CultureInsights(playerID,c,shared.CityProgressionStore,onHistory)
       if shared.CultureInsightsTourism and c then report=report..'\n'..shared.CultureInsightsTourism.Describe(playerID,c)end
       if shared.CultureNetwork and c then report=report..'\n'..shared.CultureNetwork.Describe(playerID,c)end
       return report
     end)
-    if not ok then print('[SPC][B191][N1_INSIGHT] status=UNKNOWN') end
+    if not ok and onHistory then pcall(onHistory) end
     shared.Snapshot=ok and text or '文化见闻暂不可读（UNKNOWN）；请重新选择己方城市。'
     shared.LastToken=params.Token;return
   end
@@ -555,7 +562,7 @@ local function request(playerID,params)
     shared.LastToken=params.Token;stage("ACK RESEARCH_SUPPORT");return
   end
   if params.Action=="SPECIALISTS" then
-    shared.Snapshot=P.FocusProbe(city,params.Action,stage)
+    shared.Snapshot=SPCSelectedCityReports.Specialists(city,stage)
     local ok,f=pcall(shared.EffectiveFacts.Read,playerID,city)
     if ok and f.specialization=='INDUSTRY' then
       shared.Snapshot=shared.Snapshot..'\n'..shared.IndustrySupport.Describe(playerID,city)
@@ -781,9 +788,9 @@ composition.Run('MemoryObservation',{},{'MemoryObservation','MemoryEvidence'},fu
  SPCRuntimeGC.Start(P,shared,prepareMemory)
 end)
 
-composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'CultureInsightsTourism'},function() include('CultureInsightsTourism');SPCCultureInsightsTourism.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'CultureInsightsTourism'},function() include('CultureInsightsTourism');SPCCultureInsightsTourism.Start(P,shared,onTourism) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared,results.CultureNetwork) end,nil,{deferNativeSubscriptions=true})
+composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared,results.CultureNetwork,onNetwork,onNetworkWait) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared,results.GateUnit) end)
 

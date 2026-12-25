@@ -1,7 +1,7 @@
 -- B566 specialization capacity window (D0067). Drafts stay in this UI context, like
 -- policy cards: nothing takes effect until Confirm. Gameplay applies the whole draft
 -- or none of it and replies with a fresh view; close and Undo discard the draft.
-include("Probe")
+include("RuntimeCore")
 include("SafeCallbacks")
 include("ReadFailure")
 local P = SPCP0

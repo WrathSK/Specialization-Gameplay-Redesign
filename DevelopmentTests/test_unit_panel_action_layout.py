@@ -14,7 +14,7 @@ def panel():
     l=LuaRuntime(unpack_returned_tuples=True)
     l.execute('include=function()end')
     l.execute((MOD/'PerformanceCounters.lua').read_text())
-    l.execute((MOD/'Probe.lua').read_text())
+    l.execute((MOD/'RuntimeCore.lua').read_text())
     l.execute(r'''
       print=function()end;include=function()end;P=SPCP0
       P.IsTestPlayer=function(pid)return pid==0 end

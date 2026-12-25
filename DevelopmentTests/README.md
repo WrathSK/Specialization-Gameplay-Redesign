@@ -79,6 +79,10 @@ Compare the real sender, receiver, event delivery, worker scopes, write invalida
 
 For UI logs, exercise actual GPP and Dialogue initializers with logging enabled, disabled, omitted and failing at construction or emission. Check the original cause after recovery. Failed city deliveries keep their scope for the existing three attempts. A different city then merges with that work until a successful delivery. Dialogue retains its two retries and replaces a stale input on a new revision. The worker fixture loads the real package entry to cover the production failure formatter.
 
+For the [production split](test_runtime_isolation.py), load [RuntimeCore](../Mod/RuntimeCore.lua) at the Gameplay entry and the 18 UI roots in `UI_ROOTS`. Gameplay also loads [SelectedCityReports](../Mod/SelectedCityReports.lua). Test Probe alone, then remove every module in `OBSERVERS` from both manifest lists and both UI pairs in `DEDICATED` with their AddUserInterfaces actions. The package exists only in memory. Both missing import modes forbid preloaded replacements. Keep the production scripts identical across profiles.
+
+Check all 63 startup records, route acknowledgement, consecutive worker changes, native write errors and GC. Compare production panel startup and shutdown under HD, stock and Heroes base doubles, including a control removing only CrewCompletionDiagnostics. Connect actual specialist and culture buttons to Gameplay with synchronous scalar transport. Compare tokens, visible replies, history reads, pending and confirmed data, a failed worker read and the next request. This covers the handlers with simulated native inputs. It leaves rendering, native timing, settlement and release packaging open.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

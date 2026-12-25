@@ -7,19 +7,19 @@ from test_refactor_s4b import culture
 from test_refactor_s7d5 import fixture as crew
 
 
-def install_probe(vm):
- c=Context();source=c.fragment('Mod/Probe.lua','function P.RouteUnitRelevant(', '-- B213:')
+def install_route_filter(vm):
+ c=Context();source=c.fragment('Mod/RuntimeCore.lua','function P.RouteUnitRelevant(', '-- Attach once')
  vm.execute('local P=P\n'+source)
 
 
 def network():
- vm=culture();install_probe(vm)
+ vm=culture();install_route_filter(vm)
  vm.execute("unitReads=0;local get=Players[0].GetUnits;Players[0].GetUnits=function()local u=get();local find=u.FindID;u.FindID=function(...)unitReads=unitReads+1;return find(...)end;return u end")
  return vm
 
 
 def ui(cold=False):
- c=Context('UI');c.load('Probe');c.load('ShadowRouteState')
+ c=Context('UI');c.load('RuntimeCore');c.load('ShadowRouteState')
  tree=ast.parse((ROOT/'DevelopmentTests/test_background_routes.py').read_text())
  setup=next(n.value.args[0].value for n in tree.body if isinstance(n,ast.Expr)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Attribute)and n.value.func.attr=='execute'and n.value.args and isinstance(n.value.args[0],ast.Constant)and isinstance(n.value.args[0].value,str)and 'function gameSample' in n.value.args[0].value)
  c.execute(setup)
@@ -32,7 +32,7 @@ def ui(cold=False):
 class RemovedTraders(unittest.TestCase):
  def test_real_Probe_complete_empty_and_missing_snapshot(self):
   c=Context();c.execute("P={};reads=0;units={};Players={[0]={GetUnits=function()reads=reads+1;return {FindID=function(_,id)return units[id]end}end}};P.Info=function(_,id)return id end")
-  install_probe(c);c.execute("""
+  install_route_filter(c);c.execute("""
   assert(not P.RouteUnitRelevant(0,999,{})and reads==0)
   assert(P.RouteUnitRelevant(0,10,{[10]={}})and reads==0)
   assert(not P.RouteUnitRelevant(0,20,{[10]={}})and reads==0)

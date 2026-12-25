@@ -95,7 +95,7 @@ def observe(ctx, script, profile):
             assert(ExposedMembers.SPC_P0.MemoryEvidence==nil)
         """)
         assert any(row['module']=='PerformanceCounters.lua' and row['status']=='ABSENT'
-                   and row['parent']=='Mod/Probe.lua' for row in ctx.loads)
+                   and row['parent']=='Mod/RuntimeCore.lua' for row in ctx.loads)
         assert ctx.load_counts['failed']==0
     ctx.execute(script)
     return (scalars(ctx.eval('outcomes')),

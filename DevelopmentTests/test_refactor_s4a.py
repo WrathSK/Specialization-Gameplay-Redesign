@@ -8,7 +8,7 @@ def industry(with_depth=False):
     tree=ast.parse((ROOT/'DevelopmentTests/test_arch_v2_c2.py').read_text())
     fix=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIX' for t in n.targets))
     l=TrackedLua51(unpack_returned_tuples=True)
-    l.globals().include=lambda n:l.execute((ROOT/'Mod'/f'{n}.lua').read_text()) if n!='Probe' else None
+    l.globals().include=lambda n:l.execute((ROOT/'Mod'/f'{n}.lua').read_text()) if n!='RuntimeCore' else None
     with legacy_source_observation():
         l.execute(separate_legacy_event_namespaces(fix))
         l.execute("P.Count=function()end;P.Families={DISTRICT_CAMPUS='RESEARCH',DISTRICT_INDUSTRIAL_ZONE='INDUSTRY'};P.Family=function(t)return P.Families[t]end;for _,v in pairs(districts)do v.IsPillaged=function()return false end end")

@@ -818,7 +818,7 @@ def city_presentation(mode):
         # Remove the latter before exercising real includes, including the missing profiles.
         ctx.execute('SPCExpeditionTrainingDiagnostics=nil;print=function()end')
         def resolve(name):
-            if name!='Probe':
+            if name!='RuntimeCore':
                 return ctx.load('UI/'+name if name=='LevelBannerModel' else name,included=True)
         fault_loader(ctx,mode,resolve)
         ctx.load('UI/CityPotential')

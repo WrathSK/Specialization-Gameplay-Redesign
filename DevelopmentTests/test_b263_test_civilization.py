@@ -136,7 +136,7 @@ class Access(unittest.TestCase):
     def test_exact_pairs_human_and_multiplayer_guards(self):
         lua = LuaRuntime(unpack_returned_tuples=True)
         lua.globals().include = lambda name: lua.execute((MOD / (name + '.lua')).read_text())
-        lua.execute((MOD/'Probe.lua').read_text())
+        lua.execute((MOD/'RuntimeCore.lua').read_text())
         lua.execute('''
         cfg={GetCivilizationTypeName=function()return civ end,GetLeaderTypeName=function()return leader end}
         PlayerConfigurations={[0]=cfg};Players={[0]={IsHuman=function()return human end}}

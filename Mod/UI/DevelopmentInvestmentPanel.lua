@@ -1,5 +1,5 @@
 -- B259: one existing quotation snapshot, three UI-only selection columns.
-include('Probe')
+include('RuntimeCore')
 include('DevelopmentInvestmentUI')
 include('InstanceManager')
 local P=SPCP0;local U=SPCDevelopmentInvestmentUI

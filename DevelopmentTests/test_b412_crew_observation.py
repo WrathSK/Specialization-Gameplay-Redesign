@@ -50,7 +50,7 @@ function fire(...)Events.CityProjectCompleted.Fire(...)end
 """
 
 def pure(side='GAMEPLAY',enabled=True):
-    c=Context();c.load('Probe');c.load('CrewModel');c.execute(NATIVE)
+    c=Context();c.load('RuntimeCore');c.load('CrewModel');c.execute(NATIVE)
     c.load('ExpeditionTrainingDiagnostics');c.load('CrewCompletionDiagnostics');c.execute('SPCCrewCompletionDiagnostics.ENABLED=...',enabled)
     if side=='GAMEPLAY':c.execute("probe=SPCCrewCompletionDiagnostics.Start(SPCP0,'GAMEPLAY')")
     c.load('UI/CrewProjectUI');c.execute('ui=SPCCrewProjectUI.New(SPCP0,UI.RequestPlayerOperation,function()end,function()requests=requests+1;error("BUILD_FORBIDDEN")end)')
@@ -175,7 +175,7 @@ class ProductionIsolation(unittest.TestCase):
     def test_actual_ui_factory_survives_true_file_and_global_absence(self):
         for mode in ('throw','silent_nil'):
             c=Context(vfs=PackageVFS(absent=['CrewCompletionDiagnostics'],missing_include=mode,forbidden_globals=['SPCCrewCompletionDiagnostics']))
-            c.load('Probe');c.load('CrewModel');c.execute(NATIVE);c.load('ExpeditionTrainingDiagnostics');c.load('UI/CrewProjectUI')
+            c.load('RuntimeCore');c.load('CrewModel');c.execute(NATIVE);c.load('ExpeditionTrainingDiagnostics');c.load('UI/CrewProjectUI')
             c.execute('ui=SPCCrewProjectUI.New(SPCP0,UI.RequestPlayerOperation,function()end,function()end);assert(type(ExposedMembers.SPC_CrewNativeRead)=="function"and type(ui.Before)=="function"and Events.CityProjectCompleted.Count()==0 and writes==0 and requests==0)')
             self.assertIsNone(c.globals().SPCCrewCompletionDiagnostics)
     def test_existing_zero_and_positive_progress_cancel_remain_original_owner_rules(self):
