@@ -58,10 +58,10 @@ def output_path(root, stage, requested=None):
     return path
 
 
-def environment(lupa_version):
+def environment(lupa_version, *, backend='Lua 5.1'):
     return {'python': platform.python_version(), 'implementation': platform.python_implementation(),
             'platform': platform.system(), 'machine': platform.machine(), 'sqlite': sqlite3.sqlite_version,
-            'lupa': lupa_version, 'backend': 'Lua 5.1',
+            'lupa': lupa_version, 'backend': backend,
             'python_hash_seed': os.environ.get('PYTHONHASHSEED', 'UNSET')}
 
 

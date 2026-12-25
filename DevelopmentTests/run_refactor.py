@@ -1,7 +1,9 @@
 """Versioned scoped runner; distinguishes confirmed counterexamples from passing properties."""
 import argparse,contextlib,hashlib,io,json,platform,shlex,subprocess,sys,traceback,unittest
 from pathlib import Path
-from refactor_harness import RUN,TrackedLua51
+import refactor_harness as harness
+from refactor_harness import RUN
+from refactor_lua import record_lua, current_fixtures, check_lua, summarize_lua
 from refactor_evidence import source_snapshot,output_path,environment,external_identity,store_artifact,summary
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -16,8 +18,9 @@ def main():
     output=output_path(ROOT,args.stage,args.output)
     expected=selection['counterexamples'];counterexamples=[];unexpected=[];passed=[];failure_details={};started=0
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    current = args.stage == 'CurrentGameplay'
     report={'schema':2,'stage':args.stage,'source_head':head,'source_dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)),
-      'python':platform.python_version(),'lupa':'UNAVAILABLE','backend':'Lua 5.1','tests_run':0,'passing_properties':passed,
+      'python':platform.python_version(),'lupa':'UNAVAILABLE','environment':{},'lua_versions_by_test':{},'tests_run':0,'passing_properties':passed,
       'counterexamples':counterexamples,'failures':[],'errors':[],'unexpected':unexpected,
       'exclusions':selection['exclusions'],'native_mocks':selection['native_mocks'],'external_prerequisites':selection['external_prerequisites'],
       'evidence':'LOCAL_SIMULATION; counterexamples are OPEN gates, never architecture/native PASS',
@@ -28,6 +31,7 @@ def main():
         def startTest(self,test):
             nonlocal started
             started+=1;RUN['active_test']=test.id();super().startTest(test)
+            report['lua_versions_by_test'].setdefault(test.id(), [])
         def stopTest(self,test):
             RUN['active_test']=None;super().stopTest(test)
         def addSuccess(self,test):
@@ -49,12 +53,15 @@ def main():
             before=source_snapshot(ROOT);report['source_snapshot']=before
             external_before=external_identity(ROOT);report['external_input']=external_before
             import lupa,lupa.lua51
-            report['lupa']=lupa.__version__;report['environment']=environment(lupa.__version__)
-            lupa.lua51.LuaRuntime=TrackedLua51
-            phase='discovery';suite=unittest.defaultTestLoader.loadTestsFromNames(names)
-            phase='execution';result=unittest.TextTestRunner(resultclass=Result,verbosity=0).run(suite)
+            report['lupa']=lupa.__version__
+            with record_lua(lupa, harness, report, current):
+                phase='discovery';suite=unittest.defaultTestLoader.loadTestsFromNames(names)
+                with current_fixtures(harness.NativeLua51) if current else contextlib.nullcontext():
+                    phase='execution';result=unittest.TextTestRunner(resultclass=Result,verbosity=0).run(suite)
             report['failures']=[t.id()for t,_ in result.failures];report['errors']=[t.id()for t,_ in result.errors]
-            if args.stage == 'CurrentGameplay':
+            report['skipped']=[{'test': t.id(), 'reason': reason} for t,reason in result.skipped]
+            if current:
+                check_lua(report, names, selection['current_non_lua'])
                 if not names or len(set(names)) != len(names):
                     unexpected.append({'reason': 'current gameplay requires a nonempty, unique list of test methods'})
                 if sorted(passed) != sorted(names):
@@ -75,6 +82,9 @@ def main():
         stderr.write(failure_details[key])
     finally:
         report.update(RUN);report['tests_run']=started
+        report['backend'], instances = summarize_lua(report['lua_versions_by_test'])
+        report['environment'] = environment(report['lupa'], backend=report['backend'])
+        report['environment']['lua_instances'] = instances
         report['status']='BASELINE_RECORDED_WITH_OPEN_GATES'if ok and counterexamples else 'LOCAL_SIMULATION_PASS'if ok else 'FAIL'
         store_artifact(output,report,stdout.getvalue(),stderr.getvalue())
     print(summary(output,ROOT))

@@ -14,7 +14,7 @@ from unittest.mock import patch
 import refactor_evidence as evidence
 
 
-class Storage(unittest.TestCase):
+class FixtureRepository(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -34,6 +34,8 @@ class Storage(unittest.TestCase):
         self.command('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture')
         return self.command('rev-parse', 'HEAD')
 
+
+class Storage(FixtureRepository):
     def test_input_identity_binds_to_real_commit_and_detects_dirty_sources(self):
         original = evidence.source_snapshot(self.root)
         self.assertEqual(original, evidence.source_snapshot(self.root, 'HEAD'))
@@ -143,9 +145,9 @@ class Storage(unittest.TestCase):
             def test_error(self):
                 raise RuntimeError('retained failure marker')
         module.Probe = Probe
-        harness = types.ModuleType('refactor_harness'); harness.RUN = {}; harness.TrackedLua51 = object
+        harness = types.ModuleType('refactor_harness'); harness.RUN = {}; harness.TrackedLua51 = harness.NativeLua51 = object
         lupa = types.ModuleType('lupa'); lupa.__version__ = 'fixture'; lupa.__path__ = []
-        lua51 = types.ModuleType('lupa.lua51'); lua51.LuaRuntime = object; lupa.lua51 = lua51
+        lua51 = types.ModuleType('lupa.lua51'); lua51.LuaRuntime = lupa.LuaRuntime = object; lupa.lua51 = lua51
         static = types.ModuleType('refactor_static'); static.check = lambda selection: {'widened': []}
         selection = {'stages': {'Evidence': ['evidence_probe.Probe']}, 'counterexamples': {},
                      'exclusions': ['fixture only'], 'native_mocks': [], 'external_prerequisites': []}
@@ -179,9 +181,9 @@ class Storage(unittest.TestCase):
                     def test_pass(self):
                         self.assertTrue(True)
                 module.Probe = Probe
-                harness = types.ModuleType('refactor_harness'); harness.RUN = {}; harness.TrackedLua51 = object
+                harness = types.ModuleType('refactor_harness'); harness.RUN = {}; harness.TrackedLua51 = harness.NativeLua51 = object
                 lupa = types.ModuleType('lupa'); lupa.__version__ = 'fixture'; lupa.__path__ = []
-                lua51 = types.ModuleType('lupa.lua51'); lua51.LuaRuntime = object; lupa.lua51 = lua51
+                lua51 = types.ModuleType('lupa.lua51'); lua51.LuaRuntime = lupa.LuaRuntime = object; lupa.lua51 = lua51
                 static = types.ModuleType('refactor_static')
                 def failed_static(selection):
                     raise RuntimeError('postcheck original failure')

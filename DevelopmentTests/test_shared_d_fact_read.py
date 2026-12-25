@@ -9,6 +9,7 @@ from functools import lru_cache
 import subprocess
 import unittest
 from unittest.mock import patch
+from lupa.lua55 import LuaRuntime
 
 R = Path(__file__).resolve().parents[1]
 BASELINE = 'df0cc39'
@@ -157,6 +158,8 @@ def writer_fixture(old=False):
         assert source.count(boundary) == 1, 'maintained Research Chair prefix boundary changed'
         namespace = {'__file__': str(path)}
         exec(compile(source[:source.index(boundary)], str(path), 'exec'), namespace)
+        # Research Chair -> P0-C -> P0-A owns the actual constructor.
+        namespace['ns']['ns']['LuaRuntime'] = LuaRuntime
         lua = namespace['runtime']()
     lua.globals().print = lambda *parts: None
     # B551: CityReference always reads the Store token; both replays get the same
@@ -451,7 +454,7 @@ local detail=sample(true);assert(detail.value.excluded[1].type=='BUILDING_WONDER
                 with self.subTest(old=old, transition=index):
                     # B557: D0072 replaced the Chair (Research Guidance), which reads the
                     # current DistrictCompleteness.ReadFacts; it leaves this frozen differential.
-                    lua.execute(delta + ';shared.ResearchApply.Audit();shared.ResearchInfrastructure.Audit()')
+                    lua.execute(delta + '\nshared.ResearchApply.Audit();shared.ResearchInfrastructure.Audit()')
                     trace.append(lua.eval('carrierSnapshot()'))
             lua.execute(r'''
 assert(not shared.ResearchApply.definitionError)

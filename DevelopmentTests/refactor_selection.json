@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "profile": "Lua 5.1; explicit events; no-frame default",
+  "current_non_lua": [
+    "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
+    "test_network_reception_b580.Package.test_package_and_removal",
+    "test_network_section_b578.Rows.test_presentation_failure_blanks_only_the_section",
+    "test_audit_residue_b576.Residue.test_movement_probe_lock_methods_and_layout_are_gone",
+    "test_audit_residue_b576.Residue.test_outgoing_only_projection_is_gone",
+    "test_audit_residue_b576.FirstCause.test_mission_reader_keeps_first_internal_error_only",
+    "test_import_only_retirement.Retirement.test_current_package_keeps_the_real_actions_and_omits_the_eight_files",
+    "test_management_capacity.Trace.test_ui_records_hud_send_and_reply",
+    "test_management_capacity.Wiring.test_active_rule_requests_and_packaging",
+    "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere"
+  ],
   "stages": {
     "CurrentGameplay": [
       "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
