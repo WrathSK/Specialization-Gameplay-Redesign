@@ -71,6 +71,12 @@ Exercise the actual Expedition, production panel, city presentation, capacity pr
 
 For the combined removal also omit ReadinessSummary, CarrierHealthTrace, CapitalInvestmentDiagnostics and EventTimingDiagnostics from both manifest lists. The 63 production startup records must stay identical. This check leaves the mixed duties in Probe intact. It proves the simulated package cases only.
 
+### Production services and removable diagnostics
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage RuntimeIsolation` for the [D3 cases](test_runtime_isolation.py). The same cases are required in CurrentGameplay under Lua 5.1. Use the existing environment and read-only database instructions below.
+
+Compare the real sender, receiver, event delivery, worker scopes, write invalidation and GC controls. Force a single error in the observer and separately exercise an engine write that applies and then throws. Check the original exception, revision and lock release, saved wonder history after reload, the next change and enabled metrics. The two missing import modes use a manifest with the optional file removed from both lists. Failure injection tests isolation, without estimating the probability of native errors.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

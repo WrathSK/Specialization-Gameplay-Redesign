@@ -235,7 +235,15 @@
       "test_shared_diagnostics.ExpeditionIsolation.test_activity_control_keeps_exact_sleep_and_release",
       "test_shared_diagnostics.ExpeditionIsolation.test_city_send_and_layout_causes_survive_next_change_and_listener_failure",
       "test_shared_diagnostics.ExpeditionIsolation.test_capacity_timeout_keeps_the_draft_and_never_resends_automatically",
-      "test_shared_diagnostics.ExpeditionIsolation.test_population_observer_cannot_load_the_gate_or_add_idle_scans"
+      "test_shared_diagnostics.ExpeditionIsolation.test_population_observer_cannot_load_the_gate_or_add_idle_scans",
+      "test_runtime_isolation.CounterIsolation.test_counter_faults_cannot_prevent_route_send_or_proof",
+      "test_runtime_isolation.CounterIsolation.test_gc_uses_transport_guard_and_own_budget",
+      "test_runtime_isolation.CounterIsolation.test_memory_read_fault_does_not_abort_later_listeners",
+      "test_runtime_isolation.CounterIsolation.test_metric_reports_route_count_and_only_clears_count_on_experiment_stop",
+      "test_runtime_isolation.CounterIsolation.test_real_dispatch_deduplication_and_order",
+      "test_runtime_isolation.CounterIsolation.test_real_writes_returns_and_original_exception",
+      "test_runtime_isolation.CounterIsolation.test_two_worker_changes_survive_observer_failure",
+      "test_runtime_isolation.CounterIsolation.test_wonder_history_survives_counter_failure_and_reload"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2850,6 +2858,16 @@
       "test_shared_diagnostics.ExpeditionIsolation.test_city_send_and_layout_causes_survive_next_change_and_listener_failure",
       "test_shared_diagnostics.ExpeditionIsolation.test_capacity_timeout_keeps_the_draft_and_never_resends_automatically",
       "test_shared_diagnostics.ExpeditionIsolation.test_population_observer_cannot_load_the_gate_or_add_idle_scans"
+    ],
+    "RuntimeIsolation": [
+      "test_runtime_isolation.CounterIsolation.test_counter_faults_cannot_prevent_route_send_or_proof",
+      "test_runtime_isolation.CounterIsolation.test_gc_uses_transport_guard_and_own_budget",
+      "test_runtime_isolation.CounterIsolation.test_memory_read_fault_does_not_abort_later_listeners",
+      "test_runtime_isolation.CounterIsolation.test_metric_reports_route_count_and_only_clears_count_on_experiment_stop",
+      "test_runtime_isolation.CounterIsolation.test_real_dispatch_deduplication_and_order",
+      "test_runtime_isolation.CounterIsolation.test_real_writes_returns_and_original_exception",
+      "test_runtime_isolation.CounterIsolation.test_two_worker_changes_survive_observer_failure",
+      "test_runtime_isolation.CounterIsolation.test_wonder_history_survives_counter_failure_and_reload"
     ]
   },
   "counterexamples": {},
@@ -2886,7 +2904,8 @@
       "test_refactor_s5d4c2",
       "test_refactor_s6c",
       "test_refactor_s7f",
-      "test_refactor_s8c1"
+      "test_refactor_s8c1",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -2920,7 +2939,8 @@
       "test_capital_isolation.CapitalIsolation",
       "test_shared_diagnostics.IndustryIsolation",
       "test_shared_diagnostics.NetworkIsolation",
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2933,13 +2953,15 @@
       "test_refactor_defects",
       "test_refactor_attribution",
       "test_refactor_s4a",
-      "test_refactor_s9e2b"
+      "test_refactor_s9e2b",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/RuntimeGC.lua": [
       "test_o7_runtime_gc",
       "test_pu11_package_absence.RetainedGC",
       "test_b270_memory_repair.GCRepairTests",
-      "test_refactor_s4a.GarbageCollection"
+      "test_refactor_s4a.GarbageCollection",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/Commerce.lua": [
       "test_network_source_witness.Commerce",
@@ -2968,7 +2990,8 @@
       "test_refactor_s9e1",
       "test_refactor_s9e3",
       "test_reception_capital.ReceptionCapital",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_refactor_defects.Defects.test_post_commit_observer_does_not_fail_completed_identity",
@@ -3069,7 +3092,8 @@
       "test_refactor_s9e1",
       "test_refactor_s9e3",
       "test_reception_capital.ReceptionCapital",
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/CultureInspirationModel.lua": [
       "test_refactor_a8"
@@ -3172,7 +3196,8 @@
       "test_refactor_s5d4b2"
     ],
     "Mod/UI/GPPRefresh.lua": [
-      "test_refactor_s5d4b2"
+      "test_refactor_s5d4b2",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/ResearchInfrastructure.lua": [
       "test_refactor_s5d4c2.TargetKernel",
@@ -3384,7 +3409,8 @@
     "Mod/Probe.lua": [
       "test_o7_runtime_gc",
       "test_refactor_s9e1",
-      "test_o8_residual_cleanup"
+      "test_o8_residual_cleanup",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/ResearchCrossSample.lua": [
       "test_refactor_s9e2"
@@ -3484,7 +3510,8 @@
     "Mod/NetworkSender.lua": [
       "test_reception_capital.ReceptionCapital",
       "test_shared_diagnostics.ExpeditionIsolation",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/UI/NetworkReceptionUI.lua": [
       "test_reception_capital.ReceptionCapital"

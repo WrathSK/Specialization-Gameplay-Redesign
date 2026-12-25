@@ -26,8 +26,15 @@ pcall(function()
   SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)
 end)
 pcall(function()include('ReadinessSummary');readiness=SPCReadinessSummary.Start(P,shared)end)
-local perfOK,counters=pcall(function()if SPCPerformance then return SPCPerformance.New()end end)
-ExposedMembers.SPC_Performance=perfOK and counters or nil
+local routeObserver,prepareMemory
+ExposedMembers.SPC_Performance=nil
+pcall(function()
+  local m=SPCPerformance
+  if m then
+    routeObserver,prepareMemory=m.Routes,m.PrepareMemoryObserver
+    ExposedMembers.SPC_Performance=m.New()
+  end
+end)
 ExposedMembers.SPC_NetworkRequestInFlight=false
 local function stage(value)
   shared.Stage=value
@@ -669,7 +676,7 @@ composition.Run('Lv2GPP',{'RuntimeRetirement','EffectiveFacts','NativeFacts'},{'
 
 pcall(function()include('CarrierHealthTrace');SPCCarrierHealthTrace.Start(P,shared)end)
 
-composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold) end)
+composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold,routeObserver) end)
 
 composition.Run('IndustrySupport',{'RuntimeRetirement','EffectiveFacts','CityProgressionStore','NativeFacts'},{'IndustrySupport'},function() include('IndustrySupport');SPCIndustrySupport.Start(P,shared,results.IndustrySupport) end,nil,{deferNativeSubscriptions=true})
 
@@ -771,7 +778,7 @@ composition.Run('CityIdentityMapping',{},{'CityIdentityExperiment'},function() i
 composition.Run('TimedProject',{},{'TimedProject'},function() include('TimedProject');SPCTimedProject.Start(P,shared) end)
 
 composition.Run('MemoryObservation',{},{'MemoryObservation','MemoryEvidence'},function()
- SPCRuntimeGC.Start(P,shared,SPCPerformance and SPCPerformance.PrepareMemoryObserver)
+ SPCRuntimeGC.Start(P,shared,prepareMemory)
 end)
 
 composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'CultureInsightsTourism'},function() include('CultureInsightsTourism');SPCCultureInsightsTourism.Start(P,shared) end,nil,{deferNativeSubscriptions=true})

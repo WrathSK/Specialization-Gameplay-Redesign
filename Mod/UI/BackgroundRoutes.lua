@@ -190,9 +190,9 @@ local function bind(name,fn)
  local e=P.Field(Events,name)
  if e and e.Add then e.Add(fn);hooks[#hooks+1]={event=e,callback=fn} end
 end
-local function initialize(onResult)
+local function initialize(onResult,onFlight)
  if active then return end;active=true
- sendNetwork,stopSender=SPCNetworkSender.New(P,onResult)
+ sendNetwork,stopSender=SPCNetworkSender.New(P,onResult,onFlight)
  public={version=P.VERSION,status='UNKNOWN',sourceContext='UI',authority='UI_SHADOW_ONLY'}
  public.ReadNormalizedRoutes=function() return normalized:Read() end
  public.StopNetwork=requestStop
@@ -235,7 +235,8 @@ local function initialize(onResult)
  -- No recurring full-scan timer. Events and local turn boundaries remain primary.
 end
 ContextPtr:SetInitHandler(function()
- local onResult
+ local onResult,onFlight
+ pcall(function()onFlight=SPCPerformance and SPCPerformance.Flight end)
  pcall(function()
   include('ExpeditionTrainingDiagnostics')
   onResult=SPCExpeditionTrainingDiagnostics.RouteSender(function(result,failedTurn,turn,active)
@@ -243,7 +244,7 @@ ContextPtr:SetInitHandler(function()
    public.senderTurn=turn;public.senderTurnActive=active
   end)
  end)
- initialize(onResult)
+ initialize(onResult,onFlight)
  pcall(function()include('EventTimingDiagnostics');timingObserver=SPCEventTimingDiagnostics.Start(P,nil,'UI')end)
 end)
 ContextPtr:SetShutdown(function()

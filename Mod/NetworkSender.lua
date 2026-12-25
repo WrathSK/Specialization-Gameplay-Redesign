@@ -1,12 +1,11 @@
 -- B397: complete proof publication, signal-aware deduplication and bounded lifecycle recovery.
 SPCNetworkSender={}
-local function publishFlight(active)
- -- The transport owns the safety flag. Keep the old diagnostic metric as a tap.
- ExposedMembers.SPC_NetworkRequestInFlight=active
- local observe=SPCPerformance and SPCPerformance.Flight
- if type(observe)=='function'then pcall(observe,active and 1 or 0)end
-end
-function SPCNetworkSender.New(P,onResult)
+function SPCNetworkSender.New(P,onResult,onFlight)
+ local function publishFlight(active)
+  -- Transport owns the GC guard independently of the optional metric.
+  ExposedMembers.SPC_NetworkRequestInFlight=active
+  if onFlight then pcall(onFlight,active and 1 or 0) end
+ end
  local result='NOT_STARTED';local seq=0;local flight;local lastEpoch;local failedTurn;local lastFailure;local stopped=false
  local recoveryTurn;local recoveryUsed={}
  -- Keep the existing delivery decision available even if the UI observer is absent.

@@ -40,7 +40,7 @@ def main():
     expected=selection['counterexamples'];counterexamples=[];unexpected=[];passed=[];failure_details={};started=0
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     current = args.stage == 'CurrentGameplay'
-    focused = args.stage in ('NetworkReceptionCapital', 'CapitalIsolation', 'SharedDiagnostics')
+    focused = args.stage in ('NetworkReceptionCapital', 'CapitalIsolation', 'SharedDiagnostics', 'RuntimeIsolation')
     baseline = focused and any(item['owner_stage'] == args.stage for item in expected.values())
     report={'schema':2,'stage':args.stage,'source_head':head,'source_dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)),
       'python':platform.python_version(),'lupa':'UNAVAILABLE','environment':{},'lua_versions_by_test':{},'tests_run':0,'passing_properties':passed,

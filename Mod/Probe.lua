@@ -1,7 +1,7 @@
 -- P0 probes only. A successful getter is evidence of a call, not its semantics.
 SPCP0 = {}
 local P = SPCP0
-P.VERSION = "P0-B-585.613"
+P.VERSION = "P0-B-586.614"
 P.Families = {DISTRICT_CAMPUS="RESEARCH", DISTRICT_THEATER="CULTURE",
   DISTRICT_INDUSTRIAL_ZONE="INDUSTRY", DISTRICT_COMMERCIAL_HUB="COMMERCE"}
 P.WorkTypes = {GREATWORKOBJECT_WRITING=true, GREATWORKOBJECT_MUSIC=true,
@@ -372,12 +372,19 @@ function P.FocusProbe(city,action,stage)
   return table.concat(out,"\n")
 end
 
--- Instrument only owned call sites; do not monkey-patch engine objects.
-local countersLoaded=pcall(include,'PerformanceCounters')
-local counters=countersLoaded and SPCPerformance
+-- Attach once per Lua context. Protect only the optional scalar notification,
+-- never the native read, write, or consumer that follows it.
 local function noObservation()end
-P.Count=counters and counters.Count or noObservation
-P.Observe=counters and counters.Observe or noObservation
+local function tap(fn)
+ if not fn then return noObservation end
+ return function(key,value)pcall(fn,key,value)end
+end
+P.Count,P.Observe=noObservation,noObservation
+pcall(function()
+ include('PerformanceCounters')
+ local m=SPCPerformance
+ if m then P.Count,P.Observe=tap(m.Count),tap(m.Observe) end
+end)
 function P.HasBuilding(object,id) P.Count('building_check');return object:HasBuilding(id) end
 -- Native mutations can reenter or apply and then throw. Both boundaries invalidate read windows.
 local function factWrite(carrier,fn,...)

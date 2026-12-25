@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1256
-Implementation Build: develop B585.613 / modinfo613. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0200
+Status Revision: S1258
+Implementation Build: develop B586.614 / modinfo614. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0201
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B585_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B587_D3_2_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [D2 shared diagnostic isolation](#d2-isolation) is complete on develop. Keep the installed B580 test separate from the local B585 evidence. |
-| Source and installation | Develop B585.613 / modinfo613 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [D3 production services and optional diagnostics](#d3-isolation) approved after [D2](#d2-isolation). |
+| Source and installation | Develop B586.614 / modinfo614 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No immediate Owner action for D2. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 and D2 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | No immediate Owner action for D3. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 and D1 through D3 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | D2.1 through D2.3 verified locally. Stop at D2. No D3, installation change, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | D3.1 complete. Continue approved D3.2 UI log isolation and D3.3 production service split on develop. Verify and publish each step. Stop after D3.3. Preserve B580. No installation, launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="d3-isolation"></a>
+### D3 · Production services and optional diagnostics
+
+**Approval (S1257).** The Owner approved D3.1, D3.2 and D3.3 in sequence on [B585.613](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6399cc47f0012177f49a829b1347c17bad33bc6c). Verify and publish each step to develop. D3.1 covers performance observations, network metrics and GC independence. D3.2 covers GPP and Dialogue UI logging. D3.3 separates production services from Probe, updates the 19 import sites and tests joint removal. Stop there. Leave B580, main and the game untouched.
+
+**Runtime impact (L3, P08–P10, T01/T02/T04/T05/T06/T08).** Retain event causes, worker scopes and ordered deliveries. NetworkSender owns requests, NetworkBridge owns publication and confirmations, RuntimeGC owns scheduling. Counters can observe scalar progress at existing sites. Keep the current turn hold and confirmed exits, request depth, flight guard, GC budgets, native mutation tickets on both sides of a write, exact returns, history receipts and UI revision. No additional retries, scheduled work, gameplay reads, general dispatcher, save fields or compatibility path. Bound diagnostic work to each existing observation or manual request. Only isolate observer attachment and delivery. Keep first causes and required feedback with production. Preserve specialist and insight requests, response tokens and unknown data.
+
+**Proof required.** Compare actual Gameplay and UI entry points with observers active, disabled, failing and omitted from the package and registration. Exercise both missing include outcomes, startup records, continuous changes, a real write failure and subsequent work. Retain all 221 baseline CurrentGameplay cases and add targeted Lua 5.1 controls. Artificial observer failures demonstrate a dependency under injection only. They do not establish native occurrence or explain UI lag. No release or game acceptance is implied.
+
+**B586.614 (S1258) · D3.1 · LOCAL_SIMULATION_PASS.** The [counter cases](../../DevelopmentTests/test_runtime_isolation.py) reproduce 14 failing subcases on B585 under injected errors, including an unsent packet marked in flight, two missed city changes and unavailable wonder history after reload. With optional callbacks isolated, a single packet reaches confirmation with no replay in 100 idle pulses. Two same-turn city notifications retain their scopes. Wonder history stays complete. A genuine applied-then-thrown test write still invalidates on both boundaries and returns its original error. The GC control maintains the same deferred assessment and budget with counters enabled, disabled, absent (both loaders) or failing. Added monitoring cost is a protected call per attached observation, with no additional gameplay scan or retained business data.
+
+Additional checks ran `test_o7_runtime_gc`, `test_pu11_package_absence.ActualTransport`, `test_b397_network_transport`, `test_b269_memory.LuaTests`, `test_refactor_lua` and `test_refactor_evidence`. 72 of 73 methods passed. The historical B447 GC comparison retains four failing subcases. Replaying all four scripts with the B447, B585 and candidate packages found the same GC decisions, native read counts and stop latches. The enabled B447 rows differ from B585 in work_scope_events, work_scope_dispatch, work_scope_player and work_scope_player_signature. All B585 and candidate results and rows match with counting on and off. The historical assertion remains unchanged.
+
+Lua 5.1 on [base 6399cc47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6399cc47f0012177f49a829b1347c17bad33bc6c) with the reviewed changes. Python 3.14.8 and Lupa 2.8. Run `DevelopmentTests/run_refactor.py --stage RuntimeIsolation` and `--stage CurrentGameplay` with the existing read-only input. CurrentGameplay 229/229 including RuntimeIsolation 8/8. All 221 B585 tests retained. No skips, open cases or widened static alarms. Tested input SHA256 `5476f8b061a4509a3e40a2eaf20d09946fdff794a20e9bba7d93801782439b2e`. Local artifacts `RuntimeIsolation-edb497e722174a4193c9858c2966824f` and `CurrentGameplay-93a3e4dac83b4a02989fe5c47eaf417a`. No deployment or new native result.
 
 <a id="d2-isolation"></a>
 ### D2 · Shared diagnostic isolation

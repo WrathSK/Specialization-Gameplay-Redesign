@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0200
+# Specialization v0.1 Architecture — A0201
 
 Document Owner: Codex
-Architecture Revision: A0200
+Architecture Revision: A0201
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -308,6 +308,8 @@ The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the
 
 [City presentation](../../Mod/UI/CityPotential.lua) and [capacity preview](../../Mod/UI/ManagementCapacityPreview.lua) keep bounded failure details in their UI contexts with the [production classifier](../../Mod/ReadFailure.lua). [The sender](../../Mod/NetworkSender.lua) keeps the last unconfirmed delivery and distinguishes a conflicting route fingerprint from a send exception. Only the existing receipt rules determine confirmation and recovery. No new persistent field, subscription for business work or retry path. See the [D2 removal checks](../Status/Specialization_P0_Status.md#d2-isolation) for the exact coverage and remaining native limits.
 
+**Performance observations (B586).** Each context binds its optional scalar count and event callbacks once. The protected call ends before the native operation or business callback. If no observer attaches, these notifications have no effect. [NetworkBridge](../../Mod/NetworkBridge.lua) publishes the route count and revision to an optional listener. [NetworkSender](../../Mod/NetworkSender.lua) owns the in-flight flag, including shutdown. Only [PerformanceCounters](../../Mod/PerformanceCounters.lua) updates the diagnostic metrics. A recording failure leaves the route proof, delivery budget, fact tickets, original write error and the next event with their existing owners. An armed memory sample cannot prevent later listeners from running. See [D3](../Status/Specialization_P0_Status.md#d3-isolation).
+
 ### Runtime integration contract — P01–P10
 
 This contract applies the [engineering principles](#engineering-principles) to updates, ownership and exact exits. It governs new or widened automatic paths and scoped repairs; it does not declare the legacy implementation compliant or authorize unrelated migration. Use the [Runtime Impact Contract and T gates](../Workflow/README.md#runtime-impact-contract-and-targeted-gates) in the existing batch plan.
@@ -343,7 +345,7 @@ B138稳定化补充既有事件驱动合同，不重建事件总线。新/修改
 
 [六组定向测试](../../DevelopmentTests/test_b138_update_contract.py)覆盖实际RuntimeWork范围、同步batch隔离/失败重试、实际GPP失城UNKNOWN→外国回合撤销、同回合变化及UI原因重入/失败重试。证据为LOCAL_SIMULATION_PASS，不是引擎分配量测量。本轮未改这些业务算法；后续接入若涉及相同路径，应复用相关断言，而非默认全历史stress。
 
-[GC试运行](../Reports/Technical/Specialization_B129_Event_Memory_Investigation.md#b138165--bounded-stabilization-trial)是独立可撤销缓解：`PerformanceCounters`单协调器拥有session开关、pending、阈值和有界结果。请求深度与Claim只读busy仅阻止已知重入；Publish不是全引擎事务完成证明。没有永久Property清理/全局GC参数改动，也不能用GC代替上述生命周期职责。原生结果、部署及恢复开发门禁只由Status/该验收记录管理。
+[RuntimeGC](../../Mod/RuntimeGC.lua) owns the reversible [GC trial](../Reports/Technical/Specialization_B129_Event_Memory_Investigation.md#b138165--bounded-stabilization-trial), including the session switch, heap trust latch, pending work, thresholds and bounded results. Optional memory evidence observes the same decisions. Request depth and read-only Claim and transport flags cover known reentry risks only. A publish event cannot prove that native transactions have ended. Keep permanent Properties, global GC parameters and cleanup ownership unchanged. Status and the trial record govern native acceptance and deployment.
 
 #### 结项后的实现与回归边界
 

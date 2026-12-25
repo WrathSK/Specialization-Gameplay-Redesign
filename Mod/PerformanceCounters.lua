@@ -28,6 +28,12 @@ function M.Flight(n)
  local s=ExposedMembers and ExposedMembers.SPC_Performance
  if s then s.inflight=n;s.peakInflight=math.max(s.peakInflight,n) end
 end
+function M.Routes(revision,count)
+ local s=ExposedMembers.SPC_Performance
+ if not s then return end
+ if revision~=nil then s.revision=revision end
+ s.routes=count
+end
 function M.Describe(detailed)
  M.Count('manual_snapshot',0)
  local s=ExposedMembers and ExposedMembers.SPC_Performance
@@ -181,13 +187,13 @@ function M.PrepareMemoryObserver(P,shared,d,readHeap)
    seen[label]=t;snapshot(label);pending='发布后'
   end
   for _,v in ipairs({{'PlayerTurnDeactivated','回合离开'},{'PlayerTurnActivated','回合进入'}})do
-   local label=v[2];local e=P.Field(Events,v[1]);if e and type(e.Add)=='function' then pcall(e.Add,function(pid)event(label,pid)end)end
+   local label=v[2];local e=P.Field(Events,v[1]);if e and type(e.Add)=='function' then pcall(e.Add,function(pid)pcall(event,label,pid)end)end
   end
   local transfer=P.Field(Events,'CityTransfered');if transfer and type(transfer.Add)=='function' then pcall(transfer.Add,function(newOwner,id,oldOwner)
-   if armed and (newOwner==player or oldOwner==player)then event('转移',player)end
+   if armed and (newOwner==player or oldOwner==player)then pcall(event,'转移',player)end
   end)end
   local publish=P.Field(Events,'GameCoreEventPublishComplete');if publish and type(publish.Add)=='function' then pcall(publish.Add,function()
-   if armed and pending then local label=pending;pending=nil;snapshot(label)end
+   if armed and pending then local label=pending;pending=nil;pcall(snapshot,label)end
   end)end
  end
  return record,attach

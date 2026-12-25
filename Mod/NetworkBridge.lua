@@ -7,7 +7,7 @@ include('ReadFailure')
 include('SafeCallbacks')
 local classifyFailure=SPCReadFailure.Classify
 SPCNetworkBridge={}
-function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace)
+function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRoutes)
  local d={ready=false,players={},proofRevisions={}};shared.NetworkBridge=d
  shared.RouteSignalRevision=0 -- compatibility projection; Bridge is the sole production writer
  function d.RegisterConsumer(name,fn,options)
@@ -404,7 +404,7 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace)
   P.Count('confirmed_invalid')
   local input={validity='CONFIRMED_INVALID',routeSignature='',cities={}}
   input.signature=SPCNetworkInput.Signature(input)
-  local perf=ExposedMembers.SPC_Performance;if perf then perf.revision=b.revision;perf.routes=0 end
+  if onRoutes then pcall(onRoutes,b.revision,0) end
   return publish(pid,b,input,nil,true)
  end
  local function prune(pid,b,lost,rows,reason)
@@ -568,7 +568,7 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace)
      b.routes=rows;b.routeReferences=candidate.references;b.fingerprint=fingerprint
      b.turn=candidate.turn;b.signal=candidate.signal;b.reason='READY_BACKGROUND_UI';b.revalidation='VERIFIED'
      b.acceptedSeq=candidate.seq;b.candidate=nil;b.transportFailure=nil -- receipt, distinct from merely seen/rejected seq
-     local perf=ExposedMembers.SPC_Performance;if perf then perf.revision=b.revision;perf.routes=#rows end
+     if onRoutes then pcall(onRoutes,b.revision,#rows) end
     end
     -- Commit current proof BEFORE exposing availability or notifying a consumer.
     -- A proved route set does not resolve unreadable city facts.
@@ -1156,7 +1156,7 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace)
   b.validity='EXPERIMENT_ISOLATED';b.availability='EXPERIMENT_ISOLATED';b.reason='EXPERIMENT_ISOLATED'
   b.revalidation='EXPERIMENT_ISOLATED';b.error=nil;b.transportFailure=nil
   detailPage={}
-  local perf=ExposedMembers.SPC_Performance;if perf then perf.routes=0 end
+  if onRoutes then pcall(onRoutes,nil,0) end
   return true -- no Capture/derive/publication/consumer dispatch
  end
  -- Event payloads only invalidate proof; they never become route facts.
