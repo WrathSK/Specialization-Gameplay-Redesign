@@ -57,7 +57,7 @@ Game.GetProperty=function(o,k)
  end
  return getter(o,k)
 end
-assert(not C.confirm());d=cap.lastRequest.failure
+assert(not C.confirm());d=observedFailure(cap.lastRequest.failure)
 assert(d.phase=='DEBIT_INTENT_WRITE' and d.readPoint=='POSTWRITE' and d.diagnosticStatus=='COMPLETE')
 assert(d.errorCode==((mode=='before' or mode=='after') and 'STORE_TEST_THROW' or 'STORE_WRITE_UNCONFIRMED'))
 assert(d.writeStatus==((mode=='before' or mode=='after') and 'THREW' or 'RETURNED'))
@@ -65,7 +65,7 @@ assert(d.readStatus==(mode=='unreadable' and 'READ_ERROR' or 'READABLE'))
 assert(moneyCalls==0 and C.view().stage=='HELD' and not C.view().canSign)
 if mode=='after' then assert(d.savedMatches and d.diffPath=='NONE')end
 if mode=='float32' then assert(d.diffPath=='contract.safe' and d.expectedNumber~=d.actualNumber)end
-assert(refresh());assert(C.view().failure.diagnosticStatus=='COMPLETE' and cap.lastRequest.reason~='CAPITAL_READY')
+assert(refresh());assert(observedFailure(C.view().failure).diagnosticStatus=='COMPLETE' and cap.lastRequest.reason~='CAPITAL_READY')
 assert(not C.confirm() and moneyCalls==0)
 ''')
                 text='\n'.join(lines(l));self.assertIn('diagnosticStatus=COMPLETE',text)
@@ -74,7 +74,7 @@ assert(not C.confirm() and moneyCalls==0)
     def test_prewrite_conflict_without_rawget_records_no_setter(self):
         l=restricted();l.execute('''
 T.record(source).revision=T.record(source).revision+1
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.errorCode=='STORE_RECORD_STALE' and d.readPoint=='PREWRITE' and d.writeStatus=='NOT_CALLED')
 assert(d.diagnosticStatus=='COMPLETE' and d.diffPath=='record.revision' and moneyCalls==0)
 ''')
@@ -85,12 +85,12 @@ local untouched=T.encode(T.record(other));local projection=SPCCapitalInvestmentD
 SPCCapitalInvestmentDiagnostics.Readback=function()
  error('CapitalInvestmentDiagnostics.lua:44: attempt to call a nil value (PRIVATE_DETAIL)')
 end
-T.failKey(T.key(source));assert(not C.confirm());local d=cap.lastRequest.failure
+T.failKey(T.key(source));assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.errorCode=='STORE_WRITE_UNCONFIRMED' and d.diagnosticStatus=='ERROR')
 assert(d.diagnosticErrorClass=='LUA_NIL' and d.diagnosticErrorFile=='CapitalInvestmentDiagnostics.lua' and d.diagnosticErrorLine==44)
 assert(d.readPoint=='POSTWRITE' and d.readStatus=='READABLE' and d.writeStatus=='RETURNED')
 assert(d.recordType=='table' and not d.savedMatches and d.diffPath==nil and moneyCalls==0)
-assert(refresh());assert(C.view().failure.diagnosticStatus=='ERROR' and C.view().failure.phase=='DEBIT_INTENT_WRITE')
+assert(refresh());assert(observedFailure(C.view().failure).diagnosticStatus=='ERROR' and C.view().failure.phase=='DEBIT_INTENT_WRITE')
 assert(not C.confirm() and moneyCalls==0 and T.encode(T.record(other))==untouched)
 SPCCapitalInvestmentDiagnostics.Readback=projection
 T.scanReset();assert(C.confirm(nil,nil,'other',other));assert(moneyCalls==1 and T.scanCount()==0)
@@ -104,7 +104,7 @@ T.scanReset();assert(C.confirm(nil,nil,'other',other));assert(moneyCalls==1 and 
             with self.subTest(result=result):
                 l=restricted();l.execute('SPCCapitalInvestmentDiagnostics.Readback=function()return '+result+' end')
                 l.execute('''
-T.failKey(T.key(source));assert(not C.confirm());local d=cap.lastRequest.failure
+T.failKey(T.key(source));assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.errorCode=='STORE_WRITE_UNCONFIRMED' and d.diagnosticStatus=='ERROR')
 assert(d.diagnosticErrorCode=='CAPITAL_DIAGNOSTIC_RESULT_INVALID' and d.readPoint=='POSTWRITE')
 assert(moneyCalls==0 and not C.view().canSign)
@@ -116,7 +116,7 @@ assert(moneyCalls==0 and not C.view().canSign)
 SPCCapitalInvestmentDiagnostics.Readback=function()
  error(setmetatable({},{__tostring=function()error('PRIVATE_DETAIL')end}))
 end
-T.failKey(T.key(source));assert(not C.confirm());local d=cap.lastRequest.failure
+T.failKey(T.key(source));assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.diagnosticStatus=='ERROR' and d.diagnosticErrorClass=='UNKNOWN_ERROR')
 assert(d.errorCode=='STORE_WRITE_UNCONFIRMED' and d.readPoint=='POSTWRITE' and moneyCalls==0)
 ''')
@@ -125,7 +125,7 @@ assert(d.errorCode=='STORE_WRITE_UNCONFIRMED' and d.readPoint=='POSTWRITE' and m
     def test_unobserved_callback_is_explicit_without_invented_readback(self):
         l=restricted();l.execute('''
 shared.CityProgressionStore.WriteCapital=function()error('STORE_EARLY_REJECTION')end
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.errorCode=='STORE_EARLY_REJECTION' and d.phase=='DEBIT_INTENT_WRITE')
 assert(d.diagnosticStatus=='NOT_OBSERVED' and d.readPoint==nil and d.writeStatus==nil and moneyCalls==0)
 ''')
@@ -136,7 +136,7 @@ assert(d.diagnosticStatus=='NOT_OBSERVED' and d.readPoint==nil and d.writeStatus
 SPCCapitalInvestmentDiagnostics.Readback=function()
  return setmetatable({},{__pairs=function()error('PRIVATE_ITERATION_FAILURE')end})
 end
-T.failKey(T.key(source));assert(not C.confirm());local d=cap.lastRequest.failure
+T.failKey(T.key(source));assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.diagnosticStatus=='ERROR' and d.readPoint=='POSTWRITE' and d.recordType=='table')
 assert(d.errorCode=='STORE_WRITE_UNCONFIRMED' and moneyCalls==0)
 ''')
@@ -150,7 +150,7 @@ Game.SetProperty=function(o,k,v)
  return setter(o,k,v)
 end
 SPCCapitalInvestmentDiagnostics.Readback=function()error('projection failure')end
-T.turn(10);local d=C.view().failure
+T.turn(10);local d=observedFailure(C.view().failure)
 assert(d.phase=='SETTLED_RECEIPT_WRITE' and d.diagnosticStatus=='ERROR' and d.readPoint=='POSTWRITE' and moneyCalls==2)
 Game.SetProperty=setter;C.reload();cap.Reconcile(0);assert(moneyCalls==2 and C.contract().stage=='HELD')
 ''')
@@ -163,7 +163,7 @@ Game.SetProperty=function(o,k,v)
  if k==T.key(source) and v.capital then local c=v.capital.contracts.DISTRICT_CAMPUS;c.safe=c.safe+2^-40 end
  return setter(o,k,v)
 end
-assert(not C.confirm());d=cap.lastRequest.failure
+assert(not C.confirm());d=observedFailure(cap.lastRequest.failure)
 assert(d.expectedNumber~=d.actualNumber and d.diagnosticStatus=='COMPLETE' and moneyCalls==0)
 ''')
         sys.path.insert(0,str(R/'tools'))
@@ -195,7 +195,19 @@ class ScopeAndBehavior(unittest.TestCase):
                 results=[]
                 for original in (True,False):
                     l=fixture()
-                    service=subprocess.check_output(['git','show','380688d:Mod/CapitalInvestment.lua'],cwd=R,text=True) if original else (R/'Mod/CapitalInvestment.lua').read_text()
+                    if original:
+                        # The frozen caller needs its own Error/Readback API.
+                        # Never reintroduce it into the current service.
+                        include = l.globals().include
+                        def load(name):
+                            if name == 'CapitalInvestmentDiagnostics':
+                                return l.execute(subprocess.check_output(
+                                    ['git','show','380688d:Mod/CapitalInvestmentDiagnostics.lua'],cwd=R,text=True))
+                            return include(name)
+                        l.globals().include = load
+                        service=subprocess.check_output(['git','show','380688d:Mod/CapitalInvestment.lua'],cwd=R,text=True)
+                    else:
+                        service=(R/'Mod/CapitalInvestment.lua').read_text()
                     l.execute(service);l.execute(SETUP);l.globals().mode=mode
                     l.execute('''
 rawget=nil;balance=18004.92578125;networkSources.DISTRICT_CAMPUS={};cap.Refresh(0,source:GetID())

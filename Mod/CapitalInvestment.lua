@@ -1,9 +1,33 @@
-include('SafeCallbacks')
 include('CapitalInvestmentModel')
-include('CapitalInvestmentDiagnostics')
 include('CommerceModel')
-include('ExpeditionTrainingDiagnostics')
 SPCCapitalInvestment={ACCESS='BUILDING_SPC_CAPITAL_ACCESS'}
+
+-- The operation owns its failure even when no one is listening. Retain only
+-- a business code and an allowlisted source location, never a raw exception.
+local files={['CapitalInvestment.lua']=true,['CapitalInvestmentModel.lua']=true,
+ ['CityProgressionStore.lua']=true,['CurrentSpecializationFacts.lua']=true}
+local function classify(err,phase)
+ local s=type(err)=='string' and err or ''
+ local code
+ for _,prefix in ipairs({'CAPITAL_','COMMERCE_','STORE_','PROGRESSION_','EVIDENCE_'})do
+  code=s:match('('..prefix..'[A-Z0-9_]+)');if code then break end
+ end
+ local class=code and 'CONTRACT' or s:find('nil value',1,true) and 'LUA_NIL'
+  or s:find('attempt to',1,true) and 'LUA_TYPE' or 'UNKNOWN_ERROR'
+ local file,line='UNKNOWN',nil
+ for f,l in s:gmatch('([%w_]+%.lua):(%d+):')do if files[f]then file=f;line=tonumber(l)end end
+ return {phase=phase,errorCode=code or 'CAPITAL_STATE_UNKNOWN',errorClass=class,errorFile=file,errorLine=line}
+end
+SPCCapitalInvestment.ClassifyFailure=classify
+local function code(err)return classify(err).errorCode end
+-- A failed submission and its readback are distinct causes. Both can occur in
+-- the same attempt without changing the operation's own failure code.
+local function rememberCause(out,prefix,err)
+ local cause=classify(err)
+ out[prefix..'ErrorCode']=cause.errorCode;out[prefix..'ErrorClass']=cause.errorClass
+ out[prefix..'ErrorFile']=cause.errorFile;out[prefix..'ErrorLine']=cause.errorLine
+end
+
 function SPCCapitalInvestment.Start(P,shared)
  local M=SPCCapitalInvestmentModel;local cp=M.Copy;local same=M.Same
  local store=assert(shared.CityProgressionStore,'CAPITAL_STORE_REQUIRED')
@@ -11,15 +35,33 @@ function SPCCapitalInvestment.Start(P,shared)
  local busy=false;local dirty={};local known={};local quotes={};local sequence=0
  ExposedMembers.SPC_CapitalEpoch=(ExposedMembers.SPC_CapitalEpoch or 0)+1
  local epoch=ExposedMembers.SPC_CapitalEpoch
- local trace=SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics,P,'CAPITAL')
- local function emit(stage,v)if trace then pcall(trace,stage,v)end end
- local D=SPCCapitalInvestmentDiagnostics
- local function code(err)return D.Error(err).errorCode end
- local function failure(err,pid,id,domain,attempt)
-  local info=D.Error(err,type(attempt)=='table' and attempt.phase or attempt)
-  for k,v in pairs(type(attempt)=='table' and attempt.readback or {})do info[k]=v end
-  local event=cp(info);event.owner=pid;event.city=id;event.contractDomain=domain;event.reason=info.errorCode
-  emit('CAPITAL_FAILURE',event);return info
+ -- One-way publication. No return value, acknowledgment or business listener.
+ local function emit(stage,value,records)
+  local sink=d.OnResult
+  if not sink then return end
+  if not records then pcall(sink,stage,value);return end
+  -- Only during this call can a reader inspect the existing failure evidence.
+  -- Never pass out a Store table, even on a failed PREWRITE.
+  local function read(side,...)
+   local v=records[side]
+   for _,k in ipairs({...})do
+    if type(v)~='table' then return 'nil' end
+    v=v[k]
+   end
+   local kind=type(v)
+   if kind=='number' or kind=='string' or kind=='boolean' then return kind,v end
+   return kind
+  end
+  pcall(sink,stage,value,read)
+  records=nil
+ end
+ local function failure(err,pid,id,domain,attempt,previousReason)
+  local info=classify(err,attempt.phase)
+  info.owner=pid;info.city=id;info.contractDomain=domain
+  if attempt.readback then for k,v in pairs(attempt.readback)do info[k]=v end end
+  if attempt.money then for k,v in pairs(attempt.money)do info[k]=v end end
+  if d.OnResult and info.errorCode~=previousReason then emit('CAPITAL_FAILURE',cp(info),attempt.records)end
+  return info
  end
  local function key(pid,id)return pid..':'..id end
  local function city(pid,id)local p=Players[pid];return p and p:GetCities():FindID(id)end
@@ -34,33 +76,22 @@ function SPCCapitalInvestment.Start(P,shared)
   assert(r.owner==c:GetOwner() and r.cityID==c:GetID() and r.x==c:GetX() and r.y==c:GetY()
    and r.stage=='ACTIVE','CAPITAL_REFERENCE_CHANGED');return r
  end
- local function write(pid,c,old,value,domain,attempt,phase)
-  if attempt then attempt.phase=phase;attempt.readback={diagnosticStatus='NOT_OBSERVED'}end
-  store.WriteCapital(pid,c,old,value,attempt and function(point,readOK,observed,expected,status,matches)
-   -- Retain the Store's existing observation even if detailed projection fails.
+ local function write(pid,c,old,value,attempt,phase)
+  attempt.phase=phase;attempt.readback=nil;attempt.records=nil
+  store.WriteCapital(pid,c,old,value,function(point,readOK,observed,expected,status,matches)
+   -- Preserve Store's decision before it raises. Publish only after Store unwinds.
    local out={readPoint=point,readStatus=readOK and 'READABLE' or 'READ_ERROR',writeStatus=status,
-    savedMatches=readOK and matches or false,recordType=readOK and type(observed) or 'UNKNOWN',diagnosticStatus='STARTED'}
+    savedMatches=readOK and matches or false,recordType=readOK and type(observed) or 'UNKNOWN'}
    attempt.readback=out
-   local ok,err=pcall(function()
-    local detail=D.Readback(point,readOK,observed,expected,domain,status,matches)
-    assert(type(detail)=='table','CAPITAL_DIAGNOSTIC_RESULT_INVALID')
-    for k,v in pairs(detail)do out[k]=v end
-   end)
-   if ok then out.diagnosticStatus='COMPLETE'
-   else
-    -- Keep this separate from the original Store error; it cannot authorize replay.
-    out.diagnosticStatus='ERROR'
-    local detail=D.Error(err)
-    out.diagnosticErrorCode=detail.errorCode;out.diagnosticErrorClass=detail.errorClass
-    out.diagnosticErrorFile=detail.errorFile;out.diagnosticErrorLine=detail.errorLine
-   end
-  end or nil)
+   if readOK then attempt.records={actual=observed,expected=expected}
+   else rememberCause(out,'read',observed)end
+  end)
   local after=store.CapitalState(pid,c)
   assert(same(after.value,value),'CAPITAL_WRITE_UNCONFIRMED')
  end
  local function setStage(pid,c,old,domain,stage,reason,attempt)
   local n=cp(old);n.contracts[domain].stage=stage;n.contracts[domain].reason=reason
-  write(pid,c,old,n,domain,attempt,stage..'_WRITE');return n
+  write(pid,c,old,n,attempt,stage..'_WRITE');return n
  end
  local function validReferences(c)
   for _,r in ipairs({c.source,c.sSource})do
@@ -70,20 +101,29 @@ function SPCCapitalInvestment.Start(P,shared)
   end
   return true
  end
- local function mutate(pid,delta,expectedBefore,c,phase)
+ local function mutate(pid,delta,expectedBefore,c,phase,attempt)
   local before,t=money(pid);assert(before==expectedBefore,'CAPITAL_TREASURY_CHANGED')
   local expected=before+delta
   assert(M.Finite(expected),'CAPITAL_MONEY_UNCONFIRMED')
-  local called=pcall(function()t:ChangeGoldBalance(delta)end)
+  local called,callError=pcall(function()t:ChangeGoldBalance(delta)end)
   local readable,after=pcall(function()return money(pid)end)
   local accepted=called and readable and M.MoneyMatches(before,delta,after)
   local actual=readable and after-before or nil
-  emit('CAPITAL_MONEY',{owner=pid,city=c.source.cityID,contractID=c.sequence,contractDomain=c.domain,
-   phase=phase,balanceBefore=before,balanceAfter=readable and after or nil,
-   expected=expected,requestedDelta=delta,actualDelta=actual,principal=c.principal,
-   moneyError=actual and actual-delta or nil,moneyTolerance=M.MONEY_TOLERANCE,moneyAccepted=accepted,
-   contractDue=c.due,readStatus=readable and 'READABLE' or 'UNKNOWN',submitStatus=called and 'RETURNED' or 'THREW',
-   reason=called and 'CAPITAL_MONEY_READBACK' or 'CAPITAL_NATIVE_ERROR'})
+  -- A later receipt write may fail even after an observed transfer. This is
+  -- failure context only. Store's CALLING barrier remains the no-replay proof.
+  local receipt={contractID=c.sequence,submitStatus=called and 'RETURNED' or 'THREW',
+   moneyReadStatus=readable and 'READABLE' or 'UNKNOWN',moneyAccepted=accepted,
+   balanceBefore=before,balanceAfter=readable and after or nil,requestedDelta=delta,actualDelta=actual}
+  if not called then rememberCause(receipt,'call',callError)end
+  if not readable then rememberCause(receipt,'moneyRead',after)end
+  attempt.money=receipt
+  if d.OnResult then
+   local event=cp(receipt)
+   event.owner=pid;event.city=c.source.cityID;event.contractDomain=c.domain
+   event.phase=phase;event.expected=expected;event.principal=c.principal;event.contractDue=c.due
+   event.moneyTolerance=M.MONEY_TOLERANCE
+   emit('CAPITAL_MONEY',event)
+  end
   -- Only native money has the approved allowance. Never round terms, compensate
   -- with another call, or relax exact Property/receipt persistence checks.
   assert(accepted,'CAPITAL_MONEY_UNCONFIRMED')
@@ -233,11 +273,11 @@ function SPCCapitalInvestment.Start(P,shared)
       or not q.ventureAvailable and 'CAPITAL_REPUTATION_UNKNOWN'or 'CAPITAL_READY'}}
     internal[domain.id]={quote=q,old=cp(saved.value)}
    else
-    row.canSign=false;row.reason=code(q)
-    if row.reason=='CAPITAL_NETWORK_PENDING' then row.networkNotice=networkNotice(pid) end
     local prior=d.views[key(pid,c:GetID())];local oldReason
     for _,oldRow in ipairs(prior and prior.domains or {})do if oldRow.id==row.id then oldReason=oldRow.reason end end
-    if oldReason~=row.reason then failure(q,pid,c:GetID(),domain.id,phase)end
+    row.failure=failure(q,pid,c:GetID(),domain.id,{phase=phase},oldReason)
+    row.canSign=false;row.reason=row.failure.errorCode
+    if row.reason=='CAPITAL_NETWORK_PENDING' then row.networkNotice=networkNotice(pid) end
    end
    v.domains[#v.domains+1]=row
   end end
@@ -250,10 +290,10 @@ function SPCCapitalInvestment.Start(P,shared)
   local ok,v,internal=pcall(prepare,pid,c,withQuotes)
   if not ok then
    local readError=v
+   local detail=failure(readError,pid,id,nil,{phase='REFRESH_READ'})
    local old=d.views[k];v={reference=old and old.reference,token=old and old.token,available=old and old.available or false,
-    canSign=false,stage='HELD',reason=code(readError),contracts=old and cp(old.contracts) or {},domains={}};internal={}
+    canSign=false,stage='HELD',reason=detail.errorCode,contracts=old and cp(old.contracts) or {},domains={}};internal={}
    if v.reason=='CAPITAL_COMMERCE_PENDING' then v.networkNotice=networkNotice(pid) end
-   local detail=failure(readError,pid,id,nil,'REFRESH_READ')
    v.failure=old and old.failure or detail
   end
   if v.stage=='HELD' and not v.failure then local old=d.views[k];v.failure=old and cp(old.failure)end
@@ -275,7 +315,10 @@ function SPCCapitalInvestment.Start(P,shared)
   end
   publish(pid,id,v);known[k]=v.available and {pid,id} or nil
   local good,why=pcall(function()if ok then marker(c,v.available==true)end end)
-  if not good then v.stage='HELD';v.reason=code(why);v.canSign=false;v.failure=failure(why,pid,id,nil,'ACCESS_UPDATE');publish(pid,id,v)end
+  if not good then
+   v.failure=failure(why,pid,id,nil,{phase='ACCESS_UPDATE'})
+   v.stage='HELD';v.reason=v.failure.errorCode;v.canSign=false;publish(pid,id,v)
+  end
   return cp(d.views[k])
  end
  local function changedContract(pid,c,value,domain,attempt)
@@ -299,13 +342,13 @@ function SPCCapitalInvestment.Start(P,shared)
    local amount=M.Payout(contract);local before=money(pid)
    local calling=cp(value);calling.contracts[domain].stage='CREDIT_CALLING'
    calling.contracts[domain].creditBefore=before;calling.contracts[domain].creditAfter=before+amount
-   write(pid,c,value,calling,domain,attempt,'CREDIT_CALLING_WRITE')
+   write(pid,c,value,calling,attempt,'CREDIT_CALLING_WRITE')
    attempt.phase='NATIVE_CREDIT';attempt.readback=nil
-   local after=mutate(pid,amount,before,contract,'CREDIT')
+   local after=mutate(pid,amount,before,contract,'CREDIT',attempt)
    local done=cp(calling);local final=done.contracts[domain]
    final.stage='SETTLED';final.creditActualAfter=after;final.paid=after-before
    final.settledTurn=Game.GetCurrentGameTurn()
-   write(pid,c,calling,done,domain,attempt,'SETTLED_RECEIPT_WRITE')
+   write(pid,c,calling,done,attempt,'SETTLED_RECEIPT_WRITE')
    emit('CAPITAL_SETTLED',{owner=pid,city=c:GetID(),contractID=contract.sequence,contractDomain=domain,
     phase='SETTLED',mode=contract.mode,principal=contract.principal,requestedDelta=amount,returnAmount=final.paid,
     balanceBefore=before,balanceAfter=after,actualDelta=final.paid,requestResult=contract.won and 'SUCCESS' or 'FAILURE'})
@@ -315,6 +358,7 @@ function SPCCapitalInvestment.Start(P,shared)
  end
  function d.Reconcile(pid)
   if busy or not P.IsTestPlayer(pid)then d.Mark(pid);return end
+  local first
   busy=true
   local ok,why=pcall(store.VisitCapital,pid,function(saved,r)
    local c=city(pid,r.cityID)
@@ -323,8 +367,12 @@ function SPCCapitalInvestment.Start(P,shared)
    local value=saved
    if r.identity~='COMMERCE' and next(value.protection)then
     local n=M.ResetProtection(value);local attempt={phase='PROTECTION_RESET'}
-    local good,err=pcall(write,pid,c,value,n,nil,attempt,'PROTECTION_RESET_WRITE')
-    if not good then failure(err,pid,c:GetID(),nil,attempt);error(err)end;value=n
+    local good,err=pcall(write,pid,c,value,n,attempt,'PROTECTION_RESET_WRITE')
+    if not good then
+     local detail=failure(err,pid,c:GetID(),nil,attempt)
+     first=first or detail;error(err,0)
+    end
+    value=n
    end
    -- Only existing three-slot contracts, never a city/building/world facts scan.
    for _,def in ipairs(M.Domains)do
@@ -337,13 +385,15 @@ function SPCCapitalInvestment.Start(P,shared)
       local v=d.views[key(pid,r.cityID)];if v then v=cp(v);v.failure=detail;v.stage='HELD';v.canSign=false;publish(pid,r.cityID,v)end
       -- A callback failure may have persisted CALLING; never overwrite it with
       -- the older snapshot or credit again. Other cities continue independently.
-      d.error=code(nextValue);break
+      first=first or detail;break
      end
     end
    end
   end)
-  if not ok then d.error=code(why)end
-  busy=false;d.Mark(pid)
+  busy=false
+  if not ok and not first then first=failure(why,pid,nil,nil,{phase='RECONCILE_VISIT'})end
+  if first then d.error=first.errorCode;d.reconcileFailure=first end
+  d.Mark(pid)
  end
  function d.Audit(scope)
   local pid=scope and scope.player
@@ -403,12 +453,12 @@ function SPCCapitalInvestment.Start(P,shared)
    local calling=cp(value);calling.contracts[p.Domain].stage='DEBIT_CALLING'
    busy=true
    local applied,err=pcall(function()
-    write(pid,c,locked.old,value,p.Domain,attempt,'DEBIT_INTENT_WRITE')
-    write(pid,c,value,calling,p.Domain,attempt,'DEBIT_CALLING_WRITE')
+    write(pid,c,locked.old,value,attempt,'DEBIT_INTENT_WRITE')
+    write(pid,c,value,calling,attempt,'DEBIT_CALLING_WRITE')
     attempt.phase='NATIVE_DEBIT';attempt.readback=nil
-    local after=mutate(pid,-q.principal,q.balance,calling.contracts[p.Domain],'DEBIT')
+    local after=mutate(pid,-q.principal,q.balance,calling.contracts[p.Domain],'DEBIT',attempt)
     attempt.phase='CONTRACT_ACTIVATE'
-    local active=M.Activate(calling,p.Domain,after);write(pid,c,calling,active,p.Domain,attempt,'ACTIVE_RECEIPT_WRITE')
+    local active=M.Activate(calling,p.Domain,after);write(pid,c,calling,active,attempt,'ACTIVE_RECEIPT_WRITE')
     emit('CAPITAL_SIGNED',{owner=pid,city=p.CityID,contractID=active.sequence,contractDomain=p.Domain,
      phase='ACTIVE',mode=p.Mode,principal=q.principal,contractDue=q.due,profitRate=q.r,probability=q.probability,
      balanceBefore=q.balance,balanceAfter=after,actualDelta=after-q.balance})
@@ -417,17 +467,28 @@ function SPCCapitalInvestment.Start(P,shared)
    assert(applied,err)
    d.Mark(pid)
   end)
-  local detail
-  if not good then detail=failure(why,pid,packet.CityID,packet.Domain,attempt);why=detail.errorCode end
+  local detail,refreshFailure
+  if not good then
+   -- Even a rejected external request must not put arbitrary payloads in a failure.
+   local id=type(packet.CityID)=='number' and packet.CityID or nil
+   local domain
+   for _,def in ipairs(M.Domains)do if packet.Domain==def.id then domain=def.id;break end end
+   detail=failure(why,pid,id,domain,attempt);why=detail.errorCode
+  end
   if packet.Action=='CAPITAL_CONFIRM' and type(packet.CityID)=='number' and P.IsTestPlayer(pid)then
    local ok,v=pcall(d.Refresh,pid,packet.CityID,true)
    if ok then
     responseView=v
     if v and v.stage=='HELD' and detail then
      -- Keep the first useful failure through later held reads. Never clear Store protection.
-     v.failure=v.failure and v.failure.readPoint and v.failure or detail
+     v.failure=v.failure and (v.failure.readPoint or v.failure.moneyAccepted~=nil) and v.failure or detail
      publish(pid,packet.CityID,v)
     end
+   else
+    -- A presentation failure cannot reverse a committed payment or mask an
+    -- earlier transaction failure. Keep both outcomes with this request.
+    local domain=good and packet.Domain or detail.contractDomain
+    refreshFailure=failure(v,pid,packet.CityID,domain,{phase='CONFIRM_REFRESH'})
    end
   end
   local responseReason=good and 'CAPITAL_READY' or why
@@ -441,7 +502,8 @@ function SPCCapitalInvestment.Start(P,shared)
    end
   end
   d.lastRequest={token=packet.Token,owner=pid,city=packet.CityID,accepted=good,reason=responseReason,
-   viewStage=responseView and responseView.stage,canSign=responseView and responseView.canSign,failure=detail}
+   viewStage=responseView and responseView.stage,canSign=responseView and responseView.canSign,
+   failure=detail,refreshFailure=refreshFailure}
   emit('CAPITAL_REQUEST',{owner=pid,city=packet.CityID,requestAction=packet.Action,requestAccepted=good,
    phase=attempt.phase,viewStage=responseView and responseView.stage,canSign=responseView and responseView.canSign,reason=responseReason})
   return good,good and nil or why

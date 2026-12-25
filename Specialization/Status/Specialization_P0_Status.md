@@ -1,28 +1,45 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1250
-Implementation Build: develop B581.609 / modinfo609. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0196
+Status Revision: S1252
+Implementation Build: develop B582.610 / modinfo610. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0197
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B581_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B582_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [C2 domestic proof and capital quotes](#b581-c2) is complete locally. The [four-profession release checklist](Playtest_Backlog.md#v01-public-release-checklist) remains separate. |
-| Source and installation | Develop B581.609 / modinfo609 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [D1 capital diagnostic isolation](#b582-d1) is complete on develop with local verification. Shared trace imports and mixed Probe duties remain in the [four-profession release checklist](Playtest_Backlog.md#v01-public-release-checklist). |
+| Source and installation | Develop B582.610 / modinfo610 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 has local evidence only. Its [native check](#b581-c2) requires a build containing the fix. |
+| Owner test | D1 needs no immediate Owner action. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 and D1 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
 | Current boundary | The approved batch ends at develop publication. Preserve the installation. No further implementation, package switch, launch or promotion is included. [Authority](../Workflow/Authority.json) · [Active manifest](../Workflow/P0-H.json) · [Resumption](../Workflow/README.md#action-scoped-reading-and-interruption-recovery) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="b582-d1"></a>
+### B582 · Capital diagnostic isolation
+
+**D1 approval (S1251).** The Owner approved only Capital Investment, its optional observation and local verification through publication on develop. Base [7fe035c8](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/7fe035c8e781fc4e3f30b75d8912871c50305aaa). Leave B580 installed. Shared trace removal from other owners, mixed Probe responsibilities, deployment, launch and main are outside D1.
+
+**Runtime impact (L3, P09, T04/T05/T06/T08).** Keep the current Gameplay request, turn, transfer and load paths. Capital owns first-cause classification, phase, relevant player/city/domain, Store readback status, money outcome, busy release and paused feedback. Store owns exact Property comparisons and saved contracts. Treasury owns balances. Keep confirmed exits, independent cities, three domains, existing INTENT/CALLING barriers and actual receipts. No schema, rolling, pricing, UNKNOWN, polling or retry change. Only the optional observer should format differences and send traces. Consume existing evidence once, with bounded detached data and no new native reads, held objects or transaction authority.
+
+**B582.610 (S1252) · LOCAL_SIMULATION_PASS for D1.** [CapitalInvestment](../../Mod/CapitalInvestment.lua) no longer imports either observer. After production startup [Gameplay](../../Mod/Gameplay.lua) can attach the [detail observer](../../Mod/CapitalInvestmentDiagnostics.lua). The [A0197 contract](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation) separates first causes, payment and readback evidence from optional formatting. The existing Store, UI, terms, saved format and event subscriptions are unchanged.
+
+- With B581 production sources, two controls passed and four of the first six cases failed (`CapitalIsolation-05975d0869b24349ba97c4b9eaab9613`). A throwing loader blocked startup. With an injected Store visit error and an absent or throwing formatter, only one of three reconciliation attempts reached Store. B582 visits three times, retains the original reason, and permits the next valid signature. These are controlled injections. They establish a dependency and its consequences under those inputs, without estimating native frequency.
+- [D1](../../DevelopmentTests/test_capital_isolation.py) runs the real Gameplay entry with an empty catalogue and a disposable manifest excluding the dedicated file. Startup status, properties, load and next turn agree with the control. The populated service and Store fixture also removes both files and their registration. Eight observer configurations agree on published views, revisions, history and money. One venture through settlement uses 14 Property reads, 7 writes, two transfers and one roll. The actual panel reports a paused request without the observer. In 1,000 held refreshes there are no new writes, transfers or rolls.
+- Failure cases cover a stale or unreadable Property, refused writes, Treasury exceptions before and after mutation, failed balance reads and failed receipt writes. A new Lua VM reads SETTLED or holds the unconfirmed credit without paying again. Confirmed source loss terminates the contract. An independent city can still sign. A pending domain keeps its cause until the next valid quote. A refresh exception cannot reverse the transaction or replace its error. Native calls, city facts, event delivery, storage and control inputs are simulated.
+- Python 3.14.8 / Lupa 2.8. [Runner](../../DevelopmentTests/README.md#capital-diagnostic-isolation) stages `CapitalIsolation` 20/20 and `NetworkReceptionCapital` 15/15 are included in `CurrentGameplay` 189/189 with 268 Lua 5.1 instances. No skips, open cases or new static alarms. Input SHA256 `95f5108d7ffd0c877b126071ffb1e6d2d5b153a0a4c48bf765ecc70c7d2ca13a`. Local artifacts `CapitalIsolation-7b146e9c945745b3855704628b1e5a79`, `NetworkReceptionCapital-b22184773fe7403cbcb2c18125f5d06b`, `CurrentGameplay-8138f99e0b084f059d00f392bbc9110c`. Runner and evidence checks 24/24. Four changed Lua scripts compile under 5.1. All 317 referenced package files resolve. Probe and modinfo changed only their versions.
+- **Separate comparisons with B581.** Lua 5.1 caller checks (O7 commercial, S6e, PU06c, S9e8, S9f4 Capital recovery and five S7b2 classes) passed 140/151 in each build with the same 11 failing methods. The two throwing-loader cases now reach DevelopmentInvestment before the missing shared logger stops them (`D1Comparison-6291ab6l`, `D1Comparison-5o0b5rbc`). Other failures concern older model inputs, quote availability and iteration order. Unfiltered B241–B245 tests under Lua 5.5 passed 101/130 on both sides with the same 29 failing methods, including older UI, source, formula and log-limit expectations (`D1Legacy-hcxym8t6`, `D1Legacy-qptkyser`). In `D1Ordering-bckv4r8t` both versions matched payment order and exact receipts 24/24. Three of six summation orders differ by 3.64 × 10⁻¹² on both versions. The historical unordered comparison remains sensitive to iteration order. No tolerance was added.
+
+**Boundary.** No deployment or native acceptance. The full package still needs its shared trace for other services under a throwing loader. [Remaining isolation work](Playtest_Backlog.md#v01-public-release-checklist) and any change to the B580 installation require separate scope.
 
 <a id="b581-c2"></a>
 ### B581 · Domestic route proof and capital quotes

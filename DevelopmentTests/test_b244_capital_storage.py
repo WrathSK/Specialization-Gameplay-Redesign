@@ -197,7 +197,7 @@ class Failures(unittest.TestCase):
 T.record(source).revision=T.record(source).revision+1
 local setter=Game.SetProperty;local calls=0
 Game.SetProperty=function(...)calls=calls+1;return setter(...)end
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.readPoint=='PREWRITE' and d.writeStatus=='NOT_CALLED' and d.diffPath=='record.revision')
 assert(calls==0 and moneyCalls==0 and C.view().stage=='HELD')
 ''')
@@ -211,7 +211,7 @@ Game.SetProperty=function(o,k,v)
  if k==T.key(source)then local c=v.capital.contracts.DISTRICT_CAMPUS;c.safe="""+change+""" end
  return setter(o,k,v)
 end
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.phase=='DEBIT_INTENT_WRITE' and d.diagnosticStatus=='COMPLETE' and d.diffPath=='contract.safe')
 assert(d.expectedType=='string' and d.expectedNumber==6076.6624511718755 and not d.savedMatches and moneyCalls==0)
 assert(refresh());assert(C.view().stage=='HELD' and not C.view().canSign);assert(not C.confirm() and moneyCalls==0)
@@ -222,7 +222,7 @@ for _,e in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries)do assert(not e.l
   l=native_shaped();l.execute(r'''
 local setter=Game.SetProperty
 Game.SetProperty=function(o,k,v)if k==T.key(source)then v.extra='changed'end;return setter(o,k,v)end
-assert(not C.confirm());assert(moneyCalls==0 and cap.lastRequest.failure.diffPath=='OTHER_RECORD_OR_UNLISTED')
+assert(not C.confirm());assert(moneyCalls==0 and observedFailure(cap.lastRequest.failure).diffPath=='OTHER_RECORD_OR_UNLISTED')
 ''')
 
  def test_ignored_throwing_missing_or_unreadable_intent_stays_held(self):
@@ -247,9 +247,9 @@ Game.GetProperty=function(o,k)
  end
  return getter(o,k)
 end
-assert(not C.confirm() and moneyCalls==0);assert(C.view().stage=='HELD' and cap.lastRequest.failure.diagnosticStatus=='COMPLETE')
+assert(not C.confirm() and moneyCalls==0);assert(C.view().stage=='HELD' and observedFailure(cap.lastRequest.failure).diagnosticStatus=='COMPLETE')
 if mode=='AFTER'then assert(cap.lastRequest.failure.savedMatches)end
-if mode=='WRONG_VERSION'then assert(cap.lastRequest.failure.diffPath=='capital.numberEncoding')end
+if mode=='WRONG_VERSION'then assert(observedFailure(cap.lastRequest.failure).diffPath=='capital.numberEncoding')end
 assert(refresh());assert(not C.confirm() and moneyCalls==0)
 ''')
 
@@ -292,7 +292,7 @@ T.scanReset();assert(C.confirm(nil,'STABLE','other',other));assert(moneyCalls==1
  def test_invalid_encoding_diagnostic_keeps_existing_error_fence(self):
   l=native_shaped();l.execute(r'''
 SPCCapitalInvestmentDiagnostics.Readback=function()error('CapitalInvestmentDiagnostics.lua:4: diagnostic fault')end
-T.failKey(T.key(source));assert(not C.confirm());local d=cap.lastRequest.failure
+T.failKey(T.key(source));assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.diagnosticStatus=='ERROR' and d.errorCode=='STORE_WRITE_UNCONFIRMED' and d.readPoint=='POSTWRITE' and moneyCalls==0)
 ''')
 
@@ -300,7 +300,7 @@ assert(d.diagnosticStatus=='ERROR' and d.errorCode=='STORE_WRITE_UNCONFIRMED' an
   l=native_shaped();l.execute(r'''
 local setter=Game.SetProperty
 Game.SetProperty=function(o,k,v)if k==T.key(source)then local c=v.capital.contracts.DISTRICT_CAMPUS;c.safe=string.format('%.17g',tonumber(c.safe)+2^-40)end;return setter(o,k,v)end
-assert(not C.confirm());d=cap.lastRequest.failure
+assert(not C.confirm());d=observedFailure(cap.lastRequest.failure)
 ''')
   sys.path.insert(0,str(R/'tools'))
   try:
@@ -325,8 +325,8 @@ class Equivalence(unittest.TestCase):
 
  def test_pre_repair_store_reproduces_native_four_differences_before_debit(self):
   old=subprocess.check_output(['git','show',BASELINE+':Mod/CityProgressionStore.lua'],cwd=R,text=True)
-  l=fixture(old);l.globals().include('CapitalInvestment');l.execute(SETUP);l.execute(FLOAT32)
-  l.execute("assert(not C.confirm());local d=cap.lastRequest.failure;assert(d.diffPath=='contract.safe' and d.diffCount==4 and d.expectedNumber==6076.6624511718755 and d.actualNumber==4670.02783203125 and d.diagnosticStatus=='COMPLETE' and moneyCalls==0)")
+  l=rt(old);l.execute(FLOAT32)
+  l.execute("assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure);assert(d.diffPath=='contract.safe' and d.diffCount==4 and d.expectedNumber==6076.6624511718755 and d.actualNumber==4670.02783203125 and d.diagnosticStatus=='COMPLETE' and moneyCalls==0)")
 
  def test_original_values_and_property_work_equal_with_only_wire_format_different(self):
   results=[]

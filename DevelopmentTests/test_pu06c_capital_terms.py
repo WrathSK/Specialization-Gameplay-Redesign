@@ -11,7 +11,7 @@ BASE='c711059'
 CONFIRMED="{status='CONFIRMED',reason='COMMERCE_REPUTATION_CONFIRMED',historyStatus='CONFIRMED',age=20,effective=20}"
 @contextmanager
 def before():
- paths={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show',BASE+':Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ['CapitalInvestment','CapitalInvestmentModel','UI/CapitalInvestmentPanel']}
+ paths={ROOT/'Mod'/(n+'.lua'):subprocess.check_output(['git','show',BASE+':Mod/'+n+'.lua'],cwd=ROOT,text=True)for n in ['CapitalInvestment','CapitalInvestmentDiagnostics','CapitalInvestmentModel','UI/CapitalInvestmentPanel']}
  # Accepted D0070 business delta (base profit rate); every other frozen line stays exact.
  k=ROOT/'Mod/CapitalInvestmentModel.lua';assert paths[k].count('local r=.01*D*S*C')==1
  paths[k]=paths[k].replace('local r=.01*D*S*C','local r=(.25+.01*D*S)*C')

@@ -164,7 +164,7 @@ Game.SetProperty=function(o,k,v)
  return setter(o,k,v)
 end
 assert(not C.confirm() and moneyCalls==0)
-local d=cap.lastRequest.failure;assert(d.diffPath=='contract.safe' and not d.savedMatches)
+local d=observedFailure(cap.lastRequest.failure);assert(d.diffPath=='contract.safe' and not d.savedMatches)
 ''')
 
  def test_receipt_save_failure_after_debit_or_credit_never_replays(self):

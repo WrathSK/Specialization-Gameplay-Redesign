@@ -152,6 +152,10 @@ class RuntimeEvidence(FixtureRepository):
         r = self.run_cases({'test_case': lambda case: None}, stage='NetworkReceptionCapital')
         self.assertTrue(any('instance missing' in e['reason'] for e in r['unexpected']))
 
+    def test_capital_isolation_requires_a_real_lua_51_execution(self):
+        r = self.run_cases({'test_case': lambda case: None}, stage='CapitalIsolation')
+        self.assertTrue(any('instance missing' in e['reason'] for e in r['unexpected']))
+
     def test_baseline_rejects_a_different_failure(self):
         r = self.baseline(failure='UNRELATED')
         self.assertEqual(r['counterexamples'], [])

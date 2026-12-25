@@ -5,20 +5,41 @@ import json
 from pathlib import Path
 import subprocess
 import unittest
-from lupa.lua55 import LuaRuntime
 from test_b241_capital import SETUP
 from test_store_write_boundaries import fixture
 from test_b241_capital_ui import ui
 R=Path(__file__).resolve().parents[1]
 
 CAPTURE=r'''
+include('SafeCallbacks')
+include('CapitalInvestmentDiagnostics')
+include('ExpeditionTrainingDiagnostics')
 log={};local make=SPCExpeditionTrainingDiagnostics.New
 SPCExpeditionTrainingDiagnostics.New=function(...)
  local t=make(...);local record=t.Record
  t.Record=function(stage,v)log[#log+1]={stage=stage,value=SPCCapitalInvestmentModel.Copy(v)};record(stage,v)end
  return t
 end
+local service=C.service
+function C.service()
+ service()
+ SPCCapitalInvestmentDiagnostics.Start(P,cap)
+end
 C.service()
+-- D1 keeps application evidence and observer-only fields separate. Check the
+-- actual trace against every production field before testing the projection.
+function observedFailure(info)
+ assert(info and info.diagnosticStatus==nil and info.diffPath==nil)
+ for i=#log,1,-1 do
+  local row=log[i].value
+  if log[i].stage=='CAPITAL_FAILURE' and row.phase==info.phase and row.errorCode==info.errorCode
+   and row.city==info.city and row.contractDomain==info.contractDomain then
+   for k,v in pairs(info)do assert(row[k]==v,k)end
+   return row
+  end
+ end
+ error('MISSING_CAPITAL_FAILURE')
+end
 function last(stage)
  for i=#log,1,-1 do if log[i].stage==stage then return log[i].value end end
 end
@@ -26,8 +47,8 @@ function refresh()
  return cap.Request(0,{Action='CAPITAL_REFRESH',CityID=source:GetID(),Domain='DISTRICT_CAMPUS',Token='refresh'})
 end
 '''
-def rt():
- l=fixture();l.globals().include('CapitalInvestment');l.execute(SETUP.rsplit('C.service()',1)[0]+CAPTURE);return l
+def rt(source=None):
+ l=fixture(source);l.globals().include('CapitalInvestment');l.execute(SETUP.rsplit('C.service()',1)[0]+CAPTURE);return l
 
 class Runtime(unittest.TestCase):
  def check(self,s):rt().execute(s)
@@ -45,7 +66,7 @@ Game.SetProperty=function(o,k,v)
   error('CityProgressionStore.lua:914: STORE_INJECTED_FAILURE')
  end;return setter(o,k,v)
 end
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.phase=='DEBIT_INTENT_WRITE' and d.readPoint=='POSTWRITE' and d.recordType=='table')
 assert(d.errorCode==(mode=='ignore' and 'STORE_WRITE_UNCONFIRMED' or 'STORE_INJECTED_FAILURE'))
 assert(d.writeStatus==(mode=='ignore' and 'RETURNED' or 'THREW'))
@@ -63,7 +84,7 @@ Game.SetProperty=function(o,k,v)
  end;return setter(o,k,v)
 end
 local expected=C.view().domains[1].quote.safe
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.phase=='DEBIT_INTENT_WRITE' and d.diffPath=='contract.safe' and d.diffCount==1)
 assert(d.expectedNumber==expected and d.actualNumber~=expected and d.actualType=='number')
 assert(d.savedPhase=='DEBIT_INTENT' and not d.savedMatches and moneyCalls==0)
@@ -92,7 +113,7 @@ assert(moneyCalls==0 and C.view().stage=='HELD')
  def test_prewrite_stale_record_does_not_claim_a_setter_call(self):
   self.check(r'''
 T.record(source).revision=T.record(source).revision+1
-assert(not C.confirm());local d=cap.lastRequest.failure
+assert(not C.confirm());local d=observedFailure(cap.lastRequest.failure)
 assert(d.errorCode=='STORE_RECORD_STALE' and d.readPoint=='PREWRITE' and d.writeStatus=='NOT_CALLED')
 assert(d.diffPath=='record.revision' and d.actualNumber==d.expectedNumber+1 and moneyCalls==0)
 ''')
@@ -128,7 +149,7 @@ Game.SetProperty=function(o,k,v)
  if k==T.key(source) and v.capital and v.capital.contracts.DISTRICT_CAMPUS.stage=='SETTLED'then return end
  return setter(o,k,v)
 end
-T.turn(10);local d=C.view().failure
+T.turn(10);local d=observedFailure(C.view().failure)
 assert(d.phase=='SETTLED_RECEIPT_WRITE' and d.savedPhase=='CREDIT_CALLING' and d.diffPath=='contract.stage')
 assert(moneyCalls==2);Game.SetProperty=setter;C.reload();cap.Reconcile(0);assert(moneyCalls==2 and C.contract().stage=='HELD')
 ''')
@@ -163,7 +184,7 @@ Game.SetProperty=function(o,k,v)
   v.capital.contracts.DISTRICT_CAMPUS.sourceName='PRIVATE_PERSON'
  end;return setter(o,k,v)
 end
-assert(not C.confirm(nil,'VENTURE'));local d=cap.lastRequest.failure
+assert(not C.confirm(nil,'VENTURE'));local d=observedFailure(cap.lastRequest.failure)
 assert(d.diffPath=='OTHER_RECORD_OR_UNLISTED' and not d.expectedNumber and not d.actualNumber)
 local text=T.encode(d);assert(not text:find('PRIVATE_PERSON',1,true) and not text:find('failureCount',1,true) and not text:find('won',1,true))
 ''')
@@ -189,25 +210,32 @@ comparison={state=T.encode(C.state()),record=T.encode(T.record(source)),balance=
 
 class PureAndUI(unittest.TestCase):
  def test_error_sanitization_and_recognized_code_families(self):
-  l=LuaRuntime();l.execute((R/'Mod/CapitalInvestmentDiagnostics.lua').read_text());l.execute(r'''
-local D=SPCCapitalInvestmentDiagnostics
+  l=fixture();l.globals().include('CapitalInvestment');l.execute(r'''
+local classify=SPCCapitalInvestment.ClassifyFailure
 for _,prefix in ipairs({'CAPITAL','COMMERCE','STORE','PROGRESSION','EVIDENCE'})do
- local d=D.Error('CapitalInvestment.lua:34: CityProgressionStore.lua:914: '..prefix..'_EXAMPLE','DEBIT_INTENT_WRITE')
+ local d=classify('CapitalInvestment.lua:34: CityProgressionStore.lua:914: '..prefix..'_EXAMPLE','DEBIT_INTENT_WRITE')
  assert(d.errorCode==prefix..'_EXAMPLE' and d.errorClass=='CONTRACT' and d.errorFile=='CityProgressionStore.lua' and d.errorLine==914)
 end
-local d=D.Error('/private/local/UnknownFile.lua:13: attempt to index a nil value (SECRET)','TEST')
+local d=classify('/private/local/UnknownFile.lua:13: attempt to index a nil value (SECRET)','TEST')
 assert(d.errorFile=='UNKNOWN' and d.errorLine==nil and d.errorClass=='LUA_NIL')
-local x=setmetatable({},{__tostring=function()error('do not stringify')end});assert(D.Error(x).errorCode=='CAPITAL_STATE_UNKNOWN')
+local x=setmetatable({},{__tostring=function()error('do not stringify')end});assert(classify(x).errorCode=='CAPITAL_STATE_UNKNOWN')
 ''')
  def test_type_and_hidden_diff_are_bounded_and_not_claimed_equal(self):
-  l=LuaRuntime();l.execute((R/'Mod/CapitalInvestmentDiagnostics.lua').read_text());l.execute(r'''
+  l=rt();l.execute(r'''
 local D=SPCCapitalInvestmentDiagnostics
 local a={capital={version=1,sequence=1,contracts={X={principal='PRIVATE',safe=3,stage='DEBIT_INTENT'}}}}
 local b={capital={version=1,sequence=1,contracts={X={principal=2,safe=3,stage='DEBIT_INTENT'}}}}
-local d=D.Readback('POSTWRITE',true,a,b,'X','RETURNED',false)
+local function read(side,...)
+ local value=side=='actual' and a or b
+ for _,k in ipairs({...})do value=type(value)=='table' and value[k]or nil end
+ if type(value)=='table' then return 'table' end
+ return type(value),value
+end
+local info={contractDomain='X',readStatus='READABLE',savedMatches=false}
+local d=D.Readback(info,read)
 assert(d.diffPath=='contract.principal' and d.expectedNumber==2 and d.actualNumber==nil and d.actualType=='string')
 a.capital.contracts.X.principal=2;a.self=a
-assert(D.Readback('POSTWRITE',true,a,b,'X','RETURNED',false).diffPath=='OTHER_RECORD_OR_UNLISTED')
+assert(D.Readback(info,read).diffPath=='OTHER_RECORD_OR_UNLISTED')
 ''')
  def test_failed_confirmation_then_refresh_and_reopen_keep_pause(self):
   ui().execute(r'''

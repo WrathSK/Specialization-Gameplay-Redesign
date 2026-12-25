@@ -40,14 +40,14 @@
       "provenance": "S1134 B534. Signed-input coefficients only."
     },
     "Mod/CapitalInvestment.lua": {
-      "sha256": "d864ddddd8350e537bb9c1486d3d96c262e9a82d7184d01e456819a24fe3ad3e",
+      "sha256": "f8f0231f04b3f38a788f98b5a1c5ec9a041ccdf2caf3259b6c41f230b9c3e838",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B582.610 D1. Transactions own first causes, payment outcomes and lock release. S1252."
     },
     "Mod/CapitalInvestmentDiagnostics.lua": {
-      "sha256": "0ab8a511f180736f2d3d4a129d8fc9a15174e381a4ceaae1da6f78c7720542f9",
-      "review_source": "Specialization/Status/Validation/Results/Specialization_B245_Capital_Receipts_Local.md",
-      "provenance": "B245 authorized <=0.01 native debit/credit allowance and actual persisted receipts.142 targeted methods PASS; formulas, exact generic Store and no-replay gates retained. No timer/GC; native acceptance pending."
+      "sha256": "e7897a2e2e5c905430ba11be7d0133f5021dfa2f9432e0c7d42e61c19f4fe702",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B582.610 D1. Optional subscriber formats existing failure evidence. S1252."
     },
     "Mod/CapitalInvestmentModel.lua": {
       "sha256": "102b71d6fd899ac22d4d3be02ab308745a5392036834b0419961a7fbaa61cd34",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "85da9a333de24a16e7c0a07a28ef57b0491c7af0038c521c3e345ba55ccbd6ac",
+      "sha256": "89d41e4adc06633efb00e7fdc129a5cd0e52ca18a424c03e9a3467f1cf29d89a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B582.610 D1. Protected observer registration after production startup. S1252."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -649,9 +649,9 @@
       "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
     },
     "Mod/Probe.lua": {
-      "sha256": "2a196f9dd25f554d4a96161560820be9e66af31504a24df7d97b38294f661350",
+      "sha256": "dc173640373b66eadb6bacb54b616f75d50cb465375f35122949ffa9b9b66947",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B581.609 C2 runtime version only. S1250."
+      "provenance": "B582.610 D1. Runtime version only. S1252."
     },
     "Mod/ReadinessSummary.lua": {
       "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "76426098f5f265ddbc1f24b49cd12fe00b573ba8aef9e2c0cf93f63a89f7f46c",
+      "sha256": "293e05aa0cffbd9350bafeaa13b3ed2c638b0fefe73bf72387eb7896262926eb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B581.609 C2 package version only. S1250."
+      "provenance": "B582.610 D1. Package version only. S1252."
     },
     "Mod/Standardization.lua": {
       "sha256": "86a906ee34e1102c24bd389be14eae9016bfe6c93872d4883fb3eb9990bf2742",

@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0196
+# Specialization v0.1 Architecture — A0197
 
 Document Owner: Codex
-Architecture Revision: A0196
+Architecture Revision: A0197
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -294,7 +294,11 @@ Optional observers may consume published results and failure information. They o
 3. Exercise a representative failure. Check first-cause information, independent consumers, outstanding duties, release of busy state and the next valid operation. There must be no new wait for an observer.
 4. Preserve the exact source, removal set, entry points and limits of the comparison. A simulated missing import tests that loader behavior. A release claim requires the actual candidate and its approved checks.
 
-**Known distinction at B580.** [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Keep those responsibilities when classifying files. [CapitalInvestment](../../Mod/CapitalInvestment.lua) imports [CapitalInvestmentDiagnostics](../../Mod/CapitalInvestmentDiagnostics.lua) and calls its `Error` formatter before clearing `busy` on a reconciliation error. That source dependency violates isolation even without an observed in-game double failure. Track this gap in the [release checklist](../Status/Playtest_Backlog.md#v01-public-release-checklist). Repairs require their own approved scope.
+**Capital Investment (B582).** [CapitalInvestment](../../Mod/CapitalInvestment.lua) owns the failure code, phase, affected reference, Store result and observed money movement. It releases the transaction lock even when a Store visit raises. It retains the first cause of a failed reconciliation and reports any exception during the subsequent confirmation refresh separately from the transaction outcome. A failed quote belongs to its domain until the next calculation. Only the saved contract and receipts govern replay.
+
+[Gameplay](../../Mod/Gameplay.lua) may attach [CapitalInvestmentDiagnostics](../../Mod/CapitalInvestmentDiagnostics.lua) after production startup. This observer receives detached results. For a failed Store write it can inspect types and scalar values from the existing comparison during that call only, after the Store returns control. The observer selects the fields, formats differences and sends traces. It gets no mutable Store record, takes no additional Property sample and has no return path into the decision.
+
+The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the dedicated observer in Gameplay and both observers in the Capital and Store fixture. Other services still import the shared trace. [Probe](../../Mod/Probe.lua) contains player eligibility and other production services. Preserve those responsibilities during the remaining [release review](../Status/Playtest_Backlog.md#v01-public-release-checklist).
 
 ### Runtime integration contract — P01–P10
 

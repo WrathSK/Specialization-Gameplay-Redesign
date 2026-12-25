@@ -183,7 +183,27 @@
       "test_reception_capital.ReceptionCapital.test_unregistered_switch_superseded_by_another_city_keeps_owner_scope",
       "test_reception_capital.ReceptionCapital.test_retry_registers_the_original_switch_without_advancing_proof",
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
-      "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery"
+      "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery",
+      "test_capital_isolation.CapitalIsolation.test_gameplay_control_visits_store_on_load_and_next_turn",
+      "test_capital_isolation.CapitalIsolation.test_gameplay_registers_capital_without_the_detail_file",
+      "test_capital_isolation.CapitalIsolation.test_stripped_package_matches_the_production_startup",
+      "test_capital_isolation.CapitalIsolation.test_service_and_store_without_either_file",
+      "test_capital_isolation.CapitalIsolation.test_service_without_the_shared_trace",
+      "test_capital_isolation.CapitalIsolation.test_visit_failure_does_not_latch_reconciliation",
+      "test_capital_isolation.CapitalIsolation.test_control_sign_and_settle_once",
+      "test_capital_isolation.CapitalIsolation.test_matching_results_and_no_extra_store_reads",
+      "test_capital_isolation.CapitalIsolation.test_failed_predebit_and_independent_city",
+      "test_capital_isolation.CapitalIsolation.test_ambiguous_debit_retains_observation_without_replay",
+      "test_capital_isolation.CapitalIsolation.test_credit_receipt_failure_cold_reload_no_replay",
+      "test_capital_isolation.CapitalIsolation.test_unreadable_treasury_keeps_the_call_and_read_failures_separate",
+      "test_capital_isolation.CapitalIsolation.test_confirmed_source_loss_terminates_once",
+      "test_capital_isolation.CapitalIsolation.test_actual_panel_can_report_the_first_failure_without_detail",
+      "test_capital_isolation.CapitalIsolation.test_prewrite_mismatch_does_not_expose_mutable_store_tables",
+      "test_capital_isolation.CapitalIsolation.test_unreadable_store_preserves_both_causes",
+      "test_capital_isolation.CapitalIsolation.test_activation_receipt_failure_keeps_debit_and_never_repeats_it",
+      "test_capital_isolation.CapitalIsolation.test_repeated_held_refreshes_do_not_replay_or_depend_on_log_capacity",
+      "test_capital_isolation.CapitalIsolation.test_one_pending_domain_retains_its_stage_until_the_next_quote",
+      "test_capital_isolation.CapitalIsolation.test_postconfirmation_refresh_error_is_separate_from_the_transaction"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2742,6 +2762,28 @@
       "test_refactor_s8c5c.FrozenBefore",
       "test_b397_network_transport.StrictTransactions",
       "test_p0_panel_current_layout.CurrentPanelTests"
+    ],
+    "CapitalIsolation": [
+      "test_capital_isolation.CapitalIsolation.test_gameplay_control_visits_store_on_load_and_next_turn",
+      "test_capital_isolation.CapitalIsolation.test_gameplay_registers_capital_without_the_detail_file",
+      "test_capital_isolation.CapitalIsolation.test_stripped_package_matches_the_production_startup",
+      "test_capital_isolation.CapitalIsolation.test_service_and_store_without_either_file",
+      "test_capital_isolation.CapitalIsolation.test_service_without_the_shared_trace",
+      "test_capital_isolation.CapitalIsolation.test_visit_failure_does_not_latch_reconciliation",
+      "test_capital_isolation.CapitalIsolation.test_control_sign_and_settle_once",
+      "test_capital_isolation.CapitalIsolation.test_matching_results_and_no_extra_store_reads",
+      "test_capital_isolation.CapitalIsolation.test_failed_predebit_and_independent_city",
+      "test_capital_isolation.CapitalIsolation.test_ambiguous_debit_retains_observation_without_replay",
+      "test_capital_isolation.CapitalIsolation.test_credit_receipt_failure_cold_reload_no_replay",
+      "test_capital_isolation.CapitalIsolation.test_unreadable_treasury_keeps_the_call_and_read_failures_separate",
+      "test_capital_isolation.CapitalIsolation.test_confirmed_source_loss_terminates_once",
+      "test_capital_isolation.CapitalIsolation.test_actual_panel_can_report_the_first_failure_without_detail",
+      "test_capital_isolation.CapitalIsolation.test_prewrite_mismatch_does_not_expose_mutable_store_tables",
+      "test_capital_isolation.CapitalIsolation.test_unreadable_store_preserves_both_causes",
+      "test_capital_isolation.CapitalIsolation.test_activation_receipt_failure_keeps_debit_and_never_repeats_it",
+      "test_capital_isolation.CapitalIsolation.test_repeated_held_refreshes_do_not_replay_or_depend_on_log_capacity",
+      "test_capital_isolation.CapitalIsolation.test_one_pending_domain_retains_its_stage_until_the_next_quote",
+      "test_capital_isolation.CapitalIsolation.test_postconfirmation_refresh_error_is_separate_from_the_transaction"
     ]
   },
   "counterexamples": {},
@@ -2807,7 +2849,8 @@
       "test_refactor_s9c4a",
       "test_refactor_s9c4b",
       "test_o8_residual_cleanup",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2862,7 +2905,8 @@
       "test_refactor_s7f",
       "test_refactor_s8c1",
       "test_reception_capital.ReceptionCapital",
-      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
+      "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/ResearchChair.lua": [
       "test_refactor_baseline.RealConsumers.test_T01_real_chair_honors_city_scope",
@@ -3099,12 +3143,14 @@
       "test_refactor_s6e.RetainedReceipts",
       "test_refactor_s6e.RetainedGuards",
       "test_reception_capital.ReceptionCapital",
-      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
+      "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/UI/CapitalInvestmentPanel.lua": [
       "test_refactor_s6e.UIQuotes",
       "test_refactor_s6e.RetainedSidebar",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/UI/UnitPanelActions.lua": [
       "test_refactor_s6h.Panel",
@@ -3171,7 +3217,8 @@
     "Mod/CapitalInvestmentModel.lua": [
       "test_refactor_s7b2",
       "test_reception_capital.ReceptionCapital",
-      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
+      "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
+      "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/DevelopmentInvestmentModel.lua": [
       "test_refactor_s7b2"
@@ -3357,6 +3404,12 @@
     ],
     "Mod/UI/CapitalInvestmentUI.lua": [
       "test_reception_capital.ReceptionCapital"
+    ],
+    "Mod/CapitalInvestmentDiagnostics.lua": [
+      "test_capital_isolation.CapitalIsolation"
+    ],
+    "Mod/ExpeditionTrainingDiagnostics.lua": [
+      "test_capital_isolation.CapitalIsolation"
     ]
   },
   "exclusions": {

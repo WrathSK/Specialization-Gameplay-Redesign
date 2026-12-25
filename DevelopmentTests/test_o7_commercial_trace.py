@@ -55,6 +55,14 @@ def fixture(mode):
     ctx.globals().include = include
     ctx.load('CapitalInvestment')
     ctx.execute(CAPITAL_SETUP)
+    # D1 installs the optional observer after the business service starts.
+    assert not any(row['parent']=='Mod/CapitalInvestment.lua' and
+                   row['module'] in (LOGGER+'.lua', 'CapitalInvestmentDiagnostics.lua')
+                   for row in ctx.loads)
+    ctx.load('CapitalInvestmentDiagnostics')
+    ctx.execute('observerStarted=pcall(SPCCapitalInvestmentDiagnostics.Start,P,cap)')
+    assert ctx.eval('observerStarted') == (mode != 'throw')
+    assert ctx.eval('cap.OnResult~=nil') == (mode in ('present', 'record_throws'))
     return ctx
 
 
@@ -137,7 +145,9 @@ class CommercialTrace(unittest.TestCase):
                     self.assertIsNone(ctx.globals().SPCExpeditionTrainingDiagnostics)
                     touched = {row['parent'] for row in ctx.loads if row['module']==LOGGER+'.lua'
                                and row['status']=='ABSENT'}
-                    self.assertEqual(touched, {'Mod/'+name+'.lua' for name in OWNERS})
+                    # The standalone Start call has no parent chunk. Only the
+                    # two other owners still import the shared logger directly.
+                    self.assertEqual(touched, {None, 'Mod/Commerce.lua', 'Mod/DevelopmentInvestment.lua'})
                     self.assertEqual(ctx.load_counts['failed'], 0)
         measure('O7g_commercial_trace_profiles', {'profiles':list(PROFILE),'owners':list(OWNERS),
                 'same_carrier_treasury_and_receipt_results':True,'owned_turn_rows_when_enabled':2,

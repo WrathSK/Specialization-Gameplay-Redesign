@@ -804,6 +804,9 @@ pcall(stage,startupFailures==0 and 'INITIALIZED ISOLATED_PROBES USER_GAME_TEST_R
 if readiness then pcall(readiness.Seal)end
 
 -- Install after original listeners; observational append only.
+if shared.CapitalInvestment then
+ pcall(function()include('CapitalInvestmentDiagnostics');SPCCapitalInvestmentDiagnostics.Start(P,shared.CapitalInvestment)end)
+end
 pcall(function()include('EventTimingDiagnostics');SPCEventTimingDiagnostics.Start(P,shared,'GAMEPLAY')end)
 
 -- B399 optional read-only boundary observer; no composition/business dependency.

@@ -51,6 +51,14 @@ Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage 
 
 The cases exercise the production project-list action, Gameplay request and publication fragments, route sender, commercial effects and capital panel. A single-city switch or content comparison can advance the full network revision while Commerce retains the current domestic proof. Check unrelated quotes and work counts, mixed worker changes, a changed capital source, player-wide content changes, retained costs and effects, and exact debit receipts. City facts, controls, delivery, treasury and storage are doubles. The tests deliberately delay replies, interleave confirmation and refuse registration to check existing boundaries. They measure installed carriers and simulated payments. Native timing and settlement require game evidence.
 
+### Capital diagnostic isolation
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage CapitalIsolation` for the [D1 cases](test_capital_isolation.py). All 20 also run under Lua 5.1 in `CurrentGameplay`. The Gameplay check removes CapitalInvestmentDiagnostics from a temporary in-memory manifest and exercises both throwing and silent missing imports. The empty catalogue lets us compare startup status, load and the next turn. It cannot establish that every other service starts with a real game catalogue.
+
+The populated Capital and Store fixture can omit both CapitalInvestmentDiagnostics and ExpeditionTrainingDiagnostics, including their registration. Compare the same operations with normal, disabled and faulty observers. Check views, first causes, actual transfers, saved history, no replay on reload and the panel's paused state. Cities, native calls, delivery and storage are simulated. Other owners still import the shared logger. Do not apply the two-file removal result to the whole package.
+
+Older tests that inspect field differences now attach the observer and compare its entries with the separate business result. When loading a historical Capital service that calls the old formatter, use the formatter from the same revision. Keep the historical transaction assertions and exact Property checks intact.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

@@ -12,12 +12,16 @@ from test_b262_capital_sidebar import ui
 
 @contextmanager
 def baseline():
- p=ROOT/'Mod/CapitalInvestment.lua';s=subprocess.check_output(['git','show','db42d26:Mod/CapitalInvestment.lua'],cwd=ROOT,text=True)
- read,execute=Path.read_text,TrackedLua51.execute;digest=sha256(s.encode()).hexdigest()
+ # B380 calls the old formatter directly. Keep that pair on one revision.
+ paths={ROOT/'Mod'/name:subprocess.check_output(['git','show','db42d26:Mod/'+name],cwd=ROOT,text=True)
+        for name in ('CapitalInvestment.lua','CapitalInvestmentDiagnostics.lua')}
+ read,execute=Path.read_text,TrackedLua51.execute
+ hashes={sha256(s.encode()).hexdigest():'historical/db42d26/Mod/'+p.name for p,s in paths.items()}
  def run(vm,text,*args,**kw):
-  if sha256(text.encode()if isinstance(text,str)else text).hexdigest()==digest:SOURCES[digest]='historical/db42d26/Mod/CapitalInvestment.lua'
+  digest=sha256(text.encode()if isinstance(text,str)else text).hexdigest()
+  if digest in hashes:SOURCES[digest]=hashes[digest]
   return execute(vm,text,*args,**kw)
- with patch.object(Path,'read_text',lambda x,*a,**kw:s if x==p else read(x,*a,**kw)),patch.object(TrackedLua51,'execute',run):yield
+ with patch.object(Path,'read_text',lambda x,*a,**kw:paths[x] if x in paths else read(x,*a,**kw)),patch.object(TrackedLua51,'execute',run):yield
 
 
 def detach(x):
