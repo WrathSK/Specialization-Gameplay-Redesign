@@ -48,9 +48,10 @@ function M.Start(P,shared)
   for i,kind in ipairs(M.Kinds)do
    local index=defs[i];local yes=P.HasBuilding(buildings,index)
    assert(type(yes)=='boolean','RECEPTION_COST_UNKNOWN')
-   -- A pending type holds its installed output. Closing is a definitive negative.
+   -- Save the switch immediately. Without a usable plan, keep the installed
+   -- costs with the effects. Closing needs no per-type offer comparison.
    local lost=plan and plan.negativeOnly and previous and previous.token==token and previous.enabled and plan.adds[kind]==false
-   if not enabled or plan and not plan.pending[kind] and (plan.available or lost)then
+   if plan and (not enabled or not plan.pending[kind] and (plan.available or lost))then
     local want=enabled and plan.adds[kind]==true
     if want~=yes then
      current()

@@ -1,4 +1,4 @@
-"""4A / 4B. Actual network notification and research writers in Lua 5.1.
+"""4A–4C. Actual network notification, research writers and reception costs in Lua 5.1.
 
 Native routes, city facts, Campus depth, buildings, transport and other unrelated
 owners are doubles. No settlement, native player timing or UI freshness claim.
@@ -204,15 +204,19 @@ dirty();expect5(true)
         lua = session()
         lua.execute("""
 click(5,true);expect5(true)
+before=created+removed
 dirty();click(5,false)
-assert(not view(5).enabled and not net.TransactionCurrent(0))
+assert(view(5).pending and not view(5).enabled and not rc.Enabled(0,5,cities[5].token))
+assert(not net.TransactionCurrent(0))
 assert(fc.retained>=2)
 """)
-        # Interim price and passive withdrawals are a separate 4C decision.
-        measure('4A_warm_during_wait', lua.eval('cost(5),guide(cities[5]),points(1),points(4)'))
+        held = lua.eval('cost(5),guide(cities[5]),points(1),points(4)')
+        measure('4A_warm_during_wait', held)
+        self.assertEqual(held, (1, 7, 4, 4), 'RESEARCH_COST_DROPPED_DURING_WAIT')
         lua.execute("""
+assert(current(5,'RESEARCH') and created+removed==before)
 tracking();confirm();ownerCalls();expect5(false)
-assert(propertyWrites==2)
+assert(not view(5).pending and propertyWrites==2)
 local writes=created+removed
 for i=1,5 do turn=turn+1;fire('PlayerTurnActivated',0) end
 assert(created+removed==writes);expect5(false)
@@ -232,7 +236,9 @@ tracking();confirm();ownerCalls();expect5(true)
     def test_repeated_same_turn_changes_do_not_multiply_work(self):
         lua = session()
         lua.execute("""
-click(5,true);dirty();click(5,false);click(5,true);click(1,true);click(4,true)
+click(5,true);local before=created+removed
+dirty();click(5,false);click(5,true);click(1,true);click(4,true)
+assert(current(5,'RESEARCH') and cost(5)==1 and created+removed==before)
 tracking();confirm();ownerCalls();expect5(true)
 assert(propertyWrites==5 and turn==1)
 local writes=created+removed
@@ -303,19 +309,53 @@ assert(guide(cities[5])==0 and points(1)==2 and points(4)==2 and stdValue(5)==14
                 self.assert_settled(lua, 'COLD_RESTORED')
 
     def test_cold_switch_off_keeps_independent_local_effects(self):
-        # Measure the interim state for 4C without approving a withdrawal policy here.
-        for label, setup, final in [('industry', INDUSTRY, (0, 0, 12, 0)),
-                                    ('culture', CULTURE, (0, 0, 0, 1))]:
+        for label, setup, held, final in [('industry', INDUSTRY, (2, 3, 14, 0), (0, 0, 12, 0)),
+                                         ('culture', CULTURE, (1, 0, 0, 2), (0, 0, 0, 1))]:
             with self.subTest(domain=label):
                 src = session(setup)
                 src.execute('click(3,true)')
                 lua = reload_city_state(src, setup)
                 lua.execute("click(3,false);assert(not net.TransactionCurrent(0) and propertyWrites==1)")
                 values = 'cost(3),guide(cities[3]),stdValue(3),amount(cities[3])'
-                measure('4A_cold_during_wait_' + label, lua.eval(values))
-                lua.execute('confirm();assert(not view(3).enabled)')
+                during = lua.eval(values)
+                measure('4A_cold_during_wait_' + label, during)
+                self.assertEqual(during, held, 'RESTORED_COST_DROPPED_DURING_WAIT')
+                lua.execute("""
+assert(view(3).pending and not view(3).enabled and created+removed==0)
+confirm();assert(not view(3).pending and not view(3).enabled and propertyWrites==1)
+""")
                 self.assertEqual(lua.eval(values), final)
                 self.assert_settled(lua, 'COLD_OFF')
+
+    def test_confirmed_topology_allows_close_with_pending_culture_preview(self):
+        lua = session(CULTURE)
+        lua.execute("""
+click(3,true)
+cities[4].historyUnknown=true;historyFact(4,'INSIGHTS');drain()
+local plan=net.ReceptionPlan(0,cities[3])
+assert(plan.available and plan.pending.CULTURE and view(3).pending)
+assert(current(3,'CULTURE') and amount(cities[3])==2)
+click(3,false)
+assert(not current(3,'CULTURE') and cost(3)==0 and amount(cities[3])==1)
+local writes=created+removed
+cities[4].historyUnknown=nil;historyFact(4,'INSIGHTS');drain()
+assert(not view(3).pending and created+removed==writes and propertyWrites==2)
+""")
+        self.assert_settled(lua, 'CONTENT_ONLY_WAIT')
+
+    def test_confirmed_route_loss_after_pending_close(self):
+        lua = session(CULTURE)
+        lua.execute("""
+click(3,true);dirty();click(3,false)
+assert(current(3,'CULTURE') and amount(cities[3])==2)
+units[10]=nil;net.CheckEvidence(false);drain()
+assert(net.Input(0).continuityOnly and not net.TransactionCurrent(0))
+assert(not current(3,'CULTURE') and cost(3)==0 and amount(cities[3])==1)
+local writes=created+removed
+routes='0,3,0,2,11';routeN=1;confirm()
+assert(created+removed==writes and propertyWrites==2 and not view(3).pending)
+""")
+        self.assert_settled(lua, 'CONFIRMED_LOSS_AFTER_CLOSE')
 
     def test_reused_city_id_cannot_complete_the_old_switch(self):
         lua = session()

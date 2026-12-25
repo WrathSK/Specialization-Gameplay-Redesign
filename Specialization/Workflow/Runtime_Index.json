@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e87a11e5b118b766fd1769bd0f3f61500e629f4769027f96352df082f65b5eb8",
+      "sha256": "461245158f3b1323d80adbcb78421c87917d020b2ffc5946263e45415b178cd4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Package version 617. S1262."
+      "provenance": "B590.618 4C. Package version 618. S1263."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1692,9 +1692,9 @@
       "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
     },
     "Mod/NetworkReception.lua": {
-      "sha256": "e0d3b44a81e1d40d54aea882092b9ce26ae19e3c20315b874018268dfba890f0",
+      "sha256": "3e8afb67a3ba766ea8f430ab00b5b76724a66f16c953b6ce87c5a5e544b7cbea",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B590.618 4C. Hold installed costs without a usable route plan and apply the saved switch through existing proof delivery. S1263."
     },
     "Mod/UI/NetworkReceptionUI.lua": {
       "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "102362be5593e4391832492174fb5c3d858b2e89655a1059f574cc40f77ab679",
+      "sha256": "3539b7554410aca296e051ea046653268c20de862210bf9391c078935858aaaa",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Develop build identity. S1262."
+      "provenance": "B590.618 4C. Develop build identity. S1263."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3",
@@ -1712,7 +1712,7 @@
       "provenance": "B588.616 D3.3. Required manual specialist and culture history readers. S1260."
     }
   },
-  "source_review": "S1262 D0078 A0204. CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Local evidence only. See Status #network-research-receipts.",
-  "source_runtime": "B589.617 / modinfo617 develop, 320 files.",
-  "tested_source_snapshot_sha256": "53d74501139ddbc00fb0461df6eb55716702b5fb775d0693a6995d3a01ae1d0e"
+  "source_review": "S1263 D0078 A0204. CurrentGameplay 271/271 including NetworkResearchReceipts 30/30. Local evidence only. See Status #network-reception-hold.",
+  "source_runtime": "B590.618 / modinfo618 develop, 320 files.",
+  "tested_source_snapshot_sha256": "96133391881c0e7b8f7e97724771431bb9ae976c5a07a92dd84ec3fe2fe2112d"
 }

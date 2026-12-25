@@ -11,14 +11,14 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0204",
-    "status": "S1262",
-    "runtime": "B589.617 / modinfo617",
+    "status": "S1263",
+    "runtime": "B590.618 / modinfo618",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "4A and 4B complete on develop. Stop before 4C. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "goal": "Narrow 4C complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -30,8 +30,8 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
-      "selector": "### 4A and 4B · Network research delivery and proof recovery",
-      "reason": "Owner approval, delivery contract, local controls and stop before 4C"
+      "selector": "### 4A–4C · Network research delivery and reception costs",
+      "reason": "Research delivery, pending cost timing, separate confirmed losses, local evidence and stop before 4D"
     },
     {
       "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
@@ -132,13 +132,14 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "Stop before 4C. No change to effect or cost withdrawal policy, transaction rules, storage, polling or optional observation. Leave the B580 installation untouched.",
+    "4C leaves the confirmed-loss rules, passive writers, Culture receipts, transactions, storage and UI unchanged. No new lock, retry, polling, probe or deployment. Stop before 4D.",
     "D3 excludes gameplay, schema, new scheduling, general event infrastructure, retirement of player feedback, deployment and changes to the B580 installation.",
     "C2 excludes deployment, save changes, new recovery paths, repricing signed contracts and changing capital source selection.",
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
-    "B589.617 local CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Seven 4A counterexamples closed. Historical comparison unchanged. See Status #network-research-receipts for bounds and limits. Stop before 4C.",
+    "B590.618 local CurrentGameplay 271/271 including NetworkResearchReceipts 30/30. Four methods reproduced early cost removal on B589. See Status #network-reception-hold for timing assumptions, measured outputs and the separate partial-proof observation.",
+    "B589.617 local CurrentGameplay 269/269 including NetworkResearchReceipts 28/28. Seven 4A counterexamples closed. Historical comparison unchanged. See Status #network-research-receipts for bounds and limits.",
     "B588.616 local CurrentGameplay 241/241 including RuntimeIsolation 20/20. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
     "B585.613 local CurrentGameplay 221/221, SharedDiagnostics 32/32, D1 20/20, C2 15/15. See Status #d2-isolation for source, controls and limits. No new native PASS.",
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
@@ -197,13 +198,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#network-research-receipts",
+      "report": "Specialization/Status/Specialization_P0_Status.md#network-reception-hold",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B589 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B590 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }
