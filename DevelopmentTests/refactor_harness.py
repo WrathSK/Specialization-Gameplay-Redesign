@@ -157,7 +157,8 @@ class Context:
         completion(key,True)
         if self.vfs:self.load_counts['completed']+=1;row['status']='COMPLETED'
         return result
-    def fragment(self,path,start,end):
+    @staticmethod
+    def fragment(path,start,end):
         text=(ROOT/path).read_text();assert text.count(start)==1 and text.count(end)==1
         fragment=text[text.index(start):text.index(end)]
         executed(path+':'+start,sha256(text.encode()).hexdigest(),'source_fragment',fragment_sha256=sha256(fragment.encode()).hexdigest(),start=start,end=end)

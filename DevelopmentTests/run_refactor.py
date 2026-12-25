@@ -12,6 +12,27 @@ class Tee(io.StringIO):
     def write(self,text):self.stream.write(text);return super().write(text)
     def flush(self):self.stream.flush()
 
+
+def check_outcomes(report, names, expected, baseline):
+    """A baseline identifies open properties separately from its passing controls."""
+    unexpected = report['unexpected']
+    selected = set(names)
+    if not names or len(selected) != len(names):
+        unexpected.append({'reason': 'a nonempty, unique list of test methods is required'})
+    registered = {name for name, item in expected.items()
+                  if item['owner_stage'] == report['stage']} if baseline else set()
+    if baseline and not (registered and registered < selected):
+        unexpected.append({'reason': 'the baseline needs every registered case and passing controls'})
+    if sorted(item['test'] for item in report['counterexamples']) != sorted(registered):
+        unexpected.append({'reason': 'confirmed counterexamples differ from the registered cases'})
+    required = selected - registered
+    passed = report['passing_properties']
+    if sorted(passed) != sorted(required) or report['skipped']:
+        unexpected.append({'reason': 'each selected control or current test must pass under its own name',
+                           'missing_passes': sorted(required - set(passed)),
+                           'unlisted_passes': sorted(set(passed) - required)})
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--stage',default='S2a');parser.add_argument('--output',type=Path);args=parser.parse_args()
     selection=json.loads((Path(__file__).with_name('refactor_selection.json')).read_text());names=selection['stages'][args.stage]
@@ -19,6 +40,7 @@ def main():
     expected=selection['counterexamples'];counterexamples=[];unexpected=[];passed=[];failure_details={};started=0
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     current = args.stage == 'CurrentGameplay'
+    baseline = args.stage == 'NetworkReceptionCapital'
     report={'schema':2,'stage':args.stage,'source_head':head,'source_dirty':bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)),
       'python':platform.python_version(),'lupa':'UNAVAILABLE','environment':{},'lua_versions_by_test':{},'tests_run':0,'passing_properties':passed,
       'counterexamples':counterexamples,'failures':[],'errors':[],'unexpected':unexpected,
@@ -54,20 +76,15 @@ def main():
             external_before=external_identity(ROOT);report['external_input']=external_before
             import lupa,lupa.lua51
             report['lupa']=lupa.__version__
-            with record_lua(lupa, harness, report, current):
+            with record_lua(lupa, harness, report, current or baseline):
                 phase='discovery';suite=unittest.defaultTestLoader.loadTestsFromNames(names)
                 with current_fixtures(harness.NativeLua51) if current else contextlib.nullcontext():
                     phase='execution';result=unittest.TextTestRunner(resultclass=Result,verbosity=0).run(suite)
             report['failures']=[t.id()for t,_ in result.failures];report['errors']=[t.id()for t,_ in result.errors]
             report['skipped']=[{'test': t.id(), 'reason': reason} for t,reason in result.skipped]
-            if current:
-                check_lua(report, names, selection['current_non_lua'])
-                if not names or len(set(names)) != len(names):
-                    unexpected.append({'reason': 'current gameplay requires a nonempty, unique list of test methods'})
-                if sorted(passed) != sorted(names):
-                    unexpected.append({'reason': 'every selected current gameplay test must pass under its own name',
-                                       'missing_passes': sorted(set(names) - set(passed)),
-                                       'unlisted_passes': sorted(set(passed) - set(names))})
+            if current or baseline:
+                check_lua(report, names, selection['current_non_lua'] if current else [])
+                check_outcomes(report, names, expected, baseline)
             phase='post_validation'
             report['source_stable']=before==source_snapshot(ROOT)
             report['external_input_stable']=external_before==external_identity(ROOT)

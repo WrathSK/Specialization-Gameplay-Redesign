@@ -118,6 +118,51 @@ class RuntimeEvidence(FixtureRepository):
         r = self.run_cases({'test_old': historical}, stage='Historical', expected_exit=0)
         self.assertEqual(r['backend'], 'Lua 5.5')
 
+    def baseline(self, *, failure='KNOWN', skip=False, omit=False, current=False, expected_exit=1):
+        def control(case):
+            harness.NativeLua51()
+            if skip:
+                case.skipTest('control skipped')
+        def property_case(case):
+            harness.NativeLua51()
+            if failure:
+                case.assertTrue(False, failure)
+        stage = 'NetworkReceptionCapital'
+        expected = {'vm_probe.Probe.test_property': {'owner_stage': stage, 'code': 'KNOWN'}}
+        return self.run_cases({'test_control': control, 'test_property': property_case},
+                              selected=['test_control'] if omit else None,
+                              stage='CurrentGameplay' if current else stage,
+                              expected_exit=expected_exit, counterexamples=expected)
+
+    def test_exact_baseline_is_open_and_counts_only_passing_controls(self):
+        r = self.baseline(expected_exit=0)
+        self.assertEqual(r['status'], 'BASELINE_RECORDED_WITH_OPEN_GATES')
+        self.assertEqual(r['passing_properties'], ['vm_probe.Probe.test_control'])
+        self.assertEqual([x['code'] for x in r['counterexamples']], ['KNOWN'])
+
+    def test_baseline_rejects_a_different_failure(self):
+        r = self.baseline(failure='UNRELATED')
+        self.assertEqual(r['counterexamples'], [])
+        self.assertEqual(r['failures'], ['vm_probe.Probe.test_property'])
+
+    def test_baseline_rejects_an_omitted_counterexample(self):
+        r = self.baseline(omit=True)
+        self.assertTrue(any('registered' in e['reason'] for e in r['unexpected']))
+
+    def test_baseline_rejects_a_skipped_control(self):
+        r = self.baseline(skip=True)
+        self.assertEqual(r['skipped'][0]['test'], 'vm_probe.Probe.test_control')
+        self.assertEqual(len(r['counterexamples']), 1)
+
+    def test_passing_property_requires_explicit_retirement(self):
+        r = self.baseline(failure=None)
+        self.assertTrue(any('retire' in e['reason'] for e in r['unexpected']))
+
+    def test_confirmed_counterexample_does_not_satisfy_current_gameplay(self):
+        r = self.baseline(current=True)
+        self.assertEqual(len(r['counterexamples']), 1)
+        self.assertTrue(r['unexpected'])
+
 
 if __name__ == '__main__':
     unittest.main()

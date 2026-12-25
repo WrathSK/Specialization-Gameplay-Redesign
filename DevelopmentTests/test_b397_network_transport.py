@@ -19,10 +19,22 @@ def pipeline(*, cold=False, hold=False, active=True, restricted=False):
     finally:
         culture_module.LuaRuntime = old
     fact_publication_profile(lua, False)
+    lua.execute('''
+      complete(4,1);cn.SourceChanged(0,4)
+      function pushRoutes(pid,p)net.Receive(pid,p)end
+      function gpDrain()
+       shared.FactChanges.Flush();shared.FactBindings.Flush()
+       GP.GameCoreEventPublishComplete.Fire()
+      end
+    ''')
+    return attach_background(lua, active=active, hold=hold, restricted=restricted)
+
+
+def attach_background(lua, *, active=True, hold=False, restricted=False):
+    """Attach reads and the UI sender. The caller supplies the pushRoutes receiver."""
     lua.globals().activeState = active
     lua.globals().holdPackets = hold
     lua.execute('''
-      complete(4,1);cn.SourceChanged(0,4)
       GP=Events;UP=events();shared.Version=P.VERSION;ExposedMembers.SPC_P0=shared
       P.Scalar=tostring;P.Call=function(o,m,...)return pcall(o[m],o,...)end
       P.RouteUnitRelevant=function(pid,id)return units[id]~=nil end
@@ -49,14 +61,10 @@ def pipeline(*, cold=False, hold=False, active=True, restricted=False):
        if p.Action=='NETWORK_REVALIDATE_FAILURE'then proofFailures=proofFailures+1;net.CheckEvidence(true);return true end
        requests=requests+1;packets[#packets+1]=p
        if sendThrows then error('SEND_THROW')end
-       if not holdPackets then net.Receive(pid,p)end
+       if not holdPackets then pushRoutes(pid,p)end
        return true
       end}
-      function gpDrain()
-       shared.FactChanges.Flush();shared.FactBindings.Flush()
-       GP.GameCoreEventPublishComplete.Fire()
-      end
-      function deliver(i)net.Receive(0,packets[i])end
+      function deliver(i)pushRoutes(0,packets[i])end
       function idle(n)
        for i=1,n do UP.GameCoreEventPublishComplete.Fire();UP.GameCoreEventPlaybackComplete.Fire();UP.SystemUpdateUI.Fire()end
       end

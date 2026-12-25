@@ -43,6 +43,12 @@ The [cold-load scenarios](test_current_cold_effects.py) require all six installe
 
 Keep old stage selections with their original assertions. For example, the B126 Free City exclusion can be reproduced at `4dfa12b63322c074d00be34202b7e7d65878cc38`. Current conquest and Claim use the subsequently accepted ownership rules.
 
+### Open reception and capital investment counterexample
+
+Run `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/run_refactor.py --stage NetworkReceptionCapital` separately. The [C2 cases](test_reception_capital.py) follow the project-list action, the Gameplay request and publication fragments, the route sender and the actual panel. They compare a city with no relevant route toggling reception on or back off against normal signing, a new route publication and a deliberately delayed reply after a route loss. City facts, event delivery, controls, treasury and capital storage are doubles. The test observes carrier values, without measuring native gold posting or callback timing.
+
+On B580 the unaffected city loses all three offers while Commerce still holds the previous proof. Only the exact two registered failures with all controls passing yield `BASELINE_RECORDED_WITH_OPEN_GATES`. Exit zero here means that the open baseline was captured. A skipped control, a different cause or an unexpected pass fails the run. After an authorized repair, retire the registrations and move the same assertions into `CurrentGameplay`.
+
 ## Narrow Pre-U5 review gate
 
 **Historical selection.** Use this procedure for the named pre-U5 comparison with its matching source and fixtures. Current testing starts at [Select tests by task](#select-tests-by-task). The limits below describe that checkpoint.

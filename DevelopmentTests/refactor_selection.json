@@ -169,6 +169,13 @@
       "test_research_manuscript.UndecidedHead.test_unknown_later_city_does_not_block_a_known_head",
       "test_research_manuscript.UndecidedHead.test_unreadable_head_spends_draws_and_grants_nothing"
     ],
+    "NetworkReceptionCapital": [
+      "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
+      "test_reception_capital.ReceptionCapital.test_delayed_route_loss_holds_gold_but_blocks_stale_confirmation",
+      "test_reception_capital.ReceptionCapital.test_next_route_publication_allows_a_fresh_contract",
+      "test_reception_capital.ReceptionCapital.test_unrelated_reception_keeps_quotes",
+      "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes"
+    ],
     "O8IntegrationCandidate": [
       "test_o8_integration_candidate",
       "test_refactor_s5d3",
@@ -2711,7 +2718,18 @@
       "test_p0_panel_current_layout.CurrentPanelTests"
     ]
   },
-  "counterexamples": {},
+  "counterexamples": {
+    "test_reception_capital.ReceptionCapital.test_unrelated_reception_keeps_quotes": {
+      "code": "C2_ENABLE_BLOCKS_CAPITAL",
+      "owner_stage": "NetworkReceptionCapital",
+      "cause": "C2: current network, prior Commerce proof, no capital offers for the unaffected city."
+    },
+    "test_reception_capital.ReceptionCapital.test_same_turn_switch_back_keeps_quotes": {
+      "code": "C2_SWITCH_BACK_BLOCKS_CAPITAL",
+      "owner_stage": "NetworkReceptionCapital",
+      "cause": "C2: current network, prior Commerce proof, no capital offers for the unaffected city."
+    }
+  },
   "module_to_tests": {
     "Mod/DistrictCompleteness.lua": [
       "test_refactor_baseline.WorkScope",
@@ -2773,7 +2791,8 @@
       "test_refactor_s9c2",
       "test_refactor_s9c4a",
       "test_refactor_s9c4b",
-      "test_o8_residual_cleanup"
+      "test_o8_residual_cleanup",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2804,7 +2823,8 @@
       "test_refactor_s6f.Consumers",
       "test_refactor_s6f.RetainedDevelopment",
       "test_refactor_s6f.RetainedGuards",
-      "test_refactor_s7c"
+      "test_refactor_s7c",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/NetworkBridge.lua": [
       "test_network_turn_recovery_boundary",
@@ -2817,14 +2837,16 @@
       "test_refactor_s6g.ScopedTopology",
       "test_refactor_s6j",
       "test_refactor_s9e1",
-      "test_refactor_s9e3"
+      "test_refactor_s9e3",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_refactor_defects.Defects.test_post_commit_observer_does_not_fail_completed_identity",
       "test_refactor_s7b1",
       "test_refactor_s7c",
       "test_refactor_s7f",
-      "test_refactor_s8c1"
+      "test_refactor_s8c1",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/ResearchChair.lua": [
       "test_refactor_baseline.RealConsumers.test_T01_real_chair_honors_city_scope",
@@ -2876,7 +2898,8 @@
     ],
     "Mod/NetworkInput.lua": [
       "test_refactor_s4b",
-      "test_refactor_s6j"
+      "test_refactor_s6j",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/CultureNetwork.lua": [
       "test_network_source_witness.Culture",
@@ -2905,7 +2928,8 @@
       "test_o7_route_observer_retirement",
       "test_refactor_s4b",
       "test_refactor_s9e1",
-      "test_refactor_s9e3"
+      "test_refactor_s9e3",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/CultureInspirationModel.lua": [
       "test_refactor_a8"
@@ -2950,7 +2974,8 @@
     "Mod/FactChanges.lua": [
       "test_network_turn_recovery_boundary.ProofRegistrationCapacity",
       "test_refactor_s5a",
-      "test_refactor_s6j"
+      "test_refactor_s6j",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -2998,7 +3023,8 @@
       "test_refactor_s5d4b2",
       "test_refactor_s5d4c3",
       "test_refactor_s6j",
-      "test_refactor_s9e2"
+      "test_refactor_s9e2",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/NativeFacts.lua": [
       "test_refactor_s5d4b1",
@@ -3052,11 +3078,13 @@
       "test_refactor_s6e.LazyQuotes",
       "test_refactor_s6e.RetainedCapital",
       "test_refactor_s6e.RetainedReceipts",
-      "test_refactor_s6e.RetainedGuards"
+      "test_refactor_s6e.RetainedGuards",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/UI/CapitalInvestmentPanel.lua": [
       "test_refactor_s6e.UIQuotes",
-      "test_refactor_s6e.RetainedSidebar"
+      "test_refactor_s6e.RetainedSidebar",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/UI/UnitPanelActions.lua": [
       "test_refactor_s6h.Panel",
@@ -3120,7 +3148,8 @@
       "test_refactor_s9e1"
     ],
     "Mod/CapitalInvestmentModel.lua": [
-      "test_refactor_s7b2"
+      "test_refactor_s7b2",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/DevelopmentInvestmentModel.lua": [
       "test_refactor_s7b2"
@@ -3129,7 +3158,8 @@
       "test_refactor_s7c"
     ],
     "Mod/CommerceModel.lua": [
-      "test_refactor_s7c"
+      "test_refactor_s7c",
+      "test_reception_capital.ReceptionCapital"
     ],
     "Mod/ResearchTradition.lua": [
       "test_refactor_s7c"
@@ -3292,6 +3322,18 @@
     ],
     "Mod/ManagementCapacity.lua": [
       "test_management_capacity"
+    ],
+    "Mod/NetworkReception.lua": [
+      "test_reception_capital.ReceptionCapital"
+    ],
+    "Mod/NetworkSender.lua": [
+      "test_reception_capital.ReceptionCapital"
+    ],
+    "Mod/UI/NetworkReceptionUI.lua": [
+      "test_reception_capital.ReceptionCapital"
+    ],
+    "Mod/UI/CapitalInvestmentUI.lua": [
+      "test_reception_capital.ReceptionCapital"
     ]
   },
   "exclusions": {
@@ -3300,7 +3342,8 @@
   "native_mocks": [
     "synthetic owner/city/district/building methods",
     "explicit catalogue stub for D workload fixtures",
-    "B270 seven real writers with native doubles"
+    "B270 seven real writers with native doubles",
+    "NetworkReceptionCapital uses city and district facts, control widgets, event delivery, treasury and capital storage doubles. Gameplay runs its request and publication fragments."
   ],
   "external_prerequisites": [
     "A8 only: explicit SPC_DEBUG_GAMEPLAY_DB or local debug_gameplay_db path; read-only source copied to memory, no silent prerequisite skip.",
