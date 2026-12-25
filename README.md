@@ -37,15 +37,9 @@ Xuting Zheng leads gameplay design and project direction, defines system boundar
 
 ### Status and next steps
 
-**v0.1 is in alpha playtesting.** The stable playtest baseline on `main` is **B528.555**. Ongoing work continues on `develop`.
+**v0.1 is in alpha playtesting.** The planned public release covers four specializations for the dedicated civilization in single-player. The [release checklist](Specialization/Status/Playtest_Backlog.md#v01-public-release-checklist) tracks open rule decisions, balance, player-facing work and validation.
 
-Upcoming work includes:
-
-1. Balancing the four existing specializations.
-2. Refining city ownership transfer, city loss, and specialization history rules.
-3. Designing an allocated resource to replace governor levels as the source of current specialization capacity.
-4. Revisiting domestic trade network connection rules.
-5. Refining and implementing the additional documented specializations.
+`main` holds the last approved playtest source. Work on `develop` includes [management capacity](Specialization/Design/Shared.md#开拓者投资与专业管理容量) and [network reception](Specialization/Design/Network.md#接收开关经由本城发出的商路接收d0076). Check the status for the branch you are using and the deployment record for the installed build.
 
 Current support covers new games started on the active build and saves loaded on that same build. Static checks, local simulations, and in-game observations are recorded with their own scopes. [Current status](Specialization/Status/Specialization_P0_Status.md#current-authoritative-state) · [Stable playtest guide](Specialization/Stable_Playtest.md)
 
@@ -99,15 +93,9 @@ Xuting Zheng 负责玩法设计、项目方向、系统边界与关键取舍，�
 
 ### 当前状态与后续方向
 
-**v0.1 处于 Alpha 实机测试阶段。** `main` 的当前稳定测试基线为 **B528.555**，后续开发在 `develop` 上继续。
+**v0.1 处于 Alpha 实机测试阶段。** 计划公开发布的版本只对单人游戏中的专用文明开放四个专业。尚待决定的规则、平衡调整、玩家界面和验收安排见[公开发布清单](Specialization/Status/Playtest_Backlog.md#v01-public-release-checklist)。
 
-接下来的工作包括：
-
-1. 调整现有四个专业的平衡性。
-2. 完善城市易主、失城及专业历史的保留规则。
-3. 设计替代总督等级的专业资源分配机制。
-4. 重新调整国内商路网络的连接规则。
-5. 完善已有设计基础的其他专业并分批实施。
+`main` 保存最近一次获准推广的稳定测试源码。`develop` 的开发内容包括[专业管理容量](Specialization/Design/Shared.md#开拓者投资与专业管理容量)和[网络接收](Specialization/Design/Network.md#接收开关经由本城发出的商路接收d0076)。各分支的实施进度查对应的状态页，实际安装版本查部署记录。
 
 当前支持从运行构建开启的新局及同构建存档。静态检查、本地模拟和实机观察分别记录其适用范围。 [当前状态](Specialization/Status/Specialization_P0_Status.md#current-authoritative-state) · [稳定测试说明](Specialization/Stable_Playtest.md)
 

@@ -39,7 +39,7 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 | 商业 | [Commerce D0074](Commerce_D0074.json) |
 | 工业 | [Industry D0074](Industry_D0074.json) |
 
-军事、港口现行内容：[Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。
+军事、港口现行内容见 [Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。下文按修订追溯，历史段落中的“当前”只指该次修订。共同规则按上表现行版本读取。专业文件内的 `shared_contract_ref` 按 [D0074 接受记录](../Design_ChangeLog.md#accepted-d0074--2026-12-17)保留 D0069。
 
 D0078 规定达到来源资格的城市免费获得自身网络效果，科研城不计作自身学术协作接收城（[接受记录](../Design_ChangeLog.md#accepted-d0078--2026-12-22)）。
 
@@ -57,7 +57,7 @@ D0072 把科研网络改为 `contracts.network_effect`（科研指导、学术�
 
 D0071 只把上述六份内容的 `shared_contract_ref` 统一指向 Shared D0069，军事与港口住房直接引用 `lv2_housing`，玩法不变；正文中引用旧 Shared 版本处是规则来源记录。[接受记录](../Design_ChangeLog.md#accepted-d0071--2026-12-05)
 
-[当前Spec](../Specialization_v0.1_Design_Spec.md)与[接受记录](../Design_ChangeLog.md#accepted-d0070--2026-12-05)说明精确取代范围。D0070 给商业化每个开启领域加5×E时代基础金币、给资本投资加25%基础利润率，并把逐座住房扩展到军事、港口与宗教（[Military D0070](Military_D0070.json)、[Harbor D0070](Harbor_D0070.json)）。D0069 把共同二级住房改为按合格建筑逐座计算，五份内容同步；科研学以致用K上调至1.0，四级科研基础设施与学术主持合并为每名专家4＋D科技。D0068 新增科研四级能力洞见突破及大科学家手稿。D0067 以可分配、逐回合生效的专业管理容量决定当前激活等级。各专业沿用自身的等级要求。D0066 从合同待办移除败局后的结算和无正常场景的目标永久失效。D0065 确定考察团重新选择归档城的行动入口。D0064 确认五个玩家边界及异常证据的适用范围。D0063 明确考察团在训练城易主后的空缺名额。D0062 确认三座 HD 港口建筑的资格。D0061记录城市转移与毁城，文化其余合同沿用D0059。代码与实机范围查Status。军事／港口D0037、市政D0047仍为未来设计，不扩当前运行范围。
+[当前Spec](../Specialization_v0.1_Design_Spec.md)与[接受记录](../Design_ChangeLog.md#accepted-d0070--2026-12-05)说明精确取代范围。D0070 给商业化每个开启领域加5×E时代基础金币、给资本投资加25%基础利润率，并把逐座住房扩展到军事、港口与宗教（[Military D0070](Military_D0070.json)、[Harbor D0070](Harbor_D0070.json)）。D0069 把共同二级住房改为按合格建筑逐座计算，五份内容同步；科研学以致用K上调至1.0，四级科研基础设施与学术主持合并为每名专家4＋D科技。D0068 新增科研四级能力洞见突破及大科学家手稿。D0067 以可分配、逐回合生效的专业管理容量决定当前激活等级。各专业沿用自身的等级要求。D0066 从合同待办移除败局后的结算和无正常场景的目标永久失效。D0065 确定考察团重新选择归档城的行动入口。D0064 确认五个玩家边界及异常证据的适用范围。D0063 明确考察团在训练城易主后的空缺名额。D0062 确认三座 HD 港口建筑的资格。D0061记录城市转移与毁城，文化其余合同沿用D0059。代码与实机范围查Status。军事、港口、市政仍属未来设计，不扩当前运行范围。
 
 <details>
 <summary>Historical acceptance provenance — on demand, not current routing</summary>

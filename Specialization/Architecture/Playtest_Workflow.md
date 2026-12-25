@@ -2,94 +2,64 @@
 
 Document Owner: Codex
 Workflow Revision: W0003
-Baseline: B069.96 / modinfo96 / accepted D0025
-Baseline tag: v0.1-playtest-b069.96
 
-- main worktree: the separate checkout of the `main` branch (stable source).
-- develop worktree: the canonical checkout of the `develop` branch (current development source).
+## Authority and preflight
 
-Run `git worktree list` from either repository checkout to locate their actual machine-local directories. Neither checkout is a deployment directory. Git worktree owns isolation; no second manually maintained source/runtime tree.
+Resolve the session under [W0005 R9](../Workflow/README.md#r9--session-role-resolution). Read [Authority](../Workflow/Authority.json), [Status CURRENT](../Status/Specialization_P0_Status.md#current-authoritative-state), the active manifest and the Owner's current instructions. Check the actual external receipt and installed package before acting on a recorded deployment.
 
-The original unchanged source/document checkpoint is `ca54045`. A following infrastructure-only commit adds this contract and deployment gates; the annotated baseline tag and both initial branches point to that final infrastructure commit, with identical Mod/ contents. This is a playtest milestone, not a final release or balance/performance certification.
+| Action | Decision boundary |
+|---|---|
+| Develop work with sufficient local evidence | Verify and publish the approved source on `develop`. No routine deployment. Documentation alone with unchanged `Mod/` needs no switch. |
+| Focused native reproduction or verification | Use the development deployment grant only while applicable to the approved task. The Owner determines when it ends. Defer an unclear switch. The Owner runs the game. |
+| Stable update or promotion | Each needs its own explicit approval. Check the scope of a hotfix separately. |
+| Platform release | The Owner publishes. See the [release checklist](../Status/Playtest_Backlog.md#v01-public-release-checklist) for outstanding decisions. |
 
-## Validation depth — W0004 v1
+Run `git worktree list` to identify the independent `main` and `develop` checkouts. The only runtime source is the selected checkout's committed `Mod/`. The installation is the external `Mods/SpecializationP0` configured by `runtime_dir` in the stable checkout's ignored `local/config.json`. Pass that configuration explicitly from develop. Keep unrelated Mods, game configuration, saves and local evidence untouched.
 
-[W0004 v1 validation policy](../Workflow/README.md#w0004-v1--quota-efficient-validation-policy) defines risk-matched L1/L2/L3 local checks; “passes local checks” below means that minimum sufficient scope, not automatic full historical regression. W0003 deployment authorization and every exit/hash/manifest/backup/rollback/clean-source safeguard remain unchanged. Tools perform deterministic verification; consume their summary unless a mismatch needs investigation. Local PASS never substitutes for USER_GAME_TEST_PASS. Native acceptance follows the [delta/inherited-evidence policy](../Workflow/README.md#native-delta-and-inherited-evidence): test new uncertainty, inherit unchanged covered lifecycle paths, and justify any scoped save/load or cleanup retest.
+Before **every replacement**, including restoration, apply these checks.
 
-## Current development deployment authorization — 2026-10-27
+1. Confirm applicable authorization, risk-matched [W0004](../Workflow/README.md#w0004-v1--quota-efficient-validation-policy) results, source commit, clean required worktrees and publication. Inspect the receipt, target and pending transaction marker. Stop on ambiguity or drift.
+2. Verify the game has fully exited through reliable OS process inspection or the Owner's confirmation. A running game, uncertain result or concurrent editor blocks replacement. Never launch or terminate the game. An exit flag records verification and cannot perform it.
+3. Use the matching [deployment tool](../../tools/README.md) in check-only mode first. Verify expected source and outgoing file sets, digests, manifest references, version, target, project UUID, separation of directories, absence of symlinks and duplicate UUIDs. No manual copying. Review any outgoing-only files individually. Only exact declared paths can be approved for removal on stable update or temporary activation.
+4. Use the same reviewed inputs for apply. Verify the installed file set and hashes against the intended package, rollback bytes against the outgoing package, final transaction state and absence of the pending marker. Record build/modinfo, source commit, result, equality summary, receipt or backup reference and any anomaly in the existing deployment records. Keep machine-specific paths outside Git.
 
-The user explicitly resumed development deployment mode: completed, locally verified develop batches may deploy after automatic game-exit detection without another permission request. This supersedes the earlier per-deployment approval restriction for this active development phase only. Running or uncertain game state blocks replacement; never terminate or launch the game. Clean committed source, exact hashes, receipt, target/UUID, staging, retained backups and rollback checks remain mandatory. Main promotion is not authorized. Use the existing receipt-bound restore-to-stable then activate-new-develop sequence when updating an active develop package; do not launch between steps. User may revoke this mode. This grants deployment permission, not new gameplay scope or native PASS.
+<a id="save-scope-and-test-base-user-decision-2026-10-16"></a>
 
-## Refactor program checkpoints and deployment — accepted U1 D-13
+### Saves and native evidence
 
-U2 (after S4), U3 (after S6) and U4 (after S9) are internal engineering checkpoints, not mandatory user game sessions or automatic deployment stops. Primary continues after the local correctness, real-module integration and static gates pass. A concrete native fact that local tests cannot answer and that blocks dependent development requires the smallest discriminating user test, with exact operations and pass conditions. Keep evidence UNKNOWN/USER_GAME_TEST_REQUIRED until observed; local tests do not imply native PASS.
+- For routine development checks the Owner may continue an existing save by default. Use a separate clean slot for comparisons. Preserve the original and exclude contaminated probe saves. Warn **需要新开局** and give the reason when a changed save shape or other known incompatibility requires a fresh game. Preserve any stricter test-specific prerequisite.
+- Formal support and release acceptance cover a game begun with the tested build and reloads on that same build. Identify the originating build when diagnosing a report. If a fault only occurs on an old save, record that limit without adding compatibility or migration. Investigate independently proved defects in supported paths.
+- Follow [native delta and inherited evidence](../Workflow/README.md#native-delta-and-inherited-evidence). Separate local results, package equality and the Owner's actual observations. Use [Playtest Backlog](../Status/Playtest_Backlog.md) for unresolved scenarios. A package rollback cannot revert a save or a payment.
 
-At U1 the user granted no automatic deployment permission. That approval restriction is superseded during the 2026-10-27 development deployment mode above; outside that mode every proposed runtime replacement needs explicit approval and existing clean committed source, game-exit, target/UUID, exact receipt/hash, staging/backup/recovery and equality safeguards. U5 is final user native integration acceptance; promotion to main is a separate approval after U5. Before S10 removal ships, reviewed deletion/rollback paths must exist for stable and temporary transactions.
+## Stable deployment
 
-The current B271 campaign may be used only for bounded comparisons if compatible; this does not add general old-save support or migration. Each batch records persistence compatibility. A new persisted shape requires a new campaign for its affected acceptance scope, and U5 always uses a new campaign. If a specifically required native comparison cannot safely continue after a shape change, report that concrete boundary before destroying the comparison evidence. No automatic migration is implied.
+Use [deploy.py](../../tools/deploy.py) from clean, committed `main` for an explicitly approved stable update. The normal command is read-only. Apply needs `--apply --authorize-stable-update` and both reviewed hashes. Supply `--confirmed-game-exited` after verification. The CLI enforces the exit flag for removals, while the preflight above applies to every swap. A removal also needs one `--allow-remove` per exact reviewed path declared by the outgoing manifest. A successful swap retains the whole outgoing package. Record the receipt when the tool emits one.
 
-## Historical temporary development-test mode — W0003
+### Hotfix and promotion
 
-2026-09-18 user explicitly authorizes B078.105 deployment and standing deployment of completed develop testing batches until the user declares a node ready for long-play testing. This section overrides older per-switch authorization prose below for this phase only; historical W0002 receipts remain valid.
+For a crash, save damage, turn blocker, confirmed severe performance issue or core failure, isolate the smallest approved stable fix, verify and publish on main, and forward-port through Git cherry-pick or merge. Stop on conflict for review. Keep nonblocking UX, balance and feature changes on develop. Never bulk-merge develop for one fix.
 
-- Main/stable semantics, separate Git worktrees, source ownership, no automatic promotion and no game launch remain unchanged. This is temporary permission to update the external testing package, not a source-tree merge.
-- After an authorized implementation batch passes local checks: review diff → commit/push develop → confirm clean source → verify game fully exited → reviewed backup/hash transaction → per-file verification and receipt. Docs-only tasks need no package redeploy when Mod hash is unchanged.
-- Game exit can be established by safe OS process inspection. Running/uncertain process state blocks replacement; ask only for missing exit confirmation, not repeat deployment permission. Never close/kill the game automatically.
-- Existing `tools/temporary_playtest.py` flags remain mandatory. `--confirmed-game-exited` asserts the verified condition (user confirmation or reliable OS check); `--authorize-temporary-switch` cites this standing authorization.
-- Existing tool only accepts stable→develop: when another develop package is active, use its exact receipt to restore stable first (retaining the outgoing develop package), then activate the new committed build with a new receipt. No game launch between these two steps. Verify source/stable/live hashes at both steps; stop on any mismatch or pending transaction. Backups stay outside Mods and are not deleted.
-- No new implementation is authorized by automatic deployment. Known unresolved evidence, such as idle sounds, must still be reported honestly.
-- Stop this temporary mode when the USER identifies a long-play-ready milestone or revokes it. Resume explicit deployment approvals / development-runtime separation; do not silently restore a different package or promote main without user direction.
+For an approved whole-batch promotion, use a reviewed develop → main PR with a normal merge commit. Resolve the active temporary package **before changing the stable package it depends on**. Restore under the applicable authorization or obtain a reviewed recovery plan if the stable digest would diverge. After promotion and any main-only records, merge main back into develop with scoped conflict review. Preserve unrelated changes and avoid duplicate records.
 
-This earlier standing authorization has ended. The separate 2026-10-27 authorization above now governs current development replacements; historical receipts and safeguards remain valid.
+Use an isolated release branch only when required. Verify its tip is reachable from main and no unmerged work remains before authorized cleanup. Remote deletion requires explicit authorization. Preserve main, develop, baseline tags and published history. The root overview and project map remain shared. Keep [stable](../Stable_Playtest.md) and [development](../Development_Guide.md) guides distinct and version identities in Status and deployment records.
 
-## Save scope and test base (user decision 2026-10-16)
+## Temporary development deployment and restoration
 
-- Development supports only saves of games that **started with the current mod build loaded**. Saves begun under an earlier build and continued after an update are out of scope; no compatibility, migration or protection code is added for them.
-- Faults that reproduce only in such saves are recorded and closed without repair. A fault that reappears in an in-scope game is treated as a real defect to locate.
-- Current test base: the new campaign started on 2026-10-16 with B208.235. Pre-Expedition campaign saves (base save `B204.231-1`, turn 88) are historical evidence only.
+Use [temporary_playtest.py](../../tools/temporary_playtest.py) with explicit config, stable root, receipt and both reviewed hashes. Apply requires `--apply --authorize-temporary-switch --confirmed-game-exited`. All receipts, staging and retained whole-package backups belong in the external `SpecializationDeploymentBackups` directory outside the Mods scan.
 
-## Git-era source recovery / records — W0004 v2
+| Action | Required evidence | Verified end state |
+|---|---|---|
+| `activate` | Clean committed develop and main. Live bytes match stable main. Use a new receipt, expected source = develop digest, expected runtime = stable digest. Review exact removals as above. | `DEVELOP_ACTIVE`. Live matches develop. Stable backup matches the receipt. |
+| `restore` | Original active receipt and target. Recorded stable backup and clean main match its stable digest. Expected source = recorded stable digest, expected runtime = recorded develop digest. No removal override. | `STABLE_RESTORED`. Live matches stable. Outgoing develop retained outside Mods. |
 
-Main is the last explicitly promoted trusted source; its current build is recorded in Status/Authority; develop holds current work including implementations awaiting USER_GAME_TEST. Existing promotion approval remains; no merge/promotion is implied. Recover source from main/known-good Git commits using non-destructive Git operations; ordinary source history no longer requires permanent batch copies or “before” snapshots. GitHub push supplies off-machine source backup. Preserve existing historical backups, accepted Design artifacts, frozen evidence and user saves.
+To replace an active develop build, restore stable using its exact receipt, verify that step, then activate the next approved build with a new receipt. Keep the game closed throughout. If activation is blocked after restoration, report the verified stable state. Recheck both worktrees and hashes before resuming. See the [operator sequence](../../tools/README.md#authorized-temporary-playtest).
 
-Deployment staging/backup/receipt protects an external directory, not canonical source history. Do not create additional manual source/runtime copies for ordinary batches beyond the existing tool-required recovery package. Current tools still retain complete packages and restore depends on receipt-bound paths; **bounded/previous-runtime-only retention is not implemented by W0004 v2**. No backup is pruned here, and no recovery guarantee is replaced by assuming Git owns unexpected runtime files.
+## Interrupted transactions and rollback
 
-Future routine deployment records: build/modinfo, source commit, deployment result, automated equality summary and receipt reference; add details only for abnormal recovery/events. Do not duplicate complete file hashes, backup paths or reconstructible mechanics in long reports. Existing receipts keep all transaction details; existing reports stay untouched. This does not remove any target/UUID/path/unrelated-Mod/staging/hash/exit/rollback checks.
+Both tools stage and verify a complete package before directory renames. The two renames can be interrupted. A missing live directory or `.specialization-deploy-pending.json` under Mods requires review. Read the marker and any receipt, identify the actual phase, and inspect target, stage and backup digests. An early marker may have only partial information. Preserve all evidence and stop the affected replacement. Never clear a marker, overwrite a receipt, delete a backup or blindly repeat apply.
 
-## Deployment
+A handled error can restore the outgoing directory. Verify the resulting live bytes and receipt phase before reporting rollback. For unresolved recovery, obtain authorization for the exact recovery action using the verified original package or the verified completed swap. Local tests cannot certify machine-crash durability. [W0004 v2](../Workflow/README.md#w0004-v2--git-era-responsibility-boundaries) uses Git for source recovery and the transaction for external recovery. Keep prior backups and frozen records. No automatic pruning or routine duplicate source snapshots.
 
-Runtime is external `Sid Meier's Civilization VI/Mods/SpecializationP0` under the legacy workspace. Exact machine path stays in ignored main `local/config.json`. Runtime hash at baseline: `7f75a44e4bfaad461570600219f9b4d6b7f5388aefaeb4a2114c3f9ab15159df` (115 files). UUID unchanged. Neither branch creation nor push deploys anything.
+### Historical decisions
 
-Default deploy command is check-only. Apply additionally requires user-approved stable update, `--authorize-stable-update`, clean committed main and both reviewed hashes. Pending transactions, duplicate UUID, symlinks and unreviewed runtime changes still reject. Develop cannot use apply, even with the flag. No config copied to develop; its normal tests/builds remain isolated. Read-only comparison may explicitly use main's config.
-
-No develop live testing this phase. Before any later temporary develop switch: explain “这将暂时切换运行包到develop测试版本”, obtain user authorization, preserve/hash the stable package outside Mods, design a separate explicit deployment/restore transaction, and verify restored package against stable commit. Do not bypass the stable guard or place duplicate UUID packages inside Mods.
-
-## Hotfix and promotion
-
-Classify reports first. Crash/save damage/turn blocker/confirmed severe performance/core ability failure: isolate minimal main fix, validate appropriately, coherent commit, authorized stable deployment and push main. Forward-port with Git cherry-pick/merge; conflict stops for review. Never hand-copy or bulk-merge develop into stable for one fix. Nonblocking UX/balance/future ideas go to backlog/develop. Stable promotion remains an explicit user decision; default commit/push is not deployment permission.
-
-## Evidence and current session
-
-User's current long play continues on the unchanged package. Earlier crash attribution is unresolved; prior performance counters have local evidence, not a new user PASS. Record future reports in [Playtest Backlog](../Status/Playtest_Backlog.md). Do not retroactively accept untested balance, remove frozen evidence or rewrite published history.
-
-## Explicit temporary develop test (W0002)
-
-2026-09-14 user explicitly authorized one temporary B071.98/modinfo98 test and confirmed Civ VI fully exited. This does not promote develop to main or authorize future automatic deployments. Stable deployment tool/gate remains unchanged.
-
-Separate entry: `tools/temporary_playtest.py`. Default check-only. Apply requires `--authorize-temporary-switch --confirmed-game-exited`, reviewed source/runtime digests, clean committed develop and main. Activation requires live runtime exactly match main. Receipt and retained whole-package stable backup go to external `SpecializationDeploymentBackups`, outside Mods scan. Transaction marker, staged copy/hash check, atomic directory renames and error rollback prevent a mixed package. Only the one live SpecializationP0 UUID remains in Mods.
-
-Restore uses action `restore`, the same receipt and stable-root/config, expected-source=recorded stable hash and expected-runtime=recorded develop hash, plus explicit apply/authorization/game-exited flags. It restores the recorded complete stable backup, verifies main still matches, refuses unexpected live modifications and retains the outgoing develop runtime outside Mods. Full directory replacement removes develop-only files; backup is preserved. Pending transactions must be reviewed, never overwritten. A hard termination keeps recovery paths in the receipt/marker.
-
-Temporary test is tracked by the external receipt phase `DEVELOP_ACTIVE`; stable restoration is only complete at `STABLE_RESTORED` plus exact package hash verification. Git main remains B069.96 throughout. User should use a separate test save slot; no promise that a save rewritten by develop can be safely continued with stable. Normal future develop work still cannot deploy without separate authorization.
-
-Local regression: `PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/test_temporary_playtest.py` (temporary directories only).
-
-## Branch and documentation lifecycle — approved 2026-10-23
-
-This decision supersedes the earlier alpha.1 convention of permanently different README contents at the same paths. Both branches share the root overview and project map; [stable playtest guidance](../Stable_Playtest.md) and [development guidance](../Development_Guide.md) remain separate audience documents. Status/Authority and deployment receipts retain build identity; README files do not freeze a candidate version or approval state.
-
-For an approved whole-batch promotion, default to a develop → main PR using a normal merge commit. After promotion and any main-only records, merge main back into develop with scoped conflict review, preserving unrelated ongoing development. Do not independently duplicate the same deployment record on both branches. This does not authorize a bulk promotion for a narrow hotfix, change approval requirements, or rewrite published history.
-
-Create a temporary release branch only when candidate isolation is required. After merge, verify that its tip is reachable from main and that no unmerged work remains; delete local/remote references within user authorization. Keep main and develop. Do not enable global automatic branch deletion without ensuring long-lived branches are protected.
-
-The user approved consolidating the documentation, reconciling the existing ancestry, and removing the three already-merged promotion branches (alpha.1, B269, B270). Runtime code and the deployed package are outside this maintenance change.
+The [preceding contract](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Architecture/Playtest_Workflow.md) preserves the B069 baseline and tag, B071 and B078 permissions, B208 and B271 campaigns, U1–U5 sequencing and the 2026-10-23 branch decision. Use it to interpret old receipts and evidence only. Current authorization is resolved at [preflight](#authority-and-preflight).

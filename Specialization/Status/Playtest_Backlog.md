@@ -8,7 +8,7 @@ A cold check in the pinned 28-target official profile and a reload after positiv
 
 ### City ownership follow-up
 
-Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics)). Earlier: parked by the Owner on 2026-11-21; develop B529.556 (`e2ae2ae4`) implements first verified peaceful acquisition and direct handback. The [109 scoped local checks](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#peaceful-city-acquisition-and-direct-return--s1125) include 15 new cases. B528.555 remains installed. No B529 native test is scheduled.
+Use [Status CURRENT](Specialization_P0_Status.md#current-authoritative-state) for the installed package and the next requested test. B529.556 (`e2ae2ae4`) covered initial peaceful acquisition and direct return in [109 scoped local checks](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#peaceful-city-acquisition-and-direct-return--s1125), including 15 new cases. The Owner paused that work on 2026-11-21 and resumed it on 2026-12-05 with B558. See the [subsequent return evidence](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics) and the separate scenarios below.
 
 **Existing Expedition loses its archive.** If a supported handover arises during ordinary play, select the surviving team and choose an owned Culture city. Check that the first new Insight belongs to that city. This is an incidental native observation after a future deployment. The [B537 local result](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4e592a8593c3b9938de99b805f9c5d327a12f2b0/Specialization/Status/Specialization_P0_Status.md#expedition-archive-city-choice--s1138) includes keeping the unit with no eligible city and using a new archive after a cold load.
 
@@ -23,7 +23,7 @@ Resumed 2026-12-05 with B558 (current state in [Status](https://github.com/Wrath
 
 On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. Scope stays Research, Culture, Commerce and Industry, playable only with the dedicated civilization (Owner, 2026-12-24); the player guide states this limit. The order below is a proposal; each batch still needs its own plan and approval. Batch numbers after B580 are assigned when planned.
 
-1. **Network rules.** B579.607 A accepted. [B580 plan](Specialization_P0_Status.md#b580-plan): D0076–D0078 reception switch, amenity cost, source self effect, ownership withdrawal, probe removal. Then an Owner native test.
+1. **Network rules.** The Owner selected A in B579.607. [B580](Specialization_P0_Status.md#b580-plan) integrates D0076–D0078 and removes both comparison probes. The integrated switch, benefits, costs, reload and withdrawal still need an Owner test.
 2. **Rule decisions, then one balance and rules batch.** `DESIGN_DECISION_REQUIRED`:
    - 意义延展: Design lists nine domains; the runtime counts seven, without Government Plaza and Diplomatic Quarter Culture. Implement them, or record seven for v0.1.
    - Which first-test values (Commerce era base, capital profit rate, crew strength, 时代对话) are tuned before release.

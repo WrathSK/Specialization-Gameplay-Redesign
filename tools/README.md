@@ -1,45 +1,33 @@
-# Deployment (explicit opt-in)
+# Deployment tools
 
-`Mod/` is the sole editable source. The tool reads `local/config.json:runtime_dir`; use the template at repository root. Do not edit the deployed package or deploy while the game or another editor is modifying it. This tool does not start/stop the game.
+Use the [playtest contract](../Specialization/Architecture/Playtest_Workflow.md#authority-and-preflight) for authority, exit verification and recovery. `Mod/` is the sole editable runtime source. Both tools default to check-only and leave the game process alone. Read `runtime_dir` from the stable checkout's ignored `local/config.json`. When comparing another checkout, pass this configuration explicitly.
 
-Default **read-only** check:
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 tools/deploy.py
-```
-
-The report prints aggregate source/runtime hashes and equality/count; consume this summary, inspect individual files only on mismatch. If identical, no deployment is necessary. Only after deployment authorization and review:
+From the checkout whose package you are comparing, with `MAIN_CONFIG` set to that configuration file, run the read-only check.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 tools/deploy.py --apply --authorize-stable-update --expected-source <reviewed-source-hash> --expected-runtime <reviewed-runtime-hash>
+PYTHONDONTWRITEBYTECODE=1 python3 tools/deploy.py --config "$MAIN_CONFIG"
 ```
 
-The target must be an existing `SpecializationP0` directory with the project UUID. Source/target cannot overlap, symlinks are rejected, and runtime-only files cause refusal (no automatic deletion). Hash mismatch rejects unreviewed changes. This means removing a runtime file is a separately reviewed maintenance task, not a generic sync command.
+Compare the returned `source_hash`, `runtime_hash`, `version`, `files` and `identical` against the reviewed package for this transaction. The digest covers the relative paths and SHA256 of all package files. Inspect individual paths on mismatch. An identical package needs no replacement.
 
-Staging and retained `.SpecializationP0-backup-*` packages live in `SpecializationDeploymentBackups` outside the scanned Mods directory. The staged copy is verified before replacing the whole target. Handled swap errors restore the old directory. Other Mod manifests are read only to reject duplicate UUIDs; unrelated Mods are never modified or deleted.
+Only a clean, committed main checkout may apply an approved stable update. Use `--apply --authorize-stable-update`, both reviewed values in `--expected-source` and `--expected-runtime`, and `--confirmed-game-exited` after checking actual exit. The stable CLI requires the exit flag for removals. The project requires verified exit for **every** apply.
+
+Both tools check the target path, project UUID, manifest references, duplicate installations, directory separation, symlinks and pending transactions. For stable updates and temporary activation, any outgoing-only files require individual review. Repeat `--allow-remove` for precisely those package-relative paths on check and apply. They must appear in the outgoing manifest's Files list. Stop on extra, missing or unexplained paths. Receipts control temporary restoration separately.
+
+Staging and backups stay in `SpecializationDeploymentBackups` outside Mods. A stable swap retains a `.SpecializationP0-backup-*` package and emits a separate receipt when removing files. Preserve the backup even when no receipt was emitted.
 
 ## Interruption boundary
 
-Two directory renames are not one crash-atomic operation. A process/machine crash between them can leave the target temporarily absent, **not silently mixed**. `.specialization-deploy-pending.json` records stage/backup/target and expected hashes before the first rename; further attempts refuse. Inspect these named paths and verify package hashes; with user authorization restore the recorded backup if the target is absent, or choose the verified completed deployment. Never blindly rerun, delete the backup, or clear the marker. If rollback itself fails, the exception and marker remain for inspection. Filesystem/power-loss durability is not guaranteed by local simulation.
-
-W0004 v2: Git/GitHub replace ordinary canonical-source backup trees and pre-edit snapshots. Do not create extra manual backups on top of this transaction. Tool-generated rollback packages remain retained: the temporary restore path requires its recorded stable backup, so bounded retention is not yet implemented. Historical backups are untouched. Keep deployment records concise (version, source commit, result/equality, receipt reference, abnormal recovery); no duplicate full hash/path inventory.
-
-Stable-only gate: apply requires explicit user-approved current-playtest update and clean committed main. Develop/detached apply is rejected even with the authorization flag. Default check is read-only. Temporary develop game tests require a separately approved recovery/switch procedure; never bypass the gate. See ../Specialization/Architecture/Playtest_Workflow.md.
+Two directory renames leave a window in which an interruption can leave the target absent. A pending marker blocks the next attempt. Inspect its phase, any referenced receipt, the actual directories and the recorded digests. The earliest marker may lack stage or backup details. Follow [interrupted transaction recovery](../Specialization/Architecture/Playtest_Workflow.md#interrupted-transactions-and-rollback) before taking action. Never rerun a pending swap, clear its marker or prune a recovery package.
 
 ## Authorized temporary playtest
 
-`temporary_playtest.py activate|restore` is a separate, check-only-by-default entry. It requires explicit hashes/config/stable-root/receipt; `--apply --authorize-temporary-switch --confirmed-game-exited` is only used after user authorizes that switch. Never call from normal builds/tests. See Architecture/Playtest_Workflow.md W0002. Ordinary deploy.py remains stable/main only.
+Run [temporary_playtest.py](temporary_playtest.py) from develop with `activate` or `restore`. Supply `--config`, `--stable-root`, `--receipt`, `--expected-source` and `--expected-runtime` for the check. Use the [transaction table](../Specialization/Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) for the source and runtime values. Apply adds `--apply --authorize-temporary-switch --confirmed-game-exited` only under the current authorization. Ordinary builds and tests never invoke a switch.
 
-### Develop switch sequence (W0003, as used B205–B212)
-
-The tool only switches stable→develop. Each new develop build is therefore two guarded steps, with no game launch in between:
-
-1. **Game-exit check.** Match only the game executable: `pgrep -f 'Civ6.app/Contents'`. A broader pattern such as `Sid Meier` also matches the Claude/agent process, whose arguments contain the Civ VI directory, and falsely reports the game as running.
-2. **Restore stable.** Run `restore` with the **previous** develop receipt (`SpecializationDeploymentBackups/<Bxxx.vvv>-<sha7>-playtest.json`), passing `--expected-source <receipt stable_hash> --expected-runtime <receipt develop_hash>`. Run check-only first; the hashes must equal the receipt.
-3. **Activate develop.** Run `activate` with a **new** receipt named `<Bnew.vnew>-<sha7>-playtest.json` on clean committed develop, passing `--expected-source <check-only source_hash> --expected-runtime <stable_hash>`.
-4. **Verify.** Run `deploy.py --config <main checkout local/config.json>` (read-only). It must report `identical: true` and 219 files, with no `.specialization-deploy-pending.json`. Then record the version, source commit, receipt and MATCH in Status, Authority, Runtime_Index and the result.
-
-The deployment config lives in the main checkout's ignored `local/config.json`; the develop worktree's own ignored config only names the test database, so always pass `--config <main checkout>/local/config.json`. Under zsh, unquoted variables do not word-split: pass hashes literally, or drive loops from Python.
+1. Verify the game is fully closed. On this macOS setup match the actual game executable (`Civ6.app/Contents`) and inspect uncertain matches. A broad match on the game directory also finds agent processes. Never infer exit from a Tuner disconnect.
+2. If develop is active, check and restore with the previous `DEVELOP_ACTIVE` receipt. Verify `STABLE_RESTORED` and run the read-only equality check **from main**. A requested restore ends here.
+3. To activate from verified stable, check the proposed develop package and exact removal list with a fresh receipt path in the external archive. Use the same reviewed inputs for apply. Keep the game closed between swaps.
+4. Verify `DEVELOP_ACTIVE`, the retained stable backup, and the absence of a pending marker. Run the read-only equality check **from develop**. Require `identical: true`, the approved digest and the file count for that package. Record the verified result following the [playtest contract](../Specialization/Architecture/Playtest_Workflow.md#authority-and-preflight).
 
 ## External runtime monitor (no deployment)
 
@@ -85,7 +73,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 DevelopmentTests/test_publication_gate.py
 
 ## Fixed Expedition diagnostic read (B205)
 
-[read_expedition_trace.py](read_expedition_trace.py) is a read-only FireTuner client for the current diagnostic batch:
+Check the packaged [emitter](../Mod/ExpeditionTrainingDiagnostics.lua), its enabled flag, registration in the relevant context, and the collector's session coverage before interpreting a missing record. The develop emitter is enabled for this diagnostic channel. Individual topics have their own switches and limits.
+
+[read_expedition_trace.py](read_expedition_trace.py) is a read-only FireTuner client with three bounded operations.
 - `probe` reads turn/context availability.
 - `trace` reads only the bounded B205 scalar ring.
 - `record` takes one ring snapshot, then passively keeps exact `[SPC][B205][TRAIN]` prints for a bounded window.
@@ -113,8 +103,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/collect_expedition_trace.py
 PYTHONDONTWRITEBYTECODE=1 python3 tools/read_expedition_trace.py probe
 ```
 
-Native fixed-query transport was observed once; automatic disk logging, passive streaming and B205 trace retrieval are distinct unverified surfaces. Retain output only in ignored local evidence; do not publish raw engine logs/configuration. [Scope and evidence](../Specialization/Status/Validation/Results/Specialization_B205_Expedition_Reload_Diagnostics_Local.md). Offline checks: `python3 DevelopmentTests/test_expedition_trace_reader.py` (needs Lupa) and `python3 DevelopmentTests/test_expedition_trace_collector.py`. Neither opens a live socket.
+The [initial transport check and subsequent B211 training capture](../Specialization/Status/Validation/Results/Specialization_B205_Expedition_Reload_Diagnostics_Local.md) establish different scopes. Check the actual session's records, gaps and summary before claiming coverage. Keep raw engine logs and configuration outside Git. Offline checks: `python3 DevelopmentTests/test_expedition_trace_reader.py` (needs Lupa) and `python3 DevelopmentTests/test_expedition_trace_collector.py`. Neither opens a live socket.
 
 ## B271 bounded turn observations
 
-A/B record treasury timing and existing callback/audit counts automatically during the first six observed local turns after load. C is separately off by default: right-click the existing 专业化诊断 entry to toggle for this load. It observes two contexts, at most400 events per side/window, in batches of12; no new timer/frame listener. Run the existing collector during2–3 turns. New TRAIN rows enter records.log; summary.txt reports balance observations/network confirmation order, callback counts, missing points and capped/incomplete event windows. A first observed balance difference is an interval observation, not attribution to engine accrual. Existing ring/protocol/reader limits remain unchanged. See [B271 evidence and limitations](../Specialization/Status/Validation/Results/Specialization_B271_Turn_Timing_Carrier_Pillage.md). This documentation does not authorize deployment.
+**Disabled in the current develop source.** [EventTimingDiagnostics](../Mod/EventTimingDiagnostics.lua) is packaged with `ENABLED=false`. Startup returns before registering A, B or C. [Gameplay](../Mod/Gameplay.lua) reports the disabled state. Right-clicking 专业化诊断 cannot start it. The B205 channel can still record other topics. Silence here gives no evidence about event order, missing events or Treasury timing.
+
+The [historical B271 experiment](../Specialization/Status/Validation/Results/Specialization_B271_Turn_Timing_Carrier_Pillage.md) sampled treasury and callback counts over six observed local turns. Its optional sequence capture covered two contexts with a 400-event limit per side and window. A balance delta identifies an interval only. Any further capture requires a verified enabled build, the actual observation window, known sampling and transport gaps, and applicable authorization.

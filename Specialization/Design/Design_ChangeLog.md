@@ -3,7 +3,7 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0076
+Latest Accepted Design Revision: D0078
 Document State: ACCEPTED
 
 ## Accepted D0078 — 2026-12-22
