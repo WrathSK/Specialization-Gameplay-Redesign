@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1260
+Status Revision: S1261
 Implementation Build: develop B588.616 / modinfo616. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0203
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B588_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: NETWORK_RECEIPTS_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [D3 production services and optional diagnostics](#d3-isolation) complete on develop after [D2](#d2-isolation). |
+| Objective | [4A and 4B](#network-research-receipts) cover network waiting and completion of research updates after [D3](#d3-isolation). |
 | Source and installation | Develop B588.616 / modinfo616 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No immediate Owner action for D3. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 and D1 through D3 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | No immediate Owner action for 4A or 4B. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2 and D1 through D3 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | D3.1 through D3.3 complete on develop. Await Owner direction or B580 reception evidence. Preserve the B580 installation. No new implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | 4A baseline recorded. Implement the approved 4B research delivery repair, verify and publish on develop, then stop before 4C. No deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="network-research-receipts"></a>
+### 4A and 4B · Network research delivery and proof recovery
+
+**Approval (S1261).** The Owner approved 4A and 4B on [B588.616](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/d96fc195acd3ec94ce798c70a3fbcd73e309e96d). Publish the Lua 5.1 counterexamples and controls first, then repair the ordered research deliveries. Stop before 4C. The timing of cost and benefit withdrawals, native UI refresh, save shape, deployment and main remain outside this approval.
+
+**Runtime impact (L3, T01/T02/T04/T05/T06/T08).** A route signal invalidates strict use immediately. NetworkBridge owns proof status, publication and reference identity. FactChanges and FactConsumerBindings route each registered cause to the existing writers. ResearchChair reconciles receiving cities and ResearchExchange reconciles contributing sources. A pure warm waiting notice alone requires neither research writer. A switch, source change, district change or confirmed loss still reaches its owners. Preserve installed passive effects, separate transaction checks, unconfirmed writes, former holders and all receipt duties outside this pair.
+
+Use the existing synchronous proof and audit. A renewed proof with identical values can cover earlier city work, only for the same owner, consumer, matching reference and prior generation after successful coverage. Preserve the next same-turn change, failed sibling and uncovered work. Bound processing by outstanding delivery slots and the existing relevant city traversal. No extra player audit, sampling request, saved projection, native-object retention, observer dependency, timer or idle retry. Check a fresh VM and mixed local/network restoration, duplicate routes, independent free access, strict use during a hold, physical effects, write and audit counts, failure isolation, reference changes and reentrancy. Local event ordering and injected failures give no evidence of native timing or actual settlement.
+
+**4A baseline on B588.616 · BASELINE_RECORDED_WITH_OPEN_GATES.** Run `DevelopmentTests/run_refactor.py --stage NetworkResearchReceipts` under CPython 3.14.8, Lupa 2.8 and Lua 5.1 with the configured read-only HD input. [The 15 cases](../../DevelopmentTests/test_network_research_receipts.py) use the real UI action, reception store methods, bridge, ordered delivery and both research writers. City facts, Campus depth, routes, transport, building methods and unrelated services are doubles. The fixture delays delivery until the route operation returns. Measured outputs are installed test carriers.
+
+8 controls passed. 7 registered counterexamples remain open. A pure pending notice added four error occurrences. Renewal left two city receipts after switching on, switching off, a source downgrade or a district change, and six after three cities changed. Under injected failed removal, Chair kept its two duties and the successful Exchange also kept one. Same-turn reentry, a replaced city and an old reference are independent controls. During a warm pending switch-off the fixture observed zero cost, guidance 7 and both source point amounts 4. Cold mixed outputs remained at 14 industrial or 2 cultural until renewal restored 12 or 1 respectively. These interim observations are reserved for 4C. There is no native timing or payout claim.
+
+The unchanged CurrentGameplay selection passed 241/241. Runner and evidence checks passed 25/25. Input SHA256 `17061cf5e38f6da2e637169f8ceee35911b2f04a5ec01065f95b8ede6a1a42c1`. Local artifacts `NetworkResearchReceipts-aff1b1f1f3724b2fbe92b829c076edc3` and `CurrentGameplay-7c9a6a9a687644bf95da062a012837da`. No production source or installed bytes changed in 4A.
 
 <a id="d3-isolation"></a>
 ### D3 · Production services and optional diagnostics

@@ -7,9 +7,33 @@ from test_network_effect_fact_receipts import composition
 from test_research_guidance_unknown_source import CHAIR
 from pathlib import Path
 
-def reception(ready=True):
+def install_exchange(lua):
+    """Install the actual source writer with the fixture's Campus and GPP rows."""
+    lua.execute("""
+include('ResearchExchange')
+local rows={};local original=P.Rows
+for i=0,SPCResearchExchange.Bits-1 do
+ local name='BUILDING_SPC_RESEARCH_EXCHANGE_'..i
+ info[name]={Index=name,BuildingType=name,InternalOnly=1,PrereqDistrict='DISTRICT_CAMPUS',Housing=0,CitizenSlots=0}
+ rows[#rows+1]={BuildingType=name,PointsPerTurn=2^i,GreatPersonClassType='GREAT_PERSON_CLASS_SCIENTIST'}
+end
+P.Rows=function(t)if t=='Building_GreatPersonPoints'then return rows end;return original(t)end
+local read=shared.DistrictCompleteness.ReadFacts
+shared.DistrictCompleteness.ReadFacts=function(pid,c)
+ local result=read(pid,c)
+ result.value.districts[1].id=c.id;result.value.districts[1].type='DISTRICT_CAMPUS'
+ result.value.domains={DISTRICT_CAMPUS={value=4}}
+ return result
+end
+SPCResearchExchange.Start(P,shared)
+""")
+
+
+def reception(ready=True, *, exchange=False):
     lua = composition(ready=False)
     lua.execute(CHAIR)
+    if exchange:
+        install_exchange(lua)
     lua.execute("""
 properties={};ExposedMembers.SPC_P0=shared
 function Game:GetProperty(k)return properties[k]end
@@ -261,25 +285,10 @@ c.owner=1;api.Items(data);assert(#data.ProjectItems==1 and not api.Before(c,row,
 """)
 
     def test_academic_exchange_counts_only_current_distinct_other_receivers(self):
-        l=reception(False)
+        l=reception(False, exchange=True)
         l.execute("""
-include('ResearchExchange')
-local rows={};local original=P.Rows
-for i=0,SPCResearchExchange.Bits-1 do
- local name='BUILDING_SPC_RESEARCH_EXCHANGE_'..i
- info[name]={Index=name,BuildingType=name,InternalOnly=1,PrereqDistrict='DISTRICT_CAMPUS',Housing=0,CitizenSlots=0}
- rows[#rows+1]={BuildingType=name,PointsPerTurn=2^i,GreatPersonClassType='GREAT_PERSON_CLASS_SCIENTIST'}
-end
-P.Rows=function(t)if t=='Building_GreatPersonPoints'then return rows end;return original(t)end
-local read=shared.DistrictCompleteness.ReadFacts
-shared.DistrictCompleteness.ReadFacts=function(pid,c)
- local result=read(pid,c)
- result.value.districts[1].id=c.id;result.value.districts[1].type='DISTRICT_CAMPUS'
- result.value.domains={DISTRICT_CAMPUS={value=4}}
- return result
-end
 cities[1].active=4;cities[4].kind='RESEARCH';cities[4].active=4
-SPCResearchExchange.Start(P,shared);local exchange=shared.ResearchExchange
+local exchange=shared.ResearchExchange
 send('0,1,0,2,10;0,4,0,2,11;0,5,0,2,12;0,5,0,2,13',4);fire('LoadScreenClose')
 local function verify(n)
  for _,id in ipairs({1,4})do

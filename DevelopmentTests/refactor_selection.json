@@ -2892,9 +2892,62 @@
       "test_runtime_isolation.ProductionSeparation.test_selected_city_buttons_report_with_absent_or_throwing_observers",
       "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
       "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
+    ],
+    "NetworkResearchReceipts": [
+      "test_network_research_receipts.NetworkResearch.test_same_turn_switch_and_free_access",
+      "test_network_research_receipts.NetworkResearch.test_pure_wait_preserves_output_and_strict_barrier",
+      "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery",
+      "test_network_research_receipts.NetworkResearch.test_switch_off_then_same_routes_complete_both_writers",
+      "test_network_research_receipts.NetworkResearch.test_switch_on_waits_for_proof_then_completes",
+      "test_network_research_receipts.NetworkResearch.test_repeated_same_turn_changes_do_not_multiply_work",
+      "test_network_research_receipts.NetworkResearch.test_source_downgrade_uses_remaining_source",
+      "test_network_research_receipts.NetworkResearch.test_district_change_during_wait_remains_deliverable",
+      "test_network_research_receipts.NetworkResearch.test_duplicate_paths_and_last_route_loss",
+      "test_network_research_receipts.NetworkResearch.test_cold_load_mixed_outputs_and_no_replay",
+      "test_network_research_receipts.NetworkResearch.test_cold_switch_off_keeps_independent_local_effects",
+      "test_network_research_receipts.NetworkResearch.test_reused_city_id_cannot_complete_the_old_switch",
+      "test_network_research_receipts.NetworkResearch.test_unrelated_reference_remains_held",
+      "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange",
+      "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next"
     ]
   },
-  "counterexamples": {},
+  "counterexamples": {
+    "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery": {
+      "code": "WAIT_REPORTED_AS_FAILURE",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Pure warm proof wait logs two failures per research consumer without a change to apply."
+    },
+    "test_network_research_receipts.NetworkResearch.test_switch_off_then_same_routes_complete_both_writers": {
+      "code": "OFF_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Unchanged routes reconcile both outputs, leaving both city receipts after switch-off."
+    },
+    "test_network_research_receipts.NetworkResearch.test_switch_on_waits_for_proof_then_completes": {
+      "code": "ON_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Unchanged routes install both outputs, leaving both city receipts after switch-on."
+    },
+    "test_network_research_receipts.NetworkResearch.test_repeated_same_turn_changes_do_not_multiply_work": {
+      "code": "MULTI_CITY_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Three cities keep six obligations after the two successful player audits."
+    },
+    "test_network_research_receipts.NetworkResearch.test_source_downgrade_uses_remaining_source": {
+      "code": "SOURCE_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "The remaining source supplies the receiver, but the downgraded source scope is still held."
+    },
+    "test_network_research_receipts.NetworkResearch.test_district_change_during_wait_remains_deliverable": {
+      "code": "DISTRICT_RECEIPTS_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Both source point amounts reflect the changed Campus depth while the old delivery is held."
+    },
+    "test_network_research_receipts.NetworkResearch.test_failed_native_removal_isolated_from_exchange": {
+      "code": "SUCCESSFUL_SIBLING_RETAINED",
+      "owner_stage": "NetworkResearchReceipts",
+      "cause": "Under an injected Chair removal failure, the successful Exchange consumer retains a city ticket."
+    }
+  },
   "module_to_tests": {
     "Mod/DistrictCompleteness.lua": [
       "test_refactor_baseline.WorkScope",
@@ -2929,7 +2982,8 @@
       "test_refactor_s6c",
       "test_refactor_s7f",
       "test_refactor_s8c1",
-      "test_runtime_isolation.CounterIsolation"
+      "test_runtime_isolation.CounterIsolation",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3018,7 +3072,8 @@
       "test_refactor_s9e3",
       "test_reception_capital.ReceptionCapital",
       "test_shared_diagnostics.NetworkIsolation",
-      "test_runtime_isolation.CounterIsolation"
+      "test_runtime_isolation.CounterIsolation",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_refactor_defects.Defects.test_post_commit_observer_does_not_fail_completed_identity",
@@ -3046,7 +3101,8 @@
       "test_refactor_s6b",
       "test_refactor_s7a3",
       "test_refactor_s7a4",
-      "test_refactor_s7a6"
+      "test_refactor_s7a6",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CarrierHealthTrace.lua": [
       "test_refactor_attribution",
@@ -3084,7 +3140,8 @@
     "Mod/NetworkInput.lua": [
       "test_refactor_s4b",
       "test_refactor_s6j",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CultureNetwork.lua": [
       "test_reception_capital.ReceptionCapital.test_insight_changes_only_the_disabled_preview_and_relevant_effects",
@@ -3096,7 +3153,8 @@
       "test_refactor_s6d",
       "test_refactor_s6g.ScopedTopology",
       "test_shared_diagnostics.NetworkIsolation",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3105,7 +3163,8 @@
       "test_refactor_s6d",
       "test_refactor_s9e3",
       "test_o7_production_report",
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/DevelopmentInvestment.lua": [
       "test_o7_commercial_trace",
@@ -3169,7 +3228,8 @@
       "test_network_turn_recovery_boundary.ProofRegistrationCapacity",
       "test_refactor_s5a",
       "test_refactor_s6j",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3218,7 +3278,8 @@
       "test_refactor_s5d4c3",
       "test_refactor_s6j",
       "test_refactor_s9e2",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3545,7 +3606,8 @@
       "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/NetworkReception.lua": [
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/NetworkSender.lua": [
       "test_reception_capital.ReceptionCapital",
@@ -3554,7 +3616,8 @@
       "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/UI/NetworkReceptionUI.lua": [
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/UI/CapitalInvestmentUI.lua": [
       "test_reception_capital.ReceptionCapital"
@@ -3625,6 +3688,9 @@
     ],
     "Mod/UI/UnitSites.lua": [
       "test_runtime_isolation.ProductionSeparation"
+    ],
+    "Mod/ResearchExchange.lua": [
+      "test_network_research_receipts.NetworkResearch"
     ]
   },
   "exclusions": {
@@ -3635,7 +3701,8 @@
     "explicit catalogue stub for D workload fixtures",
     "B270 seven real writers with native doubles",
     "NetworkReceptionCapital uses city and district facts, control widgets, event delivery, treasury and capital storage doubles. Gameplay runs its request and publication fragments.",
-    "CapitalSettlement uses simulated binary32 Capital Property conversion, a double-precision treasury, fixed draws and saved Property copies in a fresh Lua 5.1 VM."
+    "CapitalSettlement uses simulated binary32 Capital Property conversion, a double-precision treasury, fixed draws and saved Property copies in a fresh Lua 5.1 VM.",
+    "NetworkResearchReceipts runs both Research writers, route bridge, ordered delivery and the reception UI with simulated event timing, routes, city and district facts, storage, transport, building readback and unrelated consumers."
   ],
   "external_prerequisites": [
     "A8 only: explicit SPC_DEBUG_GAMEPLAY_DB or local debug_gameplay_db path; read-only source copied to memory, no silent prerequisite skip.",

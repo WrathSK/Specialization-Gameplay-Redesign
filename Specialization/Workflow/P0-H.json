@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0078",
     "research": "D0078",
@@ -11,15 +11,15 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0203",
-    "status": "S1260",
+    "status": "S1261",
     "runtime": "B588.616 / modinfo616",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "D3.1 through D3.3 complete on develop. Await Owner direction or B580 reception evidence. Preserve the B580 installation. No new implementation, deployment, game launch or main action.",
-  "implementation_authorized": false,
+  "goal": "4A baseline recorded. Implement the approved 4B research delivery repair, verify and publish on develop, then stop before 4C. No deployment, game launch or main action.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -30,14 +30,50 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
-      "selector": "### D3 · Production services and optional diagnostics",
-      "reason": "Owner approval, runtime contract, observer removal and remaining scope"
+      "selector": "### 4A and 4B · Network research delivery and proof recovery",
+      "reason": "Owner approval, delivery contract, local controls and stop before 4C"
     },
     {
-      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
       "kind": "section",
-      "selector": "### D2 · Shared diagnostic isolation",
-      "reason": "Approved steps, runtime contract, first causes, failure evidence and release boundary"
+      "selector": "### Engineering principles",
+      "reason": "Owner guarantees, fail-fast and scoped notification"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Accepted convergence boundaries — 2026-11-04",
+      "reason": "Ordered acknowledgement and ownership"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Runtime integration contract — P01–P10",
+      "reason": "Cause, work limits, independent exits and validation"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### 网络与跨context数据",
+      "reason": "Network projection, recipients and writers"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Network pending hold and confirmation recovery",
+      "reason": "Preserve passive output and independent strict checks"
+    },
+    {
+      "path": "Specialization/Design/Content/Shared_D0078.json",
+      "kind": "json",
+      "selector": "/concepts/NETWORK_LAYER",
+      "reason": "Contribution, self effects, reception and cost"
+    },
+    {
+      "path": "Specialization/Design/Content/Research_D0078.json",
+      "kind": "json",
+      "selector": "/contracts/network_effect",
+      "reason": "Research Guidance recipients and Academic Exchange sources"
     },
     {
       "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
@@ -46,82 +82,16 @@
       "reason": "Required production information and observer removal check"
     },
     {
-      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-      "kind": "section",
-      "selector": "### Industry history and typed knowledge (B233)",
-      "reason": "History, legitimate reconciliation and separate effect projections"
-    },
-    {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/historical_credit",
-      "reason": "Separate city experience and completing civilization history"
-    },
-    {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/template_knowledge",
-      "reason": "Permanent ledgers and current effects"
-    },
-    {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/tradition_study",
-      "reason": "Study eligibility, cancellation and settlement"
-    },
-    {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/teams",
-      "reason": "Locked formation costs and delivery"
-    },
-    {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/crew_completion_proof",
-      "reason": "One delivery per confirmed receipt"
-    },
-    {
       "path": "Specialization/Design/Content/Industry_D0074.json",
       "kind": "json",
       "selector": "/contracts/pending_network_rule",
       "reason": "Continuity, confirmed exits and no new transaction on old proof"
     },
     {
-      "path": "Specialization/Design/Content/Commerce_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/restructuring",
-      "reason": "Original team binding, disruption and consumption"
-    },
-    {
-      "path": "Specialization/Design/Content/Commerce_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/commercialization",
-      "reason": "Verified effects and pending continuity"
-    },
-    {
-      "path": "Specialization/Design/Content/Commerce_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/development_investment",
-      "reason": "Independent confirmations and receipts"
-    },
-    {
       "path": "Specialization/Design/Content/Culture_D0078.json",
       "kind": "json",
       "selector": "/contracts/network_effect",
       "reason": "Culture source and recipient rules"
-    },
-    {
-      "path": "Specialization/Design/Content/Culture_D0078.json",
-      "kind": "json",
-      "selector": "/contracts/expedition",
-      "reason": "Training, unit lifecycle and activity"
-    },
-    {
-      "path": "Specialization/Design/Content/Commerce_D0074.json",
-      "kind": "json",
-      "selector": "/contracts/capital_investment",
-      "reason": "Signing, locked terms, private outcomes and ownership termination"
     },
     {
       "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
@@ -140,15 +110,10 @@
       "kind": "section",
       "selector": "### B580 接收开关（S1244，已安装，待实机）",
       "reason": "Approved scope, evidence, package boundary and native gates"
-    },
-    {
-      "path": "Specialization/Design/Content/Shared_D0078.json",
-      "kind": "json",
-      "selector": "/concepts/NETWORK_LAYER",
-      "reason": "Contribution, self effects, reception and cost"
     }
   ],
   "dependencies": [
+    "NetworkBridge publishes pending and renewed proof through FactChanges. FactConsumerBindings orders the two Research writers. Preserve independently owned delivery, same-turn changes, exit scope and failure evidence.",
     "RuntimeCore provides production services at 19 context entries. Gameplay uses SelectedCityReports for specialist and insight requests. Probe, PerformanceCounters and DiagnosticLog are optional. Preserve route confirmation, GC scheduling, native error and dirty delivery contracts.",
     "Gameplay and UI contexts own attachment of optional observers. IndustryHistory owns Wonder history. Store, effect owners, project owners and Expedition keep their existing writes, cleanup and error duties.",
     "CapitalInvestment owns transactions and failure information. CityProgressionStore owns saved receipts. CapitalInvestmentPanel consumes the paused phase. Keep detailed observations outside all three.",
@@ -156,6 +121,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "ResearchChair and ResearchExchange retain exclusive ownership of their existing carriers and readback. No transfer of writer or save responsibility.",
     "RuntimeCore owns SPCP0 and the unchanged write fences. Gameplay owns request tokens, first failure stages and the optional Probe attachment. SelectedCityReports owns the two manual readers. GPP and Dialogue retain their own pending work.",
     "D2 production services no longer import the shared trace. Gameplay and UI entry points attach optional observers.",
     "Capital no longer imports its observers or requires a formatter. The existing Treasury and Store writers and readbacks remain authoritative.",
@@ -166,11 +132,13 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "Stop before 4C. No change to effect or cost withdrawal policy, transaction rules, storage, polling or optional observation. Leave the B580 installation untouched.",
     "D3 excludes gameplay, schema, new scheduling, general event infrastructure, retirement of player feedback, deployment and changes to the B580 installation.",
     "C2 excludes deployment, save changes, new recovery paths, repricing signed contracts and changing capital source selection.",
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "NetworkResearchReceipts 4A on B588.616 has 8 passing controls and 7 open counterexamples. Require all 15 and the existing 241 CurrentGameplay cases after 4B. See Status #network-research-receipts.",
     "B588.616 local CurrentGameplay 241/241 including RuntimeIsolation 20/20. See Status #d3-isolation for source, counterexamples, removal profiles and limits. No new native PASS.",
     "B585.613 local CurrentGameplay 221/221, SharedDiagnostics 32/32, D1 20/20, C2 15/15. See Status #d2-isolation for source, controls and limits. No new native PASS.",
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
@@ -229,11 +197,11 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#d3-isolation",
+      "report": "Specialization/Status/Specialization_P0_Status.md#network-research-receipts",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0076/D0077/D0078",
-      "status": "LOCAL_SIMULATION_PASS",
+      "status": "BASELINE_RECORDED_WITH_OPEN_GATES",
       "native_validation": "USER_GAME_TEST_REQUIRED",
       "deployment": "B588 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }

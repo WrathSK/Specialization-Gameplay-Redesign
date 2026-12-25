@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1260 D0078 A0203. B588.616 D3.3 verified locally on develop. See Status #d3-isolation.",
+  "review_basis": "S1261 D0078 A0203. 4A baseline on B588.616. 4B approved. See Status #network-research-receipts.",
   "files": {
     "AGENTS.md": "0ae18934929eed3ba75324113370e99c83dc7020a1038e740b9f3db5a8736d1f",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -53,12 +53,12 @@
     "DevelopmentTests/refactor_fixtures.py": "09d61c57fe6767f844edbe656f0aa276556c8648fa1a02b211cd667e042b2445",
     "DevelopmentTests/refactor_harness.py": "df7a7a29dd322769844d359536aa5d138966497dd1ca33436098f7fa927429ff",
     "DevelopmentTests/refactor_lua.py": "754cadaa89c7d9ee17dfe33d8b5004899057d8110cbdb79c47505d562462c3e6",
-    "DevelopmentTests/refactor_selection.json": "707c6906f153f2fde94329719657a4f1003a3fbcd5abcbe4203effd936696781",
+    "DevelopmentTests/refactor_selection.json": "78a287be3bc9d988e1f9afebbda1764a461f24310574445dc41c429b32f10f30",
     "DevelopmentTests/refactor_static.py": "526cf5cc27c3336940671bf00291658fc1b40b00e0455a025f894fd243351f3c",
     "DevelopmentTests/refresh_fixture.py": "59371cc4c170bdf11d09e481f0c001c755074f7eb892b2df43ada0793b43bb85",
     "DevelopmentTests/retired_crew_sources.py": "bc66a053c90ec55fea96c0cde7d34c3ee9220be5c407eaa8513d906285b716e5",
     "DevelopmentTests/run_pre_u5_review.py": "f24efcc0ad85d85a9339eb187dc6f497194de2033030ab52319c8dd83143d1de",
-    "DevelopmentTests/run_refactor.py": "6be7a9630a6b7aa98c611edb5ac7882eb643684cd80bc05c089ff8c3ddfdce30",
+    "DevelopmentTests/run_refactor.py": "b0ff93666992c7bb50d3120b1db87d6ae1f1f9c2e59c2a7ff35d86d70ba16b04",
     "DevelopmentTests/test_arch_v2_batch_a.py": "5f4f6d5ccaeba67db01e474d85f2ee87521c1999033cd21a4050cc0cadc96a64",
     "DevelopmentTests/test_arch_v2_batch_b.py": "659962866a3c9625ebc5dd9f1b5bab5628fd18d0cc33c4abc31f049ce7c1ea3a",
     "DevelopmentTests/test_arch_v2_c1.py": "5dcde75fc8d658633eb34aea1722d2e7b1b3afc838b019fc37c5279ae6ec18bc",
@@ -885,7 +885,7 @@
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Stable_Playtest.md": "d2d4270b3d4542c9e850649463e80a16a2840d3905af80209f344a8625b31b6d",
     "Specialization/Status/Playtest_Backlog.md": "6c395526e066fe750edd389ad21a073f9b5dd69eb47d491602f08546a486c05b",
-    "Specialization/Status/Specialization_P0_Status.md": "74dd398da45b26e2040ac60e669bb3edcb90b78226a95ff935c1bf66171ccb45",
+    "Specialization/Status/Specialization_P0_Status.md": "e4377dc34529e3b6ccc3c76cf453267ce1a5e4f7cf8a5136d756bf9bd476b927",
     "Specialization/Status/Validation/README.md": "c545b4a07b4a0c3a76a7ee0be7d5c3ffb8c0483e6e98e0eeee1208c71d0e99f4",
     "Specialization/Status/Validation/Results/Refactor_Closure_History.md": "688b081f4a63fe0dada310ae176681167e6ff42ff99b94a6802ac53898b7f8b1",
     "Specialization/Status/Validation/Results/Refactor_Closure_Storage_2026-10-24.md": "47b0103d1f21c5a315ec7c8b4fe95f40bec12cbddfca0d69b65ec431ca3fa0c8",
@@ -1002,8 +1002,8 @@
     "Specialization/Status/Validation/Results/Specialization_B399_Fifth_Playtest_20261101.md": "ccdce56264f2bfa3e8b03cbaadbe5b3ad13032ac4d23263134563ad82bc035a8",
     "Specialization/Status/Validation/Results/Specialization_V01_Alpha1_Promotion.md": "c92060c06e56757f3fa0d42ae6607ba17db016f1b5c7e8722bb22b96f6053864",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "c25d2609ca77acaa400194add3147b38de55d278fb14eb6562a263b119695d95",
-    "Specialization/Workflow/P0-H.json": "1d514748bd97e11b9dc224683df5cb8f244e58646e0ab33a11fb2bda2d1418c4",
+    "Specialization/Workflow/Authority.json": "7110f07329344d73fddae6bdf01788fbbc94a6c607dd2d02c4e79f9eeb212d35",
+    "Specialization/Workflow/P0-H.json": "c125128973e81c9f332d1b7dbf0cbbd2034495d4268c0205a906d780508d5691",
     "Specialization/Workflow/README.md": "6f5d98a6cfc004106aad81313386cd3ed6d420b3247197b79863c903ed42fcd4",
     "Specialization/Workflow/Runtime_Index.json": "2fef980ea63466fec1e59b00a4a075b9dd6f369527722ab533a1dce97dcbb7f6",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",
@@ -1017,7 +1017,7 @@
     "tools/read_expedition_trace.py": "a47e7ab4f11724d4c08a17b294c0cb3ef8c74e9a35c307ea7bcfa3e474138a80",
     "tools/temporary_playtest.py": "460679147f3a2b14dfa65e9685e6fb97139916ff486b89c1c30484e878d43e4e",
     "tools/turn_timing_evidence.py": "6250e4233e3c97e20a945cae186f6f570f6daf542e872487dbe71edd1280541c",
-    "DevelopmentTests/test_network_reception_b580.py": "d2c2746413041fd5683130d549d644521f7c330372992fac44beef15e3342030",
+    "DevelopmentTests/test_network_reception_b580.py": "897a69542c6f8265bc7a5a31542116ce527f30834c523f299e27f41a0bf79e82",
     "Mod/NetworkReception.lua": "e0d3b44a81e1d40d54aea882092b9ce26ae19e3c20315b874018268dfba890f0",
     "Mod/UI/NetworkReceptionUI.lua": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
     "DevelopmentTests/test_capital_isolation.py": "5b65366d6a5db0dfa6a07d879b73a6d03d20a08aae0b79f7da6e7083665d26ed",
@@ -1027,6 +1027,7 @@
     "DevelopmentTests/test_runtime_isolation.py": "c41574e42edf6951877c449a98646803eb17e48b0e52931abff68f9db522fcaa",
     "Mod/DiagnosticLog.lua": "073e4190e19ffa16508a98bb75db3effa6574815ee67b87de9e6197b1c8ae251",
     "Mod/RuntimeCore.lua": "08397ca65a6da81bf3dc27e829051713598fa1ffa2d9f58fd900da5205c88680",
-    "Mod/SelectedCityReports.lua": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3"
+    "Mod/SelectedCityReports.lua": "b194844171f100b0c096782bbd9a5038a85804e53105b53d211ae810ae1e0df3",
+    "DevelopmentTests/test_network_research_receipts.py": "4a5f6cf6a2b6e3b25e0727a5a472eba3879a5c703d549d99eb7896a75cd390b2"
   }
 }
