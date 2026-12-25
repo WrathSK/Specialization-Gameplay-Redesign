@@ -21,13 +21,15 @@ function stages(name,key)local n=0;for _,t in ipairs(traces)do if t.stage==name 
 """
 
 
-def runtime(packet=True):
+def runtime(packet=True, *, observer='capture'):
     l = LuaRuntime(unpack_returned_tuples=True)
     l.execute(BASE); l.execute(ADAPT); l.execute(EF_DOUBLE_METHODS); l.execute(STUBS)
     l.globals().include = lambda name: l.execute((M/(name+'.lua')).read_text())
     l.execute((M/'NetworkBridge.lua').read_text())
-    l.execute("SPCExpeditionTrainingDiagnostics={New=function(P,role)return {Record=function(stage,row)traces[#traces+1]={role=role,stage=stage,row=row}end}end}")
-    l.execute("SPCNetworkBridge.Start(P,shared);net=shared.NetworkBridge;net.ready=true")
+    l.execute("function hold(stage,row)traces[#traces+1]={role='NETWORK_HOLD',stage=stage,row=row}end")
+    if observer != 'capture':
+        l.globals().hold = observer(l) if observer else None
+    l.execute("SPCNetworkBridge.Start(P,shared,nil,nil,hold);net=shared.NetworkBridge;net.ready=true")
     l.execute("cities[4].kind='RESEARCH';cities[4].potential=4;cities[4].active=3")
     if packet:
         l.execute(f"send({ROUTES});fire('LoadScreenClose')")

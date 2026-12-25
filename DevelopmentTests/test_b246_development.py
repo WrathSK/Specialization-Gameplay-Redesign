@@ -92,7 +92,9 @@ def runtime():
  l=capital_runtime()
  l.globals().include('DevelopmentInvestment')
  l.execute((R/'Mod/UI/DevelopmentInvestmentRead.lua').read_text())
- l.execute(SETUP)
+ l.globals().include('ExpeditionTrainingDiagnostics')
+ l.execute('results={};SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
+ l.execute(SETUP.replace('SPCDevelopmentInvestment.Start(P,shared)','SPCDevelopmentInvestment.Start(P,shared,results.DevelopmentInvestment)'))
  return l
 
 class Runtime(unittest.TestCase):

@@ -16,7 +16,9 @@ MODES = {
     'construction_error': "SPCExpeditionTrainingDiagnostics.New=function()error('TRACE_FACTORY')end",
     'bad_record': 'SPCExpeditionTrainingDiagnostics.New=function()return {Record=false}end',
     'record_error': """SPCExpeditionTrainingDiagnostics.New=function()
-        return {Record=function()recordAttempts=recordAttempts+1;error('TRACE_WRITE')end}
+        return {Record=function(stage,row)
+            recordAttempts=recordAttempts+1;row.errorCode='CORRUPTED';row.errorLine=-1;error('TRACE_WRITE')
+        end}
     end""",
     'formatter_error': "SPCExpeditionTrainingDiagnostics.Failure=function()error('TRACE_FORMAT')end",
     'throw': '',
@@ -53,21 +55,27 @@ def network(mode, checkout=None):
         return result
 
     context.globals().include = include
+    context.execute('results={}')
+    if not checkout and mode not in ABSENT:
+        context.load('SafeCallbacks')
+        include(LOGGER)
+        context.execute('SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
     return context
 
 
-def outcomes(ctx):
+def outcomes(ctx, routes='0,4,0,2,10;0,2,0,1,11;0,2,0,5,12'):
+    ctx.globals().proofRoutes = routes
     ctx.load('NetworkBridge')
-    ctx.execute('SPCNetworkBridge.Start(P,shared);net=shared.NetworkBridge;net.ready=true;cities[4].active=4')
+    ctx.execute('SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold);net=shared.NetworkBridge;net.ready=true;cities[4].active=4')
     for name in ('FactChanges','NativeFacts','FactConsumerBindings','CultureNetwork'):
         ctx.load(name)
     ctx.execute("""
         SPCFactChanges.New(shared);SPCNativeFacts.New(P,shared);SPCFactConsumerBindings.New(shared)
-        SPCCultureNetwork.Start(P,shared);cn=shared.CultureNetwork
+        SPCCultureNetwork.Start(P,shared,results.CultureNetwork);cn=shared.CultureNetwork
         function settle()
          shared.FactChanges.Flush();shared.FactBindings.Flush();fire('GameCoreEventPublishComplete')
         end
-        function proof()send('0,4,0,2,10;0,2,0,1,11;0,2,0,5,12',3);settle()end
+        function proof()send(proofRoutes,3);settle()end
         complete(4,1)
         Players[63]={GetCities=function()error('path-private/CultureNetwork.lua:237: attempt to index a nil value secret',0)end}
         proof();fire('LoadScreenClose');settle()
@@ -138,7 +146,7 @@ class NetworkTrace(unittest.TestCase):
                 if mode in ABSENT:
                     touched = {r['parent'] for r in ctx.loads if r['module']==LOGGER+'.lua'
                                and r['status']=='ABSENT'}
-                    self.assertEqual(touched, {'Mod/CultureNetwork.lua','Mod/NetworkBridge.lua'})
+                    self.assertEqual(touched,set())
                 if mode=='record_error':
                     self.assertGreater(ctx.eval('recordAttempts'), 0)
         measure('network_trace_owner_isolation',{

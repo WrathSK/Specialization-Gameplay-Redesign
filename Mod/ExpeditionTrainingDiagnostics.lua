@@ -193,6 +193,54 @@ function M.New(P,role)
  end)
  return ok and api or noop
 end
+-- B267. Read a synchronous scalar projection and the current carriers. The
+-- turn sampler cannot invalidate quotes or schedule another Commerce visit.
+local function commerceTurns(P,turnTrace)
+ if not turnTrace then return end
+ local turnStates={}
+ local function diagnosticRead(object,method)
+  local ok,v=pcall(function()local fn=object and object[method];if type(fn)~='function'then return 'UNAVAILABLE'end;P.Count('observer_native_attempt');P.Count('observer_commerce_attempt');return fn(object)end)
+  if not ok then return 'READ_ERROR'end
+  if type(v)=='number' or type(v)=='boolean' or v=='UNAVAILABLE'then return v end;return 'UNKNOWN'
+ end
+ local function attempt()P.Count('observer_native_attempt');P.Count('observer_commerce_attempt')end
+ local function turnSample(stage,pid,readCity,observed,readSummary)
+  if not M.ENABLED then return end
+  if not P.IsTestPlayer(pid)then return end
+  local player=Players[pid];local treasuryOK,treasury=pcall(function()P.Count('observer_native_attempt');P.Count('observer_commerce_attempt');return player:GetTreasury()end)
+  if not treasuryOK then treasury=nil end
+  local expected,actual,held,unknown=0,0,0,0;local firstReason
+  for _,c in player:GetCities():Members()do
+   P.Count('observer_city_scan')
+   local id=c:GetID()
+   local k,phase,reason,want=readCity(pid,id,c)
+   local good,n=pcall(observed,c,attempt)
+   if expected~=nil and want~=nil then expected=expected+want else expected=nil end
+   if good then actual=actual+n else unknown=unknown+1 end
+   if phase=='HELD'then held=held+1;firstReason=firstReason or reason end
+   local signature=table.concat({phase or 'NONE',reason or 'NONE',tostring(want),good and tostring(n) or 'UNKNOWN'},':')
+   if turnStates[k]~=signature or not good or want~=nil and n~=want then
+    turnTrace('COMMERCE_TURN_CITY',{owner=pid,city=id,expected=want or 'UNKNOWN',carrierGold=good and n or 'UNKNOWN',
+     phase=phase or 'NONE',reason=reason or 'NONE',readStatus=good and 'VERIFIED' or 'UNKNOWN'})
+   end
+   turnStates[k]=signature
+  end
+  local ready,busy,writes,revalidation,availability,signal,revision=readSummary(pid)
+  local sender=ExposedMembers.SPC_P0_BackgroundRoutes or {}
+  turnTrace(stage,{owner=pid,goldBalance=diagnosticRead(treasury,'GetGoldBalance'),
+   goldYield=diagnosticRead(treasury,'GetGoldYield'),maintenance=diagnosticRead(treasury,'GetTotalMaintenance'),
+   ownerTurnActive=diagnosticRead(player,'IsTurnActive'),ready=ready,coreBusy=busy,commerceWrites=writes,
+   expected=expected or 'UNKNOWN',carrierGold=unknown==0 and actual or 'UNKNOWN',heldCount=held,reason=firstReason or 'NONE',
+   unreadableCount=unknown,networkRevalidation=revalidation,networkAvailability=availability,
+   networkSignal=signal,routeSignal=revision,
+   senderResult=sender.senderResult or 'UNAVAILABLE',senderFailedTurn=sender.senderFailedTurn,
+   senderTurn=sender.senderTurn,senderTurnActive=sender.senderTurnActive})
+ end
+ return function(stage,pid,...)
+  local ok=pcall(turnSample,stage,pid,...)
+  if not ok then pcall(turnTrace,'COMMERCE_TURN_FAILURE',{owner=pid,reason='TURN_READ_ERROR'})end
+ end
+end
 -- Open only optional result listeners. No service looks up the factory.
 function M.BindGameplay(P,out)
  local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
@@ -204,6 +252,24 @@ function M.BindGameplay(P,out)
  out.EngineeringStudyProjects=listen('ENGINEERING_STUDY')
  out.CrewProjects=listen('CREW')
  out.Restructuring=listen('RESTRUCTURING')
+ out.NetworkReport=listen('NETWORK_REPORT')
+ out.NetworkState=listen('NETWORK_STATE')
+ out.NetworkHold=listen('NETWORK_HOLD')
+ out.CultureNetwork=listen('CULTURE_NETWORK')
+ out.Commerce=listen('COMMERCE')
+ out.CommerceTurn=commerceTurns(P,listen('COMMERCE_TURN'))
+ out.DevelopmentInvestment=listen('DEVELOPMENT')
+ out.ManagementCapacity=listen('CAPACITY')
+ local presentation=listen('PRESENTATION_GAMEPLAY')
+ if presentation then
+  out.Presentation=function(row,err)
+   if err then
+    local failure=M.Failure(err,'CITY_FACTS')
+    for _,key in ipairs({'errorCode','errorClass','errorFile','errorLine','errorSymbol'})do row[key]=failure[key]end
+   end
+   presentation('INSTITUTION_FACTS',row)
+  end
+ end
 end
 -- Called in the existing independent UI observer, never from Gameplay.
 function M.Sink(P)

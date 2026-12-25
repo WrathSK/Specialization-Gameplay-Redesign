@@ -269,22 +269,11 @@ local function request(playerID,params)
       shared.ObserverErrors['city-presentation-reply']=not(good and accepted==true)and 'PLAYER_PRESENTATION_REPLY_UNAVAILABLE'or nil
       if not(good and accepted==true)and shared.PlayerActionReplies==service and service.Presentations==replies then pcall(replies.FailPresentation,playerID,params)end
     end
-    -- Existing bounded trace, scalar results only; no extra native reads.
-    pcall(function()
-      if SPCExpeditionTrainingDiagnostics then
-        if not shared.PresentationDiagnostics then shared.PresentationDiagnostics=SPCExpeditionTrainingDiagnostics.New(P,'PRESENTATION_GAMEPLAY')end
-        local d=shared.PresentationDiagnostics;local v=view
-        if d then
-          local row={owner=playerID,city=params.CityID,requestKey=params.Token,
-            specialization=v.specialization,potential=v.potential,active=v.active,activeStatus=v.activeStatus,readStatus=ok and 'READY' or 'UNAVAILABLE'}
-          if not ok then
-            local failure=SPCExpeditionTrainingDiagnostics.Failure(f,'CITY_FACTS')
-            for _,key in ipairs({'errorCode','errorClass','errorFile','errorLine','errorSymbol'})do row[key]=failure[key]end
-          end
-          d.Record('INSTITUTION_FACTS',row)
-        end
-      end
-    end)
+    if results.Presentation then
+      pcall(results.Presentation,{owner=playerID,city=params.CityID,requestKey=params.Token,
+        specialization=view.specialization,potential=view.potential,active=view.active,activeStatus=view.activeStatus,
+        readStatus=ok and 'READY' or 'UNAVAILABLE'},view.error)
+    end
     return
   end
   if params.Action=='INSPIRE_STATUS' or params.Action=='INSPIRE_DETAIL' then
@@ -509,8 +498,8 @@ local function request(playerID,params)
     if params.Action=="CAPACITY_READ" then ok,err=viewOK,not viewOK and view or nil end
     shared.CapacityReply={token=params.Token,ok=ok,reason=not ok and P.Scalar(err) or nil,
      view=viewOK and view or nil,viewReason=not viewOK and P.Scalar(view) or nil}
-    capacity.Note('CAPACITY_REQUEST',{owner=playerID,requestAction=params.Action,requestResult=ok,
-     reason=not ok and capacity.Code(err) or nil,viewResult=viewOK,viewReason=not viewOK and capacity.Code(view) or nil})
+    if results.ManagementCapacity then pcall(results.ManagementCapacity,'CAPACITY_REQUEST',{owner=playerID,requestAction=params.Action,requestResult=ok,
+     reason=not ok and capacity.Code(err) or nil,viewResult=viewOK,viewReason=not viewOK and capacity.Code(view) or nil})end
     return
   end
   if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end
@@ -662,7 +651,7 @@ composition.Run('ResearchTradition',{'CityProgressionStore'},{'ResearchTradition
 
 composition.Run('NativeFacts',{'FactChanges'},{'NativeFacts'},function()include('NativeFacts');SPCNativeFacts.New(P,shared)end)
 
-composition.Run('ManagementCapacity',{'EffectiveFacts','NativeFacts'},{'ManagementCapacity'},function()include('ManagementCapacity');SPCManagementCapacity.Start(P,shared)end)
+composition.Run('ManagementCapacity',{'EffectiveFacts','NativeFacts'},{'ManagementCapacity'},function()include('ManagementCapacity');SPCManagementCapacity.Start(P,shared,results.ManagementCapacity)end)
 
 composition.Run('ResearchTraditionEffects',{'CityProgressionStore','ResearchTradition','EffectiveFacts','NativeFacts'},{'ResearchTraditionEffects'},function() include('ResearchTraditionEffects');SPCResearchTraditionEffects.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
@@ -680,7 +669,7 @@ composition.Run('Lv2GPP',{'RuntimeRetirement','EffectiveFacts','NativeFacts'},{'
 
 composition.Run('CarrierHealthTrace',{},{'CarrierHealthTrace'},function() include('CarrierHealthTrace');SPCCarrierHealthTrace.Start(P,shared) end)
 
-composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared) end)
+composition.Run('NetworkBridge',{'EffectiveFacts','NativeFacts'},{'NetworkBridge','RouteSignalRevision'},function() include('NetworkBridge');SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold) end)
 
 composition.Run('IndustrySupport',{'RuntimeRetirement','EffectiveFacts','CityProgressionStore','NativeFacts'},{'IndustrySupport'},function() include('IndustrySupport');SPCIndustrySupport.Start(P,shared,results.IndustrySupport) end,nil,{deferNativeSubscriptions=true})
 
@@ -765,11 +754,11 @@ composition.Run('IndustryWonderEffects',{'CityProgressionStore','EffectiveFacts'
 
 composition.Run('CrewProjectsBind',{'CrewProjects'},{},function() shared.CrewProjects.BindPermanentWrites() end)
 
-composition.Run('Commerce',{'CityProgressionStore','EffectiveFacts','NetworkBridge','CommerceLegacyCleanup','NativeFacts'},{'Commerce'},function() include('Commerce');SPCCommerce.Start(P,shared) end)
+composition.Run('Commerce',{'CityProgressionStore','EffectiveFacts','NetworkBridge','CommerceLegacyCleanup','NativeFacts'},{'Commerce'},function() include('Commerce');SPCCommerce.Start(P,shared,results.Commerce,results.CommerceTurn) end)
 
 composition.Run('CapitalInvestment',{'CityProgressionStore','EffectiveFacts','Commerce','NetworkBridge'},{'CapitalInvestment'},function() include('CapitalInvestment');SPCCapitalInvestment.Start(P,shared) end)
 
-composition.Run('DevelopmentInvestment',{'CityProgressionStore','EffectiveFacts','NetworkBridge'},{'DevelopmentInvestment'},function() include('DevelopmentInvestment');SPCDevelopmentInvestment.Start(P,shared) end)
+composition.Run('DevelopmentInvestment',{'CityProgressionStore','EffectiveFacts','NetworkBridge'},{'DevelopmentInvestment'},function() include('DevelopmentInvestment');SPCDevelopmentInvestment.Start(P,shared,results.DevelopmentInvestment) end)
 
 composition.Run('DialogueProjects',{'CityProgressionStore','EffectiveFacts','GreatWorkFacts','NativeFacts'},{'DialogueProjects'},function() include('DialogueProjects');SPCDialogueProjects.Start(P,shared) end)
 
@@ -787,7 +776,7 @@ end)
 
 composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts','NativeFacts'},{'CultureInsightsTourism'},function() include('CultureInsightsTourism');SPCCultureInsightsTourism.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared) end,nil,{deferNativeSubscriptions=true})
+composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared,results.CultureNetwork) end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared) end)
 

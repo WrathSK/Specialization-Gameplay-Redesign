@@ -61,6 +61,9 @@ def fixture(mode):
                    for row in ctx.loads)
     ctx.load('CapitalInvestmentDiagnostics')
     ctx.execute('observerStarted=pcall(SPCCapitalInvestmentDiagnostics.Start,P,cap)')
+    ctx.execute('results={}')
+    if mode not in ('throw','silent_nil'):
+        ctx.execute('SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
     assert ctx.eval('observerStarted') == (mode != 'throw')
     assert ctx.eval('cap.OnResult~=nil') == (mode in ('present', 'record_throws'))
     return ctx
@@ -72,7 +75,8 @@ def development(ctx):
     old = 'local first=T.control(c).first'
     new = 'local r=T.record(c);local first=r.current and r.currentFirst or r.base.first'
     assert DEVELOPMENT_SETUP.count(old) == 1
-    ctx.execute(DEVELOPMENT_SETUP.replace(old, new))
+    ctx.execute(DEVELOPMENT_SETUP.replace(old, new).replace(
+        'SPCDevelopmentInvestment.Start(P,shared)', 'SPCDevelopmentInvestment.Start(P,shared,results.DevelopmentInvestment)'))
     return ctx.lua
 
 
@@ -87,7 +91,7 @@ def run_commercial(mode):
       capOutcome=T.encode({quote=q.principal,receipt=s,balance=balance,calls=moneyCalls})
     """)
     with patch.object(test_refactor_s6f, 'development_fixture', lambda: development(ctx)):
-        combined()
+        combined(observe=True)
     ctx.execute("""
       assert(open(),dev.lastRequest.reason) -- refresh the quote against the now-live Commerce view
       local before=moneyCalls;local expected=view().options[1].cost
@@ -145,9 +149,8 @@ class CommercialTrace(unittest.TestCase):
                     self.assertIsNone(ctx.globals().SPCExpeditionTrainingDiagnostics)
                     touched = {row['parent'] for row in ctx.loads if row['module']==LOGGER+'.lua'
                                and row['status']=='ABSENT'}
-                    # The standalone Start call has no parent chunk. Only the
-                    # two other owners still import the shared logger directly.
-                    self.assertEqual(touched, {None, 'Mod/Commerce.lua', 'Mod/DevelopmentInvestment.lua'})
+                    # Only the explicit Capital observer startup may try this missing import.
+                    self.assertEqual(touched, {None})
                     self.assertEqual(ctx.load_counts['failed'], 0)
         measure('O7g_commercial_trace_profiles', {'profiles':list(PROFILE),'owners':list(OWNERS),
                 'same_carrier_treasury_and_receipt_results':True,'owned_turn_rows_when_enabled':2,

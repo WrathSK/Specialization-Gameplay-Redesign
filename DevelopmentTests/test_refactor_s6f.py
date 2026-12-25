@@ -71,8 +71,9 @@ def development():
     return l
 
 
-def combined():
+def combined(*, observe=False):
     l=development()
+    if not observe:l.execute('results={}')
     with legacy_source_observation():l.globals().include('Commerce')
     l.execute("""
       local info=P.Info
@@ -95,7 +96,7 @@ def combined():
       local function write(fn,...)local t=f.BeginWrite();local ok,v=pcall(fn,...);f.EndWrite(t);assert(ok,v);return v end
       P.CreateBuilding=function(...)return write(create,...)end
       P.RemoveBuilding=function(...)return write(remove,...)end
-      SPCCommerce.Start(P,shared);com=shared.Commerce
+      SPCCommerce.Start(P,shared,results.Commerce,results.CommerceTurn);com=shared.Commerce
       if com.BindPermanentWrites then com.BindPermanentWrites()end
       function auditCommerce()
        com.Audit({player=0,city=source:GetID()});local v=com.views['0:'..source:GetID()]

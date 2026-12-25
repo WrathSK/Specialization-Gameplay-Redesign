@@ -60,15 +60,12 @@ function M.Parse(text)
 end
 
 -- Runtime ------------------------------------------------------------------
-function M.Start(P,shared)
+function M.Start(P,shared,trace)
  local d={revision=0};shared.ManagementCapacity=d
- -- Development trace: B205 ring records only, never control flow. Remove with
- -- every note(...) call below; production behaviour does not depend on it.
- local trace=SPCSafeCallbacks and SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics,P,'CAPACITY')
  local function note(stage,data)if trace then pcall(trace,stage,data)end end
  function d.Code(err)return type(err)=='string' and err:match('([A-Z][A-Z0-9_]+)%s*$') or 'UNKNOWN' end
- d.Note=note
  local function entryNote(stage,pid,cityID,b,a,extra)
+  if not trace then return end
   b=b or M.Empty(cityID);a=a or M.Empty(cityID)
   local v={owner=pid,city=cityID,allocatedBefore=b.allocated,allocated=a.allocated,
    effectiveBefore=b.effective,effective=a.effective,residualBefore=b.residual,residual=a.residual}
@@ -119,6 +116,7 @@ function M.Start(P,shared)
   local ledger=read(pid);local cities=live(pid,ledger)
   d.revision=d.revision+1
   shared.CapacitySummary={owner=pid,revision=d.revision,total=d.Pool(pid),used=used(cities)}
+  if not trace then return end
   local n=0;for _ in pairs(cities)do n=n+1 end
   note('CAPACITY_PUBLISH',{owner=pid,point=cause,capacityRevision=d.revision,
    capacityTotal=shared.CapacitySummary.total,capacityUsed=shared.CapacitySummary.used,cityCount=n})
@@ -155,7 +153,7 @@ function M.Start(P,shared)
   end
   assert(used(cities)<=d.Pool(pid),'CAPACITY_POOL_EXCEEDED')
   local after=commit(pid,ledger,cities)
-  for cityID in pairs(wanted)do local k=tostring(cityID);entryNote('CAPACITY_SET_CITY',pid,cityID,before[k],after[k])end
+  if trace then for cityID in pairs(wanted)do local k=tostring(cityID);entryNote('CAPACITY_SET_CITY',pid,cityID,before[k],after[k])end end
   notify(pid,before,after);publish(pid,'SET')
  end
  -- Player turn boundary. Catches up turns the session did not see (a save made
@@ -172,7 +170,7 @@ function M.Start(P,shared)
     note('CAPACITY_TICK',{owner=pid,point='ADVANCE',ledgerTurn=ledger.turn,steps=steps})
     ledger.turn=turn
     local after=commit(pid,ledger,cities)
-    for k,e in pairs(before)do entryNote('CAPACITY_TICK_CITY',pid,e.cityID,e,after[k])end
+    if trace then for k,e in pairs(before)do entryNote('CAPACITY_TICK_CITY',pid,e.cityID,e,after[k])end end
     notify(pid,before,after)
    else note('CAPACITY_TICK',{owner=pid,point='CURRENT',ledgerTurn=ledger.turn})end
   else note('CAPACITY_TICK',{owner=pid,point='NO_LEDGER'})end

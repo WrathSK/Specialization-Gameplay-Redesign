@@ -216,7 +216,14 @@
       "test_shared_diagnostics.IndustryIsolation.test_restructuring_owns_sync_error_and_next_real_change",
       "test_shared_diagnostics.IndustryIsolation.test_standardization_records_no_optional_snapshot_without_listener",
       "test_shared_diagnostics.IndustryIsolation.test_wonder_bonus_has_a_real_pending_cause_then_repairs_the_right_city",
-      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers"
+      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers",
+      "test_shared_diagnostics.NetworkIsolation.test_current_receivers_get_the_same_proof_errors_and_confirmed_exit",
+      "test_shared_diagnostics.NetworkIsolation.test_temporary_hold_has_no_effect_write_and_fresh_negative_reduces_gold",
+      "test_shared_diagnostics.NetworkIsolation.test_overdue_warning_survives_removal_and_resets_only_with_real_evidence",
+      "test_shared_diagnostics.NetworkIsolation.test_commercial_receipts_and_cost_only_sampler",
+      "test_shared_diagnostics.NetworkIsolation.test_development_write_and_debit_failure_have_independent_owner_evidence",
+      "test_shared_diagnostics.NetworkIsolation.test_capacity_reply_survives_failed_view_then_ticks_and_withdraws",
+      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -2811,7 +2818,14 @@
       "test_shared_diagnostics.IndustryIsolation.test_restructuring_owns_sync_error_and_next_real_change",
       "test_shared_diagnostics.IndustryIsolation.test_standardization_records_no_optional_snapshot_without_listener",
       "test_shared_diagnostics.IndustryIsolation.test_wonder_bonus_has_a_real_pending_cause_then_repairs_the_right_city",
-      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers"
+      "test_shared_diagnostics.IndustryIsolation.test_industry_base_change_keeps_local_work_and_carriers",
+      "test_shared_diagnostics.NetworkIsolation.test_current_receivers_get_the_same_proof_errors_and_confirmed_exit",
+      "test_shared_diagnostics.NetworkIsolation.test_temporary_hold_has_no_effect_write_and_fresh_negative_reduces_gold",
+      "test_shared_diagnostics.NetworkIsolation.test_overdue_warning_survives_removal_and_resets_only_with_real_evidence",
+      "test_shared_diagnostics.NetworkIsolation.test_commercial_receipts_and_cost_only_sampler",
+      "test_shared_diagnostics.NetworkIsolation.test_development_write_and_debit_failure_have_independent_owner_evidence",
+      "test_shared_diagnostics.NetworkIsolation.test_capacity_reply_survives_failed_view_then_ticks_and_withdraws",
+      "test_shared_diagnostics.NetworkIsolation.test_gameplay_presentation_failure_cannot_block_capacity_reply"
     ]
   },
   "counterexamples": {},
@@ -2880,7 +2894,8 @@
       "test_o8_residual_cleanup",
       "test_reception_capital.ReceptionCapital",
       "test_capital_isolation.CapitalIsolation",
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -2912,7 +2927,8 @@
       "test_refactor_s6f.RetainedDevelopment",
       "test_refactor_s6f.RetainedGuards",
       "test_refactor_s7c",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/NetworkBridge.lua": [
       "test_network_turn_recovery_boundary",
@@ -2926,7 +2942,8 @@
       "test_refactor_s6j",
       "test_refactor_s9e1",
       "test_refactor_s9e3",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_refactor_defects.Defects.test_post_commit_observer_does_not_fail_completed_identity",
@@ -2999,7 +3016,8 @@
       "test_o7_network_trace",
       "test_refactor_s4b",
       "test_refactor_s6d",
-      "test_refactor_s6g.ScopedTopology"
+      "test_refactor_s6g.ScopedTopology",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3014,7 +3032,8 @@
       "test_o7_commercial_trace",
       "test_refactor_s6f.Consumers",
       "test_refactor_s6f.RetainedDevelopment",
-      "test_refactor_s6f.RetainedGuards"
+      "test_refactor_s6f.RetainedGuards",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/UI/BackgroundRoutes.lua": [
       "test_o7_ui_trace",
@@ -3425,7 +3444,8 @@
       "test_o8_residual_cleanup"
     ],
     "Mod/ManagementCapacity.lua": [
-      "test_management_capacity"
+      "test_management_capacity",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/NetworkReception.lua": [
       "test_reception_capital.ReceptionCapital"
@@ -3444,7 +3464,8 @@
     ],
     "Mod/ExpeditionTrainingDiagnostics.lua": [
       "test_capital_isolation.CapitalIsolation",
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_shared_diagnostics.NetworkIsolation"
     ],
     "Mod/Standardization.lua": [
       "test_shared_diagnostics.IndustryIsolation"

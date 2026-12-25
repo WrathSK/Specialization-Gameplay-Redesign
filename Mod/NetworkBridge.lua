@@ -6,9 +6,8 @@ include("NetworkInput")
 include('ReadFailure')
 include('SafeCallbacks')
 local classifyFailure=SPCReadFailure.Classify
-include('ExpeditionTrainingDiagnostics')
 SPCNetworkBridge={}
-function SPCNetworkBridge.Start(P,shared)
+function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace)
  local d={ready=false,players={},proofRevisions={}};shared.NetworkBridge=d
  shared.RouteSignalRevision=0 -- compatibility projection; Bridge is the sole production writer
  function d.RegisterConsumer(name,fn,options)
@@ -63,9 +62,6 @@ function SPCNetworkBridge.Start(P,shared)
  local derive
  local inputProviders={} -- one call-local service identity/turn witness per accepted owner input
  local views={} -- private, at most one view per player; never keyed by historical versions
- local logger=SPCExpeditionTrainingDiagnostics
- local reportTrace=SPCSafeCallbacks.OpenTrace(logger,P,'NETWORK_REPORT')
- local stateTrace=SPCSafeCallbacks.OpenTrace(logger,P,'NETWORK_STATE')
  local function state(stage,pid,b,reason,packet)
   if stage=='NETWORK_VERIFIED' and shared.EventTiming then pcall(shared.EventTiming.Verified,pid,b)end
   if not stateTrace then return end
@@ -81,7 +77,6 @@ function SPCNetworkBridge.Start(P,shared)
  end
  -- B572 NET05 (Owner 2026-12-18): a network hold that lasts one full turn is a visible
  -- severe error. Session-only Lua state, never saved; tracking never changes an effect.
- local holdTrace=SPCSafeCallbacks.OpenTrace(logger,P,'NETWORK_HOLD')
  local holds={} -- holds[pid][key]={since=turn,reason=string,overdue=bool}; key 'NETWORK' or a city ID
  local function holdKeys(b)
   local out={}
@@ -1091,8 +1086,9 @@ function SPCNetworkBridge.Start(P,shared)
   local good,culture=pcall(consumer.Describe,pid,selected)
   if good then return public..'\n\n'..culture end
   local f=classifyFailure(culture,'CULTURE_REPORT')
+  local text=public..'\n文化收益报告失败：'..f.errorCode..'；'..f.errorFile..':'..tostring(f.errorLine or '?')
   if reportTrace then pcall(reportTrace,'NETWORK_REPORT_ERROR',f)end
-  return public..'\n文化收益报告失败：'..f.errorCode..'；'..f.errorFile..':'..tostring(f.errorLine or '?')
+  return text
  end
  local detailPage={}
  function d.Read(pid,selected,details)

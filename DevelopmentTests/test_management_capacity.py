@@ -165,9 +165,9 @@ class Removal(unittest.TestCase):
 
 TRACE = """
 records={}
-SPCSafeCallbacks={OpenTrace=function(factory,P,role)assert(factory==SPCExpeditionTrainingDiagnostics and role=='CAPACITY')
- return function(stage,data)local r={stage=stage};for k,v in pairs(data or {})do r[k]=v end;records[#records+1]=r end end}
-SPCExpeditionTrainingDiagnostics={}
+results={ManagementCapacity=function(stage,data)
+ local r={stage=stage};for k,v in pairs(data)do r[k]=v end;records[#records+1]=r
+end}
 function find(stage,point)for _,r in ipairs(records)do if r.stage==stage and (point==nil or r.point==point)then return r end end end
 function count(stage)local n=0;for _,r in ipairs(records)do if r.stage==stage then n=n+1 end end;return n end
 """
@@ -191,7 +191,7 @@ class Trace(unittest.TestCase):
         lua.execute(TRACE)
         lua.execute(HARNESS)
         lua.execute((M / 'ManagementCapacity.lua').read_text())
-        lua.execute("""C=SPCManagementCapacity.Start(P,shared);shared.ManagementCapacity=C""")
+        lua.execute("""C=SPCManagementCapacity.Start(P,shared,results.ManagementCapacity);shared.ManagementCapacity=C""")
         capacity_request(lua)
         lua.execute("""
         request(0,{Action='CAPACITY_SET',Token='a',Allocations='1:4;2:2'})
@@ -234,7 +234,7 @@ def capacity_request(lua):
     text = (M / 'Gameplay.lua').read_text()
     a = text.index('  if params.Action=="CAPACITY_READ" or params.Action=="CAPACITY_SET" then')
     b = text.index('\n  end\n', a) + len('\n  end\n')
-    lua.execute('P.Scalar=tostring;function request(playerID,params)\n' + text[a:b] + 'end')
+    lua.execute('P.Scalar=tostring;results=results or {};function request(playerID,params)\n' + text[a:b] + 'end')
 
 
 class Reply(unittest.TestCase):

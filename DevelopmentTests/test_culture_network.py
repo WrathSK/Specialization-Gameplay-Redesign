@@ -89,11 +89,18 @@ end
 function nativeTotal(c)return amount(c)*c.workers end
 function fire(name,...)Events[name].Fire(...)end
 '''
-def fixture(ready=True):
+def bind_trace(lua):
+ lua.globals().include('ExpeditionTrainingDiagnostics')
+ lua.execute('SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
+
+
+def fixture(ready=True, *, observers=bind_trace):
  l=LuaRuntime(unpack_returned_tuples=True);l.execute(BASE);l.execute(ADAPT);l.execute(EF_DOUBLE_METHODS)
  l.globals().include=lambda name:l.execute((M/(name+'.lua')).read_text())
- l.execute((M/'NetworkBridge.lua').read_text());l.execute('SPCNetworkBridge.Start(P,shared);net=shared.NetworkBridge;net.ready=true;cities[4].active=4')
- l.execute((M/'CultureNetwork.lua').read_text());l.execute('SPCCultureNetwork.Start(P,shared);cn=shared.CultureNetwork')
+ l.execute((M/'NetworkBridge.lua').read_text());l.execute('results={}')
+ if observers:observers(l)
+ l.execute('SPCNetworkBridge.Start(P,shared,results.NetworkReport,results.NetworkState,results.NetworkHold);net=shared.NetworkBridge;net.ready=true;cities[4].active=4')
+ l.execute((M/'CultureNetwork.lua').read_text());l.execute('SPCCultureNetwork.Start(P,shared,results.CultureNetwork);cn=shared.CultureNetwork')
  if ready:l.execute("send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);fire('LoadScreenClose')")
  return l
 

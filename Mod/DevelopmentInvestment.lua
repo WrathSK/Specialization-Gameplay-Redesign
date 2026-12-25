@@ -3,13 +3,11 @@ include('DevelopmentInvestmentModel')
 include('DevelopmentInvestmentCatalog')
 include('DevelopmentInvestmentTargets')
 include('CommerceModel')
-include('ExpeditionTrainingDiagnostics')
 SPCDevelopmentInvestment={ACCESS='BUILDING_SPC_DEVELOPMENT_ACCESS'}
-function SPCDevelopmentInvestment.Start(P,shared)
+function SPCDevelopmentInvestment.Start(P,shared,trace)
  local M=SPCDevelopmentInvestmentModel;local cp,same=M.Copy,M.Same
  local store=assert(shared.CityProgressionStore,'DEVELOPMENT_STORE_REQUIRED')
  local d={views={},revision=0};shared.DevelopmentInvestment=d
- local trace=SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics,P,'DEVELOPMENT')
  local function emit(stage,v)if trace then pcall(trace,stage,v)end end
  -- Designed reasons pass through; an uncoded error keeps its raw text in the error log.
  local function code(e)
@@ -54,12 +52,12 @@ function SPCDevelopmentInvestment.Start(P,shared)
   if want then P.CreateBuilding(c:GetBuildQueue(),b.Index)else P.RemoveBuilding(c:GetBuildings(),b.Index)end
   assert(P.HasBuilding(c:GetBuildings(),b.Index)==want,'DEVELOPMENT_EFFECT_UNCONFIRMED');return true
  end
- local function effect(c,domain)
+ local function effect(c,domain,reference)
   if domain then assert(effects[domain],'DEVELOPMENT_EFFECT_DEFINITION_MISSING')end
   local changed=0
   for id,name in pairs(effects)do if id~=domain and set(c,name,false)then changed=changed+1 end end
   if domain and set(c,effects[domain],true)then changed=changed+1 end
-  if changed>0 then emit('DEVELOPMENT_EFFECTS',{owner=c:GetOwner(),city=c:GetID(),contractDomain=domain,expected=domain and 50 or 0,count=changed})end
+  if trace and changed>0 then emit('DEVELOPMENT_EFFECTS',{owner=reference.owner,city=reference.cityID,contractDomain=domain,expected=domain and 50 or 0,count=changed})end
  end
  local function publish(pid,id,v)
   local k=key(pid,id);local old=d.views[k];if v then v.revision=old and old.revision or 0 end
@@ -106,9 +104,12 @@ function SPCDevelopmentInvestment.Start(P,shared)
   local s=store.DevelopmentState(pid,c);return s.value
  end
  local function count(v)local n=0;for _,c in pairs(v and v.contracts or {})do if M.Open(c)then n=n+1 end end;return n end
- local function write(pid,c,old,value,phase)
+ local function write(pid,c,old,value,phase,id)
   store.WriteDevelopment(pid,c,old,value,function(point,ok,observed,expected,status,matches)
-   emit('DEVELOPMENT_READBACK',{owner=pid,city=c:GetID(),phase=phase,readPoint=point,
+   -- Only the Store decides whether the saved value matches. Keep the
+   -- outcome even when no observer is installed, never the compared records.
+   d.lastWriteFailure={owner=pid,city=id,phase=phase,readPoint=point,readable=ok,writeStatus=status,matches=matches}
+   emit('DEVELOPMENT_READBACK',{owner=pid,city=id,phase=phase,readPoint=point,
     readStatus=ok and 'READABLE' or 'READ_ERROR',writeStatus=status,savedMatches=ok and matches or false,recordType=ok and type(observed) or 'UNKNOWN'})
   end)
   assert(same(state(pid,c),value),'DEVELOPMENT_WRITE_UNCONFIRMED')
@@ -134,7 +135,7 @@ function SPCDevelopmentInvestment.Start(P,shared)
   -- We still own withdrawal in targets that remain under the original owner.
   if r.owner~=tracked.reference.owner or r.changes~=tracked.reference.changes then
    for _,contract in pairs(tracked.value.contracts)do if M.Open(contract)then
-    local ok,target=validateReference(contract.target);if ok then effect(target,nil)end
+    local ok,target=validateReference(contract.target);if ok then effect(target,nil,contract.target)end
    end end
    records[token]=nil;occupancy=targetOccupancy(records);return
   end
@@ -151,9 +152,9 @@ function SPCDevelopmentInvestment.Start(P,shared)
     if b then c.stage='COMPLETED';c.completedBuilding=b;c.completedTurn=Game.GetCurrentGameTurn();c.reason='DEVELOPMENT_BUILDING_COMPLETED'end
    end
    -- Withdrawal is valid even if the following receipt fails; no payment retry.
-   if valid and c.stage~='ACTIVE'then effect(target,nil)end
+   if valid and c.stage~='ACTIVE'then effect(target,nil,c.target)end
   end end
-  if not same(old,value)then write(r.owner,source,old,value,'RECONCILE_WRITE')
+  if not same(old,value)then write(r.owner,source,old,value,'RECONCILE_WRITE',r.cityID)
    for _,c in pairs(value.contracts)do if not M.Open(c) and old.contracts[c.target.token].stage~=c.stage then
     emit('DEVELOPMENT_CLOSED',{owner=r.owner,city=r.cityID,targetCity=c.target.cityID,contractID=c.sequence,contractDomain=c.domain,phase=c.stage,reason=c.reason,eventKind=c.completedBuilding})
    end end
@@ -162,7 +163,7 @@ function SPCDevelopmentInvestment.Start(P,shared)
    if not M.Open(c) and reservations[targetKey]==token then reservations[targetKey]=nil end
   end
   for _,c in pairs(value.contracts)do if c.stage=='ACTIVE'then
-   local valid,target=validateReference(c.target);assert(valid,'DEVELOPMENT_OWNER_CHANGED');effect(target,c.domain)
+   local valid,target=validateReference(c.target);assert(valid,'DEVELOPMENT_OWNER_CHANGED');effect(target,c.domain,c.target)
   end end
   invalidate(r.owner,r.cityID)
  end
@@ -186,7 +187,7 @@ function SPCDevelopmentInvestment.Start(P,shared)
     local r=ref(c)
     local source=records[occupancy[r.token]]
     local contract=source and source.value.contracts[r.token]
-    if not contract or contract.stage~='ACTIVE' or not same(contract.target,r)then effect(c,nil)end
+    if not contract or contract.stage~='ACTIVE' or not same(contract.target,r)then effect(c,nil,r)end
    end
   end)
   if ok then startupPending[k]=nil;d.startupErrors[k]=nil;d.Mark(pid,c:GetID())
@@ -304,7 +305,7 @@ function SPCDevelopmentInvestment.Start(P,shared)
        balance=v.balance,turn=Game.GetCurrentGameTurn(),existing=cp(assert(facts.existing[option.domain],'DEVELOPMENT_BUILDING_UNKNOWN'))}
       internal.options[id..':'..option.domain]={quote=q,old=cp(old)}
      end
-     emit('DEVELOPMENT_QUOTE',{owner=pid,city=c:GetID(),targetCity=id,contractDomain=option.domain,eventKind=option.building,nativeCost=option.price,principal=row.cost,reason=row.reason,count=option.count})
+     emit('DEVELOPMENT_QUOTE',{owner=pid,city=v.reference.cityID,targetCity=id,contractDomain=option.domain,eventKind=option.building,nativeCost=option.price,principal=row.cost,reason=row.reason,count=option.count})
      options[#options+1]=row
     end
     if #options==0 then options[1]={targetCity=id,targetName=title(target),reason='DEVELOPMENT_NO_BUILDING',canSign=false}end
@@ -357,14 +358,18 @@ function SPCDevelopmentInvestment.Start(P,shared)
    local value=M.Begin(confirmed.old,q,p.Token);local calling=cp(value);calling.contracts[q.target.token].stage='DEBIT_CALLING'
    busy=true
    local applied,why=pcall(function()
-    phase='DEBIT_INTENT_WRITE';write(pid,c,confirmed.old,value,phase)
-    phase='DEBIT_CALLING_WRITE';write(pid,c,value,calling,phase)
+    phase='DEBIT_INTENT_WRITE';write(pid,c,confirmed.old,value,phase,p.CityID)
+    phase='DEBIT_CALLING_WRITE';write(pid,c,value,calling,phase,p.CityID)
     phase='NATIVE_DEBIT'
     local before,t=money(pid);assert(before==q.balance,'DEVELOPMENT_TREASURY_CHANGED')
     assert(validateReference(q.source) and validateReference(q.target),'DEVELOPMENT_OWNER_CHANGED')
     local called=pcall(function()t:ChangeGoldBalance(-q.cost)end)
     local readable,after=pcall(money,pid);local actual=readable and after-before or nil
     local accepted=called and readable and M.MoneyMatches(before,-q.cost,after)
+    -- Last attempted debit is evidence only. The contract stage and saved
+    -- receipt remain the exclusive authority on replay.
+    d.lastDebit={owner=pid,city=p.CityID,target=p.TargetCity,domain=p.Domain,called=called,readable=readable,
+     before=before,requested=-q.cost,actual=actual,accepted=accepted}
     emit('DEVELOPMENT_MONEY',{owner=pid,city=p.CityID,targetCity=p.TargetCity,contractDomain=p.Domain,
      principal=q.cost,nativeCost=q.price,balanceBefore=before,balanceAfter=readable and after or nil,requestedDelta=-q.cost,actualDelta=actual,
      moneyError=actual and actual+q.cost or nil,moneyTolerance=M.MONEY_TOLERANCE,moneyAccepted=accepted,phase=phase,
@@ -372,8 +377,8 @@ function SPCDevelopmentInvestment.Start(P,shared)
     assert(accepted,'DEVELOPMENT_MONEY_UNCONFIRMED')
     assert(validateReference(q.source) and validateReference(q.target),'DEVELOPMENT_OWNER_CHANGED')
     local active=M.Activate(calling,q.target.token,after)
-    phase='ACTIVE_RECEIPT_WRITE';write(pid,c,calling,active,phase);reservations[q.target.token]=nil
-    phase='EFFECT_APPLY';local target=assert(city(pid,p.TargetCity),'DEVELOPMENT_CITY_UNKNOWN');effect(target,q.domain)
+    phase='ACTIVE_RECEIPT_WRITE';write(pid,c,calling,active,phase,p.CityID);reservations[q.target.token]=nil
+    phase='EFFECT_APPLY';local target=assert(city(pid,p.TargetCity),'DEVELOPMENT_CITY_UNKNOWN');effect(target,q.domain,q.target)
     emit('DEVELOPMENT_SIGNED',{owner=pid,city=p.CityID,targetCity=p.TargetCity,contractID=active.sequence,contractDomain=p.Domain,
      eventKind=q.building,nativeCost=q.price,principal=q.cost,actualDelta=actual,phase='ACTIVE'})
    end)

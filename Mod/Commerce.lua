@@ -4,13 +4,12 @@ include('CommerceModel')
 include('CommerceCalculation')
 include('FactUse')
 include('NetworkInput')
-include('ExpeditionTrainingDiagnostics')
 -- B240: one current-effect owner. No timer, persisted derived output, generic
 -- output-revision subscription, or second route authority.
 SPCCommerce={Owned={'BUILDING_SPC_COMMERCIALIZATION_ACCESS'}}
 local M=SPCCommerce
 for bit=0,30 do M.Owned[#M.Owned+1]='BUILDING_SPC_COMMERCE_GOLD_'..bit end
-function M.Start(P,shared)
+function M.Start(P,shared,trace,onTurn)
  local store=assert(shared.CityProgressionStore,'COMMERCE_STORE_REQUIRED')
  local C=SPCCommerceCalculation;local Use=SPCFactUse;local model=SPCCommerceModel;local cp=model.Copy
  local d={views={},revision=0,ready=false,writes=0};shared.Commerce=d
@@ -20,8 +19,6 @@ function M.Start(P,shared)
  local ownedIndex={}
  local carrierHealth=SPCRuntimeWork.NativeHealth(P,shared,d,function(id)return ownedIndex[id]==true end,function(scope)d.Mark(scope.player,scope.city)end)
  local ownNames={};for _,id in ipairs(M.Owned)do ownNames[id]=true end
- local logger=SPCExpeditionTrainingDiagnostics
- local trace=SPCSafeCallbacks.OpenTrace(logger,P,'COMMERCE')
  local function key(pid,id)return pid..':'..id end
  local function generation(pid,id)return shared.FactChanges.Generation(pid,'COMMERCE',id)end
  local function sourcesCurrent(pid,v)
@@ -60,6 +57,7 @@ function M.Start(P,shared)
   views[k]=cp(v);d.views[k]=cp(v)
   if shared.CapitalInvestment then shared.CapitalInvestment.Mark(pid,id)end
   if shared.DevelopmentInvestment then shared.DevelopmentInvestment.SourceChanged(pid,id)end
+  if not trace then return end
   if v then emit('COMMERCE',{owner=pid,city=id,phase=v.stage,reason=v.reason,workers=v.workers,
    count=v.reputation and v.reputation.age,expected=v.totalGold,baseInput=v.totalRaw,readStatus=v.stage=='HELD' and 'UNKNOWN' or 'VERIFIED'})end
   if v then for _,r in ipairs(v.domains or {})do if r.effective then
@@ -96,7 +94,7 @@ function M.Start(P,shared)
  local function observed(c,observer)
   local total=0
   for bit=0,30 do
-   if observer then P.Count('observer_native_attempt');P.Count('observer_commerce_attempt')end
+   if observer then observer()end
    if present(c,definitions[bit+2].id)then total=total+2^bit end
   end
   return total
@@ -637,49 +635,15 @@ function M.Start(P,shared)
   rows[#rows+1]='各领域分别向下取整后相加；城市既有金币倍率可能进一步调整实际收益。'
   return table.concat(rows,'\n')
  end
- -- B267 observes existing publications/carriers only; never reconciles effects.
- local turnTrace=SPCSafeCallbacks.OpenTrace(logger,P,'COMMERCE_TURN')
- local turnStates={}
- local function diagnosticRead(object,method)
-  local ok,v=pcall(function()local fn=object and object[method];if type(fn)~='function'then return 'UNAVAILABLE'end;P.Count('observer_native_attempt');P.Count('observer_commerce_attempt');return fn(object)end)
-  if not ok then return 'READ_ERROR'end
-  if type(v)=='number' or type(v)=='boolean' or v=='UNAVAILABLE'then return v end;return 'UNKNOWN'
+ -- Optional readers see scalars during this call, never a live view or ledger.
+ local function readCity(pid,id,c)
+  local v=views[key(pid,id)]
+  if not v then return ref(c),nil,nil,0 end
+  return ref(c),v.stage,v.reason,v.totalGold
  end
- local function turnSample(stage,pid)
-  if not turnTrace or not (SPCExpeditionTrainingDiagnostics and SPCExpeditionTrainingDiagnostics.ENABLED) then return end
-  if not P.IsTestPlayer(pid)then return end
-  local player=Players[pid];local treasuryOK,treasury=pcall(function()P.Count('observer_native_attempt');P.Count('observer_commerce_attempt');return player:GetTreasury()end)
-  if not treasuryOK then treasury=nil end
-  local expected,actual,held,unknown=0,0,0,0;local firstReason
-  for _,c in player:GetCities():Members()do
-   P.Count('observer_city_scan')
-   local id=c:GetID();local v=views[key(pid,id)];local good,n=pcall(observed,c,true)
-   local want=0;if v then want=v.totalGold end
-   if expected~=nil and want~=nil then expected=expected+want else expected=nil end
-   if good then actual=actual+n else unknown=unknown+1 end
-   if v and v.stage=='HELD'then held=held+1;firstReason=firstReason or v.reason end
-   local signature=table.concat({v and v.stage or 'NONE',v and v.reason or 'NONE',tostring(want),good and tostring(n) or 'UNKNOWN'},':')
-   local k=ref(c)
-   if turnStates[k]~=signature or not good or want~=nil and n~=want then
-    turnTrace('COMMERCE_TURN_CITY',{owner=pid,city=id,expected=want or 'UNKNOWN',carrierGold=good and n or 'UNKNOWN',
-     phase=v and v.stage or 'NONE',reason=v and v.reason or 'NONE',readStatus=good and 'VERIFIED' or 'UNKNOWN'})
-   end
-   turnStates[k]=signature
-  end
+ local function readSummary(pid)
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]
-  local sender=ExposedMembers.SPC_P0_BackgroundRoutes or {}
-  turnTrace(stage,{owner=pid,goldBalance=diagnosticRead(treasury,'GetGoldBalance'),
-   goldYield=diagnosticRead(treasury,'GetGoldYield'),maintenance=diagnosticRead(treasury,'GetTotalMaintenance'),
-   ownerTurnActive=diagnosticRead(player,'IsTurnActive'),ready=d.ready,coreBusy=busy,commerceWrites=d.writes,
-   expected=expected or 'UNKNOWN',carrierGold=unknown==0 and actual or 'UNKNOWN',heldCount=held,reason=firstReason or 'NONE',
-   unreadableCount=unknown,networkRevalidation=b and b.revalidation,networkAvailability=b and b.availability,
-   networkSignal=b and b.signal,routeSignal=shared.RouteSignalRevision or 0,
-   senderResult=sender.senderResult or 'UNAVAILABLE',senderFailedTurn=sender.senderFailedTurn,
-   senderTurn=sender.senderTurn,senderTurnActive=sender.senderTurnActive})
- end
- local function diagnosticTurn(stage,pid)
-  local ok=pcall(turnSample,stage,pid)
-  if not ok and turnTrace then pcall(turnTrace,'COMMERCE_TURN_FAILURE',{owner=pid,reason='TURN_READ_ERROR'})end
+  return d.ready,busy,d.writes,b and b.revalidation,b and b.availability,b and b.signal,shared.RouteSignalRevision or 0
  end
  local function flush()
   if busy then return end;local todo=dirty;dirty={}
@@ -699,8 +663,11 @@ function M.Start(P,shared)
  end
  local function hook(source,event,fn)local e=P.Field(source,event);if e and e.Add then e.Add(fn)end end
  hook(Events,'LoadScreenClose',function()d.Audit()end)
- hook(Events,'PlayerTurnDeactivated',function(pid)diagnosticTurn('COMMERCE_TURN_END',pid)end)
- hook(GameEvents,'PlayerTurnStarted',function(pid)diagnosticTurn('COMMERCE_TURN_STARTED',pid)end)
+ if onTurn then
+  local function turn(stage,pid)pcall(onTurn,stage,pid,readCity,observed,readSummary)end
+  pcall(hook,Events,'PlayerTurnDeactivated',function(pid)turn('COMMERCE_TURN_END',pid)end)
+  pcall(hook,GameEvents,'PlayerTurnStarted',function(pid)turn('COMMERCE_TURN_STARTED',pid)end)
+ end
  hook(Events,'GameCoreEventPublishComplete',flush)
  hook(Events,'PlayerTurnActivated',function(pid)d.Mark(pid)end)
  SPCRuntimeWork.TargetHook(P,Events,'CityPopulationChanged',function(scope)d.Mark(scope.player,scope.city)end)

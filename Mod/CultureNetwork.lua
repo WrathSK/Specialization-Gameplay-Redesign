@@ -5,7 +5,6 @@ include('ReverseDependencies')
 include('ReadFailure')
 include('SafeCallbacks')
 local classifyFailure=SPCReadFailure.Classify
-include('ExpeditionTrainingDiagnostics')
 -- B226: current network projection only. Store owns history; Bridge owns topology;
 -- native district workers own the yield count. No received history or timer.
 SPCCultureNetwork={Bits=8,Owned={},Districts={RESEARCH='DISTRICT_CAMPUS',CULTURE='DISTRICT_THEATER',INDUSTRY='DISTRICT_INDUSTRIAL_ZONE',COMMERCE='DISTRICT_COMMERCIAL_HUB'}}
@@ -33,7 +32,7 @@ end
   if type(value)~='string'then return 'UNKNOWN'end
   return (value:match('(CN_[A-Z0-9_]+)') or value:match('([A-Z][A-Z0-9_]+)$') or 'READ_ERROR'):sub(1,48)
  end
-function M.Start(P,shared)
+function M.Start(P,shared,trace)
  local store=assert(shared.CityProgressionStore,'CN_STORE_REQUIRED')
  local d={ready=false,busy=false,records={},errors={},changes=0};shared.CultureNetwork=d
  local dependents=SPCReverseDependencies.New()
@@ -44,7 +43,6 @@ function M.Start(P,shared)
  local definitions,dirty,sourceSamples,sourceCounts={},{},{},{};local initialized=false
  local ownedIndex={}
  local carrierHealth=SPCRuntimeWork.NativeHealth(P,shared,d,function(id)return ownedIndex[id]==true end,function(scope)d.Mark(scope.player,scope.city)end)
- local trace=SPCSafeCallbacks.OpenTrace(SPCExpeditionTrainingDiagnostics,P,'CULTURE_NETWORK')
  local lastWait;local lastHealth;local observe
  local function health(pid,reason,failure)
   if not trace then return end
@@ -432,7 +430,7 @@ function M.Start(P,shared)
        if c and SPCRuntimeWork.AuditCityOwned(c,pid,taking)then
         local previous=old and old.diagnosticSignature
         local applied,why=pcall(reconcile,batch,pid,c)
-        if observe then pcall(observe,pid,c,previous)end
+        if trace then pcall(observe,pid,c,previous)end
         if not applied then error(why,0)end
        else d.records[k]=nil;dependents.Remove(pid,cid);d.errors[k]=nil;forgetSource(pid,cid)end
       end)
@@ -493,18 +491,18 @@ function M.Start(P,shared)
   end
   if not quiet then print('[SPC][B191][N1_INSIGHT] '..table.concat(fields,' '))end
   -- One replaceable signature, no per-city history. Existing ring/budget only.
-  if trace then
+  if trace then pcall(function()
    local signature=pid..':'..c:GetID()..':'..layer..':'..reason..':'..tostring(d.ready)..':'..tostring(bridge and bridge.ready==true)..':'..table.concat(fields,' ')
    if signature~=lastWait then
-    local ok=pcall(trace,'NETWORK_WAIT',{owner=pid,city=c:GetID(),networkLayer=layer,
+    trace('NETWORK_WAIT',{owner=pid,city=c:GetID(),networkLayer=layer,
      reason=reason,ready=d.ready,bridgeReady=bridge and bridge.ready==true,
      phase=failure.phase,errorCode=failure.errorCode,errorClass=failure.errorClass,errorFile=failure.errorFile,errorLine=failure.errorLine,
      networkValidity=diagnosticCode(b and b.validity),networkAvailability=diagnosticCode(b and b.availability),
      networkInputRevision=diagnosticCode(b and b.inputRevision),networkDerivedFor=diagnosticCode(b and b.derivedFor),
      networkRevalidation=diagnosticCode(b and b.revalidation),networkError=diagnosticCode(b and b.error)})
-    if ok then lastWait=signature end
+    lastWait=signature
    end
-  end
+  end)end
   local labels={CITY='城市事实或收益应用',MODULE='文化网络初始化',NETWORK='网络输入或拓扑',NO_RECORD='尚无城市计算结果',CURRENT_FACTS='当前城市或专家事实'}
   return '文化网络：等待确认｜'..labels[layer]..'（'..reason..'）\n输入：'
    ..diagnosticCode(b and b.validity)..' / '..diagnosticCode(b and b.availability)
@@ -513,7 +511,6 @@ function M.Start(P,shared)
  end
  -- Observational only; no Refresh, initialization, fact rebuild or native write.
  observe=function(pid,c,previous,workers)
-  if not trace then return end
   local p=d.records[key(pid,c:GetID())];local b=shared.NetworkBridge and shared.NetworkBridge.players[pid]
   local err=d.errors[key(pid,c:GetID())] or d.error or d.playerError and d.playerError[pid]
   if not d.ready or not p or err then return pendingReport(pid,c,p,err,'CN_REPORT_PENDING',true)end
@@ -536,7 +533,7 @@ function M.Start(P,shared)
   return out
  end
  function d.Describe(pid,c)
-  local k=key(pid,c:GetID());local p=d.records[k];local error=d.errors[k] or d.error or d.playerError and d.playerError[pid]
+  local cityID=c:GetID();local k=key(pid,cityID);local p=d.records[k];local error=d.errors[k] or d.error or d.playerError and d.playerError[pid]
   local bridge=shared.NetworkBridge;local b=bridge and bridge.players and bridge.players[pid]
   if not error and d.ready and p and b and b.effectAvailability=='PENDING'
    and b.revalidation=='NEEDS_REVALIDATION' and not b.continuityOnly then
@@ -556,7 +553,7 @@ function M.Start(P,shared)
    end
    return text
   end
-  pcall(observe,pid,c,nil,workers)
+  if trace then pcall(observe,pid,c,nil,workers)end
   lastWait=nil -- Permit a later report; the shared ring still applies its own dedup/budget.
   print('[SPC][B191][N1_INSIGHT] kind=NETWORK owner='..pid..' city='..c:GetID()..' civilizations='..p.n..' workers='..workers..' expected='..p.n*workers)
   return '文化网络｜完整文明 '..p.n..'｜本专业工作专家 '..workers..'\n每名额外 +'..p.n..' 文化；本城预期 +'..p.n*workers..' 文化。'
@@ -571,7 +568,7 @@ function M.Start(P,shared)
     local source=Players[pid]:GetCities():FindID(id)
     local title=source and source.GetName and source:GetName() or tostring(id)
     lines[#lines+1]='来源 '..title..(p.contributors[id] and '：提供完整文明' or '：当前未提供完整文明')
-    if trace then pcall(trace,'NETWORK_SOURCE',{owner=pid,city=c:GetID(),sourceCity=id,owned=reference~=false,
+    if trace then pcall(trace,'NETWORK_SOURCE',{owner=pid,city=cityID,sourceCity=id,owned=reference~=false,
       reason=p.contributors[id] and 'CN_CONTRIBUTOR' or 'CN_NO_COMPLETE_SET'})end
    end
    table.sort(lines)

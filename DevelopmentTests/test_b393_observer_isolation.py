@@ -88,7 +88,15 @@ class FailureEvidence(unittest.TestCase):
  def producer(self):
   from test_refactor_s9c6a import Producer
   c=Producer().setup();c.load('ExpeditionTrainingDiagnostics')
-  c.execute("trace={};shared.PresentationDiagnostics={Record=function(stage,row)row.stage=stage;trace[#trace+1]=row end}")
+  c.execute("""
+   trace={}
+   SPCExpeditionTrainingDiagnostics.New=function(_,role)
+    if role=='PRESENTATION_GAMEPLAY'then
+     return {Record=function(stage,row)row.stage=stage;trace[#trace+1]=row end}
+    end
+   end
+   SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)
+  """)
   return c
  def test_allowlisted_failure_fields_never_stringify_objects_or_keep_paths(self):
   from refactor_harness import Context
@@ -118,8 +126,8 @@ class FailureEvidence(unittest.TestCase):
   c=self.producer();c.execute("runRequest(0,pp());local v=d.Presentations.Take(0,'REQUEST').presentation;assert(v.active==4 and #trace==1 and trace[1].readStatus=='READY'and trace[1].errorCode==nil and trace[1].errorSymbol==nil);assert(reads.facts==1 and reads.summary==1 and reads.archive==1 and reads.find==1)")
  def test_throwing_formatter_constructor_or_sink_cannot_change_original_reply(self):
   cases=[("SPCExpeditionTrainingDiagnostics.Failure=function()error('FORMAT_FAILED')end",True),
-   ("shared.PresentationDiagnostics=nil;SPCExpeditionTrainingDiagnostics.New=function()error('NEW_FAILED')end",False),
-   ("shared.PresentationDiagnostics.Record=function()error('SINK_FAILED')end",False)]
+   ("results={};SPCExpeditionTrainingDiagnostics.New=function()error('NEW_FAILED')end;SPCExpeditionTrainingDiagnostics.BindGameplay(P,results);assert(not results.Presentation)",False),
+   ("results.Presentation=function()error('SINK_FAILED')end",False)]
   for mutation,fail in cases:
    c=self.producer()
    c.execute(mutation+(";onFacts=function()error('ORIGINAL_FACT_FAILURE')end"if fail else '')+";assert(pcall(runRequest,0,pp()));local v=d.Presentations.Take(0,'REQUEST').presentation;assert(reads.facts==1 and reads.find==1);"+("assert(v.error:find('ORIGINAL_FACT_FAILURE',1,true)and v.active==nil)"if fail else"assert(not v.error and v.active==4)"))

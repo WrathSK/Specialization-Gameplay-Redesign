@@ -32,6 +32,7 @@ INDUSTRY = ('IndustryHistory', 'IndustrySupport', 'IndustrySupportBind', 'Standa
 PROFILES = ('enabled', 'disabled', *ABSENT, 'factory', 'record')
 FAULTS = {
     'disabled': 'SPCExpeditionTrainingDiagnostics.ENABLED=false',
+    'formatter': "SPCExpeditionTrainingDiagnostics.Failure=function()attempts=attempts+1;error('FORMAT_FAILED')end",
     'factory': """SPCExpeditionTrainingDiagnostics.New=function()
         attempts=attempts+1;error('INJECTED_FACTORY',0)end""",
     'record': """SPCExpeditionTrainingDiagnostics.New=function(_,role)
@@ -188,8 +189,6 @@ class IndustryIsolation(unittest.TestCase):
                 ctx = gameplay(mode)
                 states = ctx.eval('services.StartStatus')
                 for name in INDUSTRY:
-                    if name=='StandardizationEffects' and mode=='throw':
-                        continue  # NetworkBridge is addressed in D2.2.
                     self.assertEqual(states[name].state, 'OK', (name,states[name].code))
                 ctx.execute("""
                   Events.LoadScreenClose.Fire();publish()
@@ -433,3 +432,203 @@ def raising_listener(vm):
       end
     """)
     return vm.globals().failRecord
+
+
+def commerce_fixture(mode):
+    import test_culture_network as culture
+    import test_b239_commerce as commercial
+
+    def bind(vm):
+        fault_loader(vm,mode,vm.globals().include)
+        culture.bind_trace(vm)
+
+    def base():
+        return culture.fixture(observers=None if mode in ABSENT else bind)
+
+    with (legacy_source_observation(), patch.object(culture,'LuaRuntime',TrackedLua51),
+          patch.object(commercial,'network_fixture',base)):
+        return commercial.fixture()
+
+
+def capacity_fixture(mode):
+    import test_management_capacity as capacity
+    ctx = Context(name='Capacity',vfs=package(mode))
+    ctx.execute('ExposedMembers={};results={};print=function()end')
+    ctx.execute(capacity.HARNESS)
+    fault_loader(ctx,mode,ctx.globals().include)
+    if mode not in ABSENT:
+        ctx.load('SafeCallbacks')
+        ctx.globals().include(LOGGER)
+        ctx.execute('SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
+    ctx.load('ManagementCapacity')
+    ctx.execute('C=SPCManagementCapacity.Start(P,shared,results.ManagementCapacity)')
+    capacity.capacity_request(ctx)
+    return ctx
+
+
+class NetworkIsolation(unittest.TestCase):
+    def test_current_receivers_get_the_same_proof_errors_and_confirmed_exit(self):
+        import test_o7_network_trace as cases
+        # Current receivers send their own route to the hub. Keep the B450
+        # comparison's original route direction and expectations in that test.
+        routes = '0,4,0,2,10;0,1,0,2,11;0,5,0,2,12'
+        expected = None
+        for mode in cases.MODES:
+            with self.subTest(mode=mode):
+                ctx = cases.network(mode)
+                outcome = cases.outcomes(ctx,routes)
+                if mode=='enabled':
+                    expected = outcome
+                    for stage in ('NETWORK_VERIFIED','NETWORK_PUBLIC','NETWORK_REPORT_ERROR',
+                                  'NETWORK_WAIT','NETWORK_HEALTH','NETWORK_STATE'):
+                        self.assertTrue(ctx.eval('rows')[stage],stage)
+                else:
+                    self.assertEqual(outcome,expected)
+                if mode in ABSENT:
+                    self.assertFalse(any(r['module']==LOGGER+'.lua' for r in ctx.loads))
+                if mode=='record_error':
+                    self.assertGreater(ctx.eval('recordAttempts'),0)
+                    self.assertNotIn('CORRUPTED',ctx.eval('reportFailure'))
+                ctx.execute("""
+                  send('',0);settle()
+                  assert(net.TransactionCurrent(0) and amount(cities[1])==0 and amount(cities[4])==2)
+                  local writes=created+removed
+                  settle();assert(created+removed==writes and not cn.busy)
+                """)
+
+    def test_temporary_hold_has_no_effect_write_and_fresh_negative_reduces_gold(self):
+        outcomes = []
+        for mode in PROFILES:
+            with self.subTest(mode=mode):
+                vm = commerce_fixture(mode)
+                vm.execute("""
+                  P.RouteUnitRelevant=function(_,id)return id==10 end
+                  assert(toggle(2,'DISTRICT_CAMPUS',true))
+                  local before=com.writes
+                  assert(ownedGold(cities[2])==15 and net.TransactionCurrent(0))
+                  Events.UnitOperationStarted.Fire(0,10)
+                  net.CheckEvidence(false);com.SourceChanged(0,2)
+                  assert(not net.TransactionCurrent(0) and view(2).stage=='RETAINED')
+                  assert(com.writes==before and ownedGold(cities[2])==15)
+                  Events.PlayerTurnDeactivated.Fire(0);GameEvents.PlayerTurnStarted.Fire(0)
+                  assert(com.writes==before and ownedGold(cities[2])==15)
+                  send('',0);com.SourceChanged(0,2)
+                  assert(net.TransactionCurrent(0) and ownedGold(cities[2])==6 and view(2).stage=='READY')
+                  send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);com.SourceChanged(0,2)
+                  assert(ownedGold(cities[2])==15 and commerceWrites==1)
+                """)
+                outcomes.append(vm.eval('com.writes,created,removed,commerceWrites,view(2).revision'))
+                if mode in ABSENT:
+                    self.assertIsNone(vm.globals().SPCExpeditionTrainingDiagnostics)
+        self.assertEqual(len(set(outcomes)),1)
+
+    def test_overdue_warning_survives_removal_and_resets_only_with_real_evidence(self):
+        import test_network_hold_overdue as cases
+        for hook in (None,raising_listener):
+            with legacy_source_observation(), patch.object(cases,'LuaRuntime',TrackedLua51):
+                vm = cases.runtime(observer=hook)
+                cases.stuck_city(vm)
+                vm.execute("""
+                  turnTo(2);assert(#notes==0 and not net.OverdueText(0))
+                  turnTo(3);assert(#notes==1 and net.OverdueText(0))
+                  assert(notes[1].hash=='NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE' and notes[1].x==4)
+                  turnTo(4);assert(#notes==1)
+                """)
+                vm.execute(f"cities[4].fail=false;send({cases.ROUTES});assert(not net.OverdueText(0))")
+                vm.execute(f"cities[4].fail=true;send({cases.ROUTES});turnTo(5);turnTo(6);assert(#notes==2)")
+                if hook:
+                    self.assertGreater(vm.globals().projections,0)
+
+    def test_commercial_receipts_and_cost_only_sampler(self):
+        from test_o7_commercial_trace import PROFILE,run_commercial
+        reference = None
+        for mode in PROFILE:
+            with self.subTest(mode=mode):
+                ctx = run_commercial(mode)
+                outcome = tuple(ctx.eval(k) for k in ('capOutcome','devOutcome','commerceOutcome'))
+                if mode=='present':
+                    reference = outcome
+                    self.assertGreater(ctx.eval('observerReads'),0)
+                    self.assertEqual(ctx.eval('turnRows'),2)
+                    self.assertIn('phase=ACTIVE',trace_line(ctx,'DEVELOPMENT_SIGNED'))
+                else:
+                    self.assertEqual(outcome,reference)
+                    self.assertEqual(ctx.eval('turnRows'),0)
+                    if mode!='record_throws':
+                        self.assertEqual(ctx.eval('observerReads'),0)
+                for item in ctx.loads:
+                    if item['module']==LOGGER+'.lua':
+                        self.assertNotIn(item['parent'],('Mod/Commerce.lua','Mod/DevelopmentInvestment.lua'))
+
+    def test_development_write_and_debit_failure_have_independent_owner_evidence(self):
+        from test_o7_commercial_trace import fixture,development
+        for mode in ('present','disabled',*ABSENT,'factory_throws','record_throws'):
+            with self.subTest(mode=mode):
+                ctx = fixture(mode)
+                development(ctx)
+                ctx.execute("""
+                  T.failKey(T.key(source));assert(not sign())
+                  local f=dev.lastWriteFailure
+                  assert(dev.lastRequest.reason=='STORE_WRITE_UNCONFIRMED')
+                  assert(f.owner==0 and f.city==source:GetID() and f.phase=='DEBIT_INTENT_WRITE')
+                  assert(f.readable and f.readPoint=='POSTWRITE' and f.writeStatus=='RETURNED' and not f.matches)
+                  assert(not sign() and moneyCalls==0 and not dev.lastDebit)
+                """)
+                ctx = fixture(mode)
+                development(ctx)
+                ctx.execute("""
+                  moneyFail='AFTER';assert(not sign() and moneyCalls==1)
+                  assert(dev.lastRequest.reason=='DEVELOPMENT_MONEY_UNCONFIRMED')
+                  local f=dev.lastDebit
+                  assert(not f.called and f.readable and not f.accepted and f.actual<0)
+                  assert(f.city==source:GetID() and f.target==research:GetID())
+                  assert(math.abs(f.actual-f.requested)<1e-6)
+                  dev.Reconcile(0);assert(not sign() and moneyCalls==1 and not active())
+                  assert(dev.lastDebit==f)
+                """)
+
+    def test_capacity_reply_survives_failed_view_then_ticks_and_withdraws(self):
+        reference = None
+        for mode in PROFILES:
+            with self.subTest(mode=mode):
+                ctx = capacity_fixture(mode)
+                ctx.execute("""
+                  local read=C.View
+                  C.View=function()error('CAPACITY_VIEW_BROKEN',0)end
+                  request(0,{Action='CAPACITY_SET',Token='set',Allocations='1:4;2:2'})
+                  local r=shared.CapacityReply
+                  assert(r.ok and not r.view and r.viewReason=='CAPACITY_VIEW_BROKEN')
+                  C.View=read;turn=turn+1;C.Tick(0)
+                  request(0,{Action='CAPACITY_READ',Token='read'})
+                  assert(shared.CapacityReply.ok and shared.CapacityReply.view.used==6)
+                  cities[1].owner=62;cities[1]=nil;Events.CityRemovedFromMap.Fire(0,1)
+                  assert(shared.CapacitySummary.used==2)
+                  turn=turn+1;C.Tick(0)
+                  assert(not props[SPCManagementCapacity.KEY..'0'].cities['1'])
+                """)
+                result = plain(ctx.eval('{writes,emitted,props,shared.CapacityReply,shared.CapacitySummary}'))
+                if mode=='enabled':
+                    reference = result
+                    self.assertIn('city=1',trace_line(ctx,'CAPACITY_CITY_REMOVED'))
+                else:
+                    self.assertEqual(result,reference)
+
+    def test_gameplay_presentation_failure_cannot_block_capacity_reply(self):
+        for mode in (*PROFILES,'formatter'):
+            with self.subTest(mode=mode):
+                ctx = gameplay(mode)
+                for name in ('NetworkBridge','Commerce','DevelopmentInvestment','CultureNetwork','ManagementCapacity'):
+                    self.assertEqual(ctx.eval('services.StartStatus')[name].state,'OK',name)
+                ctx.execute("""
+                  Players[0].GetGovernors=function()return {GetGovernorPoints=function()return 11 end}end
+                  Events.LoadScreenClose.Fire();publish()
+                  GameEvents.SPC_P0_Request.Fire(0,{Action='CITY_PRESENTATION_READ',CityID=35,Token='d2test'});publish()
+                  assert(services.CityPresentationView.error:find('PRESENTATION_CITY_UNAVAILABLE',1,true))
+                  GameEvents.SPC_P0_Request.Fire(0,{Action='CAPACITY_READ',Token='d2next'});publish()
+                  local reply=services.CapacityReply
+                  assert(reply.ok and reply.token=='d2next' and reply.view.total==11 and reply.view.used==0)
+                """)
+                if mode=='enabled':
+                    self.assertIn('errorCode=PRESENTATION_CITY_UNAVAILABLE',trace_line(ctx,'INSTITUTION_FACTS'))
+                if mode=='formatter':
+                    self.assertGreater(ctx.globals().attempts,0)
