@@ -147,7 +147,7 @@ class GuidanceDependents(unittest.TestCase):
         # City 2 receives only city 1's Research network (city 2 is not a source itself).
         l.execute("""shared.NetworkBridge.CurrentResearchBatch=function(pid)
           return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={[1]={[1]=true},[2]={[1]=true}},
-           levels={[1]=cities[1].active},rolesPending={}}end
+           levels={[1]=cities[1].active},rolesPending={},tokens={'CITY1','CITY2'}}end
           cities[2].active=1;chair.Audit()""")
         return l
 
@@ -163,7 +163,7 @@ class GuidanceDependents(unittest.TestCase):
         l = self.fixture()
         # City 1 stops being a source: the new view drops the edge, the applied record keeps it.
         l.execute("""shared.NetworkBridge.CurrentResearchBatch=function(pid)
-          return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={},levels={},rolesPending={}}end
+          return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={},levels={},rolesPending={},tokens={'CITY1','CITY2'}}end
           chair.Audit({player=0,city=1})""")
         self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])"), 0)
 
@@ -194,7 +194,7 @@ class OwnershipChange(unittest.TestCase):
         self.assertEqual(l.eval("cc('BUILDING_UNIVERSITY',cities[2])"), 2)
         l.execute("""cities[1].owner=9
         shared.NetworkBridge.CurrentResearchBatch=function(pid)
-          return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={},levels={},rolesPending={}}end
+          return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={},levels={},rolesPending={},tokens={[2]='CITY2'}}end
         chair.Audit({player=0})""")
         self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])"), 0)
         self.assertFalse(l.eval("chair.errors[0] and chair.errors[0][2]"))
@@ -203,7 +203,7 @@ class OwnershipChange(unittest.TestCase):
         l = self.fixture()
         self.capture(l, 'ResearchChair')
         self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])+cc('BUILDING_UNIVERSITY',cities[2])"), 3)
-        l.execute("cities[2].owner=9;exits.ResearchChair(cities[2],{confirmed=true})")
+        l.execute("cities[2].owner=9;exits.ResearchChair(cities[2],{confirmed=true,origin={owner=0,cityID=2}})")
         for b in ('LIBRARY', 'UNIVERSITY', 'RESEARCH_LAB'):
             self.assertEqual(l.eval(f"cc('BUILDING_{b}',cities[2])"), 0, b)
         # Every target x bit, exact IDs only (no prefix scan).
@@ -212,7 +212,7 @@ class OwnershipChange(unittest.TestCase):
     def test_exchange_exit_names_its_ten_carriers(self):
         l = self.fixture()
         self.capture(l, 'ResearchExchange')
-        l.execute("exits.ResearchExchange(cities[1],{confirmed=true})")
+        l.execute("exits.ResearchExchange(cities[1],{confirmed=true,origin={owner=0,cityID=1}})")
         self.assertEqual(l.eval('#removed'), 10)
         self.assertEqual(l.eval("(function()local s={};for _,n in ipairs(removed)do assert(not s[n]);s[n]=true end;return true end)()"), True)
 

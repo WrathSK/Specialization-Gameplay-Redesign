@@ -20,6 +20,10 @@ function M.Start(P,shared)
  local data={ready=false,busy=false,errors={},changes=0};shared.ResearchExchange=data
  local definitions;local ownedRegistry
  local last={} -- last[pid][source]: the last written points, read by the D0075 network row
+ local function forget(pid,id)
+  if last[pid]then last[pid][id]=nil end
+  if data.errors[pid]then data.errors[pid][id]=nil end
+ end
  local health=SPCRuntimeWork.NativeHealth(P,shared,data,function(id)return ownedRegistry~=nil and ownedRegistry.Owns(id) end,function(scope)data.MarkAudit(scope)end)
  local function validate()
   if definitions then return end
@@ -36,7 +40,7 @@ function M.Start(P,shared)
   end
   ownedRegistry=SPCCarrierSet.Registry(owned);definitions=defs
  end
- -- One copied Research projection per audit; UNKNOWN/pending holds every carrier.
+ -- A negative projection can remove previously applied receivers only.
  local batch
  local function network(pid)
   if batch and batch.pid==pid then return batch.value end
@@ -45,12 +49,13 @@ function M.Start(P,shared)
   if bridge.Input(pid).validity=='CONFIRMED_INVALID' then value={recipients={},levels={}}
   else
    value=bridge.CurrentResearchBatch(pid)
-   assert(value.input.validity=='VERIFIED' and value.input.effectAvailability=='AVAILABLE' and not value.input.continuityOnly,'EXCHANGE_NETWORK_PENDING')
+   assert(value.input.validity=='VERIFIED' and (value.negativeOnly or
+    value.input.effectAvailability=='AVAILABLE' and not value.input.continuityOnly),'EXCHANGE_NETWORK_PENDING')
   end
   batch={pid=pid,value=value};return value
  end
- local function receivers(pid,source)
-  local v=network(pid);local out={}
+ local function receivers(v,source)
+  local out={}
   -- A receiver whose reception is still role-pending makes the sum unknown.
   assert(not(v.rolesPending and next(v.rolesPending)),'EXCHANGE_NETWORK_ROLE_PENDING')
   for cid,set in pairs(v.recipients)do if cid~=source and set[source]then out[#out+1]=cid end end
@@ -67,7 +72,7 @@ function M.Start(P,shared)
   assert(integer(campus.value),'EXCHANGE_DEPTH_UNKNOWN')
   return campus.value,c
  end
- local function inspect(pid,c)
+ local function inspect(pid,c,detail)
   local p={points=0,sum=0,receivers={},status='INACTIVE'}
   if c:GetOwner()~=pid then return p end
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,_,anchors)
@@ -83,9 +88,26 @@ function M.Start(P,shared)
    assert(n<=1,'EXCHANGE_MULTIPLE_CAMPUSES')
    if not campus or not campus.complete or campus.pillaged then return p end
    assert(f.first and f.first.districtID==campus.id and f.first.type==campus.type,'EXCHANGE_REFERENCE_UNKNOWN')
-   local ds={}
-   for _,cid in ipairs(receivers(pid,c:GetID()))do
-    local d,rc=depth(pid,cid);ds[#ds+1]=d;p.receivers[#p.receivers+1]={city=cid,d=d,name=rc:GetName()}
+   local source=c:GetID();local view=network(pid);local ds={}
+   p.token=f.token
+   if view.negativeOnly then
+    local old=last[pid] and last[pid][source]
+    if not detail and old and f.token and old.token~=f.token then forget(pid,source);old=nil end
+    assert(not detail and old and old.ready and old.token==f.token and old.token==view.tokens[source],'EXCHANGE_NETWORK_PENDING')
+    p.previous=old
+    -- Keep the depth that actually earned points. A fresh depth could fold
+    -- a deferred increase into an otherwise smaller sum.
+    for cid,r in pairs(old.ids)do
+     local set=view.recipients[cid]
+     if set and set[source] and view.tokens[cid]==r.token then
+      ds[#ds+1]=r.d;p.receivers[#p.receivers+1]=r
+     end
+    end
+   else
+    for _,cid in ipairs(receivers(view,source))do
+     local d,rc=depth(pid,cid);ds[#ds+1]=d
+     p.receivers[#p.receivers+1]={city=cid,token=view.tokens[cid],d=d,name=detail and rc:GetName()}
+    end
    end
    p.points,p.sum=M.Points(ds)
    -- Technical encoding bound, not gameplay cap; fail visibly, never truncate.
@@ -107,13 +129,27 @@ function M.Start(P,shared)
   end
   return rows,points
  end
- local function reconcile(pid,c)
-  local p=inspect(pid,c);local rows=installed(c)
-  for _,r in ipairs(rows)do r.want=math.floor(p.points/2^r.bit)%2==1 end
-  SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
+ local function apply(c,rows,plot)
+  SPCCarrierSet.ApplyLocated(P,c,rows,plot,health,
    {observedRemoval=true,removeError='EXCHANGE_REMOVE_FAILED',createError='EXCHANGE_CREATE_FAILED'},function()data.changes=data.changes+1 end)
-  local ids={};for _,r in ipairs(p.receivers)do ids[r.city]=true end
-  last[pid]=last[pid] or {};last[pid][c:GetID()]={ids=ids,points=p.points,sum=p.sum,receivers=#p.receivers,ready=p.status=='READY'}
+ end
+ local function reconcile(pid,c)
+  local p=inspect(pid,c);local old=p.previous
+  if not old or p.points~=old.points then
+   local rows,actual=installed(c)
+   for _,r in ipairs(rows)do r.want=math.floor(p.points/2^r.bit)%2==1 end
+   if old then
+    -- A decrease can require a different bit (4 -> 2). Keep a failed
+    -- write visible if the remaining bits cannot fund another reduction.
+    if p.points>actual then error(old.writeError or 'EXCHANGE_NETWORK_PENDING',0)end
+    local ok,why=pcall(apply,c,rows,p.plot)
+    if not ok then old.writeError=old.writeError or tostring(why);error(why,0)end
+   else apply(c,rows,p.plot)end
+  end
+  -- Two different sets can round to the same total. Commit both the sum
+  -- and its contributors even when no physical bit changed.
+  local ids={};for _,r in ipairs(p.receivers)do ids[r.city]=r end
+  last[pid]=last[pid] or {};last[pid][c:GetID()]={token=p.token,ids=ids,points=p.points,sum=p.sum,receivers=#p.receivers,ready=p.status=='READY'}
  end
  local function audit(scope,taking)
   -- Only a switch has a known single receiver. Other changes retain owner scope.
@@ -133,19 +169,20 @@ function M.Start(P,shared)
    end
    return SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
   end)
+  local incomplete=batch and batch.value.negativeOnly
   batch=nil
   if not ok then data.definitionError=tostring(accepted)end
-  return ok and accepted
+  return ok and accepted and not incomplete
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchExchange',audit,{receipts=true})
  function data.Summary(pid,cid)
-  local r=last[pid] and last[pid][cid];local out={error=data.definitionError or data.errors[pid] and data.errors[pid][cid]}
+  local r=last[pid] and last[pid][cid];local out={error=r and r.writeError or data.definitionError or data.errors[pid] and data.errors[pid][cid]}
   if r then out.points,out.sum,out.receivers,out.ready=r.points,r.sum,r.receivers,r.ready end
   return out
  end
  function data.Describe(pid,c)
   local ok,text=pcall(function()
-   assert(data.ready,'EXCHANGE_NOT_READY');validate();batch=nil;local p=inspect(pid,c);batch=nil;local _,points=installed(c)
+   assert(data.ready,'EXCHANGE_NOT_READY');validate();batch=nil;local p=inspect(pid,c,true);batch=nil;local _,points=installed(c)
    if p.status~='READY' then return '学术协作 | 未生效（需本城科研ACTIVE四级与完好学院）｜已配置 +'..points..' 大科学家点数' end
    local lines={'学术协作 | 接收本城科研网络的城市 '..#p.receivers..' 座，学院D合计 '..p.sum,
     '0.5 × '..p.sum..' 向下取整 = 每回合 +'..p.points..' 基础大科学家点数｜已配置 +'..points..(points==p.points and '（一致）' or '（与预期不一致）')}
@@ -167,5 +204,6 @@ function M.Start(P,shared)
  if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('ResearchExchange',function(c,loss)
    local ids={};for bit=0,M.Bits-1 do ids[#ids+1]=name(bit)end
    shared.CityProgressionStore.RemoveOwned(c,loss,ids)
+   forget(loss.origin.owner,loss.origin.cityID)
  end)end
 end

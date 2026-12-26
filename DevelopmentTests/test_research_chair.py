@@ -23,13 +23,13 @@ shared.NetworkBridge=shared.NetworkBridge or {}
 local nb=shared.NetworkBridge
 nb.Input=nb.Input or function()return {validity='VERIFIED'}end
 nb.CurrentResearchBatch=nb.CurrentResearchBatch or function(pid)
- local recipients,levels,pending={},{},{}
+ local recipients,levels,pending,tokens={},{},{},{}
  for _,city in pairs(cities)do if city.owner==pid then
-  local id=city:GetID()
+  local id=city:GetID();tokens[id]='CITY'..id
   if city.factsError or (city.identity or 'RESEARCH')=='RESEARCH' and city.active==nil then pending[id]=true
   elseif (city.identity or 'RESEARCH')=='RESEARCH' then recipients[id]={[id]=true};levels[id]=city.active end
  end end
- return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients=recipients,levels=levels,rolesPending=pending}
+ return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients=recipients,levels=levels,rolesPending=pending,tokens=tokens}
 end
 """
 def runtime(n=1):

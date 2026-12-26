@@ -1,24 +1,24 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1265
-Implementation Build: develop B592.620 / modinfo620. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0205
+Status Revision: S1266
+Implementation Build: develop B593.621 / modinfo621. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0206
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B592_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B593_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [4D.3](#culture-write-failure) preserves the first Culture carrier failure alongside the latest physical readback and current network status. |
-| Source and installation | Develop B592.620 / modinfo620 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [4E](#research-withdrawal) removes confirmed losses from Research Guidance and Academic Collaboration before full route renewal. The remaining applied contributions and outstanding deliveries survive the wait. |
+| Source and installation | Develop B593.621 / modinfo621 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No special test for 4D.3. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through 4D and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | No special test for 4E. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through 4E and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B592 completes the approved 4D.3 Culture write diagnostic fix on develop. Stop before 4E. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B593 completes the approved 4E Research withdrawal fix on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -43,8 +43,22 @@ Work State: B592_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 Local evidence under `local/refactor/` includes the earlier `NetworkResearchReceipts-cf792b4b79c7441f80c9c470cf4aba91`, `RuntimeIsolation-6fa8d541a6294b56bfc2625a3d3d3916` and `CurrentGameplay-1aa4188969a54c729bb157385b2e6e0b`. Final runs are `NetworkResearchReceipts-7c50238e861d4258997a1fc8a9bc3b5b`, `RuntimeIsolation-0e6f19e550ea41f185320adc4e0791cd` and `CurrentGameplay-79e965eecf354e2891c15d07fa035cc9`.
 
+<a id="research-withdrawal"></a>
+### 4A–4E · Network delivery, reception costs and confirmed withdrawals
+
+**4E · Runtime impact (L3, T01/T02/T04/T06/T08).** The Owner approved a Research-only correction to the [4C observation](#network-reception-hold). NetworkBridge supplies the Store tokens from its existing Research projection. Keep the existing scoped notifications and separate audits. Each writer can subtract proved losses from its own last applied contributions for the same holder. Hold an unknown contribution, defer new grants and leave incomplete deliveries open. Only a current full effect publication can cover earlier work. Keep the current Campus and ownership exits, cost writer and strict transaction barrier.
+
+**Work and verification.** Reuse the existing city traversal and bounded relationship sets. Keep scalar source levels and receiver depths per applied relation in the session only. Read back exact carrier writes before changing the applied record. No new event, scan of native routes, idle attempt, save data, diagnostic dependency or deployment. Check the B592 loss matrix, alternate paths, same-turn changes, cold load, unknowns, replacement, failure and confirmation with the two writers and real ordered delivery. Run NetworkResearchReceipts and CurrentGameplay because the projection feeds automatic cross-city writes. Native timing and settlement remain open.
+
+**4E · B593.621 · LOCAL_SIMULATION_PASS (S1266).** In the four-trader fixture, the receiver's last connection to its hub disappeared while reception stayed on. With [B592](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/d5d39fefe6e33860d656fd228ba257386aac1c33), the three charges disappeared but Research Guidance stayed at 7 and Academic Collaboration at 4 until the next complete route publication. With B593, Guidance falls to 0 and Collaboration to 2 on the confirmed loss. The hub still contributes its own depth. Both Research deliveries remain open and transactions remain blocked. Confirmation closes them without another write.
+
+**Applied contributions.** [Guidance](../../Mod/ResearchChair.lua) keeps the maximum of surviving applied source levels, capped by each current level. Applied building tiers distinguish a Tier III target from a two-point remainder after a failed removal. [Collaboration](../../Mod/ResearchExchange.lua) floors half the sum of surviving applied depths and drops lost members even if the rounded total stays equal. An injected failed creation during a 4 to 2 change keeps its original cause. Partial evidence cannot restore the missing points. Store tokens distinguish replacements even when the legacy property is identical. Confirmed transfer clears only the exiting holder's record. See the [hold contract](../Architecture/Specialization_v0.1_Architecture.md#network-pending-hold-and-confirmation-recovery).
+
+**Controlled comparison.** Replaying the [49 selected methods](../../DevelopmentTests/test_network_research_receipts.py) with changed runtime files read in memory from B592 gave 34 passes. The remaining methods include the new projection contract and injected failures. Twelve of 15 nonempty loss sets exposed a Research discrepancy. B593 passed every set and all 24 same-turn orders, including each intermediate step. Further cases cover an alternate hub, equal and weaker sources, free self access, an unreadable survivor, a deferred increase, a cold aggregate without witnesses, independent write failures and 100 idle publications. Two writers visited ten cities per loss in the five-city retained-hub case with zero additional Store locator reads for held city work. The earlier native logs do not match a Research carrier and settlement to the loss window. No claim about native ordering, posting or player actions during a wait.
+
+**Evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and the configured read-only HD database. `python3 -B DevelopmentTests/run_refactor.py --stage NetworkResearchReceipts` passed 49/49. Repeating with `--stage CurrentGameplay` passed 301/301 including those 49. No skips or new static alarms. Both used input SHA256 `830f60b0c7443ddb74704964644cebf5a76fd1637442c377a9a3b2841c57c744`. Local evidence under `local/refactor/` includes `RouteLoss4E-Audit-a37847210fcb4c48be1a1ed75d519065`, `RouteLoss4E-Before-e4e35f61f77b4ef1af8687f9732558bc`, `NetworkResearchReceipts-452286973f7d4838ae23d31fc9417397` and `CurrentGameplay-2d26e25c0e804ef1a2141d0c260d1f43`.
+
 <a id="culture-write-failure"></a>
-### 4A–4D · Network delivery, reception costs and Culture write failures
 
 **4D · B592.620 · LOCAL_SIMULATION_PASS (S1265).** On [B591](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/5ddc8d7f4cb38fa85e80b01f04a15a7f79f6394f), a forced capacity change delivered separately before the first route sample left a city receipt held even after correct reconciliation. The three historical traces with capacity data showed a current ledger at load. Native occurrence and lost income remain unproved. The Owner approved only the independent failure reporting fix.
 

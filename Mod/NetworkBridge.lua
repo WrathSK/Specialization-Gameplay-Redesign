@@ -843,17 +843,22 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   local v=currentView(pid,true)
   return {input=d.Input(pid),recipients=copy(v.recipients.INDUSTRY or {}),rolesPending=copy(v.rolesPending and v.rolesPending.INDUSTRY)}
  end
- -- D0072 Research Network: one copied RESEARCH recipient projection plus each
- -- research source's accepted ACTIVE level, read once per consumer audit.
+ -- One Research projection per writer audit. The Store token identifies
+ -- each endpoint of a contribution, including a non-Research receiver.
  function d.CurrentResearchBatch(pid)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
-  local v=currentView(pid,true);local levels,unknown={},{}
+  local v=currentView(pid,true);local levels,unknown,tokens={},{},{}
   -- An UNKNOWN row's numeric 0 is not a confirmed level (NET-005); RETAINED keeps its last proven level.
-  for id,f in pairs(d.players[pid].input.cities)do if f.specialization=='RESEARCH' then
-   levels[id]=f.active;if f.provenance=='UNKNOWN' then unknown[id]=true end
-  end end
-  return {input=d.Input(pid),recipients=copy(v.recipients.RESEARCH or {}),levels=levels,levelUnknown=unknown,
-   rolesPending=copy(v.researchPending)}
+  for id,f in pairs(d.players[pid].input.cities)do
+   tokens[id]=f.token
+   if f.specialization=='RESEARCH' then
+    levels[id]=f.active;if f.provenance=='UNKNOWN' then unknown[id]=true end
+   end
+  end
+  local input=d.Input(pid)
+  return {input=input,negativeOnly=input.effectAvailability=='RETAINED_NEGATIVE',
+   recipients=copy(v.recipients.RESEARCH or {}),levels=levels,levelUnknown=unknown,
+   rolesPending=copy(v.researchPending),tokens=tokens}
  end
  function d.CurrentCultureBatch(pid,selection)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')

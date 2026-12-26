@@ -74,7 +74,7 @@ class ActualOwners(unittest.TestCase):
         shared.CityProgressionStore.RemoveOwned=function(c,loss,ids)exitNames=ids end
         SPCResearchChair.Start(P,shared);local rows=P.Rows;local calls=0
         P.Rows=function(n)if n=='SPC_ResearchChairTargets'then calls=calls+1;return {{BuildingType='BUILDING_FRESH_EXIT_ONLY'}}end;error('UNEXPECTED_EXIT_VALIDATION')end
-        exits.ResearchChair(cities[1],{});assert(calls==1 and #exitNames==8 and exitNames[1]=='BUILDING_SPC_RESEARCH_CHAIR_BUILDING_FRESH_EXIT_ONLY_0')
+        exits.ResearchChair(cities[1],{origin={owner=0,cityID=1}});assert(calls==1 and #exitNames==8 and exitNames[1]=='BUILDING_SPC_RESEARCH_CHAIR_BUILDING_FRESH_EXIT_ONLY_0')
         P.Rows=function()return nil end;assert(not pcall(exits.ResearchChair,cities[1],{}));P.Rows=rows
         """)
     def test_infrastructure_retired_not_health_owned_but_still_exit_owned(self):

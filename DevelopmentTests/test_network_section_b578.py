@@ -140,7 +140,7 @@ class ResearchSummary(unittest.TestCase):
             lupa.lua55.LuaRuntime = runtime
         l.execute("""shared.NetworkBridge.CurrentResearchBatch=function(pid)
           return {input={validity='VERIFIED',effectAvailability='AVAILABLE'},recipients={[1]={[1]=true},[2]={[1]=true}},
-           levels={[1]=cities[1].active},rolesPending={}}end
+           levels={[1]=cities[1].active},rolesPending={},tokens={'CITY1','CITY2'}}end
           cities[2].active=1;chair.Audit()""")
         return l
 

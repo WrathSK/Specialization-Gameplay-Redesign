@@ -1,8 +1,9 @@
-"""4A–4C. Actual network notification, research writers and reception costs in Lua 5.1.
+"""4A–4E. Actual network notification, research writers and reception costs in Lua 5.1.
 
 Native routes, city facts, Campus depth, buildings, transport and other unrelated
 owners are doubles. No settlement, native player timing or UI freshness claim.
 """
+import itertools
 import unittest
 
 from refactor_harness import Context, legacy_source_observation, measure
@@ -25,6 +26,22 @@ CULTURE = """
 cities[3].kind='CULTURE';complete(3,1);complete(4,2)
 routes='0,4,0,2,10;0,3,0,2,11'
 routeN=2
+"""
+
+MIXED = """
+cities[1].active=4;complete(4,1)
+routes='0,1,0,2,10;0,3,0,2,11;0,4,0,2,12;0,5,0,2,13'
+routeN=4
+"""
+
+DEPTH = """
+depths={}
+local read=shared.DistrictCompleteness.ReadFacts
+shared.DistrictCompleteness.ReadFacts=function(pid,c,...)
+ local r=read(pid,c,...)
+ if depths[c.id] then r.value.domains.DISTRICT_CAMPUS.value=depths[c.id] end
+ return r
+end
 """
 
 ACTIONS = """
@@ -69,6 +86,20 @@ function dirty()
  fire('TradeRouteActivityChanged',0)
  assert(net.Input(0).effectAvailability=='PENDING' and not net.TransactionCurrent(0))
  assert(not pcall(net.CurrentCapitalSources,0,cities[5],'RESEARCH'))
+end
+-- Remove exactly these traders. Hold the complete UI sample until confirm().
+-- The event and the ensuing bindings share one fixture publication.
+function lose(...)
+ local lost={};local keep={}
+ for _,id in ipairs({...})do lost[id]=true;units[id]=nil end
+ for row in routes:gmatch('[^;]+')do
+  if not lost[tonumber(row:match('(%d+)$'))]then keep[#keep+1]=row end
+ end
+ routes=table.concat(keep,';');routeN=#keep;routeCount=routeN
+ fixtureDrain=true;Events.UnitRemovedFromMap.Fire(0,(...));fixtureDrain=false
+ fixturePublication()
+ assert(net.Input(0).effectAvailability=='RETAINED_NEGATIVE' and not net.TransactionCurrent(0))
+ assert(not net.CoversEffectPublication(0,net.epoch,net.ProofRevision(0)))
 end
 function points(id)
  local c=cities[id];local n=0
@@ -288,7 +319,10 @@ units[12]=nil;fire('UnitRemovedFromMap',0,12)
 expect5(true)
 units[13]=nil;fire('UnitRemovedFromMap',0,13)
 assert(not net.TransactionCurrent(0))
+assert(cost(5)==0 and guide(cities[5])==0 and points(1)==2 and points(4)==2)
+local writes=created+removed
 routes='0,1,0,2,10;0,4,0,2,11';routeN=2;confirm()
+assert(created+removed==writes)
 assert(view(5).enabled and cost(5)==0 and not current(5,'RESEARCH'))
 assert(guide(cities[5])==0 and points(1)==2 and points(4)==2 and stdValue(5)==14)
 """)
@@ -613,13 +647,311 @@ units[12]=nil;units[13]=nil;net.CheckEvidence(false);drain()
 assert(net.Input(0).effectAvailability=='RETAINED_NEGATIVE' and not net.TransactionCurrent(0))
 assert(not net.CoversEffectPublication(0,net.epoch,net.ProofRevision(0)))
 assert(view(5).enabled and cost(5)==0 and not current(5,'RESEARCH'))
-assert(guide(cities[5])==7 and points(1)==4 and points(4)==4)
+assert(guide(cities[5])==0 and points(1)==2 and points(4)==2)
 assert(fc.retained==4 and fc.retainedScopes==2 and fc.retryReady==0)
 assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
 routes='0,1,0,2,10;0,4,0,2,11';routeN=2;confirm()
 assert(guide(cities[5])==0 and points(1)==2 and points(4)==2 and cost(5)==0)
 """)
         self.assert_settled(lua, 'NEGATIVE_ONLY_PROOF')
+
+    def test_unreadable_survivor_cannot_keep_a_disconnected_source(self):
+        lua = session(RESEARCH + "cities[4].active=2")
+        lua.execute("""
+click(5,true)
+local base=shared.CityProgressionStore.Base
+cities[4].fail=true
+shared.CityProgressionStore.Base=function(pid,c)
+ if c.id==4 then error('BASE_UNAVAILABLE')end
+ return base(pid,c)
+end
+lose(10)
+local v=net.CurrentResearchBatch(0)
+assert(v.rolesPending[5] and v.input.provenance[4].status=='RETAINED')
+assert(v.recipients[5][4] and not v.recipients[5][1])
+local s=chair.Summary(0,5)
+assert(guide(cities[5])==3 and s.level==2 and #s.sources==1 and s.sources[1].city==4)
+assert(points(1)==0 and current(5,'RESEARCH') and fc.retained>=2)
+cities[4].fail=false;shared.CityProgressionStore.Base=base
+local n=created+removed;confirm();assert(created+removed==n)
+""")
+        self.assert_settled(lua, 'RETAINED_SOURCE_WITH_INDEPENDENT_LOSS')
+
+    def test_failed_tier_three_removal_cannot_become_tier_two(self):
+        lua = session(RESEARCH + """
+cities[4].active=2
+local read=shared.DistrictCompleteness.ReadFacts
+shared.DistrictCompleteness.ReadFacts=function(pid,c,...)
+ local r=read(pid,c,...)
+ for _,b in ipairs(r.value.districts[1].buildings)do
+  if b.type=='BUILDING_RESEARCH_LAB'then b.tier=3 end
+ end
+ return r
+end
+""")
+        lua.execute("""
+click(5,true);assert(guide(cities[5])==6)
+local remove=P.RemoveBuilding
+P.RemoveBuilding=function(b,id,...)
+ if id:find('BUILDING_RESEARCH_LAB_1',1,true)then return end
+ return remove(b,id,...)
+end
+lose(10);P.RemoveBuilding=remove
+local s=chair.Summary(0,5)
+assert(guide(cities[5])==5 and s.total==6 and s.error:find('CHAIR_REMOVE_FAILED'))
+-- A second loss still leaves the level II source connected.
+lose(12);s=chair.Summary(0,5)
+assert(guide(cities[5])==3 and s.level==2 and s.total==3 and not s.error)
+local n=created+removed;confirm();assert(created+removed==n)
+""")
+        self.assert_settled(lua, 'INCOMPLETE_TIER_REMOVAL')
+
+    def test_cold_research_cannot_split_an_unwitnessed_aggregate(self):
+        old = session(MIXED)
+        old.execute("click(3,true)")
+        lua = reload_city_state(old, MIXED)
+        lua.execute("""
+assert(guide(cities[3])==7 and points(1)==4 and cost(3)==3 and created+removed==0)
+-- The first route sample succeeds but neither writer can finish the
+-- affected record. There is no applied breakdown in this new VM.
+local read=shared.DistrictCompleteness.ReadFacts
+shared.DistrictCompleteness.ReadFacts=function(pid,c,...)
+ if c.id==3 then error('INJECTED_COLD_DEPTH')end
+ return read(pid,c,...)
+end
+confirm();assert(fc.retained==2)
+shared.DistrictCompleteness.ReadFacts=read;lose(11)
+assert(guide(cities[3])==7 and points(1)==4 and fc.retained==2)
+confirm();assert(guide(cities[3])==0 and points(1)==2)
+""")
+        self.assert_settled(lua, 'COLD_NO_DECOMPOSITION')
+
+    def test_retained_depth_and_no_resampling_during_reduction(self):
+        lua = session(MIXED)
+        lua.execute("""
+click(3,true);cities[2].fail=true
+trackResearchWork();lose(12)
+assert(net.Input(0).provenance[2].status=='RETAINED' and guide(cities[3])==7 and points(1)==4)
+assert(visits==10 and reads==0)
+-- The hub is still a receiver. Its live depth cannot be read during either loss.
+lose(11)
+local s=shared.ResearchExchange.Summary(0,1)
+assert(s.sum==4 and s.receivers==1 and s.points==2 and not s.error)
+assert(guide(cities[3])==0 and points(1)==2 and visits==20 and reads==0)
+cities[2].fail=false;confirm()
+""")
+        self.assert_settled(lua, 'RETAINED_HUB')
+
+    def test_no_new_guidance_target_during_reduction(self):
+        lua = session(RESEARCH + """
+cities[4].active=2
+local read=shared.DistrictCompleteness.ReadFacts
+shared.DistrictCompleteness.ReadFacts=function(pid,c,...)
+ local facts=read(pid,c,...)
+ if c.id==5 and not built then
+  for _,b in ipairs(facts.value.districts[1].buildings)do
+   if b.type=='BUILDING_UNIVERSITY'then b.complete=false end
+  end
+ end
+ return facts
+end
+""")
+        lua.execute("""
+click(5,true);assert(guide(cities[5])==5)
+dirty();built=true
+fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+lose(10);assert(guide(cities[5])==1 and chair.Summary(0,5).total==1)
+confirm();assert(guide(cities[5])==3)
+""")
+        self.assert_settled(lua, 'NO_NEW_TARGET')
+
+    def test_failed_exchange_reencoding_never_repairs_from_partial_evidence(self):
+        lua = session(MIXED)
+        lua.execute("""
+click(3,true)
+local x=shared.ResearchExchange
+local create=P.CreateBuilding
+P.CreateBuilding=function(c,id,...)
+ if id:find('SPC_RESEARCH_EXCHANGE_',1,true)then return end
+ return create(c,id,...)
+end
+lose(11);P.CreateBuilding=create
+local s=x.Summary(0,1)
+assert(points(1)==0 and s.points==4 and s.error:find('EXCHANGE_CREATE_FAILED'))
+lose(12)
+assert(points(1)==0 and x.Summary(0,1).error==s.error and fc.retained==2)
+confirm();assert(points(1)==2 and not x.Summary(0,1).error)
+""")
+        self.assert_settled(lua, 'NO_PARTIAL_REPAIR')
+
+    def test_holder_exit_drops_only_its_record(self):
+        lua = session(MIXED)
+        lua.execute("""
+click(3,true)
+local x=shared.ResearchExchange
+local c=cities[1];c.owner=9
+local loss={confirmed=true,origin={owner=0,cityID=1}}
+exits.ResearchChair(c,loss);exits.ResearchExchange(c,loss)
+assert(guide(c)==0 and points(1)==0)
+assert(not chair.Summary(0,1).level and not x.Summary(0,1).points)
+assert(chair.Summary(0,3).total==7)
+cities[1]=nil;capitalID=2;lose(10)
+assert(guide(cities[3])==0 and not current(3,'RESEARCH'))
+confirm()
+""")
+        self.assert_settled(lua, 'EXACT_HOLDER_EXIT')
+
+    def test_loss_sets_and_same_turn_orders(self):
+        # 1, 4 and 5 contribute Research, Culture and Industry. City 3 also
+        # supplies its local Industry. Hub 2 receives Research for free.
+        ids = (10, 11, 12, 13)
+        subsets = [s for size in range(1, 5) for s in itertools.combinations(ids, size)]
+        orders = list(itertools.permutations(ids))
+        for sequence in [(s,) for s in subsets] + [[(u,) for u in order] for order in orders]:
+            with self.subTest(sequence=sequence):
+                lua = session(MIXED)
+                lua.execute("click(3,true);assert(cost(3)==3 and guide(cities[3])==7 and points(1)==4)")
+                remaining = set(ids)
+                for step in sequence:
+                    remaining.difference_update(step)
+                    lua.execute("lose(" + ','.join(map(str, step)) + ")")
+                    r, c, i = ({11, src} <= remaining for src in (10, 12, 13))
+                    self.assertEqual(lua.eval("""current(3,'RESEARCH'),current(3,'CULTURE'),current(3,'INDUSTRY'),
+                        guide(cities[3]),points(1),amount(cities[3]),stdValue(3),fc.retained,fc.retryReady"""),
+                        (r, c, i, 7*r, 2*(10 in remaining) + 2*r, int(c), 14 if i else 12, 2, 0))
+                lua.execute("local n=created+removed;confirm();assert(created+removed==n and propertyWrites==1)")
+                self.assert_settled(lua, 'ROUTE_SET_RECOVERY')
+        measure('4E_route_losses', {'sets': len(subsets), 'orders': len(orders)})
+
+    def test_independent_centers_and_equal_sources(self):
+        lua = session("""
+cities[1].active=4;capitalID=1
+routes='0,1,0,2,10;0,3,0,2,11;0,3,0,1,12';routeN=3
+""")
+        lua.execute("""
+click(3,true);lose(11)
+assert(cost(3)==1 and guide(cities[3])==7 and points(1)==4)
+lose(12);assert(cost(3)==0 and guide(cities[3])==0 and points(1)==2)
+confirm()
+""")
+        self.assert_settled(lua, 'TWO_HUBS')
+        lua = session()
+        lua.execute("""
+click(5,true);lose(10)
+local s=chair.Summary(0,5)
+assert(cost(5)==1 and guide(cities[5])==7 and #s.sources==1 and s.sources[1].city==4)
+assert(points(1)==0 and points(4)==4)
+lose(11);assert(guide(cities[5])==0 and points(4)==0 and cost(5)==0)
+confirm()
+""")
+        self.assert_settled(lua, 'EQUAL_SOURCES')
+
+    def test_lower_level_and_self_survive_without_granting_growth(self):
+        lua = session(RESEARCH + "cities[4].active=2")
+        lua.execute("""
+click(5,true);dirty()
+cities[4].active=4;shared.NativeFacts.Capacity(0,{4});fixturePublication()
+lose(10)
+assert(net.CurrentResearchBatch(0).levels[4]==4)
+local s=chair.Summary(0,5)
+assert(s.level==2 and s.total==3 and s.count==2 and #s.sources==1 and s.sources[1].city==4)
+assert(guide(cities[5])==3 and cost(5)==1 and points(1)==0 and points(4)==0)
+local n=created+removed
+for i=1,100 do fixturePublication()end
+assert(created+removed==n and fc.retryReady==0)
+confirm();assert(guide(cities[5])==7 and points(4)==4)
+""")
+        self.assert_settled(lua, 'WITHHELD_INCREASE')
+        lua = session(RESEARCH + "cities[1].active=2")
+        lua.execute("""
+click(1,true);assert(current(1,'RESEARCH') and guide(cities[1])==7)
+lose(11);assert(not current(1,'RESEARCH') and guide(cities[1])==3 and points(4)==0)
+assert(chair.Summary(0,1).sources[1].city==1)
+confirm()
+""")
+        self.assert_settled(lua, 'SELF_SURVIVES')
+
+    def test_previous_depth_not_current_depth_or_rounded_delta(self):
+        # Only the old breakdown distinguishes the first two cases after the
+        # forced growth. The last pair catches rounding each city separately.
+        for a, b in ((2, 4), (4, 2), (3, 3)):
+            with self.subTest(a=a, b=b):
+                lua = session(MIXED + DEPTH + f"depths[2]={a};depths[3]={b}")
+                lua.execute("""
+click(3,true);assert(points(1)==3)
+dirty();depths[2]=4
+fc.Emit({owner=0,cityID=2,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+lose(11)
+local s=shared.ResearchExchange.Summary(0,1)
+assert(s.receivers==1 and s.points==points(1) and fc.retained==4)
+""")
+                self.assertEqual(lua.eval('shared.ResearchExchange.Summary(0,1).sum,points(1)'), (a, a//2))
+                lua.execute("confirm();assert(points(1)==2)")
+                self.assert_settled(lua, 'RECEIVER_DEPTH')
+
+    def test_equal_points_still_replace_contributions(self):
+        lua = session(MIXED + DEPTH + "depths[2]=4;depths[3]=1")
+        lua.execute("""
+click(3,true);assert(points(1)==2)
+local x=shared.ResearchExchange;local before=x.changes
+lose(11)
+local s=x.Summary(0,1)
+assert(points(1)==2 and s.receivers==1 and s.sum==4 and x.changes==before)
+lose(10);assert(points(1)==0 and x.Summary(0,1).receivers==0)
+confirm()
+""")
+        self.assert_settled(lua, 'UNCHANGED_NUMERIC_OUTPUT')
+
+    def test_store_tokens_are_copied_and_a_replacement_is_not_a_survivor(self):
+        lua = session(MIXED + """
+-- Store resolves its token independently of the legacy native property.
+cities[2].GetProperty=function()return nil end
+shared.CityProgressionStore.ReferenceToken=function(c)return c.token end
+""")
+        lua.execute("""
+click(3,true)
+local v=net.CurrentResearchBatch(0);assert(v.tokens[2]=='CITY2')
+v.tokens[2]='POISON';assert(net.CurrentResearchBatch(0).tokens[2]=='CITY2')
+-- The route locator stays identical. Only the Store incarnation changes.
+cities[2].token='NEW2';lose(11)
+local now=net.CurrentResearchBatch(0)
+assert(v.input.provenance[2].reference==now.input.provenance[2].reference)
+assert(now.tokens[2]=='NEW2' and now.recipients[2][1])
+assert(not chair.Summary(0,2).level)
+assert(points(1)==0 and guide(cities[3])==0)
+confirm();assert(points(1)==2)
+""")
+        self.assert_settled(lua, 'STORE_REPLACEMENT')
+
+    def test_failure_in_one_reduction_does_not_ack_or_block_its_sibling(self):
+        for effect in ('CHAIR', 'EXCHANGE'):
+            with self.subTest(effect=effect):
+                lua = session(MIXED)
+                lua.execute(f"blocked='SPC_RESEARCH_{effect}_'")
+                lua.execute("""
+click(3,true)
+local remove=P.RemoveBuilding
+P.RemoveBuilding=function(b,id,...)
+ if id:find(blocked,1,true)then return end
+ return remove(b,id,...)
+end
+lose(11)
+local x=shared.ResearchExchange
+if blocked=='SPC_RESEARCH_CHAIR_'then
+ assert(guide(cities[3])==7 and chair.Summary(0,3).total==7 and points(1)==2)
+ assert(chair.errors[0][3]:find('CHAIR_REMOVE_FAILED'))
+else
+ assert(guide(cities[3])==0 and points(1)==4 and x.Summary(0,1).sum==8)
+ assert(x.errors[0][1]:find('EXCHANGE_REMOVE_FAILED'))
+end
+assert(fc.retained==2 and fc.retryReady==0)
+local n=created+removed
+for i=1,100 do fixturePublication()end
+assert(created+removed==n)
+P.RemoveBuilding=remove
+confirm();assert(guide(cities[3])==0 and points(1)==2)
+""")
+                self.assert_settled(lua, 'FAILED_WITHDRAWAL')
 
     def test_success_without_city_visit_is_not_coverage(self):
         lua = session()

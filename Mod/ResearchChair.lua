@@ -18,6 +18,11 @@ function M.Start(P,shared)
  local ownedRegistry
  local applied={} -- applied[pid][receiver]={[source]=true}; rebuilt by full audits after load
  local last={} -- last[pid][receiver]: the last written plan, read by the D0075 network row
+ local function forget(pid,id)
+  if last[pid]then last[pid][id]=nil end
+  if applied[pid]then applied[pid][id]=nil end
+  if data.errors[pid]then data.errors[pid][id]=nil end
+ end
  local health=SPCRuntimeWork.NativeHealth(P,shared,data,function(index)return ownedRegistry~=nil and ownedRegistry.Owns(index) end,function(scope)data.MarkAudit(scope)end)
  local definitions,targets
  local function validate()
@@ -34,43 +39,63 @@ function M.Start(P,shared)
   end
   assert(#defs>0,'CHAIR_TARGET_TABLE_EMPTY');local registry=SPCCarrierSet.Registry(nextOwned);definitions=defs;targets=ts;ownedRegistry=registry
  end
- -- One copied Research projection per audit; UNKNOWN/pending holds every carrier.
+ -- Read a single projection per audit. A loss can invalidate an applied
+ -- contribution without proving the rest of the network current.
  local batch
  local function network(pid)
   if batch and batch.pid==pid then return batch.value end
   local bridge=assert(shared.NetworkBridge,'CHAIR_NETWORK_UNAVAILABLE')
   local value
-  if bridge.Input(pid).validity=='CONFIRMED_INVALID' then value={recipients={},levels={}}
+  if bridge.Input(pid).validity=='CONFIRMED_INVALID' then value={recipients={},levels={},tokens={}}
   else
    value=bridge.CurrentResearchBatch(pid)
-   assert(value.input.validity=='VERIFIED' and value.input.effectAvailability=='AVAILABLE' and not value.input.continuityOnly,'CHAIR_NETWORK_PENDING')
+   assert(value.input.validity=='VERIFIED' and (value.negativeOnly or
+    value.input.effectAvailability=='AVAILABLE' and not value.input.continuityOnly),'CHAIR_NETWORK_PENDING')
   end
   batch={pid=pid,value=value};return value
  end
- local function level(pid,c)
+ local function level(pid,c,detail)
   local v=network(pid);local id=c:GetID()
+  local L,sources=0,{}
+  local current=v.recipients[id] or {}
+  if v.negativeOnly then
+   local old=last[pid] and last[pid][id]
+   if not detail and old and v.tokens[id] and old.token~=v.tokens[id]then forget(pid,id);old=nil end
+   assert(not detail and old and old.token and old.token==v.tokens[id],'CHAIR_NETWORK_PENDING')
+   -- NetworkInput retains same-reference sources through a role wait.
+   -- Intersect the prior sorted list so one wait cannot keep a lost edge.
+   for _,prior in ipairs(old.sources)do
+    local src=prior.city
+    if current[src] and prior.token==v.tokens[src] then
+     assert(not v.levelUnknown[src],'CHAIR_SOURCE_LEVEL_UNKNOWN')
+     local a=math.min(prior.active,v.levels[src])
+     sources[#sources+1]={city=src,active=a,token=prior.token}
+     L=math.max(L,a)
+    end
+   end
+   return L,sources,old.token,old
+  end
   if v.rolesPending and v.rolesPending[id]then
    error(v.levelUnknown and next(v.levelUnknown) and 'CHAIR_SOURCE_LEVEL_UNKNOWN' or 'CHAIR_NETWORK_ROLE_PENDING')
   end
-  local L,sources=0,{}
-  for src in pairs(v.recipients[id] or {})do
+  for src in pairs(current)do
    local a=v.levels[src]
    -- One unreadable source level holds this receiver only; a confirmed Campus loss still wins in inspect.
    assert(not(v.levelUnknown and v.levelUnknown[src]),'CHAIR_SOURCE_LEVEL_UNKNOWN')
    if a~=nil then
     assert(type(a)=='number' and a%1==0 and a>=0 and a<=4,'CHAIR_SOURCE_LEVEL_UNKNOWN')
-    if a>=1 then sources[#sources+1]={city=src,active=a};if a>L then L=a end end
+    if a>=1 then sources[#sources+1]={city=src,active=a,token=v.tokens[src]};if a>L then L=a end end
    end
   end
   table.sort(sources,function(x,y)return x.city<y.city end)
-  return L,sources
+  return L,sources,v.tokens[id]
  end
  local function inspect(pid,c,detail)
   assert(c:GetOwner()==pid,'CHAIR_OWNER_CHANGED')
   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadFacts
   local function buildings() return reader(pid,c,shared.EffectiveFacts.Read(pid,c).token) end
-  local ok,L,sources=pcall(level,pid,c)
-  if not ok then
+  local ok,L,sources,token,old=pcall(level,pid,c,detail)
+  if not ok or old and L>0 then
    -- An unknown network level cannot hide a confirmed missing Campus (PU04):
    -- verified buildings without a usable Campus.
    if SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f)
@@ -78,12 +103,13 @@ function M.Start(P,shared)
    end) then
     return {status='NO_CAMPUS',level=0,count=0,total=0,amounts={},rows={},sources={}}
    end
-   error(L,0)
+   if not ok then error(L,0)end
   end
+  if old then return {level=L,sources=sources,token=token,previous=old}end
   local p=SPCResearchChairModel.Plan(L,nil,targets)
   if p.status=='NEEDS_BUILDINGS' then p=SPCResearchChairModel.Plan(L,buildings(),targets) end
   for _,n in pairs(p.amounts)do assert(n<2^M.Bits,'CHAIR_ENCODING_RANGE')end
-  p.sources=sources;return p
+  p.sources=sources;p.token=token;return p
  end
  local function installed(c)
   local b=c:GetBuildings();local rows,amounts={},{}
@@ -99,16 +125,37 @@ function M.Start(P,shared)
   end
   return rows,amounts
  end
- local function reconcile(pid,c)
-  local p=inspect(pid,c);local rows=installed(c)
-  for _,r in ipairs(rows)do r.want=math.floor((p.amounts[r.target] or 0)/2^r.bit)%2==1 end
-  SPCCarrierSet.ApplyLocated(P,c,rows,p.plot,health,
+ local function apply(c,rows,plot)
+  SPCCarrierSet.ApplyLocated(P,c,rows,plot,health,
    {observedRemoval=true,removeError='CHAIR_REMOVE_FAILED',createError='CHAIR_CREATE_FAILED'},function()data.changes=data.changes+1 end)
+ end
+ local function reduce(c,p)
+  local old=p.previous
+  if p.level==old.level then p.amounts=old.amounts;return old.count,old.total end
+  -- Use the applied Tier, not the value of any bits left by a failed
+  -- removal. The new plan is a subset and cannot add or repair a target.
+  p.amounts={}
+  for target,tier in pairs(old.amounts)do if tier<=p.level then p.amounts[target]=tier end end
+  local rows,amounts=installed(c)
+  local remove={};local count,total=0,0
+  for _,r in ipairs(rows)do
+   if r.yes and not p.amounts[r.target]then r.want=false;remove[#remove+1]=r end
+  end
+  apply(c,remove,nil)
+  for target,n in pairs(amounts)do if p.amounts[target]then count=count+1;total=total+n end end
+  return count,total
+ end
+ local function reconcile(pid,c)
+  local p=inspect(pid,c)
+  if p.previous then p.count,p.total=reduce(c,p)
+  else
+   local rows=installed(c)
+   for _,r in ipairs(rows)do r.want=math.floor((p.amounts[r.target] or 0)/2^r.bit)%2==1 end
+   apply(c,rows,p.plot)
+  end
   local set={};for _,v in ipairs(p.sources)do set[v.city]=true end
   applied[pid]=applied[pid] or {};applied[pid][c:GetID()]=set
-  local total,sources=0,{};for _,n in pairs(p.amounts)do total=total+n end
-  for i,v in ipairs(p.sources)do sources[i]={city=v.city,active=v.active}end
-  last[pid]=last[pid] or {};last[pid][c:GetID()]={level=p.level,count=p.count,total=total,sources=sources}
+  last[pid]=last[pid] or {};last[pid][c:GetID()]={token=p.token,level=p.level,count=p.count,total=p.total,sources=p.sources,amounts=p.amounts}
  end
  -- A source city's role/ACTIVE change also moves L for the cities receiving it:
  -- previously applied receivers plus current network receivers, never the whole player.
@@ -129,7 +176,8 @@ function M.Start(P,shared)
      accepted=SPCRuntimeWork.AuditCities(P,{player=scope.player,city=cid},data.errors,reconcile,taking) and accepted
     end
    end
-   return accepted
+   -- A successful subtraction does not discharge the full delivery.
+   return accepted and not (batch and batch.value.negativeOnly)
   end)
   batch=nil
   if not ok then data.definitionError=tostring(accepted)end
@@ -183,6 +231,7 @@ function M.Start(P,shared)
  if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('ResearchChair',function(c,loss)
    local ids={};for _,v in ipairs(assert(P.Rows('SPC_ResearchChairTargets'),'EXIT_CHAIR_TARGETS_UNKNOWN'))do for bit=0,M.Bits-1 do ids[#ids+1]=name(v.BuildingType,bit)end end
    shared.CityProgressionStore.RemoveOwned(c,loss,ids)
+   forget(loss.origin.owner,loss.origin.cityID)
  end)end
 
 end
