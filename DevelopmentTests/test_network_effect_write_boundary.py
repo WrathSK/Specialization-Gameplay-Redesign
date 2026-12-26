@@ -229,6 +229,40 @@ return {physical=amount(c),shown=r and r.writeUnconfirmed and r.writeUnconfirmed
 
 
 class CultureNetworkReadback(unittest.TestCase):
+    def test_first_failed_removal_survives_another_write_and_pending_routes(self):
+        game = culture()
+        game.execute("""
+local remove=P.RemoveBuilding
+local refuse=true
+P.RemoveBuilding=function(b,id)
+ if refuse and b.city==cities[1] then refuse=false;return end
+ return remove(b,id)
+end
+""")
+        game.execute(CULTURE_PARTIAL)
+        game.execute("""
+local c=cities[1]
+local first=cn.errors['0:1']
+assert(first:find('CN_REMOVE_UNCONFIRMED',1,true) and amount(c)==3)
+-- The next removal succeeds, then the fixture refuses creation of the new bit.
+cn.SourceChanged(0,4)
+assert(cn.errors['0:1']:find('CN_CREATE_UNCONFIRMED',1,true) and amount(c)==2)
+local writes=created+removed
+net.CheckEvidence(false);cn.SourceChanged(0,4)
+local text=cn.Describe(0,c)
+assert(text:find('CN_NETWORK_PENDING',1,true) and text:find('CN_REMOVE_UNCONFIRMED',1,true),text)
+local failed=cn.records['0:1'].writeUnconfirmed
+assert(failed.reason==first and failed.operation=='REMOVE' and failed.carrier=='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_0')
+local token=c.token;c.token='REPLACEMENT'
+assert(not cn.Describe(0,c):find('CN_REMOVE_UNCONFIRMED',1,true))
+c.token=token
+assert(failed.n==2 and amount(cities[5])==6 and created+removed==writes and not net.TransactionCurrent(0))
+restoreCultureWriter()
+send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3)
+assert(amount(c)==6 and not cn.records['0:1'].writeUnconfirmed and not cn.errors['0:1'])
+assert(not cn.Describe(0,c):find('CN_REMOVE_UNCONFIRMED',1,true) and propertyWrites==0)
+""")
+
     def test_partial_write_reports_residual_and_keeps_independent_receiver(self):
         game = culture()
         result = scalars(game.execute(CULTURE_PARTIAL))
@@ -304,6 +338,9 @@ assert(amount(c)==2 and r.n==3 and r.loaded and r.writeUnconfirmed.n==2)
 assert(next(r.contributions)==nil and amount(cities[5])==6 and propertyWrites==0)
 net.CheckEvidence(false);cn.Audit({player=0,city=1})
 assert(amount(c)==2 and cn.records['0:1'].writeUnconfirmed.n==2 and propertyWrites==0)
+local failed=cn.records['0:1'].writeUnconfirmed
+assert(failed.operation=='CREATE' and failed.carrier=='BUILDING_SPC_CULTURE_NETWORK_RESEARCH_2')
+assert(cn.Describe(0,c):find('CN_CREATE_UNCONFIRMED',1,true))
 P.CreateBuilding=create
 send(routes,3)
 assert(amount(c)==6 and not cn.records['0:1'].loaded and not cn.records['0:1'].writeUnconfirmed)

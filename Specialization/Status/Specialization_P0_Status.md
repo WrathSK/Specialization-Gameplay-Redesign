@@ -1,24 +1,24 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1264
-Implementation Build: develop B591.619 / modinfo619. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1265
+Implementation Build: develop B592.620 / modinfo620. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0205
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B591_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B592_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [B591](#b591-contracts) completes the four B590 review items. Research receipts now follow the evidence needed by each writer. Internal failures remain visible. |
-| Source and installation | Develop B591.619 / modinfo619 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [4D.3](#culture-write-failure) preserves the first Culture carrier failure alongside the latest physical readback and current network status. |
+| Source and installation | Develop B592.620 / modinfo620 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No special timing test for 4C or B591. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B, 4C and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | No special test for 4D.3. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through 4D and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B591 follow-ups complete on develop. Stop before 4D. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B592 completes the approved 4D.3 Culture write diagnostic fix on develop. Stop before 4E. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -43,8 +43,18 @@ Work State: B591_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 Local evidence under `local/refactor/` includes the earlier `NetworkResearchReceipts-cf792b4b79c7441f80c9c470cf4aba91`, `RuntimeIsolation-6fa8d541a6294b56bfc2625a3d3d3916` and `CurrentGameplay-1aa4188969a54c729bb157385b2e6e0b`. Final runs are `NetworkResearchReceipts-7c50238e861d4258997a1fc8a9bc3b5b`, `RuntimeIsolation-0e6f19e550ea41f185320adc4e0791cd` and `CurrentGameplay-79e965eecf354e2891c15d07fa035cc9`.
 
+<a id="culture-write-failure"></a>
+### 4A–4D · Network delivery, reception costs and Culture write failures
+
+**4D · B592.620 · LOCAL_SIMULATION_PASS (S1265).** On [B591](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/5ddc8d7f4cb38fa85e80b01f04a15a7f79f6394f), a forced capacity change delivered separately before the first route sample left a city receipt held even after correct reconciliation. The three historical traces with capacity data showed a current ledger at load. Native occurrence and lost income remain unproved. The Owner approved only the independent failure reporting fix.
+
+**Runtime impact.** [CultureNetwork](../../Mod/CultureNetwork.lua) retains the first operation, carrier ID and bounded reason in the existing receiver's unconfirmed write record. Further failures update the physical readback. The manual report preserves the current reason and can show the earlier failure for the matching reference. Successful reconciliation or confirmed exit retires the record. Delivery, pending holds, costs, writer ownership and saved data are unchanged. No new events, reads of native state, retries or observer dependency.
+
+**Checks.** The strengthened [Lua 5.1 readback cases](../../DevelopmentTests/test_network_effect_write_boundary.py) exposed two failures before the fix and passed 6/6 after it. An injected refusal to remove left 3, a subsequent failed creation left 2 and route revalidation preserved both the initial removal error and the latest readback. The sibling reached 6 independently. Recovery required one write. All 24 comparisons across eight observer profiles agreed, including absent and throwing observers. Replaying 38 audit scenarios matched all 99 prior checkpoints for gameplay and delivery, allowing for the moved assertion line. Four injected failures now retain their original cause during a wait.
+
+**Evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and the configured read-only HD database. Run `python3 -B -m unittest test_network_effect_write_boundary.CultureNetworkReadback` with `PYTHONPATH=DevelopmentTests` and `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` (287/287, no new static alarms). Input SHA256 `def5c378f28fb0aef69c94e4ee16ec808b79a94771ac9917f149b729764cb2c7`. Local evidence under `local/refactor/` in `CurrentGameplay-d370d82415c841748c760f1ee0cc19a7` and `Culture4D-FirstFailure-2690118496f549818387d5c606d7d6b1`. No native or deployment claim.
+
 <a id="network-reception-hold"></a>
-### 4A–4C · Network research delivery and reception costs
 
 **4C · B590.618 · LOCAL_SIMULATION_PASS (S1263).** The Owner approved a narrow correction under [NET-003 and NET-005](../Design/Network.md#未确认不等于失效). The fixture deliberately sends a switch request between invalidation and confirmation. Existing native evidence does not establish that a player can do this during a normal turn transition with the B580 switch, or that settlement is affected.
 

@@ -159,9 +159,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "e4801cc1b95852399407571061ae572b24b6dec7e9821eefcf735fab6dcfb00d",
+      "sha256": "979167a5735b141715917347388bd2a13e59d9ec4d8ac97a3034e0bc512d3136",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Separate optional network report output from the pending and confirmed answers. S1260."
+      "provenance": "B592.620 Preserve the first unconfirmed operation and carrier reason separately from the latest readback and route wait. S1265."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "5b409faaf48cdccd1953cde0fdbdf3470aed24bb12341732a30fb30906b08015",
+      "sha256": "293efd6d68601a15b34439f726d1d2368dcbeb5c162895c123a20b4a5ba42c04",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Package version 619. S1264."
+      "provenance": "B592.620 Package version 620. S1265."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "10e51bcd46f3409e92cd1a7b0a667451322fbedebb6c1a8e0f7b9a48e3a60659",
+      "sha256": "d10f13f9aec730a5c84ff471d0d9cb5515bedec7f9268fe36cc571462d76388b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Runtime identity. S1264."
+      "provenance": "B592.620 Runtime identity. S1265."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1264 D0078 A0205. CurrentGameplay 286/286 including NetworkResearchReceipts 35/35 and RuntimeIsolation 30/30. Local evidence only. See Status #b591-contracts.",
-  "source_runtime": "B591.619 / modinfo619 develop, 320 files.",
-  "tested_source_snapshot_sha256": "86c18471d6317303dd4247626ebb48d4cb246110acde3b0cfeefe4878df2edae"
+  "source_review": "S1265 D0078 A0205. CurrentGameplay 287/287 and CultureNetworkReadback 6/6. Local evidence only. See Status #culture-write-failure.",
+  "source_runtime": "B592.620 / modinfo620 develop, 320 files.",
+  "tested_source_snapshot_sha256": "def5c378f28fb0aef69c94e4ee16ec808b79a94771ac9917f149b729764cb2c7"
 }

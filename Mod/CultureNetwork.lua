@@ -303,7 +303,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   -- A health cause cannot turn retained topology into a new positive fact.
   -- Confirmed logical changes (including anchor/source loss) still reconcile.
   local held=pending and old and not previousFailure and p.kind~=nil and old.kind==p.kind and old.plot==p.plot and old.n==p.n
-  local mutating=false
+  local operation,carrier
   local wrote,why=pcall(function()
    if held then return end
    local rows={};local b=c:GetBuildings()
@@ -317,9 +317,13 @@ function M.Start(P,shared,trace,onNetwork,onWait)
      row.remove=not want or at~=p.plot or damage
     end
    end
-   for _,row in ipairs(rows)do if row.remove then mutating=true;remove(c,row);row.yes=false end end
+   for _,row in ipairs(rows)do if row.remove then
+    operation,carrier='REMOVE',row.id
+    remove(c,row);row.yes=false
+   end end
    for _,row in ipairs(rows)do if row.want and not row.yes then
-    mutating=true;carrierHealth.Create(c,row.id)
+    operation,carrier='CREATE',row.id
+    carrierHealth.Create(c,row.id)
     assert(P.HasBuilding(b,row.id)==true and b:GetBuildingLocation(row.id)==p.plot and b:IsPillaged(row.id)==false,'CN_CREATE_UNCONFIRMED')
     d.changes=d.changes+1
    end end
@@ -330,19 +334,22 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    -- A confirmed loss no longer contributes. Keep old wake edges until the
    -- receiver has finished withdrawing its old carrier configuration.
    discardConfirmedLosses(id,old,p,view,not ok)
-   if mutating then
+   local message=tostring(why):sub(1,180)
+   if operation then
     local read,kind,n=pcall(function()
      assert(c:GetOwner()==pid and ref(c)==reference,'CN_RECEIVER_CHANGED')
      local observedKind,observedN=installed(c)
      assert(c:GetOwner()==pid and ref(c)==reference,'CN_RECEIVER_CHANGED')
      return observedKind,observedN
     end)
-    -- Keep remaining reliable source witnesses and store physical readback separately.
+    -- Keep the first failed operation until reconciliation. Only the residue changes.
     old=old or {owner=pid,id=id,x=x,y=y,reference=reference,sources={}}
-    old.writeUnconfirmed={kind=read and kind or nil,n=read and n or nil}
+    local failed=previousFailure or {operation=operation,carrier=carrier,reason=message}
+    failed.kind=read and kind or nil;failed.n=read and n or nil
+    old.writeUnconfirmed=failed
     d.records[k]=old
    end
-   d.errors[k]=tostring(why):sub(1,180)
+   d.errors[k]=message
    error(why,0)
   end
   p.retained=held or nil;p.reference=reference;p.owner=pid;p.id=id;p.x=x;p.y=y
@@ -545,8 +552,12 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    local text=pendingReport(pid,c,p,error,workers)
    if p and p.writeUnconfirmed then
     local same,reference=pcall(ref,c)
-    local n=same and reference==p.reference and p.writeUnconfirmed.n or nil
-    text=text..'\n收益更新未确认｜每名专家文化载体配置读回：'..tostring(n or '未知')..'。'
+    local failed=same and reference==p.reference and p.writeUnconfirmed
+    text=text..'\n收益更新未确认｜每名专家文化载体配置读回：'..tostring(failed and failed.n or '未知')..'。'
+    if failed and failed.reason~=error then
+     local action=failed.operation=='CREATE' and '创建' or '移除'
+     text=text..'\n首次失败：'..action..'载体（'..classifyFailure(failed.reason,failed.operation).errorCode..'）。'
+    end
    end
    return text
   end
