@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "8f0f8550423b45d7c702327b3264c468e4cfa76e4633bacc293ffb2ec5ec7141",
+      "sha256": "237ed8fd8b8f6f0ed9080f42c4aa3b2117eb6aca1969e33cdb170372f50701dc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Expose unavailable Insight history to reports and preserve the strict effect getter. S1264."
+      "provenance": "B594.622 End the provisional founding wait on a matched transfer and preserve the original return owner. S1267."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "ca8ab5e2c3f7142dd2d8d2d1273b7e2e8843056d3605d04d8f0d866a6227ca79",
+      "sha256": "5037916d79ef5463c5f62dbf3ac2d5cf9615087adf276747a82ec87e99463623",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B593.621 Package version 621. S1266."
+      "provenance": "B594.622 Package version 622. S1267."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "fe579fee09886d826737b4277271326d7a29d84aff873df74f4186bf247efe24",
+      "sha256": "5d873c72554875dc4d4fc1285d35053f7762abafd88764d0e0039d79541c7ab0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B593.621 Runtime identity. S1266."
+      "provenance": "B594.622 Runtime identity. S1267."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1266 D0078 A0206. CurrentGameplay 301/301 including NetworkResearchReceipts 49/49. Local evidence only. See Status #research-withdrawal.",
-  "source_runtime": "B593.621 / modinfo621 develop, 320 files.",
-  "tested_source_snapshot_sha256": "830f60b0c7443ddb74704964644cebf5a76fd1637442c377a9a3b2841c57c744"
+  "source_review": "S1267 D0078 A0206. CurrentGameplay 305/305 including four ReturnAdmission methods. Local evidence only. See Status #city-return-admission.",
+  "source_runtime": "B594.622 / modinfo622 develop, 320 files.",
+  "tested_source_snapshot_sha256": "d5233de22b8eafd9d140730861db48f7222b0c195422ad74b27e2dea117f79f6"
 }

@@ -2011,6 +2011,13 @@ function SPCCityProgressionStore.Start(P,shared)
  if type(foundReason)~='number' or foundReason~=foundReason or math.abs(foundReason)==math.huge then foundReason=nil end
  local function reference(c)return {owner=c:GetOwner(),cityID=c:GetID(),x=c:GetX(),y=c:GetY()}end
  local function at(x,y)for _,q in ipairs(pending)do if q.reference.x==x and q.reference.y==y then return q end end end
+ local function retireCandidate(q)
+  for i,v in ipairs(pending)do if v==q then table.remove(pending,i);return end end
+ end
+ local function removedCityToken(x,y)
+  local site=positions[x..':'..y];local w=site and workers[site]
+  if w and w.RemovalObserved() then return site end
+ end
  local function legacyPresent(c)
   for _,key in pairs(M.Keys)do if c:GetProperty(key)~=nil then return true end end
   return false
@@ -2032,11 +2039,10 @@ function SPCCityProgressionStore.Start(P,shared)
   -- Retained historical locations, including HELD records, never enroll again.
   -- A record whose city was observed removed admits only a founding, which must
   -- settle it as destroyed (admit); destroyed records no longer hold the site.
-  local site=positions[x..':'..y];local w=site and workers[site]
-  local removed=w and w.RemovalObserved()
+  local removed=removedCityToken(x,y)
   if c and ((store.Owns(c) and not removed) or legacyPresent(c)) then return end
   for token,r in pairs(envelope.records)do
-   if r.origin.x==x and r.origin.y==y and r.stage~='DESTROYED' and not (removed and token==site) then return end
+   if r.origin.x==x and r.origin.y==y and r.stage~='DESTROYED' and token~=removed then return end
   end
   if #pending>=LIMIT then freshOverflow=true;return end
   q={reference={owner=owner,cityID=id,x=x,y=y},turn=Game.GetCurrentGameTurn(),completions={}}
@@ -2212,7 +2218,7 @@ function SPCCityProgressionStore.Start(P,shared)
    end)
    return
   end
-  for i,v in ipairs(pending)do if v==q then table.remove(pending,i);break end end
+  retireCandidate(q)
  end
  local function spatial(name,owner,id,x,y)
   if not integer(id) then return end
@@ -2335,6 +2341,11 @@ function SPCCityProgressionStore.Start(P,shared)
    end
    if q.error or q.transferred then return end
    if not integer(oldOwner) or oldOwner==owner then q.error='ACQUISITION_OWNER_INVALID';return end
+   -- Added/Initialized after removal can also precede a same-turn founding.
+   -- This transfer ends that wait. Only the prior record can prove a return.
+   if not q.found and removedCityToken(current.x,current.y) then
+    retireCandidate(q);return
+   end
    local evidence=peacefulReason(P,reason)
    if q.conquest then
     if oldOwner~=q.conquest.oldOwner or evidence then q.error='ACQUISITION_CONFLICT';return end

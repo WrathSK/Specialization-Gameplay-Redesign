@@ -1,28 +1,47 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1266
-Implementation Build: develop B593.621 / modinfo621. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1267
+Implementation Build: develop B594.622 / modinfo622. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0206
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B593_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B594_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [4E](#research-withdrawal) removes confirmed losses from Research Guidance and Academic Collaboration before full route renewal. The remaining applied contributions and outstanding deliveries survive the wait. |
-| Source and installation | Develop B593.621 / modinfo621 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5B](#city-return-admission) lets the original city record receive the next completion after a confirmed return. A settler founding at a destroyed city's site still gets an independent record. |
+| Source and installation | Develop B594.622 / modinfo622 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | No special test for 4E. The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through 4E and B591 have local evidence only. The [C2 native check](#b581-c2) requires a build containing the fix. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591 and 5B have local evidence only. The [C2](#b581-c2) and [5B](#city-return-admission) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B593 completes the approved 4E Research withdrawal fix on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B594 completes the approved 5B city return and refoundation fix on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="city-return-admission"></a>
+### 5B · City return and same-site founding
+
+**B594.622 · LOCAL_SIMULATION_PASS (S1267).** A city returning without its original marker could regain its saved record while a provisional founding candidate still intercepted completions and reports. B563 and B567 logged `ACQUISITION_TRANSFER_TYPE_UNCONFIRMED` after `CityTransfered` (B205 sessions ending `07456e`, lines 233–234, and `48432b`, lines 754–755). The missed specialization and blocked later settlement were reproduced locally. The native logs establish the event sequence and warning only.
+
+**Runtime impact (L3, T01/T02/T06/T08).** Under [D0061](../Design/Shared.md#和平受让多次转手与同址重建) and [A0188](../Architecture/Specialization_v0.1_Architecture.md#和平交割与城市身份), the [Store](../../Mod/CityProgressionStore.lua) keeps a provisional candidate after removal because a settler can found a successor later that turn. On a matching transfer it uses the existing site index and removal fact to retire only that waiting candidate before classifying first acquisitions. The original record alone checks continuity, exits and the return write. A rejected return stays held. Existing candidate errors and founding evidence remain intact. No additional engine queries, listeners, sweeps, retries, saved fields or retrospective completion inference. Removal uses the existing bounded candidate list.
+
+**Regression.** The four [ReturnAdmission tests](../../DevelopmentTests/test_city_ownership_cases.py) use the production Store, FactChanges and EffectiveFacts with ordered simulated events. Against [B593](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/3a741b11e1435c029fa88244afc80d02c6e3b2c5), 52 of 133 subcases failed. All 133 now pass.
+
+- Across 64 returns, 16 missing-marker cases previously missed the first Campus and 16 others kept a false admission error. The Campus now commits Research once for both eligible histories. Fixed claims and existing Industry keep their histories.
+- Across 64 subsequent losses and settlements, 16 previously failed without a reload. Both same-turn and next-turn founding now create one independent record after destruction.
+- The two-city case keeps the other city's early completion and discards the pre-transfer buffer for the returning city. Three injected return failures retain their original causes. A conflicting candidate retains its own error.
+
+**Verification.** `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 305/305 with no skips or widened static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `d5233de22b8eafd9d140730861db48f7222b0c195422ad74b27e2dea117f79f6`. Additional local controls passed in 32 fresh VMs across reloads before and after the Campus and 16 paired runs with and without the ownership probe. Replaying 16 B567 events passed eight variants. Marker availability, initial profession, publication timing and subsequent construction were simulated.
+
+**Historical comparison.** Separate processes ran the same 119 methods with the B593 Store read from Git and the working Store. B594 passed 114. Both runs had the same five failures in [PU07a](../../DevelopmentTests/test_pu07a_completion_scope.py) around completions with no attributable source. [PU07](../../DevelopmentTests/test_pu07_source_attribution.py) checks the later [source attribution contract](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/f6767845336ff6c7e2d5f794bccb5de3d8676bfd) and passed 34/34. The other methods cover city ownership, peaceful acquisition, Expedition training source loss and returned sources. No historical assertion changed.
+
+**Native limit.** On a build containing 5B, recover an unassigned city awaiting its first completion. Without reloading, finish a Campus and verify one Research identity at Potential 1. A later district and reload must preserve it. The installed B580 test is unchanged. No deployment or game launch.
 
 <a id="b591-contracts"></a>
 ### B591 · Reception, Research and diagnostic boundaries

@@ -1,6 +1,7 @@
 """B558 city ownership cases: multi-hop return, destruction and refoundation, failure
 evidence. Production Store, Lua 5.1, simulated native delivery. LOCAL only; native
 event order for hops and razing is USER_GAME_TEST_REQUIRED."""
+from itertools import product
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -115,6 +116,160 @@ class MultiHopReturn(Base):
         hop(c,5,602,CityTransferTypes.BY_GIFT,4)
         assert(T.record(c).loss.target.owner==5,failures())
         """)
+
+
+class ReturnAdmission(unittest.TestCase):
+    """Exercise the public Store listeners, including the first work after return."""
+
+    def run_case(self, body, *args):
+        with patch.object(store_fixture, 'LuaRuntime', LuaRuntime), \
+                patch.object(store_fixture, 'instrument_store', lambda source: source):
+            lua = store_fixture.fixture()
+        lua.execute(SETUP + """
+        function bind()
+         store=shared.CityProgressionStore
+         store.RegisterExit('test_owned',function()return true end)
+        end
+        function reload()
+         T.reload();bind();Events.LoadScreenClose.Fire()
+        end
+        function complete(c,kind,id)
+         T.district(c,kind,id,true)
+         GameEvents.OnDistrictConstructed.Fire(c:GetOwner(),kind,id,5)
+        end
+        -- Built precedes removal even on recapture. A publication between them
+        -- and retention of the city's marker are independent fixture inputs.
+        function transfer(c,owner,id,combat,publish)
+         local old,oldID,x,y=c:GetOwner(),c:GetID(),c:GetX(),c:GetY()
+         c.s.ref.owner,c.s.ref.cityID=owner,id
+         GameEvents.CityBuilt.Fire(owner,id,x,y)
+         if publish then Events.GameCoreEventPublishComplete.Fire()end
+         if combat then GameEvents.CityConquered.Fire(owner,old,id,x,y)end
+         Events.CityRemovedFromMap.Fire(old,oldID)
+         Events.CityAddedToMap.Fire(owner,id,x,y)
+         Events.CityInitialized.Fire(owner,id,x,y)
+         final(c,combat and CityTransferTypes.BY_COMBAT or CityTransferTypes.BY_GIFT,old)
+         Events.GameCoreEventPublishComplete.Fire()
+        end
+        function held(mode,retain)
+         bind()
+         local c
+         if mode=='claim' or mode=='empty' then
+          c=sourceCity(1)
+          if mode=='claim' then T.district(c,'DISTRICT_INDUSTRIAL_ZONE',9,true)end
+          T.take(c)
+         else
+          c=T.fresh(1);T.register(c)
+          if mode=='industry' then complete(c,'DISTRICT_INDUSTRIAL_ZONE',9)end
+         end
+         local token=assert(c.s.values.TOKEN)
+         transfer(c,3,448,false,true)
+         assert(stored(token).stage=='HELD_TRANSFER' and store.Status(c).exitStatus=='WITHDRAWN',failures())
+         if not retain then c.s.values.TOKEN=nil end
+         return c,token
+        end
+        """)
+        lua.execute(body, *args)
+
+    def matrix(self, body, first, second):
+        modes = ('founded', 'empty', 'claim', 'industry')
+        flags = (False, True)
+        for mode, retain, combat, a, b in product(modes, flags, flags, flags, flags):
+            with self.subTest(mode=mode, retain=retain, combat=combat, **{first: a, second: b}):
+                self.run_case(body, mode, retain, combat, a, b)
+
+    def test_next_completion_uses_returned_history_once_without_reload(self):
+        self.matrix("""
+        local mode,retain,combat,load,publish=...
+        local c,token=held(mode,retain)
+        local original=T.encode(stored(token).acquisition)
+        local sibling=T.fresh(2);T.register(sibling);local other=T.encode(T.record(sibling))
+        if load then reload()end
+        T.turn(1)
+        local facts=shared.FactChanges;facts.Flush()
+        local before,rows=facts.emitted,{}
+        facts.RegisterConsumer('ReturnCheck',function(row)rows[#rows+1]=row end,{kinds={'IDENTITY'}})
+        transfer(c,0,902,combat,publish)
+        local r=stored(token)
+        assert(r.stage=='ACTIVE' and r.current.cityID==902 and r.base.token==token,failures())
+        assert(T.index().counter==2 and facts.emitted==before,'return admitted a second city')
+        local first=mode=='founded' or mode=='empty'
+        local expected=first and 'RESEARCH' or mode=='industry' and 'INDUSTRY' or 'NONE'
+        complete(c,'DISTRICT_CAMPUS',11);facts.Flush()
+        local f=T.control(c)
+        assert(f.specialization==expected and f.potential==(mode=='claim' and 0 or 1),failures())
+        if first then
+         assert(f.active==1 and stored(token).currentFirst.districtID==11)
+         assert(#rows==1 and rows[1].causes.IDENTITY_COMMITTED and rows[1].city==902)
+         assert(rows[1].revision==stored(token).revision and rows[1].player==0)
+        end
+        complete(c,'DISTRICT_THEATER',12);facts.Flush()
+        assert(facts.emitted==before+(first and 1 or 0) and #rows==facts.emitted-before)
+        assert(T.encode(stored(token).acquisition)==original and T.encode(T.record(sibling))==other)
+        assert(not failures():find('ADMISSION:'),failures())
+        assert(not store.Describe(0,c):find('城市取得待确认') and not store.NativeDescribe(0,c):find('城市取得待确认'))
+        local saved=T.encode(T.props());reload()
+        assert(T.encode(T.props())==saved and T.control(c).specialization==expected)
+        """, 'load_while_held', 'publish_after_built')
+
+    def test_later_raze_releases_site_for_one_independent_foundation(self):
+        self.matrix("""
+        local mode,retain,combat,load,later=...
+        local c,token=held(mode,retain)
+        T.turn(1);transfer(c,0,902,combat,false)
+        assert(stored(token).stage=='ACTIVE',failures())
+        transfer(c,4,903,false,true)
+        assert(stored(token).stage=='HELD_TRANSFER' and stored(token).loss.target.owner==4)
+        if load then reload()end
+        raze(c)
+        if later then T.turn(1)end
+        local n=T.fresh(1);n.s.ref.cityID=904
+        local x,y=n:GetX(),n:GetY()
+        GameEvents.CityBuilt.Fire(0,904,x,y)
+        Events.CityAddedToMap.Fire(0,904,x,y);Events.CityInitialized.Fire(0,904,x,y)
+        assert(T.index().counter==1 and not T.record(n))
+        Events.UnitActivate.Fire(0,1701,x,y,EventSubTypes.FOUND_CITY,false)
+        assert(stored(token).stage=='DESTROYED',failures())
+        assert(T.index().counter==2 and T.record(n) and n.s.values.TOKEN~=token,store.Describe(0,n))
+        assert(T.control(n).potential==0 and not T.record(n).acquisition)
+        complete(n,'DISTRICT_THEATER',13)
+        assert(T.control(n).specialization=='CULTURE' and T.control(n).potential==1)
+        """, 'load_before_raze', 'next_turn')
+
+    def test_other_pending_foundation_keeps_its_early_completion(self):
+        self.run_case("""
+        local c,token=held('founded',false)
+        local other=T.fresh(2);local x,y=other:GetX(),other:GetY()
+        Events.CityInitialized.Fire(0,other:GetID(),x,y)
+        complete(other,'DISTRICT_THEATER',12)
+        mapTransfer(c,0,902)
+        complete(c,'DISTRICT_THEATER',13) -- before transfer, not a post-return completion
+        final(c,CityTransferTypes.BY_GIFT)
+        assert(stored(token).stage=='ACTIVE' and T.control(c).specialization=='NONE')
+        Events.UnitActivate.Fire(0,1700,x,y,EventSubTypes.FOUND_CITY,false)
+        complete(c,'DISTRICT_CAMPUS',11)
+        assert(T.control(other).specialization=='CULTURE' and T.record(other).base.first.districtID==12)
+        assert(stored(token).base.specialization=='RESEARCH' and T.index().counter==2,failures())
+        """)
+
+    def test_failed_return_never_falls_back_to_first_acquisition(self):
+        for case, reason in [('exit', 'RETURN_WITHDRAWAL_UNCONFIRMED'), ('reason', 'RETURN_NEW_FOUNDATION'),
+                             ('write', 'STORE_WRITE_UNCONFIRMED'), ('conflict', 'FOUNDATION_REFERENCE_CONFLICT')]:
+            with self.subTest(case=case):
+                self.run_case("""
+                local case,reason=...
+                local c=T.fresh(1);T.register(c);local token=c.s.values.TOKEN
+                store.RegisterExit('test_owned',function()return case~='exit' end)
+                T.loss(c,3,50);c.s.values.TOKEN=nil
+                mapTransfer(c,0,902)
+                if case=='conflict' then Events.CityInitialized.Fire(0,903,c:GetX(),c:GetY())end
+                if case=='write' then T.failKey(SPCCityProgressionStore.RECORD..token)end
+                if case=='reason' then final(c,nil)else final(c,CityTransferTypes.BY_GIFT)end
+                assert(stored(token).stage=='HELD_TRANSFER' and T.index().counter==1 and not c.s.values.TOKEN)
+                assert(failures():find(reason),failures())
+                if case=='conflict' then assert(store.Describe(0,c):find(reason))
+                else assert(not failures():find('ADMISSION:'),failures())end
+                """, case, reason)
 
 
 class Destruction(Base):
