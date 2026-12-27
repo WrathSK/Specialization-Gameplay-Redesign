@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0209
+# Specialization v0.1 Architecture — A0210
 
 Document Owner: Codex
-Architecture Revision: A0209
+Architecture Revision: A0210
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -75,11 +75,17 @@ A0188 承接[城市易主规则](../Design/Shared.md#和平受让多次转手与
 
 ### Direct destruction of an investment city
 
-The [Store](../../Mod/CityProgressionStore.lua) confirms permanent destruction from removal and site evidence. When destruction ends an active tenure, it verifies the saved record by readback and releases the site. It calls `RegisterDestruction` subscribers with the last local owner, city ID, permanent token and old city coordinates, in that order. Subsequent razing after transfer emits no second exit. [Composition](../../Mod/RuntimeComposition.lua) reserves the two investment duties and [Expedition training](#考察团训练期间失城) at startup. A failed callback leaves its cause, subscriber name and token in the production error record. Independent subscribers still run.
+The [Store](../../Mod/CityProgressionStore.lua) confirms permanent destruction from removal and site evidence. When destruction ends an active tenure, it verifies the saved record by readback and releases the site. It calls `RegisterDestruction` subscribers with the last local owner, city ID, permanent token and old city coordinates, in that order. Subsequent razing after transfer emits no second exit. [Composition](../../Mod/RuntimeComposition.lua) reserves both investment duties, [Expedition training](#考察团训练期间失城) and [restructuring](#restructuring-teams-on-confirmed-target-destruction) at startup. A failed callback leaves its cause, subscriber name and token in the production error record. Independent subscribers still run.
 
 [Capital](../../Mod/CapitalInvestment.lua) keeps only the locked S tokens of open contracts for routing, at most three per source. Load reconciliation seeds these links and confirmed writes update them. The notice selects the affected source records and domains before any live city lookup. [Development](../../Mod/DevelopmentInvestment.lua) uses its existing source and target occupancy indexes in both directions. Only a surviving target needs physical withdrawal. Unconfirmed withdrawal keeps the target occupied until ordinary reconciliation succeeds.
 
 Both owners re-read committed references. A `DESTROYED` key ends the outstanding contract once under the [investment rules](#commerce-and-irreversible-actions). No payout, refund, reroll or protection adjustment follows. Normal load and turn reconciliation also recognizes this terminal state. Settlement of unrelated domains keeps its own timing. No new saved fields or native events are required.
+
+### Restructuring teams on confirmed target destruction
+
+Under [D0061](../Design/Shared.md#和平受让多次转手与同址重建), the target city owns the unfinished transaction. The [Store](../../Mod/CityProgressionStore.lua) discards it when the target's tenure ends. After direct destruction, `DestroyedRestructuringTeam(token)` reads that committed record by permanent token, even when a new city occupies the site. It returns a copy of the team reference only for a discarded transaction. A settled transaction keeps its historical reference without authorizing another dismissal.
+
+[Restructuring](../../Mod/Restructuring.lua) shares the same dismissal step with transfer. It looks up the original owner's unit by ID, matches the saved team identity before removal and verifies absence afterwards. An already absent unit requires no action. A mismatch or unconfirmed removal fails the affected callback. Loading a pending removal can finish destruction once. Loading a completed destruction does not repeat it. Losing only the training source leaves another city's transaction intact.
 
 <a id="考察团训练城易主"></a>
 ### 考察团训练期间失城

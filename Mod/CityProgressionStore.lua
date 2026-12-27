@@ -859,6 +859,14 @@ local function CreateProgressionRecord(P,shared,storage)
   storage.Check();assert(not committing and ready and not fault and root and root.loss and d.IsExitTarget(c,root.loss),'REST_EXIT_UNCONFIRMED')
   return cp(root.restructuring)
  end
+ -- Direct destruction has no live city. A settled transaction also retains
+ -- its historical team ID, but only a discarded one requires dismissal.
+ function d.DestroyedRestructuringTeam()
+  storage.Check()
+  assert(not committing and ready and not fault and root and root.stage=='DESTROYED' and not root.loss,'REST_DESTRUCTION_UNCONFIRMED')
+  local s=root.restructuring
+  if s and s.phase=='DISCARDED' then return cp(s.team)end
+ end
  function d.ConfirmRestructuringConsumption(pid,c,team)
   assert(not committing,'REST_COMMIT_IN_PROGRESS');local r=active(pid,c);local s=assert(r.restructuring,'REST_MISSING')
   assert(s.phase=='CONSUMING' and same(s.team,team) and not Players[pid]:GetUnits():FindID(team.id),'REST_CONSUMPTION_UNCONFIRMED')
@@ -1866,6 +1874,9 @@ function SPCCityProgressionStore.Start(P,shared)
   return freshHistoryStart and 'FRESH' or 'EXISTING'
  end
  function store.RestructuringExit(c)return requireCity(c).RestructuringExit(c)end
+ function store.DestroyedRestructuringTeam(token)
+  return assert(workers[token],'REST_REFERENCE_UNAVAILABLE').DestroyedRestructuringTeam()
+ end
  function store.ConfirmRestructuringConsumption(pid,c,team)return requireCity(c).ConfirmRestructuringConsumption(pid,c,team)end
  function store.RestructuringState(pid,c)return requireCity(c).RestructuringState(pid,c)end
  function store.InstitutionSummary(pid,c)return requireCity(c).InstitutionSummary(pid,c)end

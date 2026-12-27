@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "f368f855615d0da48768539057e04a3c807d42cfccad6c8741ac6efe01c23742",
+      "sha256": "3d9317070ce7329a2b927c1d5083ae4abc2aa2ef487cc768d9dfe13751cc6a0f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Include the last local coordinates in committed destruction notices. S1271."
+      "provenance": "B599.627 Expose the discarded team reference by committed destruction token. S1272."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "1df5b5c6760a404f04391ab9a6265489a336fe7618b77902f75efd150b6b0bc9",
+      "sha256": "1a5d7c62c1d6352996db80e556d53c87792c6a218c4769d9dff9c2a37e412337",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Reserve the Expedition destruction duty alongside both investment duties. S1271."
+      "provenance": "B599.627 Reserve the fourth direct destruction duty for Restructuring. S1272."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -742,9 +742,9 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Restructuring.lua": {
-      "sha256": "62e2a7b0cd3c428de0c1735d2c44f451d4eabf6f2992df2355bccded0440be95",
+      "sha256": "46d1bf9239918e0e6fee33d17cb988af5d56d9d8563082e012f6a3736e0ea859",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
+      "provenance": "B599.627 Share exact team dismissal and readback across handover and direct target destruction. S1272."
     },
     "Mod/RestructuringModel.lua": {
       "sha256": "5d0893c5a2e8c717a8e8677428c7c82a1c1166f061facf51a16e9162e32b22b3",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "dfd5f3ca40357df4f757137ed51f08c98f7cad250ac9e1de053cdd3b25eafeac",
+      "sha256": "55f04b45a09739ee47a8963781da525ef9394c04c948ed863f31d8e750c6d7a3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Package version 626. S1271."
+      "provenance": "B599.627 Package version 627. S1272."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "de13960c0f02b6fce9b4664d88094a299d5e65f4880ce926a6236c84cc0f7d73",
+      "sha256": "69c05eb51be698ade2b683cf4927682bc959fd0add82338cac9acd36eedc6b8c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Runtime identity. S1271."
+      "provenance": "B599.627 Runtime identity. S1272."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1271 D0079 A0209. CurrentGameplay 339/339 and 185 focused Expedition cases passed locally. See Status #expedition-destruction.",
-  "source_runtime": "B598.626 / modinfo626 develop, 320 files.",
-  "tested_source_snapshot_sha256": "f7943920bd2d9bc870772dde183c10555d1cd55f60a8bbcc94dafdc96426e379"
+  "source_review": "S1272 D0079 A0210. CurrentGameplay 346/346 and 110 focused restructuring cases passed locally. See Status #restructuring-destruction.",
+  "source_runtime": "B599.627 / modinfo627 develop, 320 files.",
+  "tested_source_snapshot_sha256": "7551be0b303cff9b6ba4d941414c1c1617be3d365f00501ed9eeba23334c9b9f"
 }

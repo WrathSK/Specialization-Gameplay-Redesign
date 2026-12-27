@@ -163,6 +163,13 @@
       "test_expedition_destruction.Destruction.test_rebound_archive_is_the_only_current_source",
       "test_expedition_destruction.Destruction.test_write_failure_records_the_cause_without_replaying_destruction",
       "test_expedition_destruction.Destruction.test_shared_notice_is_local_and_failed_training_does_not_block_investments",
+      "test_restructuring_destruction.Destruction.test_bound_target_training_source_and_unrelated_city",
+      "test_restructuring_destruction.Destruction.test_unconfirmed_removal_never_dissolves",
+      "test_restructuring_destruction.Destruction.test_scoped_copy_and_native_calls",
+      "test_restructuring_destruction.Destruction.test_identity_conflict_and_failed_native_removal_do_not_replay",
+      "test_restructuring_destruction.Destruction.test_two_targets_in_one_turn_including_training_source",
+      "test_restructuring_destruction.Destruction.test_fresh_vm_before_and_after_commit",
+      "test_restructuring_destruction.Destruction.test_four_owners_and_isolated_subscriber_failure",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3189,6 +3196,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
+      "test_restructuring_destruction.Destruction",
       "test_expedition_destruction.Destruction",
       "test_investment_destruction.Destruction",
       "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
@@ -3230,6 +3238,7 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/RuntimeComposition.lua": [
+      "test_restructuring_destruction.Destruction.test_four_owners_and_isolated_subscriber_failure",
       "test_expedition_destruction.Destruction.test_shared_notice_is_local_and_failed_training_does_not_block_investments",
       "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
       "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
@@ -3770,6 +3779,7 @@
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/Restructuring.lua": [
+      "test_restructuring_destruction.Destruction",
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/IndustryHistory.lua": [

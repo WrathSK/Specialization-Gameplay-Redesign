@@ -1,28 +1,58 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1271
-Implementation Build: develop B598.626 / modinfo626. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0209
+Status Revision: S1272
+Implementation Build: develop B599.627 / modinfo627. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0210
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B598_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B599_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5D.2](#expedition-destruction) voids confirmed unfinished Expedition orders on permanent city destruction. Surviving teams can choose a new archive. |
-| Source and installation | Develop B598.626 / modinfo626 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5D.3](#restructuring-destruction) dissolves the team bound to an unfinished restructuring transaction when its target city is permanently destroyed. |
+| Source and installation | Develop B599.627 / modinfo627 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction) and [5D.2](#expedition-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction) and [5D.3](#restructuring-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B598 completes approved 5D.2 for Expedition orders and archives after confirmed destruction. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B599 completes approved 5D.3 for the team bound to a destroyed restructuring target. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="restructuring-destruction"></a>
+### 5D.3 · Bound restructuring team on permanent target destruction
+
+**B599.627 · LOCAL_SIMULATION_PASS (S1272).** Under [D0061](../Design/Shared.md#和平受让多次转手与同址重建), destruction of a target before configuration ends its transaction and dissolves the bound team. On [B598](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/70e23def58eae015af857e0155b3cf4fe47eadd0), the Store discarded the transaction but left the surviving unit bound to the lost city. Losing only the training source still allows configuration at the original target.
+
+**Runtime impact (L3, T01/T02/T04/T06/T08).** After verified destruction and site release, [Restructuring](../../Mod/Restructuring.lua) uses the existing notification to read a detached team reference by permanent target token from the [Store](../../Mod/CityProgressionStore.lua). A prior handover already ended local ownership. Unrelated and settled records need no unit lookup. The existing dismissal checks one live binding and confirms removal by ID. Errors stay with the named subscriber and token, independent of other exits and optional observers. No new event, scan, saved field, retry or repair of historical records.
+
+**Verification.** The same [84-case comparison](../../DevelopmentTests/test_restructuring_destruction.py) passed 68 cases on B598 and all 84 on B599. The 16 direct target losses now dismiss the team exactly once. The 12 transfer cases and 56 training-source or unrelated-city controls still pass. All seven methods passed 110 cases in total, including separate Lua sessions, two losses in one turn, reused IDs and injected failures. The tests run the actual Store, capacity, restructuring and shared cleanup owners with simulated cities, units, properties and event delivery. [A0210 contract](../Architecture/Specialization_v0.1_Architecture.md#restructuring-teams-on-confirmed-target-destruction)
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 346/346 with no skips or new static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `7551be0b303cff9b6ba4d941414c1c1617be3d365f00501ed9eeba23334c9b9f`.
+
+The ownership, cleanup, investment, Expedition and restructuring checks passed 105/105. Some also run in CurrentGameplay. From the repository root, run
+
+```sh
+PYTHONPATH=DevelopmentTests python3 -B -m unittest -q \
+  test_city_ownership_cases \
+  test_city_peaceful_acquisition \
+  test_restructuring_completion \
+  test_pu08_cleanup \
+  test_shared_diagnostics.IndustryIsolation \
+  test_investment_destruction \
+  test_expedition_destruction \
+  test_b247_restructuring.Service.test_source_identity_exit_and_transfer_does_not_destroy_team \
+  test_b247_restructuring.Service.test_target_transfer_destroys_bound_team_and_disruption_only \
+  test_b247_restructuring.Service.test_full_command_flow_exact_consumption_no_timer \
+  test_b247_restructuring.AdditionalStore.test_loss_after_consumed_receipt_before_finalization_discards
+```
+
+**Native limit.** [B559](../Reports/Technical/Native_Engine_Observations.md#city-ownership) recorded the player conquering and razing a city. Destruction during an unfinished restructuring remains a simulated trigger. No deployment or native acceptance. The [B580 reception test](#b580-plan) is unchanged.
 
 <a id="expedition-destruction"></a>
 ### 5D.2 · Expedition orders and archives after confirmed destruction

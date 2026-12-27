@@ -372,6 +372,14 @@ function SPCRestructuring.Start(P,shared,onResult)
   if result~='IRRELEVANT' and e.causes.RESTRUCTURING_COMMITTED then d.Publish(e.player)end
   return result,reason
  end
+ local function dissolveTeam(team)
+  local units=Players[team.owner]:GetUnits()
+  local u=units:FindID(team.id)
+  if not u then return end
+  assert(M.Same(teamRef(binding(u)),team),'REST_EXIT_TEAM_CHANGED')
+  units:Destroy(u)
+  assert(not Players[team.owner]:GetUnits():FindID(team.id),'REST_EXIT_TEAM_UNCONFIRMED')
+ end
  store.RegisterExit('Restructuring',function(c,loss)
   for k,r in pairs(recovery)do if r.x==c:GetX() and r.y==c:GetY()then recovery[k]=nil end end
   local k=key(loss.target.x,loss.target.y);local prior=cleanupErrors[k]
@@ -379,13 +387,13 @@ function SPCRestructuring.Start(P,shared,onResult)
   if cleanupErrors[k]==prior then cleanupErrors[k]=nil end
   local s=store.RestructuringExit(c)
   if s and s.phase=='DISCARDED' then
-   local u=Players[s.team.owner]:GetUnits():FindID(s.team.id)
-   if u then
-    local b=binding(u);assert(M.Same(teamRef(b),s.team),'REST_EXIT_TEAM_CHANGED')
-    Players[s.team.owner]:GetUnits():Destroy(u);assert(not Players[s.team.owner]:GetUnits():FindID(s.team.id),'REST_EXIT_TEAM_UNCONFIRMED')
-   end
+   dissolveTeam(s.team)
    log('REST_TARGET_LOST',loss.origin.owner,c,s)
   end
+ end)
+ store.RegisterDestruction('Restructuring',function(_,_,token)
+  local team=store.DestroyedRestructuringTeam(token)
+  if team then dissolveTeam(team)end
  end)
  store.RegisterReturn('Restructuring',function(pid,c)mark(pid,c:GetID())end)
  -- Handles an already-readable loaded Store even if its load signal preceded us.

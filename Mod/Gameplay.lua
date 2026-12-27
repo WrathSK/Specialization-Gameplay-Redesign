@@ -614,7 +614,7 @@ end,nil,{deferNativeSubscriptions=true})
 
 composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},{'CityProgressionStore'},function()
  include('CityProgressionStore');SPCCityProgressionStore.Start(P,shared)
- -- Current production duties only:32 exits,24 returns,2 direct destruction notices. Exact cleanup stays in
+ -- Current production duties only: 32 exits, 24 returns, 4 direct destruction notices. Exact cleanup stays in
  -- each existing owner; retired positive writers/optional observers add no gate.
  for _,row in ipairs({
   {'LegacyCleanup','LegacyCleanup'},
@@ -652,7 +652,7 @@ composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},
   {'CultureInsightsTourism','CultureInsightsTourism','CultureInsightsTourism'},
   {'CultureNetwork','CultureNetwork','CultureNetwork'},
   {'ExpeditionTraining','ExpeditionTraining',nil,'ExpeditionTraining'},
-  {'Restructuring','Restructuring','Restructuring'}
+  {'Restructuring','Restructuring','Restructuring','Restructuring'}
  })do composition.RequireCleanup(row[1],row[2],row[3],row[4])end
 end)
 
