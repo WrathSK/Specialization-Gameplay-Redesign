@@ -82,9 +82,9 @@
       "provenance": "B595.623 Pass the last local city ID to direct exits while preserving loss identity and tickets. S1268."
     },
     "Mod/ClaimProjects.lua": {
-      "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
+      "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0890/B411.438:2project marker owners separate UNKNOWN/confirmed-negative/positive,era output validated;20new/92localPASS.Governor algorithm unchanged.Probe/modinfo labels only.No native/deploy."
+      "provenance": "B596.624 Forget the Claim view, turn work and pending updates by the last local city ID. S1269."
     },
     "Mod/Commerce.lua": {
       "sha256": "bf1a82de624dad4dba7c2239fe70c5d9855fad5793f088f4a1d91c326fd26af2",
@@ -159,9 +159,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "979167a5735b141715917347388bd2a13e59d9ec4d8ac97a3034e0bc512d3136",
+      "sha256": "42fb1f58c2ef2e8fdbd5e88c8de2f79e01d4c9f7c3a463d3b620f86cba8f23e5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B592.620 Preserve the first unconfirmed operation and carrier reason separately from the latest readback and route wait. S1265."
+      "provenance": "B596.624 Release the departing source sample under the last local city ID. S1269."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
@@ -669,9 +669,9 @@
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "939561b7a0b2c5853492053b10e1c44652d1aa797fe7111f79fbaf6cc5cc8bb6",
+      "sha256": "3970d1f9800003f34d6ba57aecc58dba85cf278c3ff929ee995b36db5bc466a0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B593.621 Remove lost Guidance contributions using surviving applied levels and building tiers. S1266."
+      "provenance": "B596.624 Forget Guidance plans and dependencies under the last local city ID. S1269."
     },
     "Mod/ResearchChairModel.lua": {
       "sha256": "6eed6c8090d9836166c44250e585f45dda3368bcb0edd8380c716eaef5012485",
@@ -680,9 +680,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "9defe29f836ad7ba05547521ccfd039941349c3613bc3e290350317252cdadf7",
+      "sha256": "3bf50576b59f09f594e2d077cd1c19c9580bf114656c1489bb1a38e0caeb6d9b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B593.621 Recalculate points from surviving applied depths and retain the failed reduction cause. S1266."
+      "provenance": "B596.624 Forget Exchange points and errors under the last local city ID. S1269."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "58c45d805f89f42526e0df23e0dcdec2a11dd353f315b856092cab66d767758a",
+      "sha256": "b5a28dcda1469329d6b8428c9754cc93f2576c422dfbe6f5fd0347d93a2cdfce",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B595.623 Package version 623. S1268."
+      "provenance": "B596.624 Package version 624. S1269."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "1ce7c7d810e4f7fb44d5e9e892c17a34970682515152ba8ec5248ac259375e10",
+      "sha256": "d127912f2894e334d662a4cce6a8e0da8bfd43eb8404c54be5566e253bb96472",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B595.623 Runtime identity. S1268."
+      "provenance": "B596.624 Runtime identity. S1269."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1268 D0078 A0207. CurrentGameplay 312/312 including all 32 exit slots and 103 Expedition training cases. Local evidence only. See Status #expedition-departure.",
-  "source_runtime": "B595.623 / modinfo623 develop, 320 files.",
-  "tested_source_snapshot_sha256": "7341eb842b83e9aeb2d53a8cabb2ba040d215015859d3525253797f0dd74eeba"
+  "source_review": "S1269 D0078 A0207. CurrentGameplay 315/315 and NetworkResearchReceipts 51/51. The 24 exit cases now pass, including 12 prior counterexamples. Local evidence only. See Status #returned-city-exits.",
+  "source_runtime": "B596.624 / modinfo624 develop, 320 files.",
+  "tested_source_snapshot_sha256": "0afc5a1ccb9f5a25a53a99dc0e19840cae549d703f0a4b481ef453bdf37c51a7"
 }

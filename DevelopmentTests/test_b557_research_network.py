@@ -203,7 +203,7 @@ class OwnershipChange(unittest.TestCase):
         l = self.fixture()
         self.capture(l, 'ResearchChair')
         self.assertEqual(l.eval("cc('BUILDING_LIBRARY',cities[2])+cc('BUILDING_UNIVERSITY',cities[2])"), 3)
-        l.execute("cities[2].owner=9;exits.ResearchChair(cities[2],{confirmed=true,origin={owner=0,cityID=2}})")
+        l.execute("cities[2].owner=9;exits.ResearchChair(cities[2],{confirmed=true,origin={owner=0,cityID=2}},{},2)")
         for b in ('LIBRARY', 'UNIVERSITY', 'RESEARCH_LAB'):
             self.assertEqual(l.eval(f"cc('BUILDING_{b}',cities[2])"), 0, b)
         # Every target x bit, exact IDs only (no prefix scan).
@@ -212,7 +212,7 @@ class OwnershipChange(unittest.TestCase):
     def test_exchange_exit_names_its_ten_carriers(self):
         l = self.fixture()
         self.capture(l, 'ResearchExchange')
-        l.execute("exits.ResearchExchange(cities[1],{confirmed=true,origin={owner=0,cityID=1}})")
+        l.execute("exits.ResearchExchange(cities[1],{confirmed=true,origin={owner=0,cityID=1}},{},1)")
         self.assertEqual(l.eval('#removed'), 10)
         self.assertEqual(l.eval("(function()local s={};for _,n in ipairs(removed)do assert(not s[n]);s[n]=true end;return true end)()"), True)
 

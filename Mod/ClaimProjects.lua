@@ -197,9 +197,12 @@ function SPCClaimProjects.Start(P,shared)
  end)end
  for _,name in ipairs({'CityProductionUpdated','CityTransfered','CityInitialized'})do hook(name,wake)end
  if shared.FactChanges then shared.FactChanges.RegisterConsumer('ClaimProjects',function(e)wake(e.player,e.city)end,{kinds={'IDENTITY','POTENTIAL','ACTIVE'}})end
- store.RegisterExit('ClaimProjects',function(c,loss)
+ store.RegisterExit('ClaimProjects',function(c,loss,_,departingCityID)
   store.RemoveOwned(c,loss,markers)
-  local k=key(loss.origin.owner,loss.origin.cityID);rounds.Forget(loss.origin.owner,loss.origin.cityID);dirty[k]=nil;publish(loss.origin.owner,loss.origin.cityID,nil)
+  local pid=loss.origin.owner
+  rounds.Forget(pid,departingCityID)
+  dirty[key(pid,departingCityID)]=nil
+  publish(pid,departingCityID,nil)
  end)
  if shared.TimedProjectReaders then shared.TimedProjectReaders.Attach('ClaimProjects',d)end
 end

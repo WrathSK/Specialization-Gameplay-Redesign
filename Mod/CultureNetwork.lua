@@ -612,9 +612,9 @@ function M.Start(P,shared,trace,onNetwork,onWait)
  end
  bind('PlayerTurnActivated',function(pid)if P.IsTestPlayer(pid)then d.Mark(pid)end end)
  -- Working specialists scale through the native carrier, not a stored/count ledger.
- store.RegisterExit('CultureNetwork',function(c,loss)
+ store.RegisterExit('CultureNetwork',function(c,loss,_,departingCityID)
   assert(store.IsExitTarget(c,loss),'CN_EXIT_UNCONFIRMED');store.RemoveOwned(c,loss,M.Owned)
-  forgetSource(loss.origin.owner,loss.origin.cityID)
+  forgetSource(loss.origin.owner,departingCityID)
   for k,p in pairs(d.records)do if p.owner==loss.origin.owner and p.x==c:GetX() and p.y==c:GetY()then d.records[k]=nil;dependents.Remove(p.owner,p.id);d.errors[k]=nil end end
   d.Mark(loss.origin.owner)
  end)

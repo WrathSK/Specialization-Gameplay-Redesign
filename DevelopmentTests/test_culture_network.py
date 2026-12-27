@@ -198,8 +198,8 @@ class Projection(unittest.TestCase):
  def test_exit_exact_cleanup_isolation_and_wrong_city_protection(self):
   l=fixture();l.execute("""
    complete(4,1);cn.SourceChanged(0,4);cities[1].present.KEEP=true
-   assert(not pcall(exits.CultureNetwork,cities[1],{confirmed=false,origin={owner=0}}))
-   exits.CultureNetwork(cities[1],{confirmed=true,origin={owner=0}})
+   assert(not pcall(exits.CultureNetwork,cities[1],{confirmed=false,origin={owner=0,cityID=1}},{},1))
+   exits.CultureNetwork(cities[1],{confirmed=true,origin={owner=0,cityID=1}},{},1)
    assert(amount(cities[1])==0 and amount(cities[5])==1 and cities[1].present.KEEP)
    shared.NetworkIsolation={Active=function()return true end};assert(cn.ExperimentalNetworkWithdraw(0))
    assert(amount(cities[5])==0);cn.Audit({player=0});assert(amount(cities[5])==0)

@@ -201,9 +201,9 @@ function M.Start(P,shared)
   SPCRuntimeWork.TargetHook(P,Events,'CityRemovedFromMap',data.MarkAudit)
  end
  -- E2 confirmed exit: exact transient IDs owned by this writer; no prefix scan.
- if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('ResearchExchange',function(c,loss)
+ if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('ResearchExchange',function(c,loss,_,departingCityID)
    local ids={};for bit=0,M.Bits-1 do ids[#ids+1]=name(bit)end
    shared.CityProgressionStore.RemoveOwned(c,loss,ids)
-   forget(loss.origin.owner,loss.origin.cityID)
+   forget(loss.origin.owner,departingCityID)
  end)end
 end

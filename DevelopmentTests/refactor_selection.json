@@ -125,6 +125,7 @@
       "test_current_cold_effects.ColdEffects.test_development_reindexes_an_existing_paid_contract",
       "test_city_peaceful_acquisition.PeacefulAcquisition.test_gift_freezes_completed_districts_at_transfer_and_survives_reload",
       "test_city_peaceful_acquisition.PeacefulAcquisition.test_actual_claim_project_offers_gift_candidates_and_settles_only_once",
+      "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
       "test_city_peaceful_acquisition.PeacefulAcquisition.test_return_after_foreign_load_keeps_research_investment_and_uses_current_governor",
       "test_city_ownership_cases.ReturnAdmission.test_next_completion_uses_returned_history_once_without_reload",
       "test_city_ownership_cases.ReturnAdmission.test_later_raze_releases_site_for_one_independent_foundation",
@@ -314,6 +315,8 @@
       "test_network_research_receipts.NetworkResearch.test_no_new_guidance_target_during_reduction",
       "test_network_research_receipts.NetworkResearch.test_failed_exchange_reencoding_never_repairs_from_partial_evidence",
       "test_network_research_receipts.NetworkResearch.test_holder_exit_drops_only_its_record",
+      "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
+      "test_returned_city_exits.NetworkExit.test_culture_forgets_only_the_departing_source_sample",
       "test_network_research_receipts.NetworkResearch.test_loss_sets_and_same_turn_orders",
       "test_network_research_receipts.NetworkResearch.test_independent_centers_and_equal_sources",
       "test_network_research_receipts.NetworkResearch.test_lower_level_and_self_survive_without_granting_growth",
@@ -3011,6 +3014,8 @@
       "test_network_research_receipts.NetworkResearch.test_no_new_guidance_target_during_reduction",
       "test_network_research_receipts.NetworkResearch.test_failed_exchange_reencoding_never_repairs_from_partial_evidence",
       "test_network_research_receipts.NetworkResearch.test_holder_exit_drops_only_its_record",
+      "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
+      "test_returned_city_exits.NetworkExit.test_culture_forgets_only_the_departing_source_sample",
       "test_network_research_receipts.NetworkResearch.test_loss_sets_and_same_turn_orders",
       "test_network_research_receipts.NetworkResearch.test_independent_centers_and_equal_sources",
       "test_network_research_receipts.NetworkResearch.test_lower_level_and_self_survive_without_granting_growth",
@@ -3159,6 +3164,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
+      "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
       "test_expedition_returned_source.ReturnedTrainingExit",
       "test_city_ownership_cases.ReturnAdmission",
@@ -3173,6 +3179,7 @@
       "test_culture_insights_report"
     ],
     "Mod/ResearchChair.lua": [
+      "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
       "test_refactor_baseline.RealConsumers.test_T01_real_chair_honors_city_scope",
       "test_refactor_s5d1",
       "test_refactor_s5d4b2",
@@ -3232,6 +3239,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CultureNetwork.lua": [
+      "test_returned_city_exits.NetworkExit.test_culture_forgets_only_the_departing_source_sample",
       "test_reception_capital.ReceptionCapital.test_insight_changes_only_the_disabled_preview_and_relevant_effects",
       "test_reception_capital.ReceptionCapital.test_content_for_two_receivers_keeps_player_wide_delivery",
       "test_network_source_witness.Culture",
@@ -3547,6 +3555,7 @@
       "test_refactor_s7d3b"
     ],
     "Mod/ClaimProjects.lua": [
+      "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
       "test_refactor_s7d4"
     ],
     "Mod/EngineeringStudyProjects.lua": [
@@ -3782,6 +3791,7 @@
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/ResearchExchange.lua": [
+      "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
       "test_network_research_receipts.NetworkResearch"
     ]
   },

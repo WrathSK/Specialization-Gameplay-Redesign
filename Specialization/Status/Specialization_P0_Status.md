@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1268
-Implementation Build: develop B595.623 / modinfo623. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1269
+Implementation Build: develop B596.624 / modinfo624. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0207
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B595_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B596_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5C.1](#expedition-departure) lets an unfinished Expedition order follow the existing transfer rules when a returned city changes ID and is lost again. |
-| Source and installation | Develop B595.623 / modinfo623 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5C.2](#returned-city-exits) clears local Claim, Research and Culture records using the last ID held by the original owner when a returned city is lost again. |
+| Source and installation | Develop B596.624 / modinfo624 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B and 5C.1 have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission) and [5C.1](#expedition-departure) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1 and 5C.2 have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B595 completes the approved 5C.1 fix for Expedition training in a returned city on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B596 completes the approved 5C.2 cleanup of Claim, Research and Culture records when a returned city changes hands again. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="returned-city-exits"></a>
+### 5C.2 · Claim and network records after a second loss
+
+**B596.624 · LOCAL_SIMULATION_PASS (S1269).** When a city returned with a different ID and changed hands again, the four exit handlers removed the correct buildings but looked up local records by the first registered ID. An active Claim could still try to look up the departed city at the turn boundary. Research summaries and dependencies could still refer to the departed city, and the Culture source cache could keep an unused entry.
+
+**Runtime impact (L3, T01/T02/T06/T08).** Under [D0061](../Design/Shared.md#和平受让多次转手与同址重建) and the [A0207 exit contract](../Architecture/Specialization_v0.1_Architecture.md#和平交割与城市身份), each handler uses the Store's existing fourth argument `departingCityID` after its own withdrawal succeeds. [ClaimProjects](../../Mod/ClaimProjects.lua) clears scheduled work, pending updates and the published view. [ResearchChair](../../Mod/ResearchChair.lua) and [ResearchExchange](../../Mod/ResearchExchange.lua) forget their local records. [CultureNetwork](../../Mod/CultureNetwork.lua) releases only the departing source sample and its count. Receiver cleanup still uses location. Original identity, permanent Insights, passive holds on uncertain network facts, costs and retry rules are unchanged. No new listeners, scans, engine reads, saved fields or repair of earlier exits.
+
+**Regression.** Separate processes ran the [same 24 cases](../../DevelopmentTests/test_returned_city_exits.py) with [B595](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8fb9c2843a158817b40c8d93d318ed5060f089df) and B596. All 12 unchanged-ID controls passed both times. The 8 Claim, 2 Research and 2 Culture cases with changed IDs failed before the fix and now pass. Restoring each old handler individually reproduced its failure. Claim uses Store dispatch. The network fixture supplies the exit arguments to production consumers and checks subsequent notices, surviving cities and a pending route change.
+
+**Additional local controls.** Simulated transfers covered 128 Claim combinations, 256 network departures with Store dispatch, 32 repeated notification sequences and 64 cases with Insights written by the Store. Follow-up checks found no residual Claim work or Research lookups for the lost city. Temporary Culture samples cleared while permanent history survived. Injected marker removal failures held the affected exit until the existing retry succeeded.
+
+**Verification.** `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 315/315 and `--stage NetworkResearchReceipts` passed 51/51 with no skips or new static alarms. The targeted ownership, cleanup, network and capacity regression passed 235/235. Suites overlap. CPython 3.14.8, Lupa 2.8, Lua 5.1 for both registered stages, configured read-only HD database. Input SHA256 `0afc5a1ccb9f5a25a53a99dc0e19840cae549d703f0a4b481ef453bdf37c51a7`. The separate legacy [Culture suite](../../DevelopmentTests/test_culture_network.py) using Lua 5.5 passed 20/26 on both builds with the same five assertion errors and one missing retired `NetworkIsolation.lua` file. Its direct exit case passed.
+
+**Native limit.** [B103](Validation/Results/Specialization_B103_E2_Recapture_Pass.md#observed-facts) establishes that a recaptured city can receive a different ID. A second loss and these stale records were reproduced locally only. No additional B580 test, deployment or game launch.
 
 <a id="expedition-departure"></a>
 ### 5C.1 · Expedition training after a city returns

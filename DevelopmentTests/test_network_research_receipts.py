@@ -791,7 +791,7 @@ click(3,true)
 local x=shared.ResearchExchange
 local c=cities[1];c.owner=9
 local loss={confirmed=true,origin={owner=0,cityID=1}}
-exits.ResearchChair(c,loss);exits.ResearchExchange(c,loss)
+exits.ResearchChair(c,loss,{},1);exits.ResearchExchange(c,loss,{},1)
 assert(guide(c)==0 and points(1)==0)
 assert(not chair.Summary(0,1).level and not x.Summary(0,1).points)
 assert(chair.Summary(0,3).total==7)

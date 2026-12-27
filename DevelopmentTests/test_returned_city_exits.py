@@ -1,0 +1,178 @@
+"""5C.2. Real Claim/Store and network consumers under Lua 5.1.
+
+The network fixture supplies the Store exit arguments and native city/route facts.
+The Claim fixture exercises the Store's own dispatch on both sides of a return.
+"""
+from itertools import product
+import unittest
+from unittest.mock import patch
+
+from lupa.lua51 import LuaRuntime
+
+import test_store_write_boundaries as cities
+from test_city_peaceful_acquisition import SETUP as TRANSFERS
+from test_network_research_receipts import MIXED, session
+from test_pu07a_completion_scope import SETUP as CLAIMS
+
+
+LOOKUPS = """
+function watchCity(id)
+ local get=Players[0].GetCities;local hits=0
+ Players[0].GetCities=function(player)
+  local all=get(player);local find=all.FindID
+  all.FindID=function(t,cid)
+   if cid==id then hits=hits+1 end
+   return find(t,cid)
+  end
+  return all
+ end
+ return function()return hits end
+end
+"""
+
+
+class ClaimExit(unittest.TestCase):
+    def test_returned_claim_drops_view_and_work_without_another_queue_notice(self):
+        for changed, marker, active, queued in product((False, True), repeat=4):
+            with self.subTest(changed=changed, marker=marker, active=active, queued=queued):
+                with patch.object(cities, 'LuaRuntime', LuaRuntime), \
+                        patch.object(cities, 'instrument_store', lambda source: source):
+                    lua = cities.fixture()
+                lua.execute(CLAIMS)
+                lua.execute(TRANSFERS.replace("T.start()\n", ""))
+                lua.execute(LOOKUPS + """
+                local changed,marker,active,queued=...
+                local c,peer=aCity,bCity
+                local store,claims=shared.CityProgressionStore,shared.ClaimProjects
+                local original=c:GetID()
+                local id=changed and 902 or original
+                local key=T.key(c)
+                local function publish()Events.GameCoreEventPublishComplete.Fire()end
+                local function handover(to,cid)
+                 local owner=c:GetOwner()
+                 mapTransfer(c,to,cid);final(c,CityTransferTypes.BY_GIFT,owner);publish()
+                end
+                local finishes=0
+                local function start(city)
+                 local q=city.q
+                 q.size=1;q.target='PROJECT_SPC_CLAIM_RESEARCH'
+                 q.GetCurrentProductionTypeHash=function()return 101 end
+                 q.FinishProgress=function()finishes=finishes+1 end
+                 claims.Request(0,{CityID=city:GetID(),Project=q.target,StartTurn=T.now()})
+                 assert(store.ClaimState(0,city).timer.stage=='ACTIVE')
+                end
+                handover(6,448);T.turn(1)
+                if not marker then c.s.values.TOKEN=nil end
+                handover(0,id)
+                assert(T.props()[key].current.cityID==id and c.q.buildings[201])
+                if active then start(c)end
+                start(peer);publish()
+                local k,other='0:'..id,'0:'..peer:GetID()
+                assert(claims.views[k].stage==(active and 'ACTIVE' or 'AVAILABLE'))
+                local prior=claims.views[other]
+                mapTransfer(c,9,907)
+                if queued then Events.CityProductionUpdated.Fire(0,id)end
+                final(c,CityTransferTypes.BY_GIFT,0)
+                local r=T.props()[key]
+                assert(store.Status(c).exitStatus=='WITHDRAWN' and r.loss.origin.cityID==original)
+                assert(not r.claimTimer and not r.claim and not c.q.buildings[201])
+                assert(not claims.views[k],'LOST_CLAIM_VIEW')
+                -- Both the next publish and the turn boundary must ignore this city.
+                local hits=watchCity(id)
+                publish();Events.PlayerTurnDeactivated.Fire(0);publish()
+                assert(hits()==0 and not claims.views[k] and finishes==0,'LOST_CLAIM_WORK')
+                assert(claims.views[other]==prior and store.ClaimState(0,peer).timer.deactivated)
+                """, changed, marker, active, queued)
+
+
+# The six network owners receive distinct tickets and the Store's original,
+# foreign and departing IDs. The native event order models a conquest.
+DEPARTURE = """
+function depart(id,original,trader)
+ local c=cities[id];local x,y=c:GetX(),c:GetY()
+ cities[id]=nil
+ if id==capitalID then capitalID=2 end
+ c.owner=9;c.id=901;c.GetX=function()return x end;c.GetY=function()return y end
+ fixtureDrain=true
+ GameEvents.CityBuilt.Fire(9,901,x,y);GameEvents.CityConquered.Fire(9,0,901,x,y)
+ Events.CityRemovedFromMap.Fire(0,id);Events.CityAddedToMap.Fire(9,901,x,y);Events.CityInitialized.Fire(9,901,x,y)
+ local loss={confirmed=true,origin={owner=0,cityID=original,x=x,y=y},target={owner=9,cityID=901,x=x,y=y}}
+ for _,name in ipairs({'NetworkBridge','CultureNetwork','NetworkReception','ResearchChair','ResearchExchange','StandardizationEffects'})do
+  exits[name](c,loss,{},id)
+ end
+ Events.CityTransfered.Fire(9,901,0,-1173539618)
+ fixtureDrain=false;fixturePublication()
+ local keep={}
+ for row in routes:gmatch('[^;]+')do
+  if tonumber(row:match('(%d+)$'))~=trader then keep[#keep+1]=row end
+ end
+ units[trader]=nil;routes=table.concat(keep,';');routeN=#keep;routeCount=routeN
+ confirm();fire('PlayerTurnActivated',0);fixturePublication()
+ assert(not view(id) and not net.players[0].input.cities[id] and fc.retained==0)
+ return c
+end
+"""
+
+
+class NetworkExit(unittest.TestCase):
+    def test_guidance_and_exchange_forget_the_departing_holder(self):
+        for cid, changed in product((1, 3), (False, True)):
+            with self.subTest(city=cid, changed=changed):
+                lua = session(MIXED)
+                lua.execute(DEPARTURE)
+                lua.execute(LOOKUPS + """
+                local id,original=...
+                click(3,true)
+                assert(guide(cities[1])==7 and points(1)==4 and guide(cities[3])==7)
+                local c=depart(id,original,id==1 and 10 or 11)
+                assert(guide(c)==0)
+                for bit=0,SPCResearchExchange.Bits-1 do
+                 assert(not c.present['BUILDING_SPC_RESEARCH_EXCHANGE_'..bit])
+                end
+                local a,b=chair.Summary(0,id),shared.ResearchExchange.Summary(0,id)
+                assert(a.total==nil and b.points==nil,'LOST_RESEARCH_SUMMARY')
+                local hits=watchCity(id)
+                if id==1 then
+                 assert(guide(cities[3])==0);click(3,false);click(3,true)
+                else
+                 assert(points(1)==2)
+                 for i=1,2 do
+                  fc.Emit({owner=0,cityID=1,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+                  fixturePublication()
+                 end
+                end
+                assert(hits()==0 and fc.retained==0,'LOST_RESEARCH_DEPENDENCY')
+                """, cid, 101 if changed else cid)
+
+    def test_culture_forgets_only_the_departing_source_sample(self):
+        for changed, pending in product((False, True), repeat=2):
+            with self.subTest(changed=changed, pending=pending):
+                lua = session(MIXED + """
+                cities[5].kind='CULTURE';cities[5].active=4;cities[5].potential=4;complete(5,2)
+                """)
+                lua.execute(DEPARTURE)
+                lua.execute("""
+                local original,pending=...
+                click(3,true);assert(amount(cities[3])==2)
+                -- Test-only observation of the bounded source cache. No production API.
+                local function up(fn,key)
+                 for i=1,100 do
+                  local name,value=debug.getupvalue(fn,i)
+                  if name==key then return value end
+                  if not name then break end
+                 end
+                 error(key)
+                end
+                local forget=up(exits.CultureNetwork,'forgetSource')
+                local samples,counts=up(forget,'sourceSamples'),up(forget,'sourceCounts')
+                assert(counts[0]==2 and samples['0:4'].eligible and samples['0:5'].eligible)
+                if pending then dirty();assert(amount(cities[3])==2 and counts[0]==2)end
+                depart(4,original,12)
+                assert(amount(cities[3])==1 and not cn.records['0:4'])
+                assert(not cn.records['0:3'].contributions[4] and cn.records['0:3'].contributions[5])
+                assert(not samples['0:4'] and samples['0:5'].eligible and counts[0]==1,'LOST_CULTURE_SAMPLE')
+                """, 101 if changed else 4)
+
+
+if __name__ == '__main__':
+    unittest.main()
