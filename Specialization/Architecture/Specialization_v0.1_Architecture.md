@@ -1,12 +1,12 @@
-# Specialization v0.1 Architecture — A0208
+# Specialization v0.1 Architecture — A0209
 
 Document Owner: Codex
-Architecture Revision: A0208
-Design Spec Synced Through: D0078
-Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
-Latest Accepted Design Revision: D0078
-Latest Accepted Design SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
-Sync Status: D0078_SYNCED_FOUR_PROFESSION_CONTRACTS
+Architecture Revision: A0209
+Design Spec Synced Through: D0079
+Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
+Latest Accepted Design Revision: D0079
+Latest Accepted Design SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
+Sync Status: D0079_SYNCED_FOUR_PROFESSION_CONTRACTS
 Implementation / live evidence: see Status CURRENT and Workflow/Authority.json; this document defines target contracts, not a parallel deployment ledger.
 
 ## CURRENT AUTHORITATIVE STATE
@@ -21,6 +21,7 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 | D0067, D0073–D0074 | [Capacity, withdrawal and ownership](#事实保存与当前资格) determine ACTIVE. |
 | D0068–D0070 | [Research, housing and commercial effects](#收益应用与玩家呈现) consume current facts. Project commitments and signed terms have distinct lifetimes. |
 | D0072, D0075–D0078 | [Route purposes, network contributions and reception](#网络与跨context数据), costs, research roles and published city details. |
+| [D0079](../Design/Design_ChangeLog.md#accepted-d0079--2026-12-27) | [Expedition training orders](#考察团训练期间失城) after permanent destruction. The existing team keeps its national place and may choose a new archive. |
 
 ### Engineering principles
 
@@ -74,21 +75,22 @@ A0188 承接[城市易主规则](../Design/Shared.md#和平受让多次转手与
 
 ### Direct destruction of an investment city
 
-The [Store](../../Mod/CityProgressionStore.lua) alone decides whether removal evidence proves permanent destruction. When destruction ends an active tenure, the Store verifies the saved record by reading it back and releases the site. It then calls `RegisterDestruction` subscribers with the last local owner, city ID and permanent token. If a transfer already ended that tenure, subsequent razing emits no second termination. Destruction has no live foreign endpoint or transfer ticket. [Composition](../../Mod/RuntimeComposition.lua) reserves the two investment duties before startup. The Store records a failed callback by name and token. The other duty can still run and the committed identity stands.
+The [Store](../../Mod/CityProgressionStore.lua) confirms permanent destruction from removal and site evidence. When destruction ends an active tenure, it verifies the saved record by readback and releases the site. It calls `RegisterDestruction` subscribers with the last local owner, city ID, permanent token and old city coordinates, in that order. Subsequent razing after transfer emits no second exit. [Composition](../../Mod/RuntimeComposition.lua) reserves the two investment duties and [Expedition training](#考察团训练期间失城) at startup. A failed callback leaves its cause, subscriber name and token in the production error record. Independent subscribers still run.
 
 [Capital](../../Mod/CapitalInvestment.lua) keeps only the locked S tokens of open contracts for routing, at most three per source. Load reconciliation seeds these links and confirmed writes update them. The notice selects the affected source records and domains before any live city lookup. [Development](../../Mod/DevelopmentInvestment.lua) uses its existing source and target occupancy indexes in both directions. Only a surviving target needs physical withdrawal. Unconfirmed withdrawal keeps the target occupied until ordinary reconciliation succeeds.
 
 Both owners re-read committed references. A `DESTROYED` key ends the outstanding contract once under the [investment rules](#commerce-and-irreversible-actions). No payout, refund, reroll or protection adjustment follows. Normal load and turn reconciliation also recognizes this terminal state. Settlement of unrelated domains keeps its own timing. No new saved fields or native events are required.
 
-### 考察团训练城易主
+<a id="考察团训练城易主"></a>
+### 考察团训练期间失城
 
-[训练控制器](../../Mod/ExpeditionTraining.lua) 用 `departingCityID` 匹配待处理订单的 `sourceCity`。匹配后仍须核对主人、位置、来源绑定和本次退出凭据。已成团的单位沿用下节的归档规则。
+[Training](../../Mod/ExpeditionTraining.lua) uses the last local owner, city ID, coordinates and permanent token to identify the saved source. On transfer, the Store supplies `departingCityID` and a live handover endpoint. The existing ticket, binding and marker withdrawal checks still apply. On [confirmed destruction](#direct-destruction-of-an-investment-city), the committed endpoint identifies the lost source. The callback never reads a replacement city's queue or removes its markers.
 
-城市 Store 负责确认交割、原城市绑定及训练准入标记的撤除。训练控制器将它们与同一张已入队订单核对。单位侧沿用现有玩家记录保存这一结果，来源丢失通知和外方队列均不能单独解除名额。随后在事件发布结束或同构建读档边界核对该玩家的单位名册及离图间谍数量。没有出生、完成或存续凭据、名册可识别且离图数为零时，才结束预留。正向凭据、身份不明的离图间谍或取样期间出现的新通知保留名额。后续相关单位或读取接口变化可重新核对。独立单位的归档城变更沿用[既有边界](v2/P0_N_Expedition.md#v01-scope-decisions-user-2026-10-16)。[文化设计](../Design/Culture.md#四级人文考察团)
+For a matching confirmed unfinished order, the [Gate](../../Mod/ExpeditionSpyGate.lua) records the cause in the existing `HELD` state. The order no longer needs its queue reader. A late birth or completion receipt vetoes release. Only a stable event publication or same-build load can release the national place, after excluding receipts, existing teams and any untyped off-map spies. The Gate checks the current unit roster and requires a reliable off-map count of zero. A changed reservation, unit notification or replaced reader invalidates the sample. Further checks use the existing input stamp and load boundary. Unconfirmed reservations, ambiguous evidence and independent failures keep the place reserved. [Player rules](../Design/Culture.md#四级人文考察团)
 
 ### 已成团的考察团更换归档城
 
-城市存储确认交割后，沿现有训练退出回调核对原主人、归档城位置及城市记录标识。已成团时由单位记录保存归档失效，结束未完成任务，按原有活动协议释放本团占用的休眠。只有一次读取失败时，继续区分未确认的来源与正式易主。既有单位身份和在途抵达仍按原有证据核实。
+For a formed team, Training matches the current archive reference against the confirmed handover or destruction endpoint. The team's present coordinates can be abroad. A temporary source lookup failure does not authorize reattachment. The Gate's existing `LoseArchive` ends any unfinished mission without credit, releases only sleep owned by that team and preserves identity, naming, travel and national capacity. Earned Insights and used quotas stay in their original city record. A new city at the site starts separately.
 
 单位面板根据已发布的状态显示“选择归档城市”。打开时才读取本玩家的城市身份，确认时重新核对所选城市、单位及这次选择所依据的记录版本。只修改该团的归档绑定；已获得的见闻及其成功名额保存在各自的城市记录。投资生命周期另见[商业合同](#commerce-and-irreversible-actions)。[玩家规则](../Design/Culture.md#来源易主与重新挂靠)
 

@@ -27,7 +27,7 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0072--d0071--d0070--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+## Current accepted content — D0079 / D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
@@ -35,11 +35,13 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 |---|---|
 | 共同规则／容量／Tier／网络／恢复 | [Shared D0078](Shared_D0078.json) |
 | 科研 | [Research D0078](Research_D0078.json) |
-| 文化 | [Culture D0078](Culture_D0078.json) |
+| 文化 | [Culture D0079](Culture_D0079.json) |
 | 商业 | [Commerce D0074](Commerce_D0074.json) |
 | 工业 | [Industry D0074](Industry_D0074.json) |
 
 军事、港口现行内容见 [Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。下文按修订追溯，历史段落中的“当前”只指该次修订。共同规则按上表现行版本读取。专业文件内的 `shared_contract_ref` 按 [D0074 接受记录](../Design_ChangeLog.md#accepted-d0074--2026-12-17)保留 D0069。
+
+D0079 将训练期间失城的考察团订单与名额规则扩展到确认永久毁城的情况。[接受记录](../Design_ChangeLog.md#accepted-d0079--2026-12-27)
 
 D0078 规定达到来源资格的城市免费获得自身网络效果，科研城不计作自身学术协作接收城（[接受记录](../Design_ChangeLog.md#accepted-d0078--2026-12-22)）。
 

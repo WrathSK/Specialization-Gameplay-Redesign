@@ -112,6 +112,7 @@
       "test_commerce_held_increase.HeldIncrease.test_route_proof_reconciles_the_withheld_increase",
       "test_expedition_archive.ArchiveChoice.test_verified_exit_cold_load_and_free_choice_without_governor",
       "test_expedition_archive.MissionLoss.test_next_mission_uses_chosen_archive_and_its_own_quota",
+      "test_expedition_archive.ArchiveUI.test_archive_replaces_both_actions_for_only_the_selected_team",
       "test_expedition_archive.ArchiveUI.test_city_picker_confirms_without_native_dispatch",
       "test_network_boost_retirement.Retirement.test_work_cleanup_keeps_its_two_lifecycle_signals",
       "test_network_boost_retirement.Retirement.test_confirmed_exit_waits_for_the_remaining_work",
@@ -152,6 +153,16 @@
       "test_investment_destruction.Destruction.test_separate_lua_session_before_removal_pending_and_confirmed",
       "test_investment_destruction.Destruction.test_failed_credit_owner_does_not_block_independent_development_owner",
       "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
+      "test_expedition_destruction.Destruction.test_direct_loss_and_controls",
+      "test_expedition_destruction.Destruction.test_mission_abroad_keeps_earned_history_and_releases_only_owned_sleep",
+      "test_expedition_destruction.Destruction.test_name_confirmation_and_travel_still_require_the_same_team",
+      "test_expedition_destruction.Destruction.test_pending_order_waits_for_quiet_publish_and_fresh_absence",
+      "test_expedition_destruction.Destruction.test_partial_order_or_positive_receipt_never_authorizes_replacement",
+      "test_expedition_destruction.Destruction.test_unconfirmed_site_or_failed_city_write_never_detaches",
+      "test_expedition_destruction.Destruction.test_separate_vm_pending_and_committed_loss",
+      "test_expedition_destruction.Destruction.test_rebound_archive_is_the_only_current_source",
+      "test_expedition_destruction.Destruction.test_write_failure_records_the_cause_without_replaying_destruction",
+      "test_expedition_destruction.Destruction.test_shared_notice_is_local_and_failed_training_does_not_block_investments",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3178,6 +3189,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
+      "test_expedition_destruction.Destruction",
       "test_investment_destruction.Destruction",
       "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
@@ -3218,6 +3230,7 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/RuntimeComposition.lua": [
+      "test_expedition_destruction.Destruction.test_shared_notice_is_local_and_failed_training_does_not_block_investments",
       "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
       "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
       "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
@@ -3524,6 +3537,7 @@
       "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload"
     ],
     "Mod/ExpeditionSpyStore.lua": [
+      "test_expedition_destruction.Destruction",
       "test_refactor_s7b1"
     ],
     "Mod/CrewProjects.lua": [
@@ -3610,6 +3624,7 @@
       "test_refactor_s9b3"
     ],
     "Mod/ExpeditionSpyGate.lua": [
+      "test_expedition_destruction.Destruction",
       "test_refactor_s9b3",
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
@@ -3761,6 +3776,7 @@
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/ExpeditionTraining.lua": [
+      "test_expedition_destruction.Destruction",
       "test_expedition_returned_source.ReturnedTrainingExit",
       "test_shared_diagnostics.ExpeditionIsolation"
     ],

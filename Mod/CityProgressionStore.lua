@@ -1686,7 +1686,7 @@ function SPCCityProgressionStore.Start(P,shared)
    if r.loss then return end
    local from=r.destroyed.from
    for name,fn in pairs(destructions)do
-    local ok,err=pcall(fn,from.owner,from.cityID,token)
+    local ok,err=pcall(fn,from.owner,from.cityID,token,from.x,from.y)
     if not ok then SPCSafeCallbacks.Record(shared,'Store:destroy:'..name..':'..token,err)end
    end
   end

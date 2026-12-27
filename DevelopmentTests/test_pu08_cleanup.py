@@ -127,7 +127,8 @@ class Required(unittest.TestCase):
   rows=declarations();self.assertEqual(len(rows),36)
   self.assertEqual(sum(ex is not None for _,ex,_,_ in rows),32);self.assertEqual(sum(ret is not None for _,_,ret,_ in rows),24)
   self.assertEqual([(owner,dead)for owner,_,_,dead in rows if dead],
-                   [('CapitalInvestment','CapitalInvestment'),('DevelopmentInvestment','DevelopmentInvestment')])
+                   [('CapitalInvestment','CapitalInvestment'),('DevelopmentInvestment','DevelopmentInvestment'),
+                    ('ExpeditionTraining','ExpeditionTraining')])
   files={'Dialogue':'GreatWorkFacts','ResearchManuscript':'ResearchManuscriptProjects'}
   for owner,ex,ret,dead in rows:
    source=(ROOT/'Mod'/(files.get(owner,owner)+'.lua')).read_text()if owner!='LegacyCleanup'else entry('LegacyCleanup')
@@ -136,7 +137,7 @@ class Required(unittest.TestCase):
    if dead:self.assertIn("RegisterDestruction('"+dead+"'",source)
   self.assertEqual(len({ex for _,ex,_,_ in rows if ex}),32);self.assertEqual(len({ret for _,_,ret,_ in rows if ret}),24)
   self.assertFalse(any(o in {'CopyYields','StandardizationDiscount','CarrierHealthTrace','ReadinessSummary','HalfYieldProbe'}for o,_,_,_ in rows))
-  measure('PU08_fixed_duties',{'owners':36,'exit_slots':32,'return_slots':24,'destruction_slots':2,'new_native_reads_or_events':0,'scope':'static review of current Gameplay declarations'})
+  measure('PU08_fixed_duties',{'owners':36,'exit_slots':32,'return_slots':24,'destruction_slots':3,'new_native_reads_or_events':0,'scope':'static review of current Gameplay declarations'})
  def test_actual_full_Gameplay_reserves_duties_before_any_later_Start(self):
   from refactor_defect_fixtures import startup
   c=startup();c.execute("""
@@ -151,12 +152,12 @@ class Required(unittest.TestCase):
   c.execute("""
   local n=0
   for owner,fn in pairs(requiredDestructions)do
-   assert(owner=='CapitalInvestment' or owner=='DevelopmentInvestment')
-   local ok,err=pcall(fn,0,101,'token')
+   assert(owner=='CapitalInvestment' or owner=='DevelopmentInvestment' or owner=='ExpeditionTraining')
+   local ok,err=pcall(fn,0,101,'token',2,5)
    assert(not ok and err:find('CLEANUP_OWNER_UNAVAILABLE '..owner))
    n=n+1
   end
-  assert(n==2)
+  assert(n==3)
   """)
  def test_entire_ordinary_start_order_matches_fixed_before_source(self):
   before=subprocess.check_output(['git','show',BASE+':Mod/Gameplay.lua'],cwd=ROOT,text=True)

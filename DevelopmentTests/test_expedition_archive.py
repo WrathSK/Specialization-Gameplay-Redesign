@@ -182,7 +182,10 @@ class ArchiveUI(unittest.TestCase):
         assert(#a.SPECIFIC==1 and not a.SPECIFIC[1].disabled)
         old.SPECIFIC[1].CallbackFunc();old.SPECIFIC[2].CallbackFunc()
         assert(routed==0)
+        local open,opened=SPCExpeditionSpyUI.Open
+        SPCExpeditionSpyUI.Open=function(...)opened=open(...);return opened end
         a.SPECIFIC[1].CallbackFunc();assert(routed==1 and routes[1].mode=='ARCHIVE' and routes[1].id==40)
+        assert(opened and refreshEventDepth==0,'ARCHIVE_OPEN_DID_NOT_RETURN')
         """)
 
     def test_city_picker_confirms_without_native_dispatch(self):

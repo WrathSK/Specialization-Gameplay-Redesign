@@ -3,8 +3,19 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0078
+Latest Accepted Design Revision: D0079
 Document State: ACCEPTED
+
+## Accepted D0079 — 2026-12-27
+
+负责人确认将 D0063 适用于训练城永久毁灭的情况。只有该城已确认、尚未完成的考察团训练订单作废。原主人没有单位出生或生产完成凭据，且能够可靠排除仍有考察团时，其他文化四级城才可重新训练。单位去向不明时保留全国名额。
+
+已成团的单位沿用 D0061 的永久毁城规则和 D0065 的重新挂靠规则。训练费用、全国上限、见闻及其成功额度归属均不变。见[人文考察团](Culture.md#四级人文考察团)。实施与验证范围见[5D.2](../Status/Specialization_P0_Status.md#expedition-destruction)。
+
+Accepted Spec SHA256: `85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957`
+- [Culture D0079](Content/Culture_D0079.json) SHA256 `72b7fb47d97cb7ac7136f1dfda2c208244033ff0c49ff85e787e016d2bd119ec`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/08d34e26bab7c19716e8c4ea44a42a841f6f0137/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0078 — 2026-12-22
 

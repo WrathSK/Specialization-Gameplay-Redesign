@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1270
-Implementation Build: develop B597.625 / modinfo625. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0208
-Design Revision Reviewed: D0078
-Latest Accepted Design Revision: D0078
-Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B597_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Status Revision: S1271
+Implementation Build: develop B598.626 / modinfo626. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0209
+Design Revision Reviewed: D0079
+Latest Accepted Design Revision: D0079
+Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
+Work State: B598_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5D.1](#investment-destruction) ends outstanding investments when the Store confirms permanent destruction. Surviving targets lose the building bonus and become available again. |
-| Source and installation | Develop B597.625 / modinfo625 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5D.2](#expedition-destruction) voids confirmed unfinished Expedition orders on permanent city destruction. Surviving teams can choose a new archive. |
+| Source and installation | Develop B598.626 / modinfo626 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2 and [5D.1](#investment-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction) and [5D.2](#expedition-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B597 completes approved 5D.1 for confirmed permanent destruction of investment cities. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B598 completes approved 5D.2 for Expedition orders and archives after confirmed destruction. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="expedition-destruction"></a>
+### 5D.2 · Expedition orders and archives after confirmed destruction
+
+**B598.626 · LOCAL_SIMULATION_PASS (S1271).** [D0079](../Design/Design_ChangeLog.md#accepted-d0079--2026-12-27) extends D0063 to confirmed permanent destruction of the training city. On [B597](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/08d34e26bab7c19716e8c4ea44a42a841f6f0137), destruction could leave an unfinished order holding the national place or a surviving team without a way to select another archive. The [Store](../../Mod/CityProgressionStore.lua) now supplies the old coordinates along with the last local owner, city ID and permanent token. Composition reserves Training alongside the two [investment owners](#investment-destruction). Destruction after a completed handover sends no second exit.
+
+**Order and team.** [Training](../../Mod/ExpeditionTraining.lua) reads one player record and matches the saved reference. An unrelated notice needs no unit scan. A verified unfinished order uses the existing saved stop field with a distinct cause. The next stable publish or same-build load can release the place only after the receipt, off-map and roster checks. A changed sample or ambiguous evidence keeps the place reserved. Unchanged idle pulses do not repeat the scan. For a formed team, the [Gate](../../Mod/ExpeditionSpyGate.lua) matches its current archive even while abroad. It ends unfinished work without credit, releases only owned sleep and preserves naming, arrival and past Insights. No new save field, native subscription, retry or UI path. [Contract](../Architecture/Specialization_v0.1_Architecture.md#考察团训练期间失城)
+
+**L3 verification (T01, T02, T04, T05, T06, T08).** The same [10 methods and 185 cases](../../DevelopmentTests/test_expedition_destruction.py) ran in separate processes with the B597 and B598 modules. B597 passed 108, B598 passed all 185. In the original 120-case comparison all 12 order and 12 team failures now pass. The 72 transfer and 24 unrelated controls stayed green. Additional checks cover in-flight ID replacement, task and history ownership, late receipts, reader replacement, 12 fresh Lua VM loads, absent optional observers and injected startup and write failures. The real Store, Training, Gate, save cell, UI queue reader and both investment owners ran with simulated native objects, events and property storage. A failed subscriber leaves the other exits independent.
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 339/339 with no skips or new static alarms, including the ten methods above. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Source input SHA256 `f7943920bd2d9bc870772dde183c10555d1cd55f60a8bbcc94dafdc96426e379`. Separate overlapping coverage passed 140/140 with `python3 -B -m unittest -q test_expedition_training test_expedition_training_source_loss test_expedition_archive test_expedition_returned_source test_expedition_training_trace_integration test_pu08_cleanup test_investment_destruction` with DevelopmentTests on PYTHONPATH.
+
+**Test fixture.** The previous archive button assertion counted a routed event even when the Lua 5.1 [refresh double](../../DevelopmentTests/refresh_fixture.py) failed on `table.pack` before returning. The [button check](../../DevelopmentTests/test_expedition_archive.py) now requires a successful open and a balanced refresh depth. Local result packing preserves trailing nils in Lua 5.1 and 5.5 without adding global functions. The three related fixture suites passed 63/63 (`test_expedition_spy_task.UIIsolation`, `test_expedition_spy_activity_integration`, `test_expedition_spy_activity_ui`). Production UI is unchanged.
+
+**Native limit.** [B559](../Reports/Technical/Native_Engine_Observations.md#city-ownership) observed conquest before razing. Direct destruction while training or maintaining a team archive is a simulated trigger. No native acceptance or deployment. The installed [B580 reception test](#b580-plan) remains separate.
 
 <a id="investment-destruction"></a>
 ### 5D.1 · Investment contracts after confirmed destruction

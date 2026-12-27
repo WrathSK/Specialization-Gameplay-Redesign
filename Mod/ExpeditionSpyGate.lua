@@ -369,7 +369,8 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   state.phase='HELD';state.stop=reason(err);state.errorStep=step;state.errorDetail=detail(err)
   logFailure(state.stop,state.errorStep,state.errorDetail)
   if state.owner and not storeBlocked then
-   local ok,err=pcall(save);if not ok then state.stop=reason(err);state.activityMode='BLOCKED' end
+   local ok,err=pcall(save)
+   if not ok then state.stop=reason(err);state.activityMode='BLOCKED';return err end
   end
  end
  -- Compare raw engine names only; displayed/localized city text is never city authority.
@@ -919,7 +920,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
  function T.Read(pid)
   load(pid);local v=savedState();v.blocked=storeBlocked;return v
  end
- -- Called by the existing verified city-exit duty, after matching the old archive reference.
+ -- Both verified exits match the current archive reference before detaching the team.
  function T.LoseArchive(pid,ref,key)
   assert(not busy and not storeBlocked and state.owner==pid and state.teamKey==key and state.sourceRef==ref,'ARCHIVE_EXIT_CHANGED')
   if state.stop==archiveLost then return true end
@@ -1003,26 +1004,34 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   assert(not storeBlocked and envelope==reservation and capacityEvents==unitEvents and noNewReceipt(),'TRAINING_OUTCOME_UNKNOWN')
   state={owner=pid,phase='ENDED'};save();publishActivity()
  end
- -- This reason is recorded only by the matching, verified city-exit duty.
+ -- The verified city exit voids the order. A separate unit sample releases the place.
  T.TransferredOrder='TRAINING_ORDER_VOID_ON_TRANSFER'
- function T.MarkTransferredOrder(pid,token)
+ T.DestroyedOrder='TRAINING_ORDER_VOID_ON_DESTRUCTION'
+ function T.PendingRelease(s)
+  return s.phase=='HELD' and (s.stop==T.TransferredOrder or s.stop==T.DestroyedOrder)
+ end
+ function T.VoidOrder(pid,token,reason)
   assert(not storeBlocked and state.owner==pid and state.trainingToken==token and state.trainingQueued
    and (state.phase=='TRAINING' or state.phase=='HELD' and state.stop=='TRAINING_SOURCE_CHANGED'),'TRAINING_RESERVATION_CHANGED')
-  state.phase='HELD';state.stop=T.TransferredOrder;state.errorStep=nil;state.errorDetail=nil
+  state.phase='HELD';state.stop=reason;state.errorStep=nil;state.errorDetail=nil
   save();publishActivity()
  end
- function T.ReleaseTransferredOrder(pid,token,offMap)
-  if storeBlocked or busy or capacityObserverFailed or state.owner~=pid or state.phase~='HELD'
-   or state.stop~=T.TransferredOrder or state.trainingToken~=token or not state.trainingQueued
+ function T.ReleaseVoidedOrder(pid,token,offMap)
+  if storeBlocked or busy or capacityObserverFailed or state.owner~=pid or not T.PendingRelease(state)
+   or state.trainingToken~=token or not state.trainingQueued
    or state.trainingBorn or state.trainingCompleted or state.trainingReceiptTurn
    or state.unitID or state.createdID or state.teamKey then return false end
   local reservation,unitEvents=envelope,capacityEvents
   if type(offMap)~='function' or offMap(pid)~=0 or #list(pid,true)~=0 then return false end
   if storeBlocked or busy or capacityObserverFailed or envelope~=reservation or capacityEvents~=unitEvents
-   or state.stop~=T.TransferredOrder or ExposedMembers.SPC_ExpeditionOffMapCount~=offMap then return false end
+   or not T.PendingRelease(state) or ExposedMembers.SPC_ExpeditionOffMapCount~=offMap then return false end
   state={owner=pid,phase='ENDED'};save();publishActivity();return true
  end
- function T.Hold(err)hold(err);publishActivity()end
+ function T.Hold(err)
+  local writeError=hold(err)
+  if writeError then SPCSafeCallbacks.Record(shared,'ExpeditionTraining:hold:'..state.owner..':'..state.sourceCity,writeError)end
+  publishActivity()
+ end
 
  function data.Request(pid,p)
   if not P.IsTestPlayer(pid) or type(p)~='table' or type(p.Token)~='string' or #p.Token==0 or #p.Token>100 then return end

@@ -28,6 +28,14 @@ function SPCExpeditionTraining.Start(P,shared,listener)
  local function missingTrainingSource(s)
   return s.phase=='HELD' and s.stop=='TRAINING_SOURCE_CHANGED' and s.trainingToken~=nil and not s.unitID and not s.teamKey
  end
+ local function unfinishedOrder(s)
+  return s.trainingQueued and not s.trainingBorn and not s.trainingCompleted and not s.trainingReceiptTurn
+   and not s.unitID and not s.createdID and not s.teamKey
+ end
+ local function scheduleReleaseCheck()
+  -- A void order no longer needs the original city's queue reader.
+  waitingReader=nil;readerAttempts=0;dirty=true
+ end
  local function watchOrder(s)watchedOwner,watchedCity,watchedToken,positiveReceipt=s.owner,s.sourceCity,s.trainingToken,false end
  local function noNewReceipt()return watchedOwner~=nil and not positiveReceipt end
  local function city(pid,id)return Players[pid] and Players[pid]:GetCities():FindID(id)end
@@ -164,14 +172,14 @@ function SPCExpeditionTraining.Start(P,shared,listener)
   if not sameIdentity(latestRequest,attempt)then return end -- a newer accepted request owns publication
   lastToken=p.Token;lastReply=v;ExposedMembers.SPC_ExpeditionTrainingReply=v
  end
- -- A late positive receipt vetoes release. A team appearing after handover
+ -- A late positive receipt vetoes release. A team appearing after city loss
  -- cannot be attributed to this order by position or unit type alone.
  local function lossReceipt(pid,sourceID)
   if watchedOwner==pid and (sourceID==nil or sourceID==watchedCity)then
    positiveReceipt=true
   end
   local s=T.Read(pid)
-  if (missingTrainingSource(s) or s.phase=='HELD' and s.stop==T.TransferredOrder)
+  if (missingTrainingSource(s) or T.PendingRelease(s))
    and (sourceID==nil or s.sourceCity==sourceID)then
    T.Hold(conflict)
    return true
@@ -242,15 +250,18 @@ function SPCExpeditionTraining.Start(P,shared,listener)
  function d.Pulse(pid,recovery,published)
   if not P.IsTestPlayer(pid)then return end
   local s=T.Read(pid)
-  if s.phase=='HELD' and s.stop==T.TransferredOrder then
+  if T.PendingRelease(s) then
    local read=ExposedMembers.SPC_ExpeditionOffMapCount
    local stamp=T.CapacityInputStamp(pid)
    if lastLossSample and lastLossSample.token==s.trainingToken and lastLossSample.reader==read
     and lastLossSample.stamp==stamp and not recovery then return end
    if not published and not recovery then dirty=true;return end
    lastLossSample={token=s.trainingToken,reader=read,stamp=stamp}
-   local ok,ended=pcall(T.ReleaseTransferredOrder,pid,s.trainingToken,read)
-   if not ok then print('[SPC][EXPEDITION_TRAINING] '..tostring(ended))end
+   local ok,ended=pcall(T.ReleaseVoidedOrder,pid,s.trainingToken,read)
+   if not ok then
+    SPCSafeCallbacks.Record(shared,'ExpeditionTraining:release:'..pid..':'..s.sourceCity,ended)
+    print('[SPC][EXPEDITION_TRAINING] '..tostring(ended))
+   end
    if ok and ended then lastLossSample=nil end
    return
   end
@@ -330,8 +341,7 @@ function SPCExpeditionTraining.Start(P,shared,listener)
    if matched then
     assert(s.owner==pid and s.x==loss.origin.x and s.y==loss.origin.y,'TRAINING_SOURCE_CHANGED')
     local reason='TRAINING_SOURCE_LOST'
-    if ticket and s.trainingQueued and not s.trainingBorn and not s.trainingCompleted and not s.trainingReceiptTurn
-     and not s.unitID and not s.createdID and not s.teamKey then
+    if ticket and unfinishedOrder(s) then
      local token=assert(store.ReferenceToken(c),'TRAINING_SOURCE_BINDING_UNKNOWN')
      assert(SPCNetworkInput.ReferenceParts(pid,s.sourceCity,s.x,s.y,token)==s.sourceRef,'TRAINING_SOURCE_BINDING_CHANGED')
      assert(store.IsExitCurrent('ExpeditionTraining',c,loss,ticket),'TRAINING_EXIT_CHANGED')
@@ -342,12 +352,12 @@ function SPCExpeditionTraining.Start(P,shared,listener)
      and current.trainingBorn==s.trainingBorn and current.trainingCompleted==s.trainingCompleted
      and current.sourceCity==s.sourceCity and current.x==s.x and current.y==s.y
      and current.trainingToken==s.trainingToken and current.sourceRef==s.sourceRef,'TRAINING_EXIT_CHANGED')
-    if reason==T.TransferredOrder then T.MarkTransferredOrder(pid,s.trainingToken)else T.Hold(reason)end
+    if reason==T.TransferredOrder then T.VoidOrder(pid,s.trainingToken,reason)else T.Hold(reason)end
     local after=T.Read(pid)
     assert(not after.blocked and after.phase=='HELD'and after.stop==reason and after.owner==pid
      and after.sourceCity==s.sourceCity and after.x==s.x and after.y==s.y
      and after.trainingToken==s.trainingToken and after.sourceRef==s.sourceRef,'TRAINING_EXIT_UNCONFIRMED')
-    if reason==T.TransferredOrder then dirty=true end
+    if reason==T.TransferredOrder then scheduleReleaseCheck()end
    elseif ticket and s.unitID and s.teamKey and s.owner==pid and s.sourceCity then
     -- The original owner's city ID may differ after a verified return. The saved
     -- endpoint, plot and Store token together identify the archive, even from abroad.
@@ -361,5 +371,23 @@ function SPCExpeditionTraining.Start(P,shared,listener)
    return true
   end,function()return false end) -- an unrelated saved team is never held by this cleanup's failure
   return ok==true and value==true
+ end)
+ -- Destruction is committed. There is no live marker to remove or transfer ticket
+ -- to consume. A deployed team's own coordinates can be far from its archive.
+ shared.CityProgressionStore.RegisterDestruction('ExpeditionTraining',function(pid,id,token,x,y)
+  local s=T.Read(pid)
+  assert(not s.blocked,s.stop or 'TRAINING_STATE_UNAVAILABLE')
+  if s.owner~=pid or s.sourceCity~=id then return end
+  local ref=SPCNetworkInput.ReferenceParts(pid,id,x,y,token)
+  if s.sourceRef~=ref then return end
+  if s.phase=='TRAINING' or missingTrainingSource(s) then
+   assert(not busy,'TRAINING_EXIT_BUSY')
+   if unfinishedOrder(s) then
+    T.VoidOrder(pid,s.trainingToken,T.DestroyedOrder)
+    scheduleReleaseCheck()
+   else T.Hold('TRAINING_SOURCE_LOST')end
+  elseif s.unitID and s.teamKey then
+   T.LoseArchive(pid,ref,s.teamKey)
+  end
  end)
 end

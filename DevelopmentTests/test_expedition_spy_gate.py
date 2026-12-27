@@ -52,7 +52,7 @@ def gate(ui=False, window=False):
       PlayerConfigurations[3]={GetCivilizationTypeName=function()return 'CIVILIZATION_TARGET' end}
       PlayerConfigurations[4]={GetCivilizationTypeName=function()return 'CIVILIZATION_SECOND' end}
       insightRecords={};insightWrites=0
-      shared.CityProgressionStore=shared.CityProgressionStore or {RegisterExit=function()end}
+      shared.CityProgressionStore=shared.CityProgressionStore or {RegisterExit=function()end,RegisterDestruction=function()end}
       -- Live Store interface (B574): an ordinary city's proved identity is its matching binding.
       shared.CityProgressionStore.HistoricalReference=shared.CityProgressionStore.HistoricalReference or function(c)
        local t=c:GetProperty('SPC_DEV_BINDING_B013_TOKEN');assert(t,'PROGRESSION_BINDING_UNAVAILABLE')

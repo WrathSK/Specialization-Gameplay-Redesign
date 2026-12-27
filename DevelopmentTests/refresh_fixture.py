@@ -1,5 +1,11 @@
 """Fixture-only native RequestRefresh frames; never a runtime scheduler."""
-SOURCE=r"""
+# Keep multi-return handling local to the doubles. Lua 5.1 has global unpack
+# and no table.pack. Preserve trailing nils without changing the runtime API.
+RETURNS=r"""
+local function pack(...)return {n=select('#',...),...}end
+local unpackResults=table.unpack or unpack
+"""
+SOURCE=RETURNS+r"""
 if not refreshContexts then
  refreshContexts={};refreshEventDepth=0;refreshDraining=false;refreshAuto=true;refreshFrames=0
  function drainRefreshFrames(limit)
@@ -20,11 +26,11 @@ if not refreshContexts then
  end
  function refreshEvent(fn,...)
   refreshEventDepth=refreshEventDepth+1
-  local r=table.pack(pcall(fn,...))
+  local r=pack(pcall(fn,...))
   refreshEventDepth=refreshEventDepth-1
   if refreshEventDepth==0 and refreshAuto and not refreshDraining then drainRefreshFrames()end
   if not r[1]then error(r[2],0)end
-  return table.unpack(r,2,r.n)
+  return unpackResults(r,2,r.n)
  end
  function wrapRefreshEvent(e)
   local mt=getmetatable(e)
@@ -55,7 +61,7 @@ def install_native_events(lua):
  No frame delivers these. B227's ordering/starvation suite sets nativeAuto=false
  and supplies each event itself; these convenience events are not native evidence.
  """
- lua.execute(r"""
+ lua.execute(RETURNS+r"""
  nativeAuto=true;nativeEventDepth=0;nativeSettling=false
  for _,e in pairs(Events)do
   local mt=type(e)=='table' and getmetatable(e)
@@ -63,7 +69,7 @@ def install_native_events(lua):
    local call=mt.__call
    mt.__call=function(...)
     nativeEventDepth=nativeEventDepth+1
-    local result=table.pack(pcall(call,...))
+    local result=pack(pcall(call,...))
     nativeEventDepth=nativeEventDepth-1
     if nativeEventDepth==0 and nativeAuto and not nativeSettling then
      nativeSettling=true
@@ -71,7 +77,7 @@ def install_native_events(lua):
      nativeSettling=false
     end
     if not result[1]then error(result[2],0)end
-    return table.unpack(result,2,result.n)
+    return unpackResults(result,2,result.n)
    end
    mt.nativeWrapped=true
   end

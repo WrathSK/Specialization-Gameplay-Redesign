@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0078
+Design Revision: D0079
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-22
-Acceptance Evidence: 负责人决定每座达到网络来源资格的专业城市自动获得自身产生的网络效果，不要求商路、不消耗宜居度；唯一例外是科研城不计作自身学术协作的接收城。
-Previous Accepted Revision: [D0077原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/be092f74d24e40f01a5ec0929a30306105360831/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0078
+Acceptance Date: 2026-12-27
+Acceptance Evidence: 负责人确认训练城永久毁灭时沿用 D0063 的订单作废和全国名额释放规则。
+Previous Accepted Revision: [D0078原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/08d34e26bab7c19716e8c4ea44a42a841f6f0137/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0079
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0079）** 确认永久毁灭的训练城适用 D0063 的人文考察团训练订单规则。已成团的单位仍按 D0061、D0065 重新挂靠。见 [Culture D0079](Content/Culture_D0079.json)。
 
 **SCOPE-001（D0078）** 新增NET-008：每座达到网络来源资格的专业城市免费获得自身网络效果，不要求商路；科研城不计作自身学术协作的接收城。NET-001、NET-007、RES-006相应措辞（[Network](Network.md#来源城的自身效果d0078)，[Shared D0078](Content/Shared_D0078.json)，[Research D0078](Content/Research_D0078.json)，[Culture D0078](Content/Culture_D0078.json)）。公式与合并规则不变。
 
@@ -235,11 +237,11 @@ SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPOR
 
 **D0048: DESIGN_FROZEN主体保持；主题化许可为USER_ACCEPTED_V0.1_PROVISIONAL／BALANCE_REQUIRED。保留九域六产出、D0045参数、D0042生命周期、Dialogue隔离与D0038逐域Floor；implementation / balance validation pending.**
 
-**人文考察团训练城易主（D0063）。** 训练城正式易主后，原主人在该城已确认、尚未完成的考察团训练订单作废。确认没有出生或生产完成凭据，并且能够可靠排除原主人仍有考察团时，其他文化四级城可重新训练。单位去向不明时继续占用全国名额。已成团的单位沿用存续与归档城规则。
+**人文考察团训练期间失城（D0063、D0079）。** 训练城正式易主或确认永久毁灭后，原主人在该城已确认、尚未完成的考察团训练订单作废。只有在没有单位出生或生产完成凭据，并且能够可靠排除原主人仍有考察团时，其他文化四级城才能重新训练。单位去向不明时继续占用全国名额。已成团的单位沿用存续与归档城规则。
 
 **人文考察团重新挂靠（D0065）。** 已成团后需要重新指定归档城时，单位行动栏显示“选择归档城市”，取代派遣和任务。列表显示己方具有文化身份的城市。确认后，新见闻按所选城市的历史和名额归档。
 
-文化能力及任务的完整设计与首版文案：[Culture D0074](Content/Culture_D0074.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
+文化能力及任务的完整设计与首版文案：[Culture D0079](Content/Culture_D0079.json)。当前时代对话的玩家说明与实际收益均采用仅旅游业绩的备用路径，见[文化阅读页](Culture.md#累计效果)。D0029边界接受原件：[Amendment Review](../Historical/Design/Reviews/Culture_D0029_Review.md)。各能力原Shared_D0028引用按D0035覆盖声明解释，不复制第二套区域基础设施深度/产出份额。
 
 | Rule ID | 当前content条目 |
 |---|---|

@@ -651,7 +651,7 @@ composition.Run('CityProgressionStore',{'CityIdentityDefinition','FactChanges'},
   {'DialogueEffects','DialogueEffects','DialogueEffects'},
   {'CultureInsightsTourism','CultureInsightsTourism','CultureInsightsTourism'},
   {'CultureNetwork','CultureNetwork','CultureNetwork'},
-  {'ExpeditionTraining','ExpeditionTraining'},
+  {'ExpeditionTraining','ExpeditionTraining',nil,'ExpeditionTraining'},
   {'Restructuring','Restructuring','Restructuring'}
  })do composition.RequireCleanup(row[1],row[2],row[3],row[4])end
 end)

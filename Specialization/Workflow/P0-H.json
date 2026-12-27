@@ -3,22 +3,22 @@
   "batch": "P0-H",
   "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
-    "design": "D0078",
+    "design": "D0079",
     "research": "D0078",
     "industry": "D0074",
-    "culture": "D0078",
+    "culture": "D0079",
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0208",
-    "status": "S1270",
-    "runtime": "B597.625 / modinfo625",
+    "architecture": "A0209",
+    "status": "S1271",
+    "runtime": "B598.626 / modinfo626",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B597 completes approved 5D.1 for confirmed permanent destruction of investment cities. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "goal": "B598 completes approved 5D.2 for Expedition orders and archives after confirmed destruction. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,30 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### 5D.2 · Expedition orders and archives after confirmed destruction",
+      "reason": "Order and team outcomes, before and after comparison, evidence and native limits"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0079.json",
+      "kind": "json",
+      "selector": "/contracts/expedition",
+      "reason": "Bound archive, transfer and permanent destruction, reattachment, training and national capacity evidence"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### 考察团训练期间失城",
+      "reason": "Separate transfer and destruction proofs, shared absence checks and order release"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### 已成团的考察团更换归档城",
+      "reason": "Archive identity, earned history, sleep ownership and reattachment"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -52,7 +76,7 @@
       "reason": "Confirmed exits, last local ID, same-turn work and the limits of native evidence"
     },
     {
-      "path": "Specialization/Design/Content/Culture_D0078.json",
+      "path": "Specialization/Design/Content/Culture_D0079.json",
       "kind": "json",
       "selector": "/contracts/pending_network_rule",
       "reason": "Pending Culture contributions and confirmed source loss"
@@ -62,18 +86,6 @@
       "kind": "section",
       "selector": "### 5C.1 · Expedition training after a city returns",
       "reason": "Departure identity, training evidence, test boundaries and native limits"
-    },
-    {
-      "path": "Specialization/Design/Content/Culture_D0078.json",
-      "kind": "json",
-      "selector": "/contracts/expedition/player_wide_cap",
-      "reason": "Transfer of unfinished orders, unit evidence and national capacity"
-    },
-    {
-      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-      "kind": "section",
-      "selector": "### 考察团训练城易主",
-      "reason": "Order match, confirmed withdrawal and national release conditions"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -160,7 +172,7 @@
       "reason": "Continuity, confirmed exits and no new transaction on old proof"
     },
     {
-      "path": "Specialization/Design/Content/Culture_D0078.json",
+      "path": "Specialization/Design/Content/Culture_D0079.json",
       "kind": "json",
       "selector": "/contracts/network_effect",
       "reason": "Culture source and recipient rules"
@@ -185,9 +197,9 @@
     }
   ],
   "dependencies": [
-    "RuntimeComposition reserves both direct destruction duties. CityProgressionStore releases the site after confirmed persistence. CapitalInvestment and DevelopmentInvestment consume the permanent token and last local endpoint, then read committed references.",
+    "RuntimeComposition reserves the three destruction duties. After Store readback and site release, Capital and Development consume the permanent token and last local endpoint. ExpeditionTraining uses the old coordinates as well to match the current archive or order.",
     "On confirmed exit, ClaimProjects, ResearchChair, ResearchExchange and CultureNetwork use the Store's departingCityID to clear their local records after successful withdrawal.",
-    "CityProgressionStore supplies the departing city ID to direct exits through RuntimeComposition. ExpeditionTraining uses it to match the order before the existing binding, withdrawal and unit checks.",
+    "CityProgressionStore still supplies departingCityID and an exit ticket on transfer. After either confirmed loss, ExpeditionTraining and ExpeditionSpyGate share the existing publication and load checks for receipts, team survival and off-map identity.",
     "CityProgressionStore resolves the provisional founding candidate on a matched transfer. Existing identity notifications use FactChanges after a confirmed write. EffectiveFacts and ClaimProjects read the original record.",
     "NetworkBridge exposes surviving Research links and Store tokens. Under RETAINED_NEGATIVE, ResearchChair and ResearchExchange subtract lost contributions from the same holder’s applied records. A partial reduction cannot cover an earlier delivery.",
     "CultureNetwork owns the first failed carrier operation and latest readback for the current receiver. Its manual report uses the existing failure classifier. Neither route waiting nor observation changes this responsibility.",
@@ -201,7 +213,7 @@
   "old_writers": [
     "The Store still ends the departing source tenure. Capital owns linked S-source termination. Development owns target release and confirmed carrier removal. Existing transfer exits and money barriers remain in force.",
     "CityProgressionStore keeps original identity, last ownership and exit tickets. Each of the four handlers still owns its own removal and transient state. Permanent Insights stay in the Store.",
-    "The Store owns the last local endpoint and exit tickets. ExpeditionTraining and the Expedition Gate retain order and unit decisions. No second identity writer.",
+    "The Store owns confirmed exit evidence. Training matches the saved source. The Expedition Gate owns the player record, training place, unit, mission and archive changes. No new persistence owner.",
     "The Store remains the sole identity writer. The original record owns return evidence and withdrawal checks. Only confirmed destruction releases its site to a new foundation.",
     "ResearchChair owns Guidance targets and applied levels. ResearchExchange owns Collaboration carriers and applied receiver depths. Both confirm writes by readback. CityProgressionStore still owns confirmed transfers and NetworkReception owns all costs.",
     "RuntimeCore owns SPCP0 and the unchanged write fences. Gameplay owns request tokens, first failure stages and the optional Probe attachment. SelectedCityReports owns the two manual readers. GPP and Dialogue retain their own pending work.",
@@ -214,7 +226,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "5D.1 leaves team and training decisions, general failure handling, reputation timing, native event assumptions and save shape unchanged. No deployment or main action.",
+    "5D.2 leaves investment rules, transfer proof, UI, saved fields and native event assumptions unchanged. No automatic repair of old saves, new retries, deployment or main action.",
     "5C.2 changes no other exit owner, eligibility, cost, pending hold, saved state or retry rule. No retrospective cleanup, 5D, deployment or main change.",
     "5C.1 preserves loss records, save shape, release criteria and formed teams. No retrospective repair, 5C.2, 5D, deployment or main change.",
     "5B leaves the transfer proof, completion attribution, saves, UI and diagnostics unchanged. No recovery of missed completions, deployment or further audit fixes.",
@@ -224,6 +236,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "B598.626 local CurrentGameplay 339/339. Ten Expedition methods passed all 185 cases against 108/185 on B597. Direct destruction during training or while a team is bound remains simulated. See Status #expedition-destruction.",
     "B597.625 local CurrentGameplay 328/328. All 37 focused investment cases and 144 lifecycle combinations pass locally. Native direct destruction with open contracts remains unverified. See Status #investment-destruction.",
     "B596.624 local CurrentGameplay 315/315 and NetworkResearchReceipts 51/51. All 24 exit cases pass. See Status #returned-city-exits for the comparison with B595, unchanged legacy Culture errors and native limits.",
     "B595.623 local CurrentGameplay 312/312. Six targeted suites went from 96/101 on B594 to 101/101. See Status #expedition-departure for dispatch coverage, 103 training cases and native limits.",
@@ -291,13 +304,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#investment-destruction",
+      "report": "Specialization/Status/Specialization_P0_Status.md#expedition-destruction",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
-      "accepted_design": "D0076/D0077/D0078",
+      "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B597 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B598 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }
