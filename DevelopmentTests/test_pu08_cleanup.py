@@ -38,6 +38,7 @@ def component():
 
 def store_fixture(target='ResearchSupport',mode='failed'):
  v=actual_store();v.execute("""
+ include('RuntimeCore');P.Observe=SPCP0.Observe
  ca,cb=a,b;s=shared.CityProgressionStore;originID=ca:GetID();registered={};returned={};ordinary=999999
  for _,c in ipairs({ca,cb})do c.present={[ordinary]=true};c.GetBuildings=function(c)return {city=c}end end
  local names={'RESEARCH','CULTURE','COMMERCE'};supportDefinitions={};for i,kind in ipairs(names)do
@@ -97,7 +98,8 @@ def training():
  lossProof={origin={owner=2,cityID=1,x=1,y=1},target={owner=3,cityID=42,x=1,y=1}}
  exitCity={GetBuildings=function()return buildings end};local remove=P.RemoveBuilding
  P.RemoveBuilding=function(b,id)removedOwned=removedOwned+1;if removeNoop then return end;return remove(b,id)end
- function cleanup()return exits.ExpeditionTraining(exitCity,lossProof)end
+ -- This direct cleanup double models the first tenure and supplies no Store ticket.
+ function cleanup()return exits.ExpeditionTraining(exitCity,lossProof,nil,lossProof.origin.cityID)end
  """);return v
 
 class Required(unittest.TestCase):
@@ -123,15 +125,16 @@ class Required(unittest.TestCase):
  def test_late_requirement_store_replacement_and_optional_failure_do_not_bypass(self):
   c=component();c.execute("d.RequireCleanup('Owner','EXIT');assert(d.Run('Owner',{}, {},function()shared.CityProgressionStore.RegisterExit('EXIT',function()calls=calls+1 end)end));assert(not d.Run('Observer',{}, {},function()error('OPTIONAL')end));assert(pcall(exits.EXIT)and calls==1);assert(not pcall(d.RequireCleanup,'Owner','ANOTHER'));shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){};assert(not pcall(exits.EXIT)and calls==1)")
  def test_all_actual_declared_names_have_reviewed_production_registration(self):
-  rows=declarations();self.assertEqual(len(rows),34)
-  self.assertEqual(sum(ex is not None for _,ex,_ in rows),29);self.assertEqual(sum(ret is not None for _,_,ret in rows),23)
+  rows=declarations();self.assertEqual(len(rows),36)
+  self.assertEqual(sum(ex is not None for _,ex,_ in rows),32);self.assertEqual(sum(ret is not None for _,_,ret in rows),24)
+  files={'Dialogue':'GreatWorkFacts','ResearchManuscript':'ResearchManuscriptProjects'}
   for owner,ex,ret in rows:
-   source=(ROOT/'Mod'/(owner+'.lua')).read_text()if owner!='LegacyCleanup'else entry('LegacyCleanup')
+   source=(ROOT/'Mod'/(files.get(owner,owner)+'.lua')).read_text()if owner!='LegacyCleanup'else entry('LegacyCleanup')
    if ex:self.assertIn("RegisterExit('"+ex+"'",source)
    if ret:self.assertIn("RegisterReturn('"+ret+"'",source)
-  self.assertEqual(len({ex for _,ex,_ in rows if ex}),29);self.assertEqual(len({ret for _,_,ret in rows if ret}),23)
+  self.assertEqual(len({ex for _,ex,_ in rows if ex}),32);self.assertEqual(len({ret for _,_,ret in rows if ret}),24)
   self.assertFalse(any(o in {'CopyYields','StandardizationDiscount','CarrierHealthTrace','ReadinessSummary','HalfYieldProbe'}for o,_,_ in rows))
-  measure('PU08_fixed_duties',{'owners':34,'exit_slots':29,'return_slots':23,'new_native_reads_or_events':0,'scope':'static reviewed actual current Gameplay declaration,not native registry observation'})
+  measure('PU08_fixed_duties',{'owners':36,'exit_slots':32,'return_slots':24,'new_native_reads_or_events':0,'scope':'static review of current Gameplay declarations'})
  def test_actual_full_Gameplay_reserves_duties_before_any_later_Start(self):
   from refactor_defect_fixtures import startup
   c=startup();c.execute("""
@@ -141,7 +144,7 @@ class Required(unittest.TestCase):
     RegisterReturn=function(n,f)assert(not requiredReturns[n]);requiredReturns[n]=f end}
   end
   SPCResearchTraditionEffects=module('HealthyResearchTraditionEffects','ResearchTraditionEffects')
-  """);c.load('Gameplay');c.execute("local e,r=0,0;for _ in pairs(requiredExits)do e=e+1 end;for _ in pairs(requiredReturns)do r=r+1 end;assert(e==30 and r==23);assert(not pcall(requiredExits.ResearchSupport)and not pcall(requiredExits.ExpeditionTraining)and not pcall(requiredReturns.Standardization))")
+  """);c.load('Gameplay');c.execute("local e,r=0,0;for _ in pairs(requiredExits)do e=e+1 end;for _ in pairs(requiredReturns)do r=r+1 end;assert(e==32 and r==24);assert(not pcall(requiredExits.ResearchSupport)and not pcall(requiredExits.ExpeditionTraining)and not pcall(requiredReturns.Standardization))")
  def test_entire_ordinary_start_order_matches_fixed_before_source(self):
   before=subprocess.check_output(['git','show',BASE+':Mod/Gameplay.lua'],cwd=ROOT,text=True)
   after=subprocess.check_output(['git','show',PU08_CUTOVER+':Mod/Gameplay.lua'],cwd=ROOT,text=True)
@@ -156,6 +159,46 @@ class Required(unittest.TestCase):
   c=component();c.execute("local pulse=Events.GameCoreEventPublishComplete;debug=nil;rawget=nil;rawset=nil;rawequal=nil;os=nil;io=nil;package=nil;d.RequireCleanup('Owner','E','R');assert(d.Run('Owner',{}, {},function()shared.CityProgressionStore.RegisterExit('E',function()calls=calls+1 end);shared.CityProgressionStore.RegisterReturn('R',function()calls=calls+1 end)end));d.Complete();for i=1,1000 do publish()end;assert(calls==0 and not pcall(d.RequireCleanup,'Later','E2'))")
 
 class StoreComposition(unittest.TestCase):
+ def test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket(self):
+  # Real Store and composition, with recording callbacks for every declared exit.
+  v=actual_store()
+  v.execute("""
+  include('RuntimeComposition')
+  composition=SPCRuntimeComposition.New(shared)
+  s=shared.CityProgressionStore
+  calls={};original=a:GetID()
+  function recordExit(owner,name)
+   assert(composition.Run(owner,{},{},function()
+    s.RegisterExit(name,function(c,loss,ticket,departingID)
+     assert(s.IsExitCurrent(name,c,loss,ticket))
+     local rows=calls[name] or {};calls[name]=rows
+     rows[#rows+1]={original=loss.origin.cityID,departing=departingID,target=loss.target.cityID,ticket=ticket}
+    end)
+   end))
+  end
+  """)
+  slots=[(owner,ex)for owner,ex,_ in declarations()if ex]
+  self.assertEqual(len(slots),32)
+  for owner,ex in slots:v.execute("composition.RequireCleanup(...)",owner,ex)
+  for owner,ex in slots:v.execute("recordExit(...)",owner,ex)
+  v.execute("""
+  assert(composition.Complete()==0)
+  T.loss(a,3,448);assert(s.Status(a).exitStatus=='WITHDRAWN')
+  a.s.ref.owner,a.s.ref.cityID=0,902
+  Events.CityTransfered.Fire(0,902,3)
+  assert(T.record(a).stage=='ACTIVE' and T.record(a).current.cityID==902)
+  T.loss(a,9,901);s.ExitConfirmed()
+  assert(s.Status(a).exitStatus=='WITHDRAWN' and T.record(a).loss.origin.cityID==original)
+  local count,seen=0,{}
+  for name,rows in pairs(calls)do
+   count=count+1
+   assert(#rows==2 and rows[1].original==original and rows[2].original==original,name)
+   assert(rows[1].target==448 and rows[2].target==901,name)
+   assert(rows[1].departing==original and rows[2].departing==902,'WRONG_DEPARTING_CITY '..name)
+   for _,row in ipairs(rows)do assert(not seen[row.ticket]);seen[row.ticket]=true end
+  end
+  assert(count==32)
+  """)
  def test_failed_start_with_installed_carriers_is_not_vacuous_exit(self):
   v=store_fixture();v.execute("lose();assert(status()=='PARTIAL_HELD','FAILED_START_EXIT_WAS_VACUOUSLY_COMPLETE');assert(s.Status(ca).exitErrors.ResearchSupport and removals==0 and ca.present[7001]and cb.present[7001])")
  def test_skipped_start_with_installed_carriers_keeps_required_duty(self):

@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "237ed8fd8b8f6f0ed9080f42c4aa3b2117eb6aca1969e33cdb170372f50701dc",
+      "sha256": "ae557a4b233893ea2ca415c9f238f280f07870271553181231cc2ce52ba53285",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B594.622 End the provisional founding wait on a matched transfer and preserve the original return owner. S1267."
+      "provenance": "B595.623 Pass the last local city ID to direct exits while preserving loss identity and tickets. S1268."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "84f28fdc61391fe9aaafdc60a78a3b476428f7c2fef39a8d8e9df75f16355608",
@@ -526,9 +526,9 @@
       "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
     },
     "Mod/ExpeditionTraining.lua": {
-      "sha256": "fd35a92843258dbb8fd90ee71a0dc6e11451e1ac8c6977db3cb5f1f95d2e3c24",
+      "sha256": "31196538006fb747a7eb8ccfce6d8cf700d72645b8058392c8d63943701b979a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B595.623 Match an unfinished order to the departing city ID after a return. S1268."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
       "sha256": "baa7d96f1bea946bf6ba1d38babe02433ad8930f1a8cfaf190a838ae22b5484b",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "5037916d79ef5463c5f62dbf3ac2d5cf9615087adf276747a82ec87e99463623",
+      "sha256": "58c45d805f89f42526e0df23e0dcdec2a11dd353f315b856092cab66d767758a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B594.622 Package version 622. S1267."
+      "provenance": "B595.623 Package version 623. S1268."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "5d873c72554875dc4d4fc1285d35053f7762abafd88764d0e0039d79541c7ab0",
+      "sha256": "1ce7c7d810e4f7fb44d5e9e892c17a34970682515152ba8ec5248ac259375e10",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B594.622 Runtime identity. S1267."
+      "provenance": "B595.623 Runtime identity. S1268."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1267 D0078 A0206. CurrentGameplay 305/305 including four ReturnAdmission methods. Local evidence only. See Status #city-return-admission.",
-  "source_runtime": "B594.622 / modinfo622 develop, 320 files.",
-  "tested_source_snapshot_sha256": "d5233de22b8eafd9d140730861db48f7222b0c195422ad74b27e2dea117f79f6"
+  "source_review": "S1268 D0078 A0207. CurrentGameplay 312/312 including all 32 exit slots and 103 Expedition training cases. Local evidence only. See Status #expedition-departure.",
+  "source_runtime": "B595.623 / modinfo623 develop, 320 files.",
+  "tested_source_snapshot_sha256": "7341eb842b83e9aeb2d53a8cabb2ba040d215015859d3525253797f0dd74eeba"
 }

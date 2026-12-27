@@ -6,6 +6,7 @@ Real Store, Gate and Training (test_expedition_training_source_loss runtime)
 plus the token-less gift return of test_city_peaceful_acquisition. Native
 delivery is simulated; LOCAL only.
 """
+from itertools import product
 import unittest
 from unittest.mock import patch
 
@@ -103,6 +104,170 @@ class ReturnedSource(unittest.TestCase):
         local hit
         for _,r in ipairs(rows)do if r.stage=='TRAINING_SYNC_FACTS' and r.row.requestKey=='sync_D' then hit=r.row end end
         assert(hit and hit.reason=='FACTS_INELIGIBLE' and hit.readErrorCode=='PROGRESSION_BINDING_CONFLICT',hit and tostring(hit.readErrorCode))
+        """)
+
+
+class ReturnedTrainingExit(unittest.TestCase):
+    """Use real capacity arrivals, Store transfers, training and release checks."""
+
+    def session(self, returned_id=902, combat=False, retain=False):
+        with patch.object(cities, "LuaRuntime", LuaRuntime), \
+                patch.object(cities, "instrument_store", lambda source: source):
+            vm = cities.fixture()
+        vm.execute(training.SETUP)
+        vm.execute(PEACE.replace("T.start()\n", ""))
+        vm.execute("""
+        include('ManagementCapacity');include('NativeFacts')
+        Players[0].GetGovernors=function()return {GetGovernorPoints=function()return 12 end}end
+        local write=Game.SetProperty
+        Game.SetProperty=function(self,k,v)
+         if k==SPCManagementCapacity.KEY..'0' then T.propsSet(k,v);return end
+         return write(self,k,v)
+        end
+        local cap
+        function publish()Events.GameCoreEventPublishComplete.Fire()end
+        function startCapacity()
+         SPCNativeFacts.New(P,shared)
+         cap=SPCManagementCapacity.Start(P,shared)
+         shared.EffectiveFacts.Invalidate()
+        end
+        function reload()
+         T.reload();startCapacity();bootExpedition();Events.LoadScreenClose.Fire();publish()
+        end
+        function allocate()
+         cap.Set(0,{[home:GetID()]=4,[other:GetID()]=4})
+         for i=1,4 do T.turn(1);publish()end
+         assert(cap.Effective(0,home)==4 and T.control(home).active==4 and T.control(other).active==4)
+        end
+        local key=T.key(home)
+        function record()return T.props()[key]end
+        function transfer(owner,id,combat,intermediate)
+         local old,prior,x,y=home:GetOwner(),home:GetID(),home:GetX(),home:GetY()
+         home.s.ref.owner,home.s.ref.cityID=owner,id
+         GameEvents.CityBuilt.Fire(owner,id,x,y)
+         if intermediate then publish()end
+         if combat then GameEvents.CityConquered.Fire(owner,old,id,x,y)end
+         Events.CityRemovedFromMap.Fire(old,prior)
+         Events.CityAddedToMap.Fire(owner,id,x,y);Events.CityInitialized.Fire(owner,id,x,y)
+         final(home,combat and CityTransferTypes.BY_COMBAT or CityTransferTypes.BY_GIFT,old)
+        end
+        function recover(id,combat,retain)
+         T.turn(1)
+         if not retain then home.s.values.TOKEN=nil end
+         transfer(0,id,combat,not combat);publish()
+         assert(record().stage=='ACTIVE' and record().current.cityID==id)
+         assert(T.control(home).potential==4 and T.control(home).active==0)
+         allocate()
+        end
+        function checkRelease()
+         local s=capacity.Read(0)
+         assert(s.phase=='ENDED',tostring(s.stop))
+         assert(not home.buildings[777] and shared.CityProgressionStore.Status(home).exitStatus=='WITHDRAWN')
+         local writes=teamWrites
+         shared.CityProgressionStore.ExitConfirmed();publish();reload()
+         assert(teamWrites==writes and capacity.Read(0).phase=='ENDED')
+         checkOther(true,'released')
+         assert(request(other,'RESERVE','reserve_B').reserved)
+        end
+        startCapacity();allocate()
+        transfer(3,448,false,true);publish()
+        assert(record().stage=='HELD_TRANSFER' and shared.CityProgressionStore.Status(home).exitStatus=='WITHDRAWN')
+        recover(...)
+        """, returned_id, combat, retain)
+        return vm
+
+    def test_second_loss_honors_queue_and_cancellation_order(self):
+        flags = (False, True)
+        timings = ('none', 'queue', 'queue_published', 'cancel', 'cancel_after')
+        for cid, combat, retain, early, timing in product((101, 902), flags, flags, flags, timings):
+            with self.subTest(city=cid, combat=combat, retain=retain, early=early, timing=timing):
+                self.session(cid, combat, retain).execute("""
+                local early,timing=...
+                reserveHome()
+                local source=home:GetID()
+                assert(capacity.Read(0).sourceCity==source)
+                home.trainingCount=0
+                if timing=='cancel' then cancelNotice()
+                elseif timing=='queue' or timing=='queue_published' then
+                 Events.CityProductionQueueChanged.Fire(0,source)
+                 if timing=='queue_published' then publish()end
+                end
+                local cancelled=timing=='cancel' or timing=='queue_published'
+                transfer(9,901,false,early)
+                local s=capacity.Read(0)
+                assert(record().loss.origin.cityID==101 and record().current.cityID==source)
+                if cancelled then assert(s.phase=='ENDED')
+                else
+                 assert(s.phase=='HELD' and s.stop==capacity.TransferredOrder,tostring(s.stop))
+                 checkOther(false,'before_publish')
+                end
+                publish()
+                if timing=='cancel_after' then Events.CityProductionCompleted.Fire(0,source,0,90,true);publish()end
+                assert(offReads==(cancelled and 0 or 1))
+                checkRelease()
+                """, early, timing)
+
+    def test_latest_of_two_returns_survives_foreign_hops_and_load(self):
+        for load, retain, combat, hop in product((False, True), repeat=4):
+            with self.subTest(load=load, retain=retain, combat=combat, hop=hop):
+                self.session(902, combat, retain).execute("""
+                local load,retain,combat,hop=...
+                transfer(3,1802,true,false);publish()
+                if hop then transfer(6,2014,true,false);publish();assert(record().loss.target.cityID==2014)end
+                recover(2902,combat,retain)
+                if load then reload()end
+                reserveHome();home.trainingCount=0
+                transfer(9,3100,false,false);publish()
+                assert(record().loss.origin.cityID==101 and record().current.cityID==2902)
+                assert(record().loss.target.cityID==3100)
+                checkRelease()
+                """, load, retain, combat, hop)
+
+    def test_returned_source_still_needs_absence_and_no_positive_receipt(self):
+        for case in ('off_map', 'unknown', 'present', 'birth', 'complete', 'during_removal'):
+            with self.subTest(case=case):
+                self.session().execute("""
+                local case=...
+                reserveHome();home.trainingCount=0
+                if case=='off_map' then offMap=1
+                elseif case=='unknown' then offMap=nil
+                elseif case=='present' then entity(71)
+                elseif case=='birth' then entity(71);Events.UnitAddedToMap.Fire(0,71)
+                elseif case=='complete' then Events.CityProductionCompleted.Fire(0,902,0,90,false)
+                else
+                 local remove=P.RemoveBuilding
+                 P.RemoveBuilding=function(b,id)
+                  remove(b,id);Events.CityProductionCompleted.Fire(0,902,0,90,false)
+                 end
+                end
+                transfer(9,901,false,false);publish()
+                local s=capacity.Read(0)
+                assert(s.phase=='HELD' and s.sourceCity==902 and not home.buildings[777])
+                if case=='during_removal' then
+                 assert(s.stop=='TRAINING_SOURCE_RECEIPT_CONFLICT' and offReads==0)
+                elseif case=='birth' or case=='complete' then
+                 assert(s.stop=='TRAINING_SOURCE_LOST' and offReads==0)
+                 assert(case=='birth' and s.trainingBorn==71 or case=='complete' and s.trainingCompleted)
+                else
+                 assert(s.stop==capacity.TransferredOrder and offReads==1)
+                end
+                checkOther(false,'blocked');reload();checkOther(false,'still_blocked')
+                assert(not request(other,'RESERVE','blocked_B').reserved)
+                """, case)
+
+    def test_failed_marker_withdrawal_keeps_the_departing_id_on_turn_retry(self):
+        self.session().execute("""
+        reserveHome();home.trainingCount=0
+        local remove=P.RemoveBuilding
+        P.RemoveBuilding=function()end
+        transfer(9,901,false,false);publish()
+        assert(home.buildings[777] and shared.CityProgressionStore.Status(home).exitStatus=='PARTIAL_HELD')
+        assert(capacity.Read(0).stop=='TRAINING_SOURCE_CHANGED' and offReads==0)
+        checkOther(false,'pending')
+        P.RemoveBuilding=remove
+        T.turn(1)
+        assert(capacity.Read(0).stop==capacity.TransferredOrder and offReads==0)
+        publish();assert(offReads==1);checkRelease()
         """)
 
 

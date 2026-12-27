@@ -1,28 +1,46 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1267
-Implementation Build: develop B594.622 / modinfo622. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0206
+Status Revision: S1268
+Implementation Build: develop B595.623 / modinfo623. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0207
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B594_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B595_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5B](#city-return-admission) lets the original city record receive the next completion after a confirmed return. A settler founding at a destroyed city's site still gets an independent record. |
-| Source and installation | Develop B594.622 / modinfo622 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5C.1](#expedition-departure) lets an unfinished Expedition order follow the existing transfer rules when a returned city changes ID and is lost again. |
+| Source and installation | Develop B595.623 / modinfo623 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591 and 5B have local evidence only. The [C2](#b581-c2) and [5B](#city-return-admission) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B and 5C.1 have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission) and [5C.1](#expedition-departure) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B594 completes the approved 5B city return and refoundation fix on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B595 completes the approved 5C.1 fix for Expedition training in a returned city on develop. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="expedition-departure"></a>
+### 5C.1 · Expedition training after a city returns
+
+**B595.623 · LOCAL_SIMULATION_PASS (S1268).** After a return with a new ID, [ExpeditionTraining](../../Mod/ExpeditionTraining.lua) compared an order placed in the returned city with the city's first registered ID. A second loss could leave the national place held as `TRAINING_SOURCE_CHANGED` despite a verified transfer, confirmed marker removal and no surviving unit.
+
+**Runtime impact (L3, T01/T02/T06/T08).** The [Store](../../Mod/CityProgressionStore.lua) passes the last local city ID as the fourth argument to each direct exit callback after matching the foreign city. [RuntimeComposition](../../Mod/RuntimeComposition.lua) already forwards the arguments. Only training uses the new scalar. The [exit contract](../Architecture/Specialization_v0.1_Architecture.md#和平交割与城市身份) preserves the original loss record, tickets, foreign target, retry bounds and completed exits. The [training rule](../Design/Culture.md#四级人文考察团) still requires the exact order, binding, withdrawal and unit evidence. No new listener, engine query, scan, save field, retry or repair of past exits. Formed teams retain their archive rules.
+
+**Regression.** Separate processes ran the same six suites on [B594](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/eafc20b4ffb86bda09d19976b26d5ee0de296ae6) and B595 using the current fixtures for PU08 cleanup, training source loss, returned sources, archives, city ownership and peaceful acquisition. The result went from 96/101 to 101/101 methods. The five added methods cover the following cases.
+
+- [ReturnedTrainingExit](../../DevelopmentTests/test_expedition_returned_source.py) uses the production Store, capacity arrivals, Gate and Training with simulated native events. Of 80 combinations of city ID, return type, marker and event order, 24 previously kept a place occupied after an ID change. All 16 repeated-return cases also failed before the fix. They now allow another eligible city to reserve after confirmed absence, including across reloads. The six positive or ambiguous evidence cases kept the place in both builds and now report the correct reason. Simulated marker removal failure keeps the place until the existing turn retry succeeds and absence is confirmed.
+- [StoreComposition](../../DevelopmentTests/test_pu08_cleanup.py) checks all 32 declared exits through the Store and RuntimeComposition using recording callbacks. Each receives its own ticket, the original identity and the correct departing ID on both losses. Separate registration and startup checks use the current 36 owners, 32 exits and 24 returns. The cleanup fixture uses RuntimeCore's observation function.
+
+**Verification.** `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 312/312 with no skips or new static alarms. The suites overlap. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `7341eb842b83e9aeb2d53a8cabb2ba040d215015859d3525253797f0dd74eeba`.
+
+**Additional local controls.** Ten fresh-VM reloads confirmed that another city could reserve. Sixteen cases preserved a different city's ongoing order without a team write during transfer. Sixteen failed withdrawals completed after restoring marker removal, with and without an intervening foreign transfer or reload. Eight formed-team checks preserved unit identity and prior Insights through archive reassignment.
+
+**Native limit.** [B103](Validation/Results/Specialization_B103_E2_Recapture_Pass.md#observed-facts) documents a recapture with a changed ID and missing marker. The subsequent order and second loss were simulated. If this occurs during [ordinary play](Playtest_Backlog.md#current-playtest) on a build containing 5C.1, check that a second eligible city can train after confirmed absence and a same-build reload. No additional B580 test, deployment or game launch.
 
 <a id="city-return-admission"></a>
 ### 5B · City return and same-site founding

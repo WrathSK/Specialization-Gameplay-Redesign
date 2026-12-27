@@ -317,12 +317,12 @@ function SPCExpeditionTraining.Start(P,shared,listener)
   if listener then pcall(listener.Record,'LOAD_RECOVERY_RETURNED')end
  end)
  hook('CityTransfered',function()current(false)end)
- shared.CityProgressionStore.RegisterExit('ExpeditionTraining',function(c,loss,ticket)
+ shared.CityProgressionStore.RegisterExit('ExpeditionTraining',function(c,loss,ticket,departingCityID)
   local pid=loss.origin.owner
   local ok,value=run(pid,function()
    local s=T.Read(pid);assert(not s.blocked,'TRAINING_STATE_UNAVAILABLE')
    local wasTraining=s.phase=='TRAINING' or missingTrainingSource(s)
-   local matched=wasTraining and s.sourceCity==loss.origin.cityID
+   local matched=wasTraining and s.sourceCity==departingCityID
    if matched then watchOrder(s)end
    -- Physical ownership is independent of the current reservation/profession.
    local store=shared.CityProgressionStore

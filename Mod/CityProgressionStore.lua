@@ -1248,6 +1248,8 @@ local function CreateProgressionRecord(P,shared,storage)
    if not currentExit(generation,loss)then return end
    if not matched then d.exitStatus='TARGET_UNAVAILABLE';return end
    foreignSeen=true
+   -- A proved return can change the local ID. loss.origin stays the first registration.
+   local departingCityID=(root.current or root.origin).cityID
    local names={};for name in pairs(exits)do names[#names+1]=name end
    table.sort(names,function(a,b)if a=='NetworkBridge'then return b~='NetworkBridge'end;if b=='NetworkBridge'then return false end;return a<b end)
    for _,name in ipairs(names)do
@@ -1255,7 +1257,7 @@ local function CreateProgressionRecord(P,shared,storage)
     if not finished[name]and(attempts[name]or 0)<3 then
      exitTickets[name]=exitTickets[name]or{};local ticket=exitTickets[name]
      attempts[name]=(attempts[name]or 0)+1
-     runningExit=name;local done,err=pcall(exits[name],c,cp(loss),ticket);runningExit=nil
+     runningExit=name;local done,err=pcall(exits[name],c,cp(loss),ticket,departingCityID);runningExit=nil
      if not confirmedExit(generation,c,loss)then return end
      if done and err~=false then finished[name]=true;d.exitErrors[name]=nil
      else d.exitErrors[name]=done and 'EXIT_CLEANUP_UNCONFIRMED'or errorText(err,'EXIT_CLEANUP_FAILED')end

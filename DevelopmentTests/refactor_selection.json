@@ -2,6 +2,7 @@
   "schema": 1,
   "profile": "Lua 5.1; explicit events; no-frame default",
   "current_non_lua": [
+    "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
     "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
     "test_network_reception_b580.Package.test_package_and_removal",
     "test_network_section_b578.Rows.test_presentation_failure_blanks_only_the_section",
@@ -72,6 +73,13 @@
       "test_expedition_returned_source.ReturnedSource.test_returned_city_trains_with_the_store_proved_reference",
       "test_expedition_returned_source.ReturnedSource.test_source_change_after_reservation_still_stops_training",
       "test_expedition_returned_source.ReturnedSource.test_sync_rejection_records_the_reason_code",
+      "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
+      "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
+      "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
+      "test_expedition_returned_source.ReturnedTrainingExit.test_second_loss_honors_queue_and_cancellation_order",
+      "test_expedition_returned_source.ReturnedTrainingExit.test_latest_of_two_returns_survives_foreign_hops_and_load",
+      "test_expedition_returned_source.ReturnedTrainingExit.test_returned_source_still_needs_absence_and_no_positive_receipt",
+      "test_expedition_returned_source.ReturnedTrainingExit.test_failed_marker_withdrawal_keeps_the_departing_id_on_turn_retry",
       "test_contract_cleanup_b573.SpecialistSupportZero.test_confirmed_zero_withdraws_without_reading_district",
       "test_contract_cleanup_b573.SpecialistSupportZero.test_pillaged_anchor_withdraws",
       "test_contract_cleanup_b573.SpecialistSupportZero.test_positive_active_with_failing_district_read_holds",
@@ -3072,6 +3080,8 @@
       "test_refactor_s7a2"
     ],
     "Mod/Gameplay.lua": [
+      "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
+      "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
       "test_network_turn_recovery_boundary.ProofRegistrationCapacity",
       "test_o7_runtime_gc",
       "test_o4_crew_wonder_site",
@@ -3149,6 +3159,8 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
+      "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
+      "test_expedition_returned_source.ReturnedTrainingExit",
       "test_city_ownership_cases.ReturnAdmission",
       "test_refactor_defects.Defects.test_post_commit_observer_does_not_fail_completed_identity",
       "test_refactor_s7b1",
@@ -3184,6 +3196,7 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/RuntimeComposition.lua": [
+      "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
       "test_refactor_s3",
       "test_refactor_s5a"
     ],
@@ -3719,6 +3732,7 @@
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/ExpeditionTraining.lua": [
+      "test_expedition_returned_source.ReturnedTrainingExit",
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/ReadFailure.lua": [
