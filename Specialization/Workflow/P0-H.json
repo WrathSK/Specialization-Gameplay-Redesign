@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0210",
-    "status": "S1272",
-    "runtime": "B599.627 / modinfo627",
+    "architecture": "A0211",
+    "status": "S1273",
+    "runtime": "B600.628 / modinfo628",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B599 completes approved 5D.3 for the team bound to a destroyed restructuring target. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
+  "goal": "B600 completes approved 5E.1–5E.3 for city Wonder practice, Crew pricing and history publication. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,48 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### 5E · City Wonder practice, Crew prices and history notifications",
+      "reason": "Approved scope, price counterexamples, notification cost, local results and native limits"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/historical_credit",
+      "reason": "Distinct city practice, completing civilization and city Study history"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/teams",
+      "reason": "Industry III and IV qualifications, formation prices and locked order timing"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/team_inventory_capacity",
+      "reason": "Source ownership, capacity and retained admission"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/tradition_study",
+      "reason": "Completed levels, earned eras and eligibility for further study"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Industry history and typed knowledge (B233)",
+      "reason": "Completion authority, local evidence, bounded synchronization and delivery failures"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Crew formation and source assets (B236)",
+      "reason": "Fresh reservations and continuity of paid orders"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -215,6 +257,7 @@
     }
   ],
   "dependencies": [
+    "IndustryHistory uses the existing Store reference and entry stamp. Standardization performs local reconciliation. FactChanges directs WONDER_PRACTICE to CrewProjects and WONDER_CREDIT to EngineeringStudy via FactConsumerBindings. Crew still handles native completions and reads current practice for IV reservations.",
     "RuntimeComposition reserves four destruction duties. After Store readback and site release, Capital and Development consume the permanent token and last local endpoint. ExpeditionTraining also uses the old coordinates to match the current archive or order. Restructuring reads the discarded transaction’s team reference by permanent target token.",
     "On confirmed exit, ClaimProjects, ResearchChair, ResearchExchange and CultureNetwork use the Store's departingCityID to clear their local records after successful withdrawal.",
     "CityProgressionStore still supplies departingCityID and an exit ticket on transfer. After either confirmed loss, ExpeditionTraining and ExpeditionSpyGate share the existing publication and load checks for receipts, team survival and off-map identity.",
@@ -229,6 +272,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "IndustryHistory remains the sole Wonder history writer. Local possession supplies only city practice. CrewProjects owns admissions and locked orders. EngineeringStudy owns the existing completed levels and reads national credit independently.",
     "Restructuring owns the native dismissal and its readback on both handover and direct destruction. Only the handover path removes city markers. CityProgressionStore owns transaction discard and skips a second notice after transfer.",
     "The Store still ends the departing source tenure. Capital owns linked S-source termination. Development owns target release and confirmed carrier removal. Existing transfer exits and money barriers remain in force.",
     "CityProgressionStore keeps original identity, last ownership and exit tickets. Each of the four handlers still owns its own removal and transient state. Permanent Insights stay in the Store.",
@@ -245,6 +289,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "5E.1–5E.3 preserve price thresholds, team economics, study rules, Store schema, transfer proof, native events, general notification delivery and optional observer boundaries. No timers, replay, installation or main action.",
     "5D.3 preserves training, configuration, Crew, investment and Expedition rules, clock order, prior save shape and transfer evidence. No retrospective repairs, new retries, deployment or main action.",
     "5D.2 leaves investment rules, transfer proof, UI, saved fields and native event assumptions unchanged. No automatic repair of old saves, new retries, deployment or main action.",
     "5C.2 changes no other exit owner, eligibility, cost, pending hold, saved state or retry rule. No retrospective cleanup, 5D, deployment or main change.",
@@ -256,6 +301,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "B600.628 local CurrentGameplay 360/360. Fourteen Wonder practice methods passed 37/37 scenarios compared with 8/37 on B599. Related checks passed 94/94. The separate historical comparison retained ten failures on both revisions. No native acceptance. See Status #wonder-practice.",
     "B599.627 local CurrentGameplay 346/346. Seven restructuring methods passed all 110 cases, including the 84-case comparison (68 passed on B598). No native acceptance. See Status #restructuring-destruction.",
     "B598.626 local CurrentGameplay 339/339. Ten Expedition methods passed all 185 cases against 108/185 on B597. Direct destruction during training or while a team is bound remains simulated. See Status #expedition-destruction.",
     "B597.625 local CurrentGameplay 328/328. All 37 focused investment cases and 144 lifecycle combinations pass locally. Native direct destruction with open contracts remains unverified. See Status #investment-destruction.",
@@ -325,13 +371,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#restructuring-destruction",
+      "report": "Specialization/Status/Specialization_P0_Status.md#wonder-practice",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B599 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B600 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

@@ -118,7 +118,11 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
   assert(f.token==a.token and f.activeStatus=='KNOWN' and not f.investmentPending,'CREW_QUALIFICATION_UNKNOWN')
   if f.specialization~='INDUSTRY' or f.active<3 then return nil,f.active end
   local N=0
-  if f.active==4 then local h=shared.IndustryHistory.Read(pid,c);assert(h.cityState~='UNKNOWN','CREW_N_UNKNOWN');N=h.N end
+  if f.active==4 then
+   -- Only a fresh IV quote needs N. A paid order already owns its price.
+   N=shared.IndustryHistory.Practice(pid,c,a)
+   if N==nil then return nil,f.active,nil,'CREW_N_UNKNOWN'end
+  end
   return M.Multiplier(f.active,N),f.active,N
  end
  local function marker(c,id,wanted)
@@ -192,7 +196,7 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
   local count=assert(inventory)[a.token] or 0;local held=failed[k]
   for _,o in ipairs(v.orders)do if o.stage=='HELD' or o.stage=='CALLING'then held=true end end
   for _,r in pairs(receipts(pid).pending)do if r.stage=='CALLING' and r.source==a.token then held=true end end
-  local ratio,active,N=qualified(pid,c,a)
+  local ratio,active,N,priceError=qualified(pid,c,a)
   local slots=reserved(v);local occupied=count+slots;local queueKnown=n==queued(v)
   local room=not held and queueKnown and occupied<2
   -- Old B238 states may already over-admit paid work. Never delete it: an
@@ -218,12 +222,12 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
   for id,want in pairs(wanted)do if want then marker(c,id,true)end end
   for id,want in pairs(wanted)do if not want then marker(c,id,false)end end
   marker(c,'BUILDING_SPC_CREW_PROJECT_ACCESS',false) -- exact retired B044 access only
-  local view={owner=pid,city=id,source=a.token,active=active,N=N,ratio=ratio,count=count,reserved=slots,queued=n,paused=paused,
+  local view={owner=pid,city=id,source=a.token,active=active,N=N,ratio=ratio,priceError=priceError,count=count,reserved=slots,queued=n,paused=paused,
    occupied=occupied,overCapacity=occupied>2,resumeBlocked=not resumeRoom,queueKnown=queueKnown,
    held=not not held,allowed=allowed,startable=startable,retained=retained}
   if not same(d.views[k],view)then d.views[k]=view;d.revision=d.revision+1
-   observe('CREW_STATE',pid,c,{count=count,queued=n,paused=paused,wanted=room,expected=ratio,
-    phase=(held or not queueKnown) and 'HELD' or occupied>2 and 'OVER_CAPACITY' or 'READY',reason=not queueKnown and 'CREW_QUEUE_ADMISSION_MISMATCH' or nil})
+   observe('CREW_STATE',pid,c,{count=count,queued=n,paused=paused,wanted=room and not priceError,expected=ratio,
+    phase=(held or not queueKnown or priceError) and 'HELD' or occupied>2 and 'OVER_CAPACITY' or 'READY',reason=not queueKnown and 'CREW_QUEUE_ADMISSION_MISMATCH' or priceError})
   end
  end
  local function initialize()
@@ -259,7 +263,9 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
      if o.stage=='PAUSED' and o.project==p.Project then resume=o end
     end
     if not resume then
-     local wanted,active=qualified(pid,c,a);assert(ratio==wanted and tier<=(active==4 and 5 or 3),'CREW_PROJECT_NOT_CURRENT_PRICE')
+     local wanted,active,_,priceError=qualified(pid,c,a)
+     assert(not priceError,priceError)
+     assert(ratio==wanted and tier<=(active==4 and 5 or 3),'CREW_PROJECT_NOT_CURRENT_PRICE')
     end
     local count=d.Inventory(pid)[a.token] or 0
     for _,r in pairs(receipts(pid).pending)do assert(r.source~=a.token or r.stage~='CALLING','CREW_GRANT_UNRESOLVED')end
@@ -412,14 +418,15 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
   d.Refresh(pid,c:GetID());local v=d.views[key(pid,c:GetID())];local err=d.errors[key(pid,c:GetID())]
   if err or not v then return '施工队：暂不可确认；'..tostring(err or 'CREW_NOT_READY')end
   return '施工队｜已占名额：'..v.occupied..'/2；存活：'..v.count..'；未完成组建：'..v.reserved
-   ..'\n当前新开工成本：'..(v.ratio and v.ratio..'%' or '未达到工业三级')..'；开工锁价，已完成队伍基础施工力锁定。'
+   ..'\n当前新开工成本：'..(v.priceError and '本城奇观经验未确认，暂停新开工' or v.ratio and v.ratio..'%' or '未达到工业三级')..'；开工锁价，已完成队伍基础施工力锁定。'
    ..'\n可续建半成品：'..v.paused..'；续建继续占用原名额，保留已有成本与进度。'
    ..(v.overCapacity and '\n已有未完成组建超过当前名额；不再接纳新开工，释放存活或已排队名额后可安全续建。' or '')
    ..(not v.queueKnown and '\n原生队列与开工记录不一致，暂停新开工与续建；已有成本及进度保留。' or '')
    ..'\n施工仅用于在建奇观；基础施工力可受适用生产力加成，余量不结转。'..(v.held and '\n存在未确认发放，停止本城新组建并回传日志。' or '')
  end
  function d.BindPermanentWrites()
-  shared.FactChanges.RegisterConsumer('CrewProjects',function(e)mark(e.player,e.city)end,{kinds={'IDENTITY','POTENTIAL','ACTIVE'}})
+  shared.FactChanges.RegisterConsumer('CrewProjects',function(e)mark(e.player,e.city)end,
+   {kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'WONDER_PRACTICE'}})
  end
  local function hook(n,fn)local e=P.Field(Events,n);if e and e.Add then e.Add(fn)end end
  hook('CityProjectCompleted',completion)

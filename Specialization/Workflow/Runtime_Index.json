@@ -119,9 +119,9 @@
       "provenance": "S0876/B404.431 PU05a:separate per-project consumed ordinal/source-order pending grant;one optional explicit queue reader.101local methods pass with documented Lua51 fixture adapter;new campaign for version2 receipt,PU05b native gap OPEN. Probe/modinfo labels only;no deployment/native PASS."
     },
     "Mod/CrewProjects.lua": {
-      "sha256": "ec6ecf3d03f2d1a64a3a8f4727d93ae816db4c03a92d739c2a485f7b8d572d58",
+      "sha256": "885a3ca9879476aeff308861067b5c9af016ae00c5422745b8ed5c6850d4adf9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
+      "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
       "sha256": "ca47fe950c789bfda85ba8ed93ae1020d6571abe029a52381c89b8e210a923dd",
@@ -556,9 +556,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/IndustryHistory.lua": {
-      "sha256": "537dcb3b65f60bdd05928e0ae9a67dd72f18cc2605d99162cc9ca97b87822a34",
+      "sha256": "47956e289305ad65b96849b7ff8ffd6772f1c9e56c2256dd6051cac356e2f1a8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
+      "provenance": "B600.628 5E. Separate local practice from civilization credit and preserve history failure evidence. S1273.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "55f04b45a09739ee47a8963781da525ef9394c04c948ed863f31d8e750c6d7a3",
+      "sha256": "db0a219ef1d898f5f684f1d48a413b68592671a6129fe40cba3cc1ddf979eaa7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B599.627 Package version 627. S1272."
+      "provenance": "B600.628 Package version 628. S1273."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "69c05eb51be698ade2b683cf4927682bc959fd0add82338cac9acd36eedc6b8c",
+      "sha256": "bfe3128d3f4469808df0e20a8913480dd35157ef1157ff60c1b2165db5dae6f1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B599.627 Runtime identity. S1272."
+      "provenance": "B600.628 Runtime identity. S1273."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1272 D0079 A0210. CurrentGameplay 346/346 and 110 focused restructuring cases passed locally. See Status #restructuring-destruction.",
-  "source_runtime": "B599.627 / modinfo627 develop, 320 files.",
-  "tested_source_snapshot_sha256": "7551be0b303cff9b6ba4d941414c1c1617be3d365f00501ed9eeba23334c9b9f"
+  "source_review": "S1273 D0079 A0211. CurrentGameplay 360/360, 37/37 Wonder practice scenarios and 94/94 related checks passed locally. See Status #wonder-practice.",
+  "source_runtime": "B600.628 / modinfo628 develop, 320 files.",
+  "tested_source_snapshot_sha256": "3b98ba23cacefa8d0847a852cef806c184a19e34d8c040a8ef2b5f062e3cbce8"
 }

@@ -170,6 +170,20 @@
       "test_restructuring_destruction.Destruction.test_two_targets_in_one_turn_including_training_source",
       "test_restructuring_destruction.Destruction.test_fresh_vm_before_and_after_commit",
       "test_restructuring_destruction.Destruction.test_four_owners_and_isolated_subscriber_failure",
+      "test_wonder_practice.WonderPractice.test_three_thresholds_and_duplicate_native_events",
+      "test_wonder_practice.WonderPractice.test_local_union_wakes_only_crew_for_changed_city",
+      "test_wonder_practice.WonderPractice.test_unknown_does_not_reprice_or_hide_paid_resume",
+      "test_wonder_practice.WonderPractice.test_failed_receipt_write_holds_history_but_preserves_paid_order",
+      "test_wonder_practice.WonderPractice.test_partial_proof_does_not_clear_a_second_gap",
+      "test_wonder_practice.WonderPractice.test_unproven_history_is_local_and_not_polled",
+      "test_wonder_practice.WonderPractice.test_direct_read_failure_and_equal_value_recovery",
+      "test_wonder_practice.WonderPractice.test_read_failure_is_not_a_recurring_trigger",
+      "test_wonder_practice.WonderPractice.test_fresh_vm_uses_existing_receipt_and_only_positive_city_evidence",
+      "test_wonder_practice.WonderPractice.test_transfer_and_destruction_use_permanent_identity",
+      "test_wonder_practice.WonderPractice.test_return_before_first_industry_entry_preserves_the_gap",
+      "test_wonder_practice.WonderPractice.test_notification_failure_before_or_after_submission_no_replay",
+      "test_wonder_practice.WonderPractice.test_practice_publication_is_independent_of_write_and_credit",
+      "test_wonder_practice.WonderPractice.test_completed_study_and_same_turn_changes_survive_a_local_gap",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3550,6 +3564,7 @@
       "test_refactor_s7b1"
     ],
     "Mod/CrewProjects.lua": [
+      "test_wonder_practice.WonderPractice",
       "test_o4_crew_wonder_site",
       "test_o4_crew_target_queue",
       "test_refactor_s7b2",
@@ -3783,6 +3798,7 @@
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/IndustryHistory.lua": [
+      "test_wonder_practice.WonderPractice",
       "test_shared_diagnostics.IndustryIsolation"
     ],
     "Mod/ExpeditionTraining.lua": [

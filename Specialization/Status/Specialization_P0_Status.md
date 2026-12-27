@@ -1,28 +1,53 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1272
-Implementation Build: develop B599.627 / modinfo627. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0210
+Status Revision: S1273
+Implementation Build: develop B600.628 / modinfo628. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0211
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B599_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B600_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5D.3](#restructuring-destruction) dissolves the team bound to an unfinished restructuring transaction when its target city is permanently destroyed. |
-| Source and installation | Develop B599.627 / modinfo627 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5E](#wonder-practice) protects new Crew prices when city Wonder history is incomplete, preserves paid orders and separates local practice updates from civilization credit. |
+| Source and installation | Develop B600.628 / modinfo628 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction) and [5D.3](#restructuring-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction) and [5E](#wonder-practice) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B599 completes approved 5D.3 for the team bound to a destroyed restructuring target. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B600 completes approved 5E.1–5E.3 for city Wonder practice, Crew pricing and history publication. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="wonder-practice"></a>
+### 5E · City Wonder practice, Crew prices and history notifications
+
+**B600.628 · LOCAL_SIMULATION_PASS (S1273).** An Industry IV city completing its first Wonder should quote 364 Production for a new tier I Crew at standard speed. Under an injected city binding failure, [B599](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/9a0c7ac24293dc45d45636c00ecf53191e4c365a) could accept the old 390 using an earlier empty scan. An already started 390 order must keep that price. The same distinction applies at the third and sixth Wonders, where the new price falls to 338 and 312. [Industry rules](../Design/Content/Industry_D0074.json) · [A0211 contract](../Architecture/Specialization_v0.1_Architecture.md#industry-history-and-typed-knowledge-b233)
+
+**Runtime impact (L3, T01/T02/T04/T05/T08).** [History](../../Mod/IndustryHistory.lua) keeps the actual completing player's credit independent of city practice. A receipt without a permanent token can identify a gap in the current city's evidence. Only confirmed local evidence closes it. History reports distinguish a lower bound from a failed reference read. A fresh IV quote needs usable practice. [Crew](../../Mod/CrewProjects.lua) checks again at reservation. III remains at 150%. Paid orders retain their places, price, capacity and progress under the existing queue and source checks. Completed Study levels are unchanged.
+
+A new unbound receipt or the first failed quote read can request one local Wonder catalogue scan at an existing synchronization point. A negative result schedules no repeat. A local addition or restored quote wakes Crew for that city. Two cities changed in one flush shared one player inventory read. The existing native completion listener and national Study notice remain separate. A failed submission retains the original cause and committed history. Delivery may have occurred. No replay is attempted, so a consumer can stay stale until its next relevant update or load. A failed storage readback still holds history. No new native event, persistent field, save conversion or probe dependency.
+
+**Local evidence.** The [14 methods](../../DevelopmentTests/test_wonder_practice.py) exercise 37 scenarios with the production Store, capacity, history, Standardization, Study, fact delivery and Crew modules. Cities, native queues, buildings and event inputs are simulated. Unrelated subscribers are stand-ins. The same scenarios passed 8/37 with the two B599 modules and 37/37 on B600. The six binding faults at the three price changes admitted the stale quote on B599. They now withhold both prices until proof. Controls include duplicate events, two gaps, a changed ID before Industry entry, same-site replacement, fresh Lua sessions, paid resumption, failed storage, submission faults on either side of enqueue, and absent or throwing observers.
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 360/360 including those 14 methods, with no skips or new static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `3b98ba23cacefa8d0847a852cef806c184a19e34d8c040a8ef2b5f062e3cbce8`.
+
+The following related checks passed 94/94 with `DevelopmentTests` on the Python import path and `SPC_OFFICIAL_ASSETS` pointing to the official Assets directory. Some checks overlap CurrentGameplay.
+
+```sh
+python3 -B -m unittest -q \
+  test_shared_diagnostics.IndustryIsolation test_b237_crew_continuity.Continuity \
+  test_b239_crew_occupancy.Occupancy test_b239_crew_occupancy.OccupancyUI \
+  test_crew_cancel_receipts test_pu05a_receipts test_o4_crew_target_queue \
+  test_o4_crew_wonder_site test_b236_crew_ui.CrewProductionUI
+```
+
+**Evidence limits.** A separate 99-method historical comparison passed 89 on both revisions. The same ten failures involve legacy Lua and event fixtures, retired probe paths and older report or layout expectations. Two other [historical scripts](../../DevelopmentTests/Test_Catalog.json) still require a retired game path. No legacy assertions were changed. The injected failures establish contract behavior only. No native incidence, Production debit or live UI timing is established. B600 is undeployed. The [B580 reception test](#b580-plan) remains the installed task.
 
 <a id="restructuring-destruction"></a>
 ### 5D.3 · Bound restructuring team on permanent target destruction
