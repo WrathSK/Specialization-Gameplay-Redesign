@@ -40,9 +40,9 @@
       "provenance": "S1134 B534. Signed-input coefficients only."
     },
     "Mod/CapitalInvestment.lua": {
-      "sha256": "f8f0231f04b3f38a788f98b5a1c5ec9a041ccdf2caf3259b6c41f230b9c3e838",
+      "sha256": "38d9f747ef6903e7bb3b813886db72c9ee0882c50320dae118df66aeb984b443",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B582.610 D1. Transactions own first causes, payment outcomes and lock release. S1252."
+      "provenance": "B597.625 Route confirmed destruction by the locked S token and terminate only its open domains. S1270."
     },
     "Mod/CapitalInvestmentDiagnostics.lua": {
       "sha256": "e7897a2e2e5c905430ba11be7d0133f5021dfa2f9432e0c7d42e61c19f4fe702",
@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "ae557a4b233893ea2ca415c9f238f280f07870271553181231cc2ce52ba53285",
+      "sha256": "d157a5640063c2df0c9274bf3593c74076aa234864353759205ef6a54ca09d74",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B595.623 Pass the last local city ID to direct exits while preserving loss identity and tickets. S1268."
+      "provenance": "B597.625 Notify both investment owners after confirmed direct destruction. Allow an exact set of capital sources. S1270."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
@@ -441,9 +441,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "6e1dd8e0ffcb4fc9b7364e22a0da497ec75447178b9343685c17954dc06a6b28",
+      "sha256": "e62d73984e02e347b117e22060d1efa3adba73f74a2815177eb68462ad31fa6a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
+      "provenance": "B597.625 Close the affected targets and verify carrier withdrawal before releasing surviving targets. S1270."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "bfd50e7c91759becf643f4fa887e983939393147abeb841380156d1c8de35ad4",
+      "sha256": "cf1158831e3100342d5227cacfc84523e088946244533b74b62e1b18d2292a98",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Distinguish native lookup failure from internal failure on manual Insight requests. S1264."
+      "provenance": "B597.625 Declare the two required investment callbacks for direct destruction. S1270."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "b5a28dcda1469329d6b8428c9754cc93f2576c422dfbe6f5fd0347d93a2cdfce",
+      "sha256": "21f85d2a0ae97f85abc788cba66f9f835cbca7215e8279d78781885616f42716",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B596.624 Package version 624. S1269."
+      "provenance": "B597.625 Package version 625. S1270."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1391,9 +1391,9 @@
       "provenance": "B271 authorized bounded diagnostics or explicit internal-carrier Pillage=0 decision. Local checks only; not deployed."
     },
     "Mod/RuntimeComposition.lua": {
-      "sha256": "539494af4aa6f7e9338c3ed5e2a6b9bf7ff11ec76575ee90d2dcea2d0dbcf6db",
+      "sha256": "b82d8f0e3acfa1841114ce93e30f21b51e027b7755b563ff0f3ca3e108a3dcfe",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B576 audit residue and first-cause logging (B566 audit S4/S5/S7) or build identity; S1226."
+      "provenance": "B597.625 Reserve and guard direct destruction duties during startup. S1270."
     },
     "Mod/SafeCallbacks.lua": {
       "sha256": "1e9fdf2e72bfade3fd566d8c390486f806d54822aabcfaf57c8d7df4fd6843a7",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "d127912f2894e334d662a4cce6a8e0da8bfd43eb8404c54be5566e253bb96472",
+      "sha256": "f654a94f3ba5a92dba82c03b6739c9e8646346639c99646f2aa054d472e87aba",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B596.624 Runtime identity. S1269."
+      "provenance": "B597.625 Runtime identity. S1270."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1269 D0078 A0207. CurrentGameplay 315/315 and NetworkResearchReceipts 51/51. The 24 exit cases now pass, including 12 prior counterexamples. Local evidence only. See Status #returned-city-exits.",
-  "source_runtime": "B596.624 / modinfo624 develop, 320 files.",
-  "tested_source_snapshot_sha256": "0afc5a1ccb9f5a25a53a99dc0e19840cae549d703f0a4b481ef453bdf37c51a7"
+  "source_review": "S1270 D0078 A0208. CurrentGameplay 328/328, 37 focused investment cases and 144 lifecycle combinations passed locally. See Status #investment-destruction.",
+  "source_runtime": "B597.625 / modinfo625 develop, 320 files.",
+  "tested_source_snapshot_sha256": "9685a9c2309cabe4add57bcce3064619db807742d57e1188604293cf348f1400"
 }

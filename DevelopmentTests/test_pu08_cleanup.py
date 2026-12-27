@@ -25,8 +25,8 @@ def declarations():
  if 'composition.RequireCleanup'not in text:return []
  text=text.split('for _,row in ipairs({',1)[1].split('})do composition.RequireCleanup',1)[0]
  rows=[]
- for owner,a,b in re.findall(r"\{'([^']+)',(nil|'[^']+')(?:,(nil|'[^']+'))?\}",text):
-  rows.append((owner,None if a=='nil'else a.strip("'"),None if not b or b=='nil'else b.strip("'")))
+ for owner,a,b,c in re.findall(r"\{'([^']+)',(nil|'[^']+')(?:,(nil|'[^']+'))?(?:,(nil|'[^']+'))?\}",text):
+  rows.append((owner,*(None if field in ('','nil')else field.strip("'")for field in (a,b,c))))
  return rows
 
 def component():
@@ -63,8 +63,7 @@ def store_fixture(target='ResearchSupport',mode='failed'):
  rows=declarations();chosen=[row for row in rows if row[0]==target]
  if rows:
   assert len(chosen)==1
-  owner,ex,ret=chosen[0]
-  v.execute("composition.RequireCleanup(...)",owner,ex,ret)
+  v.execute("composition.RequireCleanup(...)",*chosen[0])
  v.execute("s.RegisterExit('IndependentFixture',function()return true end)")
  if mode=='skipped':
   v.execute("assert(not composition.Run('UnavailableDependency',{}, {},function()error('INJECTED')end));assert(not composition.Run(...,{'UnavailableDependency'},{},function()error('MUST_NOT_RUN')end))",target)
@@ -126,25 +125,39 @@ class Required(unittest.TestCase):
   c=component();c.execute("d.RequireCleanup('Owner','EXIT');assert(d.Run('Owner',{}, {},function()shared.CityProgressionStore.RegisterExit('EXIT',function()calls=calls+1 end)end));assert(not d.Run('Observer',{}, {},function()error('OPTIONAL')end));assert(pcall(exits.EXIT)and calls==1);assert(not pcall(d.RequireCleanup,'Owner','ANOTHER'));shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){};assert(not pcall(exits.EXIT)and calls==1)")
  def test_all_actual_declared_names_have_reviewed_production_registration(self):
   rows=declarations();self.assertEqual(len(rows),36)
-  self.assertEqual(sum(ex is not None for _,ex,_ in rows),32);self.assertEqual(sum(ret is not None for _,_,ret in rows),24)
+  self.assertEqual(sum(ex is not None for _,ex,_,_ in rows),32);self.assertEqual(sum(ret is not None for _,_,ret,_ in rows),24)
+  self.assertEqual([(owner,dead)for owner,_,_,dead in rows if dead],
+                   [('CapitalInvestment','CapitalInvestment'),('DevelopmentInvestment','DevelopmentInvestment')])
   files={'Dialogue':'GreatWorkFacts','ResearchManuscript':'ResearchManuscriptProjects'}
-  for owner,ex,ret in rows:
+  for owner,ex,ret,dead in rows:
    source=(ROOT/'Mod'/(files.get(owner,owner)+'.lua')).read_text()if owner!='LegacyCleanup'else entry('LegacyCleanup')
    if ex:self.assertIn("RegisterExit('"+ex+"'",source)
    if ret:self.assertIn("RegisterReturn('"+ret+"'",source)
-  self.assertEqual(len({ex for _,ex,_ in rows if ex}),32);self.assertEqual(len({ret for _,_,ret in rows if ret}),24)
-  self.assertFalse(any(o in {'CopyYields','StandardizationDiscount','CarrierHealthTrace','ReadinessSummary','HalfYieldProbe'}for o,_,_ in rows))
-  measure('PU08_fixed_duties',{'owners':36,'exit_slots':32,'return_slots':24,'new_native_reads_or_events':0,'scope':'static review of current Gameplay declarations'})
+   if dead:self.assertIn("RegisterDestruction('"+dead+"'",source)
+  self.assertEqual(len({ex for _,ex,_,_ in rows if ex}),32);self.assertEqual(len({ret for _,_,ret,_ in rows if ret}),24)
+  self.assertFalse(any(o in {'CopyYields','StandardizationDiscount','CarrierHealthTrace','ReadinessSummary','HalfYieldProbe'}for o,_,_,_ in rows))
+  measure('PU08_fixed_duties',{'owners':36,'exit_slots':32,'return_slots':24,'destruction_slots':2,'new_native_reads_or_events':0,'scope':'static review of current Gameplay declarations'})
  def test_actual_full_Gameplay_reserves_duties_before_any_later_Start(self):
   from refactor_defect_fixtures import startup
   c=startup();c.execute("""
-  requiredExits={};requiredReturns={}
+  requiredExits={};requiredReturns={};requiredDestructions={}
   SPCCityProgressionStore.Start=function(P,s)
    s.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){RegisterExit=function(n,f)assert(not requiredExits[n]);requiredExits[n]=f end,
-    RegisterReturn=function(n,f)assert(not requiredReturns[n]);requiredReturns[n]=f end}
+    RegisterReturn=function(n,f)assert(not requiredReturns[n]);requiredReturns[n]=f end,
+    RegisterDestruction=function(n,f)assert(not requiredDestructions[n]);requiredDestructions[n]=f end}
   end
   SPCResearchTraditionEffects=module('HealthyResearchTraditionEffects','ResearchTraditionEffects')
   """);c.load('Gameplay');c.execute("local e,r=0,0;for _ in pairs(requiredExits)do e=e+1 end;for _ in pairs(requiredReturns)do r=r+1 end;assert(e==32 and r==24);assert(not pcall(requiredExits.ResearchSupport)and not pcall(requiredExits.ExpeditionTraining)and not pcall(requiredReturns.Standardization))")
+  c.execute("""
+  local n=0
+  for owner,fn in pairs(requiredDestructions)do
+   assert(owner=='CapitalInvestment' or owner=='DevelopmentInvestment')
+   local ok,err=pcall(fn,0,101,'token')
+   assert(not ok and err:find('CLEANUP_OWNER_UNAVAILABLE '..owner))
+   n=n+1
+  end
+  assert(n==2)
+  """)
  def test_entire_ordinary_start_order_matches_fixed_before_source(self):
   before=subprocess.check_output(['git','show',BASE+':Mod/Gameplay.lua'],cwd=ROOT,text=True)
   after=subprocess.check_output(['git','show',PU08_CUTOVER+':Mod/Gameplay.lua'],cwd=ROOT,text=True)
@@ -177,7 +190,7 @@ class StoreComposition(unittest.TestCase):
    end))
   end
   """)
-  slots=[(owner,ex)for owner,ex,_ in declarations()if ex]
+  slots=[(owner,ex)for owner,ex,_,_ in declarations()if ex]
   self.assertEqual(len(slots),32)
   for owner,ex in slots:v.execute("composition.RequireCleanup(...)",owner,ex)
   for owner,ex in slots:v.execute("recordExit(...)",owner,ex)

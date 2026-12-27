@@ -8,8 +8,8 @@ function M.New(shared)
  local d={entries={},order={}};shared.StartStatus=d.entries
  -- Explicit production duties are reserved before their owners start. No
  -- discovery, restart or replacement cleanup: each owner supplies its old body.
- local cleanup={RegisterExit={},RegisterReturn={}};local cleanupStore
- function d.RequireCleanup(name,exit,returned)
+ local cleanup={RegisterExit={},RegisterReturn={},RegisterDestruction={}};local cleanupStore
+ function d.RequireCleanup(name,exit,returned,destroyed)
   assert(not d.sealed and not d.entries[name],'CLEANUP_REQUIREMENT_LATE')
   local store=assert(shared.CityProgressionStore,'CLEANUP_STORE_UNAVAILABLE')
   assert(not cleanupStore or cleanupStore==store,'CLEANUP_STORE_CHANGED');cleanupStore=store
@@ -25,7 +25,7 @@ function M.New(shared)
     return slot.fn(...)
    end)
   end
-  reserve('RegisterExit',exit);reserve('RegisterReturn',returned)
+  reserve('RegisterExit',exit);reserve('RegisterReturn',returned);reserve('RegisterDestruction',destroyed)
  end
  function d.Run(name,deps,exports,fn,fields,options)
   assert(not d.entries[name],'START_DUPLICATE_ENTRY')
@@ -102,6 +102,7 @@ function M.New(shared)
   end
   registration(shared.CityProgressionStore,'RegisterExit')
   registration(shared.CityProgressionStore,'RegisterReturn')
+  registration(shared.CityProgressionStore,'RegisterDestruction')
   registration(shared.LegacyCleanup,'RegisterRunner')
   registration(shared.LegacyCleanup,'RegisterPostCleanup')
   registration(shared.GreatWorkFacts,'RegisterConsumer')

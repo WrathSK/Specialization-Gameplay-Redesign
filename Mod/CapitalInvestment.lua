@@ -33,6 +33,16 @@ function SPCCapitalInvestment.Start(P,shared)
  local store=assert(shared.CityProgressionStore,'CAPITAL_STORE_REQUIRED')
  local d={views={},revision=0};shared.CapitalInvestment=d
  local busy=false;local dirty={};local known={};local quotes={};local sequence=0
+ -- Session routing only. Each source can have at most three locked S tokens.
+ -- Rebuild from the load visit and update only after confirmed Store writes.
+ local locks={}
+ local function indexLocks(token,value)
+  local linked
+  for _,c in pairs(value.contracts)do if M.Open(c) and c.sSource then
+   linked=linked or {};linked[c.sSource.token]=true
+  end end
+  locks[token]=linked
+ end
  ExposedMembers.SPC_CapitalEpoch=(ExposedMembers.SPC_CapitalEpoch or 0)+1
  local epoch=ExposedMembers.SPC_CapitalEpoch
  -- One-way publication. No return value, acknowledgment or business listener.
@@ -88,6 +98,7 @@ function SPCCapitalInvestment.Start(P,shared)
   end)
   local after=store.CapitalState(pid,c)
   assert(same(after.value,value),'CAPITAL_WRITE_UNCONFIRMED')
+  indexLocks(after.token,after.value)
  end
  local function setStage(pid,c,old,domain,stage,reason,attempt)
   local n=cp(old);n.contracts[domain].stage=stage;n.contracts[domain].reason=reason
@@ -97,6 +108,7 @@ function SPCCapitalInvestment.Start(P,shared)
   for _,r in ipairs({c.source,c.sSource})do
    local actual=store.CapitalReference(r.token)
    if actual.changes~=r.changes or actual.owner~=r.owner then return false,'CAPITAL_OWNER_CHANGED'end
+   if actual.stage=='DESTROYED'then return false,'CAPITAL_CITY_DESTROYED'end
    assert(actual.cityID==r.cityID and actual.x==r.x and actual.y==r.y and actual.stage=='ACTIVE','CAPITAL_REFERENCE_UNAVAILABLE')
   end
   return true
@@ -356,16 +368,25 @@ function SPCCapitalInvestment.Start(P,shared)
   end
   return value
  end
- function d.Reconcile(pid)
+ function d.Reconcile(pid,destroyed)
+  local sources
+  if destroyed then
+   sources={}
+   for token,linked in pairs(locks)do if linked[destroyed]then sources[token]=true end end
+   if not next(sources)then return end
+  end
   if busy or not P.IsTestPlayer(pid)then d.Mark(pid);return end
   local first
   busy=true
   local ok,why=pcall(store.VisitCapital,pid,function(saved,r)
+   if r.owner~=pid or r.stage~='ACTIVE'then locks[r.token]=nil;return end
+   if not locks[r.token]then indexLocks(r.token,saved)end
    local c=city(pid,r.cityID)
-   if r.owner~=pid or r.stage~='ACTIVE' or not c then return end
+   if not c then return end
    known[key(pid,r.cityID)]={pid,r.cityID}
+   if destroyed then d.Mark(pid,r.cityID)end
    local value=saved
-   if r.identity~='COMMERCE' and next(value.protection)then
+   if not destroyed and r.identity~='COMMERCE' and next(value.protection)then
     local n=M.ResetProtection(value);local attempt={phase='PROTECTION_RESET'}
     local good,err=pcall(write,pid,c,value,n,attempt,'PROTECTION_RESET_WRITE')
     if not good then
@@ -377,7 +398,7 @@ function SPCCapitalInvestment.Start(P,shared)
    -- Only existing three-slot contracts, never a city/building/world facts scan.
    for _,def in ipairs(M.Domains)do
     local domain=def.id;local contract=value.contracts[domain]
-    if M.Open(contract)then
+    if M.Open(contract) and (not destroyed or contract.sSource and contract.sSource.token==destroyed)then
      local attempt={phase='RECONCILE_REFERENCE'}
      local good,nextValue=pcall(changedContract,pid,c,value,domain,attempt)
      if good then value=nextValue else
@@ -389,11 +410,11 @@ function SPCCapitalInvestment.Start(P,shared)
      end
     end
    end
-  end)
+  end,sources)
   busy=false
   if not ok and not first then first=failure(why,pid,nil,nil,{phase='RECONCILE_VISIT'})end
   if first then d.error=first.errorCode;d.reconcileFailure=first end
-  d.Mark(pid)
+  if not destroyed then d.Mark(pid)end
  end
  function d.Audit(scope)
   local pid=scope and scope.player
@@ -539,5 +560,10 @@ function SPCCapitalInvestment.Start(P,shared)
   store.RemoveOwned(c,loss,{SPCCapitalInvestment.ACCESS});d.Mark(loss.origin.owner)
  end)
  store.RegisterReturn('CapitalInvestment',function(pid,c)d.Mark(pid,c:GetID())end)
+ store.RegisterDestruction('CapitalInvestment',function(pid,id,token)
+  local k=key(pid,id)
+  locks[token]=nil;known[k]=nil;quotes[k]=nil;publish(pid,id,nil)
+  d.Reconcile(pid,token)
+ end)
  return d
 end

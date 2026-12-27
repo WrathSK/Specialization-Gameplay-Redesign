@@ -1600,7 +1600,7 @@ function SPCCityProgressionStore.Start(P,shared)
  local M=SPCCityIdentityRead;local cp=M.Copy;local KEY=SPCCityProgressionStore.KEY
  local store={};shared.CityProgressionStore=store
  SPCCityProgressionStore.BindReception(P,store)
- local envelope,fault,writing;local workers={};local exits,returns={},{}
+ local envelope,fault,writing;local workers={};local exits,returns,destructions={},{},{}
  -- A terminal first-selection fault is session-local, not a saved recovery log.
  -- It never changes another city's record or disables established ability reads.
  local completionSourceFailure;local completionErrorPrints=0
@@ -1681,6 +1681,14 @@ function SPCCityProgressionStore.Start(P,shared)
   function storage.Release()
    local r=envelope.records[token];assert(r and r.stage=='DESTROYED','STORE_RELEASE_NOT_DESTROYED')
    local pos=r.origin.x..':'..r.origin.y;if positions[pos]==token then positions[pos]=nil end
+   -- The record passed readback and the write barrier is down. A previous
+   -- transfer already ended the local tenure. There is no live exit target.
+   if r.loss then return end
+   local from=r.destroyed.from
+   for name,fn in pairs(destructions)do
+    local ok,err=pcall(fn,from.owner,from.cityID,token)
+    if not ok then SPCSafeCallbacks.Record(shared,'Store:destroy:'..name..':'..token,err)end
+   end
   end
   function storage.Read()
    check()
@@ -1901,10 +1909,13 @@ function SPCCityProgressionStore.Start(P,shared)
  function store.CapitalReference(token)
   check();return assert(workers[token],'CAPITAL_REFERENCE_UNAVAILABLE').CapitalReference()
  end
- function store.VisitCapital(pid,fn)
+ function store.VisitCapital(pid,fn,sources)
   check();assert(P.IsTestPlayer(pid),'CAPITAL_OWNER_CHANGED')
   local firstError
-  for _,w in pairs(workers)do local ok,err=pcall(w.VisitCapital,pid,fn);if not ok then firstError=firstError or err end end
+  for token in pairs(sources or workers)do
+   local ok,err=pcall(workers[token].VisitCapital,pid,fn)
+   if not ok then firstError=firstError or err end
+  end
   assert(not firstError,firstError)
  end
  function store.EngineeringState(pid,c)return requireCity(c).EngineeringState(pid,c)end
@@ -1953,6 +1964,10 @@ function SPCCityProgressionStore.Start(P,shared)
  function store.RegisterExit(name,fn)
   assert(type(fn)=='function' and not exits[name],'EXIT_REGISTRATION_CONFLICT');exits[name]=fn
   for _,w in pairs(workers)do w.RegisterExit(name,fn)end
+ end
+ function store.RegisterDestruction(name,fn)
+  assert(type(fn)=='function' and not destructions[name],'DESTRUCTION_REGISTRATION_CONFLICT')
+  destructions[name]=fn
  end
  function store.RegisterReturn(name,fn)
   assert(not writing,'RETURN_REGISTRATION_DURING_WRITE')

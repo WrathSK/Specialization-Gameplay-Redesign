@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1269
-Implementation Build: develop B596.624 / modinfo624. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0207
+Status Revision: S1270
+Implementation Build: develop B597.625 / modinfo625. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0208
 Design Revision Reviewed: D0078
 Latest Accepted Design Revision: D0078
 Design Sync State: D0078_SOURCE_SELF_EFFECT_ACCEPTED
-Work State: B596_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B597_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5C.2](#returned-city-exits) clears local Claim, Research and Culture records using the last ID held by the original owner when a returned city is lost again. |
-| Source and installation | Develop B596.624 / modinfo624 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [5D.1](#investment-destruction) ends outstanding investments when the Store confirms permanent destruction. Surviving targets lose the building bonus and become available again. |
+| Source and installation | Develop B597.625 / modinfo625 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1 and 5C.2 have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2 and [5D.1](#investment-destruction) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B596 completes the approved 5C.2 cleanup of Claim, Research and Culture records when a returned city changes hands again. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B597 completes approved 5D.1 for confirmed permanent destruction of investment cities. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="investment-destruction"></a>
+### 5D.1 · Investment contracts after confirmed destruction
+
+**B597.625 · LOCAL_SIMULATION_PASS (S1270).** Under [D0061](../Design/Shared.md#和平受让多次转手与同址重建), either critical city can end an open contract. B596 treated an unchanged owner and a destroyed city as a broken reference. This could stall another domain in the same source or leave the surviving target accelerated and occupied. Team lifecycle, training, general exception policy and historical repairs stay outside this batch.
+
+**Runtime impact (L3, T01/T02/T06/T08).** The [Store](../../Mod/CityProgressionStore.lua) confirms destruction at the existing turn, load or founding boundary. It verifies the saved record and releases the site. Only if destruction ended an active tenure does it notify both investment owners of the departing local endpoint and token. A previous handover already ended that tenure. Each owner reads committed references and limits changes to open contracts on the exact token. The change preserves normal load reconciliation, immutable payment evidence, confirmed withdrawal before reuse and independent failure reporting. No new native event, world scan, saved field, polling or diagnostic dependency.
+
+**Work and recovery.** The [A0208 contract](../Architecture/Specialization_v0.1_Architecture.md#direct-destruction-of-an-investment-city) adds two reserved duties. Capital checks only session links for open S-backed contracts, visits matching Store sources and excludes unrelated domains from payment. Development follows the existing occupancy and source indexes, including a city serving both roles. Its usual index rebuild follows a write or withdrawal. A failed effect readback retains occupancy for ordinary reconciliation. Successful exits cannot reopen a closed contract. A missing or failed owner remains visible in the production error log.
+
+**Verification.** Separate processes ran the [13 methods with 37 cases](../../DevelopmentTests/test_investment_destruction.py) against [B596](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/7b0f954096a0efbb667ae19ca510ada2b13b242a) and B597. Ten controls passed on both. The other 27 now pass, including immediate re-signing by another city, same-turn changes, multiple contracts, startup failure and fresh Lua sessions. The fixtures use actual Store, capacity, price reader and investment modules with simulated cities, routes, worker facts, buildings, Treasury and event delivery. An additional 144 local combinations covered three lost-city roles, direct loss or three transfer paths, stable or either venture outcome, and four confirmation or refounding schedules. All 96 key-city cases terminated once. All 48 unrelated losses preserved normal settlement and completion.
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 328/328 with no skips or widened static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Tested source SHA256 `9685a9c2309cabe4add57bcce3064619db807742d57e1188604293cf348f1400`. Separate overlapping comparisons of 280 tests retained the same 56 non-passes on both builds. B241/B246/B247 accounted for 4/38/6, S6f for 3 and Store write boundaries for 5. Reload between source removal and confirmation can log `Store:commerce-tick` / `COMMERCE_CITY_UNKNOWN` before settlement in both builds. Reputation timing is unchanged.
+
+**Native limit.** [B559](../Reports/Technical/Native_Engine_Observations.md#city-ownership) recorded a conquest followed by razing. Direct destruction during a tenure with outstanding contracts is a simulated trigger only. No new game test or deployment. Keep the installed B580 reception test separate.
 
 <a id="returned-city-exits"></a>
 ### 5C.2 · Claim and network records after a second loss

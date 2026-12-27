@@ -139,6 +139,19 @@
       "test_crew_cancel_receipts.CancellationProof.test_unresolved_own_grant_is_never_released_or_replayed",
       "test_crew_cancel_receipts.CancellationProof.test_single_receipt_survives_cold_load_and_loss_of_unit",
       "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
+      "test_investment_destruction.Destruction.test_destroyed_source_releases_survivor_for_another_actual_signing",
+      "test_investment_destruction.Destruction.test_destroyed_locked_source_and_target_end_once_without_payment",
+      "test_investment_destruction.Destruction.test_uncertain_site_or_unconfirmed_write_cannot_end_contracts",
+      "test_investment_destruction.Destruction.test_handover_before_razing_keeps_original_exit_and_releases_once",
+      "test_investment_destruction.Destruction.test_closed_investments_preserve_receipts_and_protection",
+      "test_investment_destruction.Destruction.test_only_bound_contracts_close_and_siblings_still_settle",
+      "test_investment_destruction.Destruction.test_no_unrelated_lookup_or_early_credit_on_foreign_turn",
+      "test_investment_destruction.Destruction.test_shared_lock_reaches_both_sources_and_a_second_loss_in_same_turn",
+      "test_investment_destruction.Destruction.test_source_is_also_a_target_and_failed_withdrawal_cannot_free_it",
+      "test_investment_destruction.Destruction.test_after_return_the_last_local_id_triggers_both_exits",
+      "test_investment_destruction.Destruction.test_separate_lua_session_before_removal_pending_and_confirmed",
+      "test_investment_destruction.Destruction.test_failed_credit_owner_does_not_block_independent_development_owner",
+      "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3085,6 +3098,7 @@
       "test_refactor_s7a2"
     ],
     "Mod/Gameplay.lua": [
+      "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
       "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
       "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
       "test_network_turn_recovery_boundary.ProofRegistrationCapacity",
@@ -3164,6 +3178,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/CityProgressionStore.lua": [
+      "test_investment_destruction.Destruction",
       "test_returned_city_exits.ClaimExit.test_returned_claim_drops_view_and_work_without_another_queue_notice",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
       "test_expedition_returned_source.ReturnedTrainingExit",
@@ -3203,6 +3218,9 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/RuntimeComposition.lua": [
+      "test_investment_destruction.Destruction.test_reserved_destruction_duties_survive_a_late_start_failure",
+      "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
+      "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
       "test_refactor_s3",
       "test_refactor_s5a"
@@ -3263,6 +3281,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/DevelopmentInvestment.lua": [
+      "test_investment_destruction.Destruction",
       "test_o7_commercial_trace",
       "test_refactor_s6f.Consumers",
       "test_refactor_s6f.RetainedDevelopment",
@@ -3432,6 +3451,7 @@
       "test_refactor_s6d"
     ],
     "Mod/CapitalInvestment.lua": [
+      "test_investment_destruction.Destruction",
       "test_o7_commercial_trace",
       "test_refactor_s6e.LazyQuotes",
       "test_refactor_s6e.RetainedCapital",

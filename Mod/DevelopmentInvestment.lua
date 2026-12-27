@@ -117,7 +117,8 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
  end
  local function validateReference(r)
   local a=store.CapitalReference(r.token)
-  if a.owner~=r.owner or a.changes~=r.changes then return false end
+  if a.owner~=r.owner or a.changes~=r.changes then return false,nil,'DEVELOPMENT_OWNER_CHANGED'end
+  if a.stage=='DESTROYED'then return false,nil,'DEVELOPMENT_CITY_DESTROYED'end
   assert(a.cityID==r.cityID and a.x==r.x and a.y==r.y and a.stage=='ACTIVE','DEVELOPMENT_REFERENCE_UNAVAILABLE')
   local c=assert(city(r.owner,r.cityID),'DEVELOPMENT_CITY_UNKNOWN');assert(same(ref(c),r),'DEVELOPMENT_REFERENCE_CHANGED');return true,c
  end
@@ -128,23 +129,25 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
    if has and not contract.existing[b.id]then return b.id end
   end
  end
- local function reconcileRecord(token)
+ local function reconcileRecord(token,destroyedTarget)
   local tracked=records[token];if not tracked then return end
   local r=store.CapitalReference(token)
-  -- Source-owner loss already terminates its saved contracts in the Store.
+  -- Transfer or direct destruction already ended this source's saved contracts.
   -- We still own withdrawal in targets that remain under the original owner.
-  if r.owner~=tracked.reference.owner or r.changes~=tracked.reference.changes then
+  if r.stage=='DESTROYED' or r.owner~=tracked.reference.owner or r.changes~=tracked.reference.changes then
    for _,contract in pairs(tracked.value.contracts)do if M.Open(contract)then
     local ok,target=validateReference(contract.target);if ok then effect(target,nil,contract.target)end
+    if r.stage=='DESTROYED' and reservations[contract.target.token]==token then reservations[contract.target.token]=nil end
    end end
    records[token]=nil;occupancy=targetOccupancy(records);return
   end
   local source=assert(city(r.owner,r.cityID),'DEVELOPMENT_CITY_UNKNOWN')
   local old=state(r.owner,source);assert(old,'DEVELOPMENT_HISTORY_UNAVAILABLE');local value=cp(old)
-  for targetKey,c in pairs(value.contracts)do if M.Open(c)then
-   local valid,target=validateReference(c.target)
-   if c.source.owner~=r.owner or c.source.changes~=r.changes or not valid then
+  for targetKey,c in pairs(value.contracts)do if M.Open(c) and (not destroyedTarget or targetKey==destroyedTarget)then
+   local valid,target,reason=validateReference(c.target)
+   if c.source.owner~=r.owner or c.source.changes~=r.changes then
     c.stage='TERMINATED';c.reason='DEVELOPMENT_OWNER_CHANGED'
+   elseif not valid then c.stage='TERMINATED';c.reason=reason
    elseif c.stage=='DEBIT_INTENT'then c.stage='TERMINATED';c.reason='DEVELOPMENT_UNUSED_INTENT'
    elseif c.stage=='DEBIT_CALLING'then c.stage='HELD';c.reason='DEVELOPMENT_NATIVE_OUTCOME_UNKNOWN'
    elseif c.stage=='ACTIVE'then
@@ -162,10 +165,22 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   for targetKey,c in pairs(value.contracts)do
    if not M.Open(c) and reservations[targetKey]==token then reservations[targetKey]=nil end
   end
-  for _,c in pairs(value.contracts)do if c.stage=='ACTIVE'then
-   local valid,target=validateReference(c.target);assert(valid,'DEVELOPMENT_OWNER_CHANGED');effect(target,c.domain,c.target)
-  end end
+  -- A scoped loss cannot reapply or inspect a different target's effect.
+  if not destroyedTarget then
+   for _,c in pairs(value.contracts)do if c.stage=='ACTIVE'then
+    local valid,target=validateReference(c.target);assert(valid,'DEVELOPMENT_OWNER_CHANGED');effect(target,c.domain,c.target)
+   end end
+  end
   invalidate(r.owner,r.cityID)
+ end
+ local function reconcileOne(pid,token,destroyedTarget)
+  local id=records[token].reference.cityID
+  local ok,err=pcall(reconcileRecord,token,destroyedTarget)
+  if not ok then
+   d.error=failure(err,pid,id,'RECONCILE')
+   d.reconcileFailure={owner=pid,city=id,sourceToken=token,targetToken=destroyedTarget,phase='RECONCILE',errorCode=d.error}
+   invalidate(pid,id)
+  end
  end
  function d.Reconcile(pid,id)
   if busy or not loaded or indexErrors[pid] or not P.IsTestPlayer(pid)then return end
@@ -173,10 +188,7 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   for token,r in pairs(records)do if r.reference.owner==pid then
    local relevant=id==nil or r.reference.cityID==id
    if not relevant then for _,c in pairs(r.value.contracts)do if M.Open(c) and c.target.cityID==id then relevant=true;break end end end
-   if relevant and count(r.value)>0 then
-    local ok,err=pcall(reconcileRecord,token)
-    if not ok then d.error=failure(err,pid,r.reference.cityID,'RECONCILE');invalidate(pid,r.reference.cityID)end
-   end
+   if relevant and count(r.value)>0 then reconcileOne(pid,token)end
   end end
   busy=false
  end
@@ -439,6 +451,18 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   d.Mark(loss.origin.owner)
  end)
  store.RegisterReturn('DevelopmentInvestment',function(pid,c)d.SourceChanged(pid,c:GetID())end)
+ store.RegisterDestruction('DevelopmentInvestment',function(pid,id,token)
+  local k=key(pid,id)
+  startupPending[k]=nil;startupArmed[k]=nil;d.startupErrors[k]=nil
+  quotes[k]=nil;openViews[k]=nil;publish(pid,id,nil)
+  -- The load pass rebuilds both indexes before its own reconciliation.
+  if busy or not loaded or indexErrors[pid]then return end
+  busy=true
+  local source=occupancy[token]
+  if records[token]then reconcileOne(pid,token)end
+  if source then reconcileOne(pid,source,token)end
+  busy=false
+ end)
  shared.FactChanges.RegisterConsumer('DevelopmentInvestment',function(e)d.SourceChanged(e.player,e.city)end,{kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'DEVELOPMENT_RECOVERY'}})
  return d
 end

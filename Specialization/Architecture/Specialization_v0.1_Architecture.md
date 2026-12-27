@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0207
+# Specialization v0.1 Architecture — A0208
 
 Document Owner: Codex
-Architecture Revision: A0207
+Architecture Revision: A0208
 Design Spec Synced Through: D0078
 Design Spec SHA256: 26ad9232595e8162a7ef25e7afdafe274231313b9b63a85ff1ab74278546fbab
 Latest Accepted Design Revision: D0078
@@ -71,6 +71,14 @@ A0188 承接[城市易主规则](../Design/Shared.md#和平受让多次转手与
 直接归还时，原标记缺失且出现 CityBuilt 的路径，需要完整的旧端点移除、新端点加入与初始化、同回合交割和已经确认的退出。和平交割还要求 CityBuilt 指向同一新端点并先于移除，交割原因由具名引擎枚举确认。现有保存字段分别记录来源与凭据版本，冷读档重新核对。三类和平原因共用该窗口，原生覆盖范围见[事件证据](../Reports/Technical/Engine_Reference.md#er09--城市换手身份与永久毁城)。这段说明对应[早期和平交割检查点](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#peaceful-city-acquisition-and-direct-return--s1125)。
 
 [城市 Store](../../Mod/CityProgressionStore.lua) 直接调用 `RegisterExit` 登记的回调时，传入 `(city, loss, ticket, departingCityID)`。`city` 对应已核实的外方端点 `loss.target`，`loss.origin` 始终保留首次登记的身份，`ticket` 仍属于本次退出的对应模块。`departingCityID` 取自该城最近一次由原主人持有时的记录 `(root.current or root.origin).cityID`。首次失城时它等于初始 ID，确认归还后再失城时使用归还后的 ID。外方之间转手、读档和重试沿用这次失城的原主人端点。
+
+### Direct destruction of an investment city
+
+The [Store](../../Mod/CityProgressionStore.lua) alone decides whether removal evidence proves permanent destruction. When destruction ends an active tenure, the Store verifies the saved record by reading it back and releases the site. It then calls `RegisterDestruction` subscribers with the last local owner, city ID and permanent token. If a transfer already ended that tenure, subsequent razing emits no second termination. Destruction has no live foreign endpoint or transfer ticket. [Composition](../../Mod/RuntimeComposition.lua) reserves the two investment duties before startup. The Store records a failed callback by name and token. The other duty can still run and the committed identity stands.
+
+[Capital](../../Mod/CapitalInvestment.lua) keeps only the locked S tokens of open contracts for routing, at most three per source. Load reconciliation seeds these links and confirmed writes update them. The notice selects the affected source records and domains before any live city lookup. [Development](../../Mod/DevelopmentInvestment.lua) uses its existing source and target occupancy indexes in both directions. Only a surviving target needs physical withdrawal. Unconfirmed withdrawal keeps the target occupied until ordinary reconciliation succeeds.
+
+Both owners re-read committed references. A `DESTROYED` key ends the outstanding contract once under the [investment rules](#commerce-and-irreversible-actions). No payout, refund, reroll or protection adjustment follows. Normal load and turn reconciliation also recognizes this terminal state. Settlement of unrelated domains keeps its own timing. No new saved fields or native events are required.
 
 ### 考察团训练城易主
 

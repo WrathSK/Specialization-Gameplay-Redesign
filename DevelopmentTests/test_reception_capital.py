@@ -28,6 +28,11 @@ P.IsTestPlayer=function(pid)
  return ok,nil,ok and 'ELIGIBLE' or 'INELIGIBLE'
 end
 local store=shared.CityProgressionStore
+-- This network fixture has one investment owner and no city lifecycle events.
+store.RegisterDestruction=function(name,fn)
+ assert(name=='CapitalInvestment' and not store.capitalDestruction)
+ store.capitalDestruction=fn
+end
 store.CapitalReference=function(token)
  for _,c in pairs(cities)do
   if c.token==token then
@@ -40,8 +45,8 @@ store.InstitutionHistory=function()return {1,2,3,4}end
 store.VisitCapital=function(pid)assert(pid==0 and not signed)end
 store.CapitalState=function(pid,c)
  assert(pid==0)
- if c:GetID()==2 then return {value=SPCCapitalInvestmentModel.Copy(signed)}end
- return {}
+ if c:GetID()==2 then return {value=SPCCapitalInvestmentModel.Copy(signed),token=c.token}end
+ return {token=c.token}
 end
 capitalWrites=0
 store.WriteCapital=function(pid,c,old,value)
