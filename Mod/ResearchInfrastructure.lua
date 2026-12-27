@@ -1,4 +1,5 @@
 include('RuntimeWork')
+include('SafeCallbacks')
 include('SpecialistSupport')
 include('CarrierSet')
 include('Tombstones')
@@ -55,7 +56,15 @@ function M.Start(P,shared)
   if not campus or not campus.complete or campus.pillaged then return p end
   assert(f.first and f.first.districtID==campus.id and f.first.type==campus.type,'RI_CURRENT_REFERENCE_UNKNOWN')
   assert(not campus.depthError,'RI_ORDINARY_TIER_UNKNOWN')
-  local input=SPCResearchInfrastructureShadow.WithWorkers(f,v,readWorkers)
+  local function working(anchor,read)
+   local ok,n=pcall(readWorkers,anchor,read)
+   if not ok then
+    SPCSafeCallbacks.Record(shared,'ResearchInfrastructure:Workers:'..pid..':'..v.reference.id,n)
+    error('RI_WORKERS_OR_DEPTH_UNKNOWN',0)
+   end
+   return n
+  end
+  local input=SPCResearchInfrastructureShadow.WithWorkers(f,v,working)
   local plan=SPCResearchInfrastructureShadow.Plan(input,v)
   assert(plan.status=='READY' and integer(plan.d) and integer(plan.workers),'RI_WORKERS_OR_DEPTH_UNKNOWN')
   assert(M.Base+plan.d<2^4,'RI_ENCODING_RANGE')

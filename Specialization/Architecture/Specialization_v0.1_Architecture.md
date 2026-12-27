@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0211
+# Specialization v0.1 Architecture — A0212
 
 Document Owner: Codex
-Architecture Revision: A0211
+Architecture Revision: A0212
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -317,6 +317,10 @@ B251 extended the selected-city institution surface: all configured levels of th
 ### Diagnostic isolation
 
 Production owns startup, eligibility, authoritative facts, update delivery, settlement, save history, readback, exact cleanup and safe failure. It must keep enough bounded information to locate a failure without an observer. Preserve the original reason, operation, stage, affected player and object or reference when available, and the known outcome of any irreversible step. Keep receipts with their business owner. A user-visible warning required by the contract remains a production duty.
+
+**First failure of a fact read (6A).** A report may inspect the unavailable result of `CurrentSpecializationFacts.Read`. The five Culture effect owners use `Require` to record its original reason with the operation, player and affected city before raising their short effect code. Culture Network retains the failed sample in its current batch. A source error identifies the source city even when another city holds the delivery. A subsequent successful update can clear the local error while the original cause remains in the bounded production record.
+
+Research Infrastructure and Commercialization keep the cause of a failed specialist read at the worker boundary. A supplied worker reader owns the sample. Its failure stops that projection, with no fallback read. Only a confirmed count can enter the shared worker cache. Commercialization distinguishes an unavailable native count from a failure of the internal reader. Confirmed zero still withdraws the corresponding benefit. The standalone Research report can describe an unavailable native count. These paths use the existing `SafeCallbacks.Record` limit of 32 distinct entries, with repeated occurrences counted and text limited to 400 bytes per entry.
 
 Optional observers may consume published results and failure information. They own developer traces, detailed formatting, counters, experiment panels and external collection. Keep their dependencies and registration on the observer side. Production must never require a diagnostic import, callback, formatter, mutable flag, acknowledgement or successful log write. Observer absence or failure cannot determine eligibility, release a lock, schedule required work or change a return value. Include the observer's own reads and allocations when evaluating cost.
 

@@ -11,7 +11,8 @@ local function ready(snapshot)
 end
 function M.Number(read,integer,maximum,reason)
  local ok,value=pcall(read)
- if not ok or not finite(value)or integer and value%1~=0 or maximum and value>maximum then return unknown(reason)end
+ if not ok then return unknown(reason),value end -- keep the thrown cause out of the public projection
+ if not finite(value)or integer and value%1~=0 or maximum and value>maximum then return unknown(reason)end
  return confirmed(value) -- confirmed zero is a value, never missing input
 end
 -- Inputs come from our own producers (EffectiveFacts, DistrictCompleteness). Their

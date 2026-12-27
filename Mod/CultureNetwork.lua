@@ -113,13 +113,15 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   end)
   d.writing=nil;assert(ok,why)
  end
- local function facts(batch,pid,c)
-  local id=c:GetID();if not batch.facts[id]then batch.facts[id]=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)end
-  return batch.facts[id]
+ local function facts(batch,pid,c,code)
+  -- Cache the failed sample before raising. Source and receiver may share it.
+  local id=c:GetID()
+  if not batch.facts[id]then batch.facts[id]=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)end
+  return SPCCurrentSpecializationFacts.Require(shared,batch.facts[id],code,key(pid,id))
  end
  local function anchor(batch,pid,c)
   assert(c:GetOwner()==pid,'CN_RECEIVER_OWNER_CHANGED')
-  local f=facts(batch,pid,c);assert(f.validity=='VERIFIED' and type(f.identity)=='string','CN_RECEIVER_UNKNOWN')
+  local f=facts(batch,pid,c,'CN_RECEIVER_UNKNOWN');assert(f.validity=='VERIFIED' and type(f.identity)=='string','CN_RECEIVER_UNKNOWN')
   if f.identity=='NONE' then return nil end
   local domain=assert(M.Districts[f.identity],'CN_IDENTITY_UNSUPPORTED')
   assert(int(f.potential) and f.potential>=1 and f.first and int(f.first.districtID),'CN_ANCHOR_UNKNOWN')
@@ -160,7 +162,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    local c=Players[pid]:GetCities():FindID(id)
    if c then assert(type(c:GetOwner())=='number','CN_SOURCE_OWNER_UNKNOWN')end
    if not c or c:GetOwner()~=pid then out.confirmedLoss=true;return end
-   out.reference=ref(c);local f=facts(batch,pid,c)
+   out.reference=ref(c);local f=facts(batch,pid,c,'CN_SOURCE_UNKNOWN')
    assert(f.validity=='VERIFIED' and type(f.identity)=='string','CN_SOURCE_UNKNOWN')
    if f.identity~='CULTURE' then return end
    assert(int(f.potential),'CN_SOURCE_UNKNOWN');if f.potential<4 then return end

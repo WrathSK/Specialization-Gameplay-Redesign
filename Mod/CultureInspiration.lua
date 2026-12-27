@@ -1,6 +1,7 @@
 include('RuntimeWork')
 include('CultureInspirationModel')
 include('CurrentSpecializationFacts')
+include('SafeCallbacks')
 include('NetworkInput')
 -- Current derived city effect. No Property, investment or historical GPP ledger.
 SPCCultureInspiration={}
@@ -148,6 +149,7 @@ function SPCCultureInspiration.Start(P,shared)
   if pendingCleanup[k]then prepare(c);pendingCleanup[k]=nil end
   local ok,p=pcall(function()
    local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
+   SPCCurrentSpecializationFacts.Require(shared,f,'INSP_FACT_UNKNOWN',k)
    -- No Shared D, buildings, workers, full work list or diagnostic construction.
    local w
    if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=4

@@ -184,6 +184,14 @@
       "test_wonder_practice.WonderPractice.test_notification_failure_before_or_after_submission_no_replay",
       "test_wonder_practice.WonderPractice.test_practice_publication_is_independent_of_write_and_credit",
       "test_wonder_practice.WonderPractice.test_completed_study_and_same_turn_changes_survive_a_local_gap",
+      "test_fact_read_failures.Culture.test_three_collection_owners_keep_cause_and_recover_independently",
+      "test_fact_read_failures.Culture.test_tourism_failed_read_does_not_spend_history_or_block_peer",
+      "test_fact_read_failures.Culture.test_network_reuses_failed_source_and_keeps_receiver_duty",
+      "test_fact_read_failures.Culture.test_gameplay_keeps_failure_without_observers",
+      "test_fact_read_failures.Workers.test_shadow_distinguishes_native_failure_from_a_broken_reader",
+      "test_fact_read_failures.Workers.test_infrastructure_preserves_reader_and_native_causes",
+      "test_fact_read_failures.Workers.test_commerce_internal_anchor_failure_cannot_be_a_native_unknown",
+      "test_fact_read_failures.Workers.test_commerce_native_unavailability_is_scoped_and_not_zero",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3190,7 +3198,8 @@
       "test_refactor_s6f.RetainedGuards",
       "test_refactor_s7c",
       "test_reception_capital.ReceptionCapital",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_fact_read_failures.Workers"
     ],
     "Mod/NetworkBridge.lua": [
       "test_network_turn_recovery_boundary",
@@ -3304,7 +3313,8 @@
       "test_refactor_s6g.ScopedTopology",
       "test_shared_diagnostics.NetworkIsolation",
       "test_runtime_isolation.ProductionSeparation",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3340,7 +3350,8 @@
     ],
     "Mod/CultureInspiration.lua": [
       "test_refactor_a8",
-      "test_refactor_s5d4c5"
+      "test_refactor_s5d4c5",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/Data/CultureInspiration.sql": [
       "test_refactor_a8"
@@ -3416,7 +3427,8 @@
     ],
     "Mod/CultureAesthetic.lua": [
       "test_refactor_s5d1",
-      "test_refactor_s5d4c4"
+      "test_refactor_s5d4c4",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3453,7 +3465,8 @@
       "test_refactor_s6b",
       "test_refactor_s7a3",
       "test_refactor_s7a4",
-      "test_refactor_s7a6"
+      "test_refactor_s7a6",
+      "test_fact_read_failures.Workers"
     ],
     "Mod/ResearchSupport.lua": [
       "test_refactor_s5d4c2",
@@ -3465,20 +3478,24 @@
       "test_refactor_s9b2"
     ],
     "Mod/CultureMeaning.lua": [
-      "test_refactor_s5d4c5"
+      "test_refactor_s5d4c5",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/CultureInsightsTourism.lua": [
       "test_refactor_s5d4c6",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/ResearchTraditionEffects.lua": [
       "test_refactor_s5d4c7"
     ],
     "Mod/CurrentSpecializationFacts.lua": [
-      "test_refactor_s6b"
+      "test_refactor_s6b",
+      "test_fact_read_failures.Culture"
     ],
     "Mod/ResearchInfrastructureShadow.lua": [
-      "test_refactor_s6b"
+      "test_refactor_s6b",
+      "test_fact_read_failures.Workers"
     ],
     "Mod/SpecialistSupport.lua": [
       "test_refactor_s6c"
@@ -3855,6 +3872,9 @@
     "Mod/ResearchExchange.lua": [
       "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
       "test_network_research_receipts.NetworkResearch"
+    ],
+    "Mod/FactUse.lua": [
+      "test_fact_read_failures.Workers"
     ]
   },
   "exclusions": {

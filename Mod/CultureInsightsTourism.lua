@@ -1,5 +1,6 @@
 include('RuntimeWork')
 include('CurrentSpecializationFacts')
+include('SafeCallbacks')
 include('NetworkInput')
 -- City history is owned by CityProgressionStore; this module owns only derived carriers.
 SPCCultureInsightsTourism={Max=192,Owned={}}
@@ -68,6 +69,7 @@ function M.Start(P,shared,onTourism)
    old={reference=reference,x=c:GetX(),y=c:GetY(),owner=pid};d.records[k]=old
   end
   local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
+  SPCCurrentSpecializationFacts.Require(shared,f,'INSIGHT_FACT_UNKNOWN',k)
   local records,civ
   if f.validity=='VERIFIED' and f.identity=='CULTURE' and f.potential and f.potential>=4 and f.activeStatus=='KNOWN' and f.active and f.active>=4 then
    records=store.ExpeditionInsights(pid,c)

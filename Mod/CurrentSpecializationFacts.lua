@@ -7,6 +7,16 @@ function SPCCurrentSpecializationFacts.Read(P,shared,pid,city)
   activeStatus=f.activeStatus,token=f.token,first=f.first and SPCDistrictCompleteness.Clone(f.first)}
 end
 
+-- Effect owners supply their existing scope and public failure code. A report
+-- can still read an unavailable result. Never feed it into a benefit model.
+function SPCCurrentSpecializationFacts.Require(shared,f,code,scope)
+ if f.validity=='UNKNOWN' then
+  SPCSafeCallbacks.Record(shared,code..':'..scope,f.reason)
+  error(code,0)
+ end
+ return f
+end
+
 -- Read-only projection shares the real EffectiveFacts phase and freshness guard.
 function SPCCurrentSpecializationFacts.Inspect(P,shared,pid,city,project)
  return shared.EffectiveFacts.Inspect(pid,city,function(f,workers,anchors)

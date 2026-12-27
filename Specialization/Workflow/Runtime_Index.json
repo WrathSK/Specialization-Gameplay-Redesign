@@ -87,9 +87,9 @@
       "provenance": "B596.624 Forget the Claim view, turn work and pending updates by the last local city ID. S1269."
     },
     "Mod/Commerce.lua": {
-      "sha256": "bf1a82de624dad4dba7c2239fe70c5d9855fad5793f088f4a1d91c326fd26af2",
+      "sha256": "376ccbc69777928728b7217f92e4243a527b23d9add908b826da4b1f6f310ee6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
+      "provenance": "B601.629 6A.2. Keep native worker unavailability separate from internal Commerce reader failures. S1274."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -124,9 +124,9 @@
       "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "ca47fe950c789bfda85ba8ed93ae1020d6571abe029a52381c89b8e210a923dd",
+      "sha256": "56b84b6a66fe873f75bdd49ac3c2d91535d1e9478c5b4f4608a6ff3bed8b8e3a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "668119ca656a3fe0041e9cef0c23adb1aa881d0c2b070d51192552bdc0211340",
@@ -134,14 +134,14 @@
       "provenance": "B148 authorized L1 scoped source review;13 targeted and26 K local tests; native Tourism gate pending"
     },
     "Mod/CultureInsightsTourism.lua": {
-      "sha256": "800f1d68252cf8dfd19a29d002fdf0cfca0629253dcf01027bc1cc51d142209a",
+      "sha256": "2a4cd7f16f9adae0ce4bbaa00bc2a4fc6d35170183bba3e0a86bdb20d06ff923",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Optional scalar tourism output after determining the answer. S1260."
+      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
     },
     "Mod/CultureInspiration.lua": {
-      "sha256": "004278ff5c6127c6db4a34abd47923fbd0241fcae30c7a0b36b6c636c18d945f",
+      "sha256": "ed8051ffe687d56736096802405144c8a9120e52c08da308fff7f68ea9e0b5b0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
     },
     "Mod/CultureInspirationModel.lua": {
       "sha256": "514fa59c5e95d9cd970b002892496f06f838b06706ee4b8ebf9d4e0018f59180",
@@ -149,9 +149,9 @@
       "provenance": "B276 user-approved eight-era correction only: E/X0–8, Inspiration24%, Dialogue round40/loaded-era coverage. Actual local/SQL evidence; no native/deployment claim."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "55352c4210c4b1a470727d2f3921ef9ade616d802f445d9e3f8ed670e696d58f",
+      "sha256": "7352e6597ccd5da255b3d39b62a5b12e819e656c2f25d76efe22fefeadef63e5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1132 B532. Retire obsolete values separately and reconcile the current per-work profile from reliable facts."
+      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "145fa0e2f399c14ea57b47790b8243898da2ee34dd269d154873718e96025286",
@@ -159,14 +159,14 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "42fb1f58c2ef2e8fdbd5e88c8de2f79e01d4c9f7c3a463d3b620f86cba8f23e5",
+      "sha256": "1c251163eeda65071385c8fd4443d3e7da48bd22ad075161a3477e368ad222b7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B596.624 Release the departing source sample under the last local city ID. S1269."
+      "provenance": "B601.629 6A.1. Keep failed source and receiver reads in the existing batch and identify the failing city. S1274."
     },
     "Mod/CurrentSpecializationFacts.lua": {
-      "sha256": "726228359506dc128449d4ab15e54af7b719969563f54fc6d22bd6ade369a215",
+      "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
     },
     "Mod/Data/ClaimProjects.sql": {
       "sha256": "5d704c476ddb10b853d855dee8c751734bda1976251ca4bc55012e386f4f216d",
@@ -701,14 +701,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B373_Refactor_S9e2.md"
     },
     "Mod/ResearchInfrastructure.lua": {
-      "sha256": "dba7fe1efc28e76e15e205bb6ce5ca6d1647ab8ee16f88241b4de7bbd7d74542",
+      "sha256": "824bb1c4968b5135df6f925eae3ae26a6d811ca249503bc44c1ea8c3ba9646d2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B601.629 6A.2. Preserve specialist reader failures and keep the standalone report read-only. S1274."
     },
     "Mod/ResearchInfrastructureShadow.lua": {
-      "sha256": "868635ee04efe5b6b202eaf75026901e79eb563a2224d0593b60f9bd4a49cc80",
+      "sha256": "62802f667e915f78affa88323b3313c063c8651d8b405f9b5221d16e5c1139cc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B601.629 6A.2. Preserve specialist reader failures and keep the standalone report read-only. S1274."
     },
     "Mod/ResearchManuscriptDiagnostics.lua": {
       "sha256": "d470090627bc9ad52e2ebea39946a95b29ac9968a1ecbe3baf27b925b8e4525a",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "db0a219ef1d898f5f684f1d48a413b68592671a6129fe40cba3cc1ddf979eaa7",
+      "sha256": "13652179630f89676dd00920bb90b1b0ef817c59c74878b0e459c860a134d1df",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B600.628 Package version 628. S1273."
+      "provenance": "B601.629 Runtime identity. S1274."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1557,9 +1557,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/FactUse.lua": {
-      "sha256": "991c12efca4818c7dcbd139dfd1c5e3411f20226fe953e9eae9274afbe7486b8",
+      "sha256": "6191efdeeea6d783d72d3e825026d54cac681a27f37a95922202715ca26026ec",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B548 contract audit batch 3 (internal asserts) or build identity; S1161."
+      "provenance": "B601.629 6A.2. Keep native worker unavailability separate from internal Commerce reader failures. S1274."
     },
     "Mod/CrewCompletionDiagnostics.lua": {
       "sha256": "950a5ed9a10d6f2f365a82da92b4851c7020bec5004d66110592e6cc75b5943e",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "bfe3128d3f4469808df0e20a8913480dd35157ef1157ff60c1b2165db5dae6f1",
+      "sha256": "983895f6f627230fabc6821e129c7567b4a7b80863baaf706cb877442e5d1093",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B600.628 Runtime identity. S1273."
+      "provenance": "B601.629 Runtime identity. S1274."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1273 D0079 A0211. CurrentGameplay 360/360, 37/37 Wonder practice scenarios and 94/94 related checks passed locally. See Status #wonder-practice.",
-  "source_runtime": "B600.628 / modinfo628 develop, 320 files.",
-  "tested_source_snapshot_sha256": "3b98ba23cacefa8d0847a852cef806c184a19e34d8c040a8ef2b5f062e3cbce8"
+  "source_review": "S1274 D0079 A0212. CurrentGameplay 368/368 locally, including 8/8 first-cause methods (0/8 on B600). Related checks passed 90/93 on both revisions with the same three historical failures. See Status #fact-failures.",
+  "source_runtime": "B601.629 / modinfo629 develop, 320 files.",
+  "tested_source_snapshot_sha256": "6a475763bd5b1153a4eaf5ebd34542264069e59e9357809c590a52c71895014c"
 }

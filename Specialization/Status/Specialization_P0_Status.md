@@ -1,28 +1,57 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1273
-Implementation Build: develop B600.628 / modinfo628. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0211
+Status Revision: S1274
+Implementation Build: develop B601.629 / modinfo629. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0212
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B600_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B601_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [5E](#wonder-practice) protects new Crew prices when city Wonder history is incomplete, preserves paid orders and separates local practice updates from civilization credit. |
-| Source and installation | Develop B600.628 / modinfo628 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [6A](#fact-failures) preserves the original failure of an eligibility or specialist read across independent effect owners. |
+| Source and installation | Develop B601.629 / modinfo629 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction) and [5E](#wonder-practice) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice) and [6A](#fact-failures) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B600 completes approved 5E.1–5E.3 for city Wonder practice, Crew pricing and history publication. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B601 completes approved 6A.1 and 6A.2 for Culture eligibility and specialist reads in Research Infrastructure and Commercialization. Preserve B580 pending the Owner's reception test. Stop before 6B. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="fact-failures"></a>
+### 6A · First failure of a fact read
+
+**B601.629 · LOCAL_SIMULATION_PASS (S1274).** The approved 6A.1 and 6A.2 changes preserve the cause of a failed eligibility or worker read. On [B600](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a5425af4363b45ee31c92f823861fb928b7f5638), a short effect code could hide an investment error, a bad district reference or an exception from the game interface. [A0212 contract](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation)
+
+**Runtime impact (L2, T01/T04/T05/T08).** The five Culture effects use the [current facts](../../Mod/CurrentSpecializationFacts.lua) result before calculating benefits. Aesthetic, Meaning, Inspiration and Insights Tourism identify the affected city. [Culture Network](../../Mod/CultureNetwork.lua) identifies the failing source or receiver and shares the failed sample for the rest of that batch. [Research Infrastructure](../../Mod/ResearchInfrastructure.lua) and [Commercialization](../../Mod/Commerce.lua) stop the affected projection on a reader error. Production uses its existing bounded record. Notifications, delivery obligations, payment, history, confirmed withdrawal and pending network continuity keep their existing owners. No extra event, traversal, native read, retry, saved field or observer dependency.
+
+**Local evidence.** The [eight methods](../../DevelopmentTests/test_fact_read_failures.py) passed 0/8 with the ten affected Lua modules read from B600 and 8/8 on B601. The same fixtures inject failures into the actual effect owners. Game objects and event delivery are simulated.
+
+- A failed collection read kept the affected city's benefits. Its peer withdrew the confirmed loss. The two-city notification remained pending as a unit until the next sample. Insights history stayed unchanged. A network failure retained the receiver obligation through eight idle drains with one failed read. The next relevant notice reconciled it.
+- An invalid Commerce anchor failed before any native worker read. A native exception kept the installed 15 Gold and blocked configuration. A confirmed zero withdrew the Gold and two workers restored it in the same turn. Research kept its coefficient of 7 through both reader failures, withdrew at zero and recovered at two. The standalone report preserved the native reason without retrying a supplied reader.
+- Gameplay startup and two Aesthetic deliveries preserved the cause with observers present and with optional files and registrations removed under both missing-include behaviors. The successful delivery cleared the city error.
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 368/368 including the eight methods and 30 RuntimeIsolation checks. No skips or new static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `6a475763bd5b1153a4eaf5ebd34542264069e59e9357809c590a52c71895014c`.
+
+**Related checks.** With `DevelopmentTests` on the Python import path, both revisions passed 90/93. Three passing methods overlap CurrentGameplay.
+
+```sh
+python3 -B -m unittest -q \
+  test_refactor_s5d4c4 test_refactor_s5d4c5 test_refactor_s5d4c6 \
+  test_network_effect_fact_receipts test_refactor_s6b.RawFacts \
+  test_pu01_fact_use.ActualInputs test_contract_batch3_asserts.FactUse \
+  test_audit_residue_b576.FirstCause
+```
+
+The same three historical cases failed on both revisions. The Inspiration startup fixture omits `P.Observe`. The Insights return assertion runs before the queued publication. The legacy worker fixture removes `FactStamp`. Separate in-memory checks with the observer entry, the publish event and a callable stamp returning nil reproduced the expected single-city dispatch, restored benefit with unchanged history and two fresh reads. Original assertions and results are unchanged.
+
+**Limits.** These faults establish the response to an injected failure. Their frequency and occurrence in native play remain unknown. B601 is undeployed. The [B580 reception test](#b580-plan) remains the installed task.
 
 <a id="wonder-practice"></a>
 ### 5E · City Wonder practice, Crew prices and history notifications

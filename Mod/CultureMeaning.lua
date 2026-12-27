@@ -2,6 +2,7 @@ include('RuntimeWork')
 include('CultureMeaningModel')
 include('GreatWorkCatalog')
 include('CurrentSpecializationFacts')
+include('SafeCallbacks')
 include('NetworkInput')
 if not SPCLegacyCleanupCatalog then include('LegacyCleanupCatalog')end
 -- B166: current derived projection only. No saved ACTIVE/yield authority.
@@ -118,6 +119,7 @@ function SPCCultureMeaning.Start(P,shared)
   if cleanupPending[k]then prepare(c);cleanupPending[k]=nil end
   local ok,p=pcall(function()
    local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
+   SPCCurrentSpecializationFacts.Require(shared,f,'ME_FACT_UNKNOWN',k)
    local w
    if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=4
     and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=4 then

@@ -1,28 +1,30 @@
 -- D0031 RES_L4_INFRA only: pure desired plan, never applies a yield/carrier.
 SPCResearchInfrastructureShadow={}
 local M=SPCResearchInfrastructureShadow
--- Only the shadow reader needs workers. Use the already indexed city districts;
--- D is highest single Campus, while working Campus specialists are counted once each.
+-- Only the standalone report converts native read errors into an incomplete
+-- input. An effect reader owns its failure and must never fall back to a reread.
 function M.WithWorkers(f,d,readWorkers)
  local input=SPCDistrictCompleteness.Clone(f)
  if f.validity~='VERIFIED' or f.identity~='RESEARCH' or f.active~=4
   or d.validity~='VERIFIED' or d.availability~='READY' then return input end
- local ok,n=pcall(function()
-  local total=0
-  for _,r in ipairs(d.value.districts) do
-   if r.domain=='DISTRICT_CAMPUS' and r.complete and not r.pillaged then
-    local function read()
-     local plot=assert(Map.GetPlotByIndex(r.plot),'RI_CAMPUS_PLOT_UNAVAILABLE')
-     local n=plot:GetWorkerCount()
-     assert(type(n)=='number'and n>=0 and n<math.huge and n%1==0,'RI_WORKERS_UNKNOWN');return n
-    end
-    local count=readWorkers and readWorkers({id=r.id,type=r.type,plot=r.plot},read)or read()
-    total=total+count
+ local total=0
+ for _,r in ipairs(d.value.districts) do
+  if r.domain=='DISTRICT_CAMPUS' and r.complete and not r.pillaged then
+   local function read()
+    local plot=assert(Map.GetPlotByIndex(r.plot),'RI_CAMPUS_PLOT_UNAVAILABLE')
+    local n=plot:GetWorkerCount()
+    assert(type(n)=='number'and n>=0 and n<math.huge and n%1==0,'RI_WORKERS_UNKNOWN');return n
+   end
+   if readWorkers then
+    total=total+readWorkers({id=r.id,type=r.type,plot=r.plot},read)
+   else
+    local ok,n=pcall(read)
+    if not ok then input.workerError=tostring(n);return input end
+    total=total+n
    end
   end
-  return total
- end)
- if ok then input.workers=n else input.workerError=tostring(n) end
+ end
+ input.workers=total
  return input
 end
 function M.Plan(f,d)

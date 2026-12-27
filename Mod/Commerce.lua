@@ -153,14 +153,26 @@ function M.Start(P,shared,trace,onTurn)
   local n=c:GetName();if Locale and Locale.Lookup then n=Locale.Lookup(n)end
   return tostring(n):gsub('[\r\n]',' ')
  end
- local function readWorking(anchor,workers)
+ local function readWorking(pid,id,anchor,workers)
   if anchor.pillaged or not anchor.complete then return {status='CONFIRMED',value=0}end
-  return Use.Number(function()
-   return workers(anchor,function()
+  local unavailable
+  local function read()
+   local fact,cause=Use.Number(function()
     local plot=assert(Map.GetPlotByIndex(anchor.plot),'COMMERCE_WORKERS_UNKNOWN')
-    local n=plot:GetWorkerCount();assert(integer(n),'COMMERCE_WORKERS_UNKNOWN');return n
-   end)
-  end,true,nil,'COMMERCE_WORKERS_UNKNOWN')
+    return plot:GetWorkerCount()
+   end,true,nil,'COMMERCE_WORKERS_UNKNOWN')
+   if fact.status=='CONFIRMED'then return fact.value end
+   if cause~=nil then SPCSafeCallbacks.Record(shared,'Commerce:Workers:'..key(pid,id),cause)end
+   -- Only numbers can enter the shared worker cache. Identify this particular
+   -- failed native observation by identity, never by matching an error string.
+   unavailable=fact
+   error(fact,0)
+  end
+  local ok,n=pcall(workers,anchor,read)
+  if ok then return {status='CONFIRMED',value=n}end
+  if unavailable and n==unavailable then return unavailable end
+  SPCSafeCallbacks.Record(shared,'Commerce:Workers:'..key(pid,id),n)
+  error('COMMERCE_STATE_UNKNOWN',0)
  end
  local function prepare(batch,pid,id)
   stamp(batch,pid,id)
@@ -210,7 +222,7 @@ function M.Start(P,shared,trace,onTurn)
   local anchor=Use.Anchor(dc,f.first);v.factStatus.anchor=anchor.status
   if anchor.status~='CONFIRMED'or not anchor.value.complete then out.unavailable='COMMERCE_ANCHOR_UNKNOWN';return out end
   anchor=anchor.value
-  local working=readWorking(anchor,workers);v.factStatus.workers=working.status
+  local working=readWorking(pid,id,anchor,workers);v.factStatus.workers=working.status
   if working.status~='CONFIRMED'then out.unavailable=working.reason;return out end
   v.workers=working.value;v.canConfigure=true;v.domains=C.Layout(v.selected,v.workers,f.active,localDomains)
   for _,row in ipairs(v.domains)do

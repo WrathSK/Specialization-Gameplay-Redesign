@@ -2,6 +2,7 @@ include('RuntimeWork')
 include('Tombstones')
 include('CultureAestheticModel')
 include('CurrentSpecializationFacts')
+include('SafeCallbacks')
 include('NetworkInput')
 -- A single city-owned carrier projects explained building contributions onto their
 -- actual district plots. Plot flags are disposable effect configuration, not history.
@@ -95,9 +96,10 @@ function M.Start(P,shared)
   end
  end
  -- Model requires works only when the current Culture gate is satisfied.
- local function plan(pid,c,detail,reference)
+ local function plan(pid,c,detail,reference,scope)
   assert(c:GetOwner()==pid and P.IsTestPlayer(pid),'AE_OWNER_CHANGED')
   local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
+  if scope then SPCCurrentSpecializationFacts.Require(shared,f,'AE_FACT_UNKNOWN',scope)end
   local gw
   if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=3
    and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=3 then
@@ -115,7 +117,7 @@ function M.Start(P,shared)
  end
  local function reconcile(pid,c)
   validate();local key=cityKey(pid,c);local nativeRef=SPCNetworkInput.Reference(c);local old=d.records[key]
-  local ok,p,f,view=pcall(plan,pid,c,nil,nativeRef)
+  local ok,p,f,view=pcall(plan,pid,c,nil,nativeRef,key)
   if not ok then
    if old and old.reference~=nativeRef then withdraw(c);old=nil end
    if not old then d.records[key]={reference=nativeRef,owner=pid,x=c:GetX(),y=c:GetY()}end
