@@ -41,6 +41,18 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 军事、港口现行内容见 [Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。下文按修订追溯，历史段落中的“当前”只指该次修订。共同规则按上表现行版本读取。专业文件内的 `shared_contract_ref` 按 [D0074 接受记录](../Design_ChangeLog.md#accepted-d0074--2026-12-17)保留 D0069。
 
+### 现行条款的取代关系与实现精度
+
+下表说明现行文件中沿用的旧措辞。接受版本和原件保持不变。
+
+| 阅读位置 | 当前适用条款 |
+|---|---|
+| Shared D0078 的 `consumer_confirmation.absolute_D` | 该清单仍引用 Culture D0045。按 [Culture D0079](Culture_D0079.json) 的 `contracts.inspiration`，D0049 起巨作启迪按当前本城合格馆藏的不同时代数计算。D0058 将上限修订为八个时代。意义延展仍使用 D。D0072 增加学术协作，按其他接收城的学院 D 汇总。见[现行 D 用途](../Shared.md#区域基础设施深度)。 |
+| Commerce D0074 中发展投资的输入清单、网络摘要、面板和 `COM-BLOCK-02` | 其中沿用的单向要求已由 D0072 取代。以 [Commerce D0074](Commerce_D0074.json) 的 `contracts.development_investment.qualification` 为准。签约时两城间有任一方向的直接国内商路即可。已有合同不因后来断路而失效。此规则只决定签约资格，保留[共同网络方向](../Network.md)。 |
+| Research D0078 的 `contracts.network_effect` | 学术协作的设计系数仍为 0.5。当前[整数实现](../Research.md#学术协作academic-exchange)按来源汇总后向下取整一次，无小数账本。其他路径能否承载小数仍未确定。 |
+
+### 近次修订记录
+
 D0079 将训练期间失城的考察团订单与名额规则扩展到确认永久毁城的情况。[接受记录](../Design_ChangeLog.md#accepted-d0079--2026-12-27)
 
 D0078 规定达到来源资格的城市免费获得自身网络效果，科研城不计作自身学术协作接收城（[接受记录](../Design_ChangeLog.md#accepted-d0078--2026-12-22)）。

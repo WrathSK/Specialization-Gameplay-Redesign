@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1279
-Implementation Build: develop B605.633 / modinfo633. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0216
+Status Revision: S1280
+Implementation Build: develop B606.634 / modinfo634. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0217
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,12 +13,12 @@ Work State: AUDIT_REMAINDER_AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish the ledger and documentation review, then parts 7–9](#audit-remainder). |
-| Source and installation | Develop B605.633 / modinfo633 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Finish update scope, reporting and verification in parts 7–9](#audit-remainder). |
+| Source and installation | Develop B606.634 / modinfo634 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Continue with ledger authority, documentation and parts 7–9 of the authorized review. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Continue parts 7–9 of the authorized audit. Measure repeated delivery work before narrowing it. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -39,7 +39,17 @@ The Owner authorized Primary to audit, correct and verify the rest of the existi
 
 Runtime impact follows [P01–P10](../Architecture/Specialization_v0.1_Architecture.md#runtime-integration-contract--p01p10). Reuse existing writers, receipts and causes. No new polling, saved fields, effects or inferred native timings. The Owner retains deployment, promotion, gameplay decisions and native testing for this review.
 
+**Runtime Impact Contract · 6E.** The Store validates live debits on the current ledger read. A failed read still leaves the independently readable foundation available. EffectiveFacts joins the live anchor to that ledger and uses its verified revision. InvestmentAction owns consumption and readback. On load its existing city callback can record failures through the production SafeCallbacks service already required by Store. Keep the existing 32-entry bound. Do not add a listener, retry, property write, probe import or native scan. Test isolated faults and both pending stages through actual Store and recovery reads.
+
 #### Verification in develop
+
+**S1280 · B606.634 · 6E–F** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/ecd64484a282b6d09d4a3cfe2b9d9422d6c7e1ae). Check pending debits at the Store read boundary. Use the verified revision for committed levels.
+
+Ten malformed pending inputs reached the old Store reader. The reader now rejects each, retains the original record and exposes its foundation independently. Six committed receipt faults still stop the record. Intent granted no level. A confirmed consumption committed once across two loads. Joined anchors still have to match. Current gameplay tests include restructuring, same-turn changes and investment exits. These were controlled saves, with no assumption of player input between synchronous writes.
+
+The [content index](../Design/Content/README.md#现行条款的取代关系与实现精度) identifies earlier wording for Inspiration, Development route direction and integer Exchange. Accepted JSON and version history are unchanged. Gameplay declares 32 exits, 24 returns and four destruction notices across 36 registrations. Prior observations of 31 exits describe an older build.
+
+CurrentGameplay 403/403 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `9f36b1b935c5a96b39830741fde03ea15596524772ef3cd1988213568592faec`. No native run.
 
 **S1279 · B605.633 · 6C–D** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/6691101cb9393278f4a622bddca745b4325d0ae7). Check native worker counts in both paths and restrict Applied Research to its own inputs.
 

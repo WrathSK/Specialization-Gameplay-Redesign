@@ -230,8 +230,8 @@ local function CreateProgressionRecord(P,shared,storage)
    end
   end
   SPCStoreSubrecords.Validate(r,'EPISODES',same)
-  -- Reuse the established bounded structural validator; live pending debit is checked
-  -- by EffectiveFacts and InvestmentAction, not interpreted as a fresh import.
+  -- Import checks cover committed receipts. A live debit is checked when
+  -- projecting Investment so an unreadable debit cannot hide the foundation.
   local inv=cp(r.investment);if inv then inv.pending=nil end
   local v={TOKEN=r.base.token,JOURNAL=r.base,FLOW={schema=1,owner=r.base.owner,cityID=r.base.cityID,
    x=r.base.x,y=r.base.y,token=r.base.token,revision=1,stage='DONE',facts=r.base,target=r.base},INVEST=inv,TEMPLATES=r.templates}
@@ -414,7 +414,23 @@ local function CreateProgressionRecord(P,shared,storage)
   assert(not committing,'IDENTITY_COMMIT_IN_PROGRESS');local r=active(pid,c)
   return table.concat({r.base.token,r.revision},':')
  end
- function d.Investment(pid,c)assert(not committing,'IDENTITY_COMMIT_IN_PROGRESS');local r=active(pid,c);local _,i=R.Current(r);return projected(r,i,true)end
+ function d.Investment(pid,c)
+  assert(not committing,'IDENTITY_COMMIT_IN_PROGRESS')
+  local r=active(pid,c);local base,inv=R.Current(r)
+  if inv==nil then return nil end
+  -- Preview and R.ValidateLedger already prove the committed revision,
+  -- receipt uniqueness and level cap at restore and before each write.
+  local op=inv.pending
+  if op~=nil then
+   assert(type(op)=='table' and (op.stage=='INTENT' or op.stage=='CONSUMED_CONFIRMED')
+    and type(op.unitID)=='number' and op.unitID>=0 and op.unitID%1==0
+    and op.owner==pid and op.cityUID==base.token and op.expectedRevision==inv.revision
+    and type(op.receipt)=='string' and #op.receipt>0 and type(op.unitUID)=='string' and #op.unitUID>0
+    and not inv.investments[op.receipt] and inv.revision-1+base.potential<4,'INVESTMENT_PENDING_INVALID')
+   for _,unit in pairs(inv.investments)do assert(unit~=op.unitUID,'INVESTMENT_PENDING_INVALID')end
+  end
+  return projected(r,inv,true)
+ end
  local noRecovery={}
  local recoveryCapability={} -- private: no API accepts or returns it
  local commerceExitCapability={} -- one synchronous lawful business transition,not a repair API

@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0216
+# Specialization v0.1 Architecture — A0217
 
 Document Owner: Codex
-Architecture Revision: A0216
+Architecture Revision: A0217
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -200,6 +200,8 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 
 [EffectiveFacts](../../Mod/EffectiveFacts.lua) derives Potential from the Store foundation and confirmed investments. A city with no specialization has ACTIVE zero. Otherwise ACTIVE is the lower of Potential and the effective allocation returned by [ManagementCapacity](../../Mod/ManagementCapacity.lua), with no level-one floor. An unavailable required record cannot establish zero. Native governor assignments no longer gate ACTIVE. Native governor points supply the national pool.
 
+**Investment ledger.** Store checks committed receipts at restore and before persistence. Revision equals one plus the committed count. [Investment](../../Mod/CityProgressionStore.lua) checks the current pending debit before exposing it, keeping an invalid intent out of both recovery and level calculations without hiding an independent foundation. EffectiveFacts joins the independently read anchors. [InvestmentAction](../../Mod/InvestmentAction.lua) owns the native unit, the transition from intent to confirmed consumption, final readback and load recovery. A valid intent alone cannot grant a level. A confirmed debit can complete once. Recovery failures use the bounded production error log.
+
 **Level contract.** Direct and scoped reads of EffectiveFacts return a known specialization and integer levels with `0 <= ACTIVE <= Potential <= 4`. A city undergoing restructuring can retain Potential while its specialization is `NONE`. A pending investment has its own flag and does not contribute to Potential. If a required read fails, `Inspect` stops before calling the effect. [CurrentSpecializationFacts.Read](../../Mod/CurrentSpecializationFacts.lua) can still report `UNKNOWN` with the cause. Specializations and network capture trust these levels. They own their eligibility thresholds, pending duties and live reference checks. A delivered Research link includes its level and a distinct marker for an unreadable level. Only the bridge may construct the placeholder for a missing measurement.
 
 **Culture eligibility.** Each reader and its model share the same identity and ACTIVE threshold. [Aesthetic](../../Mod/CultureAestheticModel.lua) requires Culture III. [Meaning](../../Mod/CultureMeaningModel.lua), [Inspiration](../../Mod/CultureInspirationModel.lua) and [Insights Tourism](../../Mod/CultureInsightsTourism.lua) require Culture IV. Only eligible cities need the additional collection or history read. Each effect still owns its checks on those inputs. The [Aesthetic report](../../Mod/CultureAesthetic.lua) handles an unavailable level before calling the model. It leaves the installed effect and the production delivery state untouched.
@@ -241,7 +243,7 @@ The [project audit](../../Mod/DialogueProjects.lua) reads history and current qu
 
 DistrictCompleteness是唯一D采集/计算owner。正常收益使用`ReadFacts`：保留区域/建筑资格、tier/位置/掠夺、domainD及availability/UNKNOWN；省略name/tierSource/excluded展示树。现有`Read`从同一已确认raw延迟派生完整明细，切换模式不重复采native、不发收益或增加业务revision，返回副本独立。
 
-raw＋compact及按需detail由同一≤8城cache拥有，dirty/ref/token/owner/new-turn/load/return规则保持；成功刷新使旧detail失效，失败保留旧确认样本且标TEMPORARILY_UNAVAILABLE。revision是业务事实版本，不是完整诊断内容identity；诊断独有变化刷新内容但不触发业务publish。
+[DistrictCompleteness](../../Mod/DistrictCompleteness.lua) 最多保留 2048 城的紧凑业务事实和 8 城的报告样本。业务刷新失败时保留上次确认的样本，标记 `TEMPORARILY_UNAVAILABLE`。业务版本只跟踪业务事实，单独变动的报告细节不触发业务发布。
 
 全部presence/location/pillage/queue安全读保留；因此全Building规模成本仍开放，不因拆分明细宣称原生性能改善。正常五consumer已接紧凑入口，Research/Aesthetic详细描述及Probe/Shadow仍可读完整说明。具体差分/残余成本与原生门禁见[B170结果](../Status/Validation/Results/Specialization_B170_Shared_D_Fact_Read_Local.md)，当前部署/验收只查Status。
 

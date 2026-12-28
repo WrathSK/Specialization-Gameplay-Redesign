@@ -1,7 +1,6 @@
 -- B032: native read-only investment overlay. No Property writes or unit actions.
 SPCEffectiveFacts={}
 function SPCEffectiveFacts.Start(P,shared)
- local kinds={RESEARCH=true,CULTURE=true,INDUSTRY=true,COMMERCE=true}
  local function clone(v) if type(v)~='table' then return v end;local r={};for k,x in pairs(v) do r[k]=clone(x) end;return r end
  local function same(a,b)
   if type(a)~=type(b) then return false end;if type(a)~='table' then return a==b end
@@ -105,30 +104,12 @@ function SPCEffectiveFacts.Start(P,shared)
   assert(f.owner==pid and f.cityID==city:GetID() and type(f.token)=='string','EFFECTIVE_FOUNDATION_IDENTITY')
   local ledger=store.Investment(pid,city)
   local n=0
-  if f.specialization=='NONE' then
-   assert(ledger==nil and (f.potential==0 or f.restructuring and (f.progression=='REALLOCATING' or f.progression=='CONSUMING') and f.potential>=1 and f.potential<=3),'UNASSIGNED_INVESTMENT_CONFLICT')
-  else
-   assert(kinds[f.specialization] and (f.potential==1 or f.restructuring and f.potential>=1 and f.potential<=3) and type(f.first)=='table','EFFECTIVE_FOUNDATION_INVALID')
-   if ledger~=nil then
-    -- Comparison only: borrow first here; the returned facts below still deep-copy it.
-    local anchor={owner=pid,cityID=f.cityID,token=f.token,first=f.first,specialization=f.specialization}
-    assert(type(ledger)=='table' and ledger.schema==1 and same(ledger.anchor,anchor),'INVESTMENT_ANCHOR_CHANGED')
-    assert(type(ledger.investments)=='table','INVESTMENT_LEDGER_INVALID')
-    local units={}
-    for receipt,unit in pairs(ledger.investments) do
-     assert(type(receipt)=='string' and #receipt>0 and type(unit)=='string' and #unit>0 and not units[unit],'INVESTMENT_RECEIPT_INVALID')
-     units[unit]=true;n=n+1;assert(n+f.potential<=4,'INVESTMENT_CAP_EXCEEDED')
-    end
-    assert(ledger.revision==1+n,'INVESTMENT_REVISION_INVALID')
-    if ledger.pending~=nil then
-     local op=ledger.pending
-     assert(type(op)=='table' and (op.stage=='INTENT' or op.stage=='CONSUMED_CONFIRMED')
-      and type(op.unitID)=='number' and op.unitID>=0 and op.unitID%1==0
-      and op.owner==pid and op.cityUID==f.token and op.expectedRevision==ledger.revision
-      and type(op.receipt)=='string' and #op.receipt>0 and type(op.unitUID)=='string' and #op.unitUID>0
-      and not ledger.investments[op.receipt] and not units[op.unitUID] and n+f.potential<4,'INVESTMENT_PENDING_INVALID')
-    end
-   end
+  if ledger then
+   -- These are two separate live observations. Only a matching projected
+   -- anchor can join the Store's verified ledger to this foundation.
+   local anchor={owner=pid,cityID=f.cityID,token=f.token,first=f.first,specialization=f.specialization}
+   assert(same(ledger.anchor,anchor),'INVESTMENT_ANCHOR_CHANGED')
+   n=ledger.revision-1
   end
   local out=clone(f);out.basePotential=f.potential;out.potential=f.potential+n
   out.investmentCount=n;out.investmentPending=ledger and ledger.pending~=nil or false

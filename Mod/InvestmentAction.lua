@@ -1,4 +1,5 @@
 include('UnitSiteFacts')
+if not SPCSafeCallbacks then include('SafeCallbacks')end
 -- B033 bounded test-civ investment. One Gameplay request owns the entire debit.
 SPCInvestmentAction={}
 function SPCInvestmentAction.Start(P,shared)
@@ -41,7 +42,7 @@ function SPCInvestmentAction.Start(P,shared)
   assert(same(ledgerRead(pid,c),old),'STALE_LEDGER')
   shared.CityProgressionStore.WriteInvestment(pid,c,old,nextValue)
   assert(not halted[hk(pid,c)] and same(ledgerRead(pid,c),nextValue),'LEDGER_WRITE_UNCONFIRMED')
-  facts(pid,c) -- same native reader used by Lv1/network validates each state
+  facts(pid,c) -- verify the current anchor and capacity after readback
  end
  local function finish(pid,c,ledger,onCandidate)
   local op=ledger.pending
@@ -170,9 +171,9 @@ function SPCInvestmentAction.Start(P,shared)
      if shared.CityProgressionStore.Owns(c) then
       local ok,err=pcall(function()
        local ledger=ledgerRead(pid,c)
-       if type(ledger)=='table' and ledger.pending then facts(pid,c);finish(pid,c,ledger) end
+       if ledger and ledger.pending then facts(pid,c);finish(pid,c,ledger) end
       end)
-      if not ok then print('[SPC][B033][RECOVERY_HELD] '..tostring(err))end
+      if not ok then SPCSafeCallbacks.Record(shared,'Investment:Load:'..hk(pid,c),err)end
      end
     end
    end

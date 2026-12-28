@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "3d9317070ce7329a2b927c1d5083ae4abc2aa2ef487cc768d9dfe13751cc6a0f",
+      "sha256": "12bda32584c4602878ec59da10b4b7704e3de84ff9865b0df52e1b206b22d17b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B599.627 Expose the discarded team reference by committed destruction token. S1272."
+      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
@@ -482,9 +482,9 @@
       "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
     },
     "Mod/EffectiveFacts.lua": {
-      "sha256": "a206cd613b9dffb9f6b88dd13c0150d9371d64b7b9272777215832a790702e67",
+      "sha256": "a3a212a11e30f65e784b9b827e1961fe75d200fcfbc2df5f63b37852e49f514b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280."
     },
     "Mod/EngineeringStudyModel.lua": {
       "sha256": "1b0007f81580827c627193fb859de97c47187698a9b1bbc86e09920df4daf060",
@@ -583,9 +583,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/InvestmentAction.lua": {
-      "sha256": "da1d254912d2856924acaa1153a0498b9a4b0bcb083555b6d0222b3184e066a9",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212.",
+      "sha256": "561cba66126201bc1dafe645db7bdc58b302d255521ddc404a27b8df6f495b0d",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B313_Refactor_S6i.md"
     },
     "Mod/LevelBannerState.lua": {
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "98a8a024e2f5eb993a1c29145441d6069de7181ca65845b7beb441bdda542bd7",
+      "sha256": "abf6fe2bd2de88ddca17147e79cb67e07d313c147ea2ebc472815fbbc1fb28d7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "26f52ebe80824cb8bd476229b567a0d01fbbf73e1f73c2a1b41d76ab0d3b7a35",
+      "sha256": "cdee301a245a820a9275c6a0ae13b7c64a52aea0681655ae8a1f64fed0fc5f48",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1279 D0079 A0216. 6C–D. CurrentGameplay 398/398 locally. See Status #audit-remainder.",
-  "source_runtime": "B605.633 / modinfo633 develop, 320 files.",
-  "tested_source_snapshot_sha256": "5493cce231d8dae50fb000b32bee326b11bfab07bb5868fd6f8ce0ef8c408d14"
+  "source_review": "S1280 D0079 A0217. 6E–F. CurrentGameplay 403/403 locally. See Status #audit-remainder.",
+  "source_runtime": "B606.634 / modinfo634 develop, 320 files.",
+  "tested_source_snapshot_sha256": "9f36b1b935c5a96b39830741fde03ea15596524772ef3cd1988213568592faec"
 }

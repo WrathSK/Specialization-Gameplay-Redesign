@@ -413,7 +413,12 @@
       "test_worker_apply_contracts.AppliedResearch.test_campus_depth_is_used_only_by_infrastructure",
       "test_worker_apply_contracts.AppliedResearch.test_consumed_depth_still_holds_and_campus_loss_wins",
       "test_refactor_s6b.Composition.test_three_real_writers_same_carriers_no_writes_worker_three_to_one",
-      "test_refactor_s6b.Composition.test_real_writers_read_unknown_hold_then_new_cause_and_real_write_barrier"
+      "test_refactor_s6b.Composition.test_real_writers_read_unknown_hold_then_new_cause_and_real_write_barrier",
+      "test_investment_read_contract.InvestmentRead.test_invalid_pending_never_escapes_the_store",
+      "test_investment_read_contract.InvestmentRead.test_ordinary_receipt_damage_remains_a_store_error",
+      "test_investment_read_contract.InvestmentRead.test_intent_is_evidence_without_a_debit",
+      "test_investment_read_contract.InvestmentRead.test_confirmed_consumption_commits_exactly_once",
+      "test_investment_read_contract.InvestmentRead.test_mismatched_live_observations_cannot_be_joined"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3133,7 +3138,8 @@
       "test_refactor_s6b",
       "test_refactor_s6c",
       "test_worker_apply_contracts.WorkerReads",
-      "test_refactor_s6b.Composition"
+      "test_refactor_s6b.Composition",
+      "test_investment_read_contract.InvestmentRead"
     ],
     "Mod/IndustrySupport.lua": [
       "test_refactor_baseline.RealConsumers.test_T05_unchanged_pending_has_attempt_budget",
@@ -3270,7 +3276,8 @@
       "test_reception_capital.ReceptionCapital",
       "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
       "test_capital_isolation.CapitalIsolation",
-      "test_culture_insights_report"
+      "test_culture_insights_report",
+      "test_investment_read_contract.InvestmentRead"
     ],
     "Mod/ResearchChair.lua": [
       "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
@@ -3608,7 +3615,8 @@
       "test_refactor_s7d5"
     ],
     "Mod/InvestmentAction.lua": [
-      "test_refactor_s6i"
+      "test_refactor_s6i",
+      "test_investment_read_contract.InvestmentRead"
     ],
     "Mod/CarrierSet.lua": [
       "test_refactor_s7a1",
