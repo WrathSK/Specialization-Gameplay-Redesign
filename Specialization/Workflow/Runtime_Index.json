@@ -441,9 +441,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "f7c3b6576e2c9b44b2e9ee4a846c03ff30c30f1c2efd3294692524405b9f004f",
+      "sha256": "53c8772205c11c104d06db1489160b37379f14f37940157a80ad3dbd73c0f01d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -562,9 +562,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
-      "sha256": "b8277514e32f759397b4481ba0fcbea64827a16473bb6fce2d573521f3b00426",
+      "sha256": "3610b1d4118eb2e13c168b592ce958c1ca5c38a30bdb3564d787403352cdf24f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/IndustryWonderEffects.lua": {
       "sha256": "cc80abb2b8834265c2000b0a89243b27b4449686de5f67f986de6d6066ec7ddc",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "89759f07deb9e679677cfa8e910190452f9af647fe85a6646be8dfdec566a8dc",
+      "sha256": "a4bb15464a385ddf8a037580868da8fabfd5b17bca7f0807acbede981b33f50f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "5f21332c33b608882e8d7e940ae37217038efbca5ff94e7f9650046dd9fc790c",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "ef5c19d3d59b0cb7304e6eb49dcb9681e3ca91a4fb7af83eabb783a9118a3f8c",
+      "sha256": "a69ff49243608d815b3587974e005cb249359d2160b25e7fd0387c2eb49080c1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -804,9 +804,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "bf444d56b2f6fdd0f9a76bf5aaa8ea9754d7fb0211b46c7aac8822bb7cd2744b",
+      "sha256": "33f23ac0c5278f3070f436fb7458b9df889b77d1a930c639201fff29c4520ccf",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "46f7d4ca4185177c3931e2abe8a1c901d5f4d6ceaa25285ba7532ab079d467fd",
+      "sha256": "e38c2bc42603b3970ca24d7b3ed74f030af900aebd0aa9039698a44a74e3db89",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
+      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1289 D0079 A0223. 8B follow-up and final review. CurrentGameplay 524/524 locally. See Status #audit-remainder.",
-  "source_runtime": "B614.642 / modinfo642 develop, 320 files.",
-  "tested_source_snapshot_sha256": "dd4a35a4f0968c17565441cf7530b5598def29531214a574b785dbc575a36af9"
+  "source_review": "S1290 D0079 A0224. F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. See Status #advisor-follow-up.",
+  "source_runtime": "B615.643 / modinfo643 develop, 320 files.",
+  "tested_source_snapshot_sha256": "1b2b1df3f52163ef84512f496afe6d38ab45fd9f985181abf5d7de8a1afd752c"
 }

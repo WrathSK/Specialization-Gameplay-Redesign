@@ -10,7 +10,9 @@ from unittest.mock import patch
 from lupa.lua51 import LuaRuntime
 
 import test_store_write_boundaries as cities
+from refactor_harness import legacy_source_observation
 from test_city_peaceful_acquisition import SETUP as TRANSFERS
+from test_investment_destruction import runtime as investment
 from test_network_research_receipts import MIXED, session
 from test_pu07a_completion_scope import SETUP as CLAIMS
 
@@ -172,6 +174,121 @@ class NetworkExit(unittest.TestCase):
                 assert(not cn.records['0:3'].contributions[4] and cn.records['0:3'].contributions[5])
                 assert(not samples['0:4'] and samples['0:5'].eligible and counts[0]==1,'LOST_CULTURE_SAMPLE')
                 """, 101 if changed else 4)
+
+
+# Isolate each Store callback before the native map or transfer listeners can
+# clean its records. 1 as the original ID is a synthetic unrelated-key control.
+DETACH = """
+function detach(original)
+ local c=cities[5];local x,y=c:GetX(),c:GetY()
+ local loss={confirmed=true,origin={owner=0,cityID=original,x=x,y=y},target={owner=9,cityID=901,x=x,y=y}}
+ fixtureDrain=true;cities[5]=nil;c.owner=9;c.id=901
+ c.GetX=function()return x end;c.GetY=function()return y end
+ return c,loss
+end
+"""
+
+
+class DepartingEndpoint(unittest.TestCase):
+    def test_bridge_prunes_the_departing_endpoint_inline_and_queued(self):
+        for original, busy in product((5, 101, 1), (False, True)):
+            with self.subTest(original=original, busy=busy):
+                session(MIXED).execute(DETACH + """
+                local original,busy=...
+                local b=net.players[0]
+                local peer=b.input.cities[1].reference
+                assert(b.input.cities[5])
+                local c,loss=detach(original)
+                b.refreshing=busy
+                local ok,why=pcall(exits.NetworkBridge,c,loss,{},5)
+                b.refreshing=false
+                if busy then
+                 assert(not ok and why=='EXIT_NETWORK_QUEUED')
+                 assert(b.input.cities[5]);net.FlushPending()
+                else assert(ok,why)end
+                assert(not b.input.cities[5],'DEPARTING_NETWORK_CITY_RETAINED')
+                assert(b.input.cities[1].reference==peer and #b.routes==3)
+                for _,r in ipairs(b.routes)do assert(r.oc~=5 and r.dc~=5)end
+                local revision=b.inputRevision
+                exits.NetworkBridge(c,loss,{},5)
+                assert(b.inputRevision==revision and not b.refreshing)
+                """, original, busy)
+
+    def test_standardization_clears_the_last_local_key_before_transfer(self):
+        for original in (5, 101, 1):
+            with self.subTest(original=original):
+                session(MIXED).execute(DETACH + """
+                local peer=assert(std.records['0:1'])
+                assert(std.records['0:5'] and stdValue(5)==14)
+                std.errors['0:5']='OLD_ERROR'
+                local c,loss=detach(...)
+                exits.StandardizationEffects(c,loss,{},5)
+                assert(not c.present.BUILDING_SPC_STD_14)
+                assert(not std.records['0:5'] and not std.errors['0:5'],'DEPARTING_TEMPLATE_RECORD_RETAINED')
+                assert(std.records['0:1']==peer)
+                """, original)
+
+    def test_industry_clears_armed_and_unarmed_work_after_exact_exit(self):
+        for original, retry in product((5, 101, 1), (False, True)):
+            with self.subTest(original=original, retry=retry), legacy_source_observation():
+                lua = session(MIXED)
+                lua.execute(LOOKUPS + DETACH + """
+                local original,retry=...
+                local info=P.Info
+                P.Info=function(t,id)
+                 if t=='Buildings' and tostring(id):find('BUILDING_SPC_DEV_INDUSTRY_LV1_',1,true)then return {Index=id}end
+                 return info(t,id)
+                end
+                include('IndustrySupport');SPCIndustrySupport.Start(P,shared)
+                local owner=shared.IndustrySupport;owner.ready=true
+                owner.MarkCity(cities[1]);owner.MarkCity(cities[5])
+                local c,loss=detach(original)
+                Players[9]={GetCities=function()return {FindID=function(_,id)if id==901 then return c end end}end}
+                local store,ticket=shared.CityProgressionStore,{}
+                local attempts,acks=0,0
+                store.RemoveOwned=function(target,record,names)
+                 assert(target==c and record==loss and #names==9)
+                 attempts=attempts+1
+                 if retry and attempts==1 then error('INJECTED_REMOVAL_FAILURE',0)end
+                end
+                store.ExitCompleted=function(name,target,record,t,current)
+                 assert(name=='IndustrySupport' and target==c and record==loss and t==ticket and current())
+                 acks=acks+1;return true
+                end
+                local ok,why=pcall(exits.IndustrySupport,c,loss,ticket,5)
+                if retry then
+                 assert(not ok and why:find('INJECTED_REMOVAL_FAILURE') and acks==0)
+                 owner.Audit({player=9,city=901})
+                else assert(ok,why)end
+                assert(acks==1 and attempts==(retry and 2 or 1))
+                local departed,peer=watchCity(5),watchCity(1)
+                owner.FlushPending(0);owner.FlushPending(0,true)
+                assert(departed()==0 and peer()>0,'DEPARTING_INDUSTRY_WORK_RETAINED')
+                """, original, retry)
+
+    def test_development_startup_failure_is_forgotten_by_store_exit(self):
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                investment().execute("""
+                local c=other;local old=c:GetID();local id=(...) and 902 or old
+                mapTransfer(c,3,451);final(c,CityTransferTypes.BY_GIFT,0);publish()
+                assert(saved(peer).stage=='HELD_TRANSFER')
+                mapTransfer(c,0,id);final(c,CityTransferTypes.BY_GIFT,3);publish()
+                assert(saved(peer).stage=='ACTIVE')
+                local raw=P.HasBuilding
+                P.HasBuilding=function(bs,bid)
+                 if bs==c.markers and tostring(bid):find('BUILDING_SPC_DEVELOPMENT',1,true)then
+                  error('LOCAL_CARRIER_UNAVAILABLE',0)
+                 end
+                 return raw(bs,bid)
+                end
+                restart();P.HasBuilding=raw
+                assert(dev.startupErrors['0:'..id])
+                mapTransfer(c,9,907);final(c,CityTransferTypes.BY_GIFT,0)
+                assert(shared.CityProgressionStore.Status(c).exitStatus=='WITHDRAWN')
+                assert(saved(peer).loss.origin.cityID==old and moneyCalls==0)
+                assert(not dev.startupErrors['0:'..id],'DEPARTING_DEVELOPMENT_ERROR_RETAINED')
+                """, changed)
 
 
 if __name__ == '__main__':

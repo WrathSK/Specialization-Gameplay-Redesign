@@ -444,9 +444,9 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   if type(oldOwner)=='number' and P.IsTestPlayer(oldOwner)then d.Reconcile(oldOwner);d.Audit({player=oldOwner})end
  end)
  for _,n in ipairs({'TreasuryChanged','PlayerTreasuryChanged','PlayerGoldChanged'})do hook(Events,n,function(pid)d.Audit({player=pid})end)end
- store.RegisterExit('DevelopmentInvestment',function(c,loss)
+ store.RegisterExit('DevelopmentInvestment',function(c,loss,_,departingCityID)
   store.RemoveOwned(c,loss,names)
-  local k=key(loss.origin.owner,loss.origin.cityID);startupPending[k]=nil;startupArmed[k]=nil;d.startupErrors[k]=nil
+  local k=key(loss.origin.owner,departingCityID);startupPending[k]=nil;startupArmed[k]=nil;d.startupErrors[k]=nil
   d.Mark(loss.origin.owner)
  end)
  store.RegisterReturn('DevelopmentInvestment',function(pid,c)d.SourceChanged(pid,c:GetID())end)

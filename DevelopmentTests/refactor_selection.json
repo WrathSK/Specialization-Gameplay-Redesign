@@ -542,7 +542,11 @@
       "test_current_localization.Localization.test_front_end_text",
       "test_current_localization.Localization.test_package_text",
       "test_collection_reports.Inventory.test_missing_multi_era_source_is_read_once_per_report",
-      "test_collection_reports.Inventory.test_only_complete_inventory_can_label_an_earlier_empty_era_absent"
+      "test_collection_reports.Inventory.test_only_complete_inventory_can_label_an_earlier_empty_era_absent",
+      "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued",
+      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer",
+      "test_returned_city_exits.DepartingEndpoint.test_industry_clears_armed_and_unarmed_work_after_exact_exit",
+      "test_returned_city_exits.DepartingEndpoint.test_development_startup_failure_is_forgotten_by_store_exit"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3243,7 +3247,9 @@
       "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next",
       "test_network_research_receipts.NetworkResearch.test_identity_reads_only_for_held_cities_no_second_traversal",
       "test_network_research_receipts.OrderedCoverage.test_capacity_by_player_consumer_and_held_reference",
-      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters"
+      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters",
+      "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued",
+      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer"
     ]
   },
   "counterexamples": {},
@@ -3279,7 +3285,8 @@
       "test_refactor_s7a5",
       "test_refactor_s7f",
       "test_refactor_s9e2",
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_returned_city_exits.DepartingEndpoint.test_industry_clears_armed_and_unarmed_work_after_exact_exit"
     ],
     "Mod/RuntimeWork.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3395,7 +3402,8 @@
       "test_network_research_receipts.NetworkResearch",
       "test_research_scope.PendingExchange",
       "test_network_effect_fact_receipts",
-      "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each"
+      "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each",
+      "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_restructuring_destruction.Destruction",
@@ -3509,7 +3517,8 @@
       "test_refactor_s9e3",
       "test_o7_production_report",
       "test_shared_diagnostics.IndustryIsolation",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer"
     ],
     "Mod/DevelopmentInvestment.lua": [
       "test_investment_destruction.Destruction",
@@ -3517,7 +3526,8 @@
       "test_refactor_s6f.Consumers",
       "test_refactor_s6f.RetainedDevelopment",
       "test_refactor_s6f.RetainedGuards",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_returned_city_exits.DepartingEndpoint.test_development_startup_failure_is_forgotten_by_store_exit"
     ],
     "Mod/UI/BackgroundRoutes.lua": [
       "test_o7_ui_trace",

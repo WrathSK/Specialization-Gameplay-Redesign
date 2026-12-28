@@ -497,12 +497,12 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
  end)
  -- Store confirmed loss owns destination reference proof; no guessed coordinates.
  local store=shared.CityProgressionStore
- store.RegisterExit('StandardizationEffects',function(c,loss)
+ store.RegisterExit('StandardizationEffects',function(c,loss,_,departingCityID)
   validate();cleaned[key(c:GetOwner(),c:GetID())]=nil;retire(c);local ids={};for _,r in ipairs(definitions)do ids[#ids+1]=r.id end
   store.RemoveOwned(c,loss,ids)
-  d.records[key(loss.origin.owner,loss.origin.cityID)]=nil;dependents.Remove(loss.origin.owner,loss.origin.cityID);d.errors[key(loss.origin.owner,loss.origin.cityID)]=nil
-  cleaned[key(loss.origin.owner,loss.origin.cityID)]=nil
-  mark(loss.origin.owner,loss.origin.cityID);mark(c:GetOwner(),c:GetID())
+  local owner=loss.origin.owner;local k=key(owner,departingCityID)
+  d.records[k]=nil;dependents.Remove(owner,departingCityID);d.errors[k]=nil;cleaned[k]=nil
+  mark(owner,departingCityID);mark(c:GetOwner(),c:GetID())
  end)
   store.RegisterReturn('StandardizationEffects',function(pid,c)mark(pid,c:GetID())end)
 end

@@ -1289,17 +1289,17 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  SPCRuntimeWork.StartReady(P,shared,'NetworkBridge',function()d.ready=true;d.Rebuild()end)
  -- The shared view is an indivisible verified snapshot. Known ownership loss
  -- invalidates the former participant's snapshot via its existing publication contract.
- if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('NetworkBridge',function(c,loss)
+ if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('NetworkBridge',function(c,loss,_,departingCityID)
   assert(shared.CityProgressionStore.IsExitTarget(c,loss),'EXIT_NOT_CONFIRMED')
   local pid=loss.origin.owner;local b=d.players[pid]
   if b then
    if b.refreshing then
-    local source=b.input and b.input.cities[loss.origin.cityID]
-    if source then enqueue(pid,'loss',{city=loss.origin.cityID,reference=source.reference})end
+    local source=b.input and b.input.cities[departingCityID]
+    if source then enqueue(pid,'loss',{city=departingCityID,reference=source.reference})end
     error('EXIT_NETWORK_QUEUED',0) -- preserve Store's unconfirmed-exit guard until its ordinary retry
    end
    b.refreshing=true
-   local ok,err=pcall(prune,pid,b,{[loss.origin.cityID]=true},nil,'E2_CONFIRMED_OWNER_LOSS')
+   local ok,err=pcall(prune,pid,b,{[departingCityID]=true},nil,'E2_CONFIRMED_OWNER_LOSS')
    -- prune returns false when nothing changed (the city already left the input).
    -- Native assert rejects a boolean message even when the value is true (B562).
    b.refreshing=false;if not ok then error(err,0)end

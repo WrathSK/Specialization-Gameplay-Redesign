@@ -188,11 +188,17 @@ function SPCIndustrySupport.Start(P,shared,onResult)
  for _,n in ipairs({'OnDistrictConstructed','OnBuildingConstructed','CityBuilt','OnPillage'})do SPCRuntimeWork.TargetHook(P,GameEvents,n,data.Audit)end
  end
  -- E2 confirmed exit: exact transient IDs owned by this writer; no prefix scan.
- if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('IndustrySupport',targets.Exit(function(c,loss)
-   carriersSet.Exit(shared,c,loss)
-   pending[key(loss.origin.owner,loss.origin.cityID)]=nil;pending[key(c:GetOwner(),c:GetID())]=nil
-   armed[key(loss.origin.owner,loss.origin.cityID)]=nil;armed[key(c:GetOwner(),c:GetID())]=nil
- end,'IndustrySupport'))end
+ if shared.CityProgressionStore then shared.CityProgressionStore.RegisterExit('IndustrySupport',function(c,loss,ticket,departingCityID)
+  -- A deferred attempt resolves its own live target. Capture only the last local key.
+  local departed=key(loss.origin.owner,departingCityID)
+  local exit=targets.Exit(function(target,record)
+   carriersSet.Exit(shared,target,record)
+   local foreign=key(target:GetOwner(),target:GetID())
+   pending[departed]=nil;armed[departed]=nil
+   pending[foreign]=nil;armed[foreign]=nil
+  end,'IndustrySupport')
+  return exit(c,loss,ticket)
+ end)end
 
  if shared.CityProgressionStore then shared.CityProgressionStore.RegisterReturn('IndustrySupport',function(pid)SPCSampleLifecycle.Reset(data,'industry');data.last={} end)end
 

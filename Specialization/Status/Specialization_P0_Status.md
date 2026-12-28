@@ -1,28 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1289
-Implementation Build: develop B614.642 / modinfo642. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0223
+Status Revision: S1290
+Implementation Build: develop B615.643 / modinfo643. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0224
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: F4_NETWORK_COMPARISON_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Review the nine completed technical areas and their evidence](#audit-remainder). |
-| Source and installation | Develop B614.642 / modinfo642 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Finish the two approved follow-ups](#advisor-follow-up). F1 is complete. F4 is next. |
+| Source and installation | Develop B615.643 / modinfo643 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | All nine technical areas are ready for final Owner review on develop. B580 remains installed. Further implementation, deployment, game launch, main promotion and publication are outside this review. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | F1 is complete. Implement the approved F4 network comparison correction on develop and stop for Owner review. No other audit findings, deployment, game launch, main promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="advisor-follow-up"></a>
+### City exits and network comparison
+
+The Owner approved two independent corrections on develop after the [nine-part audit](#audit-remainder). Keep the existing gameplay, save format, delivery owners, passive holds and installation. Do not start other findings under this approval.
+
+#### S1290 · B615.643 · F1 · Exit cleanup after a changed city ID
+
+**Runtime impact · F1 (L3, T01/T02/T05/T06/T08).** After a return under another native ID, [the Store](../../Mod/CityProgressionStore.lua) already supplies the last local ID on confirmed loss. [NetworkBridge](../../Mod/NetworkBridge.lua) now prunes that endpoint or queues its existing reference during refresh. [StandardizationEffects](../../Mod/StandardizationEffects.lua) removes its record, dependency entry, error and cleanup flag and marks the two endpoints. [IndustrySupport](../../Mod/IndustrySupport.lua) keeps only the local key in the cleanup callback, preserving the live target lookup and original ticket on retry. [DevelopmentInvestment](../../Mod/DevelopmentInvestment.lua) clears its startup work and error after owned withdrawal. No new scan, retry, native listener, history write or investment rule. The inactive GreatWorkFacts experiment is outside scope.
+
+**Evidence.** The [four new tests](../../DevelopmentTests/test_returned_city_exits.py) run 17 scenarios. With the four B614 handlers, the six unchanged-ID controls passed and 11 cases failed. Restoring each original module separately reproduced just its own failures (Bridge 4, standardization 2, Industry support 4, Development 1). All 17 pass now. The network fixture isolates Store callbacks before map listeners can help. It includes an artificial original-ID collision and an injected first removal failure. Development uses the Store's real transfer, return and reload dispatch with a forced startup read failure. The stale error survived confirmed withdrawal in B614. No treasury operation occurred. [Earlier native evidence](#returned-city-exits) establishes changed IDs on return. It does not demonstrate this second loss order or excess yield.
+
+The initial full run passed 527 of 528 tests. The remaining package check still pinned the B614 runtime and modinfo versions. The exact expected values now match the B615 package.
+
+**LOCAL_SIMULATION_PASS.** [Baseline 5630ed6b](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/5630ed6b18380540caf289bde4a7abf9ef316f35). The shared network and ownership paths warranted the full current selection. The [documented environment](../../DevelopmentTests/README.md#environment-and-dependencies) used Python 3.14.8, Lupa 2.8, Lua 5.1 and read-only database inputs. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 528/528 with no skips or new static alarms. Input SHA256 `1b2b1df3f52163ef84512f496afe6d38ab45fd9f985181abf5d7de8a1afd752c`. No deployment or new native evidence.
 
 <a id="audit-remainder"></a>
 ### Nine-part technical audit · Owner review

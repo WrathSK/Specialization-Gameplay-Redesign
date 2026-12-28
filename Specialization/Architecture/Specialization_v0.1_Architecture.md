@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0223
+# Specialization v0.1 Architecture — A0224
 
 Document Owner: Codex
-Architecture Revision: A0223
+Architecture Revision: A0224
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -72,6 +72,8 @@ A0188 承接[城市易主规则](../Design/Shared.md#和平受让多次转手与
 直接归还时，原标记缺失且出现 CityBuilt 的路径，需要完整的旧端点移除、新端点加入与初始化、同回合交割和已经确认的退出。和平交割还要求 CityBuilt 指向同一新端点并先于移除，交割原因由具名引擎枚举确认。现有保存字段分别记录来源与凭据版本，冷读档重新核对。三类和平原因共用该窗口，原生覆盖范围见[事件证据](../Reports/Technical/Engine_Reference.md#er09--城市换手身份与永久毁城)。这段说明对应[早期和平交割检查点](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#peaceful-city-acquisition-and-direct-return--s1125)。
 
 [城市 Store](../../Mod/CityProgressionStore.lua) 直接调用 `RegisterExit` 登记的回调时，传入 `(city, loss, ticket, departingCityID)`。`city` 对应已核实的外方端点 `loss.target`，`loss.origin` 始终保留首次登记的身份，`ticket` 仍属于本次退出的对应模块。`departingCityID` 取自该城最近一次由原主人持有时的记录 `(root.current or root.origin).cityID`。首次失城时它等于初始 ID，确认归还后再失城时使用归还后的 ID。外方之间转手、读档和重试沿用这次失城的原主人端点。
+
+The exit owner must release local records under the original owner and `departingCityID` even when a later map event would also remove them. [NetworkBridge](../../Mod/NetworkBridge.lua) uses this ID for immediate pruning and captures its input reference for queued loss. [StandardizationEffects](../../Mod/StandardizationEffects.lua) clears the local record and dependencies after withdrawal. [DevelopmentInvestment](../../Mod/DevelopmentInvestment.lua) drops startup work under that same key. [IndustrySupport](../../Mod/IndustrySupport.lua) binds only the local key to its cleanup function. The shared two-argument cleanup still resolves the current foreign target on retry and acknowledges the original Store ticket only on success.
 
 ### Direct destruction of an investment city
 
