@@ -427,7 +427,15 @@
       "test_research_scope.PendingExchange.test_paid_receiver_links_the_two_hubs_even_before_a_decision",
       "test_research_scope.PendingExchange.test_unblocked_membership_survives_each_possible_resolution",
       "test_research_scope.ManuscriptLedger.test_earn_and_spend_each_use_one_basis_and_one_comparison",
-      "test_research_scope.ManuscriptLedger.test_missing_comparison_or_thrown_input_never_overwrites_history"
+      "test_research_scope.ManuscriptLedger.test_missing_comparison_or_thrown_input_never_overwrites_history",
+      "test_template_acquisition.Acquisition.test_district_and_center_do_not_enqueue_siblings",
+      "test_template_acquisition.Acquisition.test_queued_presence_is_observed_once",
+      "test_template_acquisition.Acquisition.test_delayed_visibility_and_bounded_expiry",
+      "test_template_acquisition.Acquisition.test_unknown_or_different_owner_keeps_owner_scope",
+      "test_template_acquisition.Acquisition.test_constructed_city_notice_recovers_after_a_native_exception",
+      "test_capacity_scope.CapacityScope.test_loss_and_return_are_local_and_immediate",
+      "test_capacity_scope.CapacityScope.test_multiple_changed_cities_still_refresh_together",
+      "test_capacity_scope.PhaseLifetime.test_capacity_reader_releases_phase_on_success_and_failure"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3852,7 +3860,9 @@
     ],
     "Mod/ManagementCapacity.lua": [
       "test_management_capacity",
-      "test_shared_diagnostics.NetworkIsolation"
+      "test_shared_diagnostics.NetworkIsolation",
+      "test_capacity_scope.PhaseLifetime",
+      "test_capacity_scope.CapacityScope"
     ],
     "Mod/NetworkReception.lua": [
       "test_reception_capital.ReceptionCapital",
@@ -3881,11 +3891,13 @@
       "test_shared_diagnostics.ExpeditionIsolation"
     ],
     "Mod/Standardization.lua": [
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_template_acquisition.Acquisition"
     ],
     "Mod/Restructuring.lua": [
       "test_restructuring_destruction.Destruction",
-      "test_shared_diagnostics.IndustryIsolation"
+      "test_shared_diagnostics.IndustryIsolation",
+      "test_capacity_scope.CapacityScope"
     ],
     "Mod/IndustryHistory.lua": [
       "test_wonder_practice.WonderPractice",

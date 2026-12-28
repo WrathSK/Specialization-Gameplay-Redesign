@@ -1,4 +1,5 @@
 -- B233: retained building knowledge plus typed District experience. No new effects.
+if not SPCSafeCallbacks then include('SafeCallbacks')end
 SPCStandardization={}
 function SPCStandardization.Start(P,shared,onResult)
  local data={ready=false,busy=false,errors={},writes=0,scans=0,pending={},hooks={},last={},warnings={}};shared.Standardization=data
@@ -55,12 +56,11 @@ function SPCStandardization.Start(P,shared,onResult)
   return shared.EffectiveFacts.Read(pid,c)
  end
  local function learn(c,v,id,evidence)
-  local row=catalog().buildings[id];if not row then return false end
-  if not P.HasBuilding(c:GetBuildings(),row.index) then return false end
-  local prior=v.learned[id]
-  if prior then
-   return false -- Preserve historical classification; never remap it to today's catalog.
-  end
+  -- Existing history survives removal. One presence read decides a new
+  -- acquisition and whether its delayed notification still needs a check.
+  if v.learned[id]then return false end
+  local row=catalog().buildings[id]
+  if not P.HasBuilding(c:GetBuildings(),row.index)then return false,true end
   v.learned[id]={district=row.district,tier=row.tier,turn=Game.GetCurrentGameTurn(),evidence=evidence}
   v.revision=v.revision+1;return true
  end
@@ -135,7 +135,7 @@ function SPCStandardization.Start(P,shared,onResult)
   local k=key(pid,c:GetID());local ok,err=pcall(fn)
   if not ok then
    local code=tostring(err):match('STD_[A-Z_]+') or tostring(err):match('TEMPLATES_[A-Z_]+') or tostring(err):match('STORE_[A-Z_]+') or 'STD_FACTS_NOT_READY'
-   if data.errors[k]~=code then print('[SPC][B052] '..k..' '..tostring(err)) end
+   SPCSafeCallbacks.Record(shared,'Standardization:'..k,err)
    data.errors[k]=code;log('INDUSTRY_TEMPLATES_HELD',c,nil,code)
   else data.errors[k]=nil end
   return ok
@@ -152,14 +152,21 @@ function SPCStandardization.Start(P,shared,onResult)
   end end
   data.busy=false
  end
- function data.Queue(pid,cid,bid,event)
+ local function eligibleBuilding(pid,bid)
   if type(pid)~='number' or not P.IsTestPlayer(pid) then return end
   local b=P.Info('Buildings',bid);if not b then return end
-  local ok,cat=pcall(catalog);if not ok then print('[SPC][B052] '..tostring(cat));return end
-  if not cat.buildings[b.BuildingType] then return end
-  if type(cid)~='number' then return end
+  local ok,cat=pcall(catalog)
+  if not ok then SPCSafeCallbacks.Record(shared,'Standardization:Catalog',cat);return end
+  if cat.buildings[b.BuildingType]then return b.BuildingType end
+ end
+ local function enqueue(pid,cid,id,event)
   local k=key(pid,cid);data.pending[k]=data.pending[k] or {pid=pid,cid=cid,buildings={}}
-  data.pending[k].buildings[b.BuildingType]=data.pending[k].buildings[b.BuildingType] or {evidence=event,turn=Game.GetCurrentGameTurn()}
+  local requests=data.pending[k].buildings
+  requests[id]=requests[id] or {evidence=event,turn=Game.GetCurrentGameTurn()}
+ end
+ function data.Queue(pid,cid,bid,event)
+  local id=eligibleBuilding(pid,bid)
+  if id and type(cid)=='number'then enqueue(pid,cid,id,event)end
  end
  local function queueReconcile(pid,cid)
   if type(pid)~='number' or not P.IsTestPlayer(pid) or type(cid)~='number' then return end
@@ -178,20 +185,23 @@ function SPCStandardization.Start(P,shared,onResult)
      if Game.GetCurrentGameTurn()<=e.turn+2 then keep[id]=e
      elseif e.evidence~='BUILDING_ADDED_RECHECK' then
       data.warnings[k]='STD_EVENT_EXPIRED: '..id
-      print('[SPC][B052] '..k..' '..data.warnings[k])
+      SPCSafeCallbacks.Record(shared,'Standardization:'..k,data.warnings[k])
      end
     end
     local ok=guard(q.pid,c,function()
      local f=facts(q.pid,c)
      if f.specialization~='INDUSTRY' then return end
-     initialize(q.pid,c)
+     local scanned=initialize(q.pid,c)
      local old=history(c,read(c));assert(old.foundation==f.token,'STD_FOUNDATION_CHANGED')
      local nextValue=clone(old);local changed=false
      for id,e in pairs(q.buildings) do
-      local row=catalog().buildings[id]
-      if row and P.HasBuilding(c:GetBuildings(),row.index) then
-       if learn(c,nextValue,id,e.evidence) then changed=true;data.last[k]=id end
-      else retry(id,e) end
+      if scanned then
+       if not nextValue.learned[id]then retry(id,e)end
+      else
+       local added,waiting=learn(c,nextValue,id,e.evidence)
+       if added then changed=true;data.last[k]=id
+       elseif waiting then retry(id,e)end
+      end
      end
      for _,e in pairs(q.districts or {})do
       local district=CityManager.GetDistrictAt(e.x,e.y)
@@ -290,13 +300,23 @@ function SPCStandardization.Start(P,shared,onResult)
  for _,name in ipairs({'BuildingConstructed','OnBuildingConstructed'}) do
   hook(GameEvents,name,function(pid,cid,bid) data.Queue(pid,cid,bid,name);data.Flush() end)
  end
- -- HD RegionalYields.lua uses x,y,buildingId,playerId. Recheck this building only.
+ -- GenVFX.lua supplies plot X/Y. HD RegionalYields.lua uses playerId.
+ -- As in DistrictCompleteness, a foreign plot cannot identify the former city.
+ local function plotCity(x,y,pid)
+  local district=CityManager.GetDistrictAt and CityManager.GetDistrictAt(x,y)
+  local city=district and district:GetCity() or CityManager.GetCityAt and CityManager.GetCityAt(x,y)
+  if city and city:GetOwner()==pid then return city:GetID()end
+ end
  hook(Events,'BuildingAddedToMap',function(x,y,bid,pid)
-  if type(pid)~='number' or not P.IsTestPlayer(pid) then return end
-  local b=P.Info('Buildings',bid);local ok,cat=pcall(catalog)
-  if not ok or not b or not cat.buildings[b.BuildingType] then return end
+  local id=eligibleBuilding(pid,bid);if not id then return end
   local player=Players[pid];if not player then return end
-  for _,c in player:GetCities():Members() do P.Count('city_scan'); data.Queue(pid,c:GetID(),bid,'BUILDING_ADDED_RECHECK') end
+  local ok,cid=pcall(plotCity,x,y,pid)
+  if ok and type(cid)=='number' and cid>=0 and cid%1==0 then
+   enqueue(pid,cid,id,'BUILDING_ADDED_RECHECK')
+  else
+   if not ok then SPCSafeCallbacks.Record(shared,'Standardization:Plot:'..pid,cid)end
+   for _,c in player:GetCities():Members()do P.Count('city_scan');enqueue(pid,c:GetID(),id,'BUILDING_ADDED_RECHECK')end
+  end
   data.Flush()
  end)
  hook(Events,'CityProjectCompleted',function(pid,cid,bid)

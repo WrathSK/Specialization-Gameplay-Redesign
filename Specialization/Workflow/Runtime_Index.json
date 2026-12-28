@@ -742,9 +742,9 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Restructuring.lua": {
-      "sha256": "46d1bf9239918e0e6fee33d17cb988af5d56d9d8563082e012f6a3736e0ea859",
+      "sha256": "93d9c2a0d7713fe9c373245f44b072ceacfcd69912765d1c687979516b23b5be",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B599.627 Share exact team dismissal and readback across handover and direct target destruction. S1272."
+      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
     },
     "Mod/RestructuringModel.lua": {
       "sha256": "5d0893c5a2e8c717a8e8677428c7c82a1c1166f061facf51a16e9162e32b22b3",
@@ -788,14 +788,14 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "56cfb6d6cf4e088d842981cc771c9a2a5e9999372fa0bd14bd36ed4e4f7cc543",
+      "sha256": "bc6e4c08557f7c31bc30af86c59b10faad906e0640ecbb019156405173d27ff9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
+      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
     },
     "Mod/Standardization.lua": {
-      "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
+      "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
+      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/StandardizationCatalog.lua": {
@@ -1687,9 +1687,9 @@
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
     },
     "Mod/ManagementCapacity.lua": {
-      "sha256": "2f856023f8db5c645a1ed0d4bc83ba0f0a853c7915fe8443e37a9a2422b3dbee",
+      "sha256": "32924b14ed91465f62a6c1b58c8cb3c2aea7735c3767abd5d5fd6d84348a3f9f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B584.612 D2.2. Separate network, Commerce, Development Investment, capacity and presentation results from shared diagnostic delivery. S1255."
+      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
     },
     "Mod/NetworkReception.lua": {
       "sha256": "2eb5a79444fd611cb7a3cb7774829957986c1c6fe24b2b8e97e3c6b41472b9d7",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "8f739834a2857dee98a96140706fadd16c4d0a882a2532bd1a404d14cda60aaf",
+      "sha256": "5d700ffb099ed21c18c3924101cba459ca40d43eb4191866955e4640afd6ac25",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
+      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1281 D0079 A0218. 7A. CurrentGameplay 412/412 locally. See Status #audit-remainder.",
-  "source_runtime": "B607.635 / modinfo635 develop, 320 files.",
-  "tested_source_snapshot_sha256": "b54af33604f48d162ce097ec4f564e4fbf7ad08294d6c344bdb85a68a1abacc4"
+  "source_review": "S1282 D0079 A0219. 7B. CurrentGameplay 420/420 locally. See Status #audit-remainder.",
+  "source_runtime": "B608.636 / modinfo636 develop, 320 files.",
+  "tested_source_snapshot_sha256": "445a9f7699f5e2965f78f520b611f3debff472c1b17a56725b45a4fcc7194d65"
 }

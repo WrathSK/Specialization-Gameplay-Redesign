@@ -359,7 +359,13 @@ function SPCRestructuring.Start(P,shared,onResult)
   if not d.ready then return end
   for _,u in Players[pid]:GetUnits():Members()do local row=P.Info('Units',u:GetType());if row and row.UnitType==M.UNIT then d.Read(pid,u:GetID())end end
  end
- hook('PlayerTurnActivated',playerChanged);shared.NativeFacts.OnCapacity(playerChanged)
+ hook('PlayerTurnActivated',playerChanged)
+ -- Each committed ACTIVE transition immediately updates the training marker.
+ -- Team eligibility uses Potential, not the arrived capacity.
+ shared.NativeFacts.OnCapacity(function(pid,cities)
+  for _,id in ipairs(cities)do mark(pid,id)end
+  d.Flush('CAPACITY_CHANGED')
+ end)
  hook('LoadScreenClose',function()
   -- An optional refresh signal, not the sole startup gate or a new context.
   -- Session tables belong to Start; duplicate delivery must not erase live work.

@@ -96,7 +96,12 @@ function T.setter(value)Game.SetProperty=value end
 function T.getter(value)Game.GetProperty=value end
 function T.governor(value)governor=value;if shared.EffectiveFacts then shared.EffectiveFacts.Invalidate()end end
 -- The committed capacity change signal (NativeFacts.Capacity) as its listeners see it.
-function T.capacity(pid)for _,fn in ipairs(shared.NativeFacts.capacity)do fn(pid)end end
+function T.capacity(pid)
+ -- The legacy T.governor double changes every city at once.
+ local affected={}
+ for _,c in Players[pid]:GetCities():Members()do affected[#affected+1]=c:GetID()end
+ for _,fn in ipairs(shared.NativeFacts.capacity)do fn(pid,affected)end
+end
 function T.research(i)
  local c=fresh(i);register(c);complete(c,'DISTRICT_CAMPUS')
  for j=1,3 do invest(c,10000+i*10+j)end;return c

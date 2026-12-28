@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1281
-Implementation Build: develop B607.635 / modinfo635. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0218
+Status Revision: S1282
+Implementation Build: develop B608.636 / modinfo636. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0219
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,12 +13,12 @@ Work State: AUDIT_REMAINDER_AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish Industry, capacity, collections and reporting checks, then part 9](#audit-remainder). |
-| Source and installation | Develop B607.635 / modinfo635 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review culture delivery, sampling, reports and remaining gaps](#audit-remainder). |
+| Source and installation | Develop B608.636 / modinfo636 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Continue with part 7 Industry and the remaining cross-module, reporting and release checks. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Continue the authorized review of collections and sampling, then parts 8 and 9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -43,7 +43,17 @@ Runtime impact follows [P01–P10](../Architecture/Specialization_v0.1_Architect
 
 **Runtime Impact Contract · 7A.** Exchange already traverses the player for ordinary city inputs. Only a successful full traversal may cover remaining district notices in the same collected group. Preserve each refusal, independent claim, switch, proof and subsequent event. Bridge projects potential Exchange dependencies only when Research roles are uncertain, using bounded domestic route passes. Preserve the negative-only path. Test distinct hubs, a possible shared receiver, real binding calls, same-turn changes and failed readback. Manuscript earn and spend must derive from the same snapshot used for the stale check. No permanent cache or new proof request.
 
+**Runtime Impact Contract · 7B.** The official UI event names building plot coordinates and HD Gameplay uses the fourth argument as owner. Use the existing DistrictCompleteness location rule only when the district or city and event owner agree. Otherwise retain the original owner candidates. Standardization owns the bounded queue and learned history. Eligibility, current building evidence, Store write, compare and readback remain mandatory. Confirm one observation per queued acquisition, already learned history, event isolation, delayed visibility, native failures and idle work. Keep failures in the existing production error log.
+
+Capacity changes keep the immediate marker update for every listed city and the separate ordered fact delivery. Team commands depend on unit, turn, Identity and Potential. Keep player-wide team inspection on activation and direct movement events. ManagementCapacity may reuse a verified ledger only while EffectiveFacts retains that phase. Check same-turn loss and restoration, the unchanged player-turn route, write invalidation and release after both kinds of phase exit.
+
 #### Verification in develop
+
+**S1282 · B608.636 · 7B** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/01e2a076392d14d752e5be9ce86f471dfc467b8e). Limit building and capacity work to evidenced cities. Release phase references.
+
+The two-city fixture dropped from 100 unrelated level reads and 200 template reads in 100 idle publications to zero. A queued acquisition read presence once, down from two. Delayed acquisition, expiry, lookup failure, foreign plots and preserved history passed. The three-city capacity burst withdrew and restored the marker immediately. Each transition read one city instead of three and skipped the unit traversal. The player turn still refreshed teams. Lua 5.1 collected the phase after both return and exception. The same 35/39 Industry and Wonder methods and 27/37 B248–249 methods passed on both revisions. Keep historical failures separate from the current gate.
+
+CurrentGameplay 420/420 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `445a9f7699f5e2965f78f520b611f3debff472c1b17a56725b45a4fcc7194d65`. No native run.
 
 **S1281 · B607.635 · 7A** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/0c2d435453dd3418fceb2a65a00a212294b39f19). Bound Exchange delivery and use one Manuscript balance for each mutation.
 

@@ -84,15 +84,18 @@ function M.Start(P,shared,trace)
   v=copy(v);M.Validate(v);return v
  end
  -- B577 (Advisor S8): one verified ledger per player within one read-only fact phase.
- -- Dropped on any capacity write, fact invalidation, write window or phase end.
- local phaseLedger={}
+ -- Each player slot holds the phase weakly. A capacity read must never
+ -- keep the phase's city, specialist and district observations alive.
+ local phaseLedger={};local weakPhase={__mode='k'}
  local function phaseRead(pid)
   local ef=shared.EffectiveFacts;local token,generation
   if ef and ef.PhaseToken then token,generation=ef.PhaseToken()end
   if not token then return read(pid)end
-  local m=phaseLedger[pid]
-  if m and m.token==token and m.generation==generation then return m.ledger end
-  local ledger=read(pid);phaseLedger[pid]={token=token,generation=generation,ledger=ledger};return ledger
+  local m=phaseLedger[pid] and phaseLedger[pid][token]
+  if m and m.generation==generation then return m.ledger end
+  local ledger=read(pid)
+  phaseLedger[pid]=setmetatable({[token]={generation=generation,ledger=ledger}},weakPhase)
+  return ledger
  end
  -- A city that left (lost, razed, traded) never keeps its entry: city IDs change
  -- on every ownership hop, so a recaptured city starts from zero.
