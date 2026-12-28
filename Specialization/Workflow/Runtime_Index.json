@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "95c0ac701c1b4619effd44ac5fd0acacc3478ee00c71573bc67750317154338c",
+      "sha256": "fffa34feb748c4ddc0670b14b370a06b785b8d5f2d0bd8ff8cbc8ee0584227b3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
+      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -834,9 +834,9 @@
       "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
     },
     "Mod/Text/ExpeditionGate.sql": {
-      "sha256": "d7748b539a482a75d0f486aa53872ea11deee1222cfad57b236e3c6cbb0d2a53",
+      "sha256": "1de75f20e4f8356f721baf3c325b7e4540dfedbc68e349b49076933ab58fafa3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
+      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
     },
     "Mod/Text/LevelBanners.sql": {
       "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
@@ -864,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "6b3aaab0e300b72ac20bd73b80c3b2b306dc56020b2d5e24f86e38a0af77cab6",
+      "sha256": "07fc8f14e1b782c16073b7604632333cda68682c33b8bae5434d4121e1a9e65a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "66ec9d5aa80a2c3385609a3400d86dfdd70410c2f6ca5b441bf89be6484a8b79",
+      "sha256": "4ae7f28765843f88cbc34e8cf2e7ec63c6fa51f7675d7365ddfc902665d81680",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
+      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1287 D0079 A0223. 9A. CurrentGameplay 519/519 locally. See Status #audit-remainder.",
-  "source_runtime": "B612.640 / modinfo640 develop, 320 files.",
-  "tested_source_snapshot_sha256": "612be5568c6e19bb4dd204fec2a52a079d3b84b19957d9d2afd5883d33bc634f"
+  "source_review": "S1288 D0079 A0223. 9B. CurrentGameplay 522/522 locally. See Status #audit-remainder.",
+  "source_runtime": "B613.641 / modinfo641 develop, 320 files.",
+  "tested_source_snapshot_sha256": "a714d8bb33db27fbe94046367242de1d2599f19804e8c67f533b0ca2d9d95639"
 }

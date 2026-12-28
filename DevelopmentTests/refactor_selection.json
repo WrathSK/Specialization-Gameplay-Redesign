@@ -12,7 +12,10 @@
     "test_import_only_retirement.Retirement.test_current_package_keeps_the_real_actions_and_omits_the_eight_files",
     "test_management_capacity.Trace.test_ui_records_hud_send_and_reply",
     "test_management_capacity.Wiring.test_active_rule_requests_and_packaging",
-    "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere"
+    "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere",
+    "test_current_localization.Localization.test_in_game_text",
+    "test_current_localization.Localization.test_front_end_text",
+    "test_current_localization.Localization.test_package_text"
   ],
   "stages": {
     "CurrentGameplay": [
@@ -534,7 +537,10 @@
       "test_network_commerce_contracts.CommerceReads.test_unreadable_qualification_precedes_reputation_leaf_policy",
       "test_network_commerce_contracts.NetworkReads.test_guidance_keeps_the_three_building_errors_at_a_confirmed_level",
       "test_fact_owner_eligibility.FactOwnerEligibility.test_unknown_owner_keeps_all_three_tickets_without_idle_retry",
-      "test_fact_owner_eligibility.FactOwnerEligibility.test_confirmed_foreign_owner_has_no_refresh_or_dormant_debt"
+      "test_fact_owner_eligibility.FactOwnerEligibility.test_confirmed_foreign_owner_has_no_refresh_or_dormant_debt",
+      "test_current_localization.Localization.test_in_game_text",
+      "test_current_localization.Localization.test_front_end_text",
+      "test_current_localization.Localization.test_package_text"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3568,7 +3574,8 @@
     ],
     "Mod/Text/TestText.sql": [
       "test_b251_institutions.MetricPlacement",
-      "test_refactor_a8"
+      "test_refactor_a8",
+      "test_current_localization.Localization"
     ],
     "Mod/FactChanges.lua": [
       "test_network_turn_recovery_boundary.ProofRegistrationCapacity",
@@ -3985,7 +3992,8 @@
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/SpecializationP0.modinfo": [
-      "test_o8_residual_cleanup"
+      "test_o8_residual_cleanup",
+      "test_current_localization.Localization"
     ],
     "Mod/NetworkIsolation.lua": [
       "test_o8_residual_cleanup"
@@ -4120,6 +4128,15 @@
     ],
     "Mod/RestructuringUI.lua": [
       "test_pu02_restructuring_ui.Actions"
+    ],
+    "Mod/Text/ExpeditionGate.sql": [
+      "test_current_localization.Localization"
+    ],
+    "Mod/Text/PackageText.xml": [
+      "test_current_localization.Localization"
+    ],
+    "Mod/Text/PackageText_Translations.xml": [
+      "test_current_localization.Localization"
     ]
   },
   "exclusions": {
