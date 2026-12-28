@@ -88,10 +88,16 @@ function SPCStandardization.Start(P,shared,onResult)
    local ok,err=pcall(h.Reconcile,pid,c)
    local k=key(pid,c:GetID())
    if not ok then
+    SPCSafeCallbacks.Record(shared,'Standardization:Wonder:'..k,err)
     local reason=tostring(err):match('IH_[A-Z_]+') or 'IH_RECONCILIATION_UNAVAILABLE'
     if data.warnings[k]~=reason then log('INDUSTRY_WONDER_RECONCILE_HELD',c,nil,reason)end
     data.warnings[k]=reason -- Wonder history failure does not suspend ordinary templates.
    elseif data.warnings[k] and data.warnings[k]:match('^IH_')then data.warnings[k]=nil end
+  end
+ end
+ local function checkWonder(h,pid,c)
+  if h and h.NeedsReconcile(c) and facts(pid,c).specialization=='INDUSTRY'then
+   reconcileWonder(h,pid,c)
   end
  end
  local function templateRead(c)
@@ -101,23 +107,14 @@ function SPCStandardization.Start(P,shared,onResult)
   local ok,old,pending=pcall(templateRead,c)
   local h=shared.IndustryHistory
   if not ok then
-   -- Independent current-wonder union may recover at this existing related
-   -- boundary. Never reconstruct template history or civilization-era E.
-   if h then
-    local known,f=pcall(facts,pid,c)
-    if known and f.specialization=='INDUSTRY'then
-     local available,needs=pcall(h.NeedsReconcile,c)
-     if not available or needs then reconcileWonder(h,pid,c)end
-    end
-   end
+   -- Template isolation still permits an independently due Wonder check.
+   local checked,err=pcall(checkWonder,h,pid,c)
+   if not checked then SPCSafeCallbacks.Record(shared,'Standardization:Wonder:'..key(pid,c:GetID()),err)end
    error(old,0) -- preserve the original template failure for its own owner
   end
-  local needs=false
-  if h then local ok,value=pcall(h.NeedsReconcile,c);needs=not ok or value end
-  if old and not pending and old.districts and not needs then return false end
+  if old and not pending and old.districts then checkWonder(h,pid,c);return false end
   local f=facts(pid,c);if f.specialization~='INDUSTRY' then return false end
   reconcileWonder(h,pid,c)
-  if old and not pending and old.districts then return false end
   assert(type(f.token)=='string','STD_FOUNDATION_MISSING')
   if old then assert(old.foundation==f.token,'STD_FOUNDATION_CHANGED')end
   local nextValue=old and clone(old) or {schema=1,uid='STD:'..f.token,foundation=f.token,x=c:GetX(),y=c:GetY(),initialized=true,revision=1,learned={}}

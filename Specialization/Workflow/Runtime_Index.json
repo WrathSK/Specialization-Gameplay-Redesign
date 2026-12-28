@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "12bda32584c4602878ec59da10b4b7704e3de84ff9865b0df52e1b206b22d17b",
+      "sha256": "b742e7295eb3dd0ee39faced1c3853436d87745952ff954b9ee73a201a0ebc7a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280."
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
@@ -119,9 +119,9 @@
       "provenance": "S0876/B404.431 PU05a:separate per-project consumed ordinal/source-order pending grant;one optional explicit queue reader.101local methods pass with documented Lua51 fixture adapter;new campaign for version2 receipt,PU05b native gap OPEN. Probe/modinfo labels only;no deployment/native PASS."
     },
     "Mod/CrewProjects.lua": {
-      "sha256": "885a3ca9879476aeff308861067b5c9af016ae00c5422745b8ed5c6850d4adf9",
+      "sha256": "769cf4624078443936dd524b5d83662d009463d09714064349f8a3e4ad46884e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/CultureAesthetic.lua": {
       "sha256": "fb5b15b38469d213e61ac34f80413abbb10f6340e16fd96de4b8b71806563403",
@@ -556,9 +556,9 @@
       "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
     },
     "Mod/IndustryHistory.lua": {
-      "sha256": "47956e289305ad65b96849b7ff8ffd6772f1c9e56c2256dd6051cac356e2f1a8",
+      "sha256": "c86f0e5f1155112047fb2c64625dde780e4db8a87f40f9d8c16bca498c5a8e4f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B600.628 5E. Separate local practice from civilization credit and preserve history failure evidence. S1273.",
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
@@ -788,14 +788,14 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "7100e9677a37de976bb0221fb9e91a0890d87bd26428e18bec3ccf608353e9e8",
+      "sha256": "2d49848811d125ac6564b7401da0c34810599f6cf011f375247b4c54a4351f1a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/Standardization.lua": {
-      "sha256": "850a2f46567f0396c3a23c8ca9df234ceda9fb34a08ca658555debd3715f0862",
+      "sha256": "803de4cff888a929bc749dfe200a434bc2d14d297ab41ee0b546187197be7532",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291.",
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/StandardizationCatalog.lua": {
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "d26260207b787e9a0d3142934be1b0f8ca4251cad44b4ea298906058145ed8be",
+      "sha256": "3437ff456097a82232258c316f42feb595f91202e43757dfffc070212cbf10ef",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1292 D0079 A0226. Contract failure and recovery decision order. G1 authorized on B616.644. See Status #g1-wonder-history.",
-  "source_runtime": "B616.644 / modinfo644 develop, 320 files.",
-  "tested_source_snapshot_sha256": "d31270cb155905c8781896c71b48cd9d3c37c3d326b25b8d4dd8fc1a84770b32"
+  "source_review": "S1293 D0079 A0226. G1 bound Wonder completions and read-only Crew prices. CurrentGameplay 540/540 locally. See Status #g1-wonder-history.",
+  "source_runtime": "B617.645 / modinfo645 develop, 320 files.",
+  "tested_source_snapshot_sha256": "109c313e68ebaa421d34e7cccc6f72b343e642d0f7c2859c49669eb3d3464ebf"
 }

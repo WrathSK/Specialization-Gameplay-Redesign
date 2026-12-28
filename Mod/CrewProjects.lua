@@ -35,8 +35,7 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
  end
  local function source(pid,c)
   assert(c and c:GetOwner()==pid and P.IsTestPlayer(pid),'CREW_OWNER_CHANGED')
-  local a=store.HistoricalReference(c)
-  assert(type(a.token)=='string' and a.owner==pid and a.x==c:GetX() and a.y==c:GetY(),'CREW_SOURCE_UNAVAILABLE');return a
+  return store.HistoricalReference(c)
  end
  local function speed()local r=GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()];return assert(r and r.CostMultiplier,'CREW_SPEED_UNKNOWN')end
  local function orders(pid,c)
@@ -120,7 +119,7 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
   local N=0
   if f.active==4 then
    -- Only a fresh IV quote needs N. A paid order already owns its price.
-   N=shared.IndustryHistory.Practice(pid,c,a)
+   N=shared.IndustryHistory.Practice(a)
    if N==nil then return nil,f.active,nil,'CREW_N_UNKNOWN'end
   end
   return M.Multiplier(f.active,N),f.active,N
@@ -191,7 +190,7 @@ function SPCCrewProjects.Start(P,shared,readQueue,onResult)
  local function audit(pid,id,inventory,boundGrants)
   local c=city(pid,id);local k=key(pid,id)
   if not c or c:GetOwner()~=pid then d.views[k]=nil;return end
-  local a=source(pid,c);local v,old=orders(pid,c);local q,n=queue(pid,c)
+  local v,old,a=orders(pid,c);local q,n=queue(pid,c)
   v,old=reconcile(pid,c,v,old,q,boundGrants)
   local count=assert(inventory)[a.token] or 0;local held=failed[k]
   for _,o in ipairs(v.orders)do if o.stage=='HELD' or o.stage=='CALLING'then held=true end end

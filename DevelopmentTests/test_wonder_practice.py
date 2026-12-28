@@ -83,15 +83,13 @@ function failBinding(a,index,mode)
  H.wonder(a,index)
  store.HistoricalReference=original;a.GetProperty=native
 end
-function failHistoryRead()
- local f=shared.CityProgressionStore;local reference,read=f.HistoricalReference,h.Read
- local inside=false
- f.HistoricalReference=function(...)
-  if inside then error('TEST_PRACTICE_READ',0)end
-  return reference(...)
+function watchScans()
+ local scans=0;local read=P.HasBuilding
+ P.HasBuilding=function(b,id)
+  if id>=101 and id<=106 then scans=scans+1 end
+  return read(b,id)
  end
- h.Read=function(...)inside=true;local r=read(...);inside=false;return r end
- return function()h.Read=read;f.HistoricalReference=reference end
+ return function()return scans end
 end
 function logged(pattern)
  for _,row in ipairs(shared.ErrorLog and shared.ErrorLog.entries or {})do
@@ -160,32 +158,40 @@ class WonderPractice(unittest.TestCase):
                       local initial,old,new,fault=...
                       for i=1,initial do H.wonder(c,i)end
                       publish();assert(view(c).ratio==old)
+                      local before=SPCCityIdentityRead.Copy(H.props())
+                      local writes=h.writes
                       watch()
                       local i=initial+1
                       if fault=='none'then H.wonder(c,i)else failBinding(c,i,fault)end
                       H.wonder(c,i);publish()
                       local receipt=H.props().records['BUILDING_WONDER_'..i]
-                      assert(notices.WONDER_CREDIT==1 and credits==1 and not notices.WONDER_PRACTICE)
-                      assert(h.Credit(0).known and h.Credit(0).E==(initial==0 and 1 or 2))
-                      assert(study.views[key(c)].E==h.Credit(0).E and c.buildings[206])
                       if fault=='none'then
+                       assert(notices.WONDER_CREDIT==1 and credits==1 and not notices.WONDER_PRACTICE)
+                       assert(h.Credit(0).known and h.Credit(0).E==(initial==0 and 1 or 2))
+                       assert(study.views[key(c)].E==h.Credit(0).E and c.buildings[206])
                        assert(receipt.token==T.record(c).base.token and not h.firstFailure and not h.NeedsReconcile(c))
+                       assert(view(c).N==i and view(c).ratio==new and H.read(c).cityState=='RECONCILED')
+                       assert(C.reserve(c,1,old).error=='CREW_PROJECT_NOT_CURRENT_PRICE')
+                       C.begin(c,1,new);assert(order(c).stage=='QUEUED' and order(c).price==260*new/100)
                       else
-                       assert(not receipt.token and H.props().coverage=='COMPLETE')
+                       before.coverage='UNAVAILABLE'
+                       assert(not receipt and not h.ready and h.coverageHeld and h.writes==writes)
+                       assert(T.encode(before)==T.encode(H.props()),'only coverage may change')
+                       assert(not notices.WONDER_CREDIT and not notices.WONDER_PRACTICE and credits==0)
+                       assert(not pcall(h.Credit,0) and not pcall(H.read,c))
                        assert(C.reserve(c,1,old).error=='CREW_N_UNKNOWN','old price admitted')
                        assert(C.reserve(c,1,new).error=='CREW_N_UNKNOWN','unproved price admitted')
                        assert(not c:GetProperty(SPCCrewModel.ORDER_PROPERTY))
-                       assert(H.read(c).N==initial and H.read(c).cityState=='UNKNOWN' and h.NeedsReconcile(c))
-                       assert(not view(c).ratio and not crew.errors[key(c)])
+                       assert(not view(c).ratio and view(c).priceError=='CREW_N_UNKNOWN')
                        local cause=fault=='marker' and 'PROGRESSION_BINDING_UNAVAILABLE' or 'TEST_BIND_'..i
-                       assert(h.firstFailure.stage=='BIND' and h.firstFailure.detail:find(cause,1,true) and logged(cause))
-                       assert(h.firstFailure.city==c:GetID() and h.firstFailure.building==100+i)
+                       local first=h.firstFailure
+                       assert(first.stage=='BIND' and first.detail:find(cause,1,true) and logged(cause))
+                       assert(first.owner==0 and first.city==c:GetID() and first.building==100+i)
+                       assert(first.reason=='IH_CITY_BINDING_FAILED' and first.revision==before.revision)
                        shared.Standardization.Refresh(0,c:GetID());publish()
-                       assert(notices.WONDER_PRACTICE==1 and credits==1 and not h.NeedsReconcile(c))
-                       assert(not H.props().records['BUILDING_WONDER_'..i].token,'rewrote completion owner')
+                       assert(T.encode(before)==T.encode(H.props()) and not h.NeedsReconcile(c))
+                       assert(not notices.WONDER_PRACTICE and credits==0)
                       end
-                      assert(view(c).N==i and view(c).ratio==new and H.read(c).cityState=='RECONCILED')
-                      C.begin(c,1,new);assert(order(c).stage=='QUEUED' and order(c).price==260*new/100)
                       checkHealth()
                     """, initial, old, new, fault)
 
@@ -214,29 +220,40 @@ class WonderPractice(unittest.TestCase):
           checkHealth()
         """)
 
-    def test_unknown_does_not_reprice_or_hide_paid_resume(self):
-        runtime().execute("""
-          local p=C.begin(c,1,150);local q=c:GetBuildQueue()
-          q.progressByProject[p]=50;q.items={};crew.Refresh(0,c:GetID())
-          local serial=order(c).serial
-          ExposedMembers.SPC_P0=shared
-          local native=ExposedMembers.SPC_CrewNativeRead
-          local ui=SPCCrewProjectUI.New(P)
-          ExposedMembers.SPC_CrewNativeRead=native
-          failBinding(c,1);publish()
-          local data={City=c,ProjectItems={{Type=p,Name='Old'},{Type=SPCCrewModel.Project(2,150),Name='New'}}}
-          ui.Items(data)
-          assert(#data.ProjectItems==1 and data.ProjectItems[1].SPC_CrewRetained and not data.ProjectItems[1].Disabled)
-          assert(view(c).paused==1 and view(c).occupied==1 and view(c).startable[p])
-          assert(C.reserve(c,2,150).error=='CREW_N_UNKNOWN')
-          assert(crew.Describe(0,c):find('奇观',1,true))
-          C.begin(c,1,150);assert(order(c).stage=='QUEUED' and order(c).serial==serial)
-          shared.Standardization.Refresh(0,c:GetID());publish()
-          assert(order(c).price==390 and q.progressByProject[p]==50 and view(c).ratio==140)
-          C.complete(c,p);assert(C.calls==1 and C.count(c)==1)
-          C.begin(c,1,140);assert(order(c).price==364 and order(c).serial~=serial)
-          checkHealth()
-        """)
+    def test_paid_resume_keeps_its_price_across_completion_and_hold(self):
+        for fault in (True, False):
+            with self.subTest(fault=fault):
+                runtime().execute("""
+                  local fault=...
+                  local p=C.begin(c,1,150);local q=c:GetBuildQueue()
+                  q.progressByProject[p]=50;q.items={};crew.Refresh(0,c:GetID())
+                  local serial=order(c).serial
+                  ExposedMembers.SPC_P0=shared
+                  local native=ExposedMembers.SPC_CrewNativeRead
+                  local ui=SPCCrewProjectUI.New(P)
+                  ExposedMembers.SPC_CrewNativeRead=native
+                  if fault then failBinding(c,1)else H.wonder(c,1)end
+                  publish()
+                  local data={City=c,ProjectItems={{Type=p,Name='Old'},{Type=SPCCrewModel.Project(2,150),Name='New'}}}
+                  ui.Items(data)
+                  assert(#data.ProjectItems==1 and data.ProjectItems[1].SPC_CrewRetained and not data.ProjectItems[1].Disabled)
+                  assert(view(c).paused==1 and view(c).occupied==1 and view(c).startable[p])
+                  if fault then
+                   assert(C.reserve(c,2,150).error=='CREW_N_UNKNOWN')
+                   assert(crew.Describe(0,c):find('奇观',1,true))
+                  end
+                  C.begin(c,1,150);assert(order(c).stage=='QUEUED' and order(c).serial==serial)
+                  shared.Standardization.Refresh(0,c:GetID());publish()
+                  assert(order(c).price==390 and q.progressByProject[p]==50)
+                  C.complete(c,p);assert(C.calls==1 and C.count(c)==1)
+                  if fault then
+                   assert(not view(c).ratio and C.reserve(c,1,140).error=='CREW_N_UNKNOWN')
+                  else
+                   assert(view(c).ratio==140)
+                   C.begin(c,1,140);assert(order(c).price==364 and order(c).serial~=serial)
+                  end
+                  checkHealth()
+                """, fault)
 
     def test_failed_receipt_write_holds_history_but_preserves_paid_order(self):
         runtime().execute("""
@@ -261,136 +278,244 @@ class WonderPractice(unittest.TestCase):
           checkHealth()
         """)
 
-    def test_partial_proof_does_not_clear_a_second_gap(self):
-        runtime().execute("""
-          watch()
-          failBinding(c,1);failBinding(c,2);c.buildings[102]=nil;publish()
-          assert(h.firstFailure.detail=='TEST_BIND_1' and logged('TEST_BIND_2'))
-          assert(h.Reconcile(0,c));publish()
-          assert(H.read(c).N==1 and H.read(c).cityState=='UNKNOWN' and not view(c).ratio)
-          assert(not h.NeedsReconcile(c) and notices.WONDER_PRACTICE==1)
-          assert(not h.Reconcile(0,c));publish()
-          assert(notices.WONDER_PRACTICE==1 and C.reserve(c,1,140).error=='CREW_N_UNKNOWN')
-          c.buildings[102]=true;assert(h.Reconcile(0,c));publish()
-          assert(view(c).N==2 and view(c).ratio==140 and notices.WONDER_PRACTICE==2)
-          assert(credits==1 and notices.WONDER_CREDIT==2 and h.Credit(0).E==1)
-          checkHealth()
-        """)
+    def test_reentrant_binding_failure_identifies_the_queued_completion(self):
+        for observer in ('absent', 'enabled', 'throw'):
+            with self.subTest(observer=observer):
+                runtime(observer=observer).execute("""
+                  local other=city(2,4)
+                  local store=shared.CityProgressionStore
+                  local save,reference=Game.SetProperty,store.HistoricalReference
+                  Game.SetProperty=function(o,k,v)
+                   local result=save(o,k,v)
+                   if k==SPCIndustryHistory.KEY then
+                    Game.SetProperty=save
+                    H.wonder(other,3);H.wonder(c,4)
+                   end
+                   return result
+                  end
+                  store.HistoricalReference=function(a)
+                   if a==other then error('TEST_QUEUED_BIND',0)end
+                   return reference(a)
+                  end
+                  watch();H.wonder(c,1)
+                  store.HistoricalReference=reference
+                  publish()
+                  local first=h.firstFailure
+                  assert(first.stage=='BIND' and first.city==other:GetID() and first.building==103)
+                  assert(first.detail=='TEST_QUEUED_BIND' and logged('TEST_QUEUED_BIND'))
+                  assert(not logged('OPTIONAL_THROW') and (observations==0)==((...)=='absent'))
+                  assert(not h.ready and H.props().coverage=='UNAVAILABLE')
+                  assert(H.props().records.BUILDING_WONDER_1.token==view(c).source)
+                  assert(not H.props().records.BUILDING_WONDER_3 and not H.props().records.BUILDING_WONDER_4)
+                  assert(notices.WONDER_CREDIT==1 and not notices.WONDER_PRACTICE)
+                  local value=T.encode(H.props())
+                  H.wonder(other,3);H.wonder(c,4);publish()
+                  assert(T.encode(H.props())==value and notices.WONDER_CREDIT==1)
+                  checkHealth()
+                """, observer)
 
-    def test_unproven_history_is_local_and_not_polled(self):
+    def test_held_history_blocks_fresh_iv_only_and_does_not_poll(self):
         runtime().execute("""
           local other=city(2,4);local third=city(3,3)
-          local scans=0;local read=P.HasBuilding
-          P.HasBuilding=function(b,id)
-           if id>=101 and id<=106 then scans=scans+1 end
-           return read(b,id)
-          end
-          failBinding(c,1);c.buildings[101]=nil
-          failBinding(third,2);publish()
-          assert(h.NeedsReconcile(c) and h.NeedsReconcile(third) and not h.NeedsReconcile(other))
-          assert(not view(c).ratio and view(other).ratio==150 and view(third).ratio==150)
+          local scans=watchScans()
+          watch()
+          failBinding(c,1);publish()
+          assert(not h.ready and not h.NeedsReconcile(c) and not h.NeedsReconcile(other))
+          assert(not view(c).ratio and C.reserve(other,1,150).error=='CREW_N_UNKNOWN')
+          assert(not c:GetProperty(SPCCrewModel.ORDER_PROPERTY) and not other:GetProperty(SPCCrewModel.ORDER_PROPERTY))
           C.begin(third,1,150);assert(order(third).price==390)
-          turn(1);assert(scans==12 and not h.NeedsReconcile(c))
-          assert(not view(c).ratio and H.read(c).cityState=='UNKNOWN' and h.Credit(0).known)
-          for _=1,3 do turn(1);publish()end
-          assert(scans==12,'repeated scans without evidence')
-          -- A later real completion cannot clear the first gap.
-          H.wonder(c,3);publish()
-          assert(H.read(c).N==1 and not view(c).ratio and h.Credit(0).E==2)
-          assert(C.reserve(c,1,140).error=='CREW_N_UNKNOWN' and not h.NeedsReconcile(c))
-          c.buildings[101]=true;assert(h.Reconcile(0,c));publish()
-          assert(view(c).N==2 and view(c).ratio==140 and h.firstFailure.detail=='TEST_BIND_1')
-          checkHealth()
-        """)
-
-    def test_direct_read_failure_and_equal_value_recovery(self):
-        runtime().execute("""
-          H.wonder(c,1);publish();watch()
-          local restore=failHistoryRead()
           local before=T.encode(H.props())
-          local report=H.read(c)
-          assert(report.cityState=='FAILED' and report.N==nil and report.E==1 and not h.NeedsReconcile(c))
-          assert(h.Describe(0,c):find('城市身份读取失败',1,true) and not h.NeedsReconcile(c))
-          crew.Refresh(0,c:GetID())
-          restore()
-          assert(not view(c).ratio and not crew.errors[key(c)] and logged('TEST_PRACTICE_READ'))
-          assert(h.firstFailure.stage=='READ' and h.NeedsReconcile(c))
-          assert(not h.Reconcile(0,c),'no addition expected');publish()
-          assert(T.encode(H.props())==before and notices.WONDER_PRACTICE==1)
-          assert(view(c).ratio==140 and view(c).N==1 and credits==0)
-          assert(not h.Reconcile(0,c));publish()
-          assert(notices.WONDER_PRACTICE==1 and not h.NeedsReconcile(c))
+          for _=1,4 do turn(1);publish()end
+          assert(scans()==0 and not notices.WONDER_PRACTICE and not notices.WONDER_CREDIT)
+          assert(T.encode(H.props())==before and h.firstFailure.detail=='TEST_BIND_1')
           checkHealth()
         """)
 
-    def test_read_failure_is_not_a_recurring_trigger(self):
-        for mode in ('persistent', 'already_current', 'already_proven'):
-            with self.subTest(mode=mode):
+    def test_read_failures_keep_the_cause_and_do_not_request_work(self):
+        for operation in ('report', 'view', 'reserve'):
+            with self.subTest(operation=operation):
                 runtime().execute("""
-                  local mode=...
-                  if mode=='already_proven'then
-                   c.buildings[101]=true;assert(h.Reconcile(0,c));publish()
-                   watch();failBinding(c,1);publish()
-                   assert(view(c).ratio==140 and notices.WONDER_CREDIT==1)
-                   assert(not h.NeedsReconcile(c))
+                  local op=...
+                  H.wonder(c,1);publish();watch()
+                  local before=T.encode(H.props())
+                  local scans=watchScans()
+                  local store=shared.CityProgressionStore
+                  local ref=store.HistoricalReference
+                  store.HistoricalReference=function()error('TEST_PRACTICE_READ',0)end
+                  if op=='report'then
+                   local ok,why=pcall(H.read,c)
+                   assert(not ok and why=='TEST_PRACTICE_READ')
+                   assert(h.Describe(0,c):find('城市身份读取失败',1,true))
+                   assert(h.firstFailure.stage=='READ' and h.firstFailure.detail=='TEST_PRACTICE_READ')
+                  elseif op=='view'then
+                   crew.Refresh(0,c:GetID())
+                   assert(crew.errors[key(c)]=='CREW_READ_UNAVAILABLE')
                   else
-                   watch();local restore=failHistoryRead()
-                   crew.Refresh(0,c:GetID());assert(h.NeedsReconcile(c))
-                   if mode=='already_current'then
-                    restore();crew.Refresh(0,c:GetID())
-                    assert(view(c).ratio==150 and not h.NeedsReconcile(c))
+                   assert(C.reserve(c,1,140).error=='CREW_READ_UNAVAILABLE')
+                   assert(not c:GetProperty(SPCCrewModel.ORDER_PROPERTY))
+                  end
+                  store.HistoricalReference=ref
+                  assert(logged('TEST_PRACTICE_READ') and h.ready and not h.NeedsReconcile(c))
+                  assert(h.Credit(0).known and h.Credit(0).E==1)
+                  for _=1,4 do turn(1);publish()end
+                  assert(scans()==0 and not notices.WONDER_PRACTICE and not notices.WONDER_CREDIT)
+                  crew.Refresh(0,c:GetID())
+                  assert(view(c).N==1 and view(c).ratio==140 and not h.NeedsReconcile(c))
+                  assert(not h.Reconcile(0,c));publish()
+                  assert(T.encode(H.props())==before and not notices.WONDER_PRACTICE and credits==0)
+                  checkHealth()
+                """, operation)
+
+    def test_failed_entry_check_does_not_authorize_a_wonder_scan(self):
+        for fault in ('stamp', 'stamp_and_templates', 'scan'):
+            with self.subTest(fault=fault):
+                runtime().execute("""
+                  local fault=...
+                  local store=shared.CityProgressionStore
+                  local stamp,templates=store.IndustryHistoryStamp,store.ReadTemplates
+                  local calls=0;local scans=watchScans()
+                  local before=T.encode(H.props())
+                  watch()
+                  if fault=='stamp_and_templates'then
+                   store.ReadTemplates=function()error('TEMPLATES_TEST_ORIGINAL',0)end
+                  end
+                  store.IndustryHistoryStamp=function(a)
+                   calls=calls+1
+                   if fault~='scan' and calls==1 then error('TEST_ENTRY_STAMP',0)end
+                   local value=stamp(a)
+                   if fault=='scan'then value.ownerChanges=value.ownerChanges+1 end
+                   return value
+                  end
+                  local read=P.HasBuilding
+                  if fault=='scan'then
+                   P.HasBuilding=function(b,id)
+                    if id>=101 and id<=106 then error('TEST_UNION_READ',0)end
+                    return read(b,id)
                    end
                   end
-                  for _=1,4 do turn(1)end
-                  assert(not notices.WONDER_PRACTICE and not h.NeedsReconcile(c))
-                  if mode=='persistent'then
-                   assert(not view(c).ratio and visits[c:GetID()]==1)
+                  shared.Standardization.Refresh(0,c:GetID())
+                  P.HasBuilding=read;store.IndustryHistoryStamp=stamp;store.ReadTemplates=templates
+                  if fault=='scan'then
+                   assert(logged('TEST_UNION_READ') and h.NeedsReconcile(c))
+                   assert(shared.Standardization.warnings[key(c)]=='IH_RECONCILIATION_UNAVAILABLE')
+                  else
+                   assert(calls==1 and scans()==0 and logged('TEST_ENTRY_STAMP'))
+                   assert(not h.NeedsReconcile(c))
+                   if fault=='stamp_and_templates'then
+                    assert(logged('TEMPLATES_TEST_ORIGINAL') and shared.Standardization.errors[key(c)]=='TEMPLATES_TEST_ORIGINAL')
+                   end
                   end
+                  shared.Standardization.Refresh(0,c:GetID());publish()
+                  assert(scans()==(fault=='scan' and 6 or 0))
+                  assert(h.ready and not h.NeedsReconcile(c) and T.encode(H.props())==before)
+                  assert(not notices.WONDER_PRACTICE and not notices.WONDER_CREDIT)
                   checkHealth()
-                """, mode)
+                """, fault)
 
-    def test_fresh_vm_uses_existing_receipt_and_only_positive_city_evidence(self):
-        for present, observer in product((True, False), ('absent', 'throw')):
-            with self.subTest(present=present, observer=observer):
+    def test_quote_reuses_order_identity_and_reservation_reads_current_history(self):
+        runtime().execute("""
+          local store=shared.CityProgressionStore
+          local ref,practice=store.HistoricalReference,h.Practice
+          local reads,prices=0,0
+          local current
+          store.HistoricalReference=function(a)
+           reads=reads+1;current=ref(a);return current
+          end
+          h.Practice=function(a)
+           assert(a==current,'quote did not use the current order identity')
+           prices=prices+1;return practice(a)
+          end
+          local scans=watchScans()
+          watch()
+          crew.Refresh(0,c:GetID())
+          assert(reads==1 and prices==1 and view(c).ratio==150 and not crew.errors[key(c)])
+          H.wonder(c,1)
+          -- The old display has not been refreshed. The reservation reads the committed fact.
+          assert(view(c).ratio==150)
+          assert(C.reserve(c,1,150).error=='CREW_PROJECT_NOT_CURRENT_PRICE')
+          assert(not c:GetProperty(SPCCrewModel.ORDER_PROPERTY))
+          assert(view(c).ratio==140 and prices==3 and reads==4)
+          publish();C.begin(c,1,140)
+          assert(order(c).price==364 and not h.NeedsReconcile(c))
+          assert(scans()==0 and not notices.WONDER_PRACTICE and notices.WONDER_CREDIT==1)
+          checkHealth()
+        """)
+
+    def test_fresh_vm_preserves_receipts_and_never_reconstructs_credit(self):
+        modes = ('bound', 'missed', 'missed_first', 'missing_token')
+        for mode, observer in product(modes, ('absent', 'throw')):
+            with self.subTest(mode=mode, observer=observer):
                 warm = runtime(observer=observer)
                 saved = warm.execute("""
-                  failBinding(c,1);publish()
-                  if not (...)then c.buildings[101]=nil end
+                  local mode=...
+                  if mode~='missed_first'then H.wonder(c,1);publish()end
+                  if mode=='missed' or mode=='missed_first'then failBinding(c,3);publish()end
+                  if mode=='missing_token'then H.props().records.BUILDING_WONDER_1.token=nil end
                   return {props=T.props(),s=c.s,buildings=c.buildings}
-                """, present)
+                """, mode)
                 cold = runtime(observer=observer)
                 cold.execute("""
-                  local saved,present=...
+                  local saved,mode=...
                   for k,v in pairs(saved.props)do T.propsSet(k,v)end
                   c.s=saved.s;c.buildings=saved.buildings
+                  local before=T.encode(H.props())
                   H.reload();install()
-                  assert(not H.props().records.BUILDING_WONDER_1.token)
-                  assert(h.Credit(0).known and h.Credit(0).E==1 and c.buildings[206])
-                  if present then assert(view(c).N==1 and view(c).ratio==140)
-                  else assert(not view(c).ratio and H.read(c).cityState=='UNKNOWN')end
-                  local before=T.encode(H.props());H.wonder(c,1);publish()
-                  assert(T.encode(H.props())==before and not h.NeedsReconcile(c))
+                  if mode=='missing_token'then
+                   assert(not h.ready and h.error=='IH_TOKEN_INVALID' and h.firstFailure.stage=='INITIALIZE')
+                   assert(logged('IH_TOKEN_INVALID') and not h.coverageHeld)
+                   assert(C.reserve(c,1,140).error=='CREW_N_UNKNOWN' and not pcall(h.Credit,0))
+                   H.wonder(c,1);publish()
+                   assert(T.encode(H.props())==before,'invalid receipt was rewritten')
+                  else
+                   local prior=mode~='missed_first'
+                   local receipt=H.props().records.BUILDING_WONDER_1
+                   if prior then assert(receipt.token==view(c).source)else assert(not receipt)end
+                   assert(h.Credit(0).E==(prior and 1 or 0) and not H.props().records.BUILDING_WONDER_3)
+                   if mode~='bound'then
+                    assert(H.props().coverage=='UNAVAILABLE' and not h.Credit(0).known)
+                    assert(H.read(c).N==(prior and 2 or 1) and H.read(c).cityState=='RECONCILED')
+                    -- Study keeps an existing marker on unknown E, but cannot start a new round.
+                    assert((c.buildings[206]==true)==prior and study.views[key(c)].reason=='EST_E_UNKNOWN')
+                    c:GetBuildQueue().target='PROJECT_SPC_ENGINEERING_STUDY'
+                    Events.CityProductionChanged.Fire(0,c:GetID())
+                    study.Request(0,{CityID=c:GetID(),StartTurn=T.now()})
+                    assert(not T.record(c).engineering and study.views[key(c)].reason=='EST_ENTRY_UNKNOWN')
+                   else
+                    assert(h.Credit(0).known and c.buildings[206] and view(c).N==1 and view(c).ratio==140)
+                    assert(T.encode(H.props())==before)
+                   end
+                   local snapshot=T.encode(H.props())
+                   if prior then H.wonder(c,1)end
+                   publish()
+                   assert(T.encode(H.props())==snapshot and not h.NeedsReconcile(c))
+                  end
                   checkHealth()
-                """, lua_value(cold, plain(saved)), present)
+                """, lua_value(cold, plain(saved)), mode)
 
     def test_transfer_and_destruction_use_permanent_identity(self):
-        for path in ('transfer', 'return_unproven', 'destroy'):
+        for path in ('transfer', 'removed_building', 'foreign_completion', 'destroy'):
             with self.subTest(path=path):
                 runtime().execute("""
+                  local path=...
                   local k=T.key(c);local id=c:GetID();local token=view(c).source
-                  failBinding(c,1);publish()
-                  if (...)~='destroy'then
-                   if (...)=='return_unproven'then c.buildings[101]=nil end
+                  if path~='foreign_completion'then H.wonder(c,1);publish()end
+                  if path~='destroy'then
+                   if path=='removed_building'then c.buildings[101]=nil end
                    mapTransfer(c,3,451);final(c,CityTransferTypes.BY_GIFT,0);publish()
                    assert(T.props()[k].stage=='HELD_TRANSFER')
+                   watch()
+                   if path=='foreign_completion'then H.wonder(c,1);publish()end
                    c.s.values.TOKEN=nil
-                   mapTransfer(c,0,902);final(c,CityTransferTypes.BY_GIFT,3);publish()
+                   mapTransfer(c,0,902);final(c,CityTransferTypes.BY_GIFT,3)
+                   assert(h.NeedsReconcile(c));publish()
                    pool.Set(0,{[902]=4});for _=1,4 do turn(1)end
-                   if (...)=='return_unproven'then
-                    assert(not view(c).ratio and H.read(c).cityState=='UNKNOWN')
-                    c.buildings[101]=true;assert(h.Reconcile(0,c));publish()
-                   end
                    assert(T.props()[k].stage=='ACTIVE' and view(c).source==token and view(c).ratio==140)
+                   assert(not h.NeedsReconcile(c) and not notices.WONDER_CREDIT)
+                   if path=='foreign_completion'then
+                    assert(notices.WONDER_PRACTICE==1 and h.Credit(0).E==0 and not next(H.props().records))
+                   else
+                    assert(not notices.WONDER_PRACTICE and H.props().records.BUILDING_WONDER_1.token==token)
+                   end
                    -- The Store accepts a proven return without the old marker.
                    H.wonder(c,2);publish()
                    assert(H.props().records.BUILDING_WONDER_2.token==token and view(c).N==2)
@@ -408,22 +533,56 @@ class WonderPractice(unittest.TestCase):
                   checkHealth()
                 """, path)
 
-    def test_return_before_first_industry_entry_preserves_the_gap(self):
+    def test_return_before_first_industry_entry_preserves_bound_history(self):
         runtime().execute("""
           local a=H.city(2);C.queue(a);turn(1)
-          failBinding(a,1);publish();a.buildings[101]=nil
-          assert(H.read(a).cityState=='UNKNOWN')
+          H.wonder(a,1);publish();a.buildings[101]=nil
+          local token=H.props().records.BUILDING_WONDER_1.token
+          assert(token==T.record(a).base.token and H.read(a).N==1)
           mapTransfer(a,3,451);final(a,CityTransferTypes.BY_GIFT,0);publish()
           a.s.values.TOKEN=nil
           mapTransfer(a,0,902);final(a,CityTransferTypes.BY_GIFT,3);publish()
-          assert(H.read(a).cityState=='UNKNOWN')
+          assert(H.read(a).N==1)
+          watch()
           H.district(a,'DISTRICT_INDUSTRIAL_ZONE',true);publish()
-          assert(H.read(a).cityState=='UNKNOWN' and H.read(a).N==0)
-          a.buildings[101]=true;assert(h.Reconcile(0,a));publish()
           assert(H.read(a).N==1 and H.read(a).cityState=='RECONCILED')
-          assert(h.Credit(0).E==1 and not H.props().records.BUILDING_WONDER_1.token)
+          assert(h.Credit(0).E==1 and H.props().records.BUILDING_WONDER_1.token==token)
+          assert(not notices.WONDER_PRACTICE and not notices.WONDER_CREDIT)
           checkHealth()
         """)
+
+    def test_claim_establishes_local_practice_once_even_when_empty(self):
+        for present in (True, False):
+            with self.subTest(present=present):
+                runtime().execute("""
+                  local store=shared.CityProgressionStore
+                  local present=...
+                  local b=H.city(2,true);C.queue(b)
+                  local district=H.district(b,'DISTRICT_INDUSTRIAL_ZONE',true)
+                  watch()
+                  if present then H.wonder(b,1)end
+                  T.take(b)
+                  local state=store.ClaimState(0,b)
+                  assert(state.eligible and state.set.INDUSTRY and H.read(b).cityState=='UNKNOWN')
+                  store.ClaimComplete(0,b,{reference=state.reference,token=state.token,kind='INDUSTRY',
+                   project='PROJECT_SPC_CLAIM_INDUSTRY',turn=Game.GetCurrentGameTurn(),
+                   districtID=district:GetID(),type='DISTRICT_INDUSTRIAL_ZONE'})
+                  local info=P.Info
+                  P.Info=function(t,k)
+                   if t=='Projects' and k==900 then return {ProjectType='PROJECT_SPC_CLAIM_INDUSTRY'}end
+                   return info(t,k)
+                  end
+                  Events.CityProjectCompleted.Fire(0,b:GetID(),900);publish()
+                  local report=H.read(b)
+                  assert(report.cityState=='RECONCILED' and report.N==(present and 1 or 0) and report.E==0)
+                  assert(notices.WONDER_PRACTICE==1 and not notices.WONDER_CREDIT and credits==0)
+                  assert(not h.NeedsReconcile(b) and not h.Reconcile(0,b));publish()
+                  for j=1,3 do T.invest(b,35020+j)end
+                  pool.Set(0,{[b:GetID()]=4});for _=1,4 do turn(1)end
+                  assert(view(b).ratio==(present and 140 or 150) and notices.WONDER_PRACTICE==1)
+                  assert(not next(H.props().records) and h.Credit(0).E==0)
+                  checkHealth()
+                """, present)
 
     def test_notification_failure_before_or_after_submission_no_replay(self):
         for fault, observer in product(('before', 'after', 'twice'), ('absent', 'enabled', 'throw')):
@@ -478,24 +637,32 @@ class WonderPractice(unittest.TestCase):
           checkHealth()
         """)
 
-    def test_completed_study_and_same_turn_changes_survive_a_local_gap(self):
-        runtime().execute("""
-          H.wonder(c,1);publish()
-          local q=c:GetBuildQueue();q.target='PROJECT_SPC_ENGINEERING_STUDY'
-          Events.CityProductionChanged.Fire(0,c:GetID())
-          study.Request(0,{CityID=c:GetID(),StartTurn=T.now()})
-          assert(T.record(c).engineering.pending)
-          Events.PlayerTurnDeactivated.Fire(0);turn(1)
-          assert(T.record(c).engineering.L==1 and not c.buildings[206])
-          watch()
-          failBinding(c,2);H.wonder(c,3);publish()
-          assert(H.read(c).N==2 and not view(c).ratio and study.views[key(c)].E==2 and c.buildings[206])
-          assert(notices.WONDER_CREDIT==2 and credits==1)
-          shared.Standardization.Refresh(0,c:GetID());publish()
-          assert(view(c).ratio==130 and T.record(c).engineering.L==1 and notices.WONDER_PRACTICE==1)
-          assert(credits==1 and study.views[key(c)].L==1 and study.views[key(c)].E==2)
-          checkHealth()
-        """)
+    def test_completed_study_survives_same_turn_changes_or_a_missed_completion(self):
+        for fault in (True, False):
+            with self.subTest(fault=fault):
+                runtime().execute("""
+                  H.wonder(c,1);publish()
+                  local q=c:GetBuildQueue();q.target='PROJECT_SPC_ENGINEERING_STUDY'
+                  Events.CityProductionChanged.Fire(0,c:GetID())
+                  study.Request(0,{CityID=c:GetID(),StartTurn=T.now()})
+                  assert(T.record(c).engineering.pending)
+                  Events.PlayerTurnDeactivated.Fire(0);turn(1)
+                  assert(T.record(c).engineering.L==1 and not c.buildings[206])
+                  watch()
+                  if (...)then failBinding(c,2)else H.wonder(c,2)end
+                  H.wonder(c,3);publish()
+                  assert(T.record(c).engineering.L==1 and not notices.WONDER_PRACTICE)
+                  if (...)then
+                   assert(not h.ready and not view(c).ratio and not c.buildings[206])
+                   assert(not notices.WONDER_CREDIT and credits==0)
+                   assert(not H.props().records.BUILDING_WONDER_2 and not H.props().records.BUILDING_WONDER_3)
+                  else
+                   assert(H.read(c).N==3 and view(c).ratio==130 and c.buildings[206])
+                   assert(notices.WONDER_CREDIT==2 and credits==1)
+                   assert(study.views[key(c)].L==1 and study.views[key(c)].E==2)
+                  end
+                  checkHealth()
+                """, fault)
 
 
 if __name__ == '__main__':

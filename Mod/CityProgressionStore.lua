@@ -403,8 +403,8 @@ local function CreateProgressionRecord(P,shared,storage)
  -- Separate from HistoricalReference: callers storing unit bindings keep that schema.
  function d.IndustryHistoryStamp(c)
   local r=active(c:GetOwner(),c)
-  return {token=r.base.token,x=r.origin.x,y=r.origin.y,ownerChanges=r.ownerChanges or 0,
-   industryEpoch=r.restructuring and r.restructuring.serial or 0}
+  return {token=r.base.token,x=r.origin.x,y=r.origin.y,founded=r.schema==2,foundationTurn=r.base.foundationTurn,
+   ownerChanges=r.ownerChanges or 0,industryEpoch=r.restructuring and r.restructuring.serial or 0}
  end
  function d.Base(pid,c)
   assert(not committing,'IDENTITY_COMMIT_IN_PROGRESS');local r=active(pid,c);local b=projected(r,R.Current(r),false)

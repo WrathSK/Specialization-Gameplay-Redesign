@@ -25,7 +25,7 @@ function SPCIndustryHistory.Start(P,shared,onResult)
     and (r.era=='UNKNOWN' or r.era:match('^ERA_')) and type(r.city)=='table'
     and int(r.city.owner) and int(r.city.cityID) and int(r.city.x) and int(r.city.y)
     and int(r.x) and int(r.y),'IH_RECEIPT_INVALID')
-   assert(r.token==nil or (type(r.token)=='string' and r.token:match('^DEV%-B013%-P%d+%-%d+$')),'IH_TOKEN_INVALID')
+   assert(type(r.token)=='string' and r.token:match('^DEV%-B013%-P%d+%-%d+$'),'IH_TOKEN_INVALID')
    n=n+1
   end
   for token,city in pairs(v.reconciled)do
@@ -58,7 +58,7 @@ function SPCIndustryHistory.Start(P,shared,onResult)
    tostring(building),tostring(revision)},':'),detail)
  end
  local function hold(err,stage,owner,id,building)
-  fault=code(err);d.ready=false;d.error=fault
+  fault=stage=='BIND' and 'IH_CITY_BINDING_FAILED' or code(err);d.ready=false;d.error=fault
   failure(stage,err,owner,id,building,root and root.revision,fault)
   -- A missed completion must not become complete history again on cold load.
   -- Preserve the actual readable value, including a write that threw after saving.
@@ -104,24 +104,6 @@ function SPCIndustryHistory.Start(P,shared,onResult)
   local era=source and source.EraType
   return type(era)=='string' and P.Info('Eras',era) and era or 'UNKNOWN'
  end
- -- The site locates a readiness stamp only. A token and both entry epochs
- -- prove it current. An unbound receipt can invalidate, never assign, N.
- local reconciledThisSession={}
- local function site(a)return a.x..':'..a.y end
- local function readiness(city)
-  local k=site(city)
-  local stamp=reconciledThisSession[k] or {}
-  reconciledThisSession[k]=stamp
-  return stamp
- end
- local function missing(r,id,a,union)
-  -- A return may change the native id before the first Industry scan.
-  -- Use the Store's original tenure at this site, never a later founding.
-  -- Within the same turn only the recorded endpoint distinguishes the city.
-  return not r.token and r.city.owner==a.owner and r.city.x==a.x and r.city.y==a.y
-   and (a.foundationTurn<r.turn or a.foundationTurn==r.turn and r.city.cityID==a.cityID)
-   and not (union and union.wonders[id])
- end
  -- Emit only after authoritative readback. A throw can occur on either
  -- side of enqueue. Keep the committed receipt and never replay the event.
  local function notify(topic,pid,id,building,cause)
@@ -131,36 +113,18 @@ function SPCIndustryHistory.Start(P,shared,onResult)
   if not ok then failure(topic,err,pid,id,building,revision,'IH_NOTIFICATION_UNCONFIRMED')end
   return ok
  end
- local function receipt(q)
-  local c=CityManager.GetCity(q.owner,q.cityID)
-  assert(c and same(ref(c),q.city),'IH_CITY_CHANGED')
-  -- WonderCompleted is the native completion evidence; no second current-building
-  -- snapshot can reconstruct completion ownership or improve this event's timing.
-  local ok,a=pcall(shared.CityProgressionStore.HistoricalReference,c)
-  local token
-  if ok then token=a.token
-  else failure('BIND',a,q.owner,q.cityID,q.index,root.revision+1,'IH_CITY_BINDING_FAILED')end
-  return {kind='WONDER_COMPLETED',turn=q.turn,era=q.era,city=copy(q.city),x=q.x,y=q.y,token=token}
- end
- local function consume(id,q)
-  local old=root.records[id]
-  if old then
-   -- Duplicate delivery never transfers completing credit or rewrites provenance.
-   log('INDUSTRY_WONDER_DUPLICATE',{owner=q.owner,city=q.cityID,wonderType=id,readStatus='RETAINED_ORIGINAL'})
-   return true
-  end
-  local r=receipt(q);local nextValue=copy(root)
-  nextValue.records[id]=r;nextValue.revision=nextValue.revision+1
+ local function commitCompletion(id,q,token)
+  local nextValue=copy(root)
+  nextValue.records[id]={kind='WONDER_COMPLETED',turn=q.turn,era=q.era,city=copy(q.city),x=q.x,y=q.y,token=token}
+  nextValue.revision=nextValue.revision+1
   commit(root,nextValue)
-  if not r.token then readiness(r.city).requested=true end
   local sent=notify('WONDER_CREDIT',q.owner,q.cityID,q.index,'WONDER_CREDIT_COMMITTED')
-  log('INDUSTRY_WONDER_RECORDED',{owner=r.city.owner,city=r.city.cityID,wonderType=id,wonderEra=r.era,
-   reason=not sent and 'IH_NOTIFICATION_UNCONFIRMED' or not r.token and 'IH_CITY_BINDING_FAILED' or nil,
-   readStatus=r.token and 'BOUND' or 'CITY_CONTINUITY_UNKNOWN'})
-  return true
+  log('INDUSTRY_WONDER_RECORDED',{owner=q.owner,city=q.cityID,wonderType=id,wonderEra=q.era,
+   reason=not sent and 'IH_NOTIFICATION_UNCONFIRMED' or nil,readStatus='BOUND'})
  end
  local function completed(x,y,buildingIndex,owner,cityID)
   if not P.IsTestPlayer(owner) or fault then return end
+  local stage='COMPLETION'
   local ok,err=pcall(function()
    assert(ensure(),'IH_INITIALIZATION_UNAVAILABLE')
    local row=P.Info('Buildings',buildingIndex)
@@ -180,25 +144,36 @@ function SPCIndustryHistory.Start(P,shared,onResult)
    local i=1
    while i<=#queue do
     assert(not fault,'IH_REENTRANT_FAILURE')
-    local item=queue[i]
-    owner,cityID,buildingIndex=item.event.owner,item.event.cityID,item.event.index
-    consume(item.id,item.event);i=i+1
+    local id,q=queue[i].id,queue[i].event
+    owner,cityID,buildingIndex=q.owner,q.cityID,q.index
+    if root.records[id]then
+     log('INDUSTRY_WONDER_DUPLICATE',{owner=owner,city=cityID,wonderType=id,readStatus='RETAINED_ORIGINAL'})
+    else
+     local current=CityManager.GetCity(owner,cityID)
+     assert(current and same(ref(current),q.city),'IH_CITY_CHANGED')
+     stage='BIND'
+     local token=shared.CityProgressionStore.HistoricalReference(current).token
+     stage='COMPLETION'
+     commitCompletion(id,q,token)
+    end
+    i=i+1
    end
    queue={};queued={};busy=false
   end)
-  if not ok then busy=false;queue={};queued={};hold(err,'COMPLETION',owner,cityID,buildingIndex)end
+  if not ok then busy=false;queue={};queued={};hold(err,stage,owner,cityID,buildingIndex)end
  end
  -- Called only by the existing lawful Industry initialize/return path. A local
  -- scan adds presently verifiable city experience; it cannot manufacture E credit.
  local wonderCatalog
- local function current(old,a)
-  return old and old.token==a.token and old.ownerChanges==a.ownerChanges and old.industryEpoch==a.industryEpoch
+ local reconciledThisSession={}
+ local function knownFromFounding(a)
+  return a.founded and a.foundationTurn>=root.startTurn and root.coverage=='COMPLETE'
  end
  function d.NeedsReconcile(c)
-  if not d.ready or fault then return true end
+  if not d.ready then return false end
   local a=shared.CityProgressionStore.IndustryHistoryStamp(c)
-  local old=reconciledThisSession[site(a)]
-  return not current(old,a) or old.requested==true
+  local old=reconciledThisSession[a.token]
+  return not old or old.ownerChanges~=a.ownerChanges or old.industryEpoch~=a.industryEpoch
  end
  function d.Reconcile(pid,c)
   assert(d.ready and root and not fault,'IH_HISTORY_UNAVAILABLE')
@@ -207,11 +182,7 @@ function SPCIndustryHistory.Start(P,shared,onResult)
   local f=shared.EffectiveFacts.Read(pid,c);assert(f.specialization=='INDUSTRY','IH_INDUSTRY_REQUIRED')
   local a=shared.CityProgressionStore.IndustryHistoryStamp(c)
   assert(a.token==f.token,'IH_CITY_CHANGED')
-  local k=site(a);local prior=reconciledThisSession[k]
-  -- One additional check on an existing synchronization boundary. A missing
-  -- building is not proof of completion and does not schedule another scan.
-  if current(prior,a) and prior.requested then prior.requested=nil
-  else reconciledThisSession[k]=nil end
+  reconciledThisSession[a.token]=nil
   if not wonderCatalog then
    local list={}
    for _,row in ipairs(P.Rows('Buildings'))do
@@ -222,32 +193,27 @@ function SPCIndustryHistory.Start(P,shared,onResult)
    assert(#list>0,'IH_WONDER_CATALOG_UNAVAILABLE');wonderCatalog=list
   end
   local old=root.reconciled[a.token]
-  if old then assert(old.x==c:GetX() and old.y==c:GetY(),'IH_CITY_CHANGED')end
+  if old then assert(old.x==a.x and old.y==a.y,'IH_CITY_CHANGED')end
   local now=Game.GetCurrentGameTurn();assert(int(now),'IH_TURN_UNAVAILABLE')
-  local value=old and copy(old) or {x=c:GetX(),y=c:GetY(),turn=now,wonders={}}
-  local additions=old and 0 or 1
+  local value=old and copy(old) or {x=a.x,y=a.y,turn=now,wonders={}}
+  local newWonders=0
   local native=assert(c:GetBuildings(),'IH_BUILDINGS_UNAVAILABLE')
   for _,row in ipairs(wonderCatalog)do
    local exists=P.HasBuilding(native,row.Index);assert(type(exists)=='boolean','IH_BUILDING_FACT_UNKNOWN')
    local completion=root.records[row.BuildingType]
    if exists and not value.wonders[row.BuildingType] and not(completion and completion.token==a.token)then
-    value.wonders[row.BuildingType]=now;additions=additions+1
+    value.wonders[row.BuildingType]=now;newWonders=newWonders+1
    end
   end
+  local additions=newWonders+(old and 0 or 1)
   if additions>0 then
    local candidate=copy(root);candidate.reconciled[a.token]=value;candidate.revision=candidate.revision+additions
    local ok,err=pcall(commit,root,candidate)
    if not ok then hold(err,'RECONCILE',pid,f.cityID);error(fault)end
   end
-  local stamp={token=a.token,ownerChanges=a.ownerChanges,industryEpoch=a.industryEpoch}
-  reconciledThisSession[k]=stamp
-  local blocked=prior and prior.blocked
-  local restored=false
-  if blocked and blocked.token==a.token and blocked.cityID==f.cityID then
-   stamp.blocked=blocked
-   restored=d.Practice(pid,c,a)~=nil
-  end
-  if additions>(old and 0 or 1) or restored then
+  reconciledThisSession[a.token]={ownerChanges=a.ownerChanges,industryEpoch=a.industryEpoch}
+  -- A first, empty union can establish a previously unknown price basis.
+  if newWonders>0 or (not old and not knownFromFounding(a))then
    notify('WONDER_PRACTICE',pid,f.cityID,nil,'WONDER_PRACTICE_RECONCILED')
   end
   if additions>0 then log('INDUSTRY_WONDER_RECONCILED',{owner=pid,readStatus='CURRENT_UNION_RETAINED'},c)end
@@ -255,62 +221,46 @@ function SPCIndustryHistory.Start(P,shared,onResult)
  end
  -- Ordinary study eligibility reads only civilization credit, not city display
  -- lists or copied Wonder details. One set over existing bounded receipts.
- function d.Credit(pid)
-  assert(d.ready and root and not fault,'IH_HISTORY_UNAVAILABLE')
-  assert(P.IsTestPlayer(pid),'IH_OWNER_CHANGED')
+ local function credit(pid)
   local eras={};local E=0;local known=root.coverage=='COMPLETE'
   for _,r in pairs(root.records)do if r.city.owner==pid then
    if r.era=='UNKNOWN'then known=false elseif not eras[r.era]then eras[r.era]=true;E=E+1 end
   end end
+  return E,known,eras
+ end
+ function d.Credit(pid)
+  assert(d.ready and root and not fault,'IH_HISTORY_UNAVAILABLE')
+  assert(P.IsTestPlayer(pid),'IH_OWNER_CHANGED')
+  local E,known=credit(pid)
   return {E=E,known=known,revision=root.revision}
+ end
+ local function cityPractice(a)
+  local reconciled=root.reconciled[a.token]
+  local state=knownFromFounding(a) and 'KNOWN' or 'UNKNOWN'
+  local wonders={}
+  for id,r in pairs(root.records)do if r.token==a.token then wonders[id]=true end end
+  if reconciled then
+   assert(reconciled.x==a.x and reconciled.y==a.y,'IH_CITY_CHANGED')
+   for id in pairs(reconciled.wonders)do wonders[id]=true end
+   state='RECONCILED'
+  end
+  local N=0;for _ in pairs(wonders)do N=N+1 end
+  return N,state,wonders
  end
  function d.Read(pid,c)
   assert(d.ready and root and not fault,'IH_HISTORY_UNAVAILABLE')
   assert(c and c:GetOwner()==pid and P.IsTestPlayer(pid),'IH_OWNER_CHANGED')
-  local result={N=0,E=0,eras={},wonders={},coverage=root.coverage,revision=root.revision,
-   cityState='UNKNOWN',eraState=root.coverage=='COMPLETE' and 'KNOWN' or 'UNKNOWN'}
-  local ok,a=pcall(shared.CityProgressionStore.HistoricalReference,c)
-  if not ok then
-   local city=ref(c)
-   failure('READ',a,pid,city.cityID,nil,root.revision,'IH_CITY_READ_FAILED')
-   result.cityState='FAILED';result.N=nil
-  elseif a.founded and a.foundationTurn>=root.startTurn and root.coverage=='COMPLETE'then result.cityState='KNOWN'end
-  local reconciled=ok and root.reconciled[a.token]
-  local gap=false
-  for id,r in pairs(root.records)do
-   if r.city.owner==pid then
-    if r.era=='UNKNOWN'then result.eraState='UNKNOWN'else result.eras[r.era]=true end
-   end
-   if ok then
-    if r.token==a.token then result.wonders[id]=true
-    elseif missing(r,id,a,reconciled)then gap=true end
-   end
-  end
-  if reconciled then
-   assert(reconciled.x==c:GetX() and reconciled.y==c:GetY(),'IH_CITY_CHANGED')
-   for id in pairs(reconciled.wonders)do result.wonders[id]=true end
-   result.cityState='RECONCILED' -- accepted current-facts union; no unseen foreign history claim
-  end
-  if gap then result.cityState='UNKNOWN'end
-  for _ in pairs(result.wonders)do result.N=result.N+1 end
-  for _ in pairs(result.eras)do result.E=result.E+1 end
-  return result
+  local N,state,wonders=cityPractice(shared.CityProgressionStore.HistoricalReference(c))
+  local E,known,eras=credit(pid)
+  return {N=N,E=E,eras=eras,wonders=wonders,coverage=root.coverage,revision=root.revision,
+   cityState=state,eraState=known and 'KNOWN' or 'UNKNOWN'}
  end
- -- A report may show a lower bound. Only an actual quote records a blocked
- -- reader, and only its first failed read requests a synchronization.
- function d.Practice(pid,c,scope)
+ -- Crew already resolved this order's city through the Store.
+ function d.Practice(a)
   if not d.ready then return nil end
-  local value=d.Read(pid,c)
-  local stamp=readiness(scope)
-  if value.cityState=='UNKNOWN' or value.cityState=='FAILED'then
-   if not stamp.blocked then
-    stamp.blocked={token=scope.token,cityID=c:GetID()}
-    if value.cityState=='FAILED'then stamp.requested=true end
-   end
-   return nil
-  end
-  stamp.blocked=nil;stamp.requested=nil
-  return value.N
+  local N,state=cityPractice(a)
+  if state=='UNKNOWN'then return nil end
+  return N
  end
  local function label(tab,id)
   local row=P.Info(tab,id);local name=row and row.Name or id
@@ -319,6 +269,11 @@ function SPCIndustryHistory.Start(P,shared,onResult)
  function d.Describe(pid,c)
   local ok,value=pcall(d.Read,pid,c)
   if not ok then
+   if d.ready then
+    failure('READ',value,pid,c:GetID(),nil,root.revision,'IH_CITY_READ_FAILED')
+    log('INDUSTRY_HISTORY_REPORT',{owner=pid,readStatus='FAILED',reason='IH_CITY_READ_FAILED'},c)
+    return '工业历史：城市身份读取失败。'
+   end
    log('INDUSTRY_HISTORY_REPORT',{owner=pid,readStatus='HELD',reason=fault or code(value)},c)
    return '工业历史：暂不可用（'..tostring(fault or code(value))..'）。未推断旧历史。'
     ..(d.coverageHeld==false and '\n保存未确认；请保留日志并恢复本次完成前的存档。' or '')
@@ -327,8 +282,7 @@ function SPCIndustryHistory.Start(P,shared,onResult)
    readStatus=value.cityState,eligibilityStatus=value.eraState},c)
   local eras={};for id in pairs(value.eras)do eras[#eras+1]=label('Eras',id)end;table.sort(eras)
   local wonders={};for id in pairs(value.wonders)do wonders[#wonders+1]=label('Buildings',id)end;table.sort(wonders)
-  local practice=value.cityState=='FAILED' and '城市身份读取失败'
-   or value.N..(value.cityState=='RECONCILED' and '（可靠记录＋本城现存奇观）' or value.cityState=='KNOWN' and '' or '（已确认下限；完整历史未知）')
+  local practice=value.N..(value.cityState=='RECONCILED' and '（可靠记录＋本城现存奇观）' or value.cityState=='KNOWN' and '' or '（已确认下限；完整历史未知）')
   return table.concat({'工业历史 / '..tostring(c:GetName()),
    '本城完成奇观 N：'..practice,
    '本文明完成时代 E：'..value.E..(value.eraState=='KNOWN' and '' or '（已确认下限；完整历史未知）'),

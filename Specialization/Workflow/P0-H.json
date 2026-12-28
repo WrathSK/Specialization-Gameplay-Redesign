@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "AUTHORIZED",
+  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
     "design": "D0079",
     "research": "D0078",
@@ -11,15 +11,15 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0226",
-    "status": "S1292",
-    "runtime": "B616.644 / modinfo644",
+    "status": "S1293",
+    "runtime": "B617.645 / modinfo645",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Implement the approved G1 Wonder history and Crew price changes on develop, then stop for Owner review. No other findings, deployment, game launch, promotion or release.",
-  "implementation_authorized": true,
+  "goal": "Await Owner review of G1 on develop. No further Advisor findings, implementation, deployment, game launch, promotion or release in this batch.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -535,7 +535,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
-    "S1292 · A0226. Review the approved G1 contract and the L3 verification plan in Status #g1-wonder-history. B616 verification remains at #advisor-follow-up.",
+    "S1293 · B617.645 · G1 · Wonder history and Crew pricing. CurrentGameplay 540/540 locally. Keep bound completions, read-only quotes and paid orders. See Status #g1-wonder-history for the B616 comparison, evidence limits and the six unchanged historical failures.",
     "S1291 · B616.644 · F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. See Status #advisor-follow-up.",
     "S1290 · B615.643 · F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. Release network, standardization, Industry support and Development startup records using the last local city ID. See Status #advisor-follow-up.",
     "S1289 · B614.642 · 8B follow-up and final review. CurrentGameplay 524/524 locally. Use one consistent set of source observations throughout a collection report. See Status #audit-remainder.",
@@ -624,13 +624,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#advisor-follow-up",
+      "report": "Specialization/Status/Specialization_P0_Status.md#g1-wonder-history",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B616 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B617 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

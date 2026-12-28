@@ -1,24 +1,24 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1292
-Implementation Build: develop B616.644 / modinfo644. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1293
+Implementation Build: develop B617.645 / modinfo645. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0226
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: G1_WONDER_HISTORY_AUTHORIZED
+Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Apply the approved G1 contract](#g1-wonder-history) to Wonder completion and Crew pricing after the documentation checkpoint. |
-| Source and installation | Develop B616.644 / modinfo644 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review G1](#g1-wonder-history) after local verification of Wonder completion, city practice and Crew pricing. |
+| Source and installation | Develop B617.645 / modinfo645 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Implement the approved G1 Wonder history and Crew price changes on develop, then stop for Owner review. No other findings, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner review of G1 on develop. No further Advisor findings, implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -34,6 +34,16 @@ The Owner approved the [contract decision order](../Architecture/Specialization_
 **Runtime Impact Contract · G1 (L3, T01/T02/T04/T05/T06/T08).** On a supported Wonder completion, [IndustryHistory](../../Mod/IndustryHistory.lua) must obtain [Store](../../Mod/CityProgressionStore.lua) authority before committing or notifying Study. A binding failure goes to the existing completion failure boundary with its original cause and context. Preserve prior records and the existing coverage rule. Reject unbound saved completions without rewriting or guessing their origin. A quote read cannot change coverage, schedule work or register a consumer. [Crew](../../Mod/CrewProjects.lua) rechecks a fresh IV reservation and retains paid orders under the existing checks. [Standardization](../../Mod/Standardization.lua) retains the existing entry, return and load checks. Only the producer's committed practice or availability change wakes Crew through the existing city topic. Completion credit, local observation and Study levels stay distinct. No new saved field, migration, polling, listener, replay, territory rule or price change.
 
 **Verification plan.** Compare real Store, history, fact delivery, Study and Crew code against B616 in Lua 5.1 with simulated cities and native queues. Separate injected completion faults from ordinary read faults, check earlier receipts, duplicate events, observer removal, readback, fresh sessions, changed IDs and all three price thresholds. Check that idle reads and repeated publications initiate no scans. Preserve historical results at their original revisions. Run CurrentGameplay for the shared save and transaction boundaries, package checks and context checks. The user retains native testing.
+
+**S1293 · B617.645 · LOCAL_SIMULATION_PASS.** [A0226](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/0a5368e136069d6bf8799187d38198839baaf05f) preceded this implementation. A failed binding now stops the completion before a receipt or credit notice. The existing failure boundary records the original cause, stage, player, city, Wonder and last committed revision. It preserves earlier receipts and marks coverage unavailable when it can confirm that write. A saved completion without a token fails validation in place. There is no inference from coordinates, migration or replay.
+
+Crew uses the Store reference already obtained for the order. A new reservation reads current practice even if the display has yet to refresh. A report or quote cannot request a scan. [Standardization](../../Mod/Standardization.lua) no longer treats a failed entry check as permission to scan. The existing template isolation path retains both causes if both reads fail. The session stamp uses permanent identity, ownership changes and Industry entry. A confirmed first observation in an acquired city can establish zero practice. It wakes Crew once, as does an increase. An unchanged union stays quiet. A held history prevents a fresh IV price. On reload, a confirmed local union can supply city practice even while national coverage stays unknown. Local observation cannot grant completing-civilization credit or erase completed Study levels.
+
+**Evidence.** The [16 methods](../../DevelopmentTests/test_wonder_practice.py) passed 51/51 scenarios with the current Store, history, Standardization and Crew modules. Substituting just those four Lua files from B616 passed 27/51 under the same Lua 5.1 fixtures. The revised contract supersedes the [B600 tests](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/a5425af4363b45ee31c92f823861fb928b7f5638/DevelopmentTests/test_wonder_practice.py). The other 524 current tests are unchanged in selection. Controls cover paid work and resumption, the first, third and sixth Wonders, duplicate and queued events, a changed city ID, foreign completion, reload, absent or throwing observers, storage and delivery failure, and no scans on idle reads. Fault injection tests the contract. It provides no evidence of native binding failure or its incidence.
+
+The shared Store and paid order boundaries warranted the full current selection. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 540/540 with no skips or new static alarms using [configured read-only inputs](../../DevelopmentTests/README.md#environment-and-dependencies), CPython 3.14.8, Lupa 2.8 and Lua 5.1. Input SHA256 `109c313e68ebaa421d34e7cccc6f72b343e642d0f7c2859c49669eb3d3464ebf`. All 186 Lua files compiled under Lua 5.1 and all 319 referenced package files were present.
+
+The [related command](#wonder-practice) passed 94/94. A separate comparison of `test_refactor_s8b8.IndependentHistory`, `test_industry_history.IndustryHistory`, `test_b236_crews.Formation` and `test_b236_crews.CostModel` passed 44/50 on each revision in fresh processes. Both runs had the same six first failures. Two use the retired BindingProbe, two leave a transfer held, one expects an older button offset and one limits probe entries to 64. Both runs observed 121 entries with no change to saved history or write count after 100 reports. The 50 historical tests were left unchanged. These checks overlap. No deployment or native game test. [B580](#b580-plan) remains the last verified installation.
 
 <a id="advisor-follow-up"></a>
 ### City exits and network comparison
