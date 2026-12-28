@@ -48,8 +48,7 @@ function M.Start(P,shared)
   end
   assert(f.first and f.first.districtID==campus.id and f.first.type==campus.type,'AP_REFERENCE_UNKNOWN')
   local workers=readWorkers({id=campus.id,type=campus.type,plot=campus.plot},function()
-   local n=assert(Map.GetPlotByIndex(campus.plot),'AP_PLOT_UNKNOWN'):GetWorkerCount()
-   assert(type(n)=='number'and n>=0 and n<math.huge and n%1==0,'AP_WORKERS_UNKNOWN');return n
+   return assert(Map.GetPlotByIndex(campus.plot),'AP_PLOT_UNKNOWN'):GetWorkerCount()
   end)
   local p=SPCResearchApplyModel.Plan(f,v,workers)
   p.depth=v;p.plot=campus.plot;p.district=campus.id;p.active=f.active;p.warnings=warnings

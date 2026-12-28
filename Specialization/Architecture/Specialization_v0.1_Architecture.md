@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0215
+# Specialization v0.1 Architecture — A0216
 
 Document Owner: Codex
-Architecture Revision: A0215
+Architecture Revision: A0216
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -327,6 +327,8 @@ Production owns startup, eligibility, authoritative facts, update delivery, sett
 **First failure of a fact read (6A).** A report may inspect the unavailable result of `CurrentSpecializationFacts.Read`. The five Culture effect owners use `Require` to record its original reason with the operation, player and affected city before raising their short effect code. Culture Network retains the failed sample in its current batch. If the receiver read fails, the network still checks established sources for confirmed losses. A failed source read keeps its own city and cause alongside the receiver error. A subsequent successful update can clear the local error while the original cause remains in the bounded production record.
 
 [Dialogue Effects](../../Mod/DialogueEffects.lua) records exceptions from the current facts read, history read and history validation separately for each player and city. If the current read fails, an existing benefit for the same city can require an independent history check. Record the first cause before that check and any history failure before withdrawing the carrier. Delivery still fails until the relevant facts are confirmed.
+
+EffectiveFacts checks the native specialist count on fresh and shared reads. A count must be a finite nonnegative integer before use or retention. GPP owns the encoding limit of 255. Applied Research needs the physical Campus and working specialists plus D from the nine mapped domains. Research Infrastructure needs Campus D.
 
 Research Infrastructure and Commercialization keep the cause of a failed specialist read at the worker boundary. A supplied worker reader owns the sample. Its failure stops that projection, with no fallback read. Only a confirmed count can enter the shared worker cache. Commercialization distinguishes an unavailable native count from a failure of the internal reader. Confirmed zero still withdraws the corresponding benefit. The standalone Research report can describe an unavailable native count. These paths use the existing `SafeCallbacks.Record` limit of 32 distinct entries, with repeated occurrences counted and text limited to 400 bytes per entry.
 

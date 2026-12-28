@@ -406,7 +406,14 @@
       "test_network_commerce_contracts.NetworkReads.test_foundation_is_not_the_committed_investment_level",
       "test_network_commerce_contracts.NetworkReads.test_changed_store_token_cannot_inherit_a_retained_level",
       "test_network_commerce_contracts.CommerceReads.test_source_errors_hold_the_sample_and_keep_the_original_cause",
-      "test_network_commerce_contracts.CommerceReads.test_pending_without_read_failure_is_quiet_and_respects_confirmed_loss"
+      "test_network_commerce_contracts.CommerceReads.test_pending_without_read_failure_is_quiet_and_respects_confirmed_loss",
+      "test_worker_apply_contracts.WorkerReads.test_invalid_counts_fail_at_the_read_in_both_modes",
+      "test_worker_apply_contracts.WorkerReads.test_unavailable_stamp_and_absent_store_api_are_distinct",
+      "test_worker_apply_contracts.WorkerReads.test_throw_keeps_original_object_and_reads_once",
+      "test_worker_apply_contracts.AppliedResearch.test_campus_depth_is_used_only_by_infrastructure",
+      "test_worker_apply_contracts.AppliedResearch.test_consumed_depth_still_holds_and_campus_loss_wins",
+      "test_refactor_s6b.Composition.test_three_real_writers_same_carriers_no_writes_worker_three_to_one",
+      "test_refactor_s6b.Composition.test_real_writers_read_unknown_hold_then_new_cause_and_real_write_barrier"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3124,7 +3131,9 @@
       "test_refactor_baseline.RealConsumers.test_T04_real_writers_share_one_effective_fact_sample",
       "test_refactor_s5b",
       "test_refactor_s6b",
-      "test_refactor_s6c"
+      "test_refactor_s6c",
+      "test_worker_apply_contracts.WorkerReads",
+      "test_refactor_s6b.Composition"
     ],
     "Mod/IndustrySupport.lua": [
       "test_refactor_baseline.RealConsumers.test_T05_unchanged_pending_has_attempt_budget",
@@ -3441,7 +3450,8 @@
       "test_refactor_s7a3",
       "test_refactor_s7a4",
       "test_refactor_s7a6",
-      "test_research_apply_gold_range"
+      "test_research_apply_gold_range",
+      "test_worker_apply_contracts.AppliedResearch"
     ],
     "Mod/ResearchCross.lua": [
       "test_refactor_s5d1",
@@ -3537,7 +3547,8 @@
       "test_trusted_levels.TrustedLevels"
     ],
     "Mod/ResearchApplyModel.lua": [
-      "test_trusted_levels.TrustedLevels"
+      "test_trusted_levels.TrustedLevels",
+      "test_worker_apply_contracts.AppliedResearch"
     ],
     "Mod/ResearchCrossModel.lua": [
       "test_trusted_levels.TrustedLevels"

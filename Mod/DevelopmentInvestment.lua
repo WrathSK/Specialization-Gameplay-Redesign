@@ -261,8 +261,7 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   assert(anchor and anchor.complete,'DEVELOPMENT_WORKERS_UNKNOWN')
   if not anchor.pillaged then
    v.workers=workers(anchor,function()
-    local plot=assert(Map.GetPlotByIndex(anchor.plot),'DEVELOPMENT_WORKERS_UNKNOWN');local n=plot:GetWorkerCount()
-    assert(type(n)=='number' and n>=0 and n%1==0,'DEVELOPMENT_WORKERS_UNKNOWN');return n
+    return assert(Map.GetPlotByIndex(anchor.plot),'DEVELOPMENT_WORKERS_UNKNOWN'):GetWorkerCount()
    end)
   end
   v.canSign=v.used<v.workers;v.reason=v.canSign and 'DEVELOPMENT_READY' or 'DEVELOPMENT_CAPACITY_FULL'

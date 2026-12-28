@@ -441,9 +441,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "81b0d4c3b09cc9e1c712c2dac6c21ed663ae68047bd816c7fba9e6013361cc46",
+      "sha256": "f7c3b6576e2c9b44b2e9ee4a846c03ff30c30f1c2efd3294692524405b9f004f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -482,9 +482,9 @@
       "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
     },
     "Mod/EffectiveFacts.lua": {
-      "sha256": "5bf5d1436edcac1a0a179d44e70e03d490e00862a1fed34e09333d9105a0a877",
+      "sha256": "a206cd613b9dffb9f6b88dd13c0150d9371d64b7b9272777215832a790702e67",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/EngineeringStudyModel.lua": {
       "sha256": "1b0007f81580827c627193fb859de97c47187698a9b1bbc86e09920df4daf060",
@@ -594,9 +594,9 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Lv2GPP.lua": {
-      "sha256": "b6d63e4a323e55294db589fcb49d4e3da685f847b866673bbe4c69f4e34bd2ac",
+      "sha256": "be67435fdee5c533bc7044cff40ce5ec826de46414aec99be22a5bda32fd1f84",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0920 B426.453 verifies independent Lv2 housing/GPP receipts, strict current investment witness and unchanged one-time debit."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/Lv2Housing.lua": {
       "sha256": "e30dcc82c1127027356dab07be728b051f113821d8a8aeb916041fc230c58726",
@@ -659,14 +659,14 @@
       "provenance": "S1088 confirms in the actual local package that the existing load-close and supported-turn callbacks take over B055 Great Work cleanup with the old startup UI absent."
     },
     "Mod/ResearchApply.lua": {
-      "sha256": "bf5bd50108f9fafe3c952ebb0187274a379633b2e8b422bed1a6784124701888",
+      "sha256": "757bbfa8a154d42cf59abdd579c10940c51276e1ab99972564f87fcedda74e72",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/ResearchApplyModel.lua": {
-      "sha256": "81f6072741c11e132183c872c38ad39d8a1df96ef3309681f3c753b276863825",
+      "sha256": "8d456b953c09febeec5ac876053fb307f04f3495a05cb43f87032838b8a40191",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/ResearchChair.lua": {
       "sha256": "0eb717034f0b3fc6f6b8f624b4289020fc86640e8ff47d0c352edd6a84450973",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "495080c951e27c2c80e909d4539a225c3f598d16515d1c9c59ea5f487bacd1a8",
+      "sha256": "98a8a024e2f5eb993a1c29145441d6069de7181ca65845b7beb441bdda542bd7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "a91963ca52f9edead4529de0ee95805e6f866c2d7b7b5204c1b150e34e129dba",
+      "sha256": "26f52ebe80824cb8bd476229b567a0d01fbbf73e1f73c2a1b41d76ab0d3b7a35",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1278 D0079 A0215. 6B.3b–d. CurrentGameplay 391/391 locally. See Status #audit-remainder.",
-  "source_runtime": "B604.632 / modinfo632 develop, 320 files.",
-  "tested_source_snapshot_sha256": "417700d2404800c33e2e3340ead850e19c1550cf5a040f494a17fd143046bcc1"
+  "source_review": "S1279 D0079 A0216. 6C–D. CurrentGameplay 398/398 locally. See Status #audit-remainder.",
+  "source_runtime": "B605.633 / modinfo633 develop, 320 files.",
+  "tested_source_snapshot_sha256": "5493cce231d8dae50fb000b32bee326b11bfab07bb5868fd6f8ce0ef8c408d14"
 }

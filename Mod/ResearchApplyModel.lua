@@ -16,15 +16,12 @@ function M.Plan(f,depth,workers)
  if f.active<3 then return p end
  if depth==nil then p.status='NEEDS_DEPTH';return p end
  assert(depth.validity=='VERIFIED' and depth.availability=='READY' and depth.value,'AP_DEPTH_UNKNOWN')
- assert(type(workers)=='number' and workers>=0 and workers%1==0 and workers<math.huge,'AP_WORKERS_UNKNOWN')
- local campus=depth.value.domains.DISTRICT_CAMPUS
- if not campus then return p end
- assert(campus.value~=nil,'AP_BUILDING_FACT_UNKNOWN')
+ -- The Campus supplies the specialists. Only the nine other domains supply D.
+ if not depth.value.domains.DISTRICT_CAMPUS then return p end
  for _,m in ipairs(M.Mapping) do
   local d=depth.value.domains[m[1]]
   local n=0
   if d then n=assert(d.value,'AP_BUILDING_FACT_UNKNOWN')end
-  assert(type(n)=='number' and n>=0 and n<math.huge and n%1==0,'AP_DEPTH_INVALID')
   local v=M.K*n*m[3];p.per[m[2]]=p.per[m[2]]+v
   p.rows[#p.rows+1]={domain=m[1],label=m[4],district=d and d.districtID,d=n,shares=M.K*n,yield=m[2],amount=v}
  end

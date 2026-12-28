@@ -46,10 +46,14 @@ function SPCLv2GPP.Start(P,shared)
   if not classes[kind] then return {workers=0,enabled=false,reason='CONFIRMED_INELIGIBLE'} end
   if f.active<2 then return {kind=kind,active=f.active,workers=0,enabled=false,reason='ACTIVE_BELOW_II'} end
   local g=geometry();local plot=assert(Map.GetPlot(g.x,g.y),'B2_GPP_PLOT_UNAVAILABLE')
-  local function read()local n=plot:GetWorkerCount();assert(int(n)and n<=255,'WORKER_COUNT_UNKNOWN_OR_UNSUPPORTED');return n end
+  local function read()return plot:GetWorkerCount()end
   local n,anchorIndex
-  if type(plot.GetIndex)=='function'then anchorIndex=plot:GetIndex();n=workers({id=d.id,type=d.type,plot=anchorIndex},read)else n=read()end
-  assert(int(n)and n<=255,'WORKER_COUNT_UNKNOWN_OR_UNSUPPORTED')
+  if type(plot.GetIndex)=='function'then
+   anchorIndex=plot:GetIndex();n=workers({id=d.id,type=d.type,plot=anchorIndex},read)
+  else
+   n=read();assert(int(n),'WORKER_COUNT_UNKNOWN_OR_UNSUPPORTED')
+  end
+  assert(n<=255,'WORKER_COUNT_UNKNOWN_OR_UNSUPPORTED')
   cultureObserve('GPP_SAMPLE',function()return {owner=pid,city=d.cityID or f.cityID or 'UNKNOWN',specialization=kind,active=f.active,workers=n,reason=observed and 'AUDIT'or 'READ_ONLY'}end)
   return {kind=kind,workers=n,anchorIndex=anchorIndex,active=f.active,enabled=true,reason='VERIFIED anchor='..d.id}
   end,true)

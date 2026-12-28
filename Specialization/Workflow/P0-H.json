@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0215",
-    "status": "S1278",
-    "runtime": "B604.632 / modinfo632",
+    "architecture": "A0216",
+    "status": "S1279",
+    "runtime": "B605.633 / modinfo633",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Continue the authorized audit with worker reads, Applied Research, investment ledgers and documentation, then parts 7–9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
+  "goal": "Continue with ledger authority, documentation and parts 7–9 of the authorized review. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
   "implementation_authorized": true,
   "context": [
     {
@@ -32,6 +32,12 @@
       "kind": "section",
       "selector": "### Remaining audit corrections · Owner delegation",
       "reason": "Approved audit scope, completed work, evidence and remaining limits"
+    },
+    {
+      "path": "Specialization/Design/Research.md",
+      "kind": "section",
+      "selector": "### 学以致用",
+      "reason": "Working Campus specialists and the nine other domains"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -401,6 +407,7 @@
     }
   ],
   "dependencies": [
+    "6C–D. EffectiveFacts supplies the same count guarantee with or without reuse. Commerce retains native unavailability. GPP owns the encoding range and the report-only Research reader can work outside a phase.",
     "6B.3b–d. EffectiveFacts supplies confirmed levels, Store.Base supplies foundation and identity, NetworkInput owns sampling and Commerce owns source retention. Both readers use the existing production error log.",
     "6B.3a. Network capture and ResearchExchange each read EffectiveFacts in the delivery fixture. Commerce qualification uses real Store writes, ManagementCapacity and EffectiveFacts. CommerceModel owns the separate reputation use decision.",
     "6B.2. Four Culture readers and their models consume confirmed levels. Aesthetic also serves a live report. Dialogue Effects reads EffectiveFacts and Store history independently. Dialogue Projects audits run inside the existing city error boundary.",
@@ -456,6 +463,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1279 · B605.633 · 6C–D. CurrentGameplay 398/398 locally. Check native worker counts in both paths and restrict Applied Research to its own inputs. See Status #audit-remainder.",
     "S1278 · B604.632 · 6B.3b–d. CurrentGameplay 391/391 locally. Trust confirmed levels. Preserve network and Commerce read failures across recovery. See Status #audit-remainder.",
     "S1277 on B603.631. CurrentGameplay 386/386 including NetworkResearchReceipts 53/53. Three related test files passed 15/15 separately. Unchanged production. Local simulation only. See Status #network-commerce-tests.",
     "B603.631. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. No native acceptance. See Status #culture-eligibility.",
@@ -537,7 +545,7 @@
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B604 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B605 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

@@ -141,6 +141,10 @@ function SPCEffectiveFacts.Start(P,shared)
  end
  -- Read-only projections run inside the same existing full authority checks.
  -- Only raw worker counts share a phase; eligibility remains in each projection.
+ local function workerCount(n)
+  assert(type(n)=='number' and n>=0 and n<math.huge and n%1==0,'WORKER_COUNT_INVALID')
+  return n
+ end
  local workerBusy={};local workerBusyCount=0
  local function projectValue(value,parent,project,slotKey,slotValue,referenceWitness)
   noteTrainingBase(value)
@@ -160,8 +164,8 @@ function SPCEffectiveFacts.Start(P,shared)
    assert(type(anchor)=='table'and getmetatable(anchor)==nil,'WORKER_ANCHOR_INVALID')
    local id,kind,plot=anchor.id,anchor.type,anchor.plot
    assert(type(id)=='number'and id>=0 and id%1==0 and type(kind)=='string'and type(plot)=='number'and plot>=0 and plot%1==0,'WORKER_ANCHOR_INVALID')
-   -- Legacy/no-phase/unconfirmed identity retains the original fresh path.
-   if not(window and parent)or writes>0 then return readNative()end
+   -- Unshared observations have the same native contract as cache fills.
+   if not(window and parent)or writes>0 then return workerCount(readNative())end
    assert(unchanged(),'WORKER_FACTS_CHANGED_DURING_READ')
    window.workers=window.workers or {};window.workerCount=window.workerCount or 0
    local key=tostring(value.owner)..':'..tostring(value.cityID)..':'..tostring(plot)
@@ -174,8 +178,7 @@ function SPCEffectiveFacts.Start(P,shared)
    workerBusy[key]=true;workerBusyCount=workerBusyCount+1
    local result=pack(pcall(readNative))
    workerBusy[key]=nil;workerBusyCount=workerBusyCount-1
-   local count=finish(result)
-   assert(type(count)=='number'and count>=0 and count<math.huge and count%1==0,'WORKER_COUNT_INVALID')
+   local count=workerCount(finish(result))
    assert(unchanged()and writes==0,'WORKER_FACTS_CHANGED_DURING_READ')
    if window.workerCount<2048 then
     window.workerCount=window.workerCount+1
@@ -233,7 +236,7 @@ function SPCEffectiveFacts.Start(P,shared)
   end
   if cached then phase.values[key]=nil;phase.count=phase.count-1 end
   local value,referenceWitness=capture(pid,city)
-  local candidate=value.activeStatus=='KNOWN'and not value.investmentPending and phase.count<2048 and {identity=identity,value=clone(value),referenceWitness=referenceWitness}or nil
+  local candidate=not value.investmentPending and phase.count<2048 and {identity=identity,value=clone(value),referenceWitness=referenceWitness}or nil
   local projected,witness=projectValue(value,candidate,project,key,nil,referenceWitness)
   -- A getter may reenter native code. Never publish old confirmed facts across a write/reference boundary.
   assert(stamp(pid,city)==identity and generation==before and writes==0,'EFFECTIVE_FACTS_CHANGED_DURING_READ')
@@ -242,11 +245,8 @@ function SPCEffectiveFacts.Start(P,shared)
    if project then return pack(false,'WORKER_FACTS_CHANGED_DURING_READ')end
    error('EFFECTIVE_FACTS_CHANGED_DURING_READ',0)
   end
-  if value.activeStatus=='KNOWN' and not value.investmentPending then
-   if phase.count<2048 and phase.values[key]==nil then
-    phase.count=phase.count+1
-    candidate=candidate or {identity=identity,value=clone(value),referenceWitness=referenceWitness};phase.values[key]=candidate
-   end
+  if candidate and phase.count<2048 then
+   phase.count=phase.count+1;phase.values[key]=candidate
   end
   return projected,witness
  end
