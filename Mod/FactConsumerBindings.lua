@@ -9,6 +9,7 @@ function SPCFactConsumerBindings.New(shared)
   if value and not value.startupError and not (state and (state.state=='FAILED' or state.state=='SKIPPED_DEPENDENCY'))then return value end
  end
  local role={'IDENTITY','POTENTIAL','ACTIVE'}
+ local proofCoverage={NETWORK_PROOF_PUBLISHED=true}
  -- All own-state synchronizations precede the one owner-wide network sample.
  shared.FactChanges.RegisterConsumer('RestructuringSync',function(e)
   local value=target('Restructuring');if not value or not value.FactChanged then return end
@@ -36,8 +37,8 @@ function SPCFactConsumerBindings.New(shared)
   {target='ResearchInfrastructure',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS'}},
   {target='ResearchCross',method='Audit',ordered='AcceptFact',sample=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='ResearchApply',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS'}},
-  {target='ResearchChair',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverCities=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
-  {target='ResearchExchange',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverCities=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
+  {target='ResearchChair',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverOn=proofCoverage,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
+  {target='ResearchExchange',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverOn=proofCoverage,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
   {target='CultureAesthetic',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='CultureMeaning',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   -- Era diversity comes from GreatWorkFacts. NativeHealth owns carrier damage.
@@ -54,7 +55,9 @@ function SPCFactConsumerBindings.New(shared)
   {target='DevelopmentInvestment',takeover='AcceptFact',kinds={'NETWORK'}},
  }
  if shared.NetworkReception and shared.NetworkReception.AcceptFact or shared.StartStatus and shared.StartStatus.NetworkReception then
-  declarations[#declarations+1]={target='NetworkReception',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','NETWORK'}}
+  -- Either publication can reprice several cities after a refused switch.
+  declarations[#declarations+1]={target='NetworkReception',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','NETWORK'},
+   coverOn={NETWORK_PROOF_PUBLISHED=true,NETWORK_CONTENT=true}}
  end
  local function ownerAllowed(row,e)
   if not row.ownerCauses then return false end
@@ -96,7 +99,7 @@ function SPCFactConsumerBindings.New(shared)
    local receipt=registry.Receipt(e,'REGISTERED')
    local key=e.city or false;q.receipts=q.receipts or {}
    local group=q.receipts[key] or {};q.receipts[key]=group
-   local unbound=row.coverCities and key and not e.reference
+   local unbound=row.coverOn and key and not e.reference
    if unbound then
     q.holders=q.holders or {}
     q.holders[key]=e.evidence and e.evidence.cityToken or false
@@ -150,7 +153,7 @@ function SPCFactConsumerBindings.New(shared)
    deliveryNames[row.target]=registry.RegisterConsumer('Binding_'..row.target,function(e,resolve,held)
     return collect(row,e,resolve,nil,held)
    end,{kinds=row.kinds,topics=row.topics,delivery='RESPONSIBILITY',ordered=true,
-    coverOn=row.coverCities and 'NETWORK_PROOF_PUBLISHED'})
+    coverOn=row.coverOn})
    -- Keep the existing sampler dirty signal tied to new producer causes.
    -- A held effect audit waking on availability must not ask UI to resample.
    if row.sample then subscribeLegacy(row,function(e)collect(row,e,nil,'sample')end,'_Source')end

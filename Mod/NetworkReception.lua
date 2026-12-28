@@ -64,6 +64,12 @@ function M.Start(P,shared)
   end
   current()
   publish(pid,c,token,enabled,plan,actual,not plan or not plan.available or next(plan.pending)~=nil)
+  -- Other kinds can settle independently. A failed price must keep this
+  -- delivery open while enabled. Closing the switch needs no price.
+  if enabled and plan and plan.failures then
+   local _,failure=next(plan.failures)
+   error(failure,0)
+  end
  end
  local function audit(scope,taking)
   if scope and scope.player and shared.NetworkIsolation and shared.NetworkIsolation.Active(scope.player)then return true end

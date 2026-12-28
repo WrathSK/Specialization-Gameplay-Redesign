@@ -151,7 +151,9 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   validate()
   local config=PlayerConfigurations and PlayerConfigurations[pid]
   local own=config and config:GetCivilizationTypeName();assert(d.allowedCivilizations[own],'CN_OWNER_CIV_UNKNOWN')
-  local set=M.Source(store.ExpeditionInsights(pid,c),own)
+  local records,reason=store.ReadExpeditionInsights(pid,c)
+  if reason then return nil,reason end
+  local set=M.Source(records,own)
   for civ in pairs(set)do assert(d.allowedCivilizations[civ],'CN_HISTORY_CIV_UNKNOWN')end
   return set
  end
@@ -165,12 +167,14 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    out.reference=ref(c);local f=facts(batch,pid,c,'CN_SOURCE_UNKNOWN')
    if f.identity~='CULTURE' or f.active<4 then return end
    out.eligible=true
-   out.set=d.NetworkPayload(pid,c)
+   local set,reason=d.NetworkPayload(pid,c)
+   if reason then return reason end
+   out.set=set
    assert(c:GetOwner()==pid and ref(c)==out.reference,'CN_SOURCE_CHANGED')
   end)
   local k=key(pid,id);local old=sourceSamples[k]
   if old and out.reference and old.reference~=out.reference then forgetSource(pid,id);old=nil end
-  if not ok then
+  if not ok or err then
    out.error=tostring(err)
    if old and not out.confirmedLoss and (out.reference==nil or old.reference==out.reference)then
     out.reference=out.reference or old.reference

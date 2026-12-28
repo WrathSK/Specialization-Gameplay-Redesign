@@ -253,11 +253,14 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
    rolesPending=roles,researchPending=research,exchangePending=pendingExchange(pid,rows,input,research,plans),
    plans=plans,dependencies=dependencies,contentPending=waiting}
  end
+ local function comparisonChanged(a,b,kind)
+  return a.adds[kind]~=b.adds[kind] or (a.failures and a.failures[kind])~=(b.failures and b.failures[kind])
+ end
  local function changedComparisons(v,view)
   local first
   for id,plan in pairs(view.plans)do
    local old=v.plans[id]
-   if old.adds.CULTURE~=plan.adds.CULTURE or old.adds.INDUSTRY~=plan.adds.INDUSTRY then
+   if comparisonChanged(old,plan,'CULTURE') or comparisonChanged(old,plan,'INDUSTRY')then
     if first then return true,nil end
     first=id
    end
@@ -781,12 +784,13 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  derive=function(pid,rows,input,prior,changed)
   P.Count('derive');P.Count('derive_executed')
   local function payload(kind,id,f)
-   local service=kind=='CULTURE' and shared.CultureNetwork or shared.StandardizationEffects
-   local c=city(pid,id)
-   assert(f.provenance=='CONFIRMED' and SPCNetworkInput.Reference(c)==f.reference,'NETWORK_CONTENT_PENDING')
-   return service.NetworkPayload(pid,c)
+   if f.provenance~='CONFIRMED'then return nil,'NETWORK_CONTENT_PENDING'end
+   local c=Players[pid]:GetCities():FindID(id)
+   if not c or SPCNetworkInput.Reference(c)~=f.reference then return nil,'NETWORK_CONTENT_PENDING'end
+   if kind=='CULTURE'then return shared.CultureNetwork.NetworkPayload(pid,c)end
+   return shared.StandardizationEffects.NetworkPayload(pid,c)
   end
-  return SPCNetworkInput.Relations(pid,rows,input,payload,prior,changed,views[pid])
+  return SPCNetworkInput.Relations(pid,rows,input,payload,prior,changed,views[pid],shared)
  end
 
  -- Only a free/paid overlap depends on history. A change can make a formerly

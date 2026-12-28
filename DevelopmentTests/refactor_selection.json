@@ -546,7 +546,17 @@
       "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued",
       "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer",
       "test_returned_city_exits.DepartingEndpoint.test_industry_clears_armed_and_unarmed_work_after_exact_exit",
-      "test_returned_city_exits.DepartingEndpoint.test_development_startup_failure_is_forgotten_by_store_exit"
+      "test_returned_city_exits.DepartingEndpoint.test_development_startup_failure_is_forgotten_by_store_exit",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_template_reconciliation_is_the_declared_knowledge_wait",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3249,7 +3259,17 @@
       "test_network_research_receipts.OrderedCoverage.test_capacity_by_player_consumer_and_held_reference",
       "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters",
       "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued",
-      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer"
+      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_template_reconciliation_is_the_declared_knowledge_wait",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ]
   },
   "counterexamples": {},
@@ -3403,7 +3423,16 @@
       "test_research_scope.PendingExchange",
       "test_network_effect_fact_receipts",
       "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each",
-      "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued"
+      "test_returned_city_exits.DepartingEndpoint.test_bridge_prunes_the_departing_endpoint_inline_and_queued",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_restructuring_destruction.Destruction",
@@ -3492,7 +3521,14 @@
       "test_refactor_s6j",
       "test_reception_capital.ReceptionCapital",
       "test_network_research_receipts.NetworkResearch",
-      "test_network_commerce_contracts.NetworkReads"
+      "test_network_commerce_contracts.NetworkReads",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault"
     ],
     "Mod/CultureNetwork.lua": [
       "test_returned_city_exits.NetworkExit.test_culture_forgets_only_the_departing_source_sample",
@@ -3507,7 +3543,14 @@
       "test_shared_diagnostics.NetworkIsolation",
       "test_runtime_isolation.ProductionSeparation",
       "test_network_research_receipts.NetworkResearch",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3518,7 +3561,13 @@
       "test_o7_production_report",
       "test_shared_diagnostics.IndustryIsolation",
       "test_network_research_receipts.NetworkResearch",
-      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer"
+      "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault"
     ],
     "Mod/DevelopmentInvestment.lua": [
       "test_investment_destruction.Destruction",
@@ -3597,7 +3646,10 @@
       "test_network_research_receipts.NetworkResearch",
       "test_network_research_receipts.OrderedCoverage",
       "test_fact_delivery_capacity",
-      "test_ordered_audit_receipts"
+      "test_ordered_audit_receipts",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3661,7 +3713,10 @@
       "test_fact_delivery_capacity",
       "test_investment_fact_responsibility",
       "test_ordered_audit_receipts",
-      "test_fact_owner_eligibility"
+      "test_fact_owner_eligibility",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -4027,7 +4082,15 @@
     ],
     "Mod/NetworkReception.lua": [
       "test_reception_capital.ReceptionCapital",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
+      "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
+      "test_network_content.ContentComparison.test_source_fault_preserves_original_cause_and_other_prices",
+      "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
+      "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
+      "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
     ],
     "Mod/NetworkSender.lua": [
       "test_reception_capital.ReceptionCapital",
@@ -4053,7 +4116,8 @@
     ],
     "Mod/Standardization.lua": [
       "test_shared_diagnostics.IndustryIsolation",
-      "test_template_acquisition.Acquisition"
+      "test_template_acquisition.Acquisition",
+      "test_network_content.ContentComparison.test_template_reconciliation_is_the_declared_knowledge_wait"
     ],
     "Mod/Restructuring.lua": [
       "test_restructuring_destruction.Destruction",

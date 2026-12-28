@@ -1,24 +1,24 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1290
-Implementation Build: develop B615.643 / modinfo643. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0224
+Status Revision: S1291
+Implementation Build: develop B616.644 / modinfo644. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0225
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: F4_NETWORK_COMPARISON_AUTHORIZED
+Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish the two approved follow-ups](#advisor-follow-up). F1 is complete. F4 is next. |
-| Source and installation | Develop B615.643 / modinfo643 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review the F1 and F4 corrections](#advisor-follow-up) alongside the [nine-part audit](#audit-remainder). Both corrections passed local verification. |
+| Source and installation | Develop B616.644 / modinfo644 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | F1 is complete. Implement the approved F4 network comparison correction on develop and stop for Owner review. No other audit findings, deployment, game launch, main promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | F1 and F4 are complete on develop and ready for Owner review. B580 is the last verified installation. Further changes, deployment, game launch, main promotion and release are outside this approval. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -38,6 +38,18 @@ The Owner approved two independent corrections on develop after the [nine-part a
 The initial full run passed 527 of 528 tests. The remaining package check still pinned the B614 runtime and modinfo versions. The exact expected values now match the B615 package.
 
 **LOCAL_SIMULATION_PASS.** [Baseline 5630ed6b](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/5630ed6b18380540caf289bde4a7abf9ef316f35). The shared network and ownership paths warranted the full current selection. The [documented environment](../../DevelopmentTests/README.md#environment-and-dependencies) used Python 3.14.8, Lupa 2.8, Lua 5.1 and read-only database inputs. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 528/528 with no skips or new static alarms. Input SHA256 `1b2b1df3f52163ef84512f496afe6d38ab45fd9f985181abf5d7de8a1afd752c`. No deployment or new native evidence.
+
+#### S1291 · B616.644 · F4 · Network content waits and failed comparisons
+
+**Runtime impact · F4 (L3, T01/T02/T04/T05/T06/T08).** [NetworkBridge](../../Mod/NetworkBridge.lua) keeps each existing overlap comparison with its own producer. [CultureNetwork](../../Mod/CultureNetwork.lua) uses the Store's reason-bearing insights read. [Standardization](../../Mod/Standardization.lua) returns an explicit reconciliation wait. [StandardizationEffects](../../Mod/StandardizationEffects.lua) shares its source calculation with the comparison and lets the original error reach [NetworkInput](../../Mod/NetworkInput.lua). An empty table is authoritative. A declared wait holds the affected effect and cost. A thrown read keeps its player, profession, source city and original text in the existing bounded production log, once per source per derivation. Ordinary waits and failures publish distinct transitions, including when neither has a price.
+
+[NetworkReception](../../Mod/NetworkReception.lua) records the actual pending view, settles other kinds and refuses an enabled failed price. Closing needs no price. During local testing, reopening after an injected fault left one refused city ticket after a successful player-wide update. [Bindings](../../Mod/FactConsumerBindings.lua) now reuse [ordered coverage](../../Mod/FactChanges.lua) for this writer on player-wide content or route proof publications. The existing traversal must visit the same holder, succeed and still have current proof. The Research writers keep their original proof-only scope. No new event, timer, traversal, saved field or diagnostic dependency. No transaction can use the held comparison as fresh proof.
+
+**Evidence.** The [ten new tests](../../DevelopmentTests/test_network_content.py) cover 19 scenarios. With the B615 runtime, 18 failed and the Research coverage control passed. All 19 now pass. The cases distinguish waits from empty history, preserve the cause of an injected error, prevent a missing Culture export from reading Industry and check ten idle publications without another comparison read or carrier write. They also cover identical route revalidation, confirmed disconnection, an unvisited city, a reused city ID and invalidation during the audit. These are local contract checks. They establish neither a native error rate nor a player action during a specific engine interval.
+
+**Historical comparison outside CurrentGameplay.** The [B226 Projection class](../../DevelopmentTests/test_culture_network.py) ran separately under Lua 5.1. B614, B615, B615 with the updated Store double and B616 each passed 15/18 with the same three failing assertions. On B615 and B616, an explicit writer audit changed the downgraded result from 1 to 0 and the union from 0 to 70. In the history wait case, city 1 held at 1. The one write counted across the player removed the benefit at disconnected city 5. The old fixture does not run the current ordered delivery chain. The assertions remain intact.
+
+**LOCAL_SIMULATION_PASS.** [Baseline 6c572d29](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/6c572d291e59caa84e3abab10d04398c7e34a687). The shared network and ownership paths warranted the full current selection. The [documented environment](../../DevelopmentTests/README.md#environment-and-dependencies) used Python 3.14.8, Lupa 2.8, Lua 5.1 and read-only database inputs. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 538/538 with no skips or new static alarms. Input SHA256 `d31270cb155905c8781896c71b48cd9d3c37c3d326b25b8d4dd8fc1a84770b32`. No deployment or new native evidence.
 
 <a id="audit-remainder"></a>
 ### Nine-part technical audit · Owner review

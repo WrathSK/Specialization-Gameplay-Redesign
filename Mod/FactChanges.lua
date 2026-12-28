@@ -382,9 +382,10 @@ function M.New(shared)
   local resolve,resolved,cities,prior
   if consumer.ordered then
    local name,key,ticket=consumer.name,entry.key,entry.row.sequence
-   if snapshot and entry.row.player~=nil and entry.row.city==nil
-    and entry.row.causes[consumer.coverOn]then
-    cities,prior=priorCities(consumer,entry,snapshot)
+   if snapshot and entry.row.player~=nil and entry.row.city==nil then
+    for cause in pairs(consumer.coverOn)do
+     if entry.row.causes[cause]then cities,prior=priorCities(consumer,entry,snapshot);break end
+    end
    end
    resolve=function(receipt,holder)
     if resolved then return end;resolved=true

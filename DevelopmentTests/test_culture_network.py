@@ -72,7 +72,16 @@ end
 shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){
  RegisterExit=function(name,fn)assert(not exits[name]);exits[name]=fn end,
  RegisterReturn=function(name,fn)assert(not returns[name]);returns[name]=fn end,
- ExpeditionInsights=function(pid,c)historyReads[c.id]=(historyReads[c.id]or 0)+1;if c.historyUnknown then error('HISTORY_UNKNOWN')end;return history[c.id]end,
+ ReadExpeditionInsights=function(pid,c)
+  historyReads[c.id]=(historyReads[c.id]or 0)+1
+  if c.historyUnknown then return nil,'HISTORY_UNKNOWN'end
+  return history[c.id]
+ end,
+ ExpeditionInsights=function(pid,c)
+  local records,reason=shared.CityProgressionStore.ReadExpeditionInsights(pid,c)
+  if reason then error(reason)end
+  return records
+ end,
  IsExitTarget=function(c,loss)return loss.confirmed==true end,
  RemoveOwned=function(c,loss,ids)assert(loss.confirmed);for _,id in ipairs(ids)do if c.present[id]then P.RemoveBuilding(c:GetBuildings(),id)end end end}
 function complete(cid,n,category)

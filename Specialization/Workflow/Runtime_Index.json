@@ -159,9 +159,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "c703de547d37532f10fac160e689fb22f7c7c08c8ca1a234c8a365b68546c36e",
+      "sha256": "dff0ac9155c40ce7e43f735fa1779a004cb3394d65a8dd1b2cba528c9dd16980",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
@@ -609,14 +609,14 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "a4bb15464a385ddf8a037580868da8fabfd5b17bca7f0807acbede981b33f50f",
+      "sha256": "ab0187028a309c7ba8d62c023a72f90b6734353e17b15f93167ba635cd93e6b7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/NetworkInput.lua": {
-      "sha256": "5f21332c33b608882e8d7e940ae37217038efbca5ff94e7f9650046dd9fc790c",
+      "sha256": "e78cad76140f7be60aa07ee4773872ee0298e26dd3aa38de5e413a6a77255212",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/Data/NetworkReceptionCost.sql": {
       "sha256": "b21f0e386968b7263c3689bb7351b17b69d6d260e521b611b3877fc754f0bad4",
@@ -788,14 +788,14 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "a69ff49243608d815b3587974e005cb249359d2160b25e7fd0387c2eb49080c1",
+      "sha256": "7100e9677a37de976bb0221fb9e91a0890d87bd26428e18bec3ccf608353e9e8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/Standardization.lua": {
-      "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
+      "sha256": "850a2f46567f0396c3a23c8ca9df234ceda9fb34a08ca658555debd3715f0862",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282.",
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/StandardizationCatalog.lua": {
@@ -804,9 +804,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "33f23ac0c5278f3070f436fb7458b9df889b77d1a930c639201fff29c4520ccf",
+      "sha256": "e28576ed9f3457837597fbfb8ca14512e27d410563eee42b3dfebbcc44d93b81",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -1407,14 +1407,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "1091019c643a8ffad0f982fe7cac0ac884dc690a0a3219c3a2bf90bb1df71636",
+      "sha256": "a1424c9b076abc5f3c95beca68cfe75c2424e1896a3bf09f0f0ab2029cac680f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B589.617 4B. Keep prior held entries private and retire only matching covered tickets on accepted ordered delivery. S1262."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "b70d0e34589e9b04dc38cb6a176123d256133f061e6cf10cd6fd5fe698bf3b21",
+      "sha256": "2706d0661dbd74e036985b09e3924782a93254e71f3d0a4ed6ddc1eb2e963ba9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B610.638 7D. Settle verified returns and final timeouts in both samplers. Retain failures across cached retries. S1284."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1692,9 +1692,9 @@
       "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
     },
     "Mod/NetworkReception.lua": {
-      "sha256": "2eb5a79444fd611cb7a3cb7774829957986c1c6fe24b2b8e97e3c6b41472b9d7",
+      "sha256": "19c5804e342c4ccdd4564e91c33de363cd0a9dfc2fa9d3ef0595c74cfd327b33",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Keep costs during expected waits and let internal plan failures reach city delivery. S1264."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/UI/NetworkReceptionUI.lua": {
       "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "e38c2bc42603b3970ca24d7b3ed74f030af900aebd0aa9039698a44a74e3db89",
+      "sha256": "d26260207b787e9a0d3142934be1b0f8ca4251cad44b4ea298906058145ed8be",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1290 D0079 A0224. F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. See Status #advisor-follow-up.",
-  "source_runtime": "B615.643 / modinfo643 develop, 320 files.",
-  "tested_source_snapshot_sha256": "1b2b1df3f52163ef84512f496afe6d38ab45fd9f985181abf5d7de8a1afd752c"
+  "source_review": "S1291 D0079 A0225. F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. See Status #advisor-follow-up.",
+  "source_runtime": "B616.644 / modinfo644 develop, 320 files.",
+  "tested_source_snapshot_sha256": "d31270cb155905c8781896c71b48cd9d3c37c3d326b25b8d4dd8fc1a84770b32"
 }

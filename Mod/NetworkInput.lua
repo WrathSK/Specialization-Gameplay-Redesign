@@ -148,7 +148,7 @@ local function link(rows,id,kind,src)
  local kinds=rows[id] or {};rows[id]=kinds
  local set=kinds[kind] or {};kinds[kind]=set;set[src]=true
 end
-function N.Relations(pid,rows,input,payload,prior,changed,previous)
+function N.Relations(pid,rows,input,payload,prior,changed,previous,shared)
  local sources,centers,free,offers,recipients={},{},{},{},{}
  for id,f in pairs(input.cities)do
   local kind=f.specialization
@@ -175,9 +175,16 @@ function N.Relations(pid,rows,input,payload,prior,changed,previous)
  end
  local cache,dependencies={},{}
  local function content(kind,src)
-  if cache[src]==nil then
-   local ok,v=pcall(payload,kind,src,input.cities[src])
-   cache[src]=ok and v or false
+  -- The source has one profession in this input. Isolate its read once,
+  -- including when several comparisons need the same failed source.
+  if not cache[src]then
+   local ok,values,wait=pcall(payload,kind,src,input.cities[src])
+   if ok then cache[src]={values=values,wait=wait}
+   else
+    local label='NetworkInput:Content:'..pid..':'..kind..':'..src
+    SPCSafeCallbacks.Record(shared,label,values)
+    cache[src]={failure=label}
+   end
   end
   return cache[src]
  end
@@ -186,9 +193,9 @@ function N.Relations(pid,rows,input,payload,prior,changed,previous)
   for id in pairs(set)do
    if kind=='RESEARCH'then result.level=math.max(result.level or 0,input.cities[id].active)
    else
-    local values=content(kind,id)
-    if not values then return nil end
-    for key,v in pairs(values)do
+    local row=content(kind,id)
+    if row.failure or row.wait then return nil,row.failure end
+    for key,v in pairs(row.values)do
      result[key]=kind=='CULTURE' and 1 or math.max(result[key] or 0,v)
     end
    end
@@ -207,9 +214,13 @@ function N.Relations(pid,rows,input,payload,prior,changed,previous)
     if changed and changed[src]then reuse=false end
    end end
   end
-  if reuse then return prior[id].adds[kind]end
-  local a,b=best(kind,held),best(kind,incoming)
-  if not a or not b then return nil end
+  if reuse then
+   local old=prior[id]
+   return old.adds[kind],old.failures and old.failures[kind]
+  end
+  local a,freeFailure=best(kind,held)
+  local b,offerFailure=best(kind,incoming)
+  if not a or not b then return nil,freeFailure or offerFailure end
   for k,v in pairs(b)do if not a[k] or a[k]<v then return true end end
   return false
  end
@@ -221,7 +232,9 @@ function N.Relations(pid,rows,input,payload,prior,changed,previous)
    local incoming=offers[id] and offers[id][kind]
    local charge=false
    if incoming then
-    charge=adds(id,kind,held,incoming)
+    local failure
+    charge,failure=adds(id,kind,held,incoming)
+    if failure then plan.failures=plan.failures or {};plan.failures[kind]=failure end
     if charge==nil then
      plan.pending[kind]=true;waiting=true
     end

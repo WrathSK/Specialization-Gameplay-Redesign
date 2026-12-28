@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "AUTHORIZED",
+  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
     "design": "D0079",
     "research": "D0078",
@@ -10,16 +10,16 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0224",
-    "status": "S1290",
-    "runtime": "B615.643 / modinfo643",
+    "architecture": "A0225",
+    "status": "S1291",
+    "runtime": "B616.644 / modinfo644",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "F1 is complete. Implement the approved F4 network comparison correction on develop and stop for Owner review. No other audit findings, deployment, game launch, main promotion or release.",
-  "implementation_authorized": true,
+  "goal": "F1 and F4 are complete on develop and ready for Owner review. B580 is the last verified installation. Further changes, deployment, game launch, main promotion and release are outside this approval.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -455,6 +455,7 @@
     }
   ],
   "dependencies": [
+    "F4. NetworkInput compares CultureNetwork and StandardizationEffects content on existing free and paid overlaps. NetworkReception settles independent prices and uses the ordered city receipt rules on full content and proof publications.",
     "F1. Store supplies the last local city ID. NetworkBridge uses it for immediate and queued losses. StandardizationEffects, IndustrySupport and DevelopmentInvestment retire only their own local records. F4 covers the subsequent content comparison boundary.",
     "8B. Reports observe current collection references without changing production facts. Formal readers and lifecycle handlers still own invalidation.",
     "8A. Only ReadFacts publishes D. Reports reuse current evidence or observe independently. A newly observed value may lack a business revision.",
@@ -484,6 +485,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "F4. NetworkBridge owns comparison publication. The two source writers keep their own ledger and contribution rules. NetworkReception owns cost readback. ResearchChair and ResearchExchange retain proof-only coverage.",
     "F1. Existing owners remove their own carriers. The shared exit adapter keeps its two-argument cleanup and resolves the live foreign target again on retry. Transfer tickets, investment settlement and permanent records retain their owners.",
     "The existing Culture, Research Infrastructure and Commerce writers keep all effects, confirmation and cleanup. No new effect owner or history writer.",
     "IndustryHistory remains the sole Wonder history writer. Local possession supplies only city practice. CrewProjects owns admissions and locked orders. EngineeringStudy owns the existing completed levels and reads national credit independently.",
@@ -503,7 +505,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "F1 and F4 only. Leave the inactive GreatWorkFacts experiment, G1 and all unrelated audit topics alone. No new polling, permanent state, deployment, game launch, main update or release.",
+    "The approved F1 and F4 corrections are complete. Leave the inactive GreatWorkFacts experiment, G1 and all unrelated audit topics alone. No new polling, permanent state, deployment, game launch, main update or release.",
     "Remaining audit. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
     "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
@@ -521,6 +523,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1291 · B616.644 · F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. See Status #advisor-follow-up.",
     "S1290 · B615.643 · F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. Release network, standardization, Industry support and Development startup records using the last local city ID. See Status #advisor-follow-up.",
     "S1289 · B614.642 · 8B follow-up and final review. CurrentGameplay 524/524 locally. Use one consistent set of source observations throughout a collection report. See Status #audit-remainder.",
     "S1288 · B613.641 · 9B. CurrentGameplay 522/522 locally. Check the assembled English and Chinese text and record release limits. See Status #audit-remainder.",
@@ -614,7 +617,7 @@
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B615 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B616 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

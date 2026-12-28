@@ -169,56 +169,60 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
   local removed=legacy.changes-before
   if onResult and removed>0 then pcall(onResult,'INDUSTRY_LEGACY_EXIT',{owner=owner,city=id,count=removed,readStatus='VERIFIED',reason='EXACT_OWNED_IDS'})end
  end
- local function source(batch,pid,id)
-  if batch.sources[id]then return batch.sources[id]end
-  local result={targets={},eligible=false,provenance='CONFIRMED'};batch.sources[id]=result
-  local ok,why=pcall(function()
-   local c=Players[pid]:GetCities():FindID(id)
-   if c then assert(type(c:GetOwner())=='number','STD_SOURCE_OWNER_UNKNOWN')end
-   if not c or c:GetOwner()~=pid then result.confirmedLoss=true;return end
-   result.reference=ref(c)
-   local f=shared.EffectiveFacts.Read(pid,c)
-   if f.specialization~='INDUSTRY'then return end
-   if f.active<3 then return end
-   result.eligible=true
-   local amount=10
-   if f.active==4 then
-    local state=shared.CityProgressionStore.EngineeringState(pid,c)
-    assert(state.token==f.token,'STD_SOURCE_REFERENCE_CHANGED')
-    amount=10+2*(state.value and state.value.L or 0)
-   end
-   result.ceiling=amount
-   local ledger=shared.Standardization.ReadKnowledge(pid,c)
-   local groups,bases={},{}
-   for id,row in pairs(ledger.learned)do
-    local b=catalog.buildings[id]
-    if b and b.district==row.district and b.tier==row.tier then
-     if b.enabled then groups[b.group]=true end
+ local function newSource()return {targets={},eligible=false,provenance='CONFIRMED'}end
+ local function readSource(result,pid,id)
+  local c=Players[pid]:GetCities():FindID(id)
+  if c then assert(type(c:GetOwner())=='number','STD_SOURCE_OWNER_UNKNOWN')end
+  if not c or c:GetOwner()~=pid then result.confirmedLoss=true;return end
+  result.reference=ref(c)
+  local f=shared.EffectiveFacts.Read(pid,c)
+  if f.specialization~='INDUSTRY'then return end
+  if f.active<3 then return end
+  result.eligible=true
+  local amount=10
+  if f.active==4 then
+   local state=shared.CityProgressionStore.EngineeringState(pid,c)
+   assert(state.token==f.token,'STD_SOURCE_REFERENCE_CHANGED')
+   amount=10+2*(state.value and state.value.L or 0)
+  end
+  result.ceiling=amount
+  local ledger,wait=shared.Standardization.ReadKnowledge(pid,c)
+  if wait then result.error=wait;return end
+  local groups,bases={},{}
+  for id,row in pairs(ledger.learned)do
+   local b=catalog.buildings[id]
+   if b and b.district==row.district and b.tier==row.tier then
+    if b.enabled then groups[b.group]=true end
+   else result.warning='STD_RETAINED_CLASSIFICATION_UNAVAILABLE'end
+  end
+  if ledger.districts then
+   for base,row in pairs(ledger.districts.learned)do
+    local current=catalog.districts[row.observedType]
+    if current and current.base==base then bases[base]=true
     else result.warning='STD_RETAINED_CLASSIFICATION_UNAVAILABLE'end
    end
-   if ledger.districts then
-    for base,row in pairs(ledger.districts.learned)do
-     local current=catalog.districts[row.observedType]
-     if current and current.base==base then bases[base]=true
-     else result.warning='STD_RETAINED_CLASSIFICATION_UNAVAILABLE'end
-    end
-   else result.warning='STD_DISTRICT_HISTORY_PENDING'end
-   for t,r in pairs(byTarget)do
-    local matches=r.kind=='BUILDING' and groups[catalog.buildings[r.target].group]
-     or r.kind=='DISTRICT' and bases[catalog.districts[r.target].base]
-    if matches then assert(r.levels[amount],'STD_LEVEL_DEFINITION_MISSING');result.targets[t]=amount end
-   end
-   assert(c:GetOwner()==pid and ref(c)==result.reference,'STD_SOURCE_CHANGED')
-  end)
+  else result.warning='STD_DISTRICT_HISTORY_PENDING'end
+  for t,r in pairs(byTarget)do
+   local matches=r.kind=='BUILDING' and groups[catalog.buildings[r.target].group]
+    or r.kind=='DISTRICT' and bases[catalog.districts[r.target].base]
+   if matches then assert(r.levels[amount],'STD_LEVEL_DEFINITION_MISSING');result.targets[t]=amount end
+  end
+  assert(c:GetOwner()==pid and ref(c)==result.reference,'STD_SOURCE_CHANGED')
+ end
+ local function source(batch,pid,id)
+  if batch.sources[id]then return batch.sources[id]end
+  local result=newSource();batch.sources[id]=result
+  local ok,why=pcall(readSource,result,pid,id)
   if not ok then result.error=code(why);result.targets={}end
   return result
  end
- -- For each eligible template, construction = 10 + 2L and purchase = 2L.
- -- These strictly co-vary, so the existing per-target ceiling compares both.
+ -- Construction (10 + 2L) and purchase (2L) share one ordering per target.
+ -- NET-007 receives the original exception at its own comparison boundary.
  function d.NetworkPayload(pid,c)
   validate()
-  local s=source({sources={}},pid,c:GetID())
-  assert(s.eligible and not s.error and not s.warning,s.error or s.warning or 'STD_PAYLOAD_PENDING')
+  local s=newSource()
+  readSource(s,pid,c:GetID())
+  if not s.eligible or s.error or s.warning then return nil,s.error or s.warning or 'STD_PAYLOAD_PENDING'end
   return s.targets
  end
  local function network(batch,pid)

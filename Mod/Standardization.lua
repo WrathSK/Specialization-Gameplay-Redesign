@@ -221,7 +221,8 @@ function SPCStandardization.Start(P,shared,onResult)
  end
  function data.ReadKnowledge(pid,c)
   local f=facts(pid,c);assert(f.specialization=='INDUSTRY','STD_SOURCE_CHANGED')
-  local value,pending=read(c);assert(not pending,'STD_RECONCILIATION_PENDING')
+  local value,pending=read(c)
+  if pending then return nil,'STD_RECONCILIATION_PENDING'end
   history(c,value);assert(value.foundation==f.token,'STD_FOUNDATION_CHANGED')
   return clone(value)
  end

@@ -1116,7 +1116,7 @@ def ordered_registry():
 fc=SPCFactChanges.New(shared)
 function listen(name,accept)
  fc.RegisterConsumer(name,accept,{kinds={'NETWORK','D'},delivery='RESPONSIBILITY',
-  ordered=true,coverOn='NETWORK_PROOF_PUBLISHED'})
+  ordered=true,coverOn={NETWORK_PROOF_PUBLISHED=true}})
 end
 function change(pid,id)
  return fc.Emit({owner=pid,cityID=id,reference=pid..':'..id,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
