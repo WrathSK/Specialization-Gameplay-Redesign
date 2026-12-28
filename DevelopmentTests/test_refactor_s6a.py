@@ -32,13 +32,15 @@ class Cache(unittest.TestCase):
     def test_raw_still_present_compact_to_detail_keeps_existing_zero_recapture_contract(self):
         c=depth_context(8);c.execute('for i=1,8 do sample(i)end;resetCounts();for i=1,8 do local d=sample(i,true);assert(d.value.excluded)end;assert(not counts.dc_capture and not counts.building_check)')
 
-    def test_report_miss_failure_holds_business_without_fabricating_detail_or_idle_retry(self):
+    def test_report_miss_failure_preserves_business_without_fabricating_detail_or_idle_retry(self):
         c=depth_context(9);c.execute('''
         for i=1,9 do sample(i)end
         local get=cities[1].GetBuildings;cities[1].GetBuildings=function()error('RAW_UNAVAILABLE')end
         local d=sample(1,true);assert(d.availability=='TEMPORARILY_UNAVAILABLE'and d.value==nil)
-        local b=sample(1);assert(b.value.domains.DISTRICT_CAMPUS.value==1 and b.availability=='TEMPORARILY_UNAVAILABLE')
-        local n=counts.dc_capture;for i=1,1000 do sample(1,true);sample(1)end;assert(counts.dc_capture==n)
+        local b=sample(1);assert(b.value.domains.DISTRICT_CAMPUS.value==1 and b.availability=='READY' and not b.error)
+        local n=counts.dc_capture;for i=1,1000 do
+         assert(sample(1,true).error==d.error and sample(1).revision==b.revision)
+        end;assert(counts.dc_capture==n)
         cities[1].GetBuildings=get;shared.DistrictCompleteness.MarkDirty(0,1)
         assert(sample(1,true).availability=='READY'and sample(1).value.domains.DISTRICT_CAMPUS.value==1)
         ''')

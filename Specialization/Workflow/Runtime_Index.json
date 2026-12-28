@@ -124,9 +124,9 @@
       "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "ac61c28e393e0a3d16b7d9d84f69c2471dd17c3c03164c469f2963d80c259a78",
+      "sha256": "53c0590d8e03ac7d1eb3e8746bad92365fa03e2572ec5d8c71894aaea03e3606",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -477,9 +477,9 @@
       "provenance": "B603.631 6B.2b. Stop a failed qualification read before checking era and access. Keep confirmed cancellation first. S1276."
     },
     "Mod/DistrictCompleteness.lua": {
-      "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
+      "sha256": "e00c42dbcb7317213ea679c87255207618a4b99d4ec9c0fdfb02884a91c34023",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B551 fixture-double migration (fixture-only arms removed) or build identity; S1168."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/EffectiveFacts.lua": {
       "sha256": "a3a212a11e30f65e784b9b827e1961fe75d200fcfbc2df5f63b37852e49f514b",
@@ -680,9 +680,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "f2df7712ee149d5449249b2cc2f585308f72070ee8c3e609ea04ab89730ba3c0",
+      "sha256": "e1e03d1bbf7cc59878b4ddc886cf3c87d1612d1fbbcbb5d26cbc64a46b6c1826",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -701,9 +701,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B373_Refactor_S9e2.md"
     },
     "Mod/ResearchInfrastructure.lua": {
-      "sha256": "dd76830d02a310abe5da9b91bba29ce9430457a2d0d732ecfa4ec5694b18c6e8",
+      "sha256": "dfbd6bf8d196fda7e618b2cc582a4db2c740ff23a52ba05515b6f659dd213290",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/ResearchInfrastructureShadow.lua": {
       "sha256": "62802f667e915f78affa88323b3313c063c8651d8b405f9b5221d16e5c1139cc",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "120a43da040b6bc5555a91c716df9b525a6befc9e01839c66437a33133c65473",
+      "sha256": "f2cc50a07f344db81e69483010b8224f98e1984c513428d26ad7e0fbb3fcc926",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B610.638 7D. Settle verified returns and final timeouts in both samplers. Retain failures across cached retries. S1284."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "65f6849578444338ca20951d4b120ebcd1d6ada8aa066ebfd4b265b211b45c34",
+      "sha256": "93d1e525f9c1f4a7dbb857e9fc843e27b764c6095dce83126433cb592375a171",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B610.638 7D. Settle verified returns and final timeouts in both samplers. Retain failures across cached retries. S1284."
+      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1284 D0079 A0221. 7D. CurrentGameplay 438/438 locally. See Status #audit-remainder.",
-  "source_runtime": "B610.638 / modinfo638 develop, 320 files.",
-  "tested_source_snapshot_sha256": "f868488d5f426bd99954e2d50a5857d581d1c8e27819b6c84374c00a4712ab3c"
+  "source_review": "S1285 D0079 A0222. 8A. CurrentGameplay 453/453 locally. See Status #audit-remainder.",
+  "source_runtime": "B611.639 / modinfo639 develop, 320 files.",
+  "tested_source_snapshot_sha256": "640cabd03f22ae1d2fbb63ae4ec7b3140a4a7245959debd29e0d66154421e6a2"
 }

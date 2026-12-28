@@ -96,7 +96,7 @@ function M.Start(P,shared)
   end
  end
  -- Model requires works only when the current Culture gate is satisfied.
- local function plan(pid,c,detail,reference,scope)
+ local function plan(pid,c,reader,detail,reference,scope)
   assert(c:GetOwner()==pid and P.IsTestPlayer(pid),'AE_OWNER_CHANGED')
   local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
   if scope then
@@ -113,7 +113,6 @@ function M.Start(P,shared)
   local p=SPCCultureAestheticModel.Plan(f,gw,nil)
   local view
   if p.status=='NEEDS_BUILDINGS' then
-   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadFacts
    view=reader(pid,c,f.token)
    p=SPCCultureAestheticModel.Plan(f,gw,view,detail)
   end
@@ -121,7 +120,7 @@ function M.Start(P,shared)
  end
  local function reconcile(pid,c)
   validate();local key=cityKey(pid,c);local nativeRef=SPCNetworkInput.Reference(c);local old=d.records[key]
-  local ok,p,f,view=pcall(plan,pid,c,nil,nativeRef,key)
+  local ok,p,f,view=pcall(plan,pid,c,shared.DistrictCompleteness.ReadFacts,nil,nativeRef,key)
   if not ok then
    if old and old.reference~=nativeRef then withdraw(c);old=nil end
    if not old then d.records[key]={reference=nativeRef,owner=pid,x=c:GetX(),y=c:GetY()}end
@@ -214,7 +213,9 @@ function M.Start(P,shared)
   UNDER_CONSTRUCTION='未完成',BUILDING_PILLAGED='已掠夺',DISTRICT_PILLAGED='区域已掠夺',DISTRICT_UNFINISHED='区域未完成'}
  function d.Describe(pid,c,detail,page)
   local ok,text=pcall(function()
-   validate();local p=plan(pid,c,detail);local yes,healthy=installed(c);local raw=0;local matched=true
+   validate()
+   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadSummary
+   local p=plan(pid,c,reader,detail);local yes,healthy=installed(c);local raw=0;local matched=true
    local amounts={};for plot,object in pairs(plots(c))do
     amounts[plot]=readAmount(object);raw=raw+amounts[plot]
     if amounts[plot]~=(p.amounts[plot] or 0)then matched=false end

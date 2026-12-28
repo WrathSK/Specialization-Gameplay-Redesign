@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0221
+# Specialization v0.1 Architecture — A0222
 
 Document Owner: Codex
-Architecture Revision: A0221
+Architecture Revision: A0222
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -205,6 +205,8 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 **Investment ledger.** Store checks committed receipts at restore and before persistence. Revision equals one plus the committed count. [Investment](../../Mod/CityProgressionStore.lua) checks the current pending debit before exposing it, keeping an invalid intent out of both recovery and level calculations without hiding an independent foundation. EffectiveFacts joins the independently read anchors. [InvestmentAction](../../Mod/InvestmentAction.lua) owns the native unit, the transition from intent to confirmed consumption, final readback and load recovery. A valid intent alone cannot grant a level. A confirmed debit can complete once. Recovery failures use the bounded production error log.
 
 **Level contract.** Direct and scoped reads of EffectiveFacts return a known specialization and integer levels with `0 <= ACTIVE <= Potential <= 4`. A city undergoing restructuring can retain Potential while its specialization is `NONE`. A pending investment has its own flag and does not contribute to Potential. If a required read fails, `Inspect` stops before calling the effect. [CurrentSpecializationFacts.Read](../../Mod/CurrentSpecializationFacts.lua) can still report `UNKNOWN` with the cause. Specializations and network capture trust these levels. They own their eligibility thresholds, pending duties and live reference checks. A delivered Research link includes its level and a distinct marker for an unreadable level. Only the bridge may construct the placeholder for a missing measurement.
+
+**District reports.** Only [DistrictCompleteness.ReadFacts](../../Mod/DistrictCompleteness.lua) admits a production entry or publishes a D revision. The business limit remains 2,048 cities. A successful capture also supplies raw evidence for up to eight recently used reports. `Read` returns a detached breakdown. `ReadSummary` supplies the compact report. Writers and report entry points select their reader before calling shared calculations. A current business value can answer a summary immediately. A report miss can observe the city but it cannot certify that observation to other consumers. Only a match with a current business value carries its revision. A report cannot consume invalidation, retry a held business sample, or make production unavailable. The same dirty scope, write barrier, reference, turn and session fences protect both caches. Queue errors affect only the detailed breakdown.
 
 **Industry and Research sampling.** [SampleLifecycle](../../Mod/SampleLifecycle.lua) records the observed signature before checking it against the last verified value. If a timed-out intermediate request never arrived, a return to the verified input settles locally as `IDLE`. This creates no Gameplay acknowledgement. A delivered change or a reported `UNAVAILABLE` still requires an actual confirmation. The third timeout leaves zero pending packets and `RETRY_EXHAUSTED`. An unavailable sample retains its scalar failure across bounded retries. Only fresh observations replace it.
 

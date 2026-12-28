@@ -78,7 +78,7 @@ end
 function M.Start(P,shared)
  local cache,reports,catalog,buildingOrder={},{},nil,nil
  local businessCount,reportCount=0,0
- local clock,revision,epoch,sampleSerial=0,0,1,0
+ local clock,revision,epoch=0,0,1
  local inFlight={}
  local BUSINESS_LIMIT,REPORT_LIMIT,CAPTURE_LIMIT=2048,8,8
  local data={};shared.DistrictCompleteness=data
@@ -92,6 +92,14 @@ function M.Start(P,shared)
   assert(c:GetOwner()==pid,'DC_OWNER_CHANGED')
   return {owner=pid,id=c:GetID(),x=c:GetX(),y=c:GetY(),token=token}
  end
+ local function failure(err)
+  local ok,message=pcall(tostring,err)
+  return ok and message:sub(1,180)or 'DC_CAPTURE_FAILED'
+ end
+ local function queuedBuilding(c,buildings,seen)
+  local current=c:GetBuildQueue():CurrentlyBuilding();local row=P.Info('Buildings',current)
+  if row and not seen[row.Index]and not buildings:HasBuilding(row.Index)then return row.BuildingType end
+ end
  local function capture(pid,c)
   count('capture')
   if not catalog then
@@ -104,6 +112,9 @@ function M.Start(P,shared)
    table.sort(order,function(a,b)return a.index<b.index end)
    catalog=nextCatalog;buildingOrder=order
   end
+  -- A load can retire these definitions during a native getter. Finish
+  -- against the captured pair. The epoch fence rejects the retired sample.
+  local definitions,order=catalog,buildingOrder
   local buildings=c:GetBuildings();local districts=c:GetDistricts()
   local raw={districts={}};local seen={};local byPlot={}
   -- Use indexed Gameplay CityDistricts and Gameplay building locations, not UI enumeration.
@@ -121,7 +132,7 @@ function M.Start(P,shared)
   end
   -- One cached definition pass for this selected city, not one pass per district/player.
   -- Retain even non-ordinary checks: failures are still availability evidence.
-  for _,entry in ipairs(buildingOrder) do
+  for _,entry in ipairs(order) do
    local index=entry.index;P.Count('building_check')
    if bool(buildings:HasBuilding(index),'DC_BUILDING_COMPLETION_UNKNOWN') then
     seen[index]=true
@@ -141,20 +152,27 @@ function M.Start(P,shared)
     end
    end
   end
-  -- Only the current unfinished Building is diagnostic evidence, not a contribution.
-  local current=c:GetBuildQueue():CurrentlyBuilding();local row=P.Info('Buildings',current)
-  if row and not seen[row.Index] and not buildings:HasBuilding(row.Index) then
-   raw.queued=row.BuildingType
-  end
+  -- Keep queue evidence with the raw report. Its availability cannot hold
+  -- the compact facts about completed buildings.
+  local ok,queued=pcall(queuedBuilding,c,buildings,seen)
+  if ok then raw.queued=queued else raw.queueError=failure(queued)end
   assert(c:GetOwner()==pid,'DC_OWNER_CHANGED_DURING_READ')
-  return M.Calculate(catalog,raw,false),raw
+  return M.Calculate(definitions,raw,false),raw
  end
  local function valid(v)return type(v)=='number' and v>=0 and v<2147483648 and v%1==0 end
  local function markScope(pid,cid)
   local marked={}
-  local function mark(e)if e and not marked[e]then marked[e]=true;e.invalidation=(e.invalidation or 0)+1;if not e.dirty then e.dirty=true;count('dirty')end end end
-  if pid~=nil and cid~=nil then mark(cache[key(pid,cid)])
-  else for _,e in pairs(cache)do if pid==nil or e.ref.owner==pid then mark(e)end end end
+  local function mark(e)
+   if not e or marked[e]then return end
+   marked[e]=true;e.invalidation=(e.invalidation or 0)+1
+   if not e.dirty and not e.report then count('dirty')end
+   e.dirty=true
+  end
+  local function invalidate(entries)
+   if pid~=nil and cid~=nil then mark(entries[key(pid,cid)])
+   else for _,e in pairs(entries)do if pid==nil or e.ref.owner==pid then mark(e)end end end
+  end
+  invalidate(cache);invalidate(reports)
   -- Uncached overflow reads still need the same synchronous invalidation proof.
   for _,e in ipairs(inFlight)do
    if (pid==nil or e.ref.owner==pid)and(cid==nil or e.ref.id==cid)then mark(e)end
@@ -176,14 +194,10 @@ function M.Start(P,shared)
   if cache[k]then cache[k]=nil;businessCount=businessCount-1 end
   if reports[k]then reports[k]=nil;reportCount=reportCount-1 end
  end
- local function reportFor(k,e)
-  local row=reports[k]
-  if row and row.sample==e.sample and same(row.ref,e.ref)then return row end
- end
- local function retainRaw(k,e,raw)
+ local function retainReport(k,row)
   clock=clock+1
   if not reports[k]then reportCount=reportCount+1 end
-  reports[k]={ref=clone(e.ref),sample=e.sample,raw=raw,used=clock}
+  row.report=true;row.used=clock;reports[k]=row
   if reportCount>REPORT_LIMIT then
    local oldest,oldKey
    for rk,row in pairs(reports)do
@@ -197,58 +211,75 @@ function M.Start(P,shared)
   if facts then return facts.DistrictWriteVersion(pid,cid)end
   return nil,nil,false
  end
- local function read(pid,c,token,detail)
+ local function response(current,e,err,value)
+  return {schema=1,epoch=epoch,reference=clone(current),validity=e and e.value and 'VERIFIED'or 'UNKNOWN',
+   availability=err and 'TEMPORARILY_UNAVAILABLE'or 'READY',error=err,
+   revision=e and e.revision,value=value and clone(value)or nil}
+ end
+ local function due(e,turn,version)return e.dirty or e.turn~=turn or e.writeVersion~=version end
+ local function read(pid,c,token,report)
   count('read');assert(P.IsTestPlayer(pid),'DC_OWNER_NOT_ENABLED')
   local current=ref(pid,c,token);local k=key(pid,current.id);local turn=Game.GetCurrentGameTurn()
-  for _,active in ipairs(inFlight)do if same(active.ref,current)then
-   -- A getter may reenter a consumer before the outer sample is certified.
-   -- Return the last complete value as unavailable, never a false fresh hit.
-   return {schema=1,epoch=epoch,reference=clone(current),validity=active.value and 'VERIFIED'or 'UNKNOWN',
-    availability='TEMPORARILY_UNAVAILABLE',error='DC_CAPTURE_IN_PROGRESS',revision=active.revision,
-    value=not detail and active.value and clone(active.value)or nil}
-  end end
-  local e=cache[k]
+  local detail=report=='DETAIL'
+  for _,active in ipairs(inFlight)do
+   -- A report may not block a production reader. A nested production
+   -- capture supersedes any in-flight report for the same city.
+   if (report or not active.report)and same(active.ref,current)then
+    return response(current,active,'DC_CAPTURE_IN_PROGRESS',not detail and active.value)
+   end
+  end
+  local business=cache[k]
+  if business and not same(business.ref,current)then business=nil end
   local currentWrite,barrier,writing=writeVersion(pid,current.id)
-  if writing then
-   local value=e and same(e.ref,current)and e.value
-   return {schema=1,epoch=epoch,reference=clone(current),validity=value and 'VERIFIED'or 'UNKNOWN',
-    availability='TEMPORARILY_UNAVAILABLE',error='DC_WRITE_IN_PROGRESS',revision=value and e.revision or nil,
-    value=not detail and value and clone(value)or nil}
+  if writing then return response(current,business,'DC_WRITE_IN_PROGRESS',not detail and business and business.value)end
+  -- A warm summary needs no raw observation. A failed business capture
+  -- continues to hold until its own cause, even if the user opens a report.
+  local published=report and business and not due(business,turn,currentWrite)and business or nil
+  if published and (not detail or published.error)then
+   count('hit');return response(current,published,published.error,not detail and published.value)
   end
-  if not e or not same(e.ref,current)then
-   if e then forget(k)end
+  local entries=report and reports or cache
+  local e=business
+  if report then
+   e=reports[k]
+   if e and not same(e.ref,current)then e=nil end
+  end
+  if not e then
    e={ref=current,dirty=true}
-   -- Overflow remains readable; do not evict the supported warm business set.
-   if businessCount<BUSINESS_LIMIT then cache[k]=e;businessCount=businessCount+1 end
+   if report then
+    retainReport(k,e)
+   else
+    if cache[k]then forget(k)end
+    -- Overflow stays readable without evicting the supported business set.
+    if businessCount<BUSINESS_LIMIT then cache[k]=e;businessCount=businessCount+1 end
+   end
   end
-  local retained=cache[k]==e
-  local row=reportFor(k,e)
-  -- A report miss may explicitly reacquire raw facts, but cannot turn a failed
-  -- sample into an idle retry. Normal compact reads never materialize reports.
-  local needsReport=detail and not row and not e.error
-  if e.dirty or e.turn~=turn or needsReport or e.writeVersion~=currentWrite then
+  if due(e,turn,currentWrite)then
+   local retained=entries[k]==e
    e.dirty=false;e.turn=turn;local ticket=e.invalidation or 0
    local readEpoch=epoch;local before=currentWrite
-   -- Record the attempted generation. A change observed during the attempt
-   -- keeps it unavailable until a new related cause or the next turn.
    e.writeVersion=before
-   local ok,value,raw
    if #inFlight<CAPTURE_LIMIT then
     inFlight[#inFlight+1]=e
-    ok,value,raw=pcall(capture,pid,c)
+    local ok,value,raw=pcall(capture,pid,c)
     local refOK,finalRef=pcall(ref,pid,c,token)
     local versionOK,after,endBarrier,endWriting=pcall(writeVersion,pid,current.id)
     inFlight[#inFlight]=nil
-    local unchanged=ticket==(e.invalidation or 0)and readEpoch==epoch and(not retained or cache[k]==e)
+    local unchanged=ticket==(e.invalidation or 0)and readEpoch==epoch and(not retained or entries[k]==e)
     local stableWrite=versionOK and not endWriting and before==after and barrier==endBarrier
     if versionOK then e.writeVersion=after end
     if ok and refOK and stableWrite and same(current,finalRef)and unchanged then
-     if not e.value or not same(e.value,value)then revision=revision+1;e.revision=revision;count('publish')end
-     sampleSerial=sampleSerial+1;e.sample=sampleSerial;e.value=value;e.error=nil
-     retainRaw(k,e,raw)
+     if report then
+      -- Only matching published facts can lend a revision to a report.
+      e.revision=published and same(published.value,value)and published.revision or nil
+      e.raw=raw;e.detail=nil
+     else
+      if not e.value or not same(e.value,value)then revision=revision+1;e.revision=revision;count('publish')end
+      retainReport(k,{ref=current,turn=turn,writeVersion=after,value=value,revision=e.revision,raw=raw})
+     end
+     e.value=value;e.error=nil
     else
-     if not ok then
-      local printable,message=pcall(tostring,value);e.error=printable and message:sub(1,180)or 'DC_CAPTURE_FAILED'
+     if not ok then e.error=failure(value)
      elseif not unchanged then e.error='DC_CHANGED_DURING_CAPTURE'
      elseif not stableWrite then e.error='DC_WRITE_DURING_CAPTURE'
      else e.error='DC_REFERENCE_CHANGED'end
@@ -256,22 +287,15 @@ function M.Start(P,shared)
     end
    else e.error='DC_CAPTURE_REENTRY_LIMIT';count('failure')end
   else count('hit')end
-  local value=e.value
-  if detail then
-   row=reportFor(k,e);value=nil
-   if row then
-    clock=clock+1;row.used=clock
-    if not row.detail then row.detail=M.Calculate(catalog,row.raw)end
-    value=row.detail
-   end
-  end
-  return {schema=1,epoch=epoch,reference=clone(current),validity=e.value and 'VERIFIED'or 'UNKNOWN',
-   availability=e.error and 'TEMPORARILY_UNAVAILABLE'or 'READY',error=e.error,
-   revision=e.revision,value=value and clone(value)or nil}
+  if report then clock=clock+1;e.used=clock end
+  if not detail then return response(current,e,e.error,e.value)end
+  if e.error or e.raw.queueError then return response(current,e,e.error or e.raw.queueError)end
+  if not e.detail then e.detail=M.Calculate(catalog,e.raw)end
+  return response(current,e,nil,e.detail)
  end
- -- One fact/error/reference owner, independent bounded report retention.
- function data.ReadFacts(pid,c,token)return read(pid,c,token,false)end
- function data.Read(pid,c,token)return read(pid,c,token,true)end
+ function data.ReadFacts(pid,c,token)return read(pid,c,token)end
+ function data.ReadSummary(pid,c,token)return read(pid,c,token,'SUMMARY')end
+ function data.Read(pid,c,token)return read(pid,c,token,'DETAIL')end
  function data.CacheSize()return reportCount end -- compatibility: raw/detail LRU remains eight
  function data.BusinessCacheSize()return businessCount end
  local function hook(source,name,fn)
@@ -345,6 +369,9 @@ function M.Start(P,shared)
    if ok then
     local stale={};for k,e in pairs(cache)do if e.ref.owner==pid and e.ref.x==x and e.ref.y==y then stale[#stale+1]=k end end
     for _,k in ipairs(stale)do forget(k)end
+    for k,e in pairs(reports)do
+     if e.ref.owner==pid and e.ref.x==x and e.ref.y==y then reports[k]=nil;reportCount=reportCount-1 end
+    end
    end
   end
   data.MarkDirty(pid,c and c:GetID()or nil)

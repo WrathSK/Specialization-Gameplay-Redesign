@@ -453,7 +453,22 @@
       "test_sample_pending.Sampling.test_turn_change_never_deduplicates_against_old_proof",
       "test_sample_pending.Sampling.test_cached_failed_sample_keeps_the_cause_without_extra_getters",
       "test_refactor_s9e2.Mechanism.test_reset_during_capture_rejects_prior_lifetime_even_equal_serial",
-      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure"
+      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure",
+      "test_district_reports.Separation.test_cold_report_does_not_admit_or_certify_business_value",
+      "test_district_reports.Separation.test_eviction_and_missing_notification_do_not_publish",
+      "test_district_reports.Separation.test_business_failure_cannot_be_cleared_or_caused_by_report",
+      "test_district_reports.Separation.test_report_cannot_replace_business_reference_or_steal_capacity",
+      "test_district_reports.Separation.test_new_turn_does_not_consume_business_obligation",
+      "test_district_reports.Separation.test_reentrant_consumer_can_use_warm_or_publish_first_value",
+      "test_district_reports.Separation.test_change_during_report_does_not_lose_dirty_or_reset",
+      "test_district_reports.Separation.test_queue_failure_is_local_to_the_breakdown",
+      "test_district_reports.Separation.test_write_barrier_and_changed_generation_protect_both_layers",
+      "test_district_reports.ReportReaders.test_research_summary_and_detail_share_one_report_without_business_refresh",
+      "test_district_reports.ReportReaders.test_exchange_report_uses_report_reader_for_source_and_receiver",
+      "test_district_reports.ReportReaders.test_aesthetic_short_and_long_report_do_not_use_business_reader",
+      "test_refactor_s6a.Cache.test_report_miss_failure_preserves_business_without_fabricating_detail_or_idle_retry",
+      "test_shared_d_fact_read.SharedDFactRead.test_same_turn_dirty_new_turn_and_hit",
+      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3164,7 +3179,12 @@
       "test_refactor_s5c1",
       "test_refactor_s5d4a",
       "test_refactor_s5d4c3",
-      "test_refactor_s6a"
+      "test_refactor_s6a",
+      "test_district_reports.Separation",
+      "test_district_reports.ReportReaders",
+      "test_refactor_s6a.Cache.test_report_miss_failure_preserves_business_without_fabricating_detail_or_idle_retry",
+      "test_shared_d_fact_read.SharedDFactRead.test_same_turn_dirty_new_turn_and_hit",
+      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree"
     ],
     "Mod/EffectiveFacts.lua": [
       "test_trusted_levels.TrustedLevels",
@@ -3504,7 +3524,8 @@
       "test_refactor_s7a4",
       "test_refactor_s7a6",
       "test_research_apply_gold_range",
-      "test_worker_apply_contracts.AppliedResearch"
+      "test_worker_apply_contracts.AppliedResearch",
+      "test_district_reports.ReportReaders"
     ],
     "Mod/ResearchCross.lua": [
       "test_refactor_s5d1",
@@ -3525,7 +3546,8 @@
       "test_refactor_s5d4c4",
       "test_fact_read_failures.Culture",
       "test_culture_eligibility.CultureEligibility",
-      "test_great_work_delivery.CityReceipts"
+      "test_great_work_delivery.CityReceipts",
+      "test_district_reports.ReportReaders"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3566,7 +3588,8 @@
       "test_refactor_s7a3",
       "test_refactor_s7a4",
       "test_refactor_s7a6",
-      "test_fact_read_failures.Workers"
+      "test_fact_read_failures.Workers",
+      "test_district_reports.ReportReaders"
     ],
     "Mod/ResearchSupport.lua": [
       "test_refactor_s5d4c2",
@@ -3995,7 +4018,8 @@
       "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
       "test_network_research_receipts.NetworkResearch",
       "test_research_scope.PendingExchange",
-      "test_research_scope.Delivery"
+      "test_research_scope.Delivery",
+      "test_district_reports.ReportReaders"
     ],
     "Mod/FactUse.lua": [
       "test_trusted_levels.TrustedLevels",

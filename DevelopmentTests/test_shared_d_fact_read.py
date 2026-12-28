@@ -2,14 +2,15 @@
 
 Uses only test_p0_a's fixture/function prefix, never its historical stress body.
 Counters measure this synthetic fixture, not native CPU/memory improvement.
-Requires lupa.lua55 and the reviewed pre-repair Git object; no external DB.
+Requires lupa.lua51 and the reviewed pre-repair Git object; no external DB.
 """
 from pathlib import Path
 from functools import lru_cache
 import subprocess
 import unittest
 from unittest.mock import patch
-from lupa.lua55 import LuaRuntime
+from lupa.lua51 import LuaRuntime
+from refactor_harness import separate_legacy_event_namespaces
 
 R = Path(__file__).resolve().parents[1]
 BASELINE = 'df0cc39'
@@ -45,6 +46,8 @@ def fixture(old=False, setup='', instrument=False):
     assert source.count(boundary) == 2, 'maintained P0-A prefix boundary changed'
     namespace = {'__file__': str(path)}
     exec(compile(source[:source.index(boundary)], str(path), 'exec'), namespace)
+    namespace['LuaRuntime'] = LuaRuntime  # The historical prefix imports its own backend.
+    namespace['FIX'] = separate_legacy_event_namespaces(namespace['FIX'])
     lua = namespace['runtime']()
     lua.globals().print = lambda *parts: None
     for module in MODELS:
@@ -212,7 +215,10 @@ class SharedDFactRead(unittest.TestCase):
     def test_detail_shape_exact_legacy_and_normal_has_no_display_tree(self):
         setup = "setBuildings(d,{'BUILDING_LIBRARY','BUILDING_WONDER','BUILDING_SPC_INTERNAL','BUILDING_UNKNOWN_MOD'});c.queued='BUILDING_UNIVERSITY'"
         old, new = fixture(True, setup), fixture(False, setup)
-        self.assertEqual(old.execute('return encode(sample(true))'), new.execute('return encode(sample(true))'))
+        # Cold reports have no business revision. With business evidence,
+        # compare the entire legacy payload including its exact revision.
+        self.assertEqual(old.execute('sample(false);return encode(sample(true))'),
+                         new.execute('sample(false);return encode(sample(true))'))
         new.execute(r'''
 local v=sample(false);assert(v.value.excluded==nil)
 for _,district in ipairs(v.value.districts)do for _,b in ipairs(district.buildings)do
@@ -250,8 +256,8 @@ assert(encode(sample(false))==normal and writes==0)
         lua.execute(r'''
 local v=sample(false);local rev=v.revision;local cap=counters.dc_capture
 sample(false);assert(counters.dc_capture==cap)
-fire('CityBuildingsChanged',0,1);local same=sample(false);assert(same.revision==rev and counters.dc_capture==cap+1)
-setBuildings(d,{'BUILDING_LIBRARY','BUILDING_UNIVERSITY'});fire('CityBuildingsChanged',0,1)
+fire('GameEvents.BuildingConstructed',0,1,GameInfo.Buildings.BUILDING_LIBRARY.Index);local same=sample(false);assert(same.revision==rev and counters.dc_capture==cap+1)
+setBuildings(d,{'BUILDING_LIBRARY','BUILDING_UNIVERSITY'});fire('GameEvents.BuildingConstructed',0,1,GameInfo.Buildings.BUILDING_UNIVERSITY.Index)
 v=sample(false);assert(v.revision>rev and v.value.domains.DISTRICT_CAMPUS.value==3)
 local full=sample(true);assert(full.revision==v.revision and #full.value.districts[1].buildings==2)
 rev=v.revision;setBuildings(d,{'BUILDING_LIBRARY'});turn=turn+1;v=sample(false)

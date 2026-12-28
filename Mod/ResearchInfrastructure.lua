@@ -31,7 +31,7 @@ function M.Start(P,shared)
   for _,n in ipairs(M.Retired) do assert(P.Info('Buildings',n),'RI_TOMBSTONE_MISSING') end
   ownedRegistry=SPCCarrierSet.Registry(nextOwned);definitions=true
  end
- local function inspect(pid,c)
+ local function inspect(pid,c,reader)
   local owned=c:GetOwner()==pid
   if owned then
    local eligible,_,status=P.IsTestPlayer(pid)
@@ -43,7 +43,7 @@ function M.Start(P,shared)
   local p={identity=f.identity,potential=f.potential,active=f.active,d=0,workers=0,science=0,status='INACTIVE'}
   if f.identity~='RESEARCH' then return p end
   if f.active<4 then return p end
-  local v=shared.DistrictCompleteness.ReadFacts(pid,c,f.token)
+  local v=reader(pid,c,f.token)
   assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'RI_DEPTH_UNAVAILABLE')
   p.depth=v
   local count=0;local campus
@@ -96,7 +96,7 @@ function M.Start(P,shared)
  end
  local function reconcile(pid,c)
   validate()
-  local p=inspect(pid,c)
+  local p=inspect(pid,c,shared.DistrictCompleteness.ReadFacts)
   SPCRuntimeWork.RetireOnce(P,shared,c,'ResearchInfrastructure',function()
    local rows={};for _,n in ipairs(M.Retired)do
     local id=P.Info('Buildings',n).Index;local yes=P.HasBuilding(c:GetBuildings(),id)
@@ -121,7 +121,8 @@ function M.Start(P,shared)
  function data.Describe(pid,c,detail)
   local ok,text=pcall(function()
    assert(data.ready,'RI_NOT_READY');validate()
-   local p=inspect(pid,c);local s=installed(c)
+   local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadSummary
+   local p=inspect(pid,c,reader);local s=installed(c)
    local lines={P.VERSION..' | 科研基础设施',
     '科研资格：'..(p.status=='READY' and '满足' or '未生效')..' | Potential='..tostring(p.potential)..' / ACTIVE='..tostring(p.active),
     p.status=='READY' and ('基础设施深度 D='..p.d..'；工作科研专家='..p.workers) or '本项未生效；学院实际D组成可右键查看。',
@@ -131,9 +132,12 @@ function M.Start(P,shared)
    lines[#lines+1]=err and ('待处理：'..err) or '配置不是原生实测；请对照城市科技明细。'
    if c:GetProperty('SPC_B050_HALF_ENABLED') then lines[#lines+1]='注意：半点实验仍开启，不能将混合产出作为本项验收。' end
    if detail then
-    -- Independent on-demand composition, including when ACTIVE is below IV.
-    local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
-    local v=shared.DistrictCompleteness.Read(pid,c,f.token)
+    -- An inactive city may still request a detailed breakdown.
+    local v=p.depth
+    if not v then
+     local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
+     v=shared.DistrictCompleteness.Read(pid,c,f.token)
+    end
     assert(v.availability=='READY' and v.value,'RI_DEPTH_UNAVAILABLE')
     for _,r in ipairs(v.value.districts) do if r.domain=='DISTRICT_CAMPUS' then
      local chosen=v.value.domains.DISTRICT_CAMPUS
