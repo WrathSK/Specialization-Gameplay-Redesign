@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0226
+# Specialization v0.1 Architecture — A0227
 
 Document Owner: Codex
-Architecture Revision: A0226
+Architecture Revision: A0227
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -26,6 +26,8 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 ### Engineering principles
 
 These principles guide implementation, review and repair within approved scope. They also apply to the ordinary path when no new dependency is being added. [P01–P10](#runtime-integration-contract--p01p10) specify the integration requirements. A rule here describes the required behavior. Existing implementations still need evidence of compliance.
+
+Check the rule itself against the producer's behavior and the gameplay consequences for each consumer. If following it would give a wrong result, bring the specific conflict and evidence to the Owner before changing the contract.
 
 #### Design by Contract and fail-fast
 
@@ -53,7 +55,7 @@ Expose a violated invariant at its source and stop the affected operation. A bro
 2. The owner publishes the change or availability transition. A notification may carry only cause, scope and ordering information. The ability reads the authoritative projection when needed. This pull is an intended dependency. Keep ability policy out of the shared producer and avoid an independent long-lived copy of the same fact.
 3. Trace actual delivery through [NativeFacts](../../Mod/NativeFacts.lua), [FactChanges](../../Mod/FactChanges.lua), [bindings](../../Mod/FactConsumerBindings.lua) or the relevant direct subscription. Preserve affected former holders and cross-city effects. Follow the [delivery contract](#accepted-convergence-boundaries--2026-11-04) for synchronous work, acknowledgement and pending responsibility. An acknowledgement transfers responsibility only for its generation. It cannot establish successful settlement or swallow the next real change in the same turn.
 
-For example, withdrawing management capacity and restoring it in the same turn can yield the original ACTIVE. Both transitions still matter to a project that cancels on confirmed downgrade. Coalesce only recomputations whose intermediate values have no independent consequence.
+Recompute from current facts on each independently delivered request. An unchanged result can suppress downstream work after the calculation. Coalesce before delivery only where intermediate values have no independent consequence. For example, withdrawing management capacity and restoring it in the same turn can yield the original ACTIVE. A project that cancels on confirmed downgrade must observe the loss when it happens. Rereading the final value cannot recover that event.
 
 #### Recalculation, synchronization and UNKNOWN
 
@@ -326,7 +328,7 @@ This accepted successor replaces B240 UNKNOWN-as-withdrawal and A0183's cold exc
 - When free and offered content overlap, [CultureNetwork](../../Mod/CultureNetwork.lua) and [StandardizationEffects](../../Mod/StandardizationEffects.lua) supply their own comparable sets. An empty set is authoritative. A declared wait returns `nil, reason`. [NetworkInput](../../Mod/NetworkInput.lua) isolates a thrown error once per source per derivation, records its cause in the bounded production log and identifies the affected comparisons. A transition between failure and ordinary wait changes the comparison even if neither yields a price.
 - [NetworkReception](../../Mod/NetworkReception.lua) holds the affected cost with the benefit and settles independent kinds. An enabled receiver with a failed comparison publishes its actual pending state and refuses the delivery. Switching off needs no comparison. A later player-wide `NETWORK_CONTENT` or `NETWORK_PROOF_PUBLISHED` can cover older city work under the ordered delivery rules below. Only the latter provides this coverage to the Research writers.
 - For an unresolved Research role, Bridge marks potential Exchange sources using the same domestic hub and enabled reception paths as distribution. A missing hub may still be relevant. An unrelated source can update its points. This does not grant transaction proof.
-- A successful full-player Exchange traversal can satisfy the remaining ordinary D notices in its current group. Prior refusals, reentrant notices, switch-only requests, mixed causes and earlier held claims keep their own paths. An incomplete negative pass cannot claim coverage.
+- For ordinary district depth changes in a city-only group, Exchange rereads current inputs and recomputes for each distinct city request. Each traversal acknowledges only its own request on success. This supersedes the B607 shortcut. Same-city collection before delivery, whole-player requests, reentrant notices, switch-only requests, mixed causes and earlier held claims keep their own paths. An incomplete negative pass cannot claim coverage.
 - ResearchChair and ResearchExchange skip only a player-wide notification containing solely `NETWORK_PROOF_PENDING`. A switch, role change, district change, confirmed loss or earlier unresolved cause keeps its own delivery. Each writer reads its own facts. A later player-wide publication can cover older city work even when route values are unchanged.
 - For `RETAINED_NEGATIVE`, [NetworkBridge](../../Mod/NetworkBridge.lua) exposes the surviving Research links and Store tokens for both endpoints. Each writer intersects those links with contributions it successfully applied to the same holder in this session. An unreadable source with a retained link may keep its prior contribution. An unrelated wait cannot preserve a disconnected link. Confirmed holder exits clear that holder's record. A cold aggregate without a matching record waits for full proof.
 - [ResearchChair](../../Mod/ResearchChair.lua) caps each surviving source at its applied level, including self access. Only previously applied building tiers above the remaining maximum lose Guidance. [ResearchExchange](../../Mod/ResearchExchange.lua) recomputes the integer points from the surviving receivers' applied depths, flooring half the sum once. Record changed membership even if rounding leaves the points unchanged. Confirm physical changes by readback. Partial proof cannot add a target, repair a missing benefit, acknowledge the incomplete delivery or authorize a transaction. Neither writer persists these records.

@@ -12,6 +12,12 @@ local take=exchange.AcceptFact
 local count=P.Count
 local read=shared.DistrictCompleteness.ReadFacts
 local running=false
+local compute=SPCResearchExchange.Points
+calculations=0
+SPCResearchExchange.Points=function(ds)
+ if running then calculations=calculations+1 end
+ return compute(ds)
+end
 visits,depthReads,checks=0,0,0
 P.Count=function(k,...)
  if running and k=='city_scan' then visits=visits+1 end
@@ -60,51 +66,140 @@ routes='0,1,0,2,10;0,4,0,3,11';routeN=2
 """
 
 
+CAMPUS = """
+-- Real depth invalidation and calculation with simulated catalog and native rows.
+include('DistrictCompleteness')
+local campus='DISTRICT_CAMPUS'
+local catalog={revision=1,buildings={},Domain=function(t)return t end}
+-- Use names supported by the Guidance writer. Synthetic tiers expose sums 4, 6 and 8.
+local names={'BUILDING_RESEARCH_LAB','BUILDING_UNIVERSITY','BUILDING_LIBRARY'}
+for offset,tier in ipairs({4,2,2})do
+ local index=800+offset
+ local name=names[offset]
+ catalog.buildings[index]={type=name,index=index,tier=tier,ordinary=true,domain=campus}
+ info[index]={Index=index,BuildingType=name,PrereqDistrict=campus}
+end
+SPCOrdinaryBuildingCatalog.Read=function()return catalog end
+for id,c in pairs(cities)do
+ local districts,queue=c.GetDistricts,c.GetBuildQueue
+ function c:GetDistricts()
+  local list=districts(self)
+  list:GetDistrictByIndex(0).GetType=function()return campus end
+  return list
+ end
+ function c:GetBuildQueue()
+  local q=queue(self);q.CurrentlyBuilding=function()end;return q
+ end
+ for index=801,803 do
+  c.present[index]=index==801;c.locations[index]=id*100;c.damage[index]=false
+ end
+end
+SPCDistrictCompleteness.Start(P,shared)
+for id,c in pairs(cities)do
+ local facts=shared.DistrictCompleteness.ReadFacts(0,c,c.token)
+ assert(facts.validity=='VERIFIED' and facts.value.domains.DISTRICT_CAMPUS.value==4)
+end
+function build(id,index)
+ cities[id].present[index]=true
+ GameEvents.BuildingConstructed.Fire(0,id,index)
+end
+"""
+
+
 class Delivery(unittest.TestCase):
-    def test_one_owner_traversal_for_a_district_batch(self):
+    def test_each_district_city_recomputes_without_duplicate_writes(self):
         for n in (1, 2, 3, 5):
             with self.subTest(cities=n):
                 lua = session(RESEARCH+DEPTH)
                 lua.execute(METER)
-                self.assertEqual(lua.eval(f'batchD({n})'), (5, 4, 1, 0, 0, 0))
+                self.assertEqual(lua.eval(f'batchD({n})'), (5*n, 4*n, n, 0, 0, 0))
                 lua.execute("""
+                local n=...
+                assert(calculations==2*n)
+                local before=created+removed
                 depths[2]=8;change(2);drain()
-                assert(visits==10 and depthReads==8 and points(1)==4 and points(4)==4)
+                assert(points(1)==4 and points(4)==4 and created+removed-before==4)
                 for i=1,10 do fixturePublication()end
-                assert(visits==10 and fc.retained==0)
-                """)
+                assert(visits==5*(n+1) and depthReads==4*(n+1) and calculations==2*(n+1))
+                assert(checks==n+1 and fc.retained==0 and fc.pending==0)
+                """, n)
 
-    def test_failed_first_delivery_keeps_its_own_ticket(self):
-        session(RESEARCH+DEPTH).execute(METER+"""
-        local take=exchange.AcceptFact
-        local refused
-        exchange.AcceptFact=function(scope)
-         if not refused then refused=scope.city;error('INITIAL_DELIVERY_FAILED',0)end
-         return take(scope)
-        end
-        depths[2]=8;batchD(5)
-        assert(points(1)==4 and points(4)==4 and visits==5)
-        assert(fc.retained==1 and fc.retainedScopes==1)
-        assert(bindings.errors.ResearchExchange:find('INITIAL_DELIVERY_FAILED'))
-        -- An unchanged route report does not supply the missing city receipt.
-        confirm();assert(fc.retained==1)
-        change(refused);drain();assert(fc.retained==0)
-        """)
+    def test_failed_delivery_keeps_only_its_own_ticket(self):
+        for failed in (1, 3, 5):
+            with self.subTest(failed=failed):
+                session(RESEARCH+DEPTH).execute(METER+"""
+                local failed=...
+                local accept=exchange.AcceptFact
+                local attempts,refused=0,nil
+                exchange.AcceptFact=function(scope)
+                 attempts=attempts+1
+                 if attempts==failed then refused=scope.city;error('DELIVERY_FAILED',0)end
+                 return accept(scope)
+                end
+                depths[2]=8
+                local before=created+removed
+                batchD(5)
+                assert(attempts==5 and visits==20 and calculations==8)
+                assert(points(1)==4 and points(4)==4 and created+removed-before==4)
+                assert(fc.retained==1 and fc.retainedScopes==1)
+                assert(bindings.errors.ResearchExchange:find('DELIVERY_FAILED'))
+                -- An unchanged route report does not supply the missing city receipt.
+                confirm();assert(fc.retained==1)
+                change(refused);drain();assert(fc.retained==0)
+                """, failed)
 
-    def test_change_during_audit_belongs_to_the_next_drain(self):
+    def test_change_between_deliveries_still_owns_the_next_drain(self):
         session(RESEARCH+DEPTH).execute(METER+"""
-        local take=exchange.AcceptFact
+        local accept=exchange.AcceptFact
         exchange.AcceptFact=function(scope)
-         exchange.AcceptFact=take
-         local ok=take(scope)
+         exchange.AcceptFact=accept
+         local ok=accept(scope)
          depths[2]=8;change(2)
          return ok
         end
         batchD(5)
-        assert(fc.pending==1 and visits==5 and points(1)==2)
+        assert(fc.pending==1 and visits==25 and points(1)==4 and points(4)==4)
+        local before=created+removed
         drain()
-        assert(fc.retained==0 and fc.pending==0 and visits==10 and points(1)==4)
+        assert(fc.retained==0 and fc.pending==0 and visits==30 and calculations==12)
+        assert(created+removed==before and points(1)==4 and points(4)==4)
         """)
+
+    def test_same_city_before_delivery_reads_latest_depth_once(self):
+        session(RESEARCH).execute(CAMPUS+METER+"""
+        build(2,802);build(2,803)
+        assert(fc.pending==1)
+        drain()
+        assert(checks==1 and calculations==2 and points(1)==4 and points(4)==4)
+        assert(fc.retained==0 and fc.pending==0 and not next(bindings.errors))
+        """)
+
+    def test_change_inside_traversal_is_visible_to_next_city_and_next_drain(self):
+        for another in (False, True):
+            with self.subTest(another_city=another):
+                session(RESEARCH).execute(CAMPUS+"""
+                local another=...
+                if another then build(3,802)end
+                build(2,802)
+                assert(fc.pending==(another and 2 or 1))
+                -- Both sources use city 2. Change its actual fact after the first calculation.
+                local compute=SPCResearchExchange.Points
+                local sums={}
+                SPCResearchExchange.Points=function(ds)
+                 local points,sum=compute(ds)
+                 sums[#sums+1]=sum
+                 if #sums==1 then build(2,803)end
+                 return points,sum
+                end
+                drain()
+                assert(table.concat(sums,',')==(another and '6,8,8,8' or '6,8'))
+                assert(math.min(points(1),points(4))==(another and 4 or 3))
+                assert(math.max(points(1),points(4))==4 and fc.pending==1 and fc.retainedScopes==1)
+                drain()
+                assert(table.concat(sums,',')==(another and '6,8,8,8,8,8' or '6,8,8,8'))
+                assert(points(1)==4 and points(4)==4)
+                assert(fc.retained==0 and fc.pending==0 and not next(bindings.errors))
+                """, another)
 
 
 class PendingExchange(unittest.TestCase):

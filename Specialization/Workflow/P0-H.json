@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0226",
-    "status": "S1293",
-    "runtime": "B617.645 / modinfo645",
+    "architecture": "A0227",
+    "status": "S1294",
+    "runtime": "B618.646 / modinfo646",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await Owner review of G1 on develop. No further Advisor findings, implementation, deployment, game launch, promotion or release in this batch.",
+  "goal": "Await Owner review of G2 and the separate diagnostic finding on develop. No further findings, implementation, deployment, game launch, promotion or release in this batch.",
   "implementation_authorized": false,
   "context": [
     {
@@ -30,8 +30,14 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
+      "selector": "### G2 · Academic Exchange and district notifications",
+      "reason": "G2 delivery, evidence for transition-sensitive projects and separate diagnosis of lost errors"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
       "selector": "### G1 · Wonder completion and Crew pricing",
-      "reason": "Latest G1 contract, verification, exclusions and evidence limits"
+      "reason": "G1 contract, verification, exclusions and evidence limits"
     },
     {
       "path": "Specialization/Design/Content/Industry_D0074.json",
@@ -474,7 +480,7 @@
     "7D. SampleLifecycle owns retries and the verified input. Industry and Research Cross keep their existing proof and turn requirements.",
     "7C. GreatWorkFacts confirms validated samples separately from receipt. Each collection owner identifies its failed cities. D no longer wakes Inspiration in normal operation.",
     "7B. Standardization owns one queued acquisition. The capacity owner supplies listed changes before ordered delivery. Restructuring retains player and unit event duties.",
-    "7A. Research role uncertainty follows potential domestic links. Only Exchange can attest full traversal for grouped D delivery. Manuscript balances keep the existing compare, readback and FIFO rules.",
+    "7A and G2. Research role uncertainty follows potential domestic links. Exchange recomputes each distinct city request in a district-only group and acknowledges only that request. Earlier held city claims retain their existing proof requirements. Manuscript balances keep the existing compare, readback and FIFO rules.",
     "6E–F. Store readback, InvestmentAction, joined EffectiveFacts and pending consumers. Use the current content notes when a list still names a superseded profession rule.",
     "6C–D. EffectiveFacts supplies the same count guarantee with or without reuse. Commerce retains native unavailability. GPP owns the encoding range and the report-only Research reader can work outside a phase.",
     "6B.3b–d. EffectiveFacts supplies confirmed levels, Store.Base supplies foundation and identity, NetworkInput owns sampling and Commerce owns source retention. Both readers use the existing production error log.",
@@ -517,7 +523,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "G1 only. No other Advisor findings, unrelated cleanup, migration, new polling, transfer or price rules, deployment, game launch, promotion or release.",
+    "G2 only. No upstream grouping change, event replay, shared error handling change, other Advisor findings, deployment, game launch, promotion or release.",
     "Remaining audit. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
     "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
@@ -535,6 +541,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1294 · B618.646 · G2 · Academic Exchange. CurrentGameplay 542/542 locally. See Status #g2-exchange-delivery for the B617 comparison, workload, transition evidence and the open first-cause diagnostic finding.",
     "S1293 · B617.645 · G1 · Wonder history and Crew pricing. CurrentGameplay 540/540 locally. Keep bound completions, read-only quotes and paid orders. See Status #g1-wonder-history for the B616 comparison, evidence limits and the six unchanged historical failures.",
     "S1291 · B616.644 · F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. See Status #advisor-follow-up.",
     "S1290 · B615.643 · F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. Release network, standardization, Industry support and Development startup records using the last local city ID. See Status #advisor-follow-up.",
@@ -624,13 +631,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#g1-wonder-history",
+      "report": "Specialization/Status/Specialization_P0_Status.md#g2-exchange-delivery",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B617 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B618 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

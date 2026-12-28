@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1293
-Implementation Build: develop B617.645 / modinfo645. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0226
+Status Revision: S1294
+Implementation Build: develop B618.646 / modinfo646. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0227
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,16 +13,35 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Review G1](#g1-wonder-history) after local verification of Wonder completion, city practice and Crew pricing. |
-| Source and installation | Develop B617.645 / modinfo645 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review G2](#g2-exchange-delivery) after checking Academic Exchange delivery and transition-sensitive projects. |
+| Source and installation | Develop B618.646 / modinfo646 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await Owner review of G1 on develop. No further Advisor findings, implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner review of G2 and the separate diagnostic finding on develop. No further findings, implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="g2-exchange-delivery"></a>
+### G2 · Academic Exchange and district notifications
+
+The Owner approved a fresh calculation for each distinct city request delivered to Exchange. An earlier player traversal establishes what Exchange read on that pass. It cannot vouch for a later request. Review the upstream grouping separately. Keep D0079, all settlement rules and the existing save format.
+
+**Runtime Impact Contract · G2 (L3, T01/T02/T05/T08).** [DistrictCompleteness](../../Mod/DistrictCompleteness.lua) invalidates city depth. [FactChanges](../../Mod/FactChanges.lua) collects scopes. In a city-only group, [bindings](../../Mod/FactConsumerBindings.lua) must offer each city to [Exchange](../../Mod/ResearchExchange.lua) and acknowledge it on its own result. Reopen the current network view for each audit and read Campus depths through the existing fact owner. A receiver can affect several sources. For N distinct city requests allow N owner scans, each bounded by the owner's cities and relevant links. Retain contribution changes even for equal rounded totals. Reconcile installed bits without redundant writes.
+
+Preserve pending and negative-only proof, switch locality, former holders, older held tickets, player-wide coverage and reentrant work. Keep the existing receipt bounds, reference checks and wake conditions. No new listener, cache, retry, replay or saved state. Compare B617 with the revised path under Lua 5.1, including same-key collection, new facts during delivery, failed receipts, physical writes and idle publications. Check transition-sensitive abilities separately. Run CurrentGameplay for the shared delivery code.
+
+**S1294 · B618.646 · LOCAL_SIMULATION_PASS.** Removed the `ownerAudited` return path through the request table. A successful traversal no longer skips later city requests. [The new delivery checks](../../DevelopmentTests/test_research_scope.py) passed 11/11 scenarios. Substituting the two production modules from [B617](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/ef6355374fdc2a46677fe90b43f2bd912acd05b4) passed 3/11 against this revised contract. The other 537 CurrentGameplay methods remain in selection. In the five-city fixture, five requests now visit 25 cities in total, read depth 20 times and calculate points 10 times, up from 5, 4 and 2. Unchanged effects cost zero writes. Changing both sources from 2 to 4 points costs four bit changes across the batch. A failure in position 1, 3 or 5 leaves just that request outstanding. Idle publications initiate no further scans.
+
+**Upstream review.** The registry combines matching owner, city and reference before dispatch. Bindings group by city within an owner and retain the existing owner-wide path. Neither layer replays past values. In the real district producer with simulated buildings, two changes to the same city before dispatch gave one read of the latest depth per eligible source. Injecting a change from 6 to 8 between source calculations let the next distinct request read 8 for both. With only one request, the first traversal ended at 3 and 4 points. In both cases the new notification survived and the next drain ended at 4 and 4. No assumption of an atomic pass or proof that native callbacks interleave this way.
+
+**Transition check.** A confirmed loss can have its own consequence. With simulated cities, two commits through [ManagementCapacity](../../Mod/ManagementCapacity.lua) reduced ACTIVE from IV to III and restored IV before dispatch. [NativeFacts](../../Mod/NativeFacts.lua) delivered both to [Manuscript](../../Mod/ResearchManuscriptProjects.lua) immediately. Preparation expired at III without a refund. The queued reader saw only IV. Disabling only that direct subscription in the fixture incorrectly preserved preparation. Publishing between commits exposed both levels to the queued reader as well. Eight existing qualification and interruption checks passed, including [Dialogue](../../Mod/DialogueProjects.lua) and [Study](../../Mod/EngineeringStudyProjects.lua). There is no general event history requirement for Exchange.
+
+**Open diagnostic finding.** On both B617 and B618 an injected depth reader exception inside Exchange leaves a refused ticket. A later successful player traversal replaces the per-city error in [AuditCities](../../Mod/RuntimeWork.lua). The production log retains only generic refusal messages in this case. This differs from an exception thrown directly by the binding target, whose cause is retained. Review first-cause recording separately. No change to shared error handling in G2.
+
+The focused Research and network selection passed 70/70 methods (188 scenarios). `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 542/542 with Lua 5.1, no skips or new static alarms, and stable read-only inputs. Snapshot SHA256 `16eca244a0de91298dfb82bcbe0af19b5b17d8b960ca9637fec30814f5c3a2d9`. All 186 Lua files compiled and all 319 package references were present. Checks overlap. No deployment or native test. [B580](#b580-plan) remains the last verified installation.
 
 <a id="g1-wonder-history"></a>
 ### G1 · Wonder completion and Crew pricing
@@ -85,7 +104,7 @@ The Owner delegated the remaining technical audit and corrections to Primary on 
 | 4 · Networks | Temporary uncertainty can retain installed effects. A confirmed loss takes priority. Only successful work closes a delivery. | [Reception](#network-reception-hold) · [Research](#research-withdrawal) · [Culture](#culture-write-failure) |
 | 5 · City history | Return, transfer and permanent loss have different consequences for the city, orders, teams and signed investments. | [Admission](#city-return-admission) · [Exit](#returned-city-exits) · [Destruction](#investment-destruction) · [Wonder history](#wonder-practice) |
 | 6 · Internal contracts | The Store owns ledger validity. Successful level and worker reads are authoritative. Held output cannot authorize a transaction. | [Early work](#fact-failures) · [Level reads](#trusted-levels) · [Network inputs](#network-commerce-tests) · B604–606 below |
-| 7 · Scope and delivery | Exchange groups ordinary depth notifications. Collection consumers retry only the cities whose updates remain outstanding. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
+| 7 · Scope and delivery | [Exchange](#g2-exchange-delivery) now recalculates for each distinct city request. Collection consumers retry only the cities whose updates remain outstanding. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
 | 8 · Reports | Reading a district or collection report cannot publish a fact, consume a change or invalidate an effect ticket. | [Districts](../../DevelopmentTests/test_district_reports.py) · [Collections](../../DevelopmentTests/test_collection_reports.py) · B611, B612 and B614 below |
 | 9 · Historical checks and text | The comparison records pre-existing failures and changes in test inputs. The two localization databases and package text have separate checks. | [Historical checks](../../DevelopmentTests/README.md#replaying-historical-audit-cases) · [Text](../../DevelopmentTests/test_current_localization.py) · [Release checklist](Playtest_Backlog.md#v01-public-release-checklist) |
 

@@ -424,9 +424,11 @@
       "test_investment_read_contract.InvestmentRead.test_intent_is_evidence_without_a_debit",
       "test_investment_read_contract.InvestmentRead.test_confirmed_consumption_commits_exactly_once",
       "test_investment_read_contract.InvestmentRead.test_mismatched_live_observations_cannot_be_joined",
-      "test_research_scope.Delivery.test_one_owner_traversal_for_a_district_batch",
-      "test_research_scope.Delivery.test_failed_first_delivery_keeps_its_own_ticket",
-      "test_research_scope.Delivery.test_change_during_audit_belongs_to_the_next_drain",
+      "test_research_scope.Delivery.test_each_district_city_recomputes_without_duplicate_writes",
+      "test_research_scope.Delivery.test_failed_delivery_keeps_only_its_own_ticket",
+      "test_research_scope.Delivery.test_change_between_deliveries_still_owns_the_next_drain",
+      "test_research_scope.Delivery.test_same_city_before_delivery_reads_latest_depth_once",
+      "test_research_scope.Delivery.test_change_inside_traversal_is_visible_to_next_city_and_next_drain",
       "test_research_scope.PendingExchange.test_disconnected_city_cannot_block_another_source",
       "test_research_scope.PendingExchange.test_only_the_source_sending_to_an_uncertain_hub_waits",
       "test_research_scope.PendingExchange.test_paid_receiver_links_the_two_hubs_even_before_a_decision",
@@ -3277,6 +3279,7 @@
   "counterexamples": {},
   "module_to_tests": {
     "Mod/DistrictCompleteness.lua": [
+      "test_research_scope.Delivery",
       "test_refactor_baseline.WorkScope",
       "test_refactor_s5c1",
       "test_refactor_s5d4a",

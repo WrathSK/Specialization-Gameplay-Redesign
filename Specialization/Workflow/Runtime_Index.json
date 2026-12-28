@@ -680,9 +680,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "e1e03d1bbf7cc59878b4ddc886cf3c87d1612d1fbbcbb5d26cbc64a46b6c1826",
+      "sha256": "cac73b6a93f8f93a8458d83f7b39f2ffd40b4efbbc898e0cf95bd96094aa97ba",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
+      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "2d49848811d125ac6564b7401da0c34810599f6cf011f375247b4c54a4351f1a",
+      "sha256": "2be7bd4040872d3e6bb001236a491a1cb705e1553f5947954ab999bc9a8b0526",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
+      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
     },
     "Mod/Standardization.lua": {
       "sha256": "803de4cff888a929bc749dfe200a434bc2d14d297ab41ee0b546187197be7532",
@@ -1412,9 +1412,9 @@
       "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "2706d0661dbd74e036985b09e3924782a93254e71f3d0a4ed6ddc1eb2e963ba9",
+      "sha256": "562fef43afcb8df61712d7838cf7f2d3a10e8ea0b09f086953493f85d1bf64c9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "3437ff456097a82232258c316f42feb595f91202e43757dfffc070212cbf10ef",
+      "sha256": "58a7cb4d588dd9ad73ecc7422bee02a88ab45b0b4755391e117122d02258f72b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
+      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1293 D0079 A0226. G1 bound Wonder completions and read-only Crew prices. CurrentGameplay 540/540 locally. See Status #g1-wonder-history.",
-  "source_runtime": "B617.645 / modinfo645 develop, 320 files.",
-  "tested_source_snapshot_sha256": "109c313e68ebaa421d34e7cccc6f72b343e642d0f7c2859c49669eb3d3464ebf"
+  "source_review": "S1294 D0079 A0227. G2 recalculates Academic Exchange for each delivered city request. CurrentGameplay 542/542 locally. See Status #g2-exchange-delivery.",
+  "source_runtime": "B618.646 / modinfo646 develop, 320 files.",
+  "tested_source_snapshot_sha256": "16eca244a0de91298dfb82bcbe0af19b5b17d8b960ca9637fec30814f5c3a2d9"
 }
