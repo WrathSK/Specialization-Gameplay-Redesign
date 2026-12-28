@@ -196,7 +196,10 @@
       "test_fact_read_failures.Workers.test_commerce_native_unavailability_is_scoped_and_not_zero",
       "test_trusted_levels.TrustedLevels.test_level_gates_and_same_turn_withdrawal",
       "test_trusted_levels.TrustedLevels.test_invalid_capacity_stops_before_projection",
+      "test_trusted_levels.TrustedLevels.test_unregistered_city_stops_before_qualification",
+      "test_trusted_levels.TrustedLevels.test_commerce_qualification_waits_for_committed_investment",
       "test_trusted_levels.TrustedLevels.test_restructuring_keeps_potential_without_current_identity",
+      "test_contract_batch5_own_payloads.Behaviour.test_reputation_use_distinguishes_history_from_active_eligibility",
       "test_culture_eligibility.CultureEligibility.test_unavailable_report_stops_before_the_model",
       "test_culture_eligibility.CultureEligibility.test_same_turn_capacity_changes_read_only_eligible_inputs",
       "test_culture_eligibility.CultureEligibility.test_tourism_reads_history_only_for_eligible_cities",
@@ -373,6 +376,8 @@
       "test_network_research_receipts.NetworkResearch.test_mixed_industry_facts_allow_completed_research_only",
       "test_network_research_receipts.NetworkResearch.test_same_district_work_before_and_after_mixed_publication",
       "test_network_research_receipts.NetworkResearch.test_mixed_research_facts_keep_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_confirmed_sample_cannot_complete_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_successful_exchange_read_completes_with_either_sample",
       "test_network_research_receipts.NetworkResearch.test_negative_route_evidence_does_not_close_held_research",
       "test_network_research_receipts.NetworkResearch.test_unreadable_survivor_cannot_keep_a_disconnected_source",
       "test_network_research_receipts.NetworkResearch.test_failed_tier_three_removal_cannot_become_tier_two",
@@ -3072,6 +3077,8 @@
       "test_network_research_receipts.NetworkResearch.test_mixed_industry_facts_allow_completed_research_only",
       "test_network_research_receipts.NetworkResearch.test_same_district_work_before_and_after_mixed_publication",
       "test_network_research_receipts.NetworkResearch.test_mixed_research_facts_keep_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_confirmed_sample_cannot_complete_failed_exchange_work",
+      "test_network_research_receipts.NetworkResearch.test_successful_exchange_read_completes_with_either_sample",
       "test_network_research_receipts.NetworkResearch.test_negative_route_evidence_does_not_close_held_research",
       "test_network_research_receipts.NetworkResearch.test_unreadable_survivor_cannot_keep_a_disconnected_source",
       "test_network_research_receipts.NetworkResearch.test_failed_tier_three_removal_cannot_become_tier_two",
@@ -3108,6 +3115,7 @@
       "test_refactor_s6a"
     ],
     "Mod/EffectiveFacts.lua": [
+      "test_trusted_levels.TrustedLevels",
       "test_refactor_baseline.RealConsumers.test_T04_real_writers_share_one_effective_fact_sample",
       "test_refactor_s5b",
       "test_refactor_s6b",
@@ -3629,6 +3637,7 @@
       "test_refactor_s7c"
     ],
     "Mod/CommerceModel.lua": [
+      "test_contract_batch5_own_payloads.Behaviour.test_reputation_use_distinguishes_history_from_active_eligibility",
       "test_refactor_s7c",
       "test_reception_capital.ReceptionCapital"
     ],
@@ -3901,6 +3910,7 @@
       "test_network_research_receipts.NetworkResearch"
     ],
     "Mod/FactUse.lua": [
+      "test_trusted_levels.TrustedLevels",
       "test_fact_read_failures.Workers"
     ],
     "Mod/CultureAestheticModel.lua": [
@@ -3911,7 +3921,7 @@
     ]
   },
   "exclusions": {
-    "historical_unrelated_suites": "Selected program scenarios only; inherited stage regressions are named when selected. No old assertions modified."
+    "historical_unrelated_suites": "Selected scenarios only. In 6B.3a, failed reads throw and successful reads have a known ACTIVE. See fe40f9e6 for the superseded assertions. Unrelated historical suites are unchanged."
   },
   "native_mocks": [
     "synthetic owner/city/district/building methods",
@@ -3919,7 +3929,7 @@
     "B270 seven real writers with native doubles",
     "NetworkReceptionCapital uses city and district facts, control widgets, event delivery, treasury and capital storage doubles. Gameplay runs its request and publication fragments.",
     "CapitalSettlement uses simulated binary32 Capital Property conversion, a double-precision treasury, fixed draws and saved Property copies in a fresh Lua 5.1 VM.",
-    "NetworkResearchReceipts runs both Research writers, route bridge, ordered delivery and the reception UI with simulated event timing, routes, city and district facts, storage, transport, building readback and unrelated consumers."
+    "NetworkResearchReceipts runs both Research writers, route bridge, ordered delivery and the reception UI with simulated event timing, routes, city and district facts, storage, transport, building readback and unrelated consumers. Network capture and Exchange can fail separate reads of the same city."
   ],
   "external_prerequisites": [
     "A8 only: explicit SPC_DEBUG_GAMEPLAY_DB or local debug_gameplay_db path; read-only source copied to memory, no silent prerequisite skip.",

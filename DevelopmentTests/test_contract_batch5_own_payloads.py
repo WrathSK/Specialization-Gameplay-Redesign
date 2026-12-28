@@ -11,6 +11,8 @@ from pathlib import Path
 
 import lupa.lua51 as lua51
 
+from refactor_harness import legacy_source_observation
+
 MOD = Path(__file__).resolve().parents[1] / 'Mod'
 
 
@@ -30,15 +32,28 @@ def runtime(*names):
 
 
 class Behaviour(unittest.TestCase):
-    def test_reputation_use_unknown_only_for_a_real_unknown_active(self):
-        lua = runtime('TurnLedger', 'CommerceModel')
+    def test_reputation_use_distinguishes_history_from_active_eligibility(self):
+        with legacy_source_observation():
+            lua = runtime('TurnLedger', 'CommerceModel')
         lua.execute("""
           local M=SPCCommerceModel
-          local use=M.ReputationUse({status='CONFIRMED',age=12,state='COUNTING'},{activeStatus='UNKNOWN_GOVERNOR'})
-          assert(use.status=='UNKNOWN' and use.reason=='COMMERCE_REPUTATION_QUALIFICATION_UNKNOWN')
-          use=M.ReputationUse({status='CONFIRMED',age=12,state='COUNTING'},{activeStatus='KNOWN',active=4,potential=4,specialization='COMMERCE'})
+          local f={specialization='COMMERCE',activeStatus='KNOWN',active=4,potential=4,investmentPending=false}
+          local saved={reputation={version=1,start=0,cursor=12,age=12,receipt='P4',state='COUNTING'}}
+          local history=M.ReputationInput(saved)
+          local use=M.ReputationUse(history,f)
           assert(use.status=='CONFIRMED' and use.effective==12)
-          assert(not pcall(M.ReputationUse,{status='CONFIRMED'},nil)) -- facts are always produced by EffectiveFacts
+          assert(not pcall(M.ReputationUse,history,nil)) -- Missing required argument, no mandated error code.
+          local deferred=M.ReputationInput(saved,nil,nil,true)
+          use=M.ReputationUse(deferred,f)
+          assert(use.status=='UNKNOWN' and use.effective==nil and use.reason=='COMMERCE_REPUTATION_DEFERRED_LIFECYCLE')
+          use=M.ReputationUse(M.ReputationInput({}),f)
+          assert(use.status=='UNKNOWN' and use.effective==nil and use.reason=='COMMERCE_REPUTATION_REQUIRED_HISTORY_MISSING')
+          local isolated=M.ReputationInput({reputation={}},nil,{status='CHECK_FAILED'})
+          use=M.ReputationUse(isolated,f)
+          assert(use.status=='POLICY_ZERO' and use.historyStatus=='SEVERE_LEAF' and use.effective==0)
+          f.active=3
+          use=M.ReputationUse(deferred,f)
+          assert(use.status=='NOT_APPLICABLE' and use.effective==0 and use.historyStatus=='UNKNOWN')
         """)
 
     def test_malformed_transfer_scope_throws_instead_of_widening(self):

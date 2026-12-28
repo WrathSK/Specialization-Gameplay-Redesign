@@ -21,17 +21,14 @@ def runtime(*names):
 
 
 class FactUse(unittest.TestCase):
+    # test_trusted_levels exercises Qualification on real EffectiveFacts, including
+    # pending investment writes and rejection of corrupt capacity before projection.
     def setUp(self):
         self.lua = runtime('FactUse')
 
     def test_real_unknown_stays_unknown(self):
         self.lua.execute("""
           local U=SPCFactUse
-          assert(U.Qualification({specialization='COMMERCE',activeStatus='UNKNOWN_GOVERNOR'},'COMMERCE',3).status=='UNKNOWN')
-          assert(U.Qualification({specialization='COMMERCE',activeStatus='KNOWN',active=4,investmentPending=true},'COMMERCE',3).status=='UNKNOWN')
-          assert(U.Qualification({specialization='RESEARCH'},'COMMERCE',3).status=='NOT_APPLICABLE')
-          assert(U.Qualification({specialization='COMMERCE',activeStatus='KNOWN',active=2},'COMMERCE',3).status=='NOT_APPLICABLE')
-          assert(U.Qualification({specialization='COMMERCE',activeStatus='KNOWN',active=3},'COMMERCE',3).value==3)
           local snap={validity='VERIFIED',availability='READY',value={domains={A={value=4},B={depthError='TIER_INPUT_MISSING'}},
             districts={{id=7,type='T',plot=9,complete=true,pillaged=false}}}}
           assert(U.Depth(snap,'A').value==4 and U.Depth(snap,'B').status=='UNKNOWN' and U.Depth(snap,'C').status=='NOT_APPLICABLE')
@@ -45,9 +42,6 @@ class FactUse(unittest.TestCase):
         self.lua.execute("""
           local U=SPCFactUse
           local function code(fn,...)local ok,e=pcall(fn,...);assert(not ok);return tostring(e):match('FACT_USE_[A-Z_]+')end
-          assert(code(U.Qualification,nil,'COMMERCE',3)=='FACT_USE_IDENTITY_CONTRACT')
-          assert(code(U.Qualification,{specialization='COMMERCE',activeStatus='KNOWN',active=2.5},'COMMERCE',3)=='FACT_USE_ACTIVE_CONTRACT')
-          assert(code(U.Qualification,{specialization='COMMERCE',activeStatus='KNOWN',active=5},'COMMERCE',3)=='FACT_USE_ACTIVE_CONTRACT')
           local snap={validity='VERIFIED',availability='READY',value={domains={A={value='4'}},districts={{id=7,type='T',plot=9,complete=1,pillaged=false}}}}
           assert(code(U.Depth,snap,'A')=='FACT_USE_DEPTH_CONTRACT')
           assert(code(U.Anchor,snap,{districtID=7,type='T'})=='FACT_USE_ANCHOR_CONTRACT')

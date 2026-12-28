@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1276 D0079 A0214. B603.631 shares four Culture eligibility rules and preserves Dialogue read failures. See Status #culture-eligibility.",
+  "review_basis": "S1277 D0079 A0214. 6B.3a tests distinguish independent network and Exchange reads and use confirmed Commerce levels. B603.631 runtime unchanged. See Status #network-commerce-tests.",
   "files": {
     "AGENTS.md": "0ae18934929eed3ba75324113370e99c83dc7020a1038e740b9f3db5a8736d1f",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -53,7 +53,7 @@
     "DevelopmentTests/refactor_fixtures.py": "09d61c57fe6767f844edbe656f0aa276556c8648fa1a02b211cd667e042b2445",
     "DevelopmentTests/refactor_harness.py": "df7a7a29dd322769844d359536aa5d138966497dd1ca33436098f7fa927429ff",
     "DevelopmentTests/refactor_lua.py": "754cadaa89c7d9ee17dfe33d8b5004899057d8110cbdb79c47505d562462c3e6",
-    "DevelopmentTests/refactor_selection.json": "6368a3d5c6c0cb78c53c378933f2dadaa80891002729f034597b20e24c2f0e91",
+    "DevelopmentTests/refactor_selection.json": "ed74324958b2499f94f2ac04100b5dd771b961b824c0e620eb7bb32572889da0",
     "DevelopmentTests/refactor_static.py": "526cf5cc27c3336940671bf00291658fc1b40b00e0455a025f894fd243351f3c",
     "DevelopmentTests/refresh_fixture.py": "7b70243e116ac7eccd7a601d9374fa35b69146ccde587cd2e8c6005d4cce3431",
     "DevelopmentTests/retired_crew_sources.py": "bc66a053c90ec55fea96c0cde7d34c3ee9220be5c407eaa8513d906285b716e5",
@@ -887,7 +887,7 @@
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Stable_Playtest.md": "d2d4270b3d4542c9e850649463e80a16a2840d3905af80209f344a8625b31b6d",
     "Specialization/Status/Playtest_Backlog.md": "6c395526e066fe750edd389ad21a073f9b5dd69eb47d491602f08546a486c05b",
-    "Specialization/Status/Specialization_P0_Status.md": "a42ec146f508d511905ce5476d7144d9cb6939f75eb0a4f97d65438b060effdb",
+    "Specialization/Status/Specialization_P0_Status.md": "9262be199653e2cd8c46942331ebfd4fab768fe850a87c1f6a90687a76d78a28",
     "Specialization/Status/Validation/README.md": "c545b4a07b4a0c3a76a7ee0be7d5c3ffb8c0483e6e98e0eeee1208c71d0e99f4",
     "Specialization/Status/Validation/Results/Refactor_Closure_History.md": "688b081f4a63fe0dada310ae176681167e6ff42ff99b94a6802ac53898b7f8b1",
     "Specialization/Status/Validation/Results/Refactor_Closure_Storage_2026-10-24.md": "47b0103d1f21c5a315ec7c8b4fe95f40bec12cbddfca0d69b65ec431ca3fa0c8",
@@ -1004,8 +1004,8 @@
     "Specialization/Status/Validation/Results/Specialization_B399_Fifth_Playtest_20261101.md": "ccdce56264f2bfa3e8b03cbaadbe5b3ad13032ac4d23263134563ad82bc035a8",
     "Specialization/Status/Validation/Results/Specialization_V01_Alpha1_Promotion.md": "c92060c06e56757f3fa0d42ae6607ba17db016f1b5c7e8722bb22b96f6053864",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "c5cb6a28ebc496df816e1348e7f4a10ebba8eccb12275407bd905601031eef0c",
-    "Specialization/Workflow/P0-H.json": "386cfb1d6c501252c668ec317ace5d9ddaedf6fac34ef6401d8c19ab1ca1f46c",
+    "Specialization/Workflow/Authority.json": "131e5d2498028fee2bc12fffae77f5ef428d8ea8dddfe972e606302aa20b33d9",
+    "Specialization/Workflow/P0-H.json": "2027a2d938e075d103eba5f24948503d3de9bbdeb27879b1101394b4bd75e0c0",
     "Specialization/Workflow/README.md": "6f5d98a6cfc004106aad81313386cd3ed6d420b3247197b79863c903ed42fcd4",
     "Specialization/Workflow/Runtime_Index.json": "52c9df414deaa4acb65428f197e05a79a51030e81ab3f3079cf0db5f21b80012",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",
@@ -1030,15 +1030,17 @@
     "Mod/DiagnosticLog.lua": "073e4190e19ffa16508a98bb75db3effa6574815ee67b87de9e6197b1c8ae251",
     "Mod/RuntimeCore.lua": "ad335c14a24e29cc25d7d8a758764473b9b38541ff973e09c4a3d631a73909b5",
     "Mod/SelectedCityReports.lua": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
-    "DevelopmentTests/test_network_research_receipts.py": "c9c58ddfe1747c2852b349c54c8eb5a1f52d30ca870fd85f643b19dc353dab30",
+    "DevelopmentTests/test_network_research_receipts.py": "d31f4ddc74f8384a0da0180d4a3dc821cdbf7953b686d2d25feec1875956ca18",
     "DevelopmentTests/test_city_ownership_cases.py": "b9ae75e66f5c055c5cfda38198a05842c85cdd68affc4690b9801727aa6eeeb3",
     "DevelopmentTests/test_b557_research_network.py": "874a2d5c3bedcc4333cca94412b47576731978cea9b0e19fe4630008ed3621ca",
     "DevelopmentTests/test_returned_city_exits.py": "e2053472608333bb5d308eb29524d70fa1587fe707bb6dbc16461936a17890eb",
     "DevelopmentTests/test_restructuring_destruction.py": "61e4b5d4018c6378120c72b7c26c442c68fc2e24a60cee2362c44b806ede8883",
     "DevelopmentTests/test_wonder_practice.py": "069800af0837d9f7219be990a0948362d6bfe804624fc05101b22820e7e59a39",
     "DevelopmentTests/test_fact_read_failures.py": "0897b80c3a789a69e1ed42613ad86bda1d25ab5e5dd726a87fc49fd72308163e",
-    "DevelopmentTests/test_trusted_levels.py": "5422406592309d2016c34f8f24744fc2bbd8118377c987012d7082ea26232fa0",
+    "DevelopmentTests/test_trusted_levels.py": "ba8b1784fe37abad4c22878648360a021bcf2db277f180c82fad64f2f9777f7d",
     "DevelopmentTests/test_culture_eligibility.py": "f321c86aef9860cc2ba0b6d1110285434e2f5f6d877e3a393aaab0714bddea6f",
-    "DevelopmentTests/test_dialogue_read_failures.py": "5118a55243cba28cdb43fd7c46981d70b3f148995d8129df460327d25c8f5bdb"
+    "DevelopmentTests/test_dialogue_read_failures.py": "5118a55243cba28cdb43fd7c46981d70b3f148995d8129df460327d25c8f5bdb",
+    "DevelopmentTests/test_contract_batch3_asserts.py": "0c80cac86bece8a2a24a268e7fcfa0207fc45d550e05827a7fc6a011606d78e3",
+    "DevelopmentTests/test_contract_batch5_own_payloads.py": "1e356c4db001fdc79d6293bc76305f30028129e2a4e1531c2482e89ef8a21f0d"
   }
 }

@@ -11,14 +11,14 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0214",
-    "status": "S1276",
+    "status": "S1277",
     "runtime": "B603.631 / modinfo631",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B603 completes the approved 6B.2a and 6B.2b changes. Preserve B580 pending the Owner's reception test. Stop before 6B.3. No further implementation, deployment, game launch or main action.",
+  "goal": "6B.3a is complete on unchanged B603.631. Stop before 6B.3b. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,18 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### 6B.3a · Network reads and Commerce qualification tests",
+      "reason": "Approved 6B.3a tests, controls and limits"
+    },
+    {
+      "path": "Specialization/Design/Content/Commerce_D0074.json",
+      "kind": "json",
+      "selector": "/contracts/reputation",
+      "reason": "History, active eligibility and the isolated zero policy"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -383,6 +395,7 @@
     }
   ],
   "dependencies": [
+    "6B.3a. Network capture and ResearchExchange each read EffectiveFacts in the delivery fixture. Commerce qualification uses real Store writes, ManagementCapacity and EffectiveFacts. CommerceModel owns the separate reputation use decision.",
     "6B.2. Four Culture readers and their models consume confirmed levels. Aesthetic also serves a live report. Dialogue Effects reads EffectiveFacts and Store history independently. Dialogue Projects audits run inside the existing city error boundary.",
     "6B.1. SpecialistSupport reads the scoped EffectiveFacts projection for ResearchSupport, IndustrySupport, level II housing and GPP. The three Research effects use CurrentSpecializationFacts.Inspect. The 6A follow-up also covers the prior source check in Culture Network.",
     "6A. CurrentSpecializationFacts projects EffectiveFacts for five Culture consumers. CultureNetwork shares its per-city result within a batch. ResearchInfrastructure and Commerce read working specialists through EffectiveFacts.Inspect. SafeCallbacks owns the bounded production record independently of ErrorProbe.",
@@ -419,6 +432,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
     "6B.1. Keep activation and first-district rules, all worker and depth contracts, network policy, pending investments and UI projections. No 6B.2 or later work.",
     "6A. Preserve passive holds, transaction gates, city and source references, work scopes and saves. No eligibility cleanup, worker contract redesign, unrelated depth change, additional logging service or retries.",
@@ -434,6 +448,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1277 on B603.631. CurrentGameplay 386/386 including NetworkResearchReceipts 53/53. Three related test files passed 15/15 separately. Unchanged production. Local simulation only. See Status #network-commerce-tests.",
     "B603.631. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. No native acceptance. See Status #culture-eligibility.",
     "B602.630. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. No native acceptance. See Status #trusted-levels.",
     "B601.629. CurrentGameplay 368/368 locally, including 8/8 first-cause methods (0/8 on B600). Related checks passed 90/93 on both revisions with the same three historical failures. No native acceptance. See Status #fact-failures.",
@@ -507,7 +522,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#culture-eligibility",
+      "report": "Specialization/Status/Specialization_P0_Status.md#network-commerce-tests",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",

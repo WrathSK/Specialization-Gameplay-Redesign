@@ -1,28 +1,49 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1276
+Status Revision: S1277
 Implementation Build: develop B603.631 / modinfo631. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0214
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B603_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B603_6B3A_TESTS_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [6B.2](#culture-eligibility) simplify Culture qualification, preserve unavailable reports and retain the first cause of Dialogue failures. |
+| Objective | [6B.3a](#network-commerce-tests) test independent network and Research reads and Commerce qualification at the producer boundary. Production is unchanged. |
 | Source and installation | Develop B603.631 / modinfo631 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B603 completes the approved 6B.2a and 6B.2b changes. Preserve B580 pending the Owner's reception test. Stop before 6B.3. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | 6B.3a is complete on unchanged B603.631. Stop before 6B.3b. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="network-commerce-tests"></a>
+
+### 6B.3a · Network reads and Commerce qualification tests
+
+**S1277 · LOCAL_SIMULATION_PASS.** The Owner approved tests only. The [B603.631 runtime](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/fe40f9e6081993a307ef00b410ce1981c36441f0/Mod), Design and Architecture are unchanged. Git retains the [previous test inputs](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/fe40f9e6081993a307ef00b410ce1981c36441f0/DevelopmentTests).
+
+- [Network delivery](../../DevelopmentTests/test_network_research_receipts.py) injects a failure at the chosen reader. All four combinations of network capture and Academic Exchange reads ran through the real bridge, bindings and writers. A retained network sample blocked strict use. Only a failed Exchange read left its two receipts outstanding. Guidance completed in all four cases. Idle publication produced no retry. The next relevant confirmation settled the work.
+- [Qualification](../../DevelopmentTests/test_trusted_levels.py) checks 85 identity, Potential and capacity combinations. Six invalid capacity values and an unregistered city failed before projection. The two pending Store writes preserved known III but withheld eligibility until IV committed. This replaces the [consumer shape assertions](../../DevelopmentTests/test_contract_batch3_asserts.py). [Reputation](../../DevelopmentTests/test_contract_batch5_own_payloads.py) distinguishes usable history, unavailable history, the isolated zero policy and inapplicable levels.
+
+**Validation.** The shared regression selection changed, so both named gates ran. Use CPython 3.14.8, Lupa 2.8, Lua 5.1, the configured read-only HD database and `DevelopmentTests` on the import path.
+
+```sh
+python3 -B DevelopmentTests/run_refactor.py --stage NetworkResearchReceipts
+python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay
+python3 -B -m unittest test_contract_batch3_asserts test_contract_batch5_own_payloads test_trusted_levels
+```
+
+NetworkResearchReceipts passed 53/53 (previously 51/51, unchanged measurements). CurrentGameplay passed 386/386 including all 53. No skips or new static alarms. The three test files passed 15/15 separately. Both stage artifacts under `local/refactor/` identify input SHA256 `4dc36f19010de65b889965ebeeedfabf6624dcc9b4c49e78c198f0b9dc8a8627`.
+
+**Controls and limits.** In memory, the tests rejected six deliberate errors involving strict use, failed Exchange acknowledgement, pending investment, history, fractional capacity and missing registration. A separate experiment removing redundant successful-read checks passed 185 selected current methods and two additional FactUse methods. Neither experiment changed the package. Injected failures and observed Store writes establish no native timing, incidence or player action window. [B580 reception](#b580-plan) remains the installed test.
 
 <a id="culture-eligibility"></a>
 ### 6B.2 · Culture eligibility and Dialogue failures

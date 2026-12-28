@@ -171,6 +171,44 @@ def session(setup=RESEARCH, *, cold=False):
     return lua
 
 
+READ_FAILURES = """
+-- A successful EffectiveFacts read always has an ACTIVE level. Interrupt one
+-- read inside the chosen owner, leaving every other reader and delivery live.
+local function publishWithReadFailures(id,failSample,failExchange)
+ local ef=shared.EffectiveFacts
+ local function interrupt(owner,method,cause)
+  local fn=owner[method]
+  owner[method]=function(...)
+   owner[method]=fn
+   local read=ef.Read
+   ef.Read=function(pid,c)
+    if c~=cities[id] then return read(pid,c) end
+    ef.Read=read
+    error(cause,0)
+   end
+   local result=fn(...)
+   ef.Read=read
+   return result
+  end
+ end
+ if failSample then interrupt(SPCNetworkInput,'Capture','INJECTED_NETWORK_READ')end
+ if failExchange then interrupt(shared.ResearchExchange,'AcceptFact','INJECTED_EXCHANGE_READ')end
+ publishRoutes()
+ ownerCalls()
+ local input=net.Input(0)
+ local proof=input.provenance[id]
+ assert(input.effectAvailability=='AVAILABLE')
+ assert(net.TransactionCurrent(0)==(not failSample))
+ if failSample then
+  assert(input.availability=='NEEDS_REVALIDATION')
+  assert(proof.status=='RETAINED' and proof.readError=='INJECTED_NETWORK_READ')
+ else
+  assert(proof.status=='CONFIRMED' and not proof.readError)
+ end
+end
+"""
+
+
 def reload_city_state(source, setup):
     """A fresh VM restores only saved choices, physical buildings and fixture facts."""
     restored = session(setup, cold=True)
@@ -581,22 +619,18 @@ assert(created+removed==writes+1 and propertyWrites==2)
 
     def test_mixed_industry_facts_allow_completed_research_only(self):
         lua = session()
-        lua.execute("""
+        lua.execute(READ_FAILURES + """
 click(5,true);dirty();click(5,false)
 assert(fc.retained==2 and fc.retainedScopes==1 and fc.retryReady==0)
 assert(fc.errors.Binding_ResearchChair and fc.errors.Binding_ResearchExchange)
-local active=cities[3].active;cities[3].active=nil
-trackResearchWork();tracking();publishRoutes();ownerCalls()
-local input=net.Input(0)
-assert(input.effectAvailability=='AVAILABLE' and input.availability=='NEEDS_REVALIDATION')
-assert(cities[3].kind=='INDUSTRY' and input.provenance[3].status=='RETAINED')
-assert(not net.TransactionCurrent(0) and not pcall(net.CurrentCapitalSources,0,cities[5],'RESEARCH'))
+assert(cities[3].kind=='INDUSTRY')
+trackResearchWork();tracking();publishWithReadFailures(3,true,false)
+assert(not pcall(net.CurrentCapitalSources,0,cities[5],'RESEARCH'))
 expect5(false)
 assert(visits==10 and reads==2)
 assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
 assert(not fc.errors.Binding_ResearchChair and not fc.errors.Binding_ResearchExchange)
 local writes=created+removed
-cities[3].active=active
 calls={};confirm();ownerCalls();expect5(false)
 assert(created+removed==writes and reads==2)
 """)
@@ -604,38 +638,62 @@ assert(created+removed==writes and reads==2)
 
     def test_same_district_work_before_and_after_mixed_publication(self):
         lua = session()
-        lua.execute("""
+        lua.execute(READ_FAILURES + """
 local function district()
  fc.Emit({owner=0,cityID=5,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
 end
 dirty();district()
 assert(fc.retained==2)
-local active=cities[3].active;cities[3].active=nil
-trackResearchWork();tracking();publishRoutes();ownerCalls()
+trackResearchWork();tracking();publishWithReadFailures(3,true,false)
 assert(visits==10 and reads==2 and fc.retained==0)
 local revision=net.ProofRevision(0);local writes=created+removed
 calls={};district()
 assert(table.concat(calls,',')=='ResearchChair:0:5,ResearchExchange:0:5')
 assert(net.ProofRevision(0)==revision and not net.TransactionCurrent(0))
 assert(fc.retained==0 and reads==2 and created+removed==writes)
-cities[3].active=active;confirm();expect5(false)
+confirm();expect5(false)
 """)
         self.assert_settled(lua, 'MIXED_DISTRICT_DELIVERY')
 
-    def test_mixed_research_facts_keep_failed_exchange_work(self):
+    def check_exchange_delivery(self, *, fail_sample, fail_exchange):
         lua = session()
-        lua.execute("""
+        lua.execute(READ_FAILURES + """
+local failSample,failExchange=...
 click(5,true);dirty();click(5,false)
-local active=cities[1].active;cities[1].active=nil
-tracking();publishRoutes();ownerCalls()
-assert(net.Input(0).effectAvailability=='AVAILABLE' and not net.TransactionCurrent(0))
-assert(shared.ResearchExchange.errors[0][1]:find('EXCHANGE_ACTIVE_UNKNOWN'))
-assert(guide(cities[5])==0 and points(1)==4 and points(4)==2)
-assert(fc.errors.Binding_ResearchExchange and not fc.errors.Binding_ResearchChair)
-assert(fc.retained==2 and fc.retainedScopes==2 and fc.retryReady==0)
-cities[1].active=active;calls={};confirm();ownerCalls();expect5(false)
-""")
-        self.assert_settled(lua, 'FAILED_EXCHANGE_NEEDS_ITS_OWN_PROOF')
+tracking();publishWithReadFailures(1,failSample,failExchange)
+assert(guide(cities[5])==0 and points(4)==2 and not fc.errors.Binding_ResearchChair)
+if failExchange then
+ assert(shared.ResearchExchange.errors[0][1]:find('INJECTED_EXCHANGE_READ',1,true))
+ assert(points(1)==4 and fc.errors.Binding_ResearchExchange)
+ assert(fc.retained==2 and fc.retainedScopes==2 and fc.retryReady==0)
+else
+ expect5(false)
+ assert(not fc.errors.Binding_ResearchExchange)
+ assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
+end
+local writes=created+removed
+calls={};fixturePublication()
+assert(#calls==0 and created+removed==writes and fc.retained==(failExchange and 2 or 0))
+-- Recover mixed availability directly. Start a new route event when the
+-- network already has a confirmed sample.
+if not failSample then dirty() end
+calls={};confirm();ownerCalls();expect5(false)
+assert(net.Input(0).provenance[1].status=='CONFIRMED')
+assert(not shared.ResearchExchange.errors[0][1])
+if not failExchange then assert(created+removed==writes)end
+""", fail_sample, fail_exchange)
+        self.assert_settled(lua, 'EXCHANGE_READ_INDEPENDENT_OF_NETWORK_SAMPLE')
+
+    def test_mixed_research_facts_keep_failed_exchange_work(self):
+        self.check_exchange_delivery(fail_sample=True, fail_exchange=True)
+
+    def test_confirmed_sample_cannot_complete_failed_exchange_work(self):
+        self.check_exchange_delivery(fail_sample=False, fail_exchange=True)
+
+    def test_successful_exchange_read_completes_with_either_sample(self):
+        for failed in (False, True):
+            with self.subTest(fail_sample=failed):
+                self.check_exchange_delivery(fail_sample=failed, fail_exchange=False)
 
     def test_negative_route_evidence_does_not_close_held_research(self):
         lua = session()

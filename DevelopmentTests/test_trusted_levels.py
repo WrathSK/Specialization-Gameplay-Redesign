@@ -1,4 +1,4 @@
-"""6B.1. Real Store, management capacity and EffectiveFacts, simulated engine in Lua 5.1."""
+"""Real Store, management capacity and EffectiveFacts, simulated engine in Lua 5.1."""
 import unittest
 from unittest.mock import patch
 
@@ -34,6 +34,13 @@ def runtime():
     return vm
 
 
+def qualification_runtime():
+    vm = runtime()
+    with legacy_source_observation():
+        vm.globals().include('FactUse')
+    return vm
+
+
 class TrustedLevels(unittest.TestCase):
     def test_level_gates_and_same_turn_withdrawal(self):
         # 5 preallocated unassigned states and 4 professions x 4 levels x 5 capacities.
@@ -42,7 +49,7 @@ class TrustedLevels(unittest.TestCase):
                                ('COMMERCE', 'DISTRICT_COMMERCIAL_HUB')]:
             for capacity in range(5):
                 with self.subTest(kind=kind, capacity=capacity):
-                    runtime().execute(READERS + """
+                    qualification_runtime().execute(READERS + """
                     local kind,district,capacity=...
                     local function allocate(n)pool.Set(0,{[c:GetID()]=n})end
                     allocate(capacity)
@@ -56,6 +63,13 @@ class TrustedLevels(unittest.TestCase):
                      local function checkFacts(f)
                       assert(f.specialization==kind and f.potential==potential)
                       assert(f.activeStatus=='KNOWN' and f.active==level and not f.investmentPending)
+                      local q=SPCFactUse.Qualification(f,'COMMERCE',3)
+                      if kind=='COMMERCE' and level>=3 then
+                       assert(q.status=='CONFIRMED' and q.value==level)
+                      else
+                       assert(q.status=='NOT_APPLICABLE' and q.value==nil)
+                       assert(q.reason==(kind=='COMMERCE' and 'ACTIVE_REQUIRED' or 'IDENTITY_REQUIRED'))
+                      end
                      end
                      checkFacts(ef.Read(0,c))
                      checkFacts(batch.Facts(0,c))
@@ -114,6 +128,8 @@ class TrustedLevels(unittest.TestCase):
                  assert(not ok and tostring(why):find('CAPACITY_ENTRY_INVALID',1,true),tostring(why))
                 end
                 local batch=SPCRuntimeWork.New(P,shared)
+                rejected(ef.Read,0,c)
+                rejected(ef.Inspect,0,c,project)
                 rejected(current.Inspect,P,shared,0,c,project)
                 rejected(SPCSpecialistSupport.Inspect,P,shared,0,c,batch,project)
                 local report=current.Read(P,shared,0,c)
@@ -122,6 +138,55 @@ class TrustedLevels(unittest.TestCase):
                 Game.GetProperty=get
                 assert(batch.Facts(0,c).active==1)
                 """, value)
+
+    def test_unregistered_city_stops_before_qualification(self):
+        qualification_runtime().execute(READERS + """
+        local city=T.fresh(2)
+        local calls=0
+        local function qualify(f)
+         calls=calls+1
+         return SPCFactUse.Qualification(f,'COMMERCE',3)
+        end
+        local ok,why=pcall(ef.Inspect,0,city,qualify)
+        assert(not ok and tostring(why):find('FOUNDATION_EVIDENCE_PENDING',1,true))
+        assert(calls==0)
+        T.register(city)
+        local q=ef.Inspect(0,city,qualify)
+        assert(calls==1 and q.status=='NOT_APPLICABLE' and q.reason=='IDENTITY_REQUIRED')
+        """)
+
+    def test_commerce_qualification_waits_for_committed_investment(self):
+        # Observe the actual writes. This does not assume an intervening player action.
+        qualification_runtime().execute(READERS + """
+        T.complete(c,'DISTRICT_COMMERCIAL_HUB')
+        pool.Set(0,{[c:GetID()]=4});turn(4)
+        T.invest(c,8800);T.invest(c,8801)
+        local function check(level,pending)
+         local f=ef.Read(0,c)
+         assert(f.activeStatus=='KNOWN' and f.active==level and f.potential==level)
+         assert(f.investmentPending==pending)
+         local q=SPCFactUse.Qualification(f,'COMMERCE',3)
+         if pending then
+          assert(q.status=='UNKNOWN' and q.reason=='ACTIVE_UNAVAILABLE' and q.value==nil)
+         else
+          assert(q.status=='CONFIRMED' and q.value==level)
+         end
+        end
+        check(3,false)
+        local store=shared.CityProgressionStore
+        local write=store.WriteInvestment
+        local stages={}
+        store.WriteInvestment=function(pid,city,old,value)
+         local result=write(pid,city,old,value)
+         local stage=value.pending and value.pending.stage or 'COMMITTED'
+         stages[#stages+1]=stage
+         check(stage=='COMMITTED' and 4 or 3,stage~='COMMITTED')
+         return result
+        end
+        T.invest(c,8802)
+        assert(table.concat(stages,',')=='INTENT,CONSUMED_CONFIRMED,COMMITTED')
+        check(4,false)
+        """)
 
     def test_restructuring_keeps_potential_without_current_identity(self):
         for level in (2, 3, 4):
