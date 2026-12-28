@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1295
-Implementation Build: develop B619.647 / modinfo647. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1296
+Implementation Build: develop B620.648 / modinfo648. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
@@ -13,16 +13,25 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Review G3](#g3-collection-delivery) after verifying collection delivery, city receipts and error reporting. |
-| Source and installation | Develop B619.647 / modinfo647 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review G4](#g4-plot-city) after moving the city ID check into the building plot lookup. |
+| Source and installation | Develop B620.648 / modinfo648 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await Owner review of G3 on develop. The G2 diagnostic finding remains separate. No further implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner review of the G4 city ID check on develop. Leave all other findings unchanged. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="g4-plot-city"></a>
+### G4 · Building plot lookup
+
+**S1296 · B620.648 · LOCAL_SIMULATION_PASS.** The Owner approved moving the existing ID check into [plotCity](../../Mod/Standardization.lua). A normal return supplies one nonnegative integer for a matching owner or `nil`. The building callback still records lookup exceptions and keeps the owner's candidate cities on any unresolved lookup. The [acquisition contract](../Architecture/Specialization_v0.1_Architecture.md#industry-history-and-typed-knowledge-b233), two-turn recheck, history writes and [G2 diagnostic finding](#g2-exchange-delivery) are unchanged.
+
+**Local evidence.** The [acquisition tests](../../DevelopmentTests/test_template_acquisition.py) passed 13/13 scenarios on both [B619](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6a5dae4966027fad605cbb7ecb028dcf1a74e72a) and B620. A separate Lua 5.1 comparison matched 22 district and city-center lookup cases, including ID zero, and 14 acquisition cases covering delayed visibility, exceptions and direct city notifications. Injected values and errors establish fixture behavior only.
+
+The Standardization selection passed 35/35 methods. Because acquisition writes permanent city history, the broader `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` gate also ran. After updating the package test's two version pins, it passed 544/544 with Lua 5.1, stable inputs, no skips and no new static alarms. Snapshot SHA256 `7a613f70da4567323ddb41d754cc383bc0767faaa21717afcab97afaf07fd91a`. All 186 Lua files compiled and all 319 package references resolved. Checks overlap. No deployment or native test.
 
 <a id="g3-collection-delivery"></a>
 ### G3 · Collection delivery and audit failures

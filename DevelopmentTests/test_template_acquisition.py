@@ -97,7 +97,7 @@ class Acquisition(unittest.TestCase):
                 """, visible)
 
     def test_unknown_or_different_owner_keeps_owner_scope(self):
-        for problem in ('absent', 'foreign', 'throw'):
+        for problem in ('absent', 'foreign', 'throw', None, '102', -1, 1.5):
             with self.subTest(problem=problem):
                 industry().execute("""
                 local problem=...
@@ -105,18 +105,24 @@ class Acquisition(unittest.TestCase):
                 CityManager.GetDistrictAt=function()
                  if problem=='foreign'then
                   return {GetCity=function()return {GetOwner=function()return 3 end}end}
-                 elseif problem=='throw'then error('TEST_DISTRICT_LOOKUP',0)end
+                 elseif problem=='throw'then error('TEST_DISTRICT_LOOKUP',0)
+                 elseif problem~='absent'then
+                  local city={GetOwner=function()return 0 end,GetID=function()return problem end}
+                  return {GetCity=function()return city end}
+                 end
                 end
                 b.buildings[11]=true;added()
                 assert(H.ledger(b).learned.BUILDING_B and presence==1)
                 assert(unrelated>0 and std.pending['0:'..a:GetID()])
                 T.turn(3);flush(1);assert(next(std.pending)==nil)
-                if problem=='throw'then
-                 for _,e in ipairs(shared.ErrorLog.entries)do
-                  if e.label=='Standardization:Plot:0' and e.text:find('TEST_DISTRICT_LOOKUP')then return end
+                local logged=false
+                for _,e in ipairs((shared.ErrorLog or {}).entries or {})do
+                 if e.label=='Standardization:Plot:0'then
+                  assert(e.text:find('TEST_DISTRICT_LOOKUP'))
+                  logged=true
                  end
-                 error('missing native cause')
                 end
+                assert(logged==(problem=='throw'))
                 """, problem)
 
     def test_constructed_city_notice_recovers_after_a_native_exception(self):

@@ -788,14 +788,14 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "4a21ec2cfdcf523195d525653757bc2bd2cebd183393e0df9f1871cf1c0a5816",
+      "sha256": "d7d43236ba1eba8fc3960ed48f4d67ddf83ccbc90ed46d848daeff14279051db",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B620.648 G4 · Build identity only. See Status #g4-plot-city."
     },
     "Mod/Standardization.lua": {
-      "sha256": "803de4cff888a929bc749dfe200a434bc2d14d297ab41ee0b546187197be7532",
+      "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history.",
+      "provenance": "B620.648 G4 · Validate the city ID in the building plot lookup. See Status #g4-plot-city.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/StandardizationCatalog.lua": {
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "ad7d00372e10bbdeb8be8225decf2403f97fef67abbb05f36c4fe96a17d72815",
+      "sha256": "231de471511b579cf44ce1df4b58d49f7ecd3f86616ed80ff521c774e1b57157",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B620.648 G4 · Build identity only. See Status #g4-plot-city."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1295 D0079 A0228. G3 distinguishes city failures from interrupted collection callbacks. CurrentGameplay 544/544 locally. See Status #g3-collection-delivery.",
-  "source_runtime": "B619.647 / modinfo647 develop, 320 files.",
-  "tested_source_snapshot_sha256": "8286e25f708396ea2e550c63c8de645f5e094aa5675a3bb2960370502d0da04d"
+  "source_review": "S1296 D0079 A0228. G4 moves the existing city ID check into plotCity. CurrentGameplay 544/544 locally. See Status #g4-plot-city.",
+  "source_runtime": "B620.648 / modinfo648 develop, 320 files.",
+  "tested_source_snapshot_sha256": "7a613f70da4567323ddb41d754cc383bc0767faaa21717afcab97afaf07fd91a"
 }

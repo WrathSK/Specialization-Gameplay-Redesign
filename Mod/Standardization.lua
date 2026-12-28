@@ -303,13 +303,16 @@ function SPCStandardization.Start(P,shared,onResult)
  local function plotCity(x,y,pid)
   local district=CityManager.GetDistrictAt and CityManager.GetDistrictAt(x,y)
   local city=district and district:GetCity() or CityManager.GetCityAt and CityManager.GetCityAt(x,y)
-  if city and city:GetOwner()==pid then return city:GetID()end
+  if not city or city:GetOwner()~=pid then return nil end
+  local cid=city:GetID()
+  if type(cid)=='number' and cid>=0 and cid%1==0 then return cid end
+  return nil
  end
  hook(Events,'BuildingAddedToMap',function(x,y,bid,pid)
   local id=eligibleBuilding(pid,bid);if not id then return end
   local player=Players[pid];if not player then return end
   local ok,cid=pcall(plotCity,x,y,pid)
-  if ok and type(cid)=='number' and cid>=0 and cid%1==0 then
+  if ok and cid~=nil then
    enqueue(pid,cid,id,'BUILDING_ADDED_RECHECK')
   else
    if not ok then SPCSafeCallbacks.Record(shared,'Standardization:Plot:'..pid,cid)end
