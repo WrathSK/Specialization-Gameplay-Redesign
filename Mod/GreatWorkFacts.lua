@@ -278,7 +278,7 @@ function F.Start(P,shared)
   end
   return result -- processed/validated facts, not a claim that every benefit applied
  end
- local function current(pid,cid)
+ local function current(pid,cid,consume)
   if not P.IsTestPlayer(pid) then return nil end
   local r=cities[cid];if not r then return nil end
   local ok,same=pcall(function()
@@ -286,30 +286,61 @@ function F.Start(P,shared)
    if not c then return false end
    local ref=reference(c);return c:GetOwner()==pid and ref==r.reference
   end)
-  if ok and not same then invalidate(cid);return nil end
-  if not ok then r.availability='UNKNOWN';d.state='UNKNOWN' end
-  return r
+  if ok and not same then
+   if consume then invalidate(cid)end
+   return nil
+  end
+  if not ok then
+   if consume then
+    r.availability='UNKNOWN';d.state='UNKNOWN'
+    SPCSafeCallbacks.Record(shared,'GreatWorkFacts:Current:'..pid..':'..cid,same)
+   end
+   return r,'UNKNOWN'
+  end
+  return r,r.availability
  end
  local function copy(v)
   if type(v)~='table' then return v end
   local out={};for k,x in pairs(v)do out[k]=copy(x)end;return out
  end
- function d.Read(pid,cid)return copy(current(pid,cid)) end
- function d.Summary(pid,cid)
-  local r=current(pid,cid)
-  return r and {reference=r.reference,hasConfirmed=r.hasConfirmed,availability=r.availability,eraCount=r.eraCount,count=r.count,modifierExcludedCount=r.modifierExcludedCount,unknownCategoryCount=r.unknownCategoryCount} or nil
+ local function summary(r,availability)
+  return r and {reference=r.reference,hasConfirmed=r.hasConfirmed,availability=availability,eraCount=r.eraCount,count=r.count,modifierExcludedCount=r.modifierExcludedCount,unknownCategoryCount=r.unknownCategoryCount} or nil
+ end
+ -- Only consumer reads and lifecycle events can retire an old reference.
+ function d.Summary(pid,cid)return summary(current(pid,cid,true))end
+ function d.Read(pid,cid,compact)
+  local r,availability=current(pid,cid)
+  if compact then return summary(r,availability)end
+  if not r then return nil end
+  local out=copy(r);out.availability=availability;return out
+ end
+ -- One reference check per contributing city for the duration of a report.
+ local function reportReader(pid)
+  local seen={}
+  return function(cid)
+   local item=seen[cid]
+   if not item then
+    local r,availability=current(pid,cid)
+    if not r then return nil end
+    item={row=r,availability=availability}
+    seen[cid]=item
+   end
+   return item.row,item.availability
+  end
  end
  function d.Domestic(pid,era)
   if not P.IsTestPlayer(pid)then return nil end
   local out={revision=d.revision,availability=d.state,universeComplete=catalog.complete,eras={}}
+  local read=reportReader(pid)
   for key,source in pairs(index)do if not era or key==era then
    local rows={};for cid,n in pairs(source)do
-    local r=current(pid,cid)
-    if r then rows[cid]={count=n,reference=r.reference,availability=r.availability,name=r.name}end
+    local r,availability=read(cid)
+    if availability~='KNOWN'then out.availability='UNKNOWN'end
+    if r then rows[cid]={count=n,reference=r.reference,availability=availability,name=r.name}end
    end
    out.eras[key]=rows
   end end
-  out.availability=d.state;return out
+  return out
  end
  local reasons={UNSUPPORTED_TYPE='不在已支持目录',CATEGORY_METADATA='类别元数据变化',ERA_UNAVAILABLE='时代不可确认',UNREVIEWED_ERA='时代不在已审阅来源'}
  local function label(tableName,key)
@@ -317,10 +348,12 @@ function F.Start(P,shared)
   return Locale and Locale.Lookup and Locale.Lookup(name) or tostring(name)
  end
  function d.Describe(pid,cid,detail,page)
-  local r=current(pid,cid)
+  local read=reportReader(pid)
+  local r,availability=read(cid)
+  local complete=d.state=='VERIFIED' and catalog.complete and availability=='KNOWN'
   if not r then return '巨作事实：尚未确认本城馆藏。\n等待后台读取；UNKNOWN不是0。' end
   if not r.hasConfirmed then return '巨作事实：本城馆藏尚未确认。\nUNKNOWN不是0；等待后台复核。' end
-  local lines={'巨作事实｜'..(Locale and Locale.Lookup and Locale.Lookup(r.name) or r.name)..'｜'..(r.availability=='KNOWN' and '已确认' or '待复核（保留最近确认值）'),
+  local lines={'巨作事实｜'..(Locale and Locale.Lookup and Locale.Lookup(r.name) or r.name)..'｜'..(availability=='KNOWN' and '已确认' or '待复核（保留最近确认值）'),
    '合格 '..r.count..' 件｜覆盖 '..r.eraCount..' 个历史时代'}
   local eras={};for era in pairs(r.eras)do eras[#eras+1]=era end;table.sort(eras)
   for _,era in ipairs(eras)do lines[#lines+1]=label('Eras',era)..'：'..r.eras[era]..' 件'end
@@ -336,17 +369,18 @@ function F.Start(P,shared)
    local universe={};for era in pairs(catalog.eras)do universe[#universe+1]=era end;table.sort(universe)
    for _,era in ipairs(universe)do
     local sources={};for cityID,n in pairs(index[era] or {})do
-     local other=current(pid,cityID)
+     local other,state=read(cityID)
+     if state~='KNOWN'then complete=false end
      if other then sources[#sources+1]=(Locale and Locale.Lookup and Locale.Lookup(other.name) or other.name)..' '..n..'件' end
     end
     table.sort(sources)
-    rows[#rows+1]=label('Eras',era)..' 国内来源：'..(#sources>0 and table.concat(sources,'、') or (d.state=='VERIFIED' and catalog.complete and '无' or '未确认'))
+    rows[#rows+1]=label('Eras',era)..' 国内来源：'..(#sources>0 and table.concat(sources,'、') or (complete and '无' or '未确认'))
    end
    local pages=math.max(1,math.ceil(#rows/6));local number=((page or 1)-1)%pages+1
    lines[#lines+1]='作品 / 国内来源 '..number..'/'..pages..'（右键继续）'
    for i=(number-1)*6+1,math.min(#rows,number*6)do lines[#lines+1]=rows[i]end
   end
-  if d.state~='VERIFIED' or not catalog.complete then lines[#lines+1]='国内来源尚未完全确认；不将缺项判为不存在。' end
+  if not complete then lines[#lines+1]='国内来源尚未完全确认；不将缺项判为不存在。' end
   if d.lastError then lines[#lines+1]='待复核：'..d.lastError end
   local labels={CultureAesthetic='风雅熏陶',CultureMeaning='意义延展',CultureInspiration='巨作启迪'}
   for _,name in ipairs(order)do local s=consumers[name]

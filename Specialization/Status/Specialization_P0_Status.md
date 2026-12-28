@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1285
-Implementation Build: develop B611.639 / modinfo639. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0222
+Status Revision: S1286
+Implementation Build: develop B612.640 / modinfo640. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0223
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,12 +13,12 @@ Work State: AUDIT_REMAINDER_AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Check collection report isolation, then finish the historical and release review](#audit-remainder). |
-| Source and installation | Develop B611.639 / modinfo639 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Finish the historical evidence and release review](#audit-remainder). |
+| Source and installation | Develop B612.640 / modinfo640 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Continue with the remaining report boundaries and part 9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Complete part 9 on develop and hand back the full technical review to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -53,7 +53,15 @@ Capacity changes keep the immediate marker update for every listed city and the 
 
 **Runtime Impact Contract · 8A.** DistrictCompleteness.ReadFacts alone may publish a compact D value. Read supports detail and report summaries. Reuse current raw evidence from a business read and its revision only when the values match. Give a report miss its own bounded state, errors and invalidation. No promotion of report observations, clearing business dirtiness or eviction of business entries. Check Aesthetic, Apply, Infrastructure, Chair and Exchange, including receiver cities. Test cold reports, 8/9/32 rotation, 2048/2049 overflow, failed capture, dirty, load, replacement, write fences, reentry and a changed value without an event. Queue information is presentation evidence. Keep its failures out of the eligibility calculation.
 
+**Runtime Impact Contract · 8B.** GreatWorkFacts owns confirmed inventory, input revision and pending delivery. Collection reports and both Aesthetic views must hide a mismatched reference and present an unreadable one as unknown without changing those facts. Keep Store exits, real input changes and consumer reads authoritative. Exercise self and domestic sources, failed tickets, reset, repeated detail queries and the next genuine delivery.
+
 #### Verification in develop
+
+**S1286 · B612.640 · 8B** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/92ced5ff34e79628f11d8a459bbd84bb396c8b29). Isolate collection reports from reference invalidation and delivery.
+
+Five targeted methods failed under B611 and passed here. A mismatched selected city or domestic source no longer drops a pending ticket via a report. A failed native lookup shows local uncertainty and leaves the accepted inventory and sequence untouched. Formal consumer reads still retire mismatched references and preserve the cause of an exception. Both Aesthetic reports use one observation. A subsequent real sample still updates effects. The same two historical duplicate Start cases remain outside the current contract.
+
+CurrentGameplay 458/458 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `39a4ae9f0517df140ec63f8b6c534a6ddb6d749efb1426007161a8849259874d`. No native run.
 
 **S1285 · B611.639 · 8A** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/d5ef99796e7d9692cc621c511ae5903dba9ab6a8). Separate detailed and summary reports from production district publications.
 

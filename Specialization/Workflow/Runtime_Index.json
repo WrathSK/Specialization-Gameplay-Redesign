@@ -124,9 +124,9 @@
       "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "53c0590d8e03ac7d1eb3e8746bad92365fa03e2572ec5d8c71894aaea03e3606",
+      "sha256": "fb5b15b38469d213e61ac34f80413abbb10f6340e16fd96de4b8b71806563403",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
+      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -551,9 +551,9 @@
       "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "7baa1e0ba525db0e3180be8bd3dad320285899dcb5c2c542e486f0ee20af5073",
+      "sha256": "8fe8e0fa39b32841c12c212316c1259f233c6d7f83008a299f532e7603faebbe",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "47956e289305ad65b96849b7ff8ffd6772f1c9e56c2256dd6051cac356e2f1a8",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "f2cc50a07f344db81e69483010b8224f98e1984c513428d26ad7e0fbb3fcc926",
+      "sha256": "95c0ac701c1b4619effd44ac5fd0acacc3478ee00c71573bc67750317154338c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
+      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "93d1e525f9c1f4a7dbb857e9fc843e27b764c6095dce83126433cb592375a171",
+      "sha256": "66ec9d5aa80a2c3385609a3400d86dfdd70410c2f6ca5b441bf89be6484a8b79",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
+      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1285 D0079 A0222. 8A. CurrentGameplay 453/453 locally. See Status #audit-remainder.",
-  "source_runtime": "B611.639 / modinfo639 develop, 320 files.",
-  "tested_source_snapshot_sha256": "640cabd03f22ae1d2fbb63ae4ec7b3140a4a7245959debd29e0d66154421e6a2"
+  "source_review": "S1286 D0079 A0223. 8B. CurrentGameplay 458/458 locally. See Status #audit-remainder.",
+  "source_runtime": "B612.640 / modinfo640 develop, 320 files.",
+  "tested_source_snapshot_sha256": "39a4ae9f0517df140ec63f8b6c534a6ddb6d749efb1426007161a8849259874d"
 }

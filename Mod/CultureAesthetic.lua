@@ -106,8 +106,9 @@ function M.Start(P,shared)
    error('AE_FACT_UNKNOWN',0)
   end
   local gw
-  if SPCCultureAestheticModel.Eligible(f) then
-   gw=shared.GreatWorkFacts.Summary(pid,c:GetID())
+  if detail or SPCCultureAestheticModel.Eligible(f) then
+   if scope then gw=shared.GreatWorkFacts.Summary(pid,c:GetID())
+   else gw=shared.GreatWorkFacts.Read(pid,c:GetID(),not detail)end
    if gw and gw.hasConfirmed then assert(gw.reference==(reference or SPCNetworkInput.Reference(c)),'AE_WORKS_REFERENCE_CHANGED')end
   end
   local p=SPCCultureAestheticModel.Plan(f,gw,nil)
@@ -116,7 +117,7 @@ function M.Start(P,shared)
    view=reader(pid,c,f.token)
    p=SPCCultureAestheticModel.Plan(f,gw,view,detail)
   end
-  return p,f,view
+  return p,f,view,gw
  end
  local function reconcile(pid,c)
   validate();local key=cityKey(pid,c);local nativeRef=SPCNetworkInput.Reference(c);local old=d.records[key]
@@ -215,7 +216,7 @@ function M.Start(P,shared)
   local ok,text=pcall(function()
    validate()
    local reader=detail and shared.DistrictCompleteness.Read or shared.DistrictCompleteness.ReadSummary
-   local p=plan(pid,c,reader,detail);local yes,healthy=installed(c);local raw=0;local matched=true
+   local p,_,_,gw=plan(pid,c,reader,detail);local yes,healthy=installed(c);local raw=0;local matched=true
    local amounts={};for plot,object in pairs(plots(c))do
     amounts[plot]=readAmount(object);raw=raw+amounts[plot]
     if amounts[plot]~=(p.amounts[plot] or 0)then matched=false end
@@ -238,7 +239,7 @@ function M.Start(P,shared)
    end
    if detail then
     local rows={}
-    local gw=shared.GreatWorkFacts.Read(pid,c:GetID());local eras={}
+    local eras={}
     for era in pairs(gw and gw.eras or {})do local r=P.Info('Eras',era);eras[#eras+1]=Locale.Lookup(r and r.Name or era)end;table.sort(eras)
     if #eras>0 then lines[#lines+1]='本城时代：'..table.concat(eras,'、')end
     for _,b in ipairs(p.rows)do

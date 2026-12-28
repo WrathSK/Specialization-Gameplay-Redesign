@@ -468,7 +468,12 @@
       "test_district_reports.ReportReaders.test_aesthetic_short_and_long_report_do_not_use_business_reader",
       "test_refactor_s6a.Cache.test_report_miss_failure_preserves_business_without_fabricating_detail_or_idle_retry",
       "test_shared_d_fact_read.SharedDFactRead.test_same_turn_dirty_new_turn_and_hit",
-      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree"
+      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree",
+      "test_collection_reports.Inventory.test_current_and_peer_reference_loss_cannot_prune_production_tickets",
+      "test_collection_reports.Inventory.test_unreadable_reference_is_local_unknown_and_keeps_original_ack",
+      "test_collection_reports.Inventory.test_consumer_and_lifecycle_still_own_confirmed_loss",
+      "test_collection_reports.Inventory.test_one_reference_observation_per_city_in_multi_era_reports",
+      "test_collection_reports.Aesthetic.test_both_reports_cannot_withdraw_and_next_real_update_still_applies"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3260,7 +3265,8 @@
       "test_runtime_isolation.ProductionSeparation",
       "test_culture_insights_report",
       "test_great_work_delivery.Transport",
-      "test_great_work_delivery.CityReceipts"
+      "test_great_work_delivery.CityReceipts",
+      "test_collection_reports.Inventory"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -3547,7 +3553,8 @@
       "test_fact_read_failures.Culture",
       "test_culture_eligibility.CultureEligibility",
       "test_great_work_delivery.CityReceipts",
-      "test_district_reports.ReportReaders"
+      "test_district_reports.ReportReaders",
+      "test_collection_reports.Aesthetic"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3600,7 +3607,9 @@
       "test_refactor_s5d4c5",
       "test_refactor_s9b2",
       "test_great_work_delivery.Transport",
-      "test_great_work_delivery.CityReceipts"
+      "test_great_work_delivery.CityReceipts",
+      "test_collection_reports.Inventory",
+      "test_collection_reports.Aesthetic"
     ],
     "Mod/CultureMeaning.lua": [
       "test_refactor_s5d4c5",

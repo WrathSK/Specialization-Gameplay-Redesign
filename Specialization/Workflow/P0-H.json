@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0222",
-    "status": "S1285",
-    "runtime": "B611.639 / modinfo639",
+    "architecture": "A0223",
+    "status": "S1286",
+    "runtime": "B612.640 / modinfo640",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Continue with the remaining report boundaries and part 9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
+  "goal": "Complete part 9 on develop and hand back the full technical review to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
   "implementation_authorized": true,
   "context": [
     {
@@ -425,6 +425,7 @@
     }
   ],
   "dependencies": [
+    "8B. Reports observe current collection references without changing production facts. Formal readers and lifecycle handlers still own invalidation.",
     "8A. Only ReadFacts publishes D. Reports reuse current evidence or observe independently. A newly observed value may lack a business revision.",
     "7D. SampleLifecycle owns retries and the verified input. Industry and Research Cross keep their existing proof and turn requirements.",
     "7C. GreatWorkFacts confirms validated samples separately from receipt. Each collection owner identifies its failed cities. D no longer wakes Inspiration in normal operation.",
@@ -487,6 +488,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1286 · B612.640 · 8B. CurrentGameplay 458/458 locally. Isolate collection reports from reference invalidation and delivery. See Status #audit-remainder.",
     "S1285 · B611.639 · 8A. CurrentGameplay 453/453 locally. Separate detailed and summary reports from production district publications. See Status #audit-remainder.",
     "S1284 · B610.638 · 7D. CurrentGameplay 438/438 locally. Settle verified returns and final timeouts in both samplers. Retain failures across cached retries. See Status #audit-remainder.",
     "S1283 · B609.637 · 7C. CurrentGameplay 430/430 locally. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. See Status #audit-remainder.",
@@ -575,7 +577,7 @@
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B611 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B612 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

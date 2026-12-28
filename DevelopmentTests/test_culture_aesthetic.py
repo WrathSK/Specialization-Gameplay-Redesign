@@ -122,7 +122,11 @@ shared={EffectiveFacts=(function(t)local function fresh(_,r)return r()end;t.With
 end},GreatWorkFacts={Summary=function(pid,id)
  local c=Players[pid]:GetCities():FindID(id)
  return c and {eraCount=c.eras,availability=c.worksUnknown and 'UNKNOWN' or 'KNOWN',hasConfirmed=not c.neverConfirmed,reference=SPCNetworkInput.Reference(c)}
-end,Read=function(pid,id)return {eras={ERA_CLASSICAL=1,ERA_MEDIEVAL=1}}end},NetworkBridge={ConnectedKinds=function()return {RESEARCH=true,CULTURE=true}end},
+end,Read=function(pid,id,compact)
+ local row=shared.GreatWorkFacts.Summary(pid,id)
+ if row and not compact then row.eras={ERA_CLASSICAL=1,ERA_MEDIEVAL=1}end
+ return row
+end},NetworkBridge={ConnectedKinds=function()return {RESEARCH=true,CULTURE=true}end},
  CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){RegisterExit=function(n,f)assert(not exits[n]);exits[n]=f end,RegisterReturn=function(n,f)assert(not returns[n]);returns[n]=f end,
  IsExitTarget=function(c,loss)return loss.confirmed==true and c.id==loss.targetID and c.owner~=loss.origin.owner end}}
 -- Fixture-only direct notification adapter for older single-consumer model cases.

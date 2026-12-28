@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0222
+# Specialization v0.1 Architecture — A0223
 
 Document Owner: Codex
-Architecture Revision: A0222
+Architecture Revision: A0223
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -213,6 +213,8 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 **Collection delivery.** [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) stops transport retries once both endpoints process the sequence. Only [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) can mark its sequence accepted. An accepted sample can contain an unavailable city and still suppress a duplicate. A rejected one leaves the next real dirty observation eligible, even with identical content. A failed ability does not request a UI rescan. Epoch, input revision, generation, turn and bounded retry rules still apply. The retired pair remains separate.
 
 [The four consumers](../../Mod/RuntimeWork.lua) read current facts for the notified IDs. Startup can require one player pass. A normal return names only cities still awaiting delivery and retains their causes. A whole-call exception leaves every unconfirmed ID pending. A new accepted sample can deliver them, including one with equal facts. The exact pending entry protects changes received during the call. Inspiration depends on current level and era diversity. District depth changes alone reach Aesthetic and Meaning. Inspiration retains its native health hooks, startup and player turn checks and the existing structural fallback when DistrictCompleteness did not start.
+
+**Collection reports.** GreatWorkFacts.Summary is the production read and may retire a confirmed stale city reference. Read, Domestic and Describe check references for their own output. They can hide a different holder or flag an unavailable source without changing the inventory, revision, notification tickets or input scope. Both Aesthetic views consume the report read. Detail reuses the same observation for era labels.
 
 **Culture eligibility.** Each reader and its model share the same identity and ACTIVE threshold. [Aesthetic](../../Mod/CultureAestheticModel.lua) requires Culture III. [Meaning](../../Mod/CultureMeaningModel.lua), [Inspiration](../../Mod/CultureInspirationModel.lua) and [Insights Tourism](../../Mod/CultureInsightsTourism.lua) require Culture IV. Only eligible cities need the additional collection or history read. Each effect still owns its checks on those inputs. The [Aesthetic report](../../Mod/CultureAesthetic.lua) handles an unavailable level before calling the model. It leaves the installed effect and the production delivery state untouched.
 
