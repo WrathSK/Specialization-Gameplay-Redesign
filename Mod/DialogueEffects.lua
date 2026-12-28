@@ -228,14 +228,7 @@ function SPCDialogueEffects.Start(P,shared)
  end)
  shared.GreatWorkFacts.RegisterConsumer('DialogueEffects',function(pid,changed)
   if not P.IsTestPlayer(pid)then return end
-  local failure
-  for _,cid in ipairs(changed)do
-   local ok=d.Audit({player=pid,city=cid})
-   if not ok or d.errors[key(pid,cid)] or d.error or d.auditError then failure='DIALOGUE_COLLECTION_DELIVERY_PENDING'end
-  end
-  -- The real provider retries only on a new accepted sample, including equal facts.
-  -- A queued/broken projection must not acknowledge successful consumer delivery.
-  assert(not failure,failure)
+  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,false,'DIALOGUE_COLLECTION_DELIVERY_PENDING')
  end)
  local function owns(index)return ownedIndex[index]==true end -- loaded definitions already validated once
  -- DC deliberately excludes internal carriers. This writer owns health recovery.

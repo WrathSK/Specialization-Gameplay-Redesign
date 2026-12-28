@@ -64,6 +64,36 @@ function SPCRuntimeWork.AuditCityOwned(city,pid,taking)
  if taking then assert(type(owner)=='number','RUNTIME_AUDIT_OWNER_UNAVAILABLE')end
  return owner==pid
 end
+-- A collection callback returns nil on success or the failed cities and
+-- their causes. Startup still owns a single player audit. Once started, an
+-- individual failure cannot consume or replay another city's work.
+function SPCRuntimeWork.DeliverCollection(shared,d,pid,ids,initial,code)
+ local failed
+ local function retain(cid,why)
+  failed=failed or {};failed[cid]=why
+ end
+ local function cause(cid)
+  return d.errors[pid..':'..cid] or d.auditError or d.error
+ end
+ if initial then
+  assert(d.Audit({player=pid}) and d.ready and not d.error and not d.auditError,d.auditError or d.error or code)
+  for _,cid in ipairs(ids)do
+   local why=cause(cid);if why then retain(cid,why)end
+  end
+ else
+  for _,cid in ipairs(ids)do
+   local ok,done=pcall(d.Audit,{player=pid,city=cid})
+   if not ok then
+    SPCSafeCallbacks.Record(shared,code..':'..pid..':'..cid,done)
+    retain(cid,tostring(done))
+   else
+    local why=cause(cid)
+    if why or not done or not d.ready then retain(cid,why or code)end
+   end
+  end
+ end
+ return failed
+end
 -- A refused id-only delivery can predate the first Network input. Capture
 -- the Store locator at refusal, never by looking up the id during renewal.
 local function captureHolder(shared,scope,id)

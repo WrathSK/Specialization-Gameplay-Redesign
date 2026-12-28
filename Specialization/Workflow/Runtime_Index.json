@@ -124,9 +124,9 @@
       "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "e0df55128663ea4a04b9c4d3506a9a4bd0a52f3e82352aeccd5665d5f6054f0f",
+      "sha256": "ac61c28e393e0a3d16b7d9d84f69c2471dd17c3c03164c469f2963d80c259a78",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2a. Use the model eligibility rule and stop an unavailable report before calculation. S1276."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -139,9 +139,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureInspiration.lua": {
-      "sha256": "0a28aeba77a0c199ba48d4b28cc23e41170447c521fd25201044b5321bed6ed6",
+      "sha256": "25c6f970322c689db540f021ee0b0fd35e4553e214cd92b3da261eef6dcde9bb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/CultureInspirationModel.lua": {
       "sha256": "f63f5120ccd906211b7668c0cc48e93cd4d43fda77216e057c373f73e3b8238f",
@@ -149,9 +149,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "29336585f74fe7ae846028ed438acd443ad4ef0c40233ee86aae2025150c042e",
+      "sha256": "5e32a51531706b423a19fb42453d7984c6a430a4b25b8aaec70406ca238d2517",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "8f4e75673afaeea3d792ddedbbf1e9fff1d73c78c3223d2c87f41e0b052f186f",
@@ -462,9 +462,9 @@
       "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
-      "sha256": "6ff9f8b5edc27e50b74278de749e919a96a703697e9432894b0b72b59bf691a0",
+      "sha256": "efed86ddc7da9d7d529a9c027e30a8aab47115438811587b1753895cfaac7fc2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2b. Preserve the causes of current fact, history and validation failures before reconciliation continues. S1276."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/DialogueProjectModel.lua": {
       "sha256": "8909380cdeeac6ded73eb144a6e9cf34ed89d3d025c3bb0c20bea772bdd940b8",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "1a5d7c62c1d6352996db80e556d53c87792c6a218c4769d9dff9c2a37e412337",
+      "sha256": "55326c25907e115c5dbdbb9ed43d6e0fb91dde9623cff3eef6322091b4b1aa03",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B599.627 Reserve the fourth direct destruction duty for Restructuring. S1272."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -551,9 +551,9 @@
       "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "e46888d053c920194a47bf78ab77fcc116ef0b79b0e0cdf2c1709d27e7fa5652",
+      "sha256": "7baa1e0ba525db0e3180be8bd3dad320285899dcb5c2c542e486f0ee20af5073",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "47956e289305ad65b96849b7ff8ffd6772f1c9e56c2256dd6051cac356e2f1a8",
@@ -762,9 +762,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "441f361750bb95cd228effc4653a2a40d07815b07628eb58b90f2e170c07a90e",
+      "sha256": "4732db0e7de5c324e8b16e2094f82e5b4bdd75eb42f27f3a3dbbe0d32b0285c9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B591.619 Use the protected RuntimeCore callback for audits and targeted dispatch. S1264."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "2da51a00e9e87dc6b6e7dcdad570c317e4318f8089a5259fa368bd9173381348",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "bc6e4c08557f7c31bc30af86c59b10faad906e0640ecbb019156405173d27ff9",
+      "sha256": "2df89af856dbe5c8b1ad43546a1a48f249f80e0598c3aa11ba949ef5ac6ae35a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -1144,9 +1144,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "6a618bad2549a70d61d6f5035a3247439a065785333bd6b3507b7e251990cf18",
+      "sha256": "1cf166df3178eb8eb6c32b3bc7437e09919d90d000d62a37eac62fd25d732223",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1412,9 +1412,9 @@
       "provenance": "B589.617 4B. Keep prior held entries private and retire only matching covered tickets on accepted ordered delivery. S1262."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "6141714294c527f1845c0342f4059c99b37375c449c951c942954c0d84b148db",
+      "sha256": "0e4f0972434f7ce99875b36d3947dedb0e27614b9472860cac72a2080df75e0e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "5d700ffb099ed21c18c3924101cba459ca40d43eb4191866955e4640afd6ac25",
+      "sha256": "a91668e396828cf6e393a90d9be9675122563e855ba1804a18781b5f302e8788",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
+      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1282 D0079 A0219. 7B. CurrentGameplay 420/420 locally. See Status #audit-remainder.",
-  "source_runtime": "B608.636 / modinfo636 develop, 320 files.",
-  "tested_source_snapshot_sha256": "445a9f7699f5e2965f78f520b611f3debff472c1b17a56725b45a4fcc7194d65"
+  "source_review": "S1283 D0079 A0220. 7C. CurrentGameplay 430/430 locally. See Status #audit-remainder.",
+  "source_runtime": "B609.637 / modinfo637 develop, 320 files.",
+  "tested_source_snapshot_sha256": "cdcb794384d8d178bbe4ab08452c32a256e145eb17c170d7d520fb87a5d5ff0d"
 }

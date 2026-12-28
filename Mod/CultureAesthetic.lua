@@ -277,15 +277,7 @@ function M.Start(P,shared)
      and w.reference==SPCNetworkInput.Reference(c)then ready('CONFIRMED_WORKS');initial=true;break end
    end
   end
-  local failure
-  if initial then
-   if not d.Audit({player=pid})then failure=true end
-  else
-   for _,cid in ipairs(changed)do if not d.Audit({player=pid,city=cid})then failure=true end end
-  end
-  for _,cid in ipairs(changed)do if d.errors[pid..':'..cid]then failure=true end end
-  -- Equal fresh samples may recover a failed/queued delivery. Idle cannot.
-  assert(not failure and d.ready and not d.error and not d.auditError,'AE_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,initial,'AE_COLLECTION_DELIVERY_PENDING')
  end)
  local store=shared.CityProgressionStore
  if store then

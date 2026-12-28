@@ -52,7 +52,8 @@ class CultureProjection(unittest.TestCase):
          local ok=apply(scope);shared.GreatWorkFacts.Summary=summary;return ok
         end
         resetAudits()
-        fc.Emit({owner=0,cityID=1,kinds={'D'},cause='RELATED_DEPTH'})
+        -- A level change reaches both owners. Only Meaning consumes D.
+        fc.Emit({owner=0,cityID=1,kinds={'ACTIVE'},cause='CAPACITY_CHANGED'})
         pp()
         assert(fc.errors.Binding_CultureMeaning and not fc.errors.Binding_CultureInspiration)
         assert(finalAmount(a,'SCIENCE')==3 and inspiration(a)==6)
@@ -94,13 +95,13 @@ class CultureProjection(unittest.TestCase):
         l=self.fixture(real=True,ready=False);l.execute("assert(not meaning.ready and not ins.ready);sample(1,1,1);assert(meaning.ready and ins.ready and not meaning.initializing and not ins.initializing and finalAmount(a,'SCIENCE')==3 and inspiration(a)==3)")
     def test_confirmed_removed_city_cleans_session_errors(self):
         l=self.fixture();l.execute("meaning.errors['0:1']='OLD';ins.errors['0:1']='OLD';table.remove(cities,1);fire('CityRemovedFromMap',0,1);pp();assert(not meaning.records['0:1'] and not ins.records['0:1'] and not meaning.errors['0:1'] and not ins.errors['0:1'] and finalAmount(b,'SCIENCE')==3 and inspiration(b)==6)")
-    def test_real_building_D_updates_three_consumers_once(self):
-        l=self.fixture();l.execute("resetAudits();building(a,'BUILDING_RESEARCH_LAB',a.ds[6],false);fire('BuildingRemovedFromMap',a.ds[6].x,0,GameInfo.Buildings.BUILDING_RESEARCH_LAB.Index,0);pp();assert(finalAmount(a,'SCIENCE')==1 and finalAmount(b,'SCIENCE')==3 and inspiration(a)==6 and audits.CultureMeaning==1 and audits.CultureInspiration==1 and audits.CultureAesthetic==1)")
+    def test_real_building_D_updates_only_depth_readers_once(self):
+        l=self.fixture();l.execute("resetAudits();building(a,'BUILDING_RESEARCH_LAB',a.ds[6],false);fire('BuildingRemovedFromMap',a.ds[6].x,0,GameInfo.Buildings.BUILDING_RESEARCH_LAB.Index,0);pp();assert(finalAmount(a,'SCIENCE')==1 and finalAmount(b,'SCIENCE')==3 and inspiration(a)==6 and inspiration(b)==6 and audits.CultureMeaning==1 and not audits.CultureInspiration and audits.CultureAesthetic==1)")
     def test_inspiration_has_no_business_depth_dependency(self):
         l=self.fixture();l.execute("shared.DistrictCompleteness.ReadFacts=function()error('DEPTH_MUST_NOT_BE_READ_BY_INSPIRATION')end;a.eras=8;refresh();assert(inspiration(a)==24 and not ins.errors['0:1'])")
     def test_foreign_health_and_unowned_ids_create_no_work(self):
         l=self.fixture();l.execute("resetAudits();gp('BuildingPillageStateChanged',3,1,ownID('CultureMeaning',a),true);gp('BuildingPillageStateChanged',3,1,ownID('CultureInspiration',a),true);pp();assert(not next(audits))")
     def test_inspiration_no_D_startup_keeps_structural_fallback(self):
-        c=Context();c.load('CultureInspiration');c.execute("P={Field=function(t,k)return t[k]end,IsTestPlayer=function(pid)return pid==0 end};shared.CultureInspirationProbe={retired=true};shared.GreatWorkFacts={RegisterConsumer=function()end};shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){RegisterExit=function()end,RegisterReturn=function()end};SPCCultureInspiration.Start(P,shared);assert(not shared.DistrictCompleteness and Events.DistrictPillaged.Count()==1 and Events.DistrictBuildProgressChanged.Count()==1);P.Count=function(k)counts[k]=(counts[k]or 0)+1 end;Events.DistrictBuildProgressChanged.Fire(0,77,1);assert(counts.scope_city==1 and not shared.CultureInspiration.ready)")
+        c=Context();c.load('CultureInspiration');c.execute("P={Field=function(t,k)return t[k]end,IsTestPlayer=function(pid)return pid==0 end,Observe=function(k,n)assert(k=='dispatch' and n=='DistrictBuildProgressChanged')end};shared.CultureInspirationProbe={retired=true};shared.GreatWorkFacts={RegisterConsumer=function()end};shared.CityProgressionStore=(function(t)t.ReferenceToken=t.ReferenceToken or function(c)return c.GetProperty and c:GetProperty([[SPC_DEV_BINDING_B013_TOKEN]])or nil end;t.ExitCompleted=t.ExitCompleted or function()return true end;return t end){RegisterExit=function()end,RegisterReturn=function()end};SPCCultureInspiration.Start(P,shared);assert(not shared.DistrictCompleteness and Events.DistrictPillaged.Count()==1 and Events.DistrictBuildProgressChanged.Count()==1);P.Count=function(k)counts[k]=(counts[k]or 0)+1 end;Events.DistrictBuildProgressChanged.Fire(0,77,1);assert(counts.scope_city==1 and not shared.CultureInspiration.ready)")
 
 if __name__=='__main__':unittest.main()

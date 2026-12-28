@@ -89,7 +89,9 @@ local function refresh()
  local data=ok and table.concat(rows,';') or ''
  local factData,refData=table.concat(facts),table.concat(refs)
  local key=turn..':'..tostring(ok)..':'..data..':'..table.concat(signature,';')..':'..adjData..':'..adjCount..':'..epoch..':'..refData..':'..factData
- if sent~=key or not s.Dialogue.ready then
+ -- Both processed ACKs stop transport retries. Only accepted facts can
+ -- suppress a later equal collection on a real dirty event.
+ if sent~=key or s.GreatWorkFacts.acceptedSeq~=seq or not s.Dialogue.ready then
   seq=math.max(seq,ack)+1;sent=key
   local packet={OnStart='SPC_P0_Request',Action='DIALOGUE_SAMPLE',Token=P.VERSION..':dialogue:'..seq,Generation=generation,Seq=seq,Turn=turn,Valid=ok and 1 or 0,Data=data,Count=#rows,AdjData=adjData,AdjCount=adjCount,
    FactsEpoch=epoch,FactsInput=inputRevision,FactsRefs=refData,FactsData=factData=='' and 'EMPTY' or factData,FactsCount=factsCount,FactsCities=factsCities}

@@ -240,12 +240,7 @@ function SPCCultureInspiration.Start(P,shared)
  end)
  shared.GreatWorkFacts.RegisterConsumer('CultureInspiration',function(pid,changed)
   if not P.IsTestPlayer(pid)then return end
-  local failure
-  if not d.ready then
-   if not d.Audit({player=pid})then failure=true end
-  else for _,cid in ipairs(changed)do if not d.Audit({player=pid,city=cid})then failure=true end end end
-  for _,cid in ipairs(changed)do if d.errors[key(pid,cid)]then failure=true end end
-  assert(not failure and d.ready and not d.error and not d.auditError,'INSP_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,not d.ready,'INSP_COLLECTION_DELIVERY_PENDING')
  end)
  local store=shared.CityProgressionStore
  store.RegisterExit('CultureInspiration',function(c,loss)

@@ -435,7 +435,17 @@
       "test_template_acquisition.Acquisition.test_constructed_city_notice_recovers_after_a_native_exception",
       "test_capacity_scope.CapacityScope.test_loss_and_return_are_local_and_immediate",
       "test_capacity_scope.CapacityScope.test_multiple_changed_cities_still_refresh_together",
-      "test_capacity_scope.PhaseLifetime.test_capacity_reader_releases_phase_on_success_and_failure"
+      "test_capacity_scope.PhaseLifetime.test_capacity_reader_releases_phase_on_success_and_failure",
+      "test_great_work_delivery.Transport.test_processed_rejection_allows_next_equal_observation",
+      "test_great_work_delivery.Transport.test_accepted_unknown_deduplicates_and_does_not_wait_for_effects",
+      "test_great_work_delivery.Transport.test_late_rejection_with_queued_observation_and_epoch_reset",
+      "test_great_work_delivery.Transport.test_unexpected_request_and_receipt_exceptions_keep_causes",
+      "test_great_work_delivery.Transport.test_explicit_shutdown_releases_session_and_all_handlers",
+      "test_great_work_delivery.CityReceipts.test_three_owners_isolate_each_city_after_a_throw",
+      "test_great_work_delivery.CityReceipts.test_dialogue_keeps_other_city_and_history",
+      "test_great_work_delivery.CityReceipts.test_startup_splits_local_failures_but_whole_call_failure_stays_pending",
+      "test_great_work_delivery.CityReceipts.test_newer_pending_item_survives_return_of_previous_call",
+      "test_great_work_delivery.InspirationScope.test_d_only_skips_inspiration_but_capacity_and_health_still_apply"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -822,7 +832,7 @@
     "O7qMeaningExperimentRetirement": [
       "test_o7_meaning_experiment_retirement",
       "test_culture_meaning_probe.MeaningProbeTests.test_import_registry_rejects_each_missing_action_import",
-      "test_refactor_s5d4c5.CultureProjection.test_real_building_D_updates_three_consumers_once",
+      "test_refactor_s5d4c5.CultureProjection.test_real_building_D_updates_only_depth_readers_once",
       "test_refactor_s5d4c5.CultureProjection.test_meaning_read_failure_holds_its_duty_without_replaying_inspiration",
       "test_refactor_s5d4c5.CultureProjection.test_real_provider_both_failed_consumers_recover_on_equal_fresh_sample",
       "test_refactor_s5d4c5.CultureProjection.test_missed_load_real_sample_initializes_each_independently",
@@ -3179,7 +3189,8 @@
       "test_refactor_s7f",
       "test_refactor_s8c1",
       "test_runtime_isolation.CounterIsolation",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_great_work_delivery.CityReceipts"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3219,14 +3230,17 @@
       "test_shared_diagnostics.ExpeditionIsolation",
       "test_runtime_isolation.CounterIsolation",
       "test_runtime_isolation.ProductionSeparation",
-      "test_culture_insights_report"
+      "test_culture_insights_report",
+      "test_great_work_delivery.Transport",
+      "test_great_work_delivery.CityReceipts"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
       "test_refactor_s4a",
       "test_refactor_s5d3",
       "test_runtime_isolation.UILogIsolation",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_great_work_delivery.Transport"
     ],
     "Mod/PerformanceCounters.lua": [
       "test_o7_runtime_gc",
@@ -3415,7 +3429,9 @@
       "test_refactor_a8",
       "test_refactor_s5d4c5",
       "test_fact_read_failures.Culture",
-      "test_culture_eligibility.CultureEligibility"
+      "test_culture_eligibility.CultureEligibility",
+      "test_great_work_delivery.CityReceipts",
+      "test_great_work_delivery.InspirationScope"
     ],
     "Mod/Data/CultureInspiration.sql": [
       "test_refactor_a8"
@@ -3433,7 +3449,8 @@
     "Mod/DialogueEffects.lua": [
       "test_refactor_a8",
       "test_refactor_s5d3",
-      "test_dialogue_read_failures.DialogueEffects"
+      "test_dialogue_read_failures.DialogueEffects",
+      "test_great_work_delivery.CityReceipts"
     ],
     "Mod/Data/DialogueEffects.sql": [
       "test_refactor_a8"
@@ -3496,7 +3513,8 @@
       "test_refactor_s5d1",
       "test_refactor_s5d4c4",
       "test_fact_read_failures.Culture",
-      "test_culture_eligibility.CultureEligibility"
+      "test_culture_eligibility.CultureEligibility",
+      "test_great_work_delivery.CityReceipts"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3512,7 +3530,8 @@
       "test_refactor_s9e2",
       "test_reception_capital.ReceptionCapital",
       "test_network_research_receipts.NetworkResearch",
-      "test_research_scope.Delivery"
+      "test_research_scope.Delivery",
+      "test_great_work_delivery.InspirationScope"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3544,12 +3563,16 @@
     "Mod/GreatWorkFacts.lua": [
       "test_refactor_s5d4c4",
       "test_refactor_s5d4c5",
-      "test_refactor_s9b2"
+      "test_refactor_s9b2",
+      "test_great_work_delivery.Transport",
+      "test_great_work_delivery.CityReceipts"
     ],
     "Mod/CultureMeaning.lua": [
       "test_refactor_s5d4c5",
       "test_fact_read_failures.Culture",
-      "test_culture_eligibility.CultureEligibility"
+      "test_culture_eligibility.CultureEligibility",
+      "test_great_work_delivery.CityReceipts",
+      "test_great_work_delivery.InspirationScope"
     ],
     "Mod/CultureInsightsTourism.lua": [
       "test_refactor_s5d4c6",

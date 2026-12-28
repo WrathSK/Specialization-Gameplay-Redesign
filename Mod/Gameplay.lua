@@ -336,12 +336,15 @@ local function request(playerID,params)
     local factsOK,factsAccepted=false,false
     if shared.GreatWorkFacts then
       factsOK,factsAccepted=pcall(shared.GreatWorkFacts.Receive,playerID,params)
-      if not factsOK then shared.GreatWorkFacts.lastError='GW_RECEIVE_EXCEPTION' end
+      if not factsOK then
+        shared.GreatWorkFacts.lastError='GW_RECEIVE_EXCEPTION'
+        SPCSafeCallbacks.Record(shared,'GreatWorkFacts:Request',factsAccepted)
+      end
     end
     local ok,accepted=pcall(shared.Dialogue.Receive,playerID,params)
     if not ok then
       if shared.Dialogue and P.IsTestPlayer(playerID) then shared.Dialogue.errors[playerID]='DIALOGUE_RECEIVE_EXCEPTION: '..tostring(accepted) end
-      print('[SPC][B059][SAMPLE] '..tostring(accepted))
+      SPCSafeCallbacks.Record(shared,'Dialogue:Receive',accepted)
     end
     if factsOK and factsAccepted==true then
       -- Readiness fallback is not a second delivery attempt for failed callbacks.
@@ -351,14 +354,18 @@ local function request(playerID,params)
         if consumer then
           local status=shared.GreatWorkFacts.ConsumerStatus(name)
           if not status or status.pending==0 then
-            local ready=pcall(consumer.CollectionConfirmed,playerID)
-            if not ready then consumer.error='GW_CONSUMER_READY_FAILED' end
+            local ready,why=pcall(consumer.CollectionConfirmed,playerID)
+            if not ready then
+              consumer.error='GW_CONSUMER_READY_FAILED'
+              SPCSafeCallbacks.Record(shared,name..':CollectionConfirmed',why)
+            end
           end
         end
       end
     end
     if factsOK and factsAccepted==true and ok and accepted==true then
-      pcall(shared.Dialogue.ConfirmSamplePair,playerID,params)
+      local confirmed,why=pcall(shared.Dialogue.ConfirmSamplePair,playerID,params)
+      if not confirmed then SPCSafeCallbacks.Record(shared,'Dialogue:ConfirmSamplePair',why)end
     end
     return
   end

@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0219
+# Specialization v0.1 Architecture — A0220
 
 Document Owner: Codex
-Architecture Revision: A0219
+Architecture Revision: A0220
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -188,7 +188,7 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 | 普通建筑与深度 | OrdinaryBuildingCatalog、DistrictCompleteness | 单一目录/深度计算、缓存与按需明细；目录覆盖和D语义是两个问题 |
 | 网络输入与共享结果 | BackgroundRoutes/NetworkSender → NetworkBridge、NetworkInput | 核实路线快照和城市引用，发布免费来源、开关接收、待确认状态及独立的直接连接视图 |
 | 接收选择和代价 | CityProgressionStore、NetworkReception、NetworkPresentation | Store 保存当前持有者的开关。NetworkReception 独占三类代价的写入，展示读取已发布结果 |
-| 巨作事实 | DialogueRefresh → GreatWorkFacts / GreatWorkCatalog | DialogueRefresh transports current work samples; GreatWorkFacts owns receipt, acknowledgement, sample pairing and confirmed collection facts. Its shared.Dialogue slot is a retired transport record, not a separate live effect projection. DialogueProjects / DialogueEffects retain earned project history and reward application. |
+| 巨作事实 | DialogueRefresh → GreatWorkFacts / GreatWorkCatalog | DialogueRefresh sends current work samples. GreatWorkFacts records processing and acceptance separately. Its shared.Dialogue slot retains the legacy pair receipt. DialogueProjects / DialogueEffects retain earned project history and reward application. |
 | 原生收益 | ResearchSupport/IndustrySupport、Lv2Housing/GPP及各能力consumer | 模块拥有各自carrier和退出路径；保存记录不是收益快照 |
 | 玩家呈现与诊断 | CityPotential、P0Panel、InstitutionOverview/Institutions | 读取已确认结果；四个当前专业的机构行读取已确认事实；B247另区分历史机构与当前能力，不代表所有玩法已通过实机验收 |
 
@@ -205,6 +205,10 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 **Investment ledger.** Store checks committed receipts at restore and before persistence. Revision equals one plus the committed count. [Investment](../../Mod/CityProgressionStore.lua) checks the current pending debit before exposing it, keeping an invalid intent out of both recovery and level calculations without hiding an independent foundation. EffectiveFacts joins the independently read anchors. [InvestmentAction](../../Mod/InvestmentAction.lua) owns the native unit, the transition from intent to confirmed consumption, final readback and load recovery. A valid intent alone cannot grant a level. A confirmed debit can complete once. Recovery failures use the bounded production error log.
 
 **Level contract.** Direct and scoped reads of EffectiveFacts return a known specialization and integer levels with `0 <= ACTIVE <= Potential <= 4`. A city undergoing restructuring can retain Potential while its specialization is `NONE`. A pending investment has its own flag and does not contribute to Potential. If a required read fails, `Inspect` stops before calling the effect. [CurrentSpecializationFacts.Read](../../Mod/CurrentSpecializationFacts.lua) can still report `UNKNOWN` with the cause. Specializations and network capture trust these levels. They own their eligibility thresholds, pending duties and live reference checks. A delivered Research link includes its level and a distinct marker for an unreadable level. Only the bridge may construct the placeholder for a missing measurement.
+
+**Collection delivery.** [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) stops transport retries once both endpoints process the sequence. Only [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) can mark its sequence accepted. An accepted sample can contain an unavailable city and still suppress a duplicate. A rejected one leaves the next real dirty observation eligible, even with identical content. A failed ability does not request a UI rescan. Epoch, input revision, generation, turn and bounded retry rules still apply. The retired pair remains separate.
+
+[The four consumers](../../Mod/RuntimeWork.lua) read current facts for the notified IDs. Startup can require one player pass. A normal return names only cities still awaiting delivery and retains their causes. A whole-call exception leaves every unconfirmed ID pending. A new accepted sample can deliver them, including one with equal facts. The exact pending entry protects changes received during the call. Inspiration depends on current level and era diversity. District depth changes alone reach Aesthetic and Meaning. Inspiration retains its native health hooks, startup and player turn checks and the existing structural fallback when DistrictCompleteness did not start.
 
 **Culture eligibility.** Each reader and its model share the same identity and ACTIVE threshold. [Aesthetic](../../Mod/CultureAestheticModel.lua) requires Culture III. [Meaning](../../Mod/CultureMeaningModel.lua), [Inspiration](../../Mod/CultureInspirationModel.lua) and [Insights Tourism](../../Mod/CultureInsightsTourism.lua) require Culture IV. Only eligible cities need the additional collection or history read. Each effect still owns its checks on those inputs. The [Aesthetic report](../../Mod/CultureAesthetic.lua) handles an unavailable level before calling the model. It leaves the installed effect and the production delivery state untouched.
 

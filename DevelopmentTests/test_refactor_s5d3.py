@@ -63,7 +63,7 @@ class Dialogue(unittest.TestCase):
 
 class Background(unittest.TestCase):
     def fixture(self):
-        c=greatworks();c.execute("local s=ExposedMembers.SPC_P0;s.Dialogue.seq[0]=packet.Seq;s.GreatWorkFacts.ack=packet.Seq;publish();p=ExposedMembers.SPC_DialogueBackground;scans=p.scans;slots=p.slotReads;sends=p.sends")
+        c=greatworks();c.execute("local s=ExposedMembers.SPC_P0;s.Dialogue.seq[0]=packet.Seq;s.GreatWorkFacts.ack=packet.Seq;s.GreatWorkFacts.acceptedSeq=packet.Seq;publish();p=ExposedMembers.SPC_DialogueBackground;scans=p.scans;slots=p.slotReads;sends=p.sends")
         return c
     def test_known_foreign_city_district_transfer_governor_has_zero_scan_slots_send(self):
         c=self.fixture();c.execute("Events.CityAddedToMap.Fire(1,7);Events.CityRemovedFromMap.Fire(1,7);Events.DistrictBuildProgressChanged.Fire(1,8,7);Events.DistrictRemovedFromMap.Fire(1,8,7);Events.CityTransfered.Fire(1,7,2);Events.GovernorAssigned.Fire(1,7,2);Events.GovernorChanged.Fire(1);for i=1,1000 do publish()end;assert(p.scans==scans and p.slotReads==slots and p.sends==sends)")

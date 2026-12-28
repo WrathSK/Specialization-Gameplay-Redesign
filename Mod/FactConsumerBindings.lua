@@ -40,7 +40,8 @@ function SPCFactConsumerBindings.New(shared)
   {target='ResearchExchange',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverCities=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
   {target='CultureAesthetic',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   {target='CultureMeaning',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
-  {target='CultureInspiration',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
+  -- Era diversity comes from GreatWorkFacts. NativeHealth owns carrier damage.
+  {target='CultureInspiration',method='Audit',ordered='AcceptFact',kinds=role},
   {target='CultureInsightsTourism',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'INSIGHTS'}},
   {target='DialogueEffects',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'DIALOGUE'}},
   {target='ResearchTraditionEffects',takeover='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'TRADITION'}},

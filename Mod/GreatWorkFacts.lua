@@ -52,6 +52,7 @@ function F.Collector(P)
  end
 end
 function F.Start(P,shared)
+ if not SPCSafeCallbacks then include('SafeCallbacks')end
  local catalog=SPCGreatWorkCatalog.Build(P)
  -- Engine contexts use this existing monotonic session namespace pattern.
  ExposedMembers.SPC_GreatWorkEpoch=(ExposedMembers.SPC_GreatWorkEpoch or 0)+1
@@ -119,7 +120,7 @@ function F.Start(P,shared)
  function d.Reset()
   clearNotifications()
   ExposedMembers.SPC_GreatWorkEpoch=math.max(ExposedMembers.SPC_GreatWorkEpoch or 0,d.epoch)+1
-  d.epoch=ExposedMembers.SPC_GreatWorkEpoch;d.ack=0;d.state='UNKNOWN';signature=nil
+  d.epoch=ExposedMembers.SPC_GreatWorkEpoch;d.ack=0;d.acceptedSeq=nil;d.state='UNKNOWN';signature=nil
   for _,r in pairs(cities) do r.availability='UNKNOWN' end
  end
  local function reference(c)
@@ -132,7 +133,7 @@ function F.Start(P,shared)
   assert(p.FactsEpoch==d.epoch,'GW_STALE_EPOCH')
   assert(type(p.Seq)=='number' and p.Seq>0 and p.Seq%1==0,'GW_SEQUENCE')
   if p.Seq<=d.ack then return false end
-  d.ack=p.Seq -- processed acknowledgement, never a validity claim
+  d.ack=p.Seq;d.acceptedSeq=nil -- processed, still subject to validation
   assert(p.Turn==Game.GetCurrentGameTurn(),'GW_STALE_TURN')
   assert(p.FactsInput==d.inputRevision,'GW_STALE_INPUT')
   assert(type(p.FactsRefs)=='string' and #p.FactsRefs<=200000,'GW_REFERENCE_SIZE')
@@ -223,16 +224,27 @@ function F.Start(P,shared)
        and c:GetOwner()==item.owner and reference(c)==item.reference
      end)
      if ok and not valid then s.pending[cid]=nil
-     elseif not ok then item.attempted=stamp;s.error='GW_NOTIFY_REFERENCE_UNKNOWN'
+     elseif not ok then
+      item.attempted=stamp;s.error='GW_NOTIFY_REFERENCE_UNKNOWN'
+      SPCSafeCallbacks.Record(shared,'GreatWorkFacts:Reference:'..name..':'..cid,valid)
      else ids[#ids+1]=cid;attempt[cid]=item;item.attempted=stamp end
     end end
     table.sort(ids)
     if #ids>0 then
-     local ok,why=pcall(s.callback,pid,ids)
+     local ok,failed=pcall(s.callback,pid,ids)
      if ok then
-      -- Do not consume newer work received synchronously during this callback.
-      for cid,item in pairs(attempt)do if s.pending[cid]==item then s.pending[cid]=nil end end
-     else s.error=tostring(why):sub(1,180)end
+      -- A failed city keeps its ticket. A synchronous newer notice owns its
+      -- own ticket even when this call succeeded for the same city.
+      for _,cid in ipairs(ids)do
+       if s.pending[cid]==attempt[cid]then
+        if failed and failed[cid]then s.error=failed[cid]:sub(1,180)
+        else s.pending[cid]=nil end
+       end
+      end
+     else
+      SPCSafeCallbacks.Record(shared,'GreatWorkFacts:'..name,failed)
+      s.error=tostring(failed):sub(1,180)
+     end
     end
     if not next(s.pending)then s.error=nil end
    end
@@ -249,10 +261,14 @@ function F.Start(P,shared)
   local ok,result=pcall(receive,pid,p)
   if not ok then
    d.lastError=tostring(result):match('GW_[A-Z_]+') or 'GW_RECEIVE_ERROR'
+   if d.lastError=='GW_RECEIVE_ERROR'then SPCSafeCallbacks.Record(shared,'GreatWorkFacts:Receive',result)end
    -- Wrong epoch/duplicate packets cannot poison newer confirmed state.
    if p.FactsEpoch==d.epoch and p.Seq==d.ack then d.state='UNKNOWN';for _,r in pairs(cities)do r.availability='UNKNOWN' end;signature=nil end
    return false,d.lastError
   end
+  -- Adopted samples may contain UNKNOWN cities. Downstream effect receipts
+  -- do not control transport or deduplication. Publish before reentrant calls.
+  if result then d.acceptedSeq=p.Seq end
   if result and #order>0 then
    local changed={};local after=consumerInputs()
    for cid,r in pairs(after)do if not sameInput(before[cid],r)then changed[#changed+1]=cid end end

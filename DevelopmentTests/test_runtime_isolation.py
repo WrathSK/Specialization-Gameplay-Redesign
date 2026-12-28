@@ -378,7 +378,7 @@ sent={}
 function UI.RequestPlayerOperation(pid,op,p)
  assert(pid==0 and op==1 and p.Action=='DIALOGUE_SAMPLE')
  sent[#sent+1]=p
- if not hold then data.Dialogue.seq[pid]=p.Seq;data.GreatWorkFacts.ack=p.Seq end
+ if not hold then data.Dialogue.seq[pid]=p.Seq;data.GreatWorkFacts.ack=p.Seq;data.GreatWorkFacts.acceptedSeq=p.Seq end
 end
 public=ExposedMembers.SPC_DialogueBackground
 """
@@ -563,7 +563,7 @@ packets={}
 function UI.RequestPlayerOperation(pid,op,p)
  assert(pid==0 and op==PlayerOperations.EXECUTE_SCRIPT)
  packets[#packets+1]=p.Action
- if p.Action=='DIALOGUE_SAMPLE' then data.Dialogue.seq[pid]=p.Seq;data.GreatWorkFacts.ack=p.Seq end
+ if p.Action=='DIALOGUE_SAMPLE' then data.Dialogue.seq[pid]=p.Seq;data.GreatWorkFacts.ack=p.Seq;data.GreatWorkFacts.acceptedSeq=p.Seq end
  local sample=p.Action=='INDUSTRY_BASE' and data.IndustrySupport or p.Action=='RESEARCH_CROSS_SAMPLE' and data.ResearchCross
  if sample then sample.responses[pid]={seq=p.Seq,generation=p.Generation,epoch=p.ClientEpoch,status='ACCEPTED'}end
  if p.Action=='NETWORK_PUSH' then

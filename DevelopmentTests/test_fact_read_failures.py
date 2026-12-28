@@ -47,14 +47,22 @@ class Culture(unittest.TestCase):
                       CultureInspiration='INSP_FACT_UNKNOWN'}
         local gw=shared.GreatWorkFacts
         for name,code in pairs(owners)do
-         -- One callback covers both changed cities. Its acknowledgement is all-or-nothing.
-         assert(gw.ConsumerStatus(name).pending==2 and shared[name].errors['0:1']:find(code,1,true))
+         -- Only the failed city awaits a fresh delivery. Preserve its original cause.
+         local status=gw.ConsumerStatus(name)
+         assert(status.pending==1 and status.error:find(code,1,true))
+         assert(shared[name].errors['0:1']:find(code,1,true))
          assert(not shared[name].errors['0:2'])
         end
         assert(total(a)==prior and inspiration(a)==3 and meaningCount(a)>0)
         assert(total(b)==0 and inspiration(b)==0 and meaningCount(b)==0)
-        shared.EffectiveFacts.Read=read
+        local otherReads=0
+        shared.EffectiveFacts.Read=function(pid,c)
+         if c==b then otherReads=otherReads+1 end
+         return read(pid,c)
+        end
         sample(3,0,0)
+        shared.EffectiveFacts.Read=read
+        assert(otherReads==0)
         assert(total(a)==0 and inspiration(a)==0 and meaningCount(a)==0)
         for name,code in pairs(owners)do
          assert(gw.ConsumerStatus(name).pending==0 and not shared[name].errors['0:1'])
