@@ -198,6 +198,22 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   local research=roles.RESEARCH;roles.RESEARCH=nil
   return (next(roles.CULTURE) or next(roles.INDUSTRY) or next(research)) and roles or nil,next(research) and research or nil
  end
+ -- A source can reach a receiver at its hub or through one enabled route
+ -- to that hub. Include potential hubs even if they are absent from the
+ -- current recipients. Never use transitive connectivity to infer a link.
+ local function pendingExchange(pid,rows,input,research,plans)
+  if not research then return end
+  local hubs,blocked={},{}
+  for id in pairs(research)do hubs[id]=true;blocked[id]=true end
+  for _,r in ipairs(rows)do
+   if r.op==pid and r.dp==pid and research[r.oc] and plans[r.oc].enabled then hubs[r.dc]=true end
+  end
+  if hubs[input.capital]then blocked[input.capital]=true end
+  for _,r in ipairs(rows)do
+   if r.op==pid and r.dp==pid and hubs[r.dc]then blocked[r.oc]=true end
+  end
+  return blocked
+ end
  local function buildView(pid,rows,input,prior,changed)
   P.Count('derive_requested');P.Count('derived_cache_miss')
   local sources,centers,recipients,plans,dependencies,waiting=derive(pid,rows,input,prior,changed)
@@ -234,7 +250,8 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   for cid,set in pairs(recipients.CULTURE or {})do if not cultureIndex.Replace(pid,cid,set)then break end end
   return {sources=sources,centers=centers,recipients=recipients,connected=connected,national=national,
    directDomestic=directDomestic,references=references,cultureIndex=cultureIndex,
-   rolesPending=roles,researchPending=research,plans=plans,dependencies=dependencies,contentPending=waiting}
+   rolesPending=roles,researchPending=research,exchangePending=pendingExchange(pid,rows,input,research,plans),
+   plans=plans,dependencies=dependencies,contentPending=waiting}
  end
  local function changedComparisons(v,view)
   local first
@@ -858,7 +875,7 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   local input=d.Input(pid)
   return {input=input,negativeOnly=input.effectAvailability=='RETAINED_NEGATIVE',
    recipients=copy(v.recipients.RESEARCH or {}),levels=levels,levelUnknown=unknown,
-   rolesPending=copy(v.researchPending),tokens=tokens}
+   rolesPending=copy(v.researchPending),exchangePending=copy(v.exchangePending),tokens=tokens}
  end
  function d.CurrentCultureBatch(pid,selection)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')

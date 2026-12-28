@@ -56,8 +56,8 @@ function M.Start(P,shared)
  end
  local function receivers(v,source)
   local out={}
-  -- A receiver whose reception is still role-pending makes the sum unknown.
-  assert(not(v.rolesPending and next(v.rolesPending)),'EXCHANGE_NETWORK_ROLE_PENDING')
+  -- The bridge includes possible links even when an unresolved hub is absent.
+  assert(not(v.exchangePending and v.exchangePending[source]),'EXCHANGE_NETWORK_ROLE_PENDING')
   for cid,set in pairs(v.recipients)do if cid~=source and set[source]then out[#out+1]=cid end end
   table.sort(out);return out
  end
@@ -153,6 +153,7 @@ function M.Start(P,shared)
   -- Only a switch has a known single receiver. Other changes retain owner scope.
   local single=type(scope)=='table' and scope.player~=nil and scope.city~=nil
   local receiver=single and scope.switchOnly and scope.city
+  local request=taking and single and not receiver and scope
   if single then scope={player=scope.player}end
   local ok,accepted=pcall(function()
    validate();data.definitionError=nil;batch=nil
@@ -170,7 +171,9 @@ function M.Start(P,shared)
   local incomplete=batch and batch.value.negativeOnly
   batch=nil
   if not ok then data.definitionError=tostring(accepted)end
-  return ok and accepted and not incomplete
+  local done=ok and accepted and not incomplete
+  if request and done then request.ownerAudited=true end
+  return done
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchExchange',audit,{receipts=true})
  function data.Summary(pid,cid)

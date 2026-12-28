@@ -418,7 +418,16 @@
       "test_investment_read_contract.InvestmentRead.test_ordinary_receipt_damage_remains_a_store_error",
       "test_investment_read_contract.InvestmentRead.test_intent_is_evidence_without_a_debit",
       "test_investment_read_contract.InvestmentRead.test_confirmed_consumption_commits_exactly_once",
-      "test_investment_read_contract.InvestmentRead.test_mismatched_live_observations_cannot_be_joined"
+      "test_investment_read_contract.InvestmentRead.test_mismatched_live_observations_cannot_be_joined",
+      "test_research_scope.Delivery.test_one_owner_traversal_for_a_district_batch",
+      "test_research_scope.Delivery.test_failed_first_delivery_keeps_its_own_ticket",
+      "test_research_scope.Delivery.test_change_during_audit_belongs_to_the_next_drain",
+      "test_research_scope.PendingExchange.test_disconnected_city_cannot_block_another_source",
+      "test_research_scope.PendingExchange.test_only_the_source_sending_to_an_uncertain_hub_waits",
+      "test_research_scope.PendingExchange.test_paid_receiver_links_the_two_hubs_even_before_a_decision",
+      "test_research_scope.PendingExchange.test_unblocked_membership_survives_each_possible_resolution",
+      "test_research_scope.ManuscriptLedger.test_earn_and_spend_each_use_one_basis_and_one_comparison",
+      "test_research_scope.ManuscriptLedger.test_missing_comparison_or_thrown_input_never_overwrites_history"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3258,7 +3267,8 @@
       "test_reception_capital.ReceptionCapital",
       "test_shared_diagnostics.NetworkIsolation",
       "test_runtime_isolation.CounterIsolation",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_research_scope.PendingExchange"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_restructuring_destruction.Destruction",
@@ -3493,7 +3503,8 @@
       "test_refactor_s6j",
       "test_refactor_s9e2",
       "test_reception_capital.ReceptionCapital",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_research_scope.Delivery"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3933,7 +3944,9 @@
     ],
     "Mod/ResearchExchange.lua": [
       "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_research_scope.PendingExchange",
+      "test_research_scope.Delivery"
     ],
     "Mod/FactUse.lua": [
       "test_trusted_levels.TrustedLevels",
@@ -3944,6 +3957,9 @@
     ],
     "Mod/CultureMeaningModel.lua": [
       "test_culture_eligibility.CultureEligibility"
+    ],
+    "Mod/ResearchManuscriptProjects.lua": [
+      "test_research_scope.ManuscriptLedger"
     ]
   },
   "exclusions": {

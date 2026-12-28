@@ -32,8 +32,9 @@ function SPCResearchManuscriptProjects.Start(P,shared)
  -- Player ledger (Game property, one key per player).
  local function ledger(pid)
   local v=Game:GetProperty(LEDGER..pid)
-  if v==nil then return M.NewLedger()end
-  return M.ValidateLedger(cp(v))
+  if v==nil then return M.NewLedger(),nil end
+  -- One native observation supplies both the working copy and the CAS basis.
+  return M.ValidateLedger(cp(v)),v
  end
  local function writeLedger(pid,old,value)
   M.ValidateLedger(value);assert(same(Game:GetProperty(LEDGER..pid),old),'RMS_LEDGER_STALE')
@@ -203,7 +204,7 @@ function SPCResearchManuscriptProjects.Start(P,shared)
    if p.stage=='ACTIVE'then local _,matches=queue(c);assert(not matches,'RMS_COMPLETION_NOT_EXITED')end
    armed[k]=nil -- no replay after ambiguous Store commit or native reentry
    -- Spend first: a failed city write then loses this manuscript rather than granting a free one.
-   local old=Game:GetProperty(LEDGER..pid);local spent,seq=M.Spend(ledger(pid))
+   local current,old=ledger(pid);local spent,seq=M.Spend(current)
    writeLedger(pid,old,spent)
    write(pid,c,s,M.Complete(s.value,p.id,now,seq));rounds.Forget(pid,id);interrupted[k]=nil;markPlayer(pid)
    trace('RESEARCH_MANUSCRIPT_PREPARED',{owner=pid,city=id,count=seq,wanted=spent.earned,completed=spent.spent})
@@ -263,7 +264,7 @@ function SPCResearchManuscriptProjects.Start(P,shared)
  local function activated(owner,unitID,classID,individualID)
   if not scientist or classID~=scientist.Index or not P.IsTestPlayer(owner)then return end
   local ok,err=pcall(function()
-   local old=Game:GetProperty(LEDGER..owner);local value=M.Earn(ledger(owner),1)
+   local current,old=ledger(owner);local value=M.Earn(current,1)
    writeLedger(owner,old,value);markPlayer(owner)
    trace('RESEARCH_MANUSCRIPT_EARNED',{owner=owner,eventUnit=unitID,eventIndex=individualID,wanted=value.earned,completed=value.spent})
   end)

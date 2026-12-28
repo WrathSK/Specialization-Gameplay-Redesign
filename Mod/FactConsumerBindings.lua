@@ -239,8 +239,13 @@ function SPCFactConsumerBindings.New(shared)
     if row.ordered then complete(covered,accepted)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
-    local accepted=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil,holders=q.holders})
+    local scope={player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil,holders=q.holders}
+    local accepted=call(scope)
     if row.ordered then complete(covered,accepted,id)end
+    -- Exchange attests a full traversal. Cover only this group's unvisited
+    -- district receipts. Prior refusals and reentrant notices are separate.
+    if accepted and scope.ownerAudited and next(q.causes)=='DISTRICT_FACTS_DIRTY'
+     and not next(q.causes,'DISTRICT_FACTS_DIRTY')then complete(covered,true);break end
    end end
   elseif row.method=='CreditChanged' then call(q.player)
   elseif q.all then call(q.player)
