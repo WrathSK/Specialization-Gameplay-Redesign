@@ -1,33 +1,33 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1288
-Implementation Build: develop B613.641 / modinfo641. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1289
+Implementation Build: develop B614.642 / modinfo642. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0223
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: AUDIT_REMAINDER_AUTHORIZED
+Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish the collection report recheck and return the technical review to the Owner](#audit-remainder). |
-| Source and installation | Develop B613.641 / modinfo641 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review the nine completed technical areas and their evidence](#audit-remainder). |
+| Source and installation | Develop B614.642 / modinfo642 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Check the repeated lookup and inconsistent empty labels reproduced during the final collection report review. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | All nine technical areas are ready for final Owner review on develop. B580 remains installed. Further implementation, deployment, game launch, main promotion and publication are outside this review. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
 
 <a id="audit-remainder"></a>
-### Remaining audit corrections · Owner delegation
+### Nine-part technical audit · Owner review
 
-The Owner authorized Primary to audit, correct and verify the rest of the existing nine-part review on develop, then return it for final Owner review. Baseline [1dc7cb0f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9) covers parts 1–5 and the first steps of part 6. Continue through the independent work below. Stop an affected item for a new gameplay, persistent state, architectural or support decision.
+The Owner delegated the remaining technical audit and corrections to Primary on develop. Baseline [1dc7cb0f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9) covers parts 1–5 and the first steps of part 6. The technical work is complete for Owner review. Gameplay, save, architecture and support decisions remain with the Owner.
 
 | Part | Review focus | Current evidence |
 |---|---|---|
@@ -37,9 +37,9 @@ The Owner authorized Primary to audit, correct and verify the rest of the existi
 | 4 · Networks | Temporary uncertainty can retain installed effects. A confirmed loss takes priority. Only successful work closes a delivery. | [Reception](#network-reception-hold) · [Research](#research-withdrawal) · [Culture](#culture-write-failure) |
 | 5 · City history | Return, transfer and permanent loss have different consequences for the city, orders, teams and signed investments. | [Admission](#city-return-admission) · [Exit](#returned-city-exits) · [Destruction](#investment-destruction) · [Wonder history](#wonder-practice) |
 | 6 · Internal contracts | The Store owns ledger validity. Successful level and worker reads are authoritative. Held output cannot authorize a transaction. | [Early work](#fact-failures) · [Level reads](#trusted-levels) · [Network inputs](#network-commerce-tests) · B604–606 below |
-| 7 · Scope and delivery | Group ordinary depth notifications. Keep local and global duties separate. Retry only the cities that still owe work. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
-| 8 · Reports | Reading a district or collection report cannot publish a fact, consume a change or invalidate an effect ticket. | [Districts](../../DevelopmentTests/test_district_reports.py) · [Collections](../../DevelopmentTests/test_collection_reports.py) · B611–612 below |
-| 9 · Historical checks and text | Compare like-for-like inputs and check each localization context separately. Keep native limits and public support decisions visible. | [Historical checks](../../DevelopmentTests/README.md#replaying-historical-audit-cases) · [Text](../../DevelopmentTests/test_current_localization.py) · [Release checklist](Playtest_Backlog.md#v01-public-release-checklist) |
+| 7 · Scope and delivery | Exchange groups ordinary depth notifications. Collection consumers retry only the cities whose updates remain outstanding. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
+| 8 · Reports | Reading a district or collection report cannot publish a fact, consume a change or invalidate an effect ticket. | [Districts](../../DevelopmentTests/test_district_reports.py) · [Collections](../../DevelopmentTests/test_collection_reports.py) · B611, B612 and B614 below |
+| 9 · Historical checks and text | The comparison records pre-existing failures and changes in test inputs. The two localization databases and package text have separate checks. | [Historical checks](../../DevelopmentTests/README.md#replaying-historical-audit-cases) · [Text](../../DevelopmentTests/test_current_localization.py) · [Release checklist](Playtest_Backlog.md#v01-public-release-checklist) |
 
 Runtime impact follows [P01–P10](../Architecture/Specialization_v0.1_Architecture.md#runtime-integration-contract--p01p10). These changes reuse existing writers, receipts and causes. No new polling, saved fields, effects or inferred native timings. The Owner retains deployment, promotion, gameplay decisions and native testing for this review.
 
@@ -63,11 +63,19 @@ Capacity changes keep the immediate marker update for every listed city and the 
 
 #### Verification in develop
 
+**S1289 · B614.642 · 8B follow-up and final review** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/79fe07ade44f86da3c2356e0696fc8884b4974c5). Use one consistent set of source observations throughout a collection report.
+
+Both new [collection tests](../../DevelopmentTests/test_collection_reports.py) failed on B613. A stale holder represented in two eras cost two lookups in each of Domestic and Describe. The same report could label an early empty era “无” even though a later source made the inventory incomplete. Both paths now check the holder once per request. Detail labels every empty era after the last source check. A subsequent report sees a recovered reference. No production revision, acknowledged sequence, delivery ticket, carrier or Property changed during the report checks. All 16 focused tests passed.
+
+The [current selection](../../DevelopmentTests/refactor_selection.json) retains all 386 methods from 1dc7cb0f and adds 138. All 36 Lua files changed in the delegated work compile under Lua 5.1. The 79-module historical comparison below is the B613 checkpoint. The installed B580 still needs its own [native check](#b580-plan). The [release checklist](Playtest_Backlog.md#v01-public-release-checklist) identifies testing, presentation and gameplay decisions outside this review.
+
+CurrentGameplay 524/524 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `dd4a35a4f0968c17565441cf7530b5598def29531214a574b785dbc575a36af9`. No native run.
+
 **S1288 · B613.641 · 9B** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/ca21b8e5beca121d39e5cc95e40aaaced791cf6f). Check the assembled English and Chinese text and record release limits.
 
 The [localization checks](../../DevelopmentTests/test_current_localization.py) found 889 in-game tag pairs, 306 front-end pairs and two package pairs. The in-game English table had 72 rows containing Han characters and now has zero. The front end shares two of those corrections. Chinese rows, keys, substitutions and markup were preserved. Two timer spaces and the existing names Academic Exchange and Meaning Extension account for the other four in-game edits. All 168 distinct literal mod keys checked in Lua and XML resolve. Generated keys, embedded sentences and layout still need release review.
 
-The official and HD assemblies matched all 576 and 1,296 eligible building targets respectively. Both had 279 district production entries and no corresponding district purchase entries. See the [release checklist](Playtest_Backlog.md#v01-public-release-checklist) for that gap and the two Culture domains outside current Meaning Extension. No substitute effect or change to accepted Design.
+The official and HD assemblies matched production and purchase modifiers for 64 and 144 building types across nine levels (576 and 1,296 entries respectively). Both had 279 district production entries and no corresponding district purchase entries. See the [release checklist](Playtest_Backlog.md#v01-public-release-checklist) for that gap and the two Culture domains outside current Meaning Extension. No substitute effect or change to accepted Design.
 
 A separate comparison of the same 1,391 historical methods produced 1,217 passes, 157 errors and 17 failures at this checkpoint. All 225 methods shared with the current selection passed. Of the other 174, 171 already lacked a pass at 1dc7cb0f. Two send unsupported internal levels (9A). The third is the historical B244 unordered sum. In 16 local replays every debit and credit matched. Two unordered totals differed by one floating-point step. The [current test](../../DevelopmentTests/test_capital_settlement.py) checks actual receipt order across reload. The 43 Development checks passed separately with Lua 5.1, a nonrecursive depth fixture and binary32 conversion. The historical totals retain their original outcomes.
 

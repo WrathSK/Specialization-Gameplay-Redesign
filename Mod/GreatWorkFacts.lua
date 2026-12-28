@@ -321,7 +321,6 @@ function F.Start(P,shared)
    local item=seen[cid]
    if not item then
     local r,availability=current(pid,cid)
-    if not r then return nil end
     item={row=r,availability=availability}
     seen[cid]=item
    end
@@ -367,6 +366,8 @@ function F.Start(P,shared)
    for _,w in ipairs(r.works)do rows[#rows+1]=label('GreatWorks',w.type)..' → '..label('Eras',w.era)..'｜'..w.category:gsub('GREATWORKOBJECT_','')..'｜建筑'..w.building..'/槽位'..w.slot end
    for _,w in ipairs(r.excluded)do rows[#rows+1]=label('GreatWorks',w.type)..'：'..(reasons[w.reason] or w.reason) end
    local universe={};for era in pairs(catalog.eras)do universe[#universe+1]=era end;table.sort(universe)
+   -- A later source can leave the entire inventory unconfirmed.
+   local byEra={}
    for _,era in ipairs(universe)do
     local sources={};for cityID,n in pairs(index[era] or {})do
      local other,state=read(cityID)
@@ -374,7 +375,11 @@ function F.Start(P,shared)
      if other then sources[#sources+1]=(Locale and Locale.Lookup and Locale.Lookup(other.name) or other.name)..' '..n..'件' end
     end
     table.sort(sources)
-    rows[#rows+1]=label('Eras',era)..' 国内来源：'..(#sources>0 and table.concat(sources,'、') or (complete and '无' or '未确认'))
+    if #sources>0 then byEra[era]=table.concat(sources,'、')end
+   end
+   local empty=complete and '无' or '未确认'
+   for _,era in ipairs(universe)do
+    rows[#rows+1]=label('Eras',era)..' 国内来源：'..(byEra[era] or empty)
    end
    local pages=math.max(1,math.ceil(#rows/6));local number=((page or 1)-1)%pages+1
    lines[#lines+1]='作品 / 国内来源 '..number..'/'..pages..'（右键继续）'

@@ -540,7 +540,9 @@
       "test_fact_owner_eligibility.FactOwnerEligibility.test_confirmed_foreign_owner_has_no_refresh_or_dormant_debt",
       "test_current_localization.Localization.test_in_game_text",
       "test_current_localization.Localization.test_front_end_text",
-      "test_current_localization.Localization.test_package_text"
+      "test_current_localization.Localization.test_package_text",
+      "test_collection_reports.Inventory.test_missing_multi_era_source_is_read_once_per_report",
+      "test_collection_reports.Inventory.test_only_complete_inventory_can_label_an_earlier_empty_era_absent"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",

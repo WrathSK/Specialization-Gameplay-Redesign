@@ -551,9 +551,9 @@
       "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "8fe8e0fa39b32841c12c212316c1259f233c6d7f83008a299f532e7603faebbe",
+      "sha256": "a4547f7aca28a6fa614a6ebe8d3b63ac5a11f157bbeaa5e03fd27d363b1dcd44",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
+      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "47956e289305ad65b96849b7ff8ffd6772f1c9e56c2256dd6051cac356e2f1a8",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "fffa34feb748c4ddc0670b14b370a06b785b8d5f2d0bd8ff8cbc8ee0584227b3",
+      "sha256": "ef5c19d3d59b0cb7304e6eb49dcb9681e3ca91a4fb7af83eabb783a9118a3f8c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
+      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
     },
     "Mod/Standardization.lua": {
       "sha256": "3071c105820b02600b483af9f8ae5429f44d52c35552413b7bab403253621d5a",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "4ae7f28765843f88cbc34e8cf2e7ec63c6fa51f7675d7365ddfc902665d81680",
+      "sha256": "46f7d4ca4185177c3931e2abe8a1c901d5f4d6ceaa25285ba7532ab079d467fd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
+      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1288 D0079 A0223. 9B. CurrentGameplay 522/522 locally. See Status #audit-remainder.",
-  "source_runtime": "B613.641 / modinfo641 develop, 320 files.",
-  "tested_source_snapshot_sha256": "a714d8bb33db27fbe94046367242de1d2599f19804e8c67f533b0ca2d9d95639"
+  "source_review": "S1289 D0079 A0223. 8B follow-up and final review. CurrentGameplay 524/524 locally. See Status #audit-remainder.",
+  "source_runtime": "B614.642 / modinfo642 develop, 320 files.",
+  "tested_source_snapshot_sha256": "dd4a35a4f0968c17565441cf7530b5598def29531214a574b785dbc575a36af9"
 }

@@ -90,6 +90,45 @@ class Inventory(unittest.TestCase):
         assert(f.ConsumerStatus('Held').pending==0 and f.ack==0 and not f.acceptedSeq)
         """)
 
+    def test_missing_multi_era_source_is_read_once_per_report(self):
+        fixture().check("""
+        local token=a.properties.SPC_DEV_BINDING_B013_TOKEN
+        a.properties.SPC_DEV_BINDING_B013_TOKEN='OTHER'
+        local find,reads=collection.FindID,0
+        collection.FindID=function(self,cid)
+         if cid==7 then reads=reads+1 end
+         return find(self,cid)
+        end
+        local domestic=f.Domestic(0)
+        assert(reads==1 and domestic.availability=='UNKNOWN')
+        assert(not domestic.eras.ERA_CLASSICAL[7] and not domestic.eras.ERA_RENAISSANCE[7])
+        reads=0
+        local text=f.Describe(0,8,true,1)
+        assert(reads==1 and not text:find('国内来源：A'))
+        assert(text:find('ERA_CLASSICAL 国内来源：未确认'))
+        unchanged()
+        a.properties.SPC_DEV_BINDING_B013_TOKEN=token
+        reads=0
+        assert(f.Describe(0,8,true,1):find('ERA_CLASSICAL 国内来源：A 2件'))
+        assert(reads==1)
+        unchanged()
+        """)
+
+    def test_only_complete_inventory_can_label_an_earlier_empty_era_absent(self):
+        fixture().check("""
+        local function detail()return f.Describe(0,8,true,1)end
+        assert(detail():find('ERA_ANCIENT 国内来源：无'))
+        a.failOwner=true
+        local text=detail()
+        assert(text:find('国内来源尚未完全确认'))
+        assert(text:find('ERA_ANCIENT 国内来源：未确认') and not text:find('国内来源：无'))
+        assert(text:find('ERA_INDUSTRIAL 国内来源：B 1件'))
+        unchanged()
+        a.failOwner=false
+        assert(detail():find('ERA_ANCIENT 国内来源：无'))
+        unchanged()
+        """)
+
     def test_one_reference_observation_per_city_in_multi_era_reports(self):
         fixture().check("""
         local find=collection.FindID
