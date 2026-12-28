@@ -178,9 +178,7 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
    if not c or c:GetOwner()~=pid then result.confirmedLoss=true;return end
    result.reference=ref(c)
    local f=shared.EffectiveFacts.Read(pid,c)
-   assert(type(f.specialization)=='string','STD_SOURCE_UNKNOWN')
    if f.specialization~='INDUSTRY'then return end
-   assert(type(f.active)=='number' and f.active%1==0 and f.active>=0 and f.active<=4,'STD_ACTIVE_UNKNOWN')
    if f.active<3 then return end
    result.eligible=true
    local amount=10

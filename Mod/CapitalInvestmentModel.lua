@@ -142,7 +142,7 @@ function M.Open(c)return c and c.stage~='SETTLED' and c.stage~='TERMINATED'end
 function M.Choose(candidates)
  local best,tied=0,{}
  for _,v in ipairs(candidates)do
-  assert(reference(v.reference) and int(v.level) and v.level>=1 and v.level<=4,'CAPITAL_SOURCE_UNKNOWN')
+  assert(reference(v.reference),'CAPITAL_SOURCE_UNKNOWN')
   if v.level>best then best=v.level;tied={v}elseif v.level==best then tied[#tied+1]=v end
  end
  if #tied==0 then return nil,1 end

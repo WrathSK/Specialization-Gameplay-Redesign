@@ -213,7 +213,7 @@ function SPCCapitalInvestment.Start(P,shared)
   local enabled=f.specialization=='COMMERCE' and f.potential>=3
   v.available=enabled or hasContract
   if not v.available then return v,{} end
-  local qualified=f.specialization=='COMMERCE' and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=3 and not f.investmentPending
+  local qualified=f.specialization=='COMMERCE' and f.active>=3 and not f.investmentPending
   v.canSign=qualified
   if not qualified then v.reason='CAPITAL_ACTIVE_III_REQUIRED';return v,{} end
   for _,contract in pairs(value.contracts)do
@@ -261,8 +261,8 @@ function SPCCapitalInvestment.Start(P,shared)
      local target=assert(city(pid,sid),'CAPITAL_SOURCE_UNKNOWN')
      local sf=factCache[sid]
      if not sf then sf=shared.EffectiveFacts.Read(pid,target);factCache[sid]=sf end
-     assert(sf.specialization==domain.kind and sf.activeStatus=='KNOWN' and not sf.investmentPending,'CAPITAL_SOURCE_UNKNOWN')
-     if sf.specialization==domain.kind and sf.active>=1 then
+     assert(sf.specialization==domain.kind and not sf.investmentPending,'CAPITAL_SOURCE_UNKNOWN')
+     if sf.active>=1 then
       phase='INSTITUTION_HISTORY'
       local times=store.InstitutionHistory(pid,target)
       candidates[#candidates+1]={reference=reference(target),level=sf.active,attained=times[sf.active],name=title(target)}

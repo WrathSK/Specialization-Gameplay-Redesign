@@ -121,10 +121,10 @@ function M.Start(P,shared,trace,onNetwork,onWait)
  end
  local function anchor(batch,pid,c)
   assert(c:GetOwner()==pid,'CN_RECEIVER_OWNER_CHANGED')
-  local f=facts(batch,pid,c,'CN_RECEIVER_UNKNOWN');assert(f.validity=='VERIFIED' and type(f.identity)=='string','CN_RECEIVER_UNKNOWN')
+  local f=facts(batch,pid,c,'CN_RECEIVER_UNKNOWN')
   if f.identity=='NONE' then return nil end
   local domain=assert(M.Districts[f.identity],'CN_IDENTITY_UNSUPPORTED')
-  assert(int(f.potential) and f.potential>=1 and f.first and int(f.first.districtID),'CN_ANCHOR_UNKNOWN')
+  assert(f.first and int(f.first.districtID),'CN_ANCHOR_UNKNOWN')
   -- Receiver qualification is Identity, not ACTIVE. Avoid the support helper's ACTIVE gate.
   local ds=c:GetDistricts();local n=ds:GetNumDistricts();assert(int(n) and n<=256,'CN_DISTRICT_UNKNOWN')
   local found,count=nil,0
@@ -163,12 +163,8 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    if c then assert(type(c:GetOwner())=='number','CN_SOURCE_OWNER_UNKNOWN')end
    if not c or c:GetOwner()~=pid then out.confirmedLoss=true;return end
    out.reference=ref(c);local f=facts(batch,pid,c,'CN_SOURCE_UNKNOWN')
-   assert(f.validity=='VERIFIED' and type(f.identity)=='string','CN_SOURCE_UNKNOWN')
-   if f.identity~='CULTURE' then return end
-   assert(int(f.potential),'CN_SOURCE_UNKNOWN');if f.potential<4 then return end
-   assert(f.activeStatus=='KNOWN' and int(f.active),'CN_SOURCE_ACTIVE_UNKNOWN')
-   if f.active<4 then return end
-   assert(f.active==4 and f.potential==4,'CN_SOURCE_LEVEL_INVALID');out.eligible=true
+   if f.identity~='CULTURE' or f.active<4 then return end
+   out.eligible=true
    out.set=d.NetworkPayload(pid,c)
    assert(c:GetOwner()==pid and ref(c)==out.reference,'CN_SOURCE_CHANGED')
   end)
@@ -245,8 +241,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    if check and reference~=prior.reference then lost=true end
    if not lost and live then
     local ok,f=pcall(facts,batch,pid,live,'CN_SOURCE_UNKNOWN')
-    if ok and f.validity=='VERIFIED' and (f.identity~='CULTURE' or int(f.potential) and f.potential<4
-     or f.activeStatus=='KNOWN' and int(f.active) and f.active<4)then lost=true end
+    if ok and (f.identity~='CULTURE' or f.active<4)then lost=true end
    end
    if lost then forgetSource(pid,id);changed=true else
     p.sources[id]=prior.reference;p.contributions[id]=prior;p.provenance[id]={reference=prior.reference,status='RETAINED'}

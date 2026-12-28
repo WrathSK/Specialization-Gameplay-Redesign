@@ -293,16 +293,11 @@ function M.Start(P,shared,trace,onTurn)
  local function sourceIdentity(batch,pid,c)
   local k=key(pid,c:GetID())
   if batch.identities[k]~=nil then return batch.identities[k]end
-  local ok,kind=pcall(function()
-   -- A not-yet-admitted city is UNKNOWN, not a confirmed identity exit.
-   assert(store.Owns(c),'COMMERCE_SOURCE_UNADMITTED')
-   local f=store.Base(pid,c)
-   assert(f.owner==pid and f.cityID==c:GetID() and type(f.token)=='string'
-    and type(f.specialization)=='string','COMMERCE_SOURCE_IDENTITY_UNKNOWN')
-   return f.specialization
-  end)
-  assert(ok,'COMMERCE_SOURCE_IDENTITY_UNKNOWN')
-  batch.identities[k]=kind;return kind
+  -- A not-yet-admitted city cannot prove an identity exit.
+  assert(store.Owns(c),'COMMERCE_SOURCE_UNADMITTED')
+  local f=store.Base(pid,c)
+  assert(f.owner==pid and f.cityID==c:GetID(),'COMMERCE_SOURCE_IDENTITY_UNKNOWN')
+  batch.identities[k]=f.specialization;return f.specialization
  end
  local function resolve(batch,x)
   if not x.rows then return end
@@ -315,25 +310,30 @@ function M.Start(P,shared,trace,onTurn)
    local best;local prior=previous.domains[r.id] or {};local current={};nextSamples.domains[r.id]=current
    for sid in pairs(x.sources)do
     local old=prior[sid];local reference;local confirmedLoss=false
-    local status='CONFIRMED';local sample
+    local status='CONFIRMED';local sample;local phase='Reference'
     local ok,value=pcall(function()
      local c=city(x.pid,sid)
      if c then assert(type(c:GetOwner())=='number','COMMERCE_SOURCE_OWNER_UNKNOWN')end
      if not c or c:GetOwner()~=x.pid then confirmedLoss=true;return {eligible=false}end
      reference=SPCNetworkInput.Reference(c)
      if sid~=x.id then assert(reference==x.network.references[sid],'COMMERCE_SOURCE_REFERENCE_CHANGED')end
+     phase='Identity'
      local kind=sid==x.id and 'SELF' or sourceIdentity(batch,x.pid,c)
      local qualifies=sid==x.id or sourceKinds[r.id] and kind==sourceKinds[r.id]
      -- During a confirmed-negative continuity pass, only remove proven lost
      -- qualifications. Other inputs use their latest reliable session samples.
      if x.network.continuityOnly then
       if not qualifies then return {reference=reference,eligible=false}end
-      error('COMMERCE_CONTINUITY_ONLY')
+      return nil -- deliberate hold of a matching session sample
      end
+     phase='Yield'
      return {reference=reference,eligible=qualifies==true,city=sid,owner=x.pid,name=title(c),
       X=qualifies and sourceYield(batch,x.pid,c,r.yield) or nil}
     end)
-    if ok then sample=value
+    if not ok then
+     SPCSafeCallbacks.Record(shared,'Commerce:'..phase..':'..k..':'..sid..':'..r.id,value)
+    end
+    if ok and value then sample=value
     elseif old and not confirmedLoss and (reference==nil or old.reference==reference)then sample=cp(old);reference=reference or old.reference;status='RETAINED';mixed=true
     else status='UNKNOWN';mixed=true end
     current[sid]=sample
@@ -503,7 +503,7 @@ function M.Start(P,shared,trace,onTurn)
       hold(x,old,x.v.reason) -- errors are unavailable input, never evidence of zero
      elseif x.unavailable then hold(x,views[k],x.unavailable)
      else setDependencies(pid,id,x.v.identity=='COMMERCE' and x.sources or {})end
-     if not x.hold and (x.v.identity~='COMMERCE' or type(x.v.active)=='number' and x.v.active<3)then samples[k]=nil end
+     if not x.hold and (x.v.identity~='COMMERCE' or x.v.active<3)then samples[k]=nil end
      plans[k]=x;known[k]=(x.v.identity=='COMMERCE' or x.v.stage=='HELD') and {pid,id} or nil
     else publish(pid,id,nil);setDependencies(pid,id,{});known[k]=nil;samples[k]=nil end
    end

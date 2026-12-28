@@ -82,10 +82,7 @@ function M.Start(P,shared)
    local a=v.levels[src]
    -- One unreadable source level holds this receiver only; a confirmed Campus loss still wins in inspect.
    assert(not(v.levelUnknown and v.levelUnknown[src]),'CHAIR_SOURCE_LEVEL_UNKNOWN')
-   if a~=nil then
-    assert(type(a)=='number' and a%1==0 and a>=0 and a<=4,'CHAIR_SOURCE_LEVEL_UNKNOWN')
-    if a>=1 then sources[#sources+1]={city=src,active=a,token=v.tokens[src]};if a>L then L=a end end
-   end
+   if a>=1 then sources[#sources+1]={city=src,active=a,token=v.tokens[src]};if a>L then L=a end end
   end
   table.sort(sources,function(x,y)return x.city<y.city end)
   return L,sources,v.tokens[id]

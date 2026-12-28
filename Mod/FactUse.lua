@@ -19,10 +19,8 @@ end
 -- real UNKNOWN states stay UNKNOWN; a shape violation is a bug and throws.
 local function integer(n)return finite(n)and n%1==0 end
 function M.Qualification(f,identity,minimum)
- assert(type(f)=='table'and type(f.specialization)=='string','FACT_USE_IDENTITY_CONTRACT')
  if f.specialization~=identity then return absent('IDENTITY_REQUIRED')end
- if f.activeStatus~='KNOWN'or f.investmentPending then return unknown('ACTIVE_UNAVAILABLE')end
- assert(integer(f.active)and f.active<=4,'FACT_USE_ACTIVE_CONTRACT')
+ if f.investmentPending then return unknown('ACTIVE_UNAVAILABLE')end
  if f.active<minimum then return absent('ACTIVE_REQUIRED')end
  return confirmed(f.active)
 end

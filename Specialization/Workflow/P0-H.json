@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0079",
     "research": "D0078",
@@ -10,22 +10,28 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0214",
-    "status": "S1277",
-    "runtime": "B603.631 / modinfo631",
+    "architecture": "A0215",
+    "status": "S1278",
+    "runtime": "B604.632 / modinfo632",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "6B.3a is complete on unchanged B603.631. Stop before 6B.3b. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action.",
-  "implementation_authorized": false,
+  "goal": "Continue the authorized audit with worker reads, Applied Research, investment ledgers and documentation, then parts 7–9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Remaining audit corrections · Owner delegation",
+      "reason": "Approved audit scope, completed work, evidence and remaining limits"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -395,6 +401,7 @@
     }
   ],
   "dependencies": [
+    "6B.3b–d. EffectiveFacts supplies confirmed levels, Store.Base supplies foundation and identity, NetworkInput owns sampling and Commerce owns source retention. Both readers use the existing production error log.",
     "6B.3a. Network capture and ResearchExchange each read EffectiveFacts in the delivery fixture. Commerce qualification uses real Store writes, ManagementCapacity and EffectiveFacts. CommerceModel owns the separate reputation use decision.",
     "6B.2. Four Culture readers and their models consume confirmed levels. Aesthetic also serves a live report. Dialogue Effects reads EffectiveFacts and Store history independently. Dialogue Projects audits run inside the existing city error boundary.",
     "6B.1. SpecialistSupport reads the scoped EffectiveFacts projection for ResearchSupport, IndustrySupport, level II housing and GPP. The three Research effects use CurrentSpecializationFacts.Inspect. The 6A follow-up also covers the prior source check in Culture Network.",
@@ -432,6 +439,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "Remaining audit. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
     "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
     "6B.1. Keep activation and first-district rules, all worker and depth contracts, network policy, pending investments and UI projections. No 6B.2 or later work.",
@@ -448,6 +456,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1278 · B604.632 · 6B.3b–d. CurrentGameplay 391/391 locally. Trust confirmed levels. Preserve network and Commerce read failures across recovery. See Status #audit-remainder.",
     "S1277 on B603.631. CurrentGameplay 386/386 including NetworkResearchReceipts 53/53. Three related test files passed 15/15 separately. Unchanged production. Local simulation only. See Status #network-commerce-tests.",
     "B603.631. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. No native acceptance. See Status #culture-eligibility.",
     "B602.630. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. No native acceptance. See Status #trusted-levels.",
@@ -522,13 +531,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#network-commerce-tests",
+      "report": "Specialization/Status/Specialization_P0_Status.md#audit-remainder",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B603 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B604 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

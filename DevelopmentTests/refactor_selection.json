@@ -401,7 +401,12 @@
       "test_network_research_receipts.NetworkResearch.test_new_city_change_during_owner_audit_runs_next",
       "test_network_research_receipts.NetworkResearch.test_identity_reads_only_for_held_cities_no_second_traversal",
       "test_network_research_receipts.OrderedCoverage.test_capacity_by_player_consumer_and_held_reference",
-      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters"
+      "test_network_research_receipts.OrderedCoverage.test_wrong_ack_replacement_and_armed_counters",
+      "test_network_commerce_contracts.NetworkReads.test_first_and_base_errors_survive_reconfirmation",
+      "test_network_commerce_contracts.NetworkReads.test_foundation_is_not_the_committed_investment_level",
+      "test_network_commerce_contracts.NetworkReads.test_changed_store_token_cannot_inherit_a_retained_level",
+      "test_network_commerce_contracts.CommerceReads.test_source_errors_hold_the_sample_and_keep_the_original_cause",
+      "test_network_commerce_contracts.CommerceReads.test_pending_without_read_failure_is_quiet_and_respects_confirmed_loss"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3220,7 +3225,8 @@
       "test_refactor_s7c",
       "test_reception_capital.ReceptionCapital",
       "test_shared_diagnostics.NetworkIsolation",
-      "test_fact_read_failures.Workers"
+      "test_fact_read_failures.Workers",
+      "test_network_commerce_contracts.CommerceReads"
     ],
     "Mod/NetworkBridge.lua": [
       "test_network_turn_recovery_boundary",
@@ -3320,7 +3326,8 @@
       "test_refactor_s4b",
       "test_refactor_s6j",
       "test_reception_capital.ReceptionCapital",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_network_commerce_contracts.NetworkReads"
     ],
     "Mod/CultureNetwork.lua": [
       "test_returned_city_exits.NetworkExit.test_culture_forgets_only_the_departing_source_sample",

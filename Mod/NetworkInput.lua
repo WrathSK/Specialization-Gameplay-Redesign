@@ -30,8 +30,6 @@ function N.Capture(P,shared,pid,rows,routeSignature,previous,sampling)
   contentRevision=previous and previous.contentRevision,
   kResearch=SPCBoostConfig.k.RESEARCH,kCulture=SPCBoostConfig.k.CULTURE} -- NetworkBridge, the only builder, includes BoostConfig
  out.factAvailability='CONFIRMED';out.provenance={};out.factStamps={};out.factAuthority={}
- local function level(n)return type(n)=='number' and n>=0 and n<=4 and n%1==0 end
- local kinds={NONE=true,RESEARCH=true,CULTURE=true,INDUSTRY=true,COMMERCE=true}
  local count=0;local unresolved;local pendingCity
  for _,c in cities:Members() do
   P.Count('city_scan');count=count+1;assert(count<=512,'NETWORK_CITY_LIMIT')
@@ -66,37 +64,37 @@ function N.Capture(P,shared,pid,rows,routeSignature,previous,sampling)
    reusable=known and value==authority
   end
   local ok,f
-  if reusable then
-   ok=true;f={specialization=old.specialization,potential=old.potential,active=old.active,token=old.token,
-    firstID=old.firstID,firstType=old.firstType}
-  else ok,f=pcall(function()return shared.EffectiveFacts.Read(pid,c)end)end
-  local valid=ok and type(f)=='table' and kinds[f.specialization] and level(f.potential) and level(f.active)
-  local provenance='CONFIRMED';local reason
-  -- B572 diagnostics only: the read failure's code, never part of any signature.
-  local readError=not valid and (not ok and (tostring(f):match('[A-Z][A-Z0-9]*_[A-Z0-9_]+') or 'READ_ERROR') or 'FACTS_INVALID') or nil
-  if not valid then
-   -- Identity/reference changes are negative facts even when ACTIVE is unreadable.
-   -- A failed getter is not an unassigned city and must never erase a known center.
-   local identity=ok and type(f)=='table' and kinds[f.specialization] and f.specialization or nil
-   local baseFacts
-   if not identity and shared.CityProgressionStore and shared.CityProgressionStore.Base then
-    local read,base=pcall(shared.CityProgressionStore.Base,pid,c)
-    if read and type(base)=='table' and base.owner==pid and base.cityID==id and kinds[base.specialization] then identity=base.specialization;baseFacts=base end
+  if reusable then ok,f=true,old
+  else ok,f=pcall(shared.EffectiveFacts.Read,pid,c)end
+  local provenance='CONFIRMED';local reason,readError
+  if not ok then
+   -- Keep the cause after recovery. Only the short code goes into the hold view.
+   local scope=pid..':'..id
+   SPCSafeCallbacks.Record(shared,'NetworkInput:Facts:'..scope,f)
+   readError=tostring(f):match('[A-Z][A-Z0-9]*_[A-Z0-9_]+') or 'READ_ERROR'
+   -- The Store foundation can prove a change of identity or holder. It cannot
+   -- supply the committed investment level or arrived capacity.
+   local read,base=pcall(shared.CityProgressionStore.Base,pid,c)
+   if not read then
+    SPCSafeCallbacks.Record(shared,'NetworkInput:Base:'..scope,base)
+    base=nil
+   elseif base.owner~=pid or base.cityID~=id then
+    base=nil
    end
-   if old and (identity and identity~=old.specialization or ok and type(f)=='table' and f.token and f.token~=old.token) then old=nil end
-   local partial=ok and type(f)=='table' and f or baseFacts or {}
-   if not identity or identity~='NONE' and (not level(partial.potential) or (not old or old.provenance=='UNKNOWN') and not level(partial.active))then
+   local identity=base and base.specialization
+   if old and base and (identity~=old.specialization or base.token~=old.token)then old=nil end
+   local retained=old and old.provenance~='UNKNOWN'
+   if not identity or identity~='NONE' and not retained then
     unresolved=unresolved or {};unresolved[id]=identity or 'UNKNOWN'
    end
-   if old and old.provenance~='UNKNOWN' then
-    local partial=ok and type(f)=='table' and f or {}
-    f={specialization=identity or old.specialization,potential=level(partial.potential) and partial.potential or old.potential,
-     active=level(partial.active) and partial.active or old.active,token=partial.token or old.token,
-     first=partial.first,firstID=old.firstID,firstType=old.firstType}
+   if retained then
+    f=old
     provenance='RETAINED';reason='NETWORK_SOURCE_FACTS_UNAVAILABLE'
    else
-    f={specialization=identity or 'UNKNOWN',potential=level(partial.potential) and partial.potential or 0,
-     active=level(partial.active) and partial.active or 0,token=partial.token,first=partial.first}
+    -- Zero is only a placeholder. Consumers distinguish an unreadable level
+    -- from a confirmed withdrawal using provenance and the affected roles.
+    f={specialization=identity or 'UNKNOWN',potential=base and base.potential or 0,
+     active=0,token=base and base.token,first=base and base.first}
     provenance='UNKNOWN';reason='NETWORK_SOURCE_NEVER_CONFIRMED'
    end
   end

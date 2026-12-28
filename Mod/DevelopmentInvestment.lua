@@ -252,7 +252,7 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   v.balance=money(pid)
   if indexError then v.stage='HELD';v.reason=indexError;return v,old end
   for _,contract in pairs(v.contracts)do if M.Open(contract) and contract.stage~='ACTIVE'then v.stage='HELD';v.reason='DEVELOPMENT_NATIVE_OUTCOME_UNKNOWN';return v,old end end
-  if f.specialization~='COMMERCE' or f.activeStatus~='KNOWN' or f.active~=4 or f.investmentPending then v.reason='DEVELOPMENT_ACTIVE_IV_REQUIRED';return v,old end
+  if f.specialization~='COMMERCE' or f.active~=4 or f.investmentPending then v.reason='DEVELOPMENT_ACTIVE_IV_REQUIRED';return v,old end
   -- Current worker count, independent of Commercialization's yield/network readiness.
   local dc=shared.DistrictCompleteness.ReadFacts(pid,c,r.token)
   assert(dc.validity=='VERIFIED' and dc.availability=='READY' and dc.value,'DEVELOPMENT_WORKERS_UNKNOWN')

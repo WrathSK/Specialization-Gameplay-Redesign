@@ -1,28 +1,51 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1277
-Implementation Build: develop B603.631 / modinfo631. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0214
+Status Revision: S1278
+Implementation Build: develop B604.632 / modinfo632. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0215
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B603_6B3A_TESTS_COMPLETE_AWAITING_USER
+Work State: AUDIT_REMAINDER_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [6B.3a](#network-commerce-tests) test independent network and Research reads and Commerce qualification at the producer boundary. Production is unchanged. |
-| Source and installation | Develop B603.631 / modinfo631 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Finish parts 6C–9 of the approved review](#audit-remainder). |
+| Source and installation | Develop B604.632 / modinfo632 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | 6B.3a is complete on unchanged B603.631. Stop before 6B.3b. Preserve B580 pending the Owner's reception test. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Continue the authorized audit with worker reads, Applied Research, investment ledgers and documentation, then parts 7–9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="audit-remainder"></a>
+### Remaining audit corrections · Owner delegation
+
+The Owner authorized Primary to audit, correct and verify the rest of the existing nine-part review on develop, then return it for final Owner review. Baseline [1dc7cb0f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9) covers parts 1–5 and the first steps of part 6. Continue through the independent work below. Stop an affected item for a new gameplay, persistent state, architectural or support decision.
+
+| Part | Scope and checks |
+|---|---|
+| 6B.3b–d | Trust successful reads. Preserve warm and cold network evidence, strict transactions, confirmed losses and first causes without optional probes. |
+| 6C–F | Check worker reads, Research Apply inputs, ledger authority and documentation against the accepted rules. Preserve transaction order and real history. |
+| 7 | Measure and narrow repeated work in Research, Industry, restructuring, Great Works and sampling where the existing evidence permits. Check independent failures, same-turn changes and limits. |
+| 8 | Separate report reads from authoritative caches, version changes and publication. Verify both read orders and ordinary invalidation. |
+| 9 | Review historical test dispositions, localization, publication gaps and remaining technical limits. Preserve frozen evidence and deliver a reproducible local verification record. |
+
+Runtime impact follows [P01–P10](../Architecture/Specialization_v0.1_Architecture.md#runtime-integration-contract--p01p10). Reuse existing writers, receipts and causes. No new polling, saved fields, effects or inferred native timings. The Owner retains deployment, promotion, gameplay decisions and native testing for this review.
+
+#### Verification in develop
+
+**S1278 · B604.632 · 6B.3b–d** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9). Trust confirmed levels. Preserve network and Commerce read failures across recovery.
+
+Four of five new tests failed against the B603 readers. The real bridge, writers and transaction gates now keep the committed level IV when the foundation still reports I. A different Store token with the same native city property cannot inherit that level. The Guidance fixture now supplies the token that Store.Base returns. Its warm, cold and loss assertions are unchanged. A retained sample blocks strict transactions. Failed source reads kept 15 Gold without another read in five idle publications. Confirmed identity loss reduced it to 6 during pending topology. Only fresh confirmation restored 15. The production log keeps both initial and fallback causes. Ordinary holds produce no error. The unavailable reads and changed token were injected. These tests establish contract behavior only.
+
+CurrentGameplay 391/391 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `417700d2404800c33e2e3340ead850e19c1550cf5a040f494a17fd143046bcc1`. No native run.
 
 <a id="network-commerce-tests"></a>
 

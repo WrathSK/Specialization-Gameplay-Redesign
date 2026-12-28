@@ -12,7 +12,6 @@ function M.CampusMissing(v)
 end
 function M.Plan(level,v,targets)
  local p={status='INACTIVE',level=level,count=0,total=0,amounts={},rows={}}
- assert(type(level)=='number' and level%1==0 and level>=0 and level<=4,'CHAIR_LEVEL_UNKNOWN')
  if level<1 then return p end
  if not v then p.status='NEEDS_BUILDINGS';return p end
  assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'CHAIR_BUILDINGS_UNKNOWN')

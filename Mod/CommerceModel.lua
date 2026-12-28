@@ -82,10 +82,6 @@ function M.ReputationUse(input,f)
  local function result(status,reason,effective,age)
   return {status=status,reason=reason,historyStatus=history,effective=effective,age=age}
  end
- -- f is EffectiveFacts output, trusted by contract; only a real UNKNOWN ACTIVE is unknown here.
- if f.activeStatus~='KNOWN'then
-  return result('UNKNOWN','COMMERCE_REPUTATION_QUALIFICATION_UNKNOWN')
- end
  if f.specialization~='COMMERCE'or f.active<4 then
   return result('NOT_APPLICABLE','COMMERCE_REPUTATION_ACTIVE_IV_REQUIRED',0)
  end

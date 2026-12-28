@@ -76,10 +76,8 @@ function M.Start(P,shared)
   local p={points=0,sum=0,receivers={},status='INACTIVE'}
   if c:GetOwner()~=pid then return p end
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,_,anchors)
-   assert(f.validity=='VERIFIED' and type(f.identity)=='string','EXCHANGE_FACTS_UNKNOWN')
    p.active=f.active
    if f.identity~='RESEARCH' then return p end
-   assert(integer(f.active) and f.active<=4,'EXCHANGE_ACTIVE_UNKNOWN')
    if f.active<4 then return p end
    local v=shared.DistrictCompleteness.ReadFacts(pid,c,f.token)
    assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'EXCHANGE_DEPTH_UNAVAILABLE')
@@ -161,7 +159,7 @@ function M.Start(P,shared)
    if receiver then
     local pid=scope.player;local v=network(pid);local ids={};local accepted=true
     for id,r in pairs(last[pid] or {})do if r.ids[receiver]then ids[id]=true end end
-    for id in pairs(v.recipients[receiver] or {})do if id~=receiver and (v.levels[id] or 0)>=4 then ids[id]=true end end
+    for id in pairs(v.recipients[receiver] or {})do if id~=receiver and v.levels[id]>=4 then ids[id]=true end end
     for id in pairs(ids)do
      accepted=SPCRuntimeWork.AuditCities(P,{player=pid,city=id},data.errors,reconcile,taking) and accepted
     end

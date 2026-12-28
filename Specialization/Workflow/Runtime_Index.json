@@ -40,9 +40,9 @@
       "provenance": "S1134 B534. Signed-input coefficients only."
     },
     "Mod/CapitalInvestment.lua": {
-      "sha256": "38d9f747ef6903e7bb3b813886db72c9ee0882c50320dae118df66aeb984b443",
+      "sha256": "762cc4f8a7864e22efd824ccecbaef12eea991b0ff0d24aadca205ff347ba322",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B597.625 Route confirmed destruction by the locked S token and terminate only its open domains. S1270."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/CapitalInvestmentDiagnostics.lua": {
       "sha256": "e7897a2e2e5c905430ba11be7d0133f5021dfa2f9432e0c7d42e61c19f4fe702",
@@ -50,9 +50,9 @@
       "provenance": "B582.610 D1. Optional subscriber formats existing failure evidence. S1252."
     },
     "Mod/CapitalInvestmentModel.lua": {
-      "sha256": "102b71d6fd899ac22d4d3be02ab308745a5392036834b0419961a7fbaa61cd34",
+      "sha256": "80b60b059e7c63f36fdcc357a7c54dced772c658a875634bdc5bffec999aa551",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/CarrierHealthTrace.lua": {
       "sha256": "819e8b4745f0a8f3e1e426daf693d579718f1a6d038382de09ae48d5bd2e7b78",
@@ -87,9 +87,9 @@
       "provenance": "B596.624 Forget the Claim view, turn work and pending updates by the last local city ID. S1269."
     },
     "Mod/Commerce.lua": {
-      "sha256": "376ccbc69777928728b7217f92e4243a527b23d9add908b826da4b1f6f310ee6",
+      "sha256": "88c5943bba99f5b7a90382a891cdef8d145cf94fabdccfcc7122798820eb280e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.2. Keep native worker unavailability separate from internal Commerce reader failures. S1274."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -97,9 +97,9 @@
       "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
     },
     "Mod/CommerceModel.lua": {
-      "sha256": "110fb997f1d3aee99fcb47a084447fbda18e9fe97e8059b2ea2fa71aac5cc1d8",
+      "sha256": "0bd157c1aa930ebbf7525767479fb33ed3f5a5ce0a0c68696e4babcc43a77e22",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/Config/Players.sql": {
       "sha256": "3483a8e6119486bb11032306501fff90e834e6f5a2a1d11ff88c533229d83284",
@@ -159,9 +159,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "b3bb87a9515f7d0ea3576f57b9015701e925b5c3c5439a7abf6b2bddb4c041ff",
+      "sha256": "c703de547d37532f10fac160e689fb22f7c7c08c8ca1a234c8a365b68546c36e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B602.630 6A follow-up. Identify a failed source read during the receiver loss check. S1275."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
@@ -441,9 +441,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "e62d73984e02e347b117e22060d1efa3adba73f74a2815177eb68462ad31fa6a",
+      "sha256": "81b0d4c3b09cc9e1c712c2dac6c21ed663ae68047bd816c7fba9e6013361cc46",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B597.625 Close the affected targets and verify carrier withdrawal before releasing surviving targets. S1270."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -614,9 +614,9 @@
       "provenance": "B593.621 Project negative-only availability and endpoint Store tokens in the Research batch. S1266."
     },
     "Mod/NetworkInput.lua": {
-      "sha256": "936c5886007c3115b7d71729fd996f01517807cd7c7a01799c6b03a0a9f761d3",
+      "sha256": "5f21332c33b608882e8d7e940ae37217038efbca5ff94e7f9650046dd9fc790c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/Data/NetworkReceptionCost.sql": {
       "sha256": "b21f0e386968b7263c3689bb7351b17b69d6d260e521b611b3877fc754f0bad4",
@@ -669,20 +669,20 @@
       "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "3970d1f9800003f34d6ba57aecc58dba85cf278c3ff929ee995b36db5bc466a0",
+      "sha256": "0eb717034f0b3fc6f6b8f624b4289020fc86640e8ff47d0c352edd6a84450973",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B596.624 Forget Guidance plans and dependencies under the last local city ID. S1269."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/ResearchChairModel.lua": {
-      "sha256": "6eed6c8090d9836166c44250e585f45dda3368bcb0edd8380c716eaef5012485",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188.",
+      "sha256": "749f36977835073e1109e5a7dcc55ad61fd6b61f4d938ee9bf26593a9f245500",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "3bf50576b59f09f594e2d077cd1c19c9580bf114656c1489bb1a38e0caeb6d9b",
+      "sha256": "72ac965515e902f704b817f444562076adc44b4c89d247b54608debab068d4b5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B596.624 Forget Exchange points and errors under the last local city ID. S1269."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "23f154e00a8e7730275ad909de2331652b80378d4739a2cd41e72726c8aaf59f",
+      "sha256": "495080c951e27c2c80e909d4539a225c3f598d16515d1c9c59ea5f487bacd1a8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 Runtime identity. S1276."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -804,9 +804,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "c2ad261dc877b50922df4bd1162405fa42d0dfb38830d0f20135f7c4f76ffae2",
+      "sha256": "bf444d56b2f6fdd0f9a76bf5aaa8ea9754d7fb0211b46c7aac8822bb7cd2744b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -1557,9 +1557,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/FactUse.lua": {
-      "sha256": "6191efdeeea6d783d72d3e825026d54cac681a27f37a95922202715ca26026ec",
+      "sha256": "eda71649d128525ba0ce3f4a3190081167ff0314cb1b776a7652fbde7128d6be",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.2. Keep native worker unavailability separate from internal Commerce reader failures. S1274."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/CrewCompletionDiagnostics.lua": {
       "sha256": "950a5ed9a10d6f2f365a82da92b4851c7020bec5004d66110592e6cc75b5943e",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "ad335c14a24e29cc25d7d8a758764473b9b38541ff973e09c4a3d631a73909b5",
+      "sha256": "a91963ca52f9edead4529de0ee95805e6f866c2d7b7b5204c1b150e34e129dba",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 Runtime identity. S1276."
+      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1276 D0079 A0214. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. See Status #culture-eligibility.",
-  "source_runtime": "B603.631 / modinfo631 develop, 320 files.",
-  "tested_source_snapshot_sha256": "40debfa77d47439b7e2bf441c1904b851dd00f4874388f4d77cede63402c9af6"
+  "source_review": "S1278 D0079 A0215. 6B.3b–d. CurrentGameplay 391/391 locally. See Status #audit-remainder.",
+  "source_runtime": "B604.632 / modinfo632 develop, 320 files.",
+  "tested_source_snapshot_sha256": "417700d2404800c33e2e3340ead850e19c1550cf5a040f494a17fd143046bcc1"
 }

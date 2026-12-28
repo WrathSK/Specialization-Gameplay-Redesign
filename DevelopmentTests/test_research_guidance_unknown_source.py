@@ -9,7 +9,7 @@ from test_culture_network import fixture
 
 ROUTES = "'0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3"
 CHAIR = r"""
-shared.CityProgressionStore.Base=function(pid,c)return {owner=pid,cityID=c.id,specialization=c.kind,potential=c.potential}end
+shared.CityProgressionStore.Base=function(pid,c)return {owner=pid,cityID=c.id,token=c.token,specialization=c.kind,potential=c.potential}end
 local targets={{BuildingType='BUILDING_LIBRARY'},{BuildingType='BUILDING_UNIVERSITY'},{BuildingType='BUILDING_RESEARCH_LAB'}}
 local rows0=P.Rows;P.Rows=function(t)if t=='SPC_ResearchChairTargets'then return targets end;return rows0(t)end
 local info0=P.Info;P.Info=function(t,id)
