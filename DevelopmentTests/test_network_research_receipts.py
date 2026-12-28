@@ -228,6 +228,49 @@ class NetworkResearch(unittest.TestCase):
                      fc.errors.Binding_ResearchChair~=nil,fc.errors.Binding_ResearchExchange~=nil"""),
                          (0, 0, False, False), code)
 
+    def test_research_links_use_source_levels_from_the_same_input(self):
+        lua = session(RESEARCH + "cities[4].fail=true", cold=True)
+
+        def check_batch(phase):
+            batch, published = lua.eval('net.CurrentResearchBatch(0),net.players[0].input')
+            self.assertEqual(batch.input.signature, published.signature, phase)
+            for receiver, sources in batch.recipients.items():
+                for source in sources:
+                    with self.subTest(phase=phase, source=source, receiver=receiver):
+                        row = published.cities[source]
+                        self.assertIsNotNone(row)
+                        self.assertEqual(row.specialization, 'RESEARCH')
+                        self.assertGreaterEqual(row.active, 1)
+                        self.assertEqual(batch.levels[source], row.active)
+                        self.assertFalse(batch.levelUnknown[source])
+            return batch
+
+        lua.execute("publishRoutes();fire('LoadScreenClose')")
+        cold = check_batch('no prior level')
+        self.assertTrue(cold.levelUnknown[4])
+        self.assertEqual(set(cold.recipients[2]), {1})
+
+        lua.execute("cities[4].fail=false;cities[4].active=1;confirm();click(5,true)")
+        enabled = check_batch('self, hub and opted-in receiver')
+        self.assertTrue(enabled.recipients[4][4])
+        self.assertEqual(set(enabled.recipients[5]), {1, 4})
+        self.assertIsNone(enabled.levels[5])
+
+        lua.execute("cities[4].fail=true;publishRoutes()")
+        retained = check_batch('retained source')
+        self.assertEqual(retained.input.provenance[4].status, 'RETAINED')
+        self.assertEqual(retained.levels[4], 1)
+        self.assertEqual(set(retained.recipients[5]), {1, 4})
+
+        lua.execute("lose(10)")
+        self.assertEqual(set(check_batch('other route lost').recipients[5]), {4})
+
+        lua.execute("cities[4].fail=false;cities[4].active=0;confirm()")
+        withdrawn = check_batch('confirmed zero')
+        self.assertEqual(withdrawn.levels[4], 0)
+        self.assertIsNone(withdrawn.recipients[5])
+        self.assert_settled(lua, 'RESEARCH_SOURCE_LEVELS')
+
     def test_same_turn_switch_and_free_access(self):
         lua = session()
         lua.execute("""

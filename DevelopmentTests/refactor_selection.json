@@ -354,6 +354,7 @@
       "test_culture_insights_report.InsightReportTests.test_city_lookup_failure_still_acknowledges_request",
       "test_runtime_isolation.ProductionSeparation.test_ui_callbacks_and_publication_after_joint_removal",
       "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits",
+      "test_network_research_receipts.NetworkResearch.test_research_links_use_source_levels_from_the_same_input",
       "test_network_research_receipts.NetworkResearch.test_same_turn_switch_and_free_access",
       "test_network_research_receipts.NetworkResearch.test_pure_wait_preserves_output_and_strict_barrier",
       "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery",
@@ -3211,6 +3212,7 @@
       "test_runtime_isolation.ProductionSeparation.test_selected_district_filter_and_existing_read_limits"
     ],
     "NetworkResearchReceipts": [
+      "test_network_research_receipts.NetworkResearch.test_research_links_use_source_levels_from_the_same_input",
       "test_network_research_receipts.NetworkResearch.test_same_turn_switch_and_free_access",
       "test_network_research_receipts.NetworkResearch.test_pure_wait_preserves_output_and_strict_barrier",
       "test_network_research_receipts.NetworkResearch.test_pure_wait_is_not_a_failed_research_delivery",
