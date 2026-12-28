@@ -206,7 +206,11 @@ function SPCFactConsumerBindings.New(shared)
    if group.receipts then hasScope=true end
   end end
   if sample and type(value.SampleChanged)=='function'then
-   local ok=pcall(value.SampleChanged);if not ok then failure='SAMPLE_CAUSE_NOTIFY_FAILED'end
+   local ok,why=pcall(value.SampleChanged)
+   if not ok then
+    SPCSafeCallbacks.Record(shared,row.target..':SampleChanged',why)
+    failure='SAMPLE_CAUSE_NOTIFY_FAILED'
+   end
   end
   if not hasScope then if failure then error(failure,0)end;return end
   local function call(...)

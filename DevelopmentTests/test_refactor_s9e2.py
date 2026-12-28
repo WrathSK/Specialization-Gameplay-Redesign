@@ -203,6 +203,7 @@ class Mechanism(unittest.TestCase):
  def test_reset_during_capture_rejects_prior_lifetime_even_equal_serial(self):
   c=Context();c.load('SampleLifecycle');c.execute("""
   P={Count=function()end};SPCSampleLifecycle.Live=function()return {A={cityID=1,id=1,type='X',reference='R',x=1,y=1}}end
+  Map={GetAdjacentPlot=function()return nil end} -- an isolated tile still has a geometry API
   local s;local once=true;s=SPCSampleLifecycle.Sampler(P,true,function()if once then once=false;s.Reset()end;return 'ROW'end,60000)
   local value=s.Read(0);assert(value==nil and s.Pending());assert(s.Read(0)==true)
   """)
@@ -238,11 +239,16 @@ class FactCause(unittest.TestCase):
   c=depth();c.load('FactConsumerBindings');c.execute("""
   SPCFactConsumerBindings.New(shared);wakes=0;audits=0
   shared.ResearchCross={SampleChanged=function()wakes=wakes+1;if notifyFailed then error('FAULT')end end,
-   Audit=function(scope)audits=audits+1;assert(scope.player==0 and scope.city==1)end}
+   AcceptFact=function(scope)audits=audits+1;assert(scope.player==0 and scope.city==1);return true end}
   d.MarkDirty(0,1);fc.Flush();shared.FactBindings.Flush();assert(wakes==1 and audits==1)
   for i=1,1000 do publish()end;assert(wakes==1 and audits==1)
   notifyFailed=true;d.MarkDirty(0,1);fc.Flush();shared.FactBindings.Flush()
   assert(wakes==2 and audits==2 and shared.FactBindings.errors.ResearchCross)
+  local found=false
+  for _,e in ipairs(shared.ErrorLog.entries)do
+   if e.label=='ResearchCross:SampleChanged' and e.text:find('FAULT')then found=true end
+  end
+  assert(found)
   """)
 
 if __name__=='__main__':unittest.main()

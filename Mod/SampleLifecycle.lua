@@ -87,7 +87,11 @@ function L.Client(P,k,action,public,options)
     elseif ack.status=='UNAVAILABLE' and options and options.recoveryProof then last=nil end
    elseif c.clock-public.sentAt<5 and pending.Turn==Game.GetCurrentGameTurn() then
     count(P,k,'pending');return false
-   else pending=nil;public.pending=0;ExposedMembers['SPC_C2_'..k..'_issued']=nil;count(P,k,'timeout') end
+   else
+    pending=nil;public.pending=0;ExposedMembers['SPC_C2_'..k..'_issued']=nil
+    public.state=tries>=3 and 'RETRY_EXHAUSTED' or 'TIMEOUT'
+    count(P,k,'timeout')
+   end
   end
   return true
  end
@@ -96,8 +100,10 @@ function L.Client(P,k,action,public,options)
  function c.Send(pid,data,valid,rows,n)
   local turn=Game.GetCurrentGameTurn();local payload=valid and table.concat(rows,';') or ''
   local signature=generation..':'..turn..':'..tostring(valid)..':'..payload
-  if signature==last then count(P,k,'duplicate');return end
+  -- Settle the observed signature even if an intervening send timed out.
+  -- Returning to a verified value needs no new ACK or idle retry.
   if signature~=key then key=signature;tries=0 end
+  if signature==last then public.state='IDLE';count(P,k,'duplicate');return end
   if tries>=3 then public.state='RETRY_EXHAUSTED';return end
   tries=tries+1;seq=seq+1
   pending={OnStart='SPC_P0_Request',Action=action,Token=P.VERSION..':'..k..':'..epoch..':'..seq,
@@ -118,10 +124,10 @@ end
 -- UI producer work only. Encoded rows and ring membership are disposable scalars,
 -- never saved authority; Gameplay still verifies each complete C2 batch.
 function L.Sampler(P,industry,encode,limit)
- local s={};local owner,rows,index,full,work,serial,epoch,lastValid,lastWire,lastCount
+ local s={};local owner,rows,index,full,work,serial,epoch,lastValid,lastWire,lastCount,lastError
  function s.Reset()
   L.InvalidateBaseProduction()
-  owner=nil;rows=nil;index=nil;full=true;work={};serial=0;epoch={};lastValid=nil;lastWire=nil;lastCount=0
+  owner=nil;rows=nil;index=nil;full=true;work={};serial=0;epoch={};lastValid=nil;lastWire=nil;lastCount=0;lastError=nil
  end
  function s.All()L.InvalidateBaseProduction();serial=serial+1;full=true;work={}end
  function s.Owner(pid)
@@ -165,7 +171,7 @@ function L.Sampler(P,industry,encode,limit)
  end
  function s.Read(pid,turn)
   if owner~=pid then s.Reset();owner=pid end
-  if not s.Pending()and lastValid~=nil then return lastValid,lastWire,lastCount end
+  if not s.Pending()and lastValid~=nil then return lastValid,lastWire,lastCount,lastError end
   local ticket,lifetime=serial,epoch;local all=full;local todo=work;full=false;work={}
   local ok,value=pcall(function()
    local live
@@ -190,7 +196,11 @@ function L.Sampler(P,industry,encode,limit)
   end)
   -- Do not overwrite/clear a cause delivered by a native getter while reading.
   if ticket~=serial or lifetime~=epoch then return nil,nil,0,'SAMPLE_SUPERSEDED'end
-  if not ok then lastValid=false;lastWire={};lastCount=0;return false,{},0,value end
+  if not ok then
+   lastValid=false;lastWire={};lastCount=0;lastError=tostring(value)
+   return false,{},0,lastError
+  end
+  lastError=nil
   rows=value.rows;index=value.index;lastWire=value.wires;lastCount=value.n;lastValid=true
   return true,lastWire,lastCount
  end

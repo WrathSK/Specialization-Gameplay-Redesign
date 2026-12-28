@@ -445,7 +445,15 @@
       "test_great_work_delivery.CityReceipts.test_dialogue_keeps_other_city_and_history",
       "test_great_work_delivery.CityReceipts.test_startup_splits_local_failures_but_whole_call_failure_stays_pending",
       "test_great_work_delivery.CityReceipts.test_newer_pending_item_survives_return_of_previous_call",
-      "test_great_work_delivery.InspirationScope.test_d_only_skips_inspiration_but_capacity_and_health_still_apply"
+      "test_great_work_delivery.InspirationScope.test_d_only_skips_inspiration_but_capacity_and_health_still_apply",
+      "test_sample_pending.Sampling.test_unsent_change_returns_to_verified_value",
+      "test_sample_pending.Sampling.test_confirmed_change_requires_real_delivery_of_return",
+      "test_sample_pending.Sampling.test_full_timeout_exhausts_without_work_and_new_input_can_send",
+      "test_sample_pending.Sampling.test_unavailable_requires_fresh_equal_proof",
+      "test_sample_pending.Sampling.test_turn_change_never_deduplicates_against_old_proof",
+      "test_sample_pending.Sampling.test_cached_failed_sample_keeps_the_cause_without_extra_getters",
+      "test_refactor_s9e2.Mechanism.test_reset_during_capture_rejects_prior_lifetime_even_equal_serial",
+      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3362,13 +3370,16 @@
       "test_refactor_s4a",
       "test_refactor_s6c",
       "test_refactor_s9e2",
-      "test_refactor_s9e2b"
+      "test_refactor_s9e2b",
+      "test_sample_pending.Sampling",
+      "test_refactor_s9e2.Mechanism.test_reset_during_capture_rejects_prior_lifetime_even_equal_serial"
     ],
     "Mod/UI/IndustryRefresh.lua": [
       "test_refactor_s4a",
       "test_refactor_s9e2",
       "test_refactor_s9e2b",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_sample_pending.Sampling"
     ],
     "Mod/NetworkInput.lua": [
       "test_refactor_s4b",
@@ -3531,7 +3542,8 @@
       "test_reception_capital.ReceptionCapital",
       "test_network_research_receipts.NetworkResearch",
       "test_research_scope.Delivery",
-      "test_great_work_delivery.InspirationScope"
+      "test_great_work_delivery.InspirationScope",
+      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3791,12 +3803,14 @@
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/ResearchCrossSample.lua": [
-      "test_refactor_s9e2"
+      "test_refactor_s9e2",
+      "test_sample_pending.Sampling"
     ],
     "Mod/UI/ResearchCrossRefresh.lua": [
       "test_refactor_s9e2",
       "test_refactor_s9e2b",
-      "test_runtime_isolation.ProductionSeparation"
+      "test_runtime_isolation.ProductionSeparation",
+      "test_sample_pending.Sampling"
     ],
     "Mod/NetworkBoost.lua": [
       "test_refactor_s9e3"

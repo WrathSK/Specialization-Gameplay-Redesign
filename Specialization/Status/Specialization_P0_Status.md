@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1283
-Implementation Build: develop B609.637 / modinfo637. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0220
+Status Revision: S1284
+Implementation Build: develop B610.638 / modinfo638. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0221
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,12 +13,12 @@ Work State: AUDIT_REMAINDER_AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish sampler scheduling, reporting isolation and release review](#audit-remainder). |
-| Source and installation | Develop B609.637 / modinfo637 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Isolate report reads, then reconcile remaining evidence and release gaps](#audit-remainder). |
+| Source and installation | Develop B610.638 / modinfo638 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Continue part 7 sampling, then parts 8 and 9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Continue the authorized review of report isolation and part 9. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -49,7 +49,15 @@ Capacity changes keep the immediate marker update for every listed city and the 
 
 **Runtime Impact Contract · 7C.** GreatWorkFacts owns the current accepted sequence independently of the transport ACK, the retired Dialogue pair and downstream yields. Reuse equal UI content only if Gameplay accepted it. Keep session fences, bounded transport and idle behavior. Aesthetic, Meaning, Inspiration and Dialogue Effects may return specific failed cities. Preserve whole-call failures, startup scope, superseding notices and the one catch-up bound. Keep the original exception available without observers. Inspiration reads level and collection diversity. Drop its unrelated D notification after checking its dedicated carrier health, level, load, turn and slot events. Exercise acceptance, rejection, known and unknown samples, same-content recovery, isolation, reentry and no-work gates with Lua 5.1.
 
+**Runtime Impact Contract · 7D.** Both existing UI sampling clients own one pending signature and the previous verified one. A locally observed return to the latter must settle scheduling after timeout. A final timeout cannot advertise a packet in flight. Preserve three attempts per current signature, the generation and turn fences, UNAVAILABLE recovery proof, exact issued sequence and changed-city Gameplay delivery. Compare real Industry and Cross values, adjacency calls, sends and idle attempts after return, exhaustion, recovery, late arrival and turn change. Keep the scalar cause across resends of an unavailable sample and clear it on a fresh successful observation. Record a throwing sample wake without suppressing the ordered consumer.
+
 #### Verification in develop
+
+**S1284 · B610.638 · 7D** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/36d0dce59701d4f040b936533382a765f51145c6). Settle verified returns and final timeouts in both samplers. Retain failures across cached retries.
+
+On both real UI and Gameplay paths, injected loss of 10 between confirmed 6 and a new 6 left no packet and 100 unnecessary scheduling attempts per 100 idle pulses on B609. The corrected clients settle with zero extra attempts and no synthetic acknowledgement. A delivered 10 still requires sending 6. Timeout exhaustion, late packets, the next 11, turn change, original reader cause and equal recovery after UNAVAILABLE passed. The wake test now uses the ordered AcceptFact interface and the reset fixture supplies the required map API. All 49 focused methods passed. An extra historical comparison also encountered the old Housing Lua 5.5 constructor and an unsupported nil EffectiveFacts success in the slot signature fixture. No evidence of native packet loss or frame time impact is implied.
+
+CurrentGameplay 438/438 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `f868488d5f426bd99954e2d50a5857d581d1c8e27819b6c84374c00a4712ab3c`. No native run.
 
 **S1283 · B609.637 · 7C** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/a92e67c862433fcd78ee16b4fdaa3cb688fa5042). Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery.
 
