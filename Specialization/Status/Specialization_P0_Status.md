@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1296
-Implementation Build: develop B620.648 / modinfo648. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1297
+Implementation Build: develop B621.649 / modinfo649. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
@@ -13,16 +13,29 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Review G4](#g4-plot-city) after moving the city ID check into the building plot lookup. |
-| Source and installation | Develop B620.648 / modinfo648 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review the G2 follow-up](#g2-exchange-diagnostics) preserving Academic Exchange depth exceptions across later successful calculations. |
+| Source and installation | Develop B621.649 / modinfo649 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await Owner review of the G4 city ID check on develop. Leave all other findings unchanged. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner review of the G2 diagnostic correction on develop. No further implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="g2-exchange-diagnostics"></a>
+### G2 follow-up · Academic Exchange read failures
+
+**Runtime Impact Contract (L2, T01/T05/T08).** Preserve the first exception from a production Campus depth read in [Academic Exchange](../../Mod/ResearchExchange.lua). Record the operation, player, source and city being read while those IDs are known. The existing [production record](../../Mod/SafeCallbacks.lua) retains 32 distinct entries with 400 bytes of text each. Keep the original failure on the city path. A later successful visit may clear the current error. An ordinary unavailable result or a report read must not create an exception record here.
+
+The [G2 delivery contract](#g2-exchange-delivery), district invalidation, network waits, effect readback, pending receipts and exits are unchanged. Each production depth read makes one protected call. A thrown error records `ResearchExchange:Depth:<player>:<source>:<read city>` and propagates the original error to the existing city handler. No observer import, extra depth sample, stored reference, retry or save change.
+
+**Comparison.** The [delivery and pending tests](../../DevelopmentTests/test_research_scope.py) passed 81/81 cases. Substituting only the [B620 writer](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/d4dab604905ebf978a3e8d43505e7241fa0c9a7c/Mod/ResearchExchange.lua) in a separate process reproduced all six missing causes. The other 75 cases passed. Failures injected on the source or recipient read during request 1, 3 or 5 left one ticket outstanding. Idle publications did no extra work. The next matching notification cleared the ticket. The two sources reached four points each with four bit changes. Separate simulated coordinate exceptions inside the real [district reader](../../Mod/DistrictCompleteness.lua) preserved the same work counts and identified all three failing city pairs.
+
+**Observer isolation.** In 24 additional local cases with and without [ErrorProbe](../../Mod/UI/ErrorProbe.lua), repeated failures shared one entry, distinct causes stayed separate and long messages respected the existing limit. The [joint removal profiles](../../DevelopmentTests/test_runtime_isolation.py) started all 63 Gameplay services with observers present or removed under both missing-import behaviors. With simulated Campus rows, city and facts, the loaded Exchange writer kept the original exception and accepted the next valid operation in all three profiles.
+
+**S1297 · B621.649 · LOCAL_SIMULATION_PASS.** `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 547/547, including the 66 network receipt and 30 runtime isolation methods. CPython 3.14.8, Lupa 2.8, Lua 5.1 and the configured read-only HD database. Stable inputs, no skips or new static alarms. Snapshot SHA256 `4245c8b7d869f3b2a7bd44a073fb2bca7f2fbc8a276cc3577bec04930a5eb8ec`. All 186 Lua files compiled and 319 package references resolved. Checks overlap. The exceptions were injected. No native incidence, deployment or playtest is claimed.
 
 <a id="g4-plot-city"></a>
 ### G4 · Building plot lookup
@@ -67,7 +80,7 @@ Preserve pending and negative-only proof, switch locality, former holders, older
 
 **Transition check.** A confirmed loss can have its own consequence. With simulated cities, two commits through [ManagementCapacity](../../Mod/ManagementCapacity.lua) reduced ACTIVE from IV to III and restored IV before dispatch. [NativeFacts](../../Mod/NativeFacts.lua) delivered both to [Manuscript](../../Mod/ResearchManuscriptProjects.lua) immediately. Preparation expired at III without a refund. The queued reader saw only IV. Disabling only that direct subscription in the fixture incorrectly preserved preparation. Publishing between commits exposed both levels to the queued reader as well. Eight existing qualification and interruption checks passed, including [Dialogue](../../Mod/DialogueProjects.lua) and [Study](../../Mod/EngineeringStudyProjects.lua). There is no general event history requirement for Exchange.
 
-**Open diagnostic finding.** On both B617 and B618 an injected depth reader exception inside Exchange leaves a refused ticket. A later successful player traversal replaces the per-city error in [AuditCities](../../Mod/RuntimeWork.lua). The production log retains only generic refusal messages in this case. This differs from an exception thrown directly by the binding target, whose cause is retained. Review first-cause recording separately. No change to shared error handling in G2.
+**Diagnostic finding · [addressed in B621](#g2-exchange-diagnostics).** On both B617 and B618 an injected depth reader exception inside Exchange left a refused ticket. A later successful player traversal replaced the per-city error in [AuditCities](../../Mod/RuntimeWork.lua). The production log retained only generic refusal messages in this case. An exception thrown directly by the binding target already retained its cause. Shared error handling remains unchanged.
 
 The focused Research and network selection passed 70/70 methods (188 scenarios). `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 542/542 with Lua 5.1, no skips or new static alarms, and stable read-only inputs. Snapshot SHA256 `16eca244a0de91298dfb82bcbe0af19b5b17d8b960ca9637fec30814f5c3a2d9`. All 186 Lua files compiled and all 319 package references were present. Checks overlap. No deployment or native test. [B580](#b580-plan) remains the last verified installation.
 

@@ -61,32 +61,46 @@ function M.Start(P,shared)
   for cid,set in pairs(v.recipients)do if cid~=source and set[source]then out[#out+1]=cid end end
   table.sort(out);return out
  end
- local function depth(pid,cid,reader)
+ -- A later visit can clear the source's current error. Only this read knows
+ -- both the credited source and the city whose Campus facts were requested.
+ local function campusFacts(pid,c,token,source,id,detail)
+  local v
+  if detail then v=shared.DistrictCompleteness.ReadSummary(pid,c,token)
+  else
+   local ok
+   ok,v=pcall(shared.DistrictCompleteness.ReadFacts,pid,c,token)
+   if not ok then
+    SPCSafeCallbacks.Record(shared,'ResearchExchange:Depth:'..pid..':'..source..':'..id,v)
+    error(v,0)
+   end
+  end
+  assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'EXCHANGE_DEPTH_UNAVAILABLE')
+  return v.value
+ end
+ local function depth(pid,source,cid,detail)
   local c=assert(Players[pid]:GetCities():FindID(cid),'EXCHANGE_RECEIVER_UNKNOWN')
   assert(c:GetOwner()==pid,'EXCHANGE_RECEIVER_UNKNOWN')
   local f=shared.EffectiveFacts.Read(pid,c)
-  local v=reader(pid,c,f.token)
-  assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'EXCHANGE_DEPTH_UNAVAILABLE')
-  local campus=v.value.domains.DISTRICT_CAMPUS
+  local campus=campusFacts(pid,c,f.token,source,cid,detail).domains.DISTRICT_CAMPUS
   if not campus then return 0,c end
   assert(integer(campus.value),'EXCHANGE_DEPTH_UNKNOWN')
   return campus.value,c
  end
- local function inspect(pid,c,reader,detail)
+ local function inspect(pid,c,detail)
   local p={points=0,sum=0,receivers={},status='INACTIVE'}
   if c:GetOwner()~=pid then return p end
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,_,anchors)
    p.active=f.active
    if f.identity~='RESEARCH' then return p end
    if f.active<4 then return p end
-   local v=reader(pid,c,f.token)
-   assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'EXCHANGE_DEPTH_UNAVAILABLE')
+   local source=c:GetID()
+   local v=campusFacts(pid,c,f.token,source,source,detail)
    local campus,n=nil,0
-   for _,r in ipairs(v.value.districts)do if r.domain=='DISTRICT_CAMPUS' then campus=r;n=n+1 end end
+   for _,r in ipairs(v.districts)do if r.domain=='DISTRICT_CAMPUS' then campus=r;n=n+1 end end
    assert(n<=1,'EXCHANGE_MULTIPLE_CAMPUSES')
    if not campus or not campus.complete or campus.pillaged then return p end
    assert(f.first and f.first.districtID==campus.id and f.first.type==campus.type,'EXCHANGE_REFERENCE_UNKNOWN')
-   local source=c:GetID();local view=network(pid);local ds={}
+   local view=network(pid);local ds={}
    p.token=f.token
    if view.negativeOnly then
     local old=last[pid] and last[pid][source]
@@ -103,7 +117,7 @@ function M.Start(P,shared)
     end
    else
     for _,cid in ipairs(receivers(view,source))do
-     local d,rc=depth(pid,cid,reader);ds[#ds+1]=d
+     local d,rc=depth(pid,source,cid,detail);ds[#ds+1]=d
      p.receivers[#p.receivers+1]={city=cid,token=view.tokens[cid],d=d,name=detail and rc:GetName()}
     end
    end
@@ -132,7 +146,7 @@ function M.Start(P,shared)
    {observedRemoval=true,removeError='EXCHANGE_REMOVE_FAILED',createError='EXCHANGE_CREATE_FAILED'},function()data.changes=data.changes+1 end)
  end
  local function reconcile(pid,c)
-  local p=inspect(pid,c,shared.DistrictCompleteness.ReadFacts);local old=p.previous
+  local p=inspect(pid,c);local old=p.previous
   if not old or p.points~=old.points then
    local rows,actual=installed(c)
    for _,r in ipairs(rows)do r.want=math.floor(p.points/2^r.bit)%2==1 end
@@ -180,7 +194,7 @@ function M.Start(P,shared)
  end
  function data.Describe(pid,c)
   local ok,text=pcall(function()
-   assert(data.ready,'EXCHANGE_NOT_READY');validate();batch=nil;local p=inspect(pid,c,shared.DistrictCompleteness.ReadSummary,true);batch=nil;local _,points=installed(c)
+   assert(data.ready,'EXCHANGE_NOT_READY');validate();batch=nil;local p=inspect(pid,c,true);batch=nil;local _,points=installed(c)
    if p.status~='READY' then return '学术协作 | 未生效（需本城科研ACTIVE四级与完好学院）｜已配置 +'..points..' 大科学家点数' end
    local lines={'学术协作 | 接收本城科研网络的城市 '..#p.receivers..' 座，学院D合计 '..p.sum,
     '0.5 × '..p.sum..' 向下取整 = 每回合 +'..p.points..' 基础大科学家点数｜已配置 +'..points..(points==p.points and '（一致）' or '（与预期不一致）')}

@@ -680,9 +680,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "cac73b6a93f8f93a8458d83f7b39f2ffd40b4efbbc898e0cf95bd96094aa97ba",
+      "sha256": "cf15b3c247b73651d41772f9f44f5d3dd5baf8355f4839d0a89be46a95183648",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
+      "provenance": "B621.649 G2 follow-up · Record the first Campus depth exception with both city IDs. See Status #g2-exchange-diagnostics."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "d7d43236ba1eba8fc3960ed48f4d67ddf83ccbc90ed46d848daeff14279051db",
+      "sha256": "131253c1ef97d1965e48c8adba4943dc10732986c08607a2f15dce940517b383",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B620.648 G4 · Build identity only. See Status #g4-plot-city."
+      "provenance": "B621.649 G2 follow-up · Build identity only. See Status #g2-exchange-diagnostics."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "231de471511b579cf44ce1df4b58d49f7ecd3f86616ed80ff521c774e1b57157",
+      "sha256": "0fba10d141e1a0b96b79be7467d036b291902ea46c51e00ce74e52d60ae6a9a6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B620.648 G4 · Build identity only. See Status #g4-plot-city."
+      "provenance": "B621.649 G2 follow-up · Build identity only. See Status #g2-exchange-diagnostics."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1296 D0079 A0228. G4 moves the existing city ID check into plotCity. CurrentGameplay 544/544 locally. See Status #g4-plot-city.",
-  "source_runtime": "B620.648 / modinfo648 develop, 320 files.",
-  "tested_source_snapshot_sha256": "7a613f70da4567323ddb41d754cc383bc0767faaa21717afcab97afaf07fd91a"
+  "source_review": "S1297 D0079 A0228. Academic Exchange preserves the failed depth read and both city IDs. CurrentGameplay 547/547 locally. See Status #g2-exchange-diagnostics.",
+  "source_runtime": "B621.649 / modinfo649 develop, 320 files.",
+  "tested_source_snapshot_sha256": "4245c8b7d869f3b2a7bd44a073fb2bca7f2fbc8a276cc3577bec04930a5eb8ec"
 }

@@ -427,6 +427,8 @@
       "test_investment_read_contract.InvestmentRead.test_mismatched_live_observations_cannot_be_joined",
       "test_research_scope.Delivery.test_each_district_city_recomputes_without_duplicate_writes",
       "test_research_scope.Delivery.test_failed_delivery_keeps_only_its_own_ticket",
+      "test_research_scope.Delivery.test_depth_exception_survives_a_later_successful_visit",
+      "test_research_scope.Delivery.test_depth_wait_and_report_do_not_log_production_exceptions",
       "test_research_scope.Delivery.test_change_between_deliveries_still_owns_the_next_drain",
       "test_research_scope.Delivery.test_same_city_before_delivery_reads_latest_depth_once",
       "test_research_scope.Delivery.test_change_inside_traversal_is_visible_to_next_city_and_next_drain",

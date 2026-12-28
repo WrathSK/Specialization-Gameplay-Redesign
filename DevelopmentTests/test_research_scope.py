@@ -148,6 +148,74 @@ class Delivery(unittest.TestCase):
                 change(refused);drain();assert(fc.retained==0)
                 """, failed)
 
+    def test_depth_exception_survives_a_later_successful_visit(self):
+        for position in (1, 3, 5):
+            for read_city in (1, 2):
+                with self.subTest(position=position, read_city=read_city):
+                    session(RESEARCH).execute(CAMPUS+METER+"""
+                    local position,readCity=...
+                    local accept,reader=exchange.AcceptFact,shared.DistrictCompleteness.ReadFacts
+                    local source,refused
+                    exchange.AcceptFact=function(scope)
+                     if checks+1==position then refused=scope.city end
+                     return accept(scope)
+                    end
+                    shared.DistrictCompleteness.ReadFacts=function(pid,c,...)
+                     if running then
+                      if c.id==1 or c.id==4 then source=c.id end
+                      if checks==position and source==1 and c.id==readCity then error('INJECTED_DEPTH_READ',0)end
+                     end
+                     return reader(pid,c,...)
+                    end
+                    -- The triggering city, credited source and failing read can all differ.
+                    local before=exchange.changes
+                    build(2,802);build(2,803)
+                    batchD(5)
+                    assert(checks==5 and visits==25 and calculations==9 and not exchange.busy)
+                    assert(points(1)==4 and points(4)==4 and exchange.changes-before==4)
+                    assert(fc.retained==1 and fc.retainedScopes==1 and fc.retryReady==0)
+                    local err=exchange.Summary(0,1).error
+                    if position==5 then assert(err=='INJECTED_DEPTH_READ')else assert(not err)end
+                    for i=1,3 do fixturePublication()end
+                    assert(checks==5 and fc.retained==1)
+                    change(refused);drain()
+                    assert(not exchange.Summary(0,1).error and fc.retained==0 and checks==6)
+                    assert(exchange.changes-before==4)
+                    local found=0
+                    for _,e in ipairs(shared.ErrorLog.entries)do
+                     if e.text=='INJECTED_DEPTH_READ' then
+                      assert(e.label=='ResearchExchange:Depth:0:1:'..readCity)
+                      found=found+e.count
+                     end
+                    end
+                    assert(found==1,'EXCHANGE_FIRST_CAUSE_LOST')
+                    """, position, read_city)
+
+    def test_depth_wait_and_report_do_not_log_production_exceptions(self):
+        session(RESEARCH).execute(CAMPUS+METER+"""
+        local dc=shared.DistrictCompleteness
+        local read=dc.ReadFacts
+        dc.ReadFacts=function(pid,c,...)
+         if running and c.id==2 then
+          return {validity='UNKNOWN',availability='TEMPORARILY_UNAVAILABLE',error='DC_CAPTURE_IN_PROGRESS'}
+         end
+         return read(pid,c,...)
+        end
+        build(2,802);drain()
+        assert(exchange.Summary(0,1).error:find('EXCHANGE_DEPTH_UNAVAILABLE') and fc.retained==1)
+        assert(points(1)==2 and points(4)==2)
+        dc.ReadFacts=read
+        change(2);drain()
+        assert(points(1)==3 and points(4)==3 and fc.retained==0)
+        dc.ReadSummary=function()error('REPORT_ONLY',0)end
+        assert(exchange.Describe(0,cities[1]):find('REPORT_ONLY'))
+        dirty();batchD(2)
+        assert(exchange.Summary(0,1).error:find('EXCHANGE_NETWORK_PENDING'))
+        for _,e in ipairs(shared.ErrorLog.entries)do
+         assert(not e.label:find('ResearchExchange:Depth:',1,true) and e.text~='REPORT_ONLY')
+        end
+        """)
+
     def test_change_between_deliveries_still_owns_the_next_drain(self):
         session(RESEARCH+DEPTH).execute(METER+"""
         local accept=exchange.AcceptFact
