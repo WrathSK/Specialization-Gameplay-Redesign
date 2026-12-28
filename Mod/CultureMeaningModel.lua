@@ -38,13 +38,11 @@ M.WriteYields={'SCIENCE','PRODUCTION','GOLD','FOOD','FAITH','CULTURE'}
 M.CultureDeferred=true -- Native coexistence failed; never take over another mod's effect.
 M.ActiveWriteYields={'SCIENCE','PRODUCTION','GOLD','FOOD','FAITH'} -- Current normal projection; Culture restoration stays deferred.
 local function integer(n)return type(n)=='number' and n>=0 and n<math.huge and n%1==0 end
+function M.Eligible(f)return f.identity=='CULTURE' and f.active>=4 end
 function M.Plan(f,w,depth)
- assert(f and f.validity=='VERIFIED','ME_FACT_UNKNOWN')
  local p={status='INACTIVE',active=f.active,count=0,each={},total={},domains={}}
  for _,y in ipairs({'FOOD','PRODUCTION','GOLD','SCIENCE','CULTURE','FAITH'})do p.each[y]=0;p.total[y]=0 end
- if f.identity~='CULTURE' then return p end
- assert(integer(f.potential),'ME_POTENTIAL_UNKNOWN');if f.potential<4 then return p end
- assert(f.activeStatus=='KNOWN' and integer(f.active),'ME_ACTIVE_UNKNOWN');if f.active<4 then return p end
+ if not M.Eligible(f) then return p end
  assert(w and w.hasConfirmed and w.availability=='KNOWN' and integer(w.count),'ME_WORKS_UNKNOWN')
  assert(w.modifierExcludedCount==0 and w.unknownCategoryCount==0,'ME_FIXTURE_UNSUPPORTED_WORK')
  p.count=w.count;p.status='NEEDS_DEPTH';if not depth then return p end

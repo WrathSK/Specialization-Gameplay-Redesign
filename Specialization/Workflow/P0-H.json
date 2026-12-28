@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0213",
-    "status": "S1275",
-    "runtime": "B602.630 / modinfo630",
+    "architecture": "A0214",
+    "status": "S1276",
+    "runtime": "B603.631 / modinfo631",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B602 completes the 6A Culture Network follow-up and 6B.1. Preserve B580 pending the Owner's reception test. Stop before 6B.2. No further implementation, deployment, game launch or main action.",
+  "goal": "B603 completes the approved 6B.2a and 6B.2b changes. Preserve B580 pending the Owner's reception test. Stop before 6B.3. No further implementation, deployment, game launch or main action.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,36 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### 6B.2 · Culture eligibility and Dialogue failures",
+      "reason": "Approved 6B.2 scope, comparison and evidence limits"
+    },
+    {
+      "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
+      "kind": "section",
+      "selector": "### Dialogue project and saved history (B175)",
+      "reason": "Project access, cancellation and permanent rewards"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0079.json",
+      "kind": "json",
+      "selector": "/abilities/1",
+      "reason": "CUL_L3_DIALOGUE eligibility"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0079.json",
+      "kind": "json",
+      "selector": "/contracts/dialogue",
+      "reason": "Era, completion and saved Dialogue history"
+    },
+    {
+      "path": "Specialization/Design/Content/Culture_D0079.json",
+      "kind": "json",
+      "selector": "/contracts/observations",
+      "reason": "Insights retained history and current tourism eligibility"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -353,6 +383,7 @@
     }
   ],
   "dependencies": [
+    "6B.2. Four Culture readers and their models consume confirmed levels. Aesthetic also serves a live report. Dialogue Effects reads EffectiveFacts and Store history independently. Dialogue Projects audits run inside the existing city error boundary.",
     "6B.1. SpecialistSupport reads the scoped EffectiveFacts projection for ResearchSupport, IndustrySupport, level II housing and GPP. The three Research effects use CurrentSpecializationFacts.Inspect. The 6A follow-up also covers the prior source check in Culture Network.",
     "6A. CurrentSpecializationFacts projects EffectiveFacts for five Culture consumers. CultureNetwork shares its per-city result within a batch. ResearchInfrastructure and Commerce read working specialists through EffectiveFacts.Inspect. SafeCallbacks owns the bounded production record independently of ErrorProbe.",
     "IndustryHistory uses the existing Store reference and entry stamp. Standardization performs local reconciliation. FactChanges directs WONDER_PRACTICE to CrewProjects and WONDER_CREDIT to EngineeringStudy via FactConsumerBindings. Crew still handles native completions and reads current practice for IV reservations.",
@@ -388,6 +419,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
     "6B.1. Keep activation and first-district rules, all worker and depth contracts, network policy, pending investments and UI projections. No 6B.2 or later work.",
     "6A. Preserve passive holds, transaction gates, city and source references, work scopes and saves. No eligibility cleanup, worker contract redesign, unrelated depth change, additional logging service or retries.",
     "5E.1–5E.3 preserve price thresholds, team economics, study rules, Store schema, transfer proof, native events, general notification delivery and optional observer boundaries. No timers, replay, installation or main action.",
@@ -402,6 +434,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "B603.631. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. No native acceptance. See Status #culture-eligibility.",
     "B602.630. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. No native acceptance. See Status #trusted-levels.",
     "B601.629. CurrentGameplay 368/368 locally, including 8/8 first-cause methods (0/8 on B600). Related checks passed 90/93 on both revisions with the same three historical failures. No native acceptance. See Status #fact-failures.",
     "B600.628 local CurrentGameplay 360/360. Fourteen Wonder practice methods passed 37/37 scenarios compared with 8/37 on B599. Related checks passed 94/94. The separate historical comparison retained ten failures on both revisions. No native acceptance. See Status #wonder-practice.",
@@ -474,13 +507,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#trusted-levels",
+      "report": "Specialization/Status/Specialization_P0_Status.md#culture-eligibility",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
       "accepted_design": "D0079",
       "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B602 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B603 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
     }
   }
 }

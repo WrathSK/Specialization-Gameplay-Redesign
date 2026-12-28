@@ -197,6 +197,14 @@
       "test_trusted_levels.TrustedLevels.test_level_gates_and_same_turn_withdrawal",
       "test_trusted_levels.TrustedLevels.test_invalid_capacity_stops_before_projection",
       "test_trusted_levels.TrustedLevels.test_restructuring_keeps_potential_without_current_identity",
+      "test_culture_eligibility.CultureEligibility.test_unavailable_report_stops_before_the_model",
+      "test_culture_eligibility.CultureEligibility.test_same_turn_capacity_changes_read_only_eligible_inputs",
+      "test_culture_eligibility.CultureEligibility.test_tourism_reads_history_only_for_eligible_cities",
+      "test_culture_eligibility.CultureEligibility.test_culture_iv_requires_committed_investment",
+      "test_dialogue_read_failures.DialogueEffects.test_failed_delivery_keeps_both_causes_after_recovery",
+      "test_dialogue_read_failures.DialogueEffects.test_capacity_failure_holds_only_matching_valid_history",
+      "test_dialogue_read_failures.DialogueEffects.test_gameplay_retains_cause_without_optional_observers",
+      "test_dialogue_read_failures.DialogueProjects.test_failed_qualification_stops_before_access_and_keeps_round",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3351,12 +3359,14 @@
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/CultureInspirationModel.lua": [
-      "test_refactor_a8"
+      "test_refactor_a8",
+      "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/CultureInspiration.lua": [
       "test_refactor_a8",
       "test_refactor_s5d4c5",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/Data/CultureInspiration.sql": [
       "test_refactor_a8"
@@ -3368,11 +3378,13 @@
       "test_b398_queue_recovery.DialogueQueueView",
       "test_refactor_a8",
       "test_refactor_s7d4",
-      "test_refactor_s9b2"
+      "test_refactor_s9b2",
+      "test_dialogue_read_failures.DialogueProjects"
     ],
     "Mod/DialogueEffects.lua": [
       "test_refactor_a8",
-      "test_refactor_s5d3"
+      "test_refactor_s5d3",
+      "test_dialogue_read_failures.DialogueEffects"
     ],
     "Mod/Data/DialogueEffects.sql": [
       "test_refactor_a8"
@@ -3433,7 +3445,8 @@
     "Mod/CultureAesthetic.lua": [
       "test_refactor_s5d1",
       "test_refactor_s5d4c4",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3484,12 +3497,14 @@
     ],
     "Mod/CultureMeaning.lua": [
       "test_refactor_s5d4c5",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/CultureInsightsTourism.lua": [
       "test_refactor_s5d4c6",
       "test_runtime_isolation.ProductionSeparation",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/ResearchTraditionEffects.lua": [
       "test_refactor_s5d4c7"
@@ -3887,6 +3902,12 @@
     ],
     "Mod/FactUse.lua": [
       "test_fact_read_failures.Workers"
+    ],
+    "Mod/CultureAestheticModel.lua": [
+      "test_culture_eligibility.CultureEligibility"
+    ],
+    "Mod/CultureMeaningModel.lua": [
+      "test_culture_eligibility.CultureEligibility"
     ]
   },
   "exclusions": {

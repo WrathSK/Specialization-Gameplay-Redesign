@@ -1,4 +1,5 @@
 include('RuntimeWork')
+include('SafeCallbacks')
 -- B177: saved city history -> current Tourism-only technical fallback.
 -- No new persistence. One final-value carrier; no stacked bit multipliers.
 include('DialogueProjectModel')
@@ -110,16 +111,21 @@ function SPCDialogueEffects.Start(P,shared)
   end
   local function history()
    local readable,s=pcall(store.DialogueState,pid,c)
+   if not readable then SPCSafeCallbacks.Record(shared,'DialogueEffects:History:'..k,s)end
    if not readable or s==nil then
     if prior==nil and not tostring(s):find('DIALOGUE_HISTORY_ISOLATED',1,true)then unknown('DIALOGUE_HISTORY_UNAVAILABLE')end
     clear('HELD');error('DIALOGUE_HISTORY_UNAVAILABLE')
    end
    local valid,why=pcall(validateHistory,s)
-   if not valid then clear('HELD');error(why)end
+   if not valid then
+    SPCSafeCallbacks.Record(shared,'DialogueEffects:ValidateHistory:'..k,why)
+    clear('HELD');error(why)
+   end
    return s
   end
   local factsOK,f=pcall(shared.EffectiveFacts.Read,pid,c)
   if not factsOK then
+   SPCSafeCallbacks.Record(shared,'DialogueEffects:Facts:'..k,f)
    -- EffectiveFacts also reads the Store: its error may be damaged history,
    -- not temporary governor uncertainty. Never retain a bonus on that guess.
    if prior and prior>0 then history()end

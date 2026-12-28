@@ -99,10 +99,14 @@ function M.Start(P,shared)
  local function plan(pid,c,detail,reference,scope)
   assert(c:GetOwner()==pid and P.IsTestPlayer(pid),'AE_OWNER_CHANGED')
   local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
-  if scope then SPCCurrentSpecializationFacts.Require(shared,f,'AE_FACT_UNKNOWN',scope)end
+  if scope then
+   SPCCurrentSpecializationFacts.Require(shared,f,'AE_FACT_UNKNOWN',scope)
+  elseif f.validity=='UNKNOWN' then
+   -- Describe reports unavailability without recording a failed delivery.
+   error('AE_FACT_UNKNOWN',0)
+  end
   local gw
-  if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=3
-   and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=3 then
+  if SPCCultureAestheticModel.Eligible(f) then
    gw=shared.GreatWorkFacts.Summary(pid,c:GetID())
    if gw and gw.hasConfirmed then assert(gw.reference==(reference or SPCNetworkInput.Reference(c)),'AE_WORKS_REFERENCE_CHANGED')end
   end

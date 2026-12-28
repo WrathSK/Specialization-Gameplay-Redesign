@@ -124,39 +124,39 @@
       "provenance": "B600.628 5E. Keep paid Crew orders available and require confirmed city practice for fresh IV prices. S1273."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "56b84b6a66fe873f75bdd49ac3c2d91535d1e9478c5b4f4608a6ff3bed8b8e3a",
+      "sha256": "e0df55128663ea4a04b9c4d3506a9a4bd0a52f3e82352aeccd5665d5f6054f0f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
+      "provenance": "B603.631 6B.2a. Use the model eligibility rule and stop an unavailable report before calculation. S1276."
     },
     "Mod/CultureAestheticModel.lua": {
-      "sha256": "668119ca656a3fe0041e9cef0c23adb1aa881d0c2b070d51192552bdc0211340",
-      "review_source": "Specialization/Architecture/v2/P0_L1_Aesthetic.md",
-      "provenance": "B148 authorized L1 scoped source review;13 targeted and26 K local tests; native Tourism gate pending"
+      "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureInsightsTourism.lua": {
-      "sha256": "2a4cd7f16f9adae0ce4bbaa00bc2a4fc6d35170183bba3e0a86bdb20d06ff923",
+      "sha256": "f29b5054e8ee539cd028d5bae0e8bea1ffd5e6d155de901ed5ece210fc05303f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureInspiration.lua": {
-      "sha256": "ed8051ffe687d56736096802405144c8a9120e52c08da308fff7f68ea9e0b5b0",
+      "sha256": "0a28aeba77a0c199ba48d4b28cc23e41170447c521fd25201044b5321bed6ed6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureInspirationModel.lua": {
-      "sha256": "514fa59c5e95d9cd970b002892496f06f838b06706ee4b8ebf9d4e0018f59180",
-      "review_source": "Specialization/Status/Validation/Results/Specialization_B276_Eight_Eras.md",
-      "provenance": "B276 user-approved eight-era correction only: E/X0–8, Inspiration24%, Dialogue round40/loaded-era coverage. Actual local/SQL evidence; no native/deployment claim."
+      "sha256": "f63f5120ccd906211b7668c0cc48e93cd4d43fda77216e057c373f73e3b8238f",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "7352e6597ccd5da255b3d39b62a5b12e819e656c2f25d76efe22fefeadef63e5",
+      "sha256": "29336585f74fe7ae846028ed438acd443ad4ef0c40233ee86aae2025150c042e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaningModel.lua": {
-      "sha256": "145fa0e2f399c14ea57b47790b8243898da2ee34dd269d154873718e96025286",
+      "sha256": "8f4e75673afaeea3d792ddedbbf1e9fff1d73c78c3223d2c87f41e0b052f186f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
+      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureNetwork.lua": {
       "sha256": "b3bb87a9515f7d0ea3576f57b9015701e925b5c3c5439a7abf6b2bddb4c041ff",
@@ -462,9 +462,9 @@
       "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
-      "sha256": "041b711fe64a783cb4e29be4bfbd23abcf099ed0cc8e0e55bbf4f0e4adc861bf",
+      "sha256": "6ff9f8b5edc27e50b74278de749e919a96a703697e9432894b0b72b59bf691a0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1132 B532. Distinguish unavailable cold history from a validated history or a confirmed exit."
+      "provenance": "B603.631 6B.2b. Preserve the causes of current fact, history and validation failures before reconciliation continues. S1276."
     },
     "Mod/DialogueProjectModel.lua": {
       "sha256": "8909380cdeeac6ded73eb144a6e9cf34ed89d3d025c3bb0c20bea772bdd940b8",
@@ -472,9 +472,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "373402d097fc0aa772aea622c72b8cee7df5fb031b79e248546e966c3e7925c5",
+      "sha256": "732ca7ee2cc41852625cbc6291acee39b74ae8fb8b01fb3676ea75edb60f272d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B577 success-path work (B566 audit S8/S9/S10) or build identity; S1227."
+      "provenance": "B603.631 6B.2b. Stop a failed qualification read before checking era and access. Keep confirmed cancellation first. S1276."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "8e228dd430e4aa2535941af46d13105bba6a85c4c82058744835fbf2b7a8fb26",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e40d007b534f985808a162d4458d2ebe6c403dac85346c80cb3a4f25b16553cd",
+      "sha256": "23f154e00a8e7730275ad909de2331652b80378d4739a2cd41e72726c8aaf59f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B602.630 Runtime identity. S1275."
+      "provenance": "B603.631 Runtime identity. S1276."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "c5ebebd2309c353b87eb22df78a2dbffc5a9720016858ccb74fd5717ed393ed9",
+      "sha256": "ad335c14a24e29cc25d7d8a758764473b9b38541ff973e09c4a3d631a73909b5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B602.630 Runtime identity. S1275."
+      "provenance": "B603.631 Runtime identity. S1276."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1275 D0079 A0213. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. See Status #trusted-levels.",
-  "source_runtime": "B602.630 / modinfo630 develop, 320 files.",
-  "tested_source_snapshot_sha256": "d9157d385fcbe687bfebdc2c71d924dc7e0a4b499f360c3c2bc808f5b62dbe82"
+  "source_review": "S1276 D0079 A0214. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. See Status #culture-eligibility.",
+  "source_runtime": "B603.631 / modinfo631 develop, 320 files.",
+  "tested_source_snapshot_sha256": "40debfa77d47439b7e2bf441c1904b851dd00f4874388f4d77cede63402c9af6"
 }

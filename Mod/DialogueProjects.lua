@@ -89,10 +89,11 @@ function SPCDialogueProjects.Start(P,shared)
   local c=city(pid,id);local k=key(pid,id)
   if not qualificationOnly then rounds.Defer(pid,id)end
   if not c or c:GetOwner()~=pid then rounds.Forget(pid,id);publish(pid,id,nil);return end
-  local ok,s,f,known,eligible=pcall(read,pid,c)
+  -- Let safe() hold this city on a failed read before touching the era or marker.
+  local s,_,known,eligible=read(pid,c)
   -- B575 (Advisor C7): a confirmed loss is committed before the access marker or era
   -- is read, so a marker failure cannot hold a lost round until qualification returns.
-  if ok and known and not eligible and s.value and s.value.pending then
+  if known and not eligible and s.value and s.value.pending then
    cultureObserve('DIALOGUE_LOSS_FIRST',function()return {owner=pid,city=id,interrupted=interrupted[k]==true}end)
    cancel(pid,c,s,interrupted[k] and '生产已中断；本轮取消，未消耗时代机会' or '资格已失效；本轮取消，未消耗时代机会')
    s=store.DialogueState(pid,c)
@@ -101,17 +102,14 @@ function SPCDialogueProjects.Start(P,shared)
   -- Independent reliable negatives withdraw; a required UNKNOWN preserves the
   -- installed marker but cannot grant access or qualify Request/completion.
   local allowed
-  if ok then
-   if known and not eligible or eOK and s.value and s.value.used[e]then allowed=false
-   elseif known and eligible and eOK then allowed=true end
-  end
+  if known and not eligible or eOK and s.value and s.value.used[e]then allowed=false
+  elseif known and eligible and eOK then allowed=true end
   local row=assert(P.Info('Buildings',MARKER),'时代对话入口定义缺失');local buildings=c:GetBuildings()
   local has=P.HasBuilding(buildings,row.Index);assert(type(has)=='boolean','项目入口状态不可读')
   if allowed~=nil and has~=allowed then
    if allowed then P.CreateBuilding(c:GetBuildQueue(),row.Index)else P.RemoveBuilding(buildings,row.Index)end
    assert(P.HasBuilding(buildings,row.Index)==allowed,'项目入口更新未确认')
   end
-  if not ok then error(s)end
   if not eOK then error(e)end
   local v=s.value;local p=v and v.pending
   if p then

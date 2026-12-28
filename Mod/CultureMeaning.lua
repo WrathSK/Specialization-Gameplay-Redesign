@@ -121,8 +121,7 @@ function SPCCultureMeaning.Start(P,shared)
    local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
    SPCCurrentSpecializationFacts.Require(shared,f,'ME_FACT_UNKNOWN',k)
    local w
-   if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=4
-    and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=4 then
+   if M.Eligible(f) then
     w=shared.GreatWorkFacts.Summary(pid,c:GetID())
     if w then assert(w.reference==reference,'ME_WORKS_REFERENCE_CHANGED')end
    end

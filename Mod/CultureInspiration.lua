@@ -152,8 +152,7 @@ function SPCCultureInspiration.Start(P,shared)
    SPCCurrentSpecializationFacts.Require(shared,f,'INSP_FACT_UNKNOWN',k)
    -- No Shared D, buildings, workers, full work list or diagnostic construction.
    local w
-   if f.validity=='VERIFIED' and f.identity=='CULTURE' and type(f.potential)=='number' and f.potential>=4
-    and f.activeStatus=='KNOWN' and type(f.active)=='number' and f.active>=4 then
+   if M.Eligible(f) then
     w=shared.GreatWorkFacts.Summary(pid,c:GetID())
     if w then assert(w.reference==reference,'INSP_REFERENCE_CHANGED')end
    end

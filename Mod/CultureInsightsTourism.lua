@@ -6,13 +6,9 @@ include('NetworkInput')
 SPCCultureInsightsTourism={Max=192,Owned={}}
 local M=SPCCultureInsightsTourism
 for n=1,M.Max do M.Owned[n]='BUILDING_SPC_INSIGHT_TOURISM_'..n end
+function M.Eligible(f)return f.identity=='CULTURE' and f.active>=4 end
 function M.Plan(f,records,ownCiv)
- assert(f and f.validity=='VERIFIED','INSIGHT_FACT_UNKNOWN')
- if f.identity~='CULTURE' then return 0 end
- assert(type(f.potential)=='number','INSIGHT_POTENTIAL_UNKNOWN')
- if f.potential<4 then return 0 end
- assert(f.activeStatus=='KNOWN' and type(f.active)=='number','INSIGHT_ACTIVE_UNKNOWN')
- if f.active<4 then return 0 end
+ if not M.Eligible(f) then return 0 end
  assert(type(records)=='table' and type(ownCiv)=='string','INSIGHT_HISTORY_UNKNOWN')
  local n,total=0,0
  for _,r in pairs(records)do
@@ -71,7 +67,7 @@ function M.Start(P,shared,onTourism)
   local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
   SPCCurrentSpecializationFacts.Require(shared,f,'INSIGHT_FACT_UNKNOWN',k)
   local records,civ
-  if f.validity=='VERIFIED' and f.identity=='CULTURE' and f.potential and f.potential>=4 and f.activeStatus=='KNOWN' and f.active and f.active>=4 then
+  if M.Eligible(f) then
    records=store.ExpeditionInsights(pid,c)
    local config=PlayerConfigurations and PlayerConfigurations[pid]
    civ=config and config:GetCivilizationTypeName()

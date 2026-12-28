@@ -9,9 +9,9 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0213",
-    "status": "S1275",
-    "runtime": "B602.630 / modinfo630",
+    "architecture": "A0214",
+    "status": "S1276",
+    "runtime": "B603.631 / modinfo631",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -35,8 +35,8 @@
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "bf187b471bc1935b3fc53285d87167a5a730f697",
-  "current_batch": "B602_IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "B602 completes the 6A Culture Network follow-up and 6B.1. Preserve B580 pending the Owner's reception test. Stop before 6B.2. No further implementation, deployment, game launch or main action.",
+  "current_batch": "B603_IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "next_batch": "B603 completes the approved 6B.2a and 6B.2b changes. Preserve B580 pending the Owner's reception test. Stop before 6B.3. No further implementation, deployment, game launch or main action.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B580.608 / modinfo608 temporary, 318/318 MATCH at 8830778ec8cc4b31da49f1018cdcc8bce46bc26b1b676ab0c853309daa4df63b. Receipt B580.608-bf187b4-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1275 D0079 A0213. B602.630 preserves established Culture source failures and trusts confirmed levels in Specialist Support and three Research effects. See Status #trusted-levels.",
+  "context_review_status": "S1276 D0079 A0214. B603.631 shares four Culture eligibility rules and preserves Dialogue read failures. See Status #culture-eligibility.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B602.630 / modinfo630 develop. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. Native incidence remains unverified. See Status #trusted-levels. The live and runtime_commit fields identify B580.608.",
+  "source_status": "B603.631 / modinfo631 develop. CurrentGameplay 381/381 locally. The same 96 of 100 related checks and three of four additional legacy checks passed on B602 and B603. Native incidence remains unverified. See Status #culture-eligibility. The live and runtime_commit fields identify B580.608.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

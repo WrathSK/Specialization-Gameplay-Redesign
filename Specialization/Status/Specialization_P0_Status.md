@@ -1,28 +1,51 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1275
-Implementation Build: develop B602.630 / modinfo630. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0213
+Status Revision: S1276
+Implementation Build: develop B603.631 / modinfo631. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0214
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B602_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B603_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [6A follow-up and 6B.1](#trusted-levels) preserve source errors during Culture Network withdrawal checks and remove repeated level validation from specialist support and three Research effects. |
-| Source and installation | Develop B602.630 / modinfo630 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [6B.2](#culture-eligibility) simplify Culture qualification, preserve unavailable reports and retain the first cause of Dialogue failures. |
+| Source and installation | Develop B603.631 / modinfo631 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures) and [6A follow-up and 6B.1](#trusted-levels) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B602 completes the 6A Culture Network follow-up and 6B.1. Preserve B580 pending the Owner's reception test. Stop before 6B.2. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B603 completes the approved 6B.2a and 6B.2b changes. Preserve B580 pending the Owner's reception test. Stop before 6B.3. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="culture-eligibility"></a>
+### 6B.2 · Culture eligibility and Dialogue failures
+
+**B603.631 · LOCAL_SIMULATION_PASS (S1276).** The Owner approved 6B.2a and 6B.2b. Both changes were verified independently against [B602](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/39409d032f5a3b3ac74347bd3325017452ffbfc4).
+
+**Runtime impact (L2, T01/T04/T05/T06/T08).** The Store, Management Capacity and EffectiveFacts still supply levels. Each Culture reader now shares its model's [eligibility rule](../Architecture/Specialization_v0.1_Architecture.md#事实保存与当前资格). Aesthetic starts at Culture III. Meaning, Inspiration and Insights Tourism start at Culture IV. Collection, history, depth and live reference checks remain in place. [Dialogue Effects](../../Mod/DialogueEffects.lua) uses the existing [bounded error record](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation). [Dialogue Projects](../../Mod/DialogueProjects.lua) stops a failed qualification read at the existing city boundary. No change to subscriptions, retry rules, saved data, settlement, Dialogue level-status or pending investment branches, report wording or network continuity.
+
+**6B.2a.** The [four Culture tests](../../DevelopmentTests/test_culture_eligibility.py) went from three to four passes. On B602 an unavailable Aesthetic read reached the model even though the report showed the correct warning. Summary and detail now stop before calculation, leaving the installed benefit intact and the production error record untouched. Eight scoped capacity notifications left the other city untouched. Insights history was read only at Culture IV. The city remained at Culture III through the intent and confirmed consumption stages of an investment. It reached IV when the investment committed.
+
+The four models agreed with the existing thresholds across 85 legal Store and capacity states, each read outside and inside a shared phase. Sixteen same-turn withdrawals and restorations also passed.
+
+**6B.2b.** The [four Dialogue tests](../../DevelopmentTests/test_dialogue_read_failures.py) went from zero to four passes. When current facts and history both failed to load, the error record kept both causes in order after recovery. We repeated the Gameplay check with observers present and with their files and dedicated registrations removed. The missing module either raised an error or returned nil. All three runs retained the original read and validation errors. Two withdrawals and two restorations left the saved total at five.
+
+The capacity and history checks covered the existing benefit policy. An invalid capacity entry held the same city's confirmed benefit. An inconsistent history total or a changed reference withdrew it. A fresh notification restored delivery. Eight idle publications caused no retry.
+
+On B602 a marker failure could replace the original capacity error in the project view. The failed read now leaves the round pending and stops before reading the era or marker. The production event after capacity recovery resumed that round. Confirmed loss still cancelled before a broken marker read. All 26 checks in the Dialogue comparison passed. They form part of the 100 checks below.
+
+**Validation.** `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 381/381 including all eight new methods. No skips or new static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Stable input SHA256 `40debfa77d47439b7e2bf441c1904b851dd00f4874388f4d77cede63402c9af6`.
+
+**Separate comparison.** Both builds passed the same 96 of 100 related checks, including the 26 that overlap CurrentGameplay. The unchanged failures involve a [fixture missing P.Observe](../../DevelopmentTests/test_refactor_s5d4c5.py), a [return assertion before publication](../../DevelopmentTests/test_refactor_s5d4c6.py) and [two Great Work tests](../../DevelopmentTests/test_great_work_notifications.py) expecting immediate acknowledgement after a failed write or requiring Lua 5.5 and package 200. In separate in-memory controls, supplying the missing fixture method allowed startup, publication restored the returned city's effect and a fresh collection sample cleared the failed receipt. Both builds also passed three out of four additional legacy checks. All three Dialogue controls passed. The [Inspiration check](../../DevelopmentTests/test_culture_inspiration_automatic.py) rejects eight eras, which the [current contract tests](../../DevelopmentTests/test_refactor_a8.py) accept. The compared tests retain their original assertions.
+
+**Limits.** These local tests use simulated engine objects. Injected faults and observed investment stages establish neither native incidence nor a player action window. B603 is undeployed. The [B580 reception test](#b580-plan) remains the installed task.
 
 <a id="trusted-levels"></a>
 ### 6A follow-up and 6B.1 · Culture source errors and trusted levels

@@ -2,14 +2,10 @@
 SPCCultureAestheticModel={K=1}
 local M=SPCCultureAestheticModel
 local function integer(v)return type(v)=='number' and v>=0 and v<math.huge and v%1==0 end
+function M.Eligible(f)return f.identity=='CULTURE' and f.active>=3 end
 function M.Plan(f,works,view,detail)
- assert(f and f.validity=='VERIFIED','AE_FACT_UNKNOWN')
  local p={status='INACTIVE',active=f.active,eras=0,count=0,each=0,total=0,amounts={},rows={}}
- if f.identity~='CULTURE' then return p end
- assert(integer(f.potential),'AE_POTENTIAL_UNKNOWN')
- if f.potential<3 then return p end
- assert(f.activeStatus=='KNOWN' and integer(f.active),'AE_ACTIVE_UNKNOWN')
- if f.active<3 then return p end
+ if not M.Eligible(f) then return p end
  assert(works and works.hasConfirmed and works.availability=='KNOWN' and integer(works.eraCount),'AE_WORKS_UNKNOWN')
  p.eras=works.eraCount;p.each=p.eras*M.K;p.status='READY'
  if not view then p.status='NEEDS_BUILDINGS';return p end
