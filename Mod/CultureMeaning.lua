@@ -230,9 +230,9 @@ function SPCCultureMeaning.Start(P,shared)
   if not P.IsTestPlayer(pid)then return end
   local turn=Game.GetCurrentGameTurn();if lastTurn~=turn then lastTurn=turn;d.Audit({player=pid})end
  end)
- shared.GreatWorkFacts.RegisterConsumer('CultureMeaning',function(pid,changed)
+ shared.GreatWorkFacts.RegisterConsumer('CultureMeaning',function(pid,changed,cityScope)
   if not P.IsTestPlayer(pid)then return end
-  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,not d.ready,'ME_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(cityScope,d,pid,changed,not d.ready,'ME_COLLECTION_DELIVERY_PENDING')
  end)
  local store=shared.CityProgressionStore
  if store then

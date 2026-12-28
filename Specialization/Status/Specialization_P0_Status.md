@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1294
-Implementation Build: develop B618.646 / modinfo646. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0227
+Status Revision: S1295
+Implementation Build: develop B619.647 / modinfo647. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
@@ -13,16 +13,35 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Review G2](#g2-exchange-delivery) after checking Academic Exchange delivery and transition-sensitive projects. |
-| Source and installation | Develop B618.646 / modinfo646 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [Review G3](#g3-collection-delivery) after verifying collection delivery, city receipts and error reporting. |
+| Source and installation | Develop B619.647 / modinfo647 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await Owner review of G2 and the separate diagnostic finding on develop. No further findings, implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner review of G3 on develop. The G2 diagnostic finding remains separate. No further implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="g3-collection-delivery"></a>
+### G3 · Collection delivery and audit failures
+
+The Owner approved removing the per-city exception handler in [DeliverCollection](../../Mod/RuntimeWork.lua). Keep a reported city failure separate from a callback that stops before it can return a result.
+
+**Runtime Impact Contract · G3 (L3, T01/T02/T05/T08).** [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) still accepts the inventory before notifying Aesthetic, Meaning, Inspiration and Dialogue Effects. Each call gets its own city scope builder. It creates the existing audit input and identifies the current city to the outer error handler. The city has no role in deciding which tickets to release. Keep one player pass where required at startup. On a normal return, release only successful, still-current entries. If an exception escapes an audit, stop that consumer's batch and preserve its outstanding entries, installed effects and original error. Other consumers continue.
+
+Retain the existing reference, epoch, newer-entry and single catch-up rules. A subsequent accepted sample can revisit previously applied cities. Check idempotence and Dialogue history. No new UI request, retry, listener, save field, probe dependency or change to eligibility. Compare the four consumers against B618 with simulated cities, including unavailable collections, read failures, exceptions at either position, recovery, idle delivery and changes during the callback. Run CurrentGameplay and check the package.
+
+**S1295 · B619.647 · LOCAL_SIMULATION_PASS.** The four callbacks now pass the call-local `cityScope` function to the shared delivery loop. The outer handler records the ability, player and current city in the production log label. It preserves the existing error text budget. A player-level startup failure has no city in its label. A normal return can still identify a single outstanding city. An escaping exception leaves the interrupted call unacknowledged. This supersedes the B609 expectation that a direct exception at the audit entry point must allow the next city to run.
+
+**Evidence.** The [city receipt tests](../../DevelopmentTests/test_great_work_delivery.py) passed 27/27 scenarios. Substituting the six production modules from [B618](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c05be5532534861d95b2ea2773e311100c705eed) passed 17/27 under the revised contract. The ten differences cover entry exceptions in either position for all four abilities and the error labels at startup and during reentry. Both versions isolated unavailable inventory and a failed read inside a real city audit. The other 538 methods remain in the current selection.
+
+A separate Lua 5.1 comparison covered 48 combinations. The 36 controls matched B618, including work moves, empty collections, UNKNOWN, internal failures and busy owners. The remaining cases injected entry exceptions or filled the audit queue artificially. Eleven further checks covered startup, long error messages and a newer sample arriving during an interrupted call. Earlier writes remained applied. Subsequent delivery reconciled current facts and left earned Dialogue history intact. These injections establish the response to failure. They do not demonstrate native reentry, queue exhaustion or an observed player-facing fault.
+
+The focused selection passed 31/31 methods (61 scenarios). `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 544/544 with Lua 5.1, stable read-only inputs, no skips and no new static alarms. Snapshot SHA256 `8286e25f708396ea2e550c63c8de645f5e094aa5675a3bb2960370502d0da04d`. All 186 Lua files compiled and all 319 package references were present.
+
+Outside CurrentGameplay, both revisions passed the same 19/20 historical methods from [NotificationTests](../../DevelopmentTests/test_great_work_notifications.py) and five direct collection checks. The single failure still assumes that starting a replacement session implicitly shuts down the prior instance. The current explicit shutdown test passed. Checks overlap. No deployment or native game test. [B580](#b580-plan) remains the last verified installation. The [separate Exchange diagnostic](#g2-exchange-delivery) remains open.
 
 <a id="g2-exchange-delivery"></a>
 ### G2 · Academic Exchange and district notifications
@@ -104,7 +123,7 @@ The Owner delegated the remaining technical audit and corrections to Primary on 
 | 4 · Networks | Temporary uncertainty can retain installed effects. A confirmed loss takes priority. Only successful work closes a delivery. | [Reception](#network-reception-hold) · [Research](#research-withdrawal) · [Culture](#culture-write-failure) |
 | 5 · City history | Return, transfer and permanent loss have different consequences for the city, orders, teams and signed investments. | [Admission](#city-return-admission) · [Exit](#returned-city-exits) · [Destruction](#investment-destruction) · [Wonder history](#wonder-practice) |
 | 6 · Internal contracts | The Store owns ledger validity. Successful level and worker reads are authoritative. Held output cannot authorize a transaction. | [Early work](#fact-failures) · [Level reads](#trusted-levels) · [Network inputs](#network-commerce-tests) · B604–606 below |
-| 7 · Scope and delivery | [Exchange](#g2-exchange-delivery) now recalculates for each distinct city request. Collection consumers retry only the cities whose updates remain outstanding. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
+| 7 · Scope and delivery | [Exchange](#g2-exchange-delivery) now recalculates for each distinct city request. [Collection callbacks](#g3-collection-delivery) acknowledge cities on normal return. An interrupted call retains its outstanding tickets. | [Research](../../DevelopmentTests/test_research_scope.py) · [Capacity](../../DevelopmentTests/test_capacity_scope.py) · [Collections](../../DevelopmentTests/test_great_work_delivery.py) · B607–610 below |
 | 8 · Reports | Reading a district or collection report cannot publish a fact, consume a change or invalidate an effect ticket. | [Districts](../../DevelopmentTests/test_district_reports.py) · [Collections](../../DevelopmentTests/test_collection_reports.py) · B611, B612 and B614 below |
 | 9 · Historical checks and text | The comparison records pre-existing failures and changes in test inputs. The two localization databases and package text have separate checks. | [Historical checks](../../DevelopmentTests/README.md#replaying-historical-audit-cases) · [Text](../../DevelopmentTests/test_current_localization.py) · [Release checklist](Playtest_Backlog.md#v01-public-release-checklist) |
 

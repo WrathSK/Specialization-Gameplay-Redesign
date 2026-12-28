@@ -124,9 +124,9 @@
       "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "fb5b15b38469d213e61ac34f80413abbb10f6340e16fd96de4b8b71806563403",
+      "sha256": "7db10c18a55eeb0545090f2ff7e41dfb6654fb40fce6f38586b07a5aa3b67245",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B612.640 8B. Isolate collection reports from reference invalidation and delivery. S1286."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -139,9 +139,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureInspiration.lua": {
-      "sha256": "25c6f970322c689db540f021ee0b0fd35e4553e214cd92b3da261eef6dcde9bb",
+      "sha256": "833abd00d1450938a9654b30a569c59ffa17ab14db55deb02659dc6210ebc38d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/CultureInspirationModel.lua": {
       "sha256": "f63f5120ccd906211b7668c0cc48e93cd4d43fda77216e057c373f73e3b8238f",
@@ -149,9 +149,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "5e32a51531706b423a19fb42453d7984c6a430a4b25b8aaec70406ca238d2517",
+      "sha256": "214c059635c57aff7c682c909837d7708bdf5ddee82541fbeb43f1484aebde31",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "8f4e75673afaeea3d792ddedbbf1e9fff1d73c78c3223d2c87f41e0b052f186f",
@@ -462,9 +462,9 @@
       "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
-      "sha256": "efed86ddc7da9d7d529a9c027e30a8aab47115438811587b1753895cfaac7fc2",
+      "sha256": "7d3bf616f731248736b23ab128c79691aea07eb6d0c4ef635b28475ef05f98ea",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/DialogueProjectModel.lua": {
       "sha256": "8909380cdeeac6ded73eb144a6e9cf34ed89d3d025c3bb0c20bea772bdd940b8",
@@ -551,9 +551,9 @@
       "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "a4547f7aca28a6fa614a6ebe8d3b63ac5a11f157bbeaa5e03fd27d363b1dcd44",
+      "sha256": "f2a2ec10a80ce8658201b394ef549a3db680f4bf2de62b089d17aa12c12e9cf0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B614.642 8B follow-up and final review. Use one consistent set of source observations throughout a collection report. S1289."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "c86f0e5f1155112047fb2c64625dde780e4db8a87f40f9d8c16bca498c5a8e4f",
@@ -762,9 +762,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "4732db0e7de5c324e8b16e2094f82e5b4bdd75eb42f27f3a3dbbe0d32b0285c9",
+      "sha256": "c685fc9a3efc2f107c279b53b7d2480acc459300e13ad98d57bae68a20e11f11",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "a10ba95cee53f93687ca58af089ab36ccbb0dc16ab1ee83bc72473da3c7c1d8b",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "2be7bd4040872d3e6bb001236a491a1cb705e1553f5947954ab999bc9a8b0526",
+      "sha256": "4a21ec2cfdcf523195d525653757bc2bd2cebd183393e0df9f1871cf1c0a5816",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/Standardization.lua": {
       "sha256": "803de4cff888a929bc749dfe200a434bc2d14d297ab41ee0b546187197be7532",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "58a7cb4d588dd9ad73ecc7422bee02a88ab45b0b4755391e117122d02258f72b",
+      "sha256": "ad7d00372e10bbdeb8be8225decf2403f97fef67abbb05f36c4fe96a17d72815",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
+      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1294 D0079 A0227. G2 recalculates Academic Exchange for each delivered city request. CurrentGameplay 542/542 locally. See Status #g2-exchange-delivery.",
-  "source_runtime": "B618.646 / modinfo646 develop, 320 files.",
-  "tested_source_snapshot_sha256": "16eca244a0de91298dfb82bcbe0af19b5b17d8b960ca9637fec30814f5c3a2d9"
+  "source_review": "S1295 D0079 A0228. G3 distinguishes city failures from interrupted collection callbacks. CurrentGameplay 544/544 locally. See Status #g3-collection-delivery.",
+  "source_runtime": "B619.647 / modinfo647 develop, 320 files.",
+  "tested_source_snapshot_sha256": "8286e25f708396ea2e550c63c8de645f5e094aa5675a3bb2960370502d0da04d"
 }

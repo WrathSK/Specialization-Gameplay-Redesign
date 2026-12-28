@@ -137,7 +137,8 @@ function shared.GreatWorkFacts.RegisterConsumer(name,callback)
  fixtureConsumers[#fixtureConsumers+1]={name=name,callback=callback}
 end
 function shared.GreatWorkFacts.OnConfirmed(pid,ids)
- for _,s in ipairs(fixtureConsumers)do s.callback(pid,ids)end
+ local function cityScope(id)return {player=pid,city=id}end
+ for _,s in ipairs(fixtureConsumers)do s.callback(pid,ids,cityScope)end
 end
 function shared.CityProgressionStore.RemoveOwned(c,loss,names)
  assert(shared.CityProgressionStore.IsExitTarget(c,loss))

@@ -238,9 +238,9 @@ function SPCCultureInspiration.Start(P,shared)
  bind('PlayerTurnActivated',function(pid)
   if P.IsTestPlayer(pid)then local turn=Game.GetCurrentGameTurn();if lastTurn~=turn then lastTurn=turn;d.Audit({player=pid})end end
  end)
- shared.GreatWorkFacts.RegisterConsumer('CultureInspiration',function(pid,changed)
+ shared.GreatWorkFacts.RegisterConsumer('CultureInspiration',function(pid,changed,cityScope)
   if not P.IsTestPlayer(pid)then return end
-  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,not d.ready,'INSP_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(cityScope,d,pid,changed,not d.ready,'INSP_COLLECTION_DELIVERY_PENDING')
  end)
  local store=shared.CityProgressionStore
  store.RegisterExit('CultureInspiration',function(c,loss)

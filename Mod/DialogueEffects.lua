@@ -226,9 +226,9 @@ function SPCDialogueEffects.Start(P,shared)
   if type(owner)=='number' and owner>=0 then mark({player=owner,city=type(cid)=='number' and cid or nil})else mark()end
   if type(oldOwner)=='number' and oldOwner>=0 and oldOwner~=owner then mark({player=oldOwner})end
  end)
- shared.GreatWorkFacts.RegisterConsumer('DialogueEffects',function(pid,changed)
+ shared.GreatWorkFacts.RegisterConsumer('DialogueEffects',function(pid,changed,cityScope)
   if not P.IsTestPlayer(pid)then return end
-  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,false,'DIALOGUE_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(cityScope,d,pid,changed,false,'DIALOGUE_COLLECTION_DELIVERY_PENDING')
  end)
  local function owns(index)return ownedIndex[index]==true end -- loaded definitions already validated once
  -- DC deliberately excludes internal carriers. This writer owns health recovery.

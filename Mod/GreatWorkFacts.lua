@@ -231,7 +231,14 @@ function F.Start(P,shared)
     end end
     table.sort(ids)
     if #ids>0 then
-     local ok,failed=pcall(s.callback,pid,ids)
+     -- This call owns its error location. Only the returned result can
+     -- acknowledge a ticket, even if an earlier city was already updated.
+     local currentCity
+     local function cityScope(id)
+      currentCity=id
+      return {player=pid,city=id}
+     end
+     local ok,failed=pcall(s.callback,pid,ids,cityScope)
      if ok then
       -- A failed city keeps its ticket. A synchronous newer notice owns its
       -- own ticket even when this call succeeded for the same city.
@@ -242,7 +249,9 @@ function F.Start(P,shared)
        end
       end
      else
-      SPCSafeCallbacks.Record(shared,'GreatWorkFacts:'..name,failed)
+      local label='GreatWorkFacts:'..name..':'..pid
+      if currentCity then label=label..':'..currentCity end
+      SPCSafeCallbacks.Record(shared,label,failed)
       s.error=tostring(failed):sub(1,180)
      end
     end

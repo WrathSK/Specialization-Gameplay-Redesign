@@ -269,7 +269,7 @@ function M.Start(P,shared)
   end
  end)
  -- Each ability owns its response; delivery failures cannot suppress siblings.
- shared.GreatWorkFacts.RegisterConsumer('CultureAesthetic',function(pid,changed)
+ shared.GreatWorkFacts.RegisterConsumer('CultureAesthetic',function(pid,changed,cityScope)
   if not P.IsTestPlayer(pid)then return end
   local initial=false
   if not d.ready then
@@ -279,7 +279,7 @@ function M.Start(P,shared)
      and w.reference==SPCNetworkInput.Reference(c)then ready('CONFIRMED_WORKS');initial=true;break end
    end
   end
-  return SPCRuntimeWork.DeliverCollection(shared,d,pid,changed,initial,'AE_COLLECTION_DELIVERY_PENDING')
+  return SPCRuntimeWork.DeliverCollection(cityScope,d,pid,changed,initial,'AE_COLLECTION_DELIVERY_PENDING')
  end)
  local store=shared.CityProgressionStore
  if store then

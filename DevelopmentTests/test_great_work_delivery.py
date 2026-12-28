@@ -133,54 +133,148 @@ class Transport(unittest.TestCase):
 
 
 TWO_CITIES = """
+local owner,failed=...
+local other=failed==1 and 2 or 1
 sample(1,1,1)
 local target=shared[owner]
-local audit=target.Audit
+local f=shared.GreatWorkFacts
+local cities={a,b}
+local function value(cid)
+ local c=cities[cid]
+ if owner=='CultureInspiration' then return (inspiration(c))end
+ if owner=='CultureMeaning' then return (finalAmount(c,'SCIENCE'))end
+ return (total(c))
+end
+local before={value(1),value(2)}
+assert(before[1]>0 and before[2]>0)
 local attempts={0,0}
+local audit=target.Audit
+local call=audit
 target.Audit=function(scope)
  local cid=scope.city
  attempts[cid]=attempts[cid]+1
- if cid==1 and attempts[1]==1 then error('CITY_ONE_BROKEN',0)end
- return audit(scope)
+ return call(scope)
 end
-local f=shared.GreatWorkFacts
-sample(2,0,0)
-local held=f.ConsumerStatus(owner)
-assert(held.pending==1 and held.error:find('CITY_ONE_BROKEN'),owner)
-assert(attempts[1]==1 and attempts[2]==1)
-assert(f.ack==2 and f.state=='VERIFIED' and not f.lastError)
-local seen=false
-for _,entry in ipairs(shared.ErrorLog.entries)do
- if entry.text:find('CITY_ONE_BROKEN')then seen=true end
+local function checkSiblings()
+ assert(f.ack==2 and f.acceptedSeq==2 and f.state=='VERIFIED' and not f.lastError)
+ if owner=='DialogueEffects' then return end
+ for _,name in ipairs({'CultureAesthetic','CultureMeaning','CultureInspiration'})do
+  if name~=owner then assert(f.ConsumerStatus(name).pending==0)end
+ end
+ if owner~='CultureAesthetic' then assert(total(a)==0 and total(b)==0)end
+ if owner~='CultureMeaning' then assert(meaningCount(a)==0 and meaningCount(b)==0)end
+ if owner~='CultureInspiration' then assert(inspiration(a)==0 and inspiration(b)==0)end
 end
-assert(seen)
-sample(3,0,0)
-assert(attempts[1]==2 and attempts[2]==1)
-assert(f.ConsumerStatus(owner).pending==0 and not f.consumerError)
-sample(4,0,0)
-assert(attempts[1]==2 and attempts[2]==1)
+local function recover(first,second)
+ -- A new accepted sample can carry identical facts. A settled one stays idle.
+ sample(3,0,0)
+ assert(attempts[1]==first and attempts[2]==second)
+ assert(f.ConsumerStatus(owner).pending==0 and not f.consumerError)
+ assert(value(1)==0 and value(2)==0)
+ if owner=='DialogueEffects' then
+  assert(a.history.total==5 and b.history.total==10)
+ else
+  assert(inspiration(a)==0 and inspiration(b)==0)
+  assert(meaningCount(a)==0 and meaningCount(b)==0)
+  assert(total(a)==0 and total(b)==0)
+ end
+ local settled=writes
+ sample(4,0,0)
+ assert(attempts[1]==first and attempts[2]==second and writes==settled)
+end
 """
 
 
 class CityReceipts(unittest.TestCase):
-    def test_three_owners_isolate_each_city_after_a_throw(self):
-        with projections(culture.CultureProjection) as case:
-            for owner in ("CultureAesthetic", "CultureMeaning", "CultureInspiration"):
-                with self.subTest(owner=owner):
-                    lua = case.fixture(real=True)
-                    lua.globals().owner = owner
-                    lua.execute(TWO_CITIES + """
-                    assert(inspiration(a)==0 and inspiration(b)==0)
-                    assert(meaningCount(a)==0 and meaningCount(b)==0)
-                    assert(total(a)==0 and total(b)==0)
-                    """)
+    def check_cities(self, scenario):
+        cases = (
+            (culture.CultureProjection, ('CultureAesthetic', 'CultureMeaning', 'CultureInspiration')),
+            (dialogue.Dialogue, ('DialogueEffects',)),
+        )
+        for fixture, owners in cases:
+            with projections(fixture) as case:
+                for owner in owners:
+                    for failed in (1, 2):
+                        with self.subTest(owner=owner, city=failed):
+                            case.fixture(real=True).execute(TWO_CITIES + scenario, owner, failed)
 
-    def test_dialogue_keeps_other_city_and_history(self):
-        with projections(dialogue.Dialogue) as case:
-            lua = case.fixture(real=True)
-            lua.globals().owner = "DialogueEffects"
-            lua.execute(TWO_CITIES + """
-            assert(total(a)==0 and total(b)==0 and a.history.total==5 and b.history.total==10)
+    def test_unknown_collection_holds_only_the_unavailable_city(self):
+        self.check_cities("""
+        local p=packet(2,0,0)
+        p.Valid=0
+        p.FactsRefs=p.FactsRefs:gsub(failed..',([0-9a-f]+),1;',failed..',%1,0;')
+        meaningRequest(0,p)
+        assert(f.acceptedSeq==2 and f.state=='UNKNOWN' and f.ConsumerStatus(owner).pending==1)
+        assert(attempts[1]==1 and attempts[2]==1)
+        assert(value(failed)==before[failed] and value(other)==0)
+        if failed==1 then recover(2,1)else recover(1,2)end
+        """)
+
+    def test_failure_inside_audit_returns_only_the_failed_city(self):
+        self.check_cities("""
+        -- Keep the real Audit and fail one of its input reads.
+        local summary=f.Summary
+        local injected=false
+        f.Summary=function(pid,cid)
+         if target.busy and cid==failed and not injected then
+          injected=true;error('CITY_WORKS_READ_FAILED',0)
+         end
+         return summary(pid,cid)
+        end
+        sample(2,0,0)
+        checkSiblings()
+        local held=f.ConsumerStatus(owner)
+        assert(injected and held.pending==1 and held.error:find('CITY_WORKS_READ_FAILED'))
+        assert(attempts[1]==1 and attempts[2]==1)
+        assert(value(failed)==before[failed] and value(other)==0)
+        if failed==1 then recover(2,1)else recover(1,2)end
+        """)
+
+    def test_escaping_audit_exception_stops_batch_and_records_original_cause(self):
+        self.check_cities("""
+        -- Fail before the real audit can return any city result.
+        local message='CITY_AUDIT_EXCEPTION_'..string.rep('x',360)..'_END'
+        call=function(scope)
+         if scope.city==failed and attempts[failed]==1 then error(message,0)end
+         return audit(scope)
+        end
+        sample(2,0,0)
+        checkSiblings()
+        local held=f.ConsumerStatus(owner)
+        assert(held.pending==2 and held.error:find('CITY_AUDIT_EXCEPTION'))
+        assert(attempts[1]==1 and attempts[2]==(failed==1 and 0 or 1))
+        -- Work before the exception remains applied but is unacknowledged.
+        assert(value(1)==(failed==1 and before[1] or 0) and value(2)==before[2])
+        local seen=0
+        for _,entry in ipairs(shared.ErrorLog.entries)do
+         if entry.text:find('CITY_AUDIT_EXCEPTION')then
+          assert(entry.label=='GreatWorkFacts:'..owner..':0:'..failed and entry.text==message)
+          seen=seen+entry.count
+         end
+        end
+        assert(seen==1)
+        recover(2,failed==1 and 1 or 2)
+        """)
+
+    def test_reentrant_sample_survives_an_exception_in_the_previous_call(self):
+        with projections(culture.CultureProjection) as case:
+            case.fixture(real=True).execute("""
+            sample(1,1,1)
+            local f=shared.GreatWorkFacts
+            local audit=meaning.Audit
+            local visits={}
+            meaning.Audit=function(scope)
+             visits[#visits+1]=scope.city
+             if #visits==2 then sample(3,1,0);error('OLD_BATCH_INTERRUPTED',0)end
+             return audit(scope)
+            end
+            sample(2,0,0)
+            assert(f.acceptedSeq==3 and not f.consumerError and f.ConsumerStatus('CultureMeaning').pending==0)
+            assert(table.concat(visits,',')=='1,2,1,2')
+            assert(finalAmount(a,'SCIENCE')==3 and finalAmount(b,'SCIENCE')==0)
+            local last=shared.ErrorLog.entries[#shared.ErrorLog.entries]
+            assert(last.label=='GreatWorkFacts:CultureMeaning:0:2' and last.text=='OLD_BATCH_INTERRUPTED')
+            sample(4,1,0);assert(#visits==4)
             """)
 
     def test_startup_splits_local_failures_but_whole_call_failure_stays_pending(self):
@@ -189,9 +283,11 @@ class CityReceipts(unittest.TestCase):
             local f=shared.GreatWorkFacts
             local audit=meaning.Audit
             local calls=0
-            meaning.Audit=function()calls=calls+1;error('INITIAL_CALL_FAILURE')end
+            meaning.Audit=function()calls=calls+1;error('INITIAL_CALL_FAILURE',0)end
             sample(1,1,1)
             assert(calls==1 and f.ConsumerStatus('CultureMeaning').pending==2)
+            local last=shared.ErrorLog.entries[#shared.ErrorLog.entries]
+            assert(last.label=='GreatWorkFacts:CultureMeaning:0' and last.text=='INITIAL_CALL_FAILURE')
             assert(inspiration(a)==3 and inspiration(b)==3)
             meaning.Audit=audit
             local p=packet(2,0,1)

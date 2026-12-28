@@ -64,10 +64,9 @@ function SPCRuntimeWork.AuditCityOwned(city,pid,taking)
  if taking then assert(type(owner)=='number','RUNTIME_AUDIT_OWNER_UNAVAILABLE')end
  return owner==pid
 end
--- A collection callback returns nil on success or the failed cities and
--- their causes. Startup still owns a single player audit. Once started, an
--- individual failure cannot consume or replay another city's work.
-function SPCRuntimeWork.DeliverCollection(shared,d,pid,ids,initial,code)
+-- Report city failures on normal return. An exception escaping Audit stops
+-- this call and leaves its outstanding tickets with GreatWorkFacts.
+function SPCRuntimeWork.DeliverCollection(cityScope,d,pid,ids,initial,code)
  local failed
  local function retain(cid,why)
   failed=failed or {};failed[cid]=why
@@ -82,14 +81,9 @@ function SPCRuntimeWork.DeliverCollection(shared,d,pid,ids,initial,code)
   end
  else
   for _,cid in ipairs(ids)do
-   local ok,done=pcall(d.Audit,{player=pid,city=cid})
-   if not ok then
-    SPCSafeCallbacks.Record(shared,code..':'..pid..':'..cid,done)
-    retain(cid,tostring(done))
-   else
-    local why=cause(cid)
-    if why or not done or not d.ready then retain(cid,why or code)end
-   end
+   local done=d.Audit(cityScope(cid))
+   local why=cause(cid)
+   if why or not done or not d.ready then retain(cid,why or code)end
   end
  end
  return failed

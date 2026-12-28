@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0227
+# Specialization v0.1 Architecture — A0228
 
 Document Owner: Codex
-Architecture Revision: A0227
+Architecture Revision: A0228
 Design Spec Synced Through: D0079
 Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
 Latest Accepted Design Revision: D0079
@@ -225,7 +225,11 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 
 **Collection delivery.** [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) stops transport retries once both endpoints process the sequence. Only [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) can mark its sequence accepted. An accepted sample can contain an unavailable city and still suppress a duplicate. A rejected one leaves the next real dirty observation eligible, even with identical content. A failed ability does not request a UI rescan. Epoch, input revision, generation, turn and bounded retry rules still apply. The retired pair remains separate.
 
-[The four consumers](../../Mod/RuntimeWork.lua) read current facts for the notified IDs. Startup can require one player pass. A normal return names only cities still awaiting delivery and retains their causes. A whole-call exception leaves every unconfirmed ID pending. A new accepted sample can deliver them, including one with equal facts. The exact pending entry protects changes received during the call. Inspiration depends on current level and era diversity. District depth changes alone reach Aesthetic and Meaning. Inspiration retains its native health hooks, startup and player turn checks and the existing structural fallback when DistrictCompleteness did not start.
+[The four consumers](../../Mod/RuntimeWork.lua) read current facts for the notified IDs. Startup can require one player pass. Each ordinary city audit uses the callback's `cityScope(id)`. It creates a fresh scope and identifies the city for this call's error report. Only the returned failure map and the exact pending entries determine which cities are acknowledged.
+
+When an audit reports a city failure, continue with the remaining cities and return the failed IDs with their causes. An exception escaping an audit stops that consumer's callback immediately. GreatWorkFacts records the original error once with the consumer, player and city if known. All unconfirmed entries for that consumer remain pending, including earlier cities in the interrupted call. Keep completed writes and continue with other consumers. The next accepted sample, even with equal facts, can reconcile the outstanding work. A newer entry supersedes the old one during a call.
+
+Inspiration depends on current level and era diversity. District depth changes alone reach Aesthetic and Meaning. Inspiration retains its native health hooks, startup and player turn checks and the existing structural fallback when DistrictCompleteness did not start.
 
 **Collection reports.** GreatWorkFacts.Summary is the production read and may retire a confirmed stale city reference. Read, Domestic and Describe check references for their own output. They can hide a different holder or flag an unavailable source without changing the inventory, revision, notification tickets or input scope. Both Aesthetic views consume the report read. Detail reuses the same observation for era labels.
 
