@@ -1,28 +1,39 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1291
+Status Revision: S1292
 Implementation Build: develop B616.644 / modinfo644. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0225
+Architecture Revision Reviewed: A0226
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: G1_WONDER_HISTORY_AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Review the F1 and F4 corrections](#advisor-follow-up) alongside the [nine-part audit](#audit-remainder). Both corrections passed local verification. |
+| Objective | [Apply the approved G1 contract](#g1-wonder-history) to Wonder completion and Crew pricing after the documentation checkpoint. |
 | Source and installation | Develop B616.644 / modinfo644 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | F1 and F4 are complete on develop and ready for Owner review. B580 is the last verified installation. Further changes, deployment, game launch, main promotion and release are outside this approval. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Implement the approved G1 Wonder history and Crew price changes on develop, then stop for Owner review. No other findings, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="g1-wonder-history"></a>
+### G1 · Wonder completion and Crew pricing
+
+The Owner approved the [contract decision order](../Architecture/Specialization_v0.1_Architecture.md#design-by-contract-and-fail-fast) first and G1 second. A broken contract must surface at its owner. Additional recovery requires evidence that the remaining condition can arise during a supported operation. Explicit isolation and preservation duties still apply. Keeping more operations running does not, by itself, justify accepting an invalid result.
+
+**S1292 · Approved scope and baseline.** A0226 replaces [B600's recovery rules](#wonder-practice) for this path. At this documentation checkpoint [B616](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/a2d5104cdde5ca7a5b8fb91b03f618ca4d3875ed) still implements the previous behavior. [B103](Validation/Results/Specialization_B103_E2_Recapture_Pass.md) showed a changed ID and missing marker on a proven return. [B233](Validation/Results/Specialization_B233_Native_Review.md) showed a bound Wonder completion and restart. Neither shows the binding failure forced by the B600 fixture. A fabricated completion between initialization and transfer confirmation also cannot establish native ordering.
+
+**Runtime Impact Contract · G1 (L3, T01/T02/T04/T05/T06/T08).** On a supported Wonder completion, [IndustryHistory](../../Mod/IndustryHistory.lua) must obtain [Store](../../Mod/CityProgressionStore.lua) authority before committing or notifying Study. A binding failure goes to the existing completion failure boundary with its original cause and context. Preserve prior records and the existing coverage rule. Reject unbound saved completions without rewriting or guessing their origin. A quote read cannot change coverage, schedule work or register a consumer. [Crew](../../Mod/CrewProjects.lua) rechecks a fresh IV reservation and retains paid orders under the existing checks. [Standardization](../../Mod/Standardization.lua) retains the existing entry, return and load checks. Only the producer's committed practice or availability change wakes Crew through the existing city topic. Completion credit, local observation and Study levels stay distinct. No new saved field, migration, polling, listener, replay, territory rule or price change.
+
+**Verification plan.** Compare real Store, history, fact delivery, Study and Crew code against B616 in Lua 5.1 with simulated cities and native queues. Separate injected completion faults from ordinary read faults, check earlier receipts, duplicate events, observer removal, readback, fresh sessions, changed IDs and all three price thresholds. Check that idle reads and repeated publications initiate no scans. Preserve historical results at their original revisions. Run CurrentGameplay for the shared save and transaction boundaries, package checks and context checks. The user retains native testing.
 
 <a id="advisor-follow-up"></a>
 ### City exits and network comparison

@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1291 D0079 A0225. F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. See Status #advisor-follow-up.",
+  "source_review": "S1292 D0079 A0226. Contract failure and recovery decision order. G1 authorized on B616.644. See Status #g1-wonder-history.",
   "source_runtime": "B616.644 / modinfo644 develop, 320 files.",
   "tested_source_snapshot_sha256": "d31270cb155905c8781896c71b48cd9d3c37c3d326b25b8d4dd8fc1a84770b32"
 }

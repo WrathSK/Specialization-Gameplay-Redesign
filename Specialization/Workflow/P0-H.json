@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0079",
     "research": "D0078",
@@ -10,22 +10,34 @@
     "commerce": "D0074",
     "shared": "D0078",
     "presentation": "D0032",
-    "architecture": "A0225",
-    "status": "S1291",
+    "architecture": "A0226",
+    "status": "S1292",
     "runtime": "B616.644 / modinfo644",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "F1 and F4 are complete on develop and ready for Owner review. B580 is the last verified installation. Further changes, deployment, game launch, main promotion and release are outside this approval.",
-  "implementation_authorized": false,
+  "goal": "Implement the approved G1 Wonder history and Crew price changes on develop, then stop for Owner review. No other findings, deployment, game launch, promotion or release.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### G1 · Wonder completion and Crew pricing",
+      "reason": "Latest G1 contract, verification, exclusions and evidence limits"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "kind": "json",
+      "selector": "/abilities/4",
+      "reason": "IND_L4_PRACTICE eligibility, city scope and price thresholds"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -470,7 +482,7 @@
     "6B.2. Four Culture readers and their models consume confirmed levels. Aesthetic also serves a live report. Dialogue Effects reads EffectiveFacts and Store history independently. Dialogue Projects audits run inside the existing city error boundary.",
     "6B.1. SpecialistSupport reads the scoped EffectiveFacts projection for ResearchSupport, IndustrySupport, level II housing and GPP. The three Research effects use CurrentSpecializationFacts.Inspect. The 6A follow-up also covers the prior source check in Culture Network.",
     "6A. CurrentSpecializationFacts projects EffectiveFacts for five Culture consumers. CultureNetwork shares its per-city result within a batch. ResearchInfrastructure and Commerce read working specialists through EffectiveFacts.Inspect. SafeCallbacks owns the bounded production record independently of ErrorProbe.",
-    "IndustryHistory uses the existing Store reference and entry stamp. Standardization performs local reconciliation. FactChanges directs WONDER_PRACTICE to CrewProjects and WONDER_CREDIT to EngineeringStudy via FactConsumerBindings. Crew still handles native completions and reads current practice for IV reservations.",
+    "G1. IndustryHistory requires the Store token on completion. Existing Industry entry and return stamps own reconciliation. Crew reads practice on demand. WONDER_PRACTICE reaches Crew on a real local change. WONDER_CREDIT reaches Study after commit.",
     "RuntimeComposition reserves four destruction duties. After Store readback and site release, Capital and Development consume the permanent token and last local endpoint. ExpeditionTraining also uses the old coordinates to match the current archive or order. Restructuring reads the discarded transaction’s team reference by permanent target token.",
     "On confirmed exit, ClaimProjects, ResearchChair, ResearchExchange and CultureNetwork use the Store's departingCityID to clear their local records after successful withdrawal.",
     "CityProgressionStore still supplies departingCityID and an exit ticket on transfer. After either confirmed loss, ExpeditionTraining and ExpeditionSpyGate share the existing publication and load checks for receipts, team survival and off-map identity.",
@@ -505,7 +517,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "The approved F1 and F4 corrections are complete. Leave the inactive GreatWorkFacts experiment, G1 and all unrelated audit topics alone. No new polling, permanent state, deployment, game launch, main update or release.",
+    "G1 only. No other Advisor findings, unrelated cleanup, migration, new polling, transfer or price rules, deployment, game launch, promotion or release.",
     "Remaining audit. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
     "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
@@ -523,6 +535,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1292 · A0226. Review the approved G1 contract and the L3 verification plan in Status #g1-wonder-history. B616 verification remains at #advisor-follow-up.",
     "S1291 · B616.644 · F4 · Network content waits and failed comparisons. CurrentGameplay 538/538 locally. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. See Status #advisor-follow-up.",
     "S1290 · B615.643 · F1 · Exit cleanup after a changed city ID. CurrentGameplay 528/528 locally. Release network, standardization, Industry support and Development startup records using the last local city ID. See Status #advisor-follow-up.",
     "S1289 · B614.642 · 8B follow-up and final review. CurrentGameplay 524/524 locally. Use one consistent set of source observations throughout a collection report. See Status #audit-remainder.",

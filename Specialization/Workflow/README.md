@@ -211,6 +211,8 @@ Choose L1/L2/L3 from the actual changed path and failure cost before implementat
 
 ### Audit findings and trigger evidence
 
+Apply the [engineering decision order](../Architecture/Specialization_v0.1_Architecture.md#design-by-contract-and-fail-fast) when proposing **or reviewing** a defense. First identify the required output, the first broken obligation and where the original error surfaces. A contract violation justifies fixing that obligation directly. Separately establish whether a supported operation can still encounter the condition before designing recovery. Cite any existing isolation requirement. The number of features that could keep working supplies no authority to accept an invalid result.
+
 Use the existing evidence labels. `STATIC_CONFIRMED` covers the inspected source or data. `LOCAL_SIMULATION_PASS` covers the executed local assertions and fixtures. `USER_GAME_TEST_PASS` and `USER_GAME_TEST_FAIL` cover only the Owner's tested scenario. `USER_GAME_TEST_REQUIRED` marks a remaining native question that actually needs a test. `BLOCKED` identifies the specific dependency, technical limit or decision. A passing test of a failure path may establish a guard's behavior without showing that the game ever triggers it.
 
 For a material finding, separate **what the code does**, **whether the triggering inputs or order can occur** and **what the player experienced**. Use plain language alongside the existing labels in the report or conversation. No additional score, registry or form is required.
@@ -221,7 +223,7 @@ For a material finding, separate **what the code does**, **whether the triggerin
 | Native trace shows the prerequisites and the source implies a failure | Trace the complete path, including intervening invalidation and exits. Distinguish the predicted consequence from the observed prerequisites. |
 | Ordinary legal inputs deterministically violate the contract | Show the reachable input and code path. A targeted local counterexample can justify correcting that logic within authorization. Preserve unrelated native uncertainties. |
 | A particular native callback order, omission or API result is unverified | State exactly what is unknown. Consult existing evidence and counterexamples first. Ask for a minimal distinguishing observation only if it would change a decision. |
-| Test double, invented ordering or injected failure | State what the test forces and what it proves. Use it to check no replay, preservation, isolation, failure context and release of resources. Do not infer native frequency or add recovery solely from that scenario. |
+| Test double, invented ordering or injected failure | State what the test forces. Check failure visibility, cause, preservation of committed facts, required isolation, no replay and release of resources. A passing recovery test cannot establish that the trigger occurs or that the recovery belongs in production. |
 | Independent engineering violation | Demonstrate the dependency or invariant directly. An internal contract violation can warrant correction without evidence of player harm. |
 
 Before assigning high urgency, name the violated contract, the necessary conditions, which were observed or forced, contrary evidence, and the demonstrated or conditional impact. Explain whether correcting the ordinary path suffices. Money or permanent history raises the cost of failure and can justify deeper testing. Severity still needs a credible path or an independently established safety violation. Keep receipt and no-replay requirements even when incidence is unknown.
