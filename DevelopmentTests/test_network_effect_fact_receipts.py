@@ -22,6 +22,16 @@ end
 for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','IndustrySupport','ResearchInfrastructure',
  'ResearchCross','ResearchApply','ResearchChair','ResearchExchange','CultureAesthetic','CultureMeaning','CultureInspiration',
  'CultureInsightsTourism','DialogueEffects'})do shared[name]={AcceptFact=function()return true end}end
+-- A successful EffectiveFacts read has a complete level. An investment or
+-- capacity read can fail while the Store still knows the city and its kind.
+shared.CityProgressionStore.Base=function(pid,c)
+ if c.fail and not c.baseKnown then error('TEMP_BASE_READ')end
+ return {owner=pid,cityID=c.id,token=c.token,specialization=c.kind,potential=c.kind=='NONE' and 0 or 1,
+  first=c.kind~='NONE' and {districtID=c.id,type=families[c.kind]} or nil}
+end
+function holdLevels(c,kind)
+ c.kind=kind;c.potential=1;c.active=0;c.baseKnown=true;c.fail=true
+end
 function historyFact(id,topic)
  fc.Emit({owner=0,cityID=id,kinds={'HISTORY'},topic=topic,cause='HISTORY_COMMITTED'})
 end
@@ -121,7 +131,7 @@ assert(stdValue(2)==14 and stdValue(5)==14 and not std.records['0:2'].loaded)
 local c=cities[2];local id='BUILDING_SPC_CULTURE_NETWORK_COMMERCE_0'
 c.present[id]=true;c.locations[id]=200
 complete(4,1)
-cities[3].kind='COMMERCE';cities[3].potential=nil;cities[3].active=0
+holdLevels(cities[3],'COMMERCE')
 cities[2].reception=true;send('0,4,0,3,10;0,2,0,3,11;0,5,0,2,12',3);drain()
 local v=net.CurrentCultureBatch(0)
 assert(amount(c)==1 and cn.records['0:2'].loaded and amount(cities[5])==0)
@@ -129,7 +139,7 @@ assert(v.rolesPending[3] and v.rolesPending[2] and not v.rolesPending[5])
 assert(not net.CurrentIndustryBatch(0).rolesPending[2])
 local scoped=net.CurrentCultureBatch(0,{sources={},targets={[2]=true}})
 assert(scoped.scoped and scoped.rolesPending[2] and not scoped.rolesPending[3])
-cities[3].potential=1
+cities[3].fail=false
 net.Refresh(0);drain()
 assert(not net.CurrentCultureBatch(0).rolesPending and net.TransactionCurrent(0))
 assert(amount(c)==1 and not cn.records['0:2'].loaded and amount(cities[5])==0)
@@ -139,14 +149,14 @@ assert(amount(c)==1 and not cn.records['0:2'].loaded and amount(cities[5])==0)
         lua = composition(ready=False)
         lua.execute("""
 local c=cities[3]
-c.kind='CULTURE';c.potential=nil;c.active=0
+holdLevels(c,'CULTURE')
 send('0,3,0,2,10;0,1,0,2,11',2);drain()
 assert(cn.records['0:1'].loaded and net.CurrentCultureBatch(0).rolesPending[1])
 local revision=net.Input(0).inputVersion
 local reads=counts.city_scan
 for i=1,100 do drain()end
 assert(counts.city_scan==reads)
-c.potential=0
+c.fail=false
 net.Refresh(0);drain()
 assert(not net.CurrentCultureBatch(0).rolesPending and net.Input(0).inputVersion==revision+1)
 assert(not cn.records['0:1'].loaded and not cn.errors['0:1'] and net.TransactionCurrent(0))
@@ -158,12 +168,12 @@ assert(not cn.records['0:1'].loaded and not cn.errors['0:1'] and net.Transaction
 local capital,c=cities[1],cities[2]
 local id='BUILDING_SPC_CULTURE_NETWORK_COMMERCE_0'
 c.present[id]=true;c.locations[id]=200
-capital.kind='CULTURE';capital.potential=nil;capital.active=0
+holdLevels(capital,'CULTURE')
 send('0,1,0,2,10',1);drain()
 assert(amount(c)==1 and cn.records['0:2'].loaded)
 local roles=net.CurrentCultureBatch(0).rolesPending
 assert(roles[1] and roles[2] and not net.CurrentIndustryBatch(0).rolesPending[2])
-capital.potential=4;capital.active=4;complete(1,1)
+capital.fail=false;capital.potential=4;capital.active=4;complete(1,1)
 net.Refresh(0);drain()
 assert(not net.CurrentCultureBatch(0).rolesPending and net.TransactionCurrent(0))
 assert(amount(c)==1 and amount(capital)==1 and not cn.records['0:2'].loaded)

@@ -13,9 +13,14 @@ capital=shared.CapitalInvestment;development=shared.DevelopmentInvestment
 shared.ResearchTraditionEffects={AcceptFact=function(e)
  return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')
 end}
-for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair',
+for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair','ResearchExchange',
  'CultureAesthetic','CultureMeaning','CultureInspiration','CultureInsightsTourism','DialogueEffects','ResearchCross','IndustrySupport','StandardizationEffects','CultureNetwork'})do
  shared[name]={AcceptFact=function()return true end}
+end
+-- Both NETWORK notices here are owner-wide proofs, never city switches.
+shared.NetworkBridge.IsReceptionOnly=function(id,cause)
+ assert(id==nil and (cause=='TEST_VERIFIED' or cause=='FIXTURE_COMMITTED'))
+ return false
 end
 function deliver()
  fc.Flush();bindings.Flush()

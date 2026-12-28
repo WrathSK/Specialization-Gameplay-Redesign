@@ -11,14 +11,14 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0223",
-    "status": "S1286",
+    "status": "S1287",
     "runtime": "B612.640 / modinfo640",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Complete part 9 on develop and hand back the full technical review to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
+  "goal": "Finish the text and compatibility review in part 9, then return the work to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
   "implementation_authorized": true,
   "context": [
     {
@@ -32,6 +32,12 @@
       "kind": "section",
       "selector": "### Remaining audit corrections · Owner delegation",
       "reason": "Approved audit scope, completed work, evidence and remaining limits"
+    },
+    {
+      "path": "DevelopmentTests/README.md",
+      "kind": "section",
+      "selector": "### Replaying historical audit cases",
+      "reason": "Historical applicability and reproduction instructions for current checks"
     },
     {
       "path": "Specialization/Design/Content/Commerce_D0074.json",
@@ -488,6 +494,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1287 · B612.640 · 9A. CurrentGameplay 519/519 locally. Align active fixtures with current producers and keep old evidence separate. See Status #audit-remainder.",
     "S1286 · B612.640 · 8B. CurrentGameplay 458/458 locally. Isolate collection reports from reference invalidation and delivery. See Status #audit-remainder.",
     "S1285 · B611.639 · 8A. CurrentGameplay 453/453 locally. Separate detailed and summary reports from production district publications. See Status #audit-remainder.",
     "S1284 · B610.638 · 7D. CurrentGameplay 438/438 locally. Settle verified returns and final timeouts in both samplers. Retain failures across cached retries. See Status #audit-remainder.",

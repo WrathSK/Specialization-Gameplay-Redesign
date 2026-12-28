@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1286
+Status Revision: S1287
 Implementation Build: develop B612.640 / modinfo640. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0223
 Design Revision Reviewed: D0079
@@ -13,12 +13,12 @@ Work State: AUDIT_REMAINDER_AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Finish the historical evidence and release review](#audit-remainder). |
+| Objective | [Verify localized text and document release limits](#audit-remainder). |
 | Source and installation | Develop B612.640 / modinfo640 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures), [6A follow-up and 6B.1](#trusted-levels) and [6B.2](#culture-eligibility) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Complete part 9 on develop and hand back the full technical review to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Finish the text and compatibility review in part 9, then return the work to the Owner. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -56,6 +56,14 @@ Capacity changes keep the immediate marker update for every listed city and the 
 **Runtime Impact Contract · 8B.** GreatWorkFacts owns confirmed inventory, input revision and pending delivery. Collection reports and both Aesthetic views must hide a mismatched reference and present an unreadable one as unknown without changing those facts. Keep Store exits, real input changes and consumer reads authoritative. Exercise self and domestic sources, failed tickets, reset, repeated detail queries and the next genuine delivery.
 
 #### Verification in develop
+
+**S1287 · B612.640 · 9A** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/ed5e2b8b5b7640c32c18d658ef2d6b7277756e90). Align active fixtures with current producers and keep old evidence separate.
+
+With each of 79 historical modules isolated, the same 1,391 methods ran at 1dc7cb0f and ed5e2b8b under their declared fixtures. Five lost their passing result. Three network cases now exercise a thrown read and a known Store foundation with their original scope assertions. The other two inject levels a successful producer cannot return. Keep their earlier assertions at the comparison point. [Current replacements](../../DevelopmentTests/README.md#replaying-historical-audit-cases) check actual refusal, reconfirmation and independent building failures.
+
+The 144 focused checks passed in Lua 5.1, including 18 simulated and 18 hash-checked official and HD panel fragment cases. Restored the missing Exchange and reception interfaces in the affected doubles. The same-proof fixture now establishes the same route directions first. Infrastructure changes from 7 to 10, with three bit changes plus two laboratory writes. All six building tier checks passed with the pinned databases. These selections overlap. Only the current selection is the development gate. No runtime file changed.
+
+CurrentGameplay 519/519 in Lua 5.1 with no skips or new static alarms. Local input SHA256 `612be5568c6e19bb4dd204fec2a52a079d3b84b19957d9d2afd5883d33bc634f`. No native run.
 
 **S1286 · B612.640 · 8B** · [Previous source](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/92ced5ff34e79628f11d8a459bbd84bb396c8b29). Isolate collection reports from reference invalidation and delivery.
 

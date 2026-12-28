@@ -473,7 +473,68 @@
       "test_collection_reports.Inventory.test_unreadable_reference_is_local_unknown_and_keeps_original_ack",
       "test_collection_reports.Inventory.test_consumer_and_lifecycle_still_own_confirmed_loss",
       "test_collection_reports.Inventory.test_one_reference_observation_per_city_in_multi_era_reports",
-      "test_collection_reports.Aesthetic.test_both_reports_cannot_withdraw_and_next_real_update_still_applies"
+      "test_collection_reports.Aesthetic.test_both_reports_cannot_withdraw_and_next_real_update_still_applies",
+      "test_network_effect_fact_receipts.CultureColdRestoration.test_existing_history_notice_reconciles_once_after_all_sources_are_readable",
+      "test_network_effect_fact_receipts.CultureColdRestoration.test_confirmed_route_loss_fences_proof_before_the_cold_aggregate_can_reconcile",
+      "test_network_effect_fact_receipts.CultureColdRestoration.test_confirmed_receiver_exit_precedes_incomplete_source_history",
+      "test_network_effect_fact_receipts.UnreadableRouteRoles.test_unknown_source_role_holds_only_reachable_receivers",
+      "test_network_effect_fact_receipts.UnreadableRouteRoles.test_unknown_hub_does_not_make_its_recipient_a_forwarder",
+      "test_network_effect_fact_receipts.UnreadableRouteRoles.test_known_empty_role_recovers_on_same_derived_membership",
+      "test_network_effect_fact_receipts.UnreadableRouteRoles.test_unreadable_capital_source_role_only_holds_its_family",
+      "test_network_effect_fact_receipts.UnreadableRouteRoles.test_unreadable_off_route_city_does_not_block_passive_projection",
+      "test_network_effect_fact_receipts.PendingProofFanout.test_warm_route_status_skips_only_passive_recomputation",
+      "test_network_effect_fact_receipts.PendingProofFanout.test_confirmed_route_loss_merged_with_pending_is_delivered",
+      "test_network_effect_fact_receipts.PendingProofFanout.test_local_fact_changes_still_withdraw_while_proof_is_pending",
+      "test_network_effect_fact_receipts.PendingProofFanout.test_pending_never_acknowledges_a_held_effect_delivery",
+      "test_network_effect_fact_receipts.PendingProofFanout.test_pending_does_not_supersede_unregistered_proof_with_status_only",
+      "test_network_effect_fact_receipts.NetworkEffectFactReceipts.test_standardization_refusal_holds_only_its_own_receipt_and_proof_is_not_rerequested",
+      "test_network_effect_fact_receipts.NetworkEffectFactReceipts.test_pending_topology_retains_both_effects_until_real_proof",
+      "test_network_effect_fact_receipts.NetworkEffectFactReceipts.test_culture_scoped_native_read_failure_does_not_discard_its_receipt_or_touch_peer",
+      "test_network_effect_fact_receipts.NetworkEffectFactReceipts.test_same_bridge_proof_recovers_culture_only_after_a_native_read_failure",
+      "test_ordered_audit_receipts.OrderedReceipts.test_actual_apply_read_failure_leaves_chair_and_infrastructure_complete",
+      "test_ordered_audit_receipts.OrderedReceipts.test_one_combined_fact_reuses_the_existing_order_and_city",
+      "test_ordered_audit_receipts.OrderedReceipts.test_target_refusal_is_held_and_a_named_wake_never_replays_siblings",
+      "test_ordered_audit_receipts.OrderedReceipts.test_unavailable_city_collection_does_not_acknowledge_owner_work",
+      "test_ordered_audit_receipts.OrderedReceipts.test_unavailable_player_keeps_carriers_during_an_existing_city_retry",
+      "test_ordered_audit_receipts.OrderedReceipts.test_new_scoped_fact_survives_reentry_before_old_completion",
+      "test_ordered_audit_receipts.OrderedReceipts.test_closed_context_does_not_execute_a_collected_old_audit",
+      "test_fact_delivery_capacity.DeliveryCapacity.test_actual_depth_producer_preserves_full_scope_capacity_with_thirteen_receivers",
+      "test_fact_delivery_capacity.DeliveryCapacity.test_receipt_cap_with_both_phases_held",
+      "test_fact_delivery_capacity.DeliveryCapacity.test_late_registration_checks_all_queued_scopes_before_taking_any",
+      "test_fact_delivery_capacity.DeliveryCapacity.test_receipts_isolate_callback_edits_and_held_history_from_successful_siblings",
+      "test_investment_fact_responsibility.InvestmentFactResponsibility.test_failed_capital_target_keeps_committed_recovery_and_wakes_once",
+      "test_investment_fact_responsibility.InvestmentFactResponsibility.test_development_failed_registration_does_not_consume_new_network_fact",
+      "test_investment_fact_responsibility.InvestmentFactResponsibility.test_ordinary_history_not_used_as_quote_or_transaction_credential",
+      "test_pu02_restructuring_ui.Actions.test_A_position_stays_fixed_and_B_is_left_after_instance_reuse",
+      "test_pu02_restructuring_ui.Actions.test_prepared_A_is_inert_even_for_retained_old_callback",
+      "test_pu02_restructuring_ui.Actions.test_delayed_prepare_blocks_duplicate_A_across_refresh_and_unrelated_reply",
+      "test_pu02_restructuring_ui.Actions.test_same_icon_instances_dispatch_at_distinct_nonoverlapping_coordinates",
+      "test_pu02_restructuring_ui.Actions.test_old_B_cannot_confirm_a_replaced_plan",
+      "test_pu02_restructuring_ui.Actions.test_delayed_confirmation_double_click_sends_one_packet_and_debits_once",
+      "test_pu02_restructuring_ui.Actions.test_moved_unit_old_callback_rejected_then_new_current_preview_can_prepare",
+      "test_pu02_restructuring_ui.Actions.test_stale_turn_owner_selection_and_not_local_turn_never_send",
+      "test_pu02_restructuring_ui.Actions.test_unpublished_or_illegal_view_old_callback_never_sends",
+      "test_pu02_restructuring_ui.Actions.test_backend_rejects_new_qualification_loss_after_confirm_was_sent",
+      "test_pu02_restructuring_ui.Actions.test_configuration_B_consumes_once_and_prepared_A_remains_inert",
+      "test_pu02_restructuring_ui.Actions.test_configuration_unknown_native_outcome_never_replays",
+      "test_pu02_restructuring_ui.Actions.test_transport_exception_after_delivery_does_not_enable_replay",
+      "test_pu02_restructuring_ui.Actions.test_lost_confirmation_has_no_automatic_resend_or_timed_release",
+      "test_pu02_restructuring_ui.Actions.test_same_unit_id_new_binding_rejects_old_callback",
+      "test_pu02_restructuring_ui.Actions.test_known_failed_prepare_can_retry_after_new_reliable_read",
+      "test_pu02_restructuring_ui.Actions.test_ordinary_units_and_delete_protection_preserved",
+      "test_pu02_restructuring_ui.Actions.test_backend_plan_reference_is_rechecked_and_stale_credential_rejected",
+      "test_pu07_source_attribution.UnattributedBoundary.test_no_source_reports_without_writing_any_city_or_inventing_first",
+      "test_pu07_source_attribution.UnattributedBoundary.test_first_stop_does_not_disable_actual_ef_or_fixed_claim_completion",
+      "test_pu07_source_attribution.UnattributedBoundary.test_duplicate_load_notice_does_not_resume_a_lost_first_stream",
+      "test_pu07_source_attribution.UnattributedBoundary.test_valid_earlier_buffer_can_commit_but_later_observation_is_not_invented",
+      "test_pu07_source_attribution.UnattributedBoundary.test_diagnostics_can_fail_without_altering_safety_or_known_state",
+      "test_pu07_source_attribution.UnattributedBoundary.test_fault_is_bounded_and_idle_or_duplicate_callbacks_do_not_retry",
+      "test_pu07_source_attribution.UnattributedBoundary.test_post_fault_vm_reload_is_not_a_proven_recovery_or_a_new_saved_witness",
+      "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each",
+      "test_network_commerce_contracts.CommerceReads.test_unreadable_qualification_precedes_reputation_leaf_policy",
+      "test_network_commerce_contracts.NetworkReads.test_guidance_keeps_the_three_building_errors_at_a_confirmed_level",
+      "test_fact_owner_eligibility.FactOwnerEligibility.test_unknown_owner_keeps_all_three_tickets_without_idle_retry",
+      "test_fact_owner_eligibility.FactOwnerEligibility.test_confirmed_foreign_owner_has_no_refresh_or_dormant_debt"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3324,7 +3385,9 @@
       "test_shared_diagnostics.NetworkIsolation",
       "test_runtime_isolation.CounterIsolation",
       "test_network_research_receipts.NetworkResearch",
-      "test_research_scope.PendingExchange"
+      "test_research_scope.PendingExchange",
+      "test_network_effect_fact_receipts",
+      "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_restructuring_destruction.Destruction",
@@ -3343,7 +3406,8 @@
       "test_capital_settlement.CapitalSettlement.test_three_domains_settle_once_across_reload",
       "test_capital_isolation.CapitalIsolation",
       "test_culture_insights_report",
-      "test_investment_read_contract.InvestmentRead"
+      "test_investment_read_contract.InvestmentRead",
+      "test_pu07_source_attribution.UnattributedBoundary"
     ],
     "Mod/ResearchChair.lua": [
       "test_returned_city_exits.NetworkExit.test_guidance_and_exchange_forget_the_departing_holder",
@@ -3512,7 +3576,9 @@
       "test_refactor_s6j",
       "test_reception_capital.ReceptionCapital",
       "test_network_research_receipts.NetworkResearch",
-      "test_network_research_receipts.OrderedCoverage"
+      "test_network_research_receipts.OrderedCoverage",
+      "test_fact_delivery_capacity",
+      "test_ordered_audit_receipts"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3572,7 +3638,11 @@
       "test_network_research_receipts.NetworkResearch",
       "test_research_scope.Delivery",
       "test_great_work_delivery.InspirationScope",
-      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure"
+      "test_refactor_s9e2.FactCause.test_real_binding_notifies_only_declared_work_and_retains_original_audit_on_notify_failure",
+      "test_fact_delivery_capacity",
+      "test_investment_fact_responsibility",
+      "test_ordered_audit_receipts",
+      "test_fact_owner_eligibility"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3596,7 +3666,8 @@
       "test_refactor_s7a4",
       "test_refactor_s7a6",
       "test_fact_read_failures.Workers",
-      "test_district_reports.ReportReaders"
+      "test_district_reports.ReportReaders",
+      "test_ordered_audit_receipts"
     ],
     "Mod/ResearchSupport.lua": [
       "test_refactor_s5d4c2",
@@ -3751,7 +3822,8 @@
     "Mod/CommerceModel.lua": [
       "test_contract_batch5_own_payloads.Behaviour.test_reputation_use_distinguishes_history_from_active_eligibility",
       "test_refactor_s7c",
-      "test_reception_capital.ReceptionCapital"
+      "test_reception_capital.ReceptionCapital",
+      "test_network_commerce_contracts.CommerceReads.test_unreadable_qualification_precedes_reputation_leaf_policy"
     ],
     "Mod/ResearchTradition.lua": [
       "test_refactor_s7c"
@@ -4042,6 +4114,12 @@
     ],
     "Mod/ResearchManuscriptProjects.lua": [
       "test_research_scope.ManuscriptLedger"
+    ],
+    "Mod/ResearchChairModel.lua": [
+      "test_network_commerce_contracts.NetworkReads.test_guidance_keeps_the_three_building_errors_at_a_confirmed_level"
+    ],
+    "Mod/RestructuringUI.lua": [
+      "test_pu02_restructuring_ui.Actions"
     ]
   },
   "exclusions": {

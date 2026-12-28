@@ -22,8 +22,16 @@ end
             lua.execute((ROOT / 'Mod' / (name + '.lua')).read_text())
         lua.execute("""
 fc=SPCFactChanges.New(shared);bindings=SPCFactConsumerBindings.New(shared)
+-- Only the three Research writers run in this fixture. Account for
+-- every other ordered D or WORKERS delivery so stray failures are visible.
+for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','IndustrySupport','ResearchCross',
+ 'ResearchExchange','CultureAesthetic','CultureMeaning','CultureNetwork'})do
+ shared[name]={AcceptFact=function()return true end}
+end
+shared.Commerce={AcceptFact=function(e)return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end}
 infra=shared.ResearchInfrastructure
 receiptName='Binding_ResearchInfrastructure'
+-- D0069 pays 4+D per specialist. Read the exact four-bit carrier value.
 function coefficient(city)
  local n=0
  for bit=0,3 do
@@ -40,7 +48,7 @@ function drain()
  shared.EffectiveFacts.WithPhase('FACT_PROPAGATION',function()fc.Flush();bindings.Flush()end)
 end
 infra.Audit({player=0,city=1})
-assert(infra.ready and coefficient(c)==3)
+assert(infra.ready and coefficient(c)==7)
 """)
     return lua
 
@@ -89,18 +97,25 @@ upgrade()
 fc.Emit({owner=0,cityID=1,kinds={'WORKERS'},cause='RELATED_WORKERS'})
 shared.EffectiveFacts.WithPhase('FACT_PROPAGATION',function()
  fc.Flush()
- assert(coefficient(c)==3 and #calls==0 and fc.retained>0)
+ assert(coefficient(c)==7 and #calls==0 and fc.retained>0)
  bindings.Flush()
 end)
-assert(coefficient(c)==6 and not fc.errors[receiptName])
+assert(coefficient(c)==10 and not fc.errors[receiptName])
 assert(table.concat(calls,',')=='ResearchInfrastructure,ResearchApply,ResearchChair')
-assert(counters.city_scan-visits==3 and counters.dc_capture-captures==2 and writes-previousWrites==4)
+-- Infrastructure goes from 7 (0111) to 10 (1010). The three flipped
+-- bits and the two tier-3 laboratory bits are the only permitted writes.
+assert(counters.city_scan-visits==3 and counters.dc_capture-captures==2 and writes-previousWrites==5)
+for bit=0,1 do
+ local id=P.Info('Buildings','BUILDING_SPC_RESEARCH_CHAIR_BUILDING_JNR_LABORATORY_'..bit).Index
+ assert(c.carriers[id])
+end
+assert(not next(fc.errors) and fc.retained==0)
 peer.GetBuildings=peerBuildings;assert(coefficient(peer)==unchanged)
 local n=fc.delivered;for i=1,50 do drain()end
 assert(fc.delivered==n and #calls==3)
 """)
         measure('ordered_research_delivery', {'combined_city_facts': 2, 'infra_audits': 1,
-                'city_visits': 3, 'depth_captures': 2, 'carrier_writes': 4,
+                'city_visits': 3, 'depth_captures': 2, 'carrier_writes': 5,
                 'existing_audit_order': ['ResearchInfrastructure', 'ResearchApply', 'ResearchChair']})
 
     def test_target_refusal_is_held_and_a_named_wake_never_replays_siblings(self):
@@ -109,13 +124,13 @@ assert(fc.delivered==n and #calls==3)
 local sibling=0
 P.Observe=function(kind,name)if kind=='audit' and name=='ResearchChair'then sibling=sibling+1 end end
 infra.busy=true;upgrade();drain()
-assert(fc.errors[receiptName] and sibling==1 and coefficient(c)==3)
+assert(fc.errors[receiptName] and sibling==1 and coefficient(c)==7)
 local n=fc.delivered
 infra.busy=false;for i=1,50 do drain()end
-assert(coefficient(c)==3 and fc.delivered==n)
+assert(coefficient(c)==7 and fc.delivered==n)
 assert(bindings.Wake('ResearchInfrastructure','TARGET_READY',fc.sequence,{player=0,city=1}))
 drain()
-assert(not fc.errors[receiptName] and sibling==1 and coefficient(c)==6)
+assert(not fc.errors[receiptName] and sibling==1 and coefficient(c)==10)
 """)
 
     def test_unavailable_city_collection_does_not_acknowledge_owner_work(self):
@@ -125,11 +140,11 @@ local player=Players[0];local get=player.GetCities
 upgrade()
 player.GetCities=function()return nil end
 drain()
-assert(coefficient(c)==3 and fc.errors[receiptName])
+assert(coefficient(c)==7 and fc.errors[receiptName])
 player.GetCities=get
-drain();assert(coefficient(c)==3 and fc.errors[receiptName])
+drain();assert(coefficient(c)==7 and fc.errors[receiptName])
 svc.MarkDirty(0,1);drain()
-assert(coefficient(c)==6 and not fc.errors[receiptName])
+assert(coefficient(c)==10 and not fc.errors[receiptName])
 """)
 
     def test_unavailable_player_keeps_carriers_during_an_existing_city_retry(self):
@@ -138,15 +153,15 @@ assert(coefficient(c)==6 and not fc.errors[receiptName])
 local buildingReads=c.GetBuildings
 c.GetBuildings=function()error('CITY_TEMPORARILY_UNREADABLE')end
 upgrade();drain()
-assert(coefficient(c)==3 and infra.errors[0][1] and not fc.errors[receiptName])
+assert(coefficient(c)==7 and infra.errors[0][1] and not fc.errors[receiptName])
 c.GetBuildings=buildingReads
 local eligibility=P.IsTestPlayer
 P.IsTestPlayer=function(pid)if pid==0 then return false,nil,'UNKNOWN'end;return eligibility(pid)end
 fc.Emit({owner=0,cityID=1,kinds={'D'},cause='RELATED_WHILE_UNREADABLE'});drain()
-assert(coefficient(c)==3 and fc.errors[receiptName])
+assert(coefficient(c)==7 and fc.errors[receiptName])
 P.IsTestPlayer=eligibility
 svc.MarkDirty(0,1);drain()
-assert(coefficient(c)==6 and not fc.errors[receiptName])
+assert(coefficient(c)==10 and not fc.errors[receiptName])
 """)
 
     def test_new_scoped_fact_survives_reentry_before_old_completion(self):
@@ -163,15 +178,15 @@ infra.AcceptFact=function(scope)
  return accepted
 end
 upgrade();drain()
-assert(visits==1 and coefficient(c)==6)
+assert(visits==1 and coefficient(c)==10)
 bindings.Flush()
-assert(visits==2 and coefficient(c)==1 and not fc.errors[receiptName])
+assert(visits==2 and coefficient(c)==5 and not fc.errors[receiptName])
 """)
 
     def test_closed_context_does_not_execute_a_collected_old_audit(self):
         lua = fixture()
         lua.execute("""
-upgrade();fc.Flush();assert(coefficient(c)==3 and fc.retained>0)
+upgrade();fc.Flush();assert(coefficient(c)==7 and fc.retained>0)
 SPCFactChanges.New(shared)
-assert(not bindings.Flush() and coefficient(c)==3 and fc.closed and fc.retained==0)
+assert(not bindings.Flush() and coefficient(c)==7 and fc.closed and fc.retained==0)
 """)

@@ -124,7 +124,7 @@ def ui(native=False, unit_panel_entry='UI/ExpeditionSpyUnitPanel'):
         l = old.runtime(True)
         source = (ROOT / 'Mod/Gameplay.lua').read_text()
         start = source.index("  if type(params.Action)=='string' and params.Action:match('^REST_')")
-        end = source.index("  if params.Action=='NETWORK_ISOLATE'", start)
+        end = source.index("\n  end\n", start) + len("\n  end\n")
         executed('Mod/Gameplay.lua:REST_dispatch', sha256(source.encode()).hexdigest(), 'source_fragment', start=start, end=end)
         l.execute('function dispatch(playerID,params)' + source[start:end] + 'end')
         l.execute(SETUP)

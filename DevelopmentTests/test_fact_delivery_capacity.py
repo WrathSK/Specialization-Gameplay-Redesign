@@ -15,7 +15,7 @@ fc.Flush()
 local called=0
 -- Model the effect recipients absent from the real D/Commerce fixture.
 for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair',
- 'CultureAesthetic','CultureMeaning','CultureInspiration','ResearchCross','IndustrySupport','CultureNetwork'})do
+ 'CultureAesthetic','CultureMeaning','ResearchExchange','ResearchCross','IndustrySupport','CultureNetwork'})do
  shared[name]={AcceptFact=function()called=called+1;return true end}
 end
 local writes=effectWrites

@@ -17,6 +17,20 @@ Document Owner: Codex
 
 Use [trigger evidence](../Specialization/Workflow/README.md#audit-findings-and-trigger-evidence) to record which modules ran, which native responses or orders were injected, and what was actually observed. Report each set of results separately and avoid adding overlapping checks. For example, [B580 at S1244](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#b580-plan) records overlapping current and targeted checks, a separate historical comparison and pending native verification.
 
+### Replaying historical audit cases
+
+Use the original commit to reproduce a historical assertion. For the audit before [B604](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6691101c), the comparison point is [1dc7cb0f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9). Keep historical results separate from CurrentGameplay even when method names overlap.
+
+| Earlier assumption | Current check |
+|---|---|
+| A successful level read could omit a value. The B557 Guidance model rejected levels outside 0–4 and PU06b sent an undefined ACTIVE to ReputationUse. | [Producer coverage](test_trusted_levels.py) and [Guidance delivery](test_research_guidance_unknown_source.py) exercise real read failures. [Commerce](test_network_commerce_contracts.py) holds the installed effect and blocks configuration before using reputation. The same suite checks the three independent Guidance building errors. |
+| A partially filled level table represented an unreadable network role. | [Effect receipts](test_network_effect_fact_receipts.py) distinguish a thrown read with a known Store foundation from an unidentified role. [Repeated proof](test_pu03_delivery.py) establishes the same directed routes before comparing versions. |
+| Research Infrastructure paid D per specialist. | [D0069](../Specialization/Design/Research.md#科研基础设施合并能力) pays 4 + D. [Ordered receipts](test_ordered_audit_receipts.py) require 7 → 10, three bit changes, two laboratory writes and no outstanding delivery. |
+| One missing district source wrote a failure into multiple first histories. | [Source attribution](test_pu07_source_attribution.py) checks the session stop, unchanged city records, fixed Claim candidates and the unproven reload boundary. |
+| A second Start silently replaced a running collection service. | [Runtime composition](../Mod/RuntimeComposition.lua) owns startup. End the old service before a new lifetime. [Collection reports](test_collection_reports.py) check that observation cannot retire a real ticket. |
+
+For the [restructuring panel](test_pu02_restructuring_ui.py), the 18 Actions cases use simulated controls. To run the same cases with pinned panel fragments, set `SPC_UNIT_PANEL_LUA` to the official UnitPanel.lua beside UnitPanel.xml and `SPC_HD_UNIT_PANEL_LUA` to the HD DL_UnitPanel.lua. Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=DevelopmentTests python3 -m unittest test_pu02_restructuring_ui.Actions test_pu02_restructuring_ui.NativePanelFragments`. The fixture verifies all three hashes before using the external fragments. A skip leaves that profile unverified.
+
 ### Testing optional diagnostics
 
 For a change to an observer dependency or removal, run the [isolation check](../Specialization/Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation) with the actual affected entry points. Omit the optional files and dedicated registrations in a disposable fixture. Do not edit production modules, the external installation or frozen inputs to make the comparison work. If a test loader models missing imports by raising or returning no module, identify which behaviors ran. Never count optional-off alone as removal. A mixed module with startup, reference, error or cleanup duties needs a responsibility review before removal.

@@ -16,6 +16,21 @@ end
 
 
 class NetworkReads(unittest.TestCase):
+    def test_guidance_keeps_the_three_building_errors_at_a_confirmed_level(self):
+        from test_b557_research_network import CAMPUS
+
+        lua = session()
+        lua.execute(CAMPUS + "G=SPCResearchChairModel")
+        for level, total in enumerate((0, 1, 3, 6, 10)):
+            self.assertEqual(lua.eval(f"G.Plan({level},facts(full),targets).total"), total)
+        for facts, cause in (
+            ("facts({b('LIB',nil)})", "CHAIR_TIER_OR_LOCATION_UNKNOWN"),
+            ("facts({b('NEW',1)})", "CHAIR_TARGET_UNSUPPORTED"),
+            ("{validity='UNKNOWN'}", "CHAIR_BUILDINGS_UNKNOWN"),
+        ):
+            with self.subTest(facts=facts), self.assertRaisesRegex(Exception, cause):
+                lua.execute(f"G.Plan(2,{facts},targets)")
+
     def test_first_and_base_errors_survive_reconfirmation(self):
         session().execute(LOG + """
         local store=shared.CityProgressionStore
@@ -77,6 +92,44 @@ class NetworkReads(unittest.TestCase):
 
 
 class CommerceReads(unittest.TestCase):
+    def test_unreadable_qualification_precedes_reputation_leaf_policy(self):
+        warm_commerce().execute(LOG + """
+        local city=cities[2]
+        local store,model,facts=shared.CityProgressionStore,SPCCommerceModel,shared.EffectiveFacts
+        local state,use,inspect=store.CommerceState,model.ReputationUse,facts.Inspect
+        local calls=0
+        store.CommerceState=function(pid,c)
+         local row=state(pid,c)
+         if c==city then
+          row.reputationInput={status='SEVERE_LEAF',reason='COMMERCE_REPUTATION_INVALID'}
+         end
+         return row
+        end
+        model.ReputationUse=function(input,f)
+         calls=calls+1
+         return use(input,f)
+        end
+        city.potential=4;city.active=4
+        com.Refresh(0,2)
+        assert(calls==1 and view(2).reputationUse.status=='POLICY_ZERO')
+        local installed=ownedGold(city)
+        assert(installed==15)
+        facts.Inspect=function(pid,c,project)
+         if c==city then error('capacity read failed at slot 13',0)end
+         return inspect(pid,c,project)
+        end
+        com.Refresh(0,2)
+        local held=view(2)
+        assert(held.stage=='HELD' and not held.canConfigure and not com.TransactionCurrent(0,2))
+        assert(calls==1 and ownedGold(city)==installed)
+        entry('Commerce','capacity read failed at slot 13')
+        facts.Inspect=inspect
+        com.Refresh(0,2)
+        assert(calls==2 and view(2).reputationUse.status=='POLICY_ZERO')
+        assert(view(2).stage=='READY' and com.TransactionCurrent(0,2))
+        assert(ownedGold(city)==installed)
+        """)
+
     def test_source_errors_hold_the_sample_and_keep_the_original_cause(self):
         for stage in ('Identity', 'Yield'):
             with self.subTest(stage=stage):

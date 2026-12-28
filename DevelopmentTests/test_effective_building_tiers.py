@@ -171,11 +171,17 @@ v=verified(holy,campus)
 assert(v.value.districts[2].uncapped==15 and SPCFactUse.Depth(v,'DISTRICT_CAMPUS').value==10)
 local f={validity='VERIFIED',identity='RESEARCH',potential=4,active=4,activeStatus='KNOWN',
  first={districtID=2,type='DISTRICT_CAMPUS'},workers=2}
-local p=SPCResearchChairModel.Plan(f,v,2,{BUILDING_LIBRARY=true,BUILDING_UNIVERSITY=true,
- BUILDING_JNR_LABORATORY=true,BUILDING_RESEARCH_LAB=true,BUILDING_HD_DATA_CENTER=true})
-assert(p.total==8 and p.count==4 and p.amounts.BUILDING_HD_DATA_CENTER==nil)
-p=SPCResearchInfrastructureShadow.Plan(f,v)
-assert(p.status=='READY' and p.d==10 and p.science==20)
+-- Guidance uses the maximum source ACTIVE (D0072). Tier 5 contributes
+-- to uncapped D above but does not receive Guidance at any level.
+local targets={BUILDING_LIBRARY=true,BUILDING_UNIVERSITY=true,BUILDING_JNR_LABORATORY=true,
+ BUILDING_RESEARCH_LAB=true,BUILDING_HD_DATA_CENTER=true}
+for level,total in ipairs({1,3,6,10})do
+ local p=SPCResearchChairModel.Plan(level,v,targets)
+ assert(p.total==total and p.count==level and p.amounts.BUILDING_HD_DATA_CENTER==nil)
+end
+-- D0069 merges the former flat bonus into Infrastructure.
+local p=SPCResearchInfrastructureShadow.Plan(f,v)
+assert(p.status=='READY' and p.d==10 and p.science==28)
 local actual=SPCCommerceCalculation.Layout({hs},1,3,{[hs]=SPCFactUse.Depth(v,hs).value})
 assert(actual[4].localD==6 and actual[4].effective)
 """)

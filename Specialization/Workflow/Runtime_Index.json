@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1286 D0079 A0223. 8B. CurrentGameplay 458/458 locally. See Status #audit-remainder.",
+  "source_review": "S1287 D0079 A0223. 9A. CurrentGameplay 519/519 locally. See Status #audit-remainder.",
   "source_runtime": "B612.640 / modinfo640 develop, 320 files.",
-  "tested_source_snapshot_sha256": "39a4ae9f0517df140ec63f8b6c534a6ddb6d749efb1426007161a8849259874d"
+  "tested_source_snapshot_sha256": "612be5568c6e19bb4dd204fec2a52a079d3b84b19957d9d2afd5883d33bc634f"
 }

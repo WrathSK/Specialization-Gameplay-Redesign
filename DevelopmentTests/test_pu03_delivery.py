@@ -244,6 +244,9 @@ class ActualChain(unittest.TestCase):
 
     def test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each(self):
         l=pipeline();l.execute('''
+          -- Two routes in proof() point away from the hub. Establish that
+          -- topology once before measuring an identical second proof.
+          proof();drain()
           assert(toggle(2,'DISTRICT_CAMPUS',true));local writes=com.writes;local input=net.Input(0).inputVersion
           proof();assert(not com.TransactionCurrent(0,2));drain()
           assert(com.TransactionCurrent(0,2) and net.Input(0).inputVersion==input and com.writes==writes and fc.retained==0)
