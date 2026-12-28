@@ -187,11 +187,16 @@
       "test_fact_read_failures.Culture.test_three_collection_owners_keep_cause_and_recover_independently",
       "test_fact_read_failures.Culture.test_tourism_failed_read_does_not_spend_history_or_block_peer",
       "test_fact_read_failures.Culture.test_network_reuses_failed_source_and_keeps_receiver_duty",
+      "test_fact_read_failures.Culture.test_prior_source_check_keeps_both_causes_and_respects_confirmed_loss",
       "test_fact_read_failures.Culture.test_gameplay_keeps_failure_without_observers",
+      "test_fact_read_failures.Workers.test_infrastructure_checks_eligibility_before_depth_and_workers",
       "test_fact_read_failures.Workers.test_shadow_distinguishes_native_failure_from_a_broken_reader",
       "test_fact_read_failures.Workers.test_infrastructure_preserves_reader_and_native_causes",
       "test_fact_read_failures.Workers.test_commerce_internal_anchor_failure_cannot_be_a_native_unknown",
       "test_fact_read_failures.Workers.test_commerce_native_unavailability_is_scoped_and_not_zero",
+      "test_trusted_levels.TrustedLevels.test_level_gates_and_same_turn_withdrawal",
+      "test_trusted_levels.TrustedLevels.test_invalid_capacity_stops_before_projection",
+      "test_trusted_levels.TrustedLevels.test_restructuring_keeps_potential_without_current_identity",
       "test_pu06c_capital_terms.Differential.test_quantized_actual_receipts_preserve_theory_and_once_only",
       "test_pu06c_capital_terms.Sources.test_strict_common_network_and_balance_guards_remain",
       "test_refactor_s6f.RetainedDevelopment.test_reconstruction_preserves_receipt_and_rebuilds_effect",
@@ -3498,7 +3503,14 @@
       "test_fact_read_failures.Workers"
     ],
     "Mod/SpecialistSupport.lua": [
-      "test_refactor_s6c"
+      "test_refactor_s6c",
+      "test_trusted_levels.TrustedLevels"
+    ],
+    "Mod/ResearchApplyModel.lua": [
+      "test_trusted_levels.TrustedLevels"
+    ],
+    "Mod/ResearchCrossModel.lua": [
+      "test_trusted_levels.TrustedLevels"
     ],
     "Mod/ReverseDependencies.lua": [
       "test_refactor_s6d"

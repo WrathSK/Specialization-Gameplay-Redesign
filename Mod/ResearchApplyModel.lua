@@ -12,10 +12,7 @@ M.Labels={FOOD='食物',PRODUCTION='生产力',GOLD='金币',CULTURE='文化',FA
 function M.Plan(f,depth,workers)
  local p={status='INACTIVE',rows={},raw={},per={},total={}}
  for _,y in ipairs(M.Yields) do p.per[y]=0;p.total[y]=0 end
- assert(f.validity=='VERIFIED' and type(f.identity)=='string','AP_FACT_UNKNOWN')
  if f.identity~='RESEARCH' then return p end
- assert(type(f.active)=='number' and f.active%1==0 and f.active>=0 and f.active<=4
-  and type(f.potential)=='number' and f.potential%1==0 and f.potential>=f.active and f.potential<=4,'AP_ACTIVE_UNKNOWN')
  if f.active<3 then return p end
  if depth==nil then p.status='NEEDS_DEPTH';return p end
  assert(depth.validity=='VERIFIED' and depth.availability=='READY' and depth.value,'AP_DEPTH_UNKNOWN')

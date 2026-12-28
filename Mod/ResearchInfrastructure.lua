@@ -40,10 +40,8 @@ function M.Start(P,shared)
   end
   if not owned then return {d=0,workers=0,science=0,status='INACTIVE'} end
   return SPCCurrentSpecializationFacts.Inspect(P,shared,pid,c,function(f,readWorkers,anchors)
-  assert(f.validity=='VERIFIED' and type(f.identity)=='string','RI_FACTS_UNKNOWN')
   local p={identity=f.identity,potential=f.potential,active=f.active,d=0,workers=0,science=0,status='INACTIVE'}
   if f.identity~='RESEARCH' then return p end
-  assert(integer(f.active) and f.active<=4 and integer(f.potential) and f.potential<=4 and f.active<=f.potential,'RI_ACTIVE_UNKNOWN')
   if f.active<4 then return p end
   local v=shared.DistrictCompleteness.ReadFacts(pid,c,f.token)
   assert(v.validity=='VERIFIED' and v.availability=='READY' and v.value,'RI_DEPTH_UNAVAILABLE')

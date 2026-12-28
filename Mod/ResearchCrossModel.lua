@@ -9,11 +9,8 @@ function M.Domain(kind,replaces)
  return M.Domains[kind] and kind or nil
 end
 function M.Plan(f,rows)
- assert(f.validity=='VERIFIED' and type(f.identity)=='string','CROSS_FACTS_UNKNOWN')
  local result={science=0,base=0,count=0,rows={},status='INACTIVE'}
  if f.identity~='RESEARCH' then return result end
- assert(type(f.active)=='number' and f.active%1==0 and f.active>=0 and f.active<=4
-  and type(f.potential)=='number' and f.potential%1==0 and f.potential>=f.active and f.potential<=4,'CROSS_ACTIVE_UNKNOWN')
  if f.active<3 then return result end
  assert(type(rows)=='table','CROSS_SAMPLE_UNAVAILABLE')
  local seen={}

@@ -1,4 +1,4 @@
-"""6A. Real effect readers and scoped delivery, Lua 5.1 with simulated engine data.
+"""6A and 6B.1. Real readers and scoped delivery, Lua 5.1 with simulated engine data.
 
 Injected exceptions prove the failure boundary, never native incidence. No
 optional trace or error-probe callback is needed to retain the original cause.
@@ -102,6 +102,49 @@ class Culture(unittest.TestCase):
                 evidence(shared,code..':0:'..failed,'TEST_NETWORK_READ')
                 """, failed)
 
+    def test_prior_source_check_keeps_both_causes_and_respects_confirmed_loss(self):
+        for mode in ('source', 'receiver', 'both', 'loss'):
+            with self.subTest(mode=mode):
+                composition().execute(CHECK + """
+                local mode=...
+                complete(4,1);historyFact(4,'INSIGHTS');drain()
+                local receiver,source=cities[1],cities[4]
+                assert(amount(receiver)==1 and amount(cities[2])==1)
+                local read=shared.EffectiveFacts.Read
+                local receiverReads,sourceReads=0,0
+                shared.EffectiveFacts.Read=function(pid,c)
+                 if c==receiver then
+                  receiverReads=receiverReads+1
+                  if mode~='source' then error('TEST_RECEIVER_READ',0)end
+                 elseif c==source then
+                  sourceReads=sourceReads+1
+                  if mode=='source' or mode=='both' then error('TEST_PRIOR_SOURCE_READ',0)end
+                 end
+                 return read(pid,c)
+                end
+                -- A receiver failure still permits checking a known source for a loss.
+                if mode=='loss' then source.active=3 end
+                local function notice()
+                 fc.Emit({owner=0,cityID=1,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'});drain()
+                end
+                local writes=created+removed
+                notice()
+                local due=(mode=='receiver' or mode=='both') and 1 or 0
+                assert(fc.retained==due and amount(cities[2])==1)
+                assert(amount(receiver)==(mode=='loss' and 0 or 1))
+                assert(created+removed==writes+(mode=='loss' and 1 or 0))
+                for i=1,8 do drain()end
+                assert(receiverReads==1 and sourceReads==1 and fc.retained==due)
+                shared.EffectiveFacts.Read=read;source.active=4
+                complete(4,2);historyFact(4,'INSIGHTS');drain()
+                assert(amount(receiver)==2 and not cn.errors['0:1'] and fc.retained==due)
+                notice();assert(fc.retained==0 and amount(receiver)==2)
+                if mode~='source' then evidence(shared,'CN_RECEIVER_UNKNOWN:0:1','TEST_RECEIVER_READ')end
+                if mode=='source' or mode=='both' then
+                 evidence(shared,'CN_SOURCE_UNKNOWN:0:4','TEST_PRIOR_SOURCE_READ')
+                end
+                """, mode)
+
     def test_gameplay_keeps_failure_without_observers(self):
         for mode in ('enabled','throw','silent_nil'):
             with self.subTest(mode=mode):
@@ -136,6 +179,24 @@ class Workers(unittest.TestCase):
     def infrastructure(self):
         with legacy_source_observation(), patch.object(research, 'LuaRuntime', TrackedLua51):
             return research.writer_fixture(False)
+
+    def test_infrastructure_checks_eligibility_before_depth_and_workers(self):
+        self.infrastructure().execute("""
+        local ri=shared.ResearchInfrastructure
+        local depth,plot=shared.DistrictCompleteness.ReadFacts,Map.GetPlotByIndex
+        local depths,plots=0,0
+        shared.DistrictCompleteness.ReadFacts=function(...)depths=depths+1;return depth(...)end
+        Map.GetPlotByIndex=function(...)plots=plots+1;return plot(...)end
+        local function check(kind,level,expected)
+         c.identity=kind;c.active=level;depths=0;plots=0
+         ri.Audit({player=0,city=1})
+         assert(coeff(c)==expected and not ri.errors[0][1])
+         local reads=expected==0 and 0 or 1
+         assert(depths==reads and plots==reads)
+        end
+        check('RESEARCH',4,7);check('RESEARCH',3,0);check('RESEARCH',0,0)
+        check('RESEARCH',4,7);check('CULTURE',4,0);check('RESEARCH',4,7)
+        """)
 
     def test_shadow_distinguishes_native_failure_from_a_broken_reader(self):
         self.infrastructure().execute(CHECK + """

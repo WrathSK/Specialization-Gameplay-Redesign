@@ -1,28 +1,49 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1274
-Implementation Build: develop B601.629 / modinfo629. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0212
+Status Revision: S1275
+Implementation Build: develop B602.630 / modinfo630. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0213
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: B601_IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: B602_IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [6A](#fact-failures) preserves the original failure of an eligibility or specialist read across independent effect owners. |
-| Source and installation | Develop B601.629 / modinfo629 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
+| Objective | [6A follow-up and 6B.1](#trusted-levels) preserve source errors during Culture Network withdrawal checks and remove repeated level validation from specialist support and three Research effects. |
+| Source and installation | Develop B602.630 / modinfo630 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice) and [6A](#fact-failures) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
+| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). C2, D1 through D3, 4B through [4E](#research-withdrawal), B591, 5B, 5C.1, 5C.2, [5D.1](#investment-destruction), [5D.2](#expedition-destruction), [5D.3](#restructuring-destruction), [5E](#wonder-practice), [6A](#fact-failures) and [6A follow-up and 6B.1](#trusted-levels) have local evidence only. The [C2](#b581-c2), [5B](#city-return-admission), [5C.1](#expedition-departure) and [5C.2](#returned-city-exits) native checks require a build containing their fixes. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | B601 completes approved 6A.1 and 6A.2 for Culture eligibility and specialist reads in Research Infrastructure and Commercialization. Preserve B580 pending the Owner's reception test. Stop before 6B. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B602 completes the 6A Culture Network follow-up and 6B.1. Preserve B580 pending the Owner's reception test. Stop before 6B.2. No further implementation, deployment, game launch or main action. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
+
+<a id="trusted-levels"></a>
+### 6A follow-up and 6B.1 · Culture source errors and trusted levels
+
+**B602.630 · LOCAL_SIMULATION_PASS (S1275).** [Culture Network](../../Mod/CultureNetwork.lua) now supplies `CN_SOURCE_UNKNOWN` when a receiver read fails and the network checks an established source for loss. On [B601](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/0640502cb5270d9e1f7dba7c701e4d893921cec8), a second read failure could lose its source city and cause. Both errors now reach the existing bounded production record. [Diagnostic contract](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation)
+
+**Runtime impact (L2, T01/T04/T05/T08).** [Specialist Support](../../Mod/SpecialistSupport.lua), [Cross-disciplinary Research](../../Mod/ResearchCrossModel.lua), [Applied Research](../../Mod/ResearchApplyModel.lua) and [Research Infrastructure](../../Mod/ResearchInfrastructure.lua) rely on the [level contract](../Architecture/Specialization_v0.1_Architecture.md#事实保存与当前资格). The Store, Management Capacity and EffectiveFacts still own the evidence. Level I support, level II housing and GPP, and the Research effects retain their eligibility rules. Confirmed zero settles support before a district read. Ownership, first-district matching, completion, damage, depth, worker and reference checks remain in place. No change to notifications, receipts, network continuity, transaction gates or saves. No additional read, retry or observer dependency.
+
+**Local evidence.** The changes were checked separately with simulated engine objects.
+
+- [Culture](../../DevelopmentTests/test_fact_read_failures.py) passed three of four cases on B601 and all four after the one-argument correction. Only the combined failure changed. Each city was sampled once across eight idle drains. The double failure retained the existing benefit without a write. A confirmed source downgrade withdrew it despite receiver failure. The unaffected peer kept its benefit. A fresh source notice updated the benefit, and the next receiver notice discharged its outstanding obligation.
+- [Levels](../../DevelopmentTests/test_trusted_levels.py) and the [Infrastructure writer](../../DevelopmentTests/test_fact_read_failures.py) passed before and after removing the repeated checks. The tests exercised the real Store and capacity ledger across 85 states both outside and inside a shared phase, 16 same-turn withdrawals and restorations, and six restructuring cases. Six invalid capacity inputs stopped both projections in the producer. The report retained `CAPACITY_ENTRY_INVALID`. Infrastructure read depth and workers only for eligible Research IV in the six transitions.
+- A separate investment trace kept ACTIVE and Potential at III while the operation was pending, then advanced both to IV on commit. Qualification stayed unavailable until commit. This trace establishes no player interaction window.
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 373/373, including all five new methods. No skips or new static alarms. CPython 3.14.8, Lupa 2.8, Lua 5.1, configured read-only HD database. Input SHA256 `d9157d385fcbe687bfebdc2c71d924dc7e0a4b499f360c3c2bc808f5b62dbe82`.
+
+**Related checks.** Reading the seven changed runtime files from B601 and B602 with the same fixtures gave 57/68 and 58/68. Of those methods, 29 overlap CurrentGameplay. Two further [Industry support checks](../../DevelopmentTests/test_refactor_s5d4b1.py) passed on both builds, including withdrawal and recovery without a new sample.
+
+The ten unchanged failures consist of five [support fixtures](../../DevelopmentTests/test_refactor_s5d4c2.py) loading the retired `Lv3Effects.lua`, three [consumer fixtures](../../DevelopmentTests/test_refactor_s6c.py) overriding the `audits` table with a function and two [Cross tests](../../DevelopmentTests/test_refactor_s5d4c1.py) expecting the former artificial damage policy. The [current damage, loss and recovery controls](../../DevelopmentTests/test_refactor_s7a3.py) passed. The first eight also ran successfully in separate in-memory experiments with the current support module, a Store double and distinct fixture names. These experiments do not change the original results.
+
+**Limits.** The injected failures establish local behavior. Native occurrence and timing remain unverified. B602 is undeployed. The [B580 reception test](#b580-plan) remains the installed task.
 
 <a id="fact-failures"></a>
 ### 6A · First failure of a fact read

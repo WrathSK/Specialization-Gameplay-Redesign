@@ -159,9 +159,9 @@
       "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "1c251163eeda65071385c8fd4443d3e7da48bd22ad075161a3477e368ad222b7",
+      "sha256": "b3bb87a9515f7d0ea3576f57b9015701e925b5c3c5439a7abf6b2bddb4c041ff",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Keep failed source and receiver reads in the existing batch and identify the failing city. S1274."
+      "provenance": "B602.630 6A follow-up. Identify a failed source read during the receiver loss check. S1275."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
@@ -664,9 +664,9 @@
       "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchApplyModel.lua": {
-      "sha256": "9d314384af5328a577ebc5d1e4188cd51ae69f1f8d5160f32ba8b42aadb0a49e",
+      "sha256": "81f6072741c11e132183c872c38ad39d8a1df96ef3309681f3c753b276863825",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
     },
     "Mod/ResearchChair.lua": {
       "sha256": "3970d1f9800003f34d6ba57aecc58dba85cf278c3ff929ee995b36db5bc466a0",
@@ -690,9 +690,9 @@
       "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
     },
     "Mod/ResearchCrossModel.lua": {
-      "sha256": "5db2c93ba1a1560584350a652a4eee5e31684a438bfe3f40559afb795e601166",
-      "review_source": "Specialization/Architecture/v2/P0_D1_Research_Cross_Cutover.md",
-      "provenance": "B084 P0-D1 reviewed formal cutover"
+      "sha256": "4324984834e6b2e5aa1f4dc779d1660c48288190a63e49de0aaa3bf8c76db145",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
     },
     "Mod/ResearchCrossSample.lua": {
       "sha256": "3c4664da3386dc48595afc8a96bc2fbfb281e3b2c3a1ed089151a2ac58d785aa",
@@ -701,9 +701,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B373_Refactor_S9e2.md"
     },
     "Mod/ResearchInfrastructure.lua": {
-      "sha256": "824bb1c4968b5135df6f925eae3ae26a6d811ca249503bc44c1ea8c3ba9646d2",
+      "sha256": "dd76830d02a310abe5da9b91bba29ce9430457a2d0d732ecfa4ec5694b18c6e8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.2. Preserve specialist reader failures and keep the standalone report read-only. S1274."
+      "provenance": "B602.630 6B.1. Trust the levels supplied by CurrentSpecializationFacts.Inspect and retain the Research eligibility gate. S1275."
     },
     "Mod/ResearchInfrastructureShadow.lua": {
       "sha256": "62802f667e915f78affa88323b3313c063c8651d8b405f9b5221d16e5c1139cc",
@@ -778,9 +778,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/SpecialistSupport.lua": {
-      "sha256": "73bde4341420c0abea763180fa1e6353f2b798c84b2e0ba15c72b25ef373cc2e",
+      "sha256": "576caf623f146c90923277c36b6d442af2289f7d355f27e82b23c15dd2bc71b5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B602.630 6B.1. Trust EffectiveFacts levels and preserve zero withdrawal before sampling the live district. S1275."
     },
     "Mod/Specialization.dep": {
       "sha256": "77b56743d8848d681829a7cc4dc908c824672de86a6be2dbffd1cae3a6edba3b",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "13652179630f89676dd00920bb90b1b0ef817c59c74878b0e459c860a134d1df",
+      "sha256": "e40d007b534f985808a162d4458d2ebe6c403dac85346c80cb3a4f25b16553cd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 Runtime identity. S1274."
+      "provenance": "B602.630 Runtime identity. S1275."
     },
     "Mod/Standardization.lua": {
       "sha256": "32399a5fdab23fc858e1e884332027fd45d28b1df7d71fae5dbc0c973a726121",
@@ -1702,9 +1702,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "983895f6f627230fabc6821e129c7567b4a7b80863baaf706cb877442e5d1093",
+      "sha256": "c5ebebd2309c353b87eb22df78a2dbffc5a9720016858ccb74fd5717ed393ed9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 Runtime identity. S1274."
+      "provenance": "B602.630 Runtime identity. S1275."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1274 D0079 A0212. CurrentGameplay 368/368 locally, including 8/8 first-cause methods (0/8 on B600). Related checks passed 90/93 on both revisions with the same three historical failures. See Status #fact-failures.",
-  "source_runtime": "B601.629 / modinfo629 develop, 320 files.",
-  "tested_source_snapshot_sha256": "6a475763bd5b1153a4eaf5ebd34542264069e59e9357809c590a52c71895014c"
+  "source_review": "S1275 D0079 A0213. CurrentGameplay 373/373 locally. The 68-method comparison rose from 57 to 58 passes with the same ten historical failures. Both Industry support controls passed on both builds. See Status #trusted-levels.",
+  "source_runtime": "B602.630 / modinfo630 develop, 320 files.",
+  "tested_source_snapshot_sha256": "d9157d385fcbe687bfebdc2c71d924dc7e0a4b499f360c3c2bc808f5b62dbe82"
 }

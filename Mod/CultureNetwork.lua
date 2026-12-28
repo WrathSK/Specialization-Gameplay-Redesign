@@ -244,7 +244,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    local check,reference=pcall(function()return live and ref(live)end)
    if check and reference~=prior.reference then lost=true end
    if not lost and live then
-    local ok,f=pcall(facts,batch,pid,live)
+    local ok,f=pcall(facts,batch,pid,live,'CN_SOURCE_UNKNOWN')
     if ok and f.validity=='VERIFIED' and (f.identity~='CULTURE' or int(f.potential) and f.potential<4
      or f.activeStatus=='KNOWN' and int(f.active) and f.active<4)then lost=true end
    end
