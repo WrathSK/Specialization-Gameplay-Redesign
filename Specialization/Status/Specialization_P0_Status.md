@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1310
+Status Revision: S1311
 Implementation Build: develop B626.654 / modinfo654. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0232
 Design Revision Reviewed: D0080
@@ -13,14 +13,29 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Test [Meaning on individual works](#meaning-work-trial) against the [B621 flat bonus conflict](#b621-meaning-hd). Check [D0080](#network-city-details) when convenient during normal play. |
+| Objective | The Owner accepted the [B626 New Orleans run](#b626-meaning-acceptance). Two Writings show the original 4 Science and 6 more from 意义延展. Keep the [remaining trial checks](Playtest_Backlog.md#meaning-work-trial) separate. |
 | Source and installation | Develop and the [temporary installation](#b626-playtest) match B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | Use the [two-Writing comparison](Playtest_Backlog.md#meaning-work-trial). Check the individual work, building and national displays and the actual change in city output. The Owner launches the game. No developer panel is required. |
+| Owner test | The Amphitheater card, Science attribution and gallery total agree at IV. The trace confirms the level changes. Independent city settlement, the two-building comparison, slot tooltips, movement and theming remain open. No repeat of the accepted view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | B626.654 installed. Await the Owner’s observations. Actual credits, rendering and adoption remain open. No new Design, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | B626.654 remains installed. This review records evidence only. No adoption decision, implementation, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b626-meaning-acceptance"></a>
+### Meaning in the New Orleans Amphitheater (S1311)
+
+**B626.654 · 2026-12-30 · USER_GAME_TEST_PASS for the submitted case.** The Owner reported no issue. The [installed trial](#b626-playtest) still matches all 322 reviewed files. At T8 IV both Writings occupy 古罗马剧场 in New Orleans. The card and the Great Works total each show **10 Science, 6 Faith, 8 Culture and 10 Tourism**. Hovering Science on the card shows “其中 +6 来自意义延展”. This establishes **4 existing Science + 6 from Meaning** in the same subtotal, counted once across the two works. The [B621 comparison](#b621-meaning-hd) had remained at 4 Science with an existing flat bonus.
+
+**What the trace adds.** The native Great People log records two Qu Yuan activations on T4. In `local/diagnostics/B205/session-20261230T213438Z-7d5230`, player 0, Culture city 196610, the effective levels at sequences 328, 363, 411 and 451 are **T7 III → T8 IV → T8 III → T8 IV**. The Culture samples at 331, 366, 423 and 463 agree. The 14:38:08 MST screenshot falls between the 14:36:51 receipt of the first IV and the 14:38:34 receipt of the reduction. The final city read at 472 confirms IV. These probes do not measure Meaning yields.
+
+**What the screen establishes.** The [gallery](../../Mod/UI/GreatWorksOverview_SPCMeaning.lua) uses the [confirmed city result](../../Mod/CultureMeaning.lua) and checks the credited slots before adding the subtotal. The loaded database contains all 101 [city yield links](../../Mod/Data/CultureMeaningYields.sql). The observed 4 Science agrees with 文艺学院 at +2 per Writing. The picture does not establish the full building inventory. The 14 Faith target assumes a separate baseline of 8 from 藏经阁. This frame shows 6 Faith and no Faith breakdown. The 8 Culture fits 2 per work plus 2 each from the Amphitheater. It cannot establish an extra Culture award. The player statistics end at T8 and cover the empire. Individual tooltips, withdrawal amounts, city credit and next-turn settlement remain unverified. See the [remaining checks](Playtest_Backlog.md#meaning-work-trial).
+
+**Separate log findings.** The collector recorded sequences 1–475 without gaps. The initial six error messages match both B621 snapshots after excluding receipt time. ResearchChair, CultureAesthetic and CultureNetwork each had an unacknowledged delivery and a missing binding receipt. None names CultureMeaning. No originating city or event time was captured. CultureNetwork reported a read error at 99, then verified availability at 126 and again at 468. Those observations cannot confirm any particular earlier receipt.
+
+The [trace mirror](../../Mod/ExpeditionTrainingDiagnostics.lua) reached its limit of 128 calls to the native error channel. The [readiness observer](../../Mod/ReadinessSummary.lua) reports `TPR|DP` as unknown because TimedProjectReaders and DialogueProjects keep readiness outside the sampled public field. The UI log also has seven size-22 unit icon lookup errors for five Crew units, the Expedition Spy and the Restructuring Team. No visible effect of the icon errors was established.
+
+**Local evidence.** The original PNG retained its SHA-256 across the move to `local/legacy-workspace/Specialization/Status/Validation/Evidence/B626_Meaning_HD_20261230/`. The manifest links the screenshot to the trace, seven native log snapshots and the game database hash. No runtime or save changes.
 
 <a id="b626-playtest"></a>
 ### Meaning trial installation on B626.654 (S1310)

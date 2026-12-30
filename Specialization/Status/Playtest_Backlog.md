@@ -7,7 +7,9 @@ Document Owner: Codex
 <a id="meaning-work-trial"></a>
 ### B626.654 Meaning on individual Great Works
 
-[B626.654 is installed](Specialization_P0_Status.md#b626-playtest). **Focused native check.** Use a copy of the [B621 New Orleans](Specialization_P0_Status.md#b621-meaning-hd) save before IV with both Writings and no active old Meaning addition. Avoid overwriting the original. This check can use the existing save. A save containing the old positive object entry cannot isolate identical-value withdrawal. Formal support remains limited to new games and reloads of the same build.
+**Accepted on [B626.654](Specialization_P0_Status.md#b626-meaning-acceptance).** Two Writings in 古罗马剧场 showed 10 Science on the building and in the gallery total, including 6 explicitly attributed to 意义延展. The trace confirms III → IV → III → IV. The image covers the first IV. No repeat of that view is needed.
+
+**Remaining comparisons.** The two-building case below includes 8 existing Faith from 藏经阁. The accepted screenshot shows 6 Faith without a breakdown. Use a copy of the [B621 New Orleans](Specialization_P0_Status.md#b621-meaning-hd) save before IV with both Writings and no active old Meaning addition if revisiting that case. Avoid overwriting the original. A save containing the old positive object entry cannot isolate identical-value withdrawal. Formal support remains limited to new games and reloads of the same build.
 
 1. Leave the development panel closed. With 文艺学院 and 藏经阁 at the previous depths, keep one Writing in each. At III, IV, III and IV again, compare their combined **Science / Faith**. Expect **4/8 → 10/14 → 4/8 → 10/14**. At IV each card should show 5/7. Each occupied slot should keep its original tooltip plus a separate 意义延展 contribution of +3 Science and +3 Faith. Empty slots have no contribution. Other works add to the screen total separately.
 2. Check the same city's actual Science and Faith breakdown at the same four points. Expect **+6/+6 before city modifiers** from Meaning at IV. Capture other changes to the city or multipliers separately. If possible, compare one turn's research progress and Faith balance against the same checkpoint without the addition. Keep the III and IV saves or screenshots for a mismatch. The gallery and the applied parts alone cannot prove settlement.
@@ -18,7 +20,7 @@ See [trial scope and local evidence](Specialization_P0_Status.md#meaning-work-tr
 
 ### Other observations
 
-[B621.649, 2026-12-30](Specialization_P0_Status.md#b621-meaning-hd) confirmed the Great Work flat bonus conflict described in the [release checklist](#v01-public-release-checklist). Keep the six retained binding errors in each capture separate from this result. Check the first failed receipt for ResearchChair, CultureAesthetic and CultureNetwork against the existing load and publication sequence before attributing a trigger. No city or original event time accompanies those error snapshots.
+The two [B621 captures](Specialization_P0_Status.md#b621-meaning-hd) and the [B626 capture](Specialization_P0_Status.md#b626-meaning-acceptance) contain the same six retained binding errors. Check the first failed receipt for ResearchChair, CultureAesthetic and CultureNetwork against the load and publication sequence before attributing a trigger. No city or original event time accompanies those error snapshots. Track the seven size-22 unit icon lookup errors separately if a missing icon is seen.
 
 [B621.649, 2026-12-29](Specialization_P0_Status.md#b621-playtest) confirmed the sampled reception costs and the 6/22 → 4/22 HUD update on loss. The Owner saw the expected switch reset on same-turn recapture after a Cheat Panel transfer. [S1300](Specialization_P0_Status.md#b621-capture-review) fixed dropped binding labels in the collector and reproduced one possible handover window locally. If a return occurs again, keep the session through the next verified route publication. Compare old and new city IDs, production causes, binding results and later receipts. A retained error's timestamp is its collection time. The B621 refresh failure at the old ID and the four final receipts remain unresolved.
 
@@ -74,7 +76,7 @@ After v0.1: support for other civilizations (its own work line), seven deferred 
 <a id="release-cleanup-order"></a>
 ### Local release cleanup completed on B625.653
 
-[Four stages verified locally](Specialization_P0_Status.md#release-cleanup). The development package keeps the tools used during playtests. The separate [candidate](../../tools/README.md#local-cleanup-candidate) keeps the test title, author and UUID. The installed B621 package predates these changes. Avoid “结束并移除验证团” on B621 with a trained team.
+[Four stages verified locally](Specialization_P0_Status.md#release-cleanup). The development package keeps the tools used during playtests. The separate [candidate](../../tools/README.md#local-cleanup-candidate) keeps the test title, author and UUID. The [installed B626 package](Specialization_P0_Status.md#b626-playtest) includes these changes. Avoid “结束并移除验证团” on B621 with a trained team.
 
 1. **Developer actions.** B623 removed prototype Expedition creation, removal, dispatch and task shortcuts and the two city-center investment requests. Trained teams, the real mission window and district transactions remain. No new disband, refund or recovery rule.
 2. **Player feedback.** B624 puts the city or network, start turn and reason in the [overdue warning](../../Mod/Text/NetworkHold.sql). A [unit action notice](../../Mod/UI/UnitPanelActions.lua) survives loss of the unit. Check both at normal UI scale when the situation occurs. A pending effect in city details cannot establish an overdue warning or its reason.
