@@ -51,7 +51,7 @@ local function refresh()
  end
  if not dirty then return end
  busy=true;dirty=false;local thisRevision=revision
- collect=collect or SPCGreatWorkFacts.Collector(P)
+ collect=collect or SPCGreatWorkFacts.Collector(P,P.MeaningByWork)
  -- Preserve the existing packet slots for the retired adjacency collection.
  local adjData,adjCount='',0
  local rows,signature,facts,refs={}, {}, {}, {};local factsCount,factsCities=0,0
@@ -73,7 +73,7 @@ local function refresh()
    rows[#rows+1]=id..',-1,EMPTY'
    if not stored.known then legacyValid=false end
    for _,w in ipairs(stored.legacy) do rows[#rows+1]=id..','..w.id..','..w.type end
-   for _,w in ipairs(stored.raw) do facts[#facts+1]=id..','..w.building..','..w.slot..','..w.id..','..w.type..';';factsCount=factsCount+1 end
+   for _,w in ipairs(stored.raw) do facts[#facts+1]=SPCGreatWorkFacts.EncodeWork(id,w);factsCount=factsCount+1 end
    -- This is an optional refresh signature, never the authority for slot facts.
    -- A city-local identity/ACTIVE read failure must not discard other cities' works.
    local known,f=pcall(function()return s.EffectiveFacts.Read(pid,c)end)

@@ -54,7 +54,7 @@ def source():
     commit = git('log', '-1', '--format=%H', '--', 'Mod')
     record = snapshot(MOD)
     paths = set(git('ls-tree', '-r', '--name-only', 'HEAD:Mod').splitlines())
-    if paths != record['files'].keys() or len(paths) != 320:
+    if paths != record['files'].keys() or len(paths) != 322:
         raise ValueError('Review the changed source inventory')
     build = re.search(r'P\.VERSION = "P0-B-(\d+\.(\d+))"', (MOD / 'RuntimeCore.lua').read_text())
     if not build or build[2] != record['version']:

@@ -43,10 +43,12 @@ class Manifest(unittest.TestCase):
             if '<File>' in line and not any('>' + n + '<' in line for n in candidate.OMIT):
                 self.assertIn(line, lines)
         remaining = [n.text for n in reduced.findall('./Files/File')]
-        self.assertEqual(len(remaining), 292)
+        self.assertEqual(len(remaining), 294)
         self.assertEqual(set(remaining), self.files.keys() - candidate.OMIT - {candidate.MANIFEST})
         self.assertIn('UI/ExpeditionSpyWindow.xml', remaining)
         self.assertIn('SelectedCityReports.lua', remaining)
+        self.assertIn('Data/CultureMeaningYields.sql', remaining)
+        self.assertIn('UI/GreatWorksOverview_SPCMeaning.lua', remaining)
 
     def test_changed_actions_dangling_imports_and_duplicate_files_fail(self):
         for problem in ('new_target', 'extra_dependency', 'duplicate', 'missing_import'):

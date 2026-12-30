@@ -71,7 +71,7 @@ class AutomaticMeaningTests(unittest.TestCase):
         """,bool(historical),legacy_receiver)
         if real:
             l.globals().include('GreatWorkFacts')
-            l.execute('SPCGreatWorkFacts.Start(P,shared);for _,s in ipairs(fixtureConsumers)do shared.GreatWorkFacts.RegisterConsumer(s.name,s.callback)end')
+            l.execute('SPCGreatWorkFacts.Start(P,shared);for _,s in ipairs(fixtureConsumers)do shared.GreatWorkFacts.RegisterConsumer(s.name,s.callback,s.placements)end')
             legacy.bind_actual_request(l)
             l.execute(r"""
               function packet(seq,amountA,amountB)

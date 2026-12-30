@@ -132,9 +132,9 @@ end},NetworkBridge={ConnectedKinds=function()return {RESEARCH=true,CULTURE=true}
 -- Fixture-only direct notification adapter for older single-consumer model cases.
 -- Production delivery/isolation is tested with the real GreatWorkFacts receiver.
 fixtureConsumers={}
-function shared.GreatWorkFacts.RegisterConsumer(name,callback)
+function shared.GreatWorkFacts.RegisterConsumer(name,callback,placements)
  for _,s in ipairs(fixtureConsumers)do assert(s.name~=name)end
- fixtureConsumers[#fixtureConsumers+1]={name=name,callback=callback}
+ fixtureConsumers[#fixtureConsumers+1]={name=name,callback=callback,placements=placements}
 end
 function shared.GreatWorkFacts.OnConfirmed(pid,ids)
  local function cityScope(id)return {player=pid,city=id}end

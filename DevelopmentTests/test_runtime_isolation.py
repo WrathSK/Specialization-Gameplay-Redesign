@@ -504,13 +504,13 @@ class UILogIsolation(unittest.TestCase):
                 self.assertEqual(result, expected)
 
 
-# Every production root that previously loaded Probe, including both production panel bases.
+# Production UI roots, including native extension points and both production panel bases.
 UI_ROOTS = (
     'BackgroundRoutes', 'CapitalInvestmentPanel', 'CityPotential', 'CommercePanel',
     'CrewProjectOrder', 'DevelopmentInvestmentPanel', 'DialogueRefresh', 'ExpeditionSpyActivity',
     'ExpeditionSpyWindow', 'ExpeditionTrainingName', 'GPPRefresh', 'IndustryRefresh', 'Institutions',
     'ManagementCapacityPreview', 'P0Panel', 'ResearchCrossRefresh', 'UnitPanelActions',
-    'UnitSites', 'UnitTargetMarkers',
+    'UnitSites', 'UnitTargetMarkers', 'GreatWorksOverview_SPCMeaning',
 )
 UI_ACTIONS = {
     'BackgroundRoutes': ['NETWORK_PUSH'], 'DialogueRefresh': ['DIALOGUE_SAMPLE'] * 2,
@@ -626,6 +626,11 @@ def ui_root(name, profile, base=None):
     vm.execute(NATIVE + UI_SHAPE)
     if name == 'Institutions':
         vm.execute(DETAILS_CONTROLS)
+    if name == 'GreatWorksOverview_SPCMeaning':
+        vm.execute("""
+          function HasCapability(name)return name=='CAPABILITY_GREAT_WORKS_VIEW'end
+          function Initialize()ContextPtr:SetShutdown(OnShutdown)end
+        """)
     native = []
     load = vm.globals().include
 
@@ -643,6 +648,8 @@ def ui_root(name, profile, base=None):
     vm.globals().heroes = base == 'ProductionPanel_Babylon_Heroes'
     official = base in ('ProductionPanel', 'ProductionPanel_Babylon_Heroes')
     vm.load('UI/SPCProductionPanelOfficial' if official else 'UI/' + name)
+    if name == 'GreatWorksOverview_SPCMeaning':
+        vm.execute("Initialize()")
     assert native == ([base] if base else [])
     vm.execute(UI_PULSES)
     return vm
@@ -772,6 +779,7 @@ class ProductionSeparation(unittest.TestCase):
                   assert(SPCP0.FactReadService==services.EffectiveFacts)
                   assert(not SPCP0.Snapshot and not SPCP0.CityRoleFacts and not SPCP0.FocusProbe)
                   Events.LoadScreenClose.Fire();publish();Events.PlayerTurnActivated.Fire(0);publish()
+                  assert(services.CultureMeaning.gallery and not services.CultureMeaning.startupError)
                   assert(services.NetworkBridge.ready and services.Restructuring.ready)
                   assert(services.IndustryHistory.Credit(0).known)
                 """)
@@ -845,6 +853,9 @@ class ProductionSeparation(unittest.TestCase):
                         self.assertEqual(hooks, (0, 0))
                         self.assertEqual(vm.eval('LuaEvents.SPC_InstitutionOverview.Count()'), 1)
                         vm.execute(DETAILS_CLICK)
+                    elif name == 'GreatWorksOverview_SPCMeaning':
+                        self.assertEqual(hooks, (0, 1))
+                        self.assertEqual(vm.eval('Events.GameCoreEventPlaybackComplete.Count()'), 1)
                     else:
                         self.assertGreater(hooks[0], 0)
                     if expected is None:
@@ -853,6 +864,11 @@ class ProductionSeparation(unittest.TestCase):
                     vm.execute('if shutdown then shutdown()end')
                     if name == 'Institutions':
                         self.assertEqual(vm.eval('LuaEvents.SPC_InstitutionOverview.Count()'), 0)
+                    if name == 'GreatWorksOverview_SPCMeaning':
+                        vm.execute("""
+                          assert(nativeShutdowns==1 and Events.GameCoreEventPublishComplete.Count()==0)
+                          assert(Events.GameCoreEventPlaybackComplete.Count()==0)
+                        """)
 
     def test_production_wrappers_lose_only_crew_diagnostic_hook(self):
         for base in ('DL_ProductionPanel', 'ProductionPanel', 'ProductionPanel_Babylon_Heroes'):

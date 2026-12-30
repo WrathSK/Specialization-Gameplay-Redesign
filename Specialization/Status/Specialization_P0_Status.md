@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1307
-Implementation Build: develop B625.653 / modinfo653. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0231
+Status Revision: S1308
+Implementation Build: develop B626.654 / modinfo654. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0232
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
 Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
@@ -13,14 +13,27 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B621 Great Works](#b621-meaning-hd) reproduced a conflict between Meaning and HD flat bonuses. [Four cleanup stages](#release-cleanup) are complete locally. Check [D0080](#network-city-details) during the next regular playtest containing it. |
-| Source and installation | Develop B625.653 / modinfo653 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
+| Objective | Test [Meaning on individual works](#meaning-work-trial) against the [B621 flat bonus conflict](#b621-meaning-hd). Check [D0080](#network-city-details) when convenient during normal play. |
+| Source and installation | Develop B626.654 / modinfo654 awaits the authorized switch. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
 | Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
-| Current boundary | Evidence review only. Keep B621 installed. No change to the Meaning rules, implementation, deployment or release scope. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The Owner authorized the trial and selected B626.654 for temporary installation after local verification and publication. Actual credits, rendering and acceptance remain open. No change to Design or main. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="meaning-work-trial"></a>
+### Meaning on individual Great Works (S1308)
+
+**B626.654 · 2026-12-30 · LOCAL_SIMULATION_PASS · USER_GAME_TEST_REQUIRED.** The Owner wants Meaning visible on each work and chose to test a new implementation of the [existing design](../Design/Culture.md#意义延展) before considering a redesign. [A0232 and the trial contract](../Architecture/v2/P0_L2_Meaning.md#meaning-work-trial) separate the contribution to each work from its settlement in the city. The installed engine's [object selector](../Reports/Technical/Engine_Reference.md#great-work-flat-selection) remains untouched.
+
+- **Gameplay.** The background collection includes native theme status per occupied building. Only Meaning subscribes to additional placement changes. Each of nine D values is rounded down after conversion to its yield. The model sums the six yields for each work and applies the host's theme bonus. One set of private city adjustments pays the resulting totals. The prior object writer is inactive in this build. No new city property, timer or per-work save ledger.
+- **Display.** The Great Works extension appends sources and amounts to each occupied, credited slot. The building and national totals include the confirmed additions once. Native object getters and other screens still receive the original engine values. A retained same-city effect during an unknown sample does not certify the current slots. The panel cannot create or change an effect.
+- **Local evidence.** [Ten targeted checks](../../DevelopmentTests/test_meaning_by_work.py) passed with the pinned HD input, including both fixed databases, current packet routing, same-count Oxford moves, credit withdrawal, cold load, native health, injected failure and two locales. With two works, the Oxford example produced 12 → 6 → 12 Science. Government Plaza D3 plus Diplomatic Quarter D3 produced 4 Culture for two unthemed works. The fixed replays preserved other modifier definitions and verified all 101 city parts. The original 92 object definitions remain for ownership and cleanup.
+- **Host check.** Used the B621 cache in memory with the actual Gameplay receiver and writer. Passed its work records to a second Lua 5.1 context, mapping fixture building IDs to the host. Executed the installed Great Works Overview functions from the base game and Great Works Viewer (1652106496), the Gathering Storm row implementation and the applicable support or tooltip functions including HD (2465378070). Native types were stripped in memory. The controls and native yield getters were simulated. For the two Writings the added city amounts were 0/0 → 6/6 → 0/0 → 6/6. Cards showed 2/4 → 5/7 → 2/4 → 5/7 each. Both headers showed 4/8 → 10/14 → 4/8 → 10/14. Original tooltip content and empty slots remained intact. This exercise cannot demonstrate wildcard loading, rendering, timing or actual settlement.
+- **Regression.** The first broad run exposed the separate import group, new UI root and stale version expectation in the fixtures. The extension now uses the existing common import. Tests check startup and shutdown with optional observers removed. The current startup fixture also loads the trial definitions and theme rows. CurrentGameplay passed 583/583, Lua 5.1 with CPython 3.14.8 and Lupa 2.8. No new static alarms. Stable source and external input during the run. Local record `local/refactor/CurrentGameplay-283faafb41084b10ae5ac6cfedaa842e/closure.json`, source SHA-256 `e60d959f050e1a1de9ef549395a52334327a0c44459698bb487f28e26368871f`.
+
+**Open.** Follow [the native comparison](Playtest_Backlog.md#meaning-work-trial). Check the city's actual credit independently of the gallery. A Great Work percentage such as the HD Pagoda's Culture bonus still affects the native portion only. Review that distinction, theming, other sources and the visible presentation with the Owner before adoption. The previous writer's equal-value removal case remains unobserved in play. Avoid using an old positive object effect as the starting point for this comparison. No game launch, release or promotion is authorized.
 
 <a id="b621-meaning-hd"></a>
 ### Great Work flat bonuses in New Orleans (S1307)

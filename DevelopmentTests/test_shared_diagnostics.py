@@ -15,7 +15,7 @@ from project_paths import external_database
 from refactor_harness import Context, PackageVFS, ROOT, TrackedLua51, legacy_source_observation, measure
 from test_b244_capital_storage import plain
 from test_effective_building_tiers import game_rows, lua_value, TABLES
-from test_environment_assembly import prepare_hd_inputs
+from test_environment_assembly import prepare_hd_inputs, replay
 from test_pu11_package_absence import NATIVE, mirror_bridge, scalars
 import test_b235_engineering as study
 import test_b236_crews as crew
@@ -71,7 +71,9 @@ def catalogue():
         src.backup(db)
         db.create_function('Make_Hash', 1, lambda value: zlib.crc32(value.encode()))
         prepare_hd_inputs(db)
-        return game_rows(db, (*TABLES, 'SPC_DevelopmentEffects'))
+        if not db.execute("SELECT 1 FROM Buildings WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_CITY_*'").fetchone():
+            replay(db, hd=True, selected={'SPC_MeaningYields'})
+        return game_rows(db, (*TABLES, 'SPC_DevelopmentEffects', 'Building_GreatWorks'))
 
 
 # Dedicated registration modules can be left out of the test package as well.

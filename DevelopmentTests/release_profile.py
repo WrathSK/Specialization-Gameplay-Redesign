@@ -40,6 +40,7 @@ CASES = (
     'test_environment_assembly.Assembly.test_official_selected_full_gameplay_sql_without_hd',
     'test_environment_assembly.Assembly.test_hd_reconstructed_slice_preserves_exact_loaded_outputs',
     'test_release_actions', 'test_release_feedback', 'test_culture_network.Projection',
+    'test_meaning_by_work',
 )
 
 
@@ -105,7 +106,8 @@ def inventory(reduced):
     assert files & omitted == (set() if reduced else omitted)
     assert files >= {'UI/ExpeditionSpyWindow.lua', 'UI/ExpeditionSpyWindow.xml', 'RuntimeGC.lua',
                      'SelectedCityReports.lua', 'LegacyCleanup.lua', 'LegacyCleanupCatalog.lua',
-                     'Data/CultureMeaningProbe.sql', 'Data/TestAmerica.sql', 'Text/TestText.sql'}
+                     'Data/CultureMeaningProbe.sql', 'Data/CultureMeaningYields.sql',
+                     'UI/GreatWorksOverview_SPCMeaning.lua', 'Data/TestAmerica.sql', 'Text/TestText.sql'}
     for p in MOD.rglob('*.xml'):
         ET.parse(p)
     for p in MOD.rglob('*.lua'):
@@ -115,7 +117,7 @@ def inventory(reduced):
 
 
 def data():
-    # Verify the full Meaning ownership catalog as well as today's active non-Culture carriers.
+    # Check the old object definitions for retirement and the B626 city additions separately.
     lua = LuaRuntime()
     lua.execute((MOD / 'CultureMeaningModel.lua').read_text())
     model = lua.globals().SPCCultureMeaningModel
@@ -127,23 +129,27 @@ def data():
             assert len(parts) == 1
             active.add(parts[1])
     assert len(owned) == 92 and len(active) == 55 and active < owned
+    live = set(model.WorkProjection().live.values())
+    assert len(live) == 101 and not live & owned
     sql = {}
     for hd, key in ((False, 'SPC_OFFICIAL_DB'), (True, 'SPC_HD_DB')):
         with closing(assembly.snapshot(key)) as db:
             if hd:
                 assembly.strip_replayed_outputs(db, assembly.scoped_outputs(db))
                 db.execute('DROP TABLE HD_BuildingTiers')
-            files = assembly.replay(db, hd, assembly.ASSEMBLY_ACTIONS if hd else None)
-            assert len(files) == (12 if hd else 54)
+            files = assembly.replay(db, hd, assembly.ASSEMBLY_ACTIONS | {'SPC_MeaningYields'} if hd else None)
+            assert len(files) == (13 if hd else 55)
             condition = " WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_PROBE_*'"
             assert owned == {n for n, in db.execute('SELECT BuildingType FROM Buildings' + condition)}
             pairs = assembly.rows(db, 'SELECT BuildingType,ModifierId FROM BuildingModifiers' + condition)
             selected = sorted((n, m) for n, m in pairs if n in active)
             assert len(selected) == 385 and all(sum(b == n for b, _ in selected) == 7 for n in active)
+            trial = sorted(assembly.rows(db, "SELECT BuildingType,ModifierId FROM BuildingModifiers WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_CITY_*'"))
+            assert trial == sorted((name, name) for name in live)
             assert len(assembly.rows(db, "SELECT BuildingType FROM Buildings WHERE BuildingType GLOB 'BUILDING_SPC_INSPIRE_PROBE_*'")) == 4
             assert len(assembly.rows(db, "SELECT UnitType FROM Units WHERE UnitType GLOB 'UNIT_SPC_EXPEDITION*'")) == 3
-            sql[key] = dict(inputs=files, db=assembly.DB_SHA256[key], meaning_links=len(selected),
-                            links_sha256=sha256(json.dumps(selected).encode()).hexdigest())
+            sql[key] = dict(inputs=files, db=assembly.DB_SHA256[key], legacy_meaning_links=len(selected),
+                            meaning_links=len(trial), links_sha256=sha256(json.dumps([selected, trial]).encode()).hexdigest())
     text = {}
     for actions in ('InGameActions', 'FrontEndActions'):
         rows = localization.localized_rows(XML, actions)

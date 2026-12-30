@@ -17,7 +17,7 @@ function F.Plan(catalog,works,categoryOf)
    out.count=out.count+1
    if not out.eras[meta.era] then out.eras[meta.era]=0;out.eraCount=out.eraCount+1 end
    out.eras[meta.era]=out.eras[meta.era]+1
-   out.works[#out.works+1]={id=w.id,type=w.type,building=w.building,slot=w.slot,era=meta.era,category=meta.category,name=meta.name,eraSource=meta.eraSource}
+   out.works[#out.works+1]={id=w.id,type=w.type,building=w.building,slot=w.slot,themed=w.themed,era=meta.era,category=meta.category,name=meta.name,eraSource=meta.eraSource}
   else
    local category=categoryOf and categoryOf(w.type)
    if category==nil then out.unknownCategoryCount=out.unknownCategoryCount+1
@@ -28,19 +28,24 @@ function F.Plan(catalog,works,categoryOf)
  return out
 end
 -- One cached building index and one slot read feed both independent interpretations.
-function F.Collector(P)
+function F.Collector(P,withThemes)
  local ids={};for b in GameInfo.Buildings() do ids[#ids+1]=b.Index end;table.sort(ids)
  return function(c)
   local buildings=c:GetBuildings();local raw,legacy={},{}
   for _,bid in ipairs(ids) do if P.HasBuilding(buildings,bid) then
    local n=buildings:GetNumGreatWorkSlots(bid)
    assert(type(n)=='number' and n>=0 and n%1==0 and n<=256,'GW_SLOT_COUNT')
+   local themed
    for slot=0,n-1 do
     local id=buildings:GetGreatWorkInSlot(bid,slot)
     if id~=nil and id~=-1 then
      assert(type(id)=='number' and id>=0 and id%1==0,'GW_INSTANCE_ID')
      local row=assert(P.Info('GreatWorks',buildings:GetGreatWorkTypeFromIndex(id)),'GW_TYPE_UNAVAILABLE')
-     raw[#raw+1]={id=id,type=row.GreatWorkType,building=bid,slot=slot}
+     if withThemes and themed==nil then
+      themed=buildings:IsBuildingThemedCorrectly(bid)
+      assert(type(themed)=='boolean','GW_THEME_UNAVAILABLE')
+     end
+     raw[#raw+1]={id=id,type=row.GreatWorkType,building=bid,slot=slot,themed=themed}
      legacy[#legacy+1]={id=id,type=row.GreatWorkType}
      assert(#raw<=4096,'GW_WORK_LIMIT')
     end
@@ -50,6 +55,10 @@ function F.Collector(P)
   table.sort(legacy,function(a,b)return a.id<b.id end)
   return raw,legacy
  end
+end
+function F.EncodeWork(cid,w)
+ local theme=w.themed==nil and '' or (w.themed and ',1' or ',0')
+ return cid..','..w.building..','..w.slot..','..w.id..','..w.type..theme..';'
 end
 function F.Start(P,shared)
  if not SPCSafeCallbacks then include('SafeCallbacks')end
@@ -88,11 +97,11 @@ function F.Start(P,shared)
   for _,s in pairs(consumers)do s.pending={};s.error=nil end
   d.consumerError=nil
  end
- function d.RegisterConsumer(name,callback)
+ function d.RegisterConsumer(name,callback,placements)
   assert(not closed and type(name)=='string' and #name>0 and #name<=64
    and type(callback)=='function','GW_CONSUMER_INVALID')
   assert(not consumers[name],'GW_CONSUMER_DUPLICATE')
-  consumers[name]={callback=callback,pending={}};order[#order+1]=name
+  consumers[name]={callback=callback,pending={},placements=placements};order[#order+1]=name
  end
  function d.ConsumerStatus(name)
   local s=consumers[name];if not s then return nil end
@@ -129,6 +138,7 @@ function F.Start(P,shared)
   end
   return SPCNetworkInput.Reference(c)
  end
+ local rowPattern='(%d+),(%d+),(%d+),(%d+),([A-Z0-9_]+)'..(P.MeaningByWork and ',([01]);' or ';')
  local function receive(pid,p)
   assert(p.FactsEpoch==d.epoch,'GW_STALE_EPOCH')
   assert(type(p.Seq)=='number' and p.Seq>0 and p.Seq%1==0,'GW_SEQUENCE')
@@ -158,15 +168,22 @@ function F.Start(P,shared)
   for _,c in Players[pid]:GetCities():Members() do count=count+1;assert(count<=512 and c:GetOwner()==pid and candidate[c:GetID()],'GW_INCOMPLETE_SCOPE') end
   assert(count==refCount,'GW_INCOMPLETE_SCOPE')
   local seen,slots,reencoded={},{},{};local workCount=0
-  for cidText,bidText,slotText,idText,kind in data:gmatch('(%d+),(%d+),(%d+),(%d+),([A-Z0-9_]+);') do
+  local themes={}
+  for cidText,bidText,slotText,idText,kind,flag in data:gmatch(rowPattern) do
    local cid,bid,slot,id=tonumber(cidText),tonumber(bidText),tonumber(slotText),tonumber(idText)
    local r=assert(candidate[cid],'GW_WORK_CITY');assert(r.availability=='KNOWN','GW_UNKNOWN_WITH_WORKS')
    assert(not seen[id],'GW_DUPLICATE_INSTANCE');seen[id]=true
    local slotkey=cid..':'..bid..':'..slot;assert(not slots[slotkey],'GW_DUPLICATE_SLOT');slots[slotkey]=true
    assert(P.Info('Buildings',bid) and P.Info('GreatWorks',kind),'GW_LOCATION_METADATA')
    workCount=workCount+1;assert(workCount<=4096,'GW_WORK_LIMIT')
-   r.raw[#r.raw+1]={id=id,type=kind,building=bid,slot=slot}
-   reencoded[#reencoded+1]=cid..','..bid..','..slot..','..id..','..kind..';'
+   local work={id=id,type=kind,building=bid,slot=slot}
+   if flag then
+    local host=cid..':'..bid
+    assert(not themes[host] or themes[host]==flag,'GW_INCONSISTENT_THEME')
+    themes[host]=flag;work.themed=flag=='1'
+   end
+   r.raw[#r.raw+1]=work
+   reencoded[#reencoded+1]=F.EncodeWork(cid,work)
   end
   assert(workCount==p.FactsCount and table.concat(reencoded)==data,'GW_WORK_FORMAT')
   local key=p.FactsRefs..'/'..data
@@ -183,19 +200,24 @@ function F.Start(P,shared)
    else
     local plan=F.Plan(catalog,r.raw,function(kind)local row=P.Info('GreatWorks',kind);return row and row.GreatWorkObjectType end);r.raw=nil;r.hasConfirmed=true
     for k,v in pairs(plan)do r[k]=v end
+    if P.MeaningByWork then
+     local layout={}
+     for i,w in ipairs(r.works)do layout[i]=F.EncodeWork(cid,w) end
+     r.layout=table.concat(layout)
+    end
    end
   end
   cities=candidate;signature=key;d.revision=d.revision+1;d.lastError=nil;d.dirtyScope={all=false,cities={}};rebuild();return true
  end
  local function consumerInputs()
-  local out={};for cid,r in pairs(cities)do out[cid]={reference=r.reference,eraCount=r.eraCount,count=r.count,modifierExcludedCount=r.modifierExcludedCount,unknownCategoryCount=r.unknownCategoryCount,availability=r.availability,hasConfirmed=r.hasConfirmed}end;return out
+  local out={};for cid,r in pairs(cities)do out[cid]={reference=r.reference,eraCount=r.eraCount,count=r.count,modifierExcludedCount=r.modifierExcludedCount,unknownCategoryCount=r.unknownCategoryCount,availability=r.availability,hasConfirmed=r.hasConfirmed,layout=r.layout}end;return out
  end
  local function sameInput(a,b)
   return a and b and a.reference==b.reference and a.eraCount==b.eraCount and a.count==b.count and a.modifierExcludedCount==b.modifierExcludedCount and a.unknownCategoryCount==b.unknownCategoryCount and a.availability==b.availability and a.hasConfirmed==b.hasConfirmed
  end
  -- An accepted sample schedules only changed cities plus prior failed delivery.
  -- Pending entries carry no work/yield snapshot and are bounded by current cities.
- local function notify(pid,changed)
+ local function notify(pid,changed,placements)
   serial=serial+1
   for _,name in ipairs(order)do
    local s=consumers[name]
@@ -203,7 +225,7 @@ function F.Start(P,shared)
     local r=cities[cid]
     if item.epoch~=d.epoch or item.owner~=pid or not r or r.reference~=item.reference then s.pending[cid]=nil end
    end
-   for _,cid in ipairs(changed)do
+   for _,cid in ipairs(s.placements and placements or changed)do
     local r=cities[cid]
     -- Removed cities exit through their module-owned Store path, not stale IDs.
     if r then s.pending[cid]={owner=pid,reference=r.reference,epoch=d.epoch}end
@@ -279,11 +301,14 @@ function F.Start(P,shared)
   -- do not control transport or deduplication. Publish before reentrant calls.
   if result then d.acceptedSeq=p.Seq end
   if result and #order>0 then
-   local changed={};local after=consumerInputs()
-   for cid,r in pairs(after)do if not sameInput(before[cid],r)then changed[#changed+1]=cid end end
-   for cid in pairs(before)do if not after[cid]then changed[#changed+1]=cid end end
-   table.sort(changed)
-   notify(pid,changed) -- identical new samples retry only outstanding failed delivery
+   local changed,placements={},{};local after=consumerInputs()
+   for cid,r in pairs(after)do
+    local different=not sameInput(before[cid],r)
+    if different then changed[#changed+1]=cid end
+    if different or before[cid].layout~=r.layout then placements[#placements+1]=cid end
+   end
+   -- Removed cities already leave via the Store and pending-reference pruning.
+   notify(pid,changed,placements) -- identical new samples retry only outstanding failed delivery
   end
   return result -- processed/validated facts, not a claim that every benefit applied
  end
@@ -316,7 +341,14 @@ function F.Start(P,shared)
   return r and {reference=r.reference,hasConfirmed=r.hasConfirmed,availability=availability,eraCount=r.eraCount,count=r.count,modifierExcludedCount=r.modifierExcludedCount,unknownCategoryCount=r.unknownCategoryCount} or nil
  end
  -- Only consumer reads and lifecycle events can retire an old reference.
- function d.Summary(pid,cid)return summary(current(pid,cid,true))end
+ function d.Summary(pid,cid,withWorks)
+  local r,availability=current(pid,cid,true)
+  local out=summary(r,availability)
+  if out and withWorks and availability=='KNOWN' then
+   out.layout=r.layout;out.works=copy(r.works)
+  end
+  return out
+ end
  function d.Read(pid,cid,compact)
   local r,availability=current(pid,cid)
   if compact then return summary(r,availability)end

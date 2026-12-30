@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0231",
-    "status": "S1307",
-    "runtime": "B625.653 / modinfo653",
+    "architecture": "A0232",
+    "status": "S1308",
+    "runtime": "B626.654 / modinfo654",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B621 Great Work stacking evidence recorded. Keep B621 installed. Check D0080 with the next applicable playtest. No implementation, deployment, promotion or release authorized by this review.",
+  "goal": "The Owner selected B626.654 for a temporary test after local checks and publication. Verify the B621 receipt and game exit, then restore stable and activate the reviewed trial. The Owner runs the game. See Status #meaning-work-trial and the Playtest Backlog.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,30 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Meaning on individual Great Works (S1308)",
+      "reason": "Scope, local evidence and outstanding native acceptance of the B626 trial"
+    },
+    {
+      "path": "Specialization/Architecture/v2/P0_L2_Meaning.md",
+      "kind": "section",
+      "selector": "## B626 · Work-level trial",
+      "reason": "Runtime impact, per-work attribution, city settlement and non-stacking boundary"
+    },
+    {
+      "path": "Specialization/Architecture/v2/P0_K_Great_Work_Facts.md",
+      "kind": "section",
+      "selector": "### B626 work placements",
+      "reason": "Placement-aware subscription, dirty samples and preservation of summary consumers"
+    },
+    {
+      "path": "Specialization/Status/Playtest_Backlog.md",
+      "kind": "section",
+      "selector": "### B626.654 Meaning on individual Great Works",
+      "reason": "New Orleans comparison, actual credits, theming, moves and Culture"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -563,6 +587,7 @@
     }
   ],
   "dependencies": [
+    "B626. GreatWorkFacts supplies confirmed eligible placements and native theme status. CultureMeaning reads current specialization and Shared D, owns the city adjustment and publishes the applied attribution. GreatWorksOverview consumes it without gameplay writes.",
     "Release cleanup. Formal Expedition, UnitActions, InvestmentAction and Store keep their transaction authority. NetworkBridge supplies the warning. Optional observers may inspect confirmed outcomes only. Check the separate package against its source and registry.",
     "B622. NetworkBridge accepted view and proof revision, NetworkReception published cost and preference, effect summaries, detached PlayerActionReplies, CityPotential, InstitutionOverview and Institutions. NetworkReceptionUI sends both actions through the existing script request.",
     "F4. NetworkInput compares CultureNetwork and StandardizationEffects content on existing free and paid overlaps. NetworkReception settles independent prices and uses the ordered city receipt rules on full content and proof publications.",
@@ -595,6 +620,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B626. The former category-wide Meaning writer never runs alongside the city projection. Retain all 92 definitions for exact withdrawal. Only the new city parts change on ordinary trial updates. GWA remains retired.",
     "Release cleanup. Remove test Expedition creation and destruction, developer shortcuts and old center investment. No replacement writer. Preserve real training, name binding, travel, missions, archive, strict investment site, ledger, holds and receipts.",
     "B622. NetworkReception remains the only cost writer. The existing script and Store persist the same city preference. Details replace the compact header and rows. No new project, price writer or production queue entry.",
     "F4. NetworkBridge owns comparison publication. The two source writers keep their own ledger and contribution rules. NetworkReception owns cost readback. ResearchChair and ResearchExchange retain proof-only coverage.",
@@ -617,8 +643,9 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B626. No HD or native asset edits, migration, permanent fields, fallback to object effects, Design acceptance, game launch, promotion or release. The approved temporary switch is a separate verified transaction.",
     "S1307 records evidence only. No Meaning rule, carrier, runtime or deployment change. Equal-value removal and actual settlement remain unverified in play.",
-    "No new gameplay, native behavior assumption, refund, recovery or save changes. No deployment, game launch, main change or public release.",
+    "B623–B625 cleanup scope. No new gameplay, native behavior assumption, refund, recovery or save changes. No deployment, game launch, main change or public release.",
     "S1302 records the release cleanup audit and playtest priorities. No runtime or test changes, removal, deployment, game launch, promotion or release.",
     "S1301 changes the reception display and entry points only. No new gameplay rule, retry, save field, deployment, game launch, promotion or release.",
     "S1300 grants no gameplay recovery or deployment. Only the approved network display and actions remain in scope.",
@@ -641,6 +668,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1308 LOCAL_SIMULATION_PASS. CurrentGameplay 583/583, targeted suite 10/10 with both fixed environment profiles. Two installed gallery hosts exercised offline. Follow Playtest Backlog #meaning-work-trial for actual loading, amounts, withdrawal and presentation.",
     "S1307 B621.649 USER_GAME_TEST_FAIL for additive Science and Faith on HD Writing, USER_GAME_TEST_PASS for the observed control transitions. Verified both macOS readers and 18 targeted local tests. See Status #b621-meaning-hd.",
     "S1306 LOCAL_SIMULATION_PASS. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1305 LOCAL_SIMULATION_PASS. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
@@ -744,12 +772,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#release-cleanup",
+      "report": "Specialization/Status/Specialization_P0_Status.md#meaning-work-trial",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
       "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B625.653 has not been installed. Check D0080 in the next regular playtest containing it. B621 reception and HUD release passed in the observed cases. Same-turn return had errors. See Status #b621-capture-review.",
+      "native_validation": "B626.654 USER_GAME_TEST_REQUIRED. Verify gallery and city credits independently. D0080 remains open for the next regular playtest. See Status #b621-meaning-hd and #b621-capture-review.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }

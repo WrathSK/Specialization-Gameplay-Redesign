@@ -7,7 +7,14 @@ Authority: Spec D0036 Culture节 → Culture_D0029.contracts.work_pool；A0161/D
 
 ## 当前切片与停止点
 
-K馆藏事实层已有下方B147限定实机证据。用户本轮只授权B173的P13a-F04通知隔离修复，并与B172巨作启迪合并验收；当前状态及运行包只查[Status](../../Status/Specialization_P0_Status.md#current-authoritative-state)。下方旧实施计划按其baseline阅读，不能作为新的能力/部署授权。
+[Status](../../Status/Specialization_P0_Status.md#current-authoritative-state) identifies the current build. The B147 and B173 evidence below predates the B626 trial.
+
+<a id="work-placements"></a>
+### B626 work placements
+
+[DialogueRefresh](../../../Mod/UI/DialogueRefresh.lua) uses the existing dirty collection. The trial reads the native theme flag once per occupied building. Each serialized placement includes the owning city ID, building index, zero-based slot, work instance ID, type and that flag. [GreatWorkFacts](../../../Mod/GreatWorkFacts.lua) enforces the wire format, reference, unique slots and IDs, and one flag per building. The completion sample for Dialogue continues to use the existing catalogue without any theme dependency.
+
+The producer builds a layout signature from eligible works. A placement subscription receives both ordinary summary changes and layout changes. Only [Meaning](P0_L2_Meaning.md#meaning-work-trial) opts in. It rereads the current detached placements through `Summary(pid,cid,true)`. No placement history is replayed. The ordinary callbacks still use the scalar summary, and all consumers keep the same delivery tickets, lifecycle and error reporting. Availability changes still reach the ordinary consumers even if counts happen to match.
 
 ## 馆藏消费者通知（B173）
 

@@ -149,14 +149,14 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "214c059635c57aff7c682c909837d7708bdf5ddee82541fbeb43f1484aebde31",
+      "sha256": "917dd806740cfa9e173dadf70853544c1c152c3e91cbc38d69c519a4a92c6151",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/CultureMeaningModel.lua": {
-      "sha256": "8f4e75673afaeea3d792ddedbbf1e9fff1d73c78c3223d2c87f41e0b052f186f",
+      "sha256": "7f0948d0272f576bcf6e56607b5e14d4afbc3de523128edf0606be63cc2d7c1a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/CultureNetwork.lua": {
       "sha256": "dff0ac9155c40ce7e43f735fa1779a004cb3394d65a8dd1b2cba528c9dd16980",
@@ -551,9 +551,9 @@
       "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "f2a2ec10a80ce8658201b394ef549a3db680f4bf2de62b089d17aa12c12e9cf0",
+      "sha256": "7f581fc49a7e6fbe1c183ccf50cba1312bb72d167f5ff7259904fac3de0cd117",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "c86f0e5f1155112047fb2c64625dde780e4db8a87f40f9d8c16bca498c5a8e4f",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "1f65d47bd54c4d0aa1b1660f48b9096ccefbb8221ae1604661991e49b13b8e93",
+      "sha256": "e27a4e0410e29d2859533fc08e709ad9cbcb881c50ae396bec819829e34c6827",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -864,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "17a4e339fd28efd2c23bf7d43cb353936d9d63a5ee741ca2b28942325c372ab8",
+      "sha256": "13f4b2acb0fec92d031b2ca0d062c897dd2ad950f7483ea2d8cbd42b0f8fb037",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1144,9 +1144,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "1cf166df3178eb8eb6c32b3bc7437e09919d90d000d62a37eac62fd25d732223",
+      "sha256": "c0b88d9cb290ade52b9baecc953554559d6529956f0f35a98f7ea0aacc3a0f77",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1702,17 +1702,27 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "ff1f8f9ec28410d57beb4a5b24010aabac16e96eabb3905507b5211d57dd79fe",
+      "sha256": "401055df05fc237db0724bdaa8dad4ea777721029e645a828426b96996a7ed43",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
+    },
+    "Mod/Data/CultureMeaningYields.sql": {
+      "sha256": "40c0674064ea514d3d9ecbbf888eec04cd5d156101a23e005a9070bb21824dd4",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+    },
+    "Mod/UI/GreatWorksOverview_SPCMeaning.lua": {
+      "sha256": "ac882e4dd0fa85caf3d7023700c628200e85af713a6a53839fec0e0f0e7ec5bc",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     }
   },
-  "source_review": "S1306 D0080 A0231. B625.653 stage 4/4. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
-  "source_runtime": "B625.653 / modinfo653 develop, 320 files.",
-  "tested_source_snapshot_sha256": "1f0193a846b069dbe0ca8c0b02ccff19dd107b5119669da0153991565385ca1f"
+  "source_review": "S1308 D0080 A0232. B626.654 Meaning trial. Verified the scoped placement contract, city additions, gallery attribution, packaging and CurrentGameplay. Native settlement and adoption remain open.",
+  "source_runtime": "B626.654 / modinfo654 develop, 322 files.",
+  "tested_source_snapshot_sha256": "e60d959f050e1a1de9ef549395a52334327a0c44459698bb487f28e26368871f"
 }

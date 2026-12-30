@@ -1,5 +1,4 @@
--- D0046 retains nine-domain Design; B164 quarantines failed Culture projection.
--- Seven live domains / five yields; all six owned definition families stay for cleanup.
+-- The B166 projection uses seven domains. B626 selects nine for its work-level trial.
 -- Floor EACH domain before same-yield sum and W; shared by normal writer and isolated DEV fixtures.
 SPCCultureMeaningModel={K=0.5,Domains={
  {'DISTRICT_CAMPUS','SCIENCE'},{'DISTRICT_INDUSTRIAL_ZONE','PRODUCTION'},
@@ -35,19 +34,19 @@ function M.RecipientCoverage(P)
  return out
 end
 M.WriteYields={'SCIENCE','PRODUCTION','GOLD','FOOD','FAITH','CULTURE'}
-M.CultureDeferred=true -- Native coexistence failed; never take over another mod's effect.
-M.ActiveWriteYields={'SCIENCE','PRODUCTION','GOLD','FOOD','FAITH'} -- Current normal projection; Culture restoration stays deferred.
+M.CultureDeferred=true -- Only the original Great Work object writer is restricted.
+M.ActiveWriteYields={'SCIENCE','PRODUCTION','GOLD','FOOD','FAITH'}
 local function integer(n)return type(n)=='number' and n>=0 and n<math.huge and n%1==0 end
 function M.Eligible(f)return f.identity=='CULTURE' and f.active>=4 end
-function M.Plan(f,w,depth)
+function M.Plan(f,w,depth,trial)
  local p={status='INACTIVE',active=f.active,count=0,each={},total={},domains={}}
  for _,y in ipairs({'FOOD','PRODUCTION','GOLD','SCIENCE','CULTURE','FAITH'})do p.each[y]=0;p.total[y]=0 end
  if not M.Eligible(f) then return p end
  assert(w and w.hasConfirmed and w.availability=='KNOWN' and integer(w.count),'ME_WORKS_UNKNOWN')
- assert(w.modifierExcludedCount==0 and w.unknownCategoryCount==0,'ME_FIXTURE_UNSUPPORTED_WORK')
+ if not trial then assert(w.modifierExcludedCount==0 and w.unknownCategoryCount==0,'ME_FIXTURE_UNSUPPORTED_WORK')end
  p.count=w.count;p.status='NEEDS_DEPTH';if not depth then return p end
  assert(depth.validity=='VERIFIED' and depth.availability=='READY' and depth.value,'ME_DEPTH_UNKNOWN')
- for _,d in ipairs(M.Domains)do
+ for _,d in ipairs(trial and trial.domains or M.Domains)do
   local raw=depth.value.domains[d[1]]
   local n=0
   if raw then n=assert(raw.value,'ME_TIER_UNKNOWN')end
@@ -57,6 +56,7 @@ function M.Plan(f,w,depth)
   p.each[d[2]]=p.each[d[2]]+each
  end
  for y,n in pairs(p.each)do p.total[y]=n*p.count end
+ if trial then trial.attribute(p,w)end
  p.status='READY';return p
 end
 -- Half-unit encoding is an exact technical bound, never a quantization policy.
@@ -107,3 +107,67 @@ function M.Parts(y,amount)
  return amount==0 and {} or {M.FinalValues[y][amount].name}
 end
 M.DiagnosticExpected={BASELINE=0,SINGLE1=1,CLEAR1=0,SINGLE2=2,PAIR12=3,REMAIN2=2,SINGLE3=3,OFF=0}
+
+-- One immutable catalogue per loaded game. The trial supports the same two
+-- test leaders as RuntimeCore. Neither has a player-wide theming modifier.
+function M.WorkProjection()
+ local t={domains={},live={},parts={},bonus={}}
+ for i,d in ipairs(M.Domains)do t.domains[i]=d end
+ t.domains[#t.domains+1]={'DISTRICT_GOVERNMENT','CULTURE'}
+ t.domains[#t.domains+1]={'DISTRICT_DIPLOMATIC_QUARTER','CULTURE'}
+ -- Existing transport limit (4096) x domain maxima x the loaded maximum
+ -- factor (3). This is a representation bound, never a benefit cap.
+ local widths={SCIENCE=16,PRODUCTION=17,GOLD=19,FOOD=16,FAITH=16,CULTURE=17}
+ for _,y in ipairs(M.WriteYields)do
+  local parts={};t.parts[y]=parts
+  for bit=0,widths[y]-1 do
+   local name='BUILDING_SPC_MEANING_CITY_'..y..'_'..bit
+   parts[bit+1]=name;t.live[#t.live+1]=name
+  end
+ end
+ function t.load()
+  local bonus={}
+  for row in GameInfo.Building_GreatWorks()do
+   local id=GameInfo.Buildings[row.BuildingType].Index
+   bonus[id]=(bonus[id] or 0)+row.ThemingYieldMultiplier
+  end
+  t.bonus=bonus
+ end
+ function t.attribute(p,w)
+  p.layout=w.layout;p.hosts={};p.credit={}
+  for _,y in ipairs(M.WriteYields)do p.credit[y]=0 end
+  for _,item in ipairs(w.works)do
+   local host=p.hosts[item.building]
+   if not host then
+    local bonus=0
+    if item.themed then bonus=assert(t.bonus[item.building],'ME_THEME_DEFINITION_UNKNOWN')end
+    -- All supported native percentages are whole multiples of 100. A
+    -- fractional per-work split would need a separate attribution decision.
+    assert(bonus%100==0,'ME_THEME_ALLOCATION_UNSUPPORTED')
+    host={bonus=bonus,works={},each={},total={}};p.hosts[item.building]=host
+    for _,y in ipairs(M.WriteYields)do
+     host.each[y]=p.each[y]*(1+bonus/100);host.total[y]=0
+    end
+   end
+   host.works[item.id]={slot=item.slot,type=item.type}
+   for _,y in ipairs(M.WriteYields)do
+    host.total[y]=host.total[y]+host.each[y]
+    p.credit[y]=p.credit[y]+host.each[y]
+   end
+  end
+ end
+ function t.carriers(credit)
+  local want={}
+  for _,y in ipairs(M.WriteYields)do
+   local n=credit[y]
+   for _,name in ipairs(t.parts[y])do
+    if n==0 then break end
+    if n%2==1 then want[name]=true end
+    n=math.floor(n/2)
+   end
+   assert(n==0,'ME_CITY_ENCODING_RANGE')
+  end
+  return want
+ end
+ return t
+end
