@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1314
+Status Revision: S1315
 Implementation Build: develop B628.656 / modinfo656. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -14,13 +14,23 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B628.656](#b628-delivery) distinguishes startup waits, refusals and true failures, and accounts for proven Culture deliveries. [B627 Meaning](#b627-meaning) covers all nine domains. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
-| Source and installation | Develop is [B628.656 / modinfo656](#b628-delivery). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B628.656 / modinfo656](#b628-delivery-packages). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Combine the next [ordinary load capture](Playtest_Backlog.md#other-observations) with [remaining Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) on a suitable develop build. No repeat of the accepted Science view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
 | Current boundary | Local validation of delivery, readiness and diagnostic changes. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b628-delivery-packages"></a>
+### Delivery package and observation checks (S1315)
+
+**B628.656 · 2026-12-30 · LOCAL_SIMULATION_PASS.** All 947 files in the [tested snapshot](#b628-delivery) matched the [implementation commit](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/1d24c370d672bcd64207f898c313186ea4ff2ea6) and the working tree. The five archive checks passed after committing the source.
+
+- The [paired verifier](../../DevelopmentTests/release_profile.py) passed the same **382 cases** on the 322-file develop package and the 295-file unpacked temporary archive. These included ten delivery checks in both profiles. Fixture inputs and production results matched. The reduced profile also gave identical startup and runtime results for both missing-file behaviors. Archive SHA256 `fa4782adcd8dd437dc08469e5124525932dab0e0a071e5cd40f7c1e69552fa46`. No distributed archive was created.
+- An offline [four-city run](../../DevelopmentTests/test_fact_delivery_resolution.py) used the real fixed query and collector with simulated transport. Three successive snapshots contained 12, 21 and 26 delivery rows. After deduplication, the recorded outstanding counts agreed with the registry at every step. Chair, Aesthetic and Culture network went from **4/4/4** to **0/5/0** to **0/0/0**. The extra Aesthetic obligation came from the player-wide update. The 16 retained errors were still available after the duties cleared.
+- A separate 63-service startup fixture showed both Timed Project readers and Dialogue pending on first publication, ready after load and ready on the first local turn. The updated reader also recognized all 3,271 trace rows and 22 error rows across the four earlier captures. These checks cannot determine the original error timing or demonstrate native settlement.
+- The [next normal playtest](Playtest_Backlog.md#other-observations) can collect the new evidence together with the [remaining Meaning checks](Playtest_Backlog.md#meaning-work-trial). B626 remains installed. No launch, promotion or release.
 
 <a id="b628-delivery"></a>
 ### Startup fact delivery and Culture network confirmation (S1314)

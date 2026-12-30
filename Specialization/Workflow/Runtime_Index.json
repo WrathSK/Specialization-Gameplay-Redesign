@@ -1722,7 +1722,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1314 D0080 A0234. B628.656 scoped delivery results, Culture proof accounting, training and readiness. See Status #b628-delivery. B626.654 remains installed.",
+  "source_review": "S1315 D0080 A0234. B628.656 checked on committed develop and both local package profiles. See Status #b628-delivery-packages. B626.654 remains installed.",
   "source_runtime": "B628.656 / modinfo656 develop, 322 files.",
   "tested_source_snapshot_sha256": "387928c302341e525de1cfd8c626744b0295a60eaa496d657378dfb4d26372d3"
 }

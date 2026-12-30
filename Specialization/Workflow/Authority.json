@@ -10,7 +10,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1314",
+    "status": "S1315",
     "runtime": "B628.656 / modinfo656",
     "military": "D0071",
     "harbor": "D0074",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1314 D0080 A0234. B628.656 scoped delivery results, Culture proof accounting, training and readiness. See Status #b628-delivery. B626.654 remains installed.",
+  "context_review_status": "S1315 D0080 A0234. B628.656 checked on committed develop and both local package profiles. See Status #b628-delivery-packages. B626.654 remains installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B628.656 / modinfo656 on develop, 322 files. CurrentGameplay 603/603. See Status #b628-delivery.",
+  "source_status": "B628.656 / modinfo656 on develop at 1d24c370d672, 322 files. CurrentGameplay 603/603. Both package profiles passed the same 382 cases. See Status #b628-delivery and #b628-delivery-packages.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

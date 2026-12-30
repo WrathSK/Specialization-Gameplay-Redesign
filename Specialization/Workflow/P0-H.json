@@ -11,7 +11,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1314",
+    "status": "S1315",
     "runtime": "B628.656 / modinfo656",
     "military": "D0071",
     "harbor": "D0074",
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Delivery package and observation checks (S1315)",
+      "reason": "Committed source comparison, physical removal of observers, collector round trip and installed boundary"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -722,6 +728,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1315 B628.656 LOCAL_SIMULATION_PASS. Matched all 947 tested inputs to 1d24c370d672. Archive checks 5/5 and both profiles 382/382. The offline collector followed 12 → 5 → 0 held obligations and parsed all four prior sessions. No deployment or native validation.",
     "S1314 B628.656 LOCAL_SIMULATION_PASS. CurrentGameplay 603/603. Focused network, Commerce and city evidence 144/144. Diagnostic and isolation checks 146/146. USER_GAME_TEST_REQUIRED for startup order and outstanding Meaning comparisons.",
     "S1313 B627.655 LOCAL_SIMULATION_PASS. Matched all 946 tested inputs to the implementation commit. The archive tests passed 5/5 and both package profiles passed 369/369. No installation or release.",
     "S1312 B627.655 LOCAL_SIMULATION_PASS. CurrentGameplay 586/586. Both database profiles, per-work and city amounts, closure of the retired writer, real UI functions with simulated inputs, reload and ownership checks. USER_GAME_TEST_REQUIRED for independent city settlement, Culture and remaining native observations.",
@@ -832,7 +839,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b628-delivery",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b628-delivery-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b628-delivery",
       "accepted_design": "D0080",
