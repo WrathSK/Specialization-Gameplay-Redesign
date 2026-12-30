@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0231",
-    "status": "S1306",
+    "status": "S1307",
     "runtime": "B625.653 / modinfo653",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Four cleanup stages complete locally. Keep B621 installed. Check D0080 with the next applicable playtest. Further implementation, promotion and publication remain outside this batch.",
+  "goal": "B621 Great Work stacking evidence recorded. Keep B621 installed. Check D0080 with the next applicable playtest. No implementation, deployment, promotion or release authorized by this review.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,24 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Great Work flat bonuses in New Orleans (S1307)",
+      "reason": "B621 screenshot and level sequences, local controls and limits of the observed stacking failure"
+    },
+    {
+      "path": "Specialization/Design/Culture.md",
+      "kind": "section",
+      "selector": "### 意义延展",
+      "reason": "Per-domain rounding, independent additions and preservation of other mods' effects"
+    },
+    {
+      "path": "Specialization/Reports/Technical/Engine_Reference.md",
+      "kind": "section",
+      "selector": "### ER06 follow-up — Great Work flat selection (2026-12-30)",
+      "reason": "Platform-specific city reader and the separate matching rules for addition and removal"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -599,6 +617,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1307 records evidence only. No Meaning rule, carrier, runtime or deployment change. Equal-value removal and actual settlement remain unverified in play.",
     "No new gameplay, native behavior assumption, refund, recovery or save changes. No deployment, game launch, main change or public release.",
     "S1302 records the release cleanup audit and playtest priorities. No runtime or test changes, removal, deployment, game launch, promotion or release.",
     "S1301 changes the reception display and entry points only. No new gameplay rule, retry, save field, deployment, game launch, promotion or release.",
@@ -622,6 +641,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1307 B621.649 USER_GAME_TEST_FAIL for additive Science and Faith on HD Writing, USER_GAME_TEST_PASS for the observed control transitions. Verified both macOS readers and 18 targeted local tests. See Status #b621-meaning-hd.",
     "S1306 LOCAL_SIMULATION_PASS. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1305 LOCAL_SIMULATION_PASS. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1304 LOCAL_SIMULATION_PASS. Made native holds and player action feedback independent of P0. CurrentGameplay 569/569 locally. See Status #release-cleanup.",
@@ -692,7 +712,7 @@
       "hd": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#b527-hd-great-work-and-cold-load-evidence-reviewed--s1091",
       "official_branch": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Specialization_P0_Status.md#b527-no-hd-culture-network-and-load-readiness-verified--s1093",
       "limits": "Specialization/Status/Playtest_Backlog.md#current-playtest",
-      "scope": "No new native result. B527 no-HD observation used 69 loaded targets, not the earlier pinned 28; no reload followed that positive Culture benefit."
+      "scope": "B621 HD Great Work screen and level changes are recorded in Status #b621-meaning-hd. The earlier B527 no-HD observation used 69 loaded targets, not the earlier pinned 28; no reload followed that positive Culture benefit."
     },
     "retained_boundaries": [
       "Owner-retained normal turn-boundary route checks remain; removal requires reliable natural-event evidence and its existing review boundary.",

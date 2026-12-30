@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1306
+Status Revision: S1307
 Implementation Build: develop B625.653 / modinfo653. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0231
 Design Revision Reviewed: D0080
@@ -13,14 +13,38 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Four cleanup stages](#release-cleanup) · 4/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
+| Objective | [B621 Great Works](#b621-meaning-hd) reproduced a conflict between Meaning and HD flat bonuses. [Four cleanup stages](#release-cleanup) are complete locally. Check [D0080](#network-city-details) during the next regular playtest containing it. |
 | Source and installation | Develop B625.653 / modinfo653 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
 | Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
-| Current boundary | Four cleanup stages complete locally. Keep B621 installed. Check D0080 with the next applicable playtest. Further implementation, promotion and publication remain outside this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Evidence review only. Keep B621 installed. No change to the Meaning rules, implementation, deployment or release scope. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b621-meaning-hd"></a>
+### Great Work flat bonuses in New Orleans (S1307)
+
+**B621.649 · 2026-12-30 · macOS Gathering Storm with HD.** Verified all 320 installed files against [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19). The Owner supplied two runs from the same save. Each showed two Writings in New Orleans. The activation log records Qu Yuan twice per run. His two works, 《天问》 and 《离骚》, each have 2 intrinsic Culture and no Science or Faith in the loaded database. Their individual slot order is unknown.
+
+The Great Works screen sums building subtotals. Pairs below give **Science / Faith for both works together**. The columns follow the effective Culture level in the trace. T8 includes a decrease and restoration in the same turn.
+
+| Group and visible hosts | T7 III | T8 IV | T8 III | T8 IV again | Additive target at IV |
+|---|---:|---:|---:|---:|---:|
+| A · One work each in 文艺学院 and 藏经阁 | 4 / 8 | 4 / 8 | 4 / 8 | 4 / 8 | 10 / 14 |
+| B · Both in 别墅 after reload | 0 / 0 | 6 / 6 | 0 / 0 | 6 / 6 | 6 / 6 |
+
+**USER_GAME_TEST_FAIL for stacking in A.** Each occupied building displayed 2 Science and 4 Faith throughout. Both IV readings lack the full 6 Science and 6 Faith expected from [意义延展](../Design/Culture.md#意义延展). **USER_GAME_TEST_PASS for the observed transition in B.** Absent icons at III count as zero in this subtotal. The empire bar retained its IV rates during the same-turn reduction in B. No isolated next-turn settlement was measured. Hosts, religion and buildings differed between runs. Each comparison uses its own III baseline.
+
+**STATIC_CONFIRMED.** The [installed engine](../Reports/Technical/Engine_Reference.md#great-work-flat-selection) selects the first positive flat for the same city, work object type and yield. It evaluates percentages separately. This accounts for the smaller Science and larger Faith values surviving together. See also [B157 Culture](Validation/Results/Specialization_B157_Modifier_Comparison_Native.md) and [B160 Production](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B160_Production_Reconfiguration_Native.md). The loaded definitions give 文艺学院 +2 Science and 藏经阁 +4 Faith per Writing. Both use the same city effect as the [Meaning carriers](../../Mod/Data/CultureMeaningProbe.sql). These definitions and the observations do not establish the exact instance order in either load.
+
+**Depth.** The Owner reported 实验室 and 济贫院 in B. The screen shows an empty 花园 with two Art slots. Both Holy Site alternatives are [Tier 4](../../Mod/Data/EnvironmentBuildings.sql) and neither adds Science or Faith to Writing. With intact T1 and T2 predecessors, the [depth fixture](../../DevelopmentTests/test_effective_building_tiers.py) gives Campus 6 in both groups and Holy Site 6 in A or 7 in either B variant. [Meaning](../../Mod/CultureMeaningModel.lua) floors 6 × 0.5 and 7 × 0.5 to 3 per work.
+
+**LOCAL_SIMULATION_PASS.** Replayed A and both B variants against separate in-memory copies of the B621 cache and the pinned HD fixture. Sent both Qu Yuan works through the [collection fixture](../../DevelopmentTests/test_refactor_s5d4c5.py), then published ACTIVE changes. In all six runs the [writer](../../Mod/CultureMeaning.lua) installed one value-3 carrier for each yield at IV, removed both at III and restored both at IV. The two projected totals each followed 0 → 6 → 0 → 6. The model, depth catalogue and writer are unchanged on B625.653. CPython 3.14.8 with Lupa Lua 5.1, configured read-only inputs, `python3 -B -m unittest test_great_work_delivery test_effective_building_tiers` passed 18/18. The actual D values and active Meaning instances were not sampled in play.
+
+**Evidence.** Eight original PNGs verified by SHA-256 before and after archiving in `local/legacy-workspace/Specialization/Status/Validation/Evidence/B621_Meaning_HD_20261230/`. Its manifest associates each screenshot with the collector sequences, three game CSV snapshots and local source hashes. Under `local/diagnostics/B205/`, player 0, city 196610, `CAPACITY_ACTIVE_CHANGED` sequences 423/454/482/512 in `session-20261230T140127Z-ad395e` and 930/977/1013/1043 in `session-20261230T141454Z-145afd` agree with the corresponding Culture samples.
+
+**Separate trace finding.** Both sessions already had six retained errors before the first comparison. ResearchChair, CultureAesthetic and CultureNetwork each had an unacknowledged delivery and a missing binding receipt. None identifies CultureMeaning. Snapshot times establish receipt only. Both summaries flag a native error channel limit and a readiness warning. The second also flags missing trace entries 1–639 and a truncated boundary sample. The four level changes in each group are present. The snapshots establish neither a clean session nor a cause for the stacking failure. See the [remaining checks](Playtest_Backlog.md#current-playtest).
 
 <a id="release-cleanup"></a>
 ### Four-stage release cleanup
