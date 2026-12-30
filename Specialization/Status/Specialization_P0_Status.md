@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1308
+Status Revision: S1309
 Implementation Build: develop B626.654 / modinfo654. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0232
 Design Revision Reviewed: D0080
@@ -21,6 +21,16 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Current boundary | The Owner authorized the trial and selected B626.654 for temporary installation after local verification and publication. Actual credits, rendering and acceptance remain open. No change to Design or main. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="meaning-profile-check"></a>
+### Meaning package comparison (S1309)
+
+**B626.654 · LOCAL_SIMULATION_PASS.** The [implementation](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/71961dce7ba2b94235a8731f183b1c2b3ba032f9) is unchanged. Added the host-discovered Great Works entry to the [paired verifier](../../DevelopmentTests/release_profile.py). The original 27 explicit entries are still required. With the gallery and two banner extensions, both profiles exercised 30 retained UI entries.
+
+- Verified all five archive and manifest checks after committing the runtime. The interrupted-build fixture requires a clean, committed Mod input. Its earlier invocation on the uncommitted trial stopped at that prerequisite.
+- The existing builder compared the full 322-file input with a 295-file package in a disposable directory. Both passed the same 366 cases with equal results and fixtures. The 27 exclusions remained unchanged. The 55 official and 13 scoped HD SQL files preserved all 385 links for earlier final values and supplied 101 distinct city links. This check produced no delivery package and did not replace the B625 archive.
+- Reran CurrentGameplay with the final verifier. All 583 methods passed under Lua 5.1 with identical external input, stable sources and no new static alarms. Local run `local/refactor/CurrentGameplay-f6a7291b37424769b7906eaad7d704c9/closure.json`, 946 source inputs, SHA-256 `9db6a4b2d5dbffdeaeb5a6adb1185ca5f984cf5e93ea47b8edf4b65497c5f795`.
+- In a separate in-memory B621 catalogue, one Portrait at D6 Commercial Hub received 0 → 9 → 0 added Gold. Two Writings with D6 Government Plaza and D6 Diplomatic Quarter received 0 → 12 → 0 → 12 added Culture. These observations concern the new parts only. Coexistence with an actual policy and the [other native checks](Playtest_Backlog.md#meaning-work-trial) remain open.
 
 <a id="meaning-work-trial"></a>
 ### Meaning on individual Great Works (S1308)

@@ -11,7 +11,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0232",
-    "status": "S1308",
+    "status": "S1309",
     "runtime": "B626.654 / modinfo654",
     "military": "D0071",
     "harbor": "D0074",
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Meaning package comparison (S1309)",
+      "reason": "Reviewed install source, paired package evidence and outstanding trial checks"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -668,6 +674,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1309 LOCAL_SIMULATION_PASS. Two isolated packages passed the same 366 checks, including all 30 retained UI entries. Final CurrentGameplay 583/583. Use the 322-file development package for the approved switch.",
     "S1308 LOCAL_SIMULATION_PASS. CurrentGameplay 583/583, targeted suite 10/10 with both fixed environment profiles. Two installed gallery hosts exercised offline. Follow Playtest Backlog #meaning-work-trial for actual loading, amounts, withdrawal and presentation.",
     "S1307 B621.649 USER_GAME_TEST_FAIL for additive Science and Faith on HD Writing, USER_GAME_TEST_PASS for the observed control transitions. Verified both macOS readers and 18 targeted local tests. See Status #b621-meaning-hd.",
     "S1306 LOCAL_SIMULATION_PASS. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",

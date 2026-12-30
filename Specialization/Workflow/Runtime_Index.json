@@ -1722,7 +1722,7 @@
       "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
     }
   },
-  "source_review": "S1308 D0080 A0232. B626.654 Meaning trial. Verified the scoped placement contract, city additions, gallery attribution, packaging and CurrentGameplay. Native settlement and adoption remain open.",
+  "source_review": "S1309 D0080 A0232. B626.654 retained the Great Works host entry and all city contributions in both package profiles. The native gate remains open.",
   "source_runtime": "B626.654 / modinfo654 develop, 322 files.",
-  "tested_source_snapshot_sha256": "e60d959f050e1a1de9ef549395a52334327a0c44459698bb487f28e26368871f"
+  "tested_source_snapshot_sha256": "9db6a4b2d5dbffdeaeb5a6adb1185ca5f984cf5e93ea47b8edf4b65497c5f795"
 }

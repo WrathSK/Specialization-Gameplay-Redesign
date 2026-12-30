@@ -290,7 +290,7 @@ def host_ui(profile, name):
 
 
 def check_lua_references(entries):
-    """Static cross-check. The host also loads two import-only city banner extensions."""
+    """Cross-check every UI entry, including the gallery and both banner extensions."""
     paths = {p.relative_to(MOD).with_suffix('').as_posix(): p for p in MOD.rglob('*.lua')}
     includes = re.compile(r"""(?:\binclude\s*\(?\s*|\bpcall\s*\(\s*include\s*,\s*)["']([^"']+)["']""")
     removed = PANEL | {'TimedProjectRead', 'GPPReadout', 'InspirationReadout', 'ExpeditionGateRead'}
@@ -321,7 +321,7 @@ def runtime(reduced, mode):
     for vm in (game, ui, panel):
         rt.ProductionSeparation().check_loads(vm)
 
-    # Derive the tested entry list from each manifest. Banner extensions are loaded by the host.
+    # The host discovers the Great Works extension through its wildcard include.
     root = XML.find('./InGameActions')
     assert [x.findtext('File') for x in root.findall('AddGameplayScripts')] == ['Gameplay.lua']
     entries = {x.findtext('File')[:-4] for x in root.findall('AddUserInterfaces')}
@@ -329,12 +329,17 @@ def runtime(reduced, mode):
     optional = {'UI/' + name for name in REMOVED_UI}
     assert entries & optional == (set() if reduced else optional)
     entries -= optional
+    assert len(entries) == 27
+    gallery = {x.text[:-4] for x in root.findall('ImportFiles/File')
+               if x.text.startswith('UI/GreatWorksOverview_') and x.text.endswith('.lua')}
+    assert gallery == {'UI/GreatWorksOverview_SPCMeaning'} and not gallery & entries
+    entries.update(gallery)
     if reduced:
         check_lua_references(entries)
     actions = standard_ui(profile, reduced)
     for name in sorted(entries - actions.keys()):
         actions[name] = host_ui(profile, name)
-    assert len(actions) == 27 and actions.keys() == entries
+    assert len(actions) == 28 and actions.keys() == entries
     for name in BANNERS:
         actions[name] = host_ui(profile, name)
     return dict(services=states, after_failure=ack, routes=routes, workers=workers, ui=actions)
