@@ -11,14 +11,14 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0228",
-    "status": "S1297",
+    "status": "S1298",
     "runtime": "B621.649 / modinfo649",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await Owner review of the G2 diagnostic correction on develop. No further implementation, deployment, game launch, promotion or release in this batch.",
+  "goal": "Await the Owner’s B621.649 playtest. Review network reception and any errors observed during ordinary play. No further deployment, game launch, implementation, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -492,8 +492,8 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
-      "selector": "### B580 接收开关（S1244，已安装，待实机）",
-      "reason": "Approved scope, evidence, package boundary and native gates"
+      "selector": "### Network reception and ordinary play on B621.649 (S1298)",
+      "reason": "Verified B621 installation, B580 reception scenario, ordinary play and native evidence limits"
     }
   ],
   "dependencies": [
@@ -547,8 +547,8 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
-    "G2 follow-up only. Preserve ordinary waits, report reads, per-city acknowledgements, shared audit behavior, writes, reentry, observer isolation and deployment state.",
-    "Remaining audit. Do not change gameplay, save authority, activation scope or public support. Preserve B580 for the Owner. No deployment, game launch, main change or release.",
+    "S1298 covers the approved move from B580 to B621 for the Owner’s playtest. No gameplay changes, game launch, promotion or release.",
+    "The G2 correction and the preceding audit preserved gameplay, save authority, activation scope and the B580 installation through S1297.",
     "6B.3a changes tests and verification records only. Keep the B603 runtime, all live evidence, pending holds, receipts, history, diagnostics and settlement unchanged. Stop before 6B.3b.",
     "6B.2. Keep Dialogue level-status branches, pending investment, history, cancellation and settlement rules, report wording, network and Commerce behavior. Stop before 6B.3.",
     "6B.1. Keep activation and first-district rules, all worker and depth contracts, network policy, pending investments and UI projections. No 6B.2 or later work.",
@@ -565,6 +565,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1298 B621.649 temporary deployment verified. Live matches all 320 files, stable backup 310/310, outgoing B580 retained 318/318. No transaction pending. See Status #b621-playtest. USER_GAME_TEST_REQUIRED.",
     "S1297 · B621.649 · Academic Exchange depth exceptions. CurrentGameplay 547/547 locally. See Status #g2-exchange-diagnostics for the comparison with B620 and observer removal checks.",
     "S1296 · B620.648 · G4 · Building plot lookup. CurrentGameplay 544/544 locally. See Status #g4-plot-city for the B619 comparison and evidence limits.",
     "S1295 · B619.647 · G3 · Collection delivery. CurrentGameplay 544/544 locally. See Status #g3-collection-delivery for the B618 comparison, original error location and unchanged historical failure.",
@@ -605,7 +606,7 @@
     "S1252 B582.610 LOCAL_SIMULATION_PASS for D1. CurrentGameplay 189/189 includes CapitalIsolation 20/20 and NetworkReceptionCapital 15/15. See Status #b582-d1 for dependency removal, failure evidence, unchanged historical failures and remaining shared trace imports.",
     "S1250 B581.609 LOCAL_SIMULATION_PASS for C2. Both B580 counterexamples retired. CurrentGameplay 169/169 includes NetworkReceptionCapital 15/15. Separate comparisons against 0706227b reproduced the same ten historical failures on both sides. See Status #b581-c2 for controls, observer isolation and native limits.",
     "S1243 B580.608 LOCAL_SIMULATION_PASS. CurrentGameplay 153/153 including 14 new cases. Overlapping targeted regression 220/220. Separate historical comparison 57 non-passes vs 58 on ffff9777, no new case. B413, B434 and B435 in-memory cost SQL and bilingual text checked. USER_GAME_TEST_REQUIRED.",
-    "B579 comparison only. A was selected. See result.current_checkpoint.owner_decision for the scoped PASS and FAIL. Integrated B580 still needs the Owner test.",
+    "B579 comparison only. A was selected. See Status #amenity-comparison for the scoped PASS and FAIL. Check integrated reception on B621.649.",
     "City detail rows and earlier local evidence are in Specialization/Status/Specialization_P0_Status.md#network-section-d0075. Observe them during ordinary play."
   ],
   "full_audit_triggers": [
@@ -658,13 +659,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#g2-exchange-diagnostics",
-      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b580-plan",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#amenity-comparison",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
+      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
       "accepted_design": "D0079",
-      "status": "LOCAL_SIMULATION_PASS",
+      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
       "native_validation": "USER_GAME_TEST_REQUIRED",
-      "deployment": "B621 not deployed. S1244 DEVELOP_ACTIVE. Receipt B580.608-bf187b4-playtest.json. See installed_report for the source commit, equality and recovery basis."
+      "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }
 }

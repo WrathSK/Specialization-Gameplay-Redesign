@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1297
-Implementation Build: develop B621.649 / modinfo649. Installed temporary B580.608 / modinfo608. Stable B528.555 / modinfo555.
+Status Revision: S1298
+Implementation Build: develop B621.649 / modinfo649. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
@@ -13,12 +13,12 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Review the G2 follow-up](#g2-exchange-diagnostics) preserving Academic Exchange depth exceptions across later successful calculations. |
-| Source and installation | Develop B621.649 / modinfo649 is **not deployed**. The last verified temporary installation remains B580.608 / modinfo608 from [bf187b47](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/bf187b471bc1935b3fc53285d87167a5a730f697). Stable main B528.555 / modinfo555. |
-| Recovery | Active receipt at installation was `B580.608-bf187b4-playtest.json` (`DEVELOP_ACTIVE`). Recheck live bytes and the stable backup before any authorized change. [Installation record](#b580-plan) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | The installed build still awaits the [B580 reception test](#b580-plan). [A was selected](#amenity-comparison). The [changes since B580](#audit-remainder) have local evidence only. Tests for [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits) need a build that contains those changes. |
+| Objective | Test the [network reception switch on B621.649](#b621-playtest) and observe normal play. The Owner does not need to exercise each revised ability separately. |
+| Source and installation | Develop B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
+| Owner test | Apply the [B580 reception scenarios](#b580-plan) to B621.649. [A was selected](#amenity-comparison). Record any observed issues with [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) or [city exits](#returned-city-exits) on this build. Unobserved scenarios remain open. |
 | Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await Owner review of the G2 diagnostic correction on develop. No further implementation, deployment, game launch, promotion or release in this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await the Owner’s B621.649 playtest. Review network reception and any errors observed during ordinary play. No further deployment, game launch, implementation, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -660,9 +660,18 @@ Lua 5.1 on [base 84fceaf6](https://github.com/WrathSK/Specialization-Gameplay-Re
 
 **待实机（仅限已包含 C2 的构建）。** 标准速度下，选择一座有三个可报价领域的商业城，左键打开「资本投资」并记录报价。在另一座没有相关商路的城市左键点击「接收网络 · 点击开启」，同回合回到商业城重新打开「资本投资」。再点击「接收网络 · 点击关闭」并复核。其它条件不变时三项报价均应保留，无需过回合。如果选择签约，核对只扣一次本金。B580 不能验证本次修复。
 
+<a id="b621-playtest"></a>
+### Network reception and ordinary play on B621.649 (S1298)
+
+The Owner chose B621.649 for the pending [network test](#b580-plan) and ordinary play on 2026-12-29. Report new evidence against this build. The expected outcome in normal play is zero runtime errors. No deliberate fault injection or separate tour of the other modules is requested. Use a clean save copy untouched by the B579 comparison, or start a new game. Keep the original save. [Release acceptance](../Architecture/Playtest_Workflow.md#saves-and-native-evidence) requires a new game and reloads on the same build.
+
+**Installation verified, native observations pending.** The 935 tracked inputs and the HD database matched the [547/547 local result](#g2-exchange-diagnostics). With the game confirmed closed before each switch, the deployment tool restored B528.555 (310/310) through the B580 receipt and retained B580.608 (318/318). It then activated [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) after review of the same 15 stable-only paths. All 320 live files matched, SHA256 `9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38`. Receipt `B621.649-c856b63-playtest.json` reached `DEVELOP_ACTIVE`. The new stable backup matched all 310 files. No transaction remained pending. No game was launched.
+
+**Evidence.** The [collector](../../tools/README.md#fixed-expedition-diagnostic-read-b205) can capture new `[SPC][ERR]` prints during connected play. Check coverage across loads. Left-click 「网络概况」 on the selected city to record the last confirmed switch costs and pending state. For several types, left-click 「网络来源 / 接收」 through the relevant pages for individual links. A quiet trace alone cannot verify a benefit, native settlement or an unexercised path.
+
 <a id="b580-plan"></a>
 
-### B580 接收开关（S1244，已安装，待实机）
+#### Reception scenario and original B580.608 installation (S1244)
 
 负责人批准 [S1241 计划](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/ffff9777c5cf0753efe3b28aeb921661c408d623/Specialization/Status/Specialization_P0_Status.md#b580-plan)（S1242）。按 [D0076–D0078](../Design/Network.md) 采用 A 组。三项工作同包交付。
 
