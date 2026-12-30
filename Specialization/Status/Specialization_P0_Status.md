@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1315
-Implementation Build: develop B628.656 / modinfo656. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
+Status Revision: S1316
+Implementation Build: develop B628.656 / modinfo656. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -14,13 +14,23 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B628.656](#b628-delivery) distinguishes startup waits, refusals and true failures, and accounts for proven Culture deliveries. [B627 Meaning](#b627-meaning) covers all nine domains. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
-| Source and installation | Develop is [B628.656 / modinfo656](#b628-delivery-packages). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
-| Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | Combine the next [ordinary load capture](Playtest_Backlog.md#other-observations) with [remaining Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) on a suitable develop build. No repeat of the accepted Science view requested. |
+| Source and installation | [B628.656 / modinfo656](#b628-delivery-packages) is [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
+| Owner test | Combine the B628 [ordinary load capture](Playtest_Backlog.md#other-observations) with [remaining Meaning comparisons](Playtest_Backlog.md#meaning-work-trial). No repeat of the accepted Science view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Local validation of delivery, readiness and diagnostic changes. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Temporary deployment verified. Await the Owner's game evidence. No game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b628-playtest"></a>
+### Combined playtest installation on B628.656 (S1316)
+
+**2026-12-30 · STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT · USER_GAME_TEST_REQUIRED.** The Owner requested deployment of the [verified full develop package](#b628-delivery-packages). [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5) has the same Mod tree as 1d24c370. Both worktrees were clean and matched their published branches. Before each replacement OS checks found no running game or open runtime file. Both swaps used the [temporary tool](../../tools/temporary_playtest.py) in check mode first, then applied the reviewed inputs.
+
+1. Restored B528.555 using `B626.654-75f6cd4-playtest.json`. The receipt reached `STABLE_RESTORED`. The main comparison matched 310/310 files at `1722ed6e5e93b4d320345248cb29778c1a108e3fc51b515ad2eff3aef0cb3095`. The outgoing B626.654 backup matched 322/322 files at `466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818`.
+2. Activated B628.656 with the same 15 individually reviewed stable-only paths as B626. The new receipt `B628.656-a738ce1-playtest.json` reached `DEVELOP_ACTIVE`. The develop comparison matched all 322/322 files at `80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf`. The new stable backup matched all 310 files. No pending marker or duplicate installation remained. No save, game configuration or stable source changed.
+
+For the [combined check](Playtest_Backlog.md#current-playtest), start the normal collector before loading a separate pre-IV save. Check work attribution and actual city credit independently, then test a move or reload and review the network layout if convenient. The collector can show outstanding deliveries but cannot establish the city's actual yield. The Owner runs the game.
 
 <a id="b628-delivery-packages"></a>
 ### Delivery package and observation checks (S1315)
