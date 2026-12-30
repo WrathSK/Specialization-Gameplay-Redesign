@@ -11,7 +11,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0233",
-    "status": "S1312",
+    "status": "S1313",
     "runtime": "B627.655 / modinfo655",
     "military": "D0071",
     "harbor": "D0074",
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Meaning package verification on B627.655 (S1313)",
+      "reason": "Committed B627 source, paired profiles, independent Culture checks and installed package boundary"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -701,6 +707,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1313 B627.655 LOCAL_SIMULATION_PASS. Matched all 946 tested inputs to the implementation commit. The archive tests passed 5/5 and both package profiles passed 369/369. No installation or release.",
     "S1312 B627.655 LOCAL_SIMULATION_PASS. CurrentGameplay 586/586. Both database profiles, per-work and city amounts, closure of the retired writer, real UI functions with simulated inputs, reload and ownership checks. USER_GAME_TEST_REQUIRED for independent city settlement, Culture and remaining native observations.",
     "S1311 B626.654 USER_GAME_TEST_PASS for the submitted Amphitheater case. Both gallery totals show 10 Science including 6 from Meaning. Verified the four level readings. No isolated city settlement. See Status #b626-meaning-acceptance.",
     "S1310 B626.654 temporary deployment verified. Live 322/322, stable recovery 310/310 and outgoing B621.649 backup 320/320. No pending transaction. See Status #b626-playtest. USER_GAME_TEST_REQUIRED.",
@@ -809,7 +816,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b627-meaning",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b627-meaning-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b627-meaning",
       "accepted_design": "D0080",

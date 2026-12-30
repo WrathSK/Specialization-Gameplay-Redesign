@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1312
+Status Revision: S1313
 Implementation Build: develop B627.655 / modinfo655. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0233
 Design Revision Reviewed: D0080
@@ -14,13 +14,23 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B627.655](#b627-meaning) adopts per-work Meaning for all nine domains and six yields, including Culture from Government Plaza and Diplomatic Quarter. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
-| Source and installation | Develop is B627.655 / modinfo655. The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B627.655 / modinfo655](#b627-meaning-packages). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | [Remaining comparisons](Playtest_Backlog.md#meaning-work-trial) cover independent city settlement, Culture, two buildings, slot tooltips, movement, withdrawal and theming. No repeat of the accepted Science view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
 | Current boundary | Local validation of the approved migration. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b627-meaning-packages"></a>
+### Meaning package verification on B627.655 (S1313)
+
+**2026-12-30 · LOCAL_SIMULATION_PASS.** The [implementation](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/303b93d309665e2d9878a999c800ee94ccf5e186) matches all 946 inputs to the [586-case run](#b627-meaning). No further implementation or installation change.
+
+- All five archive and manifest tests passed. The [paired verifier](../../DevelopmentTests/release_profile.py) ran the same **369 cases** on the 322-file development package and the 295-file archive contents. The test inputs and production results matched. Both kept the 101 active city links and all 644 links across the 92 definitions retained for withdrawal, including the previous 385 final-value links. The comparison used 55 official and 13 scoped HD SQL files. The temporary comparison did not publish a package or replace the recorded B625 archive.
+- The official and HD assembly fixtures both gave two unthemed Writings +4 Culture at D3 and D3, then +8 at D6 and D3. In the HD fixture, the regional council raised the Diplomatic Quarter to D6 and the total addition to +12.
+- In both [gallery hosts](#b627-meaning), a second offline check used the two loaded Amphitheater slots. With only one Culture source at a time, the tooltip followed Government Plaza → Diplomatic Quarter → Government Plaza. It showed +1 per work while the total stayed at 10. The two changes of source required no further Meaning writes. The checks used modeled pillage and district notifications. [Native observations](Playtest_Backlog.md#meaning-work-trial) remain separate.
+- The active [B626.654 receipt](#b626-playtest), the stable B528.555 backup and the previous B621.649 backup matched their recorded digests and file counts. No deployment transaction was started.
 
 <a id="b627-meaning"></a>
 ### Meaning for all nine domains (S1312)

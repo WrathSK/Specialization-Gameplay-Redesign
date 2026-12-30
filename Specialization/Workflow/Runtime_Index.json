@@ -1722,7 +1722,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1312 D0080 A0233. B627.655 adopts per-work Meaning for nine domains and six yields. B626.654 remains installed. See Status #b627-meaning.",
+  "source_review": "S1313 D0080 A0233. B627.655 checked on the committed source and both local package profiles. See Status #b627-meaning-packages. B626.654 remains installed.",
   "source_runtime": "B627.655 / modinfo655 develop, 322 files.",
   "tested_source_snapshot_sha256": "7621498cb94d1799b5a84de600e516b9a3c4fa1cc71ec20f80c2c7b90505d89f"
 }
