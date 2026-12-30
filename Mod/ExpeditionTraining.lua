@@ -93,8 +93,13 @@ function SPCExpeditionTraining.Start(P,shared,listener)
    observation.specialization=f.specialization;observation.potential=f.potential
    observation.active=f.active;observation.activeStatus=f.activeStatus
   end
-  assert(f.specialization=='CULTURE' and f.active==4 and not f.investmentPending,'CULTURE_ACTIVE_IV_REQUIRED')
+  if f.specialization~='CULTURE' or f.active~=4 or f.investmentPending then return false,'CULTURE_ACTIVE_IV_REQUIRED'end
   assert(f.token,'SOURCE_REFERENCE_UNKNOWN');SPCExpeditionSpyGate.SourceReference(shared,c,f.token)
+  return true
+ end
+ -- The native traceback can contain the first file:line after the message.
+ local function message(err)
+  return (tostring(err):match('^[^\r\n]*'):gsub('^.-:%d+: ',''))
  end
  local function failure(pid,err)
   local s=T.Read(pid)
@@ -104,7 +109,7 @@ function SPCExpeditionTraining.Start(P,shared,listener)
    pcall(function()marker(exact(s),false)end)
    T.Hold(err)
   end
-  return tostring(err):gsub('^.-:%d+: ',''):sub(1,160)
+  return message(err):sub(1,160)
  end
  local function run(pid,fn,protect)
   if busy or not P.IsTestPlayer(pid)then return end
@@ -117,7 +122,7 @@ function SPCExpeditionTraining.Start(P,shared,listener)
     T.Hold(conflict);ok=false;v=conflict
    end
   end
-  if not ok then if protect==nil or protect()then v=failure(pid,v)else v=tostring(v):gsub('^.-:%d+: ',''):sub(1,160)end;print('[SPC][B202][TRAINING] '..v)end
+  if not ok then if protect==nil or protect()then v=failure(pid,v)else v=message(v):sub(1,160)end;print('[SPC][B202][TRAINING] '..v)end
   watchedOwner,watchedCity,watchedToken,positiveReceipt=nil,nil,nil,nil
   shared.RequestDepth=shared.RequestDepth-1;busy=false
   return ok,v
@@ -133,23 +138,24 @@ function SPCExpeditionTraining.Start(P,shared,listener)
    if p.Action=='SYNC' then
     local sample=listener and {owner=pid,city=p.CityID,requestKey=p.Token}
     local sampled,a=pcall(syncInputs,pid,p.CityID,c);if sampled then inputObservation=a end
-    local valid,why=pcall(eligible,pid,c,sample)
+    local read,valid,denial=pcall(eligible,pid,c,sample)
     if inputObservation then
      local good,stamp,core=pcall(shared.CityProgressionStore.TrainingInputStamp,pid,p.CityID,inputObservation.x,inputObservation.y)
      if good and core==inputObservation.core then inputObservation.after=stamp end
     end
-    local allowed=valid and T.Available(pid)
-    if not valid then
-     local text=type(why)=='string' and why:gsub('^.-:%d+: ',''):sub(1,400) or 'FACTS_READ_ERROR'
+    local allowed=read and valid and T.Available(pid)
+    if not read then
+     local text=message(valid):sub(1,400)
      local reason=text:match('[A-Z][A-Z0-9]*_[A-Z0-9_]+') or 'FACTS_READ_ERROR'
      d.lastSyncFailure={owner=pid,city=p.CityID,reason=reason,detail=text}
      if sample then sample.readErrorCode=reason end
+    elseif sample then sample.reason=denial
     end
-    if sample then pcall(listener.Sync,sample,valid,allowed)end
+    if sample then pcall(listener.Sync,sample,read and valid,allowed)end
     return {eligible=allowed,phase=s.phase or 'IDLE'}
    elseif p.Action=='RESERVE' then
     observe('RESERVE_ENTRY',c,s)
-    eligible(pid,c);assert(T.Available(pid),'TRAINING_CAPACITY_RESERVED')
+    assert(eligible(pid,c));assert(T.Available(pid),'TRAINING_CAPACITY_RESERVED')
     assert(queue(c)==0,'TRAINING_ALREADY_QUEUED')
     mutation=true;T.Reserve(pid,p.CityID,p.Token);marker(exact(T.Read(pid)),true);exact(T.Read(pid))
     observe('RESERVE_EXIT',c,nil,{reservation=p.Token})

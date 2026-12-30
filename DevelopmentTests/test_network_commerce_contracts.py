@@ -157,11 +157,13 @@ class CommerceReads(unittest.TestCase):
     def test_pending_without_read_failure_is_quiet_and_respects_confirmed_loss(self):
         warm_commerce().execute(LOG + """
         local before=shared.ErrorLog and shared.ErrorLog.seq or 0
+        assert(before==0 and shared.FactChanges.retained==0)
         fixtureDrain=true;Events.TradeRouteActivityChanged.Fire(0)
         fixtureDrain=false;fixturePublication()
         com.SourceChanged(0,1)
         assert(view(2).stage=='RETAINED' and ownedGold(cities[2])==15)
         assert((shared.ErrorLog and shared.ErrorLog.seq or 0)==before)
+        assert(shared.FactChanges.retained==0)
         local base=shared.CityProgressionStore.Base
         shared.CityProgressionStore.Base=function(pid,c)
          if c.id==1 then error('unavailable during pending topology',0)end

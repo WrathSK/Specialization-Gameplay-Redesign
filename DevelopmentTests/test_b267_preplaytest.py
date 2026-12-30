@@ -82,7 +82,29 @@ class Readiness(unittest.TestCase):
         l=self.start();l.execute("Events.LoadScreenClose.Fire();d.Seal();Events.LoadScreenClose.Fire();ready();Events.GameCoreEventPublishComplete.Fire();assert(last('READINESS_SUMMARY').loadBeforeSeal==true)")
 
     def test_missing_module_throwing_getter_and_cleanup_separate(self):
-        l=self.start();l.execute("ready();shared.ResearchCross=nil;shared.CityProgressionStore.FreshReady=function()error('bad')end;shared.Lv3Effects.ready=false;d.Seal();Events.LoadScreenClose.Fire();Events.GameCoreEventPublishComplete.Fire();local v=last('READINESS_SUMMARY');assert(v.notReady=='FR|RX' and v.controlState:find('E3_CLEANUP:PENDING',1,true))")
+        l=self.start();l.execute("""
+        d.Register('ResearchCross');ready();shared.ResearchCross=nil
+        shared.CityProgressionStore.FreshReady=function()error('bad')end
+        shared.Lv3Effects.ready=false;d.Seal();Events.LoadScreenClose.Fire()
+        Events.GameCoreEventPublishComplete.Fire();local v=last('READINESS_SUMMARY')
+        assert(v.notReady=='FR|RC' and v.writerState=='FR:READ_ERROR|RC:MISSING')
+        assert(v.controlState:find('E3_CLEANUP:PENDING',1,true))
+        """)
+
+    def test_reader_startup_and_dialogue_initialization_have_independent_owners(self):
+        self.start().execute("""
+        ready();d.Register('TimedProjectReaders');d.Register('DialogueProjects')
+        shared.TimedProjectReaders={epoch=0}
+        local initialized=false
+        shared.DialogueProjects={IsReady=function()return initialized end}
+        d.Seal();Events.GameCoreEventPublishComplete.Fire()
+        assert(last('READINESS_SUMMARY').writerState=='FR:READY|TPR:PENDING|DP:PENDING')
+        shared.TimedProjectReaders.epoch=1
+        Events.LoadScreenClose.Fire();Events.GameCoreEventPublishComplete.Fire()
+        assert(last('READINESS_SUMMARY').notReady=='DP')
+        initialized=true;Events.PlayerTurnActivated.Fire(0);Events.GameCoreEventPublishComplete.Fire()
+        assert(last('READINESS_SUMMARY').writerState=='FR:READY|TPR:READY|DP:READY')
+        """)
 
     def test_first_turn_sample_waits_for_late_fallback_and_no_duplicates(self):
         l=self.start();l.execute("d.Seal();Events.PlayerTurnActivated.Add(ready);Events.PlayerTurnActivated.Fire(0);assert(count('READINESS_SUMMARY')==0);Events.GameCoreEventPublishComplete.Fire();assert(last('READINESS_SUMMARY').reason=='FIRST_LOCAL_TURN' and last('READINESS_SUMMARY').notReady=='NONE');local n=#logs;Events.PlayerTurnActivated.Fire(0);Events.GameCoreEventPublishComplete.Fire();assert(#logs==n)")

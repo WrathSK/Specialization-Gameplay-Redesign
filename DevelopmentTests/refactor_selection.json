@@ -116,6 +116,8 @@
       "test_expedition_returned_source.ReturnedSource.test_returned_city_trains_with_the_store_proved_reference",
       "test_expedition_returned_source.ReturnedSource.test_source_change_after_reservation_still_stops_training",
       "test_expedition_returned_source.ReturnedSource.test_sync_rejection_records_the_reason_code",
+      "test_expedition_returned_source.ReturnedSource.test_known_lower_level_is_ineligible_and_reservation_stays_strict",
+      "test_expedition_returned_source.ReturnedSource.test_native_message_before_stack_keeps_the_fact_failure",
       "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
       "test_pu08_cleanup.Required.test_actual_full_Gameplay_reserves_duties_before_any_later_Start",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
@@ -554,6 +556,20 @@
       "test_fact_delivery_capacity.DeliveryCapacity.test_receipt_cap_with_both_phases_held",
       "test_fact_delivery_capacity.DeliveryCapacity.test_late_registration_checks_all_queued_scopes_before_taking_any",
       "test_fact_delivery_capacity.DeliveryCapacity.test_receipts_isolate_callback_edits_and_held_history_from_successful_siblings",
+      "test_fact_delivery_resolution.StartupDelivery.test_refusals_preserve_per_city_causes_and_first_specific_failure",
+      "test_fact_delivery_resolution.StartupDelivery.test_four_districts_keep_separate_scopes_until_each_owner_finishes",
+      "test_fact_delivery_resolution.StartupDelivery.test_same_scope_supersession_and_owner_wake_are_distinct",
+      "test_fact_delivery_resolution.StartupDelivery.test_player_proof_cannot_account_for_global_delivery",
+      "test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results",
+      "test_fact_delivery_resolution.CultureProof.test_existing_traversal_witnesses_only_the_requested_holder",
+      "test_fact_delivery_resolution.CultureProof.test_verified_loss_updates_dependents_before_covering_source",
+      "test_fact_delivery_resolution.CultureProof.test_retained_source_is_not_full_coverage_even_if_the_owner_accepted",
+      "test_fact_delivery_resolution.CultureProof.test_other_city_failure_prevents_coverage_even_if_holder_was_visited",
+      "test_fact_delivery_resolution.CultureProof.test_missing_visit_and_invalidated_proof_do_not_clear_a_city",
+      "test_fact_delivery_resolution.CultureProof.test_same_scope_arrival_during_confirmation_owns_the_next_publication",
+      "test_fact_delivery_resolution.CultureProof.test_existing_proof_reconciles_real_effect_without_repeat",
+      "test_fact_delivery_resolution.CultureProof.test_same_id_different_store_identity_keeps_the_old_duty",
+      "test_fact_delivery_resolution.CultureProof.test_valid_pending_is_a_result_an_exception_with_the_same_text_is_not",
       "test_investment_fact_responsibility.InvestmentFactResponsibility.test_failed_capital_target_keeps_committed_recovery_and_wakes_once",
       "test_investment_fact_responsibility.InvestmentFactResponsibility.test_development_failed_registration_does_not_consume_new_network_fact",
       "test_investment_fact_responsibility.InvestmentFactResponsibility.test_ordinary_history_not_used_as_quote_or_transaction_credential",
@@ -605,7 +621,8 @@
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
       "test_network_content.ContentComparison.test_template_reconciliation_is_the_declared_knowledge_wait",
       "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
-      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
+      "test_network_content.ContentComparison.test_content_does_not_expand_culture_coverage"
     ],
     "NetworkReceptionCapital": [
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
@@ -3370,7 +3387,9 @@
       "test_refactor_s8c1",
       "test_runtime_isolation.CounterIsolation",
       "test_network_research_receipts.NetworkResearch",
-      "test_great_work_delivery.CityReceipts"
+      "test_great_work_delivery.CityReceipts",
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.CultureProof"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3483,7 +3502,8 @@
       "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
       "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
-      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
+      "test_fact_delivery_resolution.CultureProof"
     ],
     "Mod/CityProgressionStore.lua": [
       "test_wonder_practice.WonderPractice",
@@ -3524,7 +3544,8 @@
       "test_refactor_s7a3",
       "test_refactor_s7a4",
       "test_refactor_s7a6",
-      "test_network_research_receipts.NetworkResearch"
+      "test_network_research_receipts.NetworkResearch",
+      "test_fact_delivery_resolution.StartupDelivery"
     ],
     "Mod/CarrierHealthTrace.lua": [
       "test_refactor_attribution",
@@ -3602,7 +3623,9 @@
       "test_network_content.ContentComparison.test_identical_route_proof_after_a_city_content_failure",
       "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
-      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault"
+      "test_network_content.ContentComparison.test_confirmed_route_loss_withdraws_during_a_content_fault",
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.CultureProof"
     ],
     "Mod/StandardizationEffects.lua": [
       "test_network_source_witness.Standardization",
@@ -3701,7 +3724,9 @@
       "test_ordered_audit_receipts",
       "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
-      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.CultureProof"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3743,7 +3768,8 @@
       "test_culture_eligibility.CultureEligibility",
       "test_great_work_delivery.CityReceipts",
       "test_district_reports.ReportReaders",
-      "test_collection_reports.Aesthetic"
+      "test_collection_reports.Aesthetic",
+      "test_fact_delivery_resolution.StartupDelivery"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3768,7 +3794,9 @@
       "test_fact_owner_eligibility",
       "test_network_content.ContentComparison.test_repricing_covers_only_a_visited_current_switch",
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
-      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage"
+      "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.CultureProof"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -4164,7 +4192,8 @@
       "test_capital_isolation.CapitalIsolation",
       "test_shared_diagnostics.IndustryIsolation",
       "test_shared_diagnostics.NetworkIsolation",
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_fact_delivery_resolution.StartupDelivery"
     ],
     "Mod/Standardization.lua": [
       "test_wonder_practice.WonderPractice",
@@ -4184,7 +4213,8 @@
     "Mod/ExpeditionTraining.lua": [
       "test_expedition_destruction.Destruction",
       "test_expedition_returned_source.ReturnedTrainingExit",
-      "test_shared_diagnostics.ExpeditionIsolation"
+      "test_shared_diagnostics.ExpeditionIsolation",
+      "test_expedition_returned_source.ReturnedSource"
     ],
     "Mod/ReadFailure.lua": [
       "test_shared_diagnostics.ExpeditionIsolation"

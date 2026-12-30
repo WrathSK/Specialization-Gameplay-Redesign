@@ -939,7 +939,7 @@ class ExpeditionIsolation(unittest.TestCase):
                   assert(teamWrites==1 and other.buildings[777] and capacity.Read(0).sourceCity==other:GetID())
                 """)
                 if mode=='enabled':
-                    self.assertIn('FACTS_INELIGIBLE',vm.eval("""(function()
+                    self.assertIn('FACTS_READ_FAILED',vm.eval("""(function()
                       for _,e in ipairs(ExposedMembers.SPC_B205TrainingTrace.entries)do
                        if e.stage=='TRAINING_SYNC_FACTS' and e.requestKey=='conflict' then
                         assert(e.readErrorCode=='PROGRESSION_BINDING_CONFLICT');return e.line

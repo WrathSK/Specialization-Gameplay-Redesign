@@ -47,7 +47,7 @@ function SPCFactConsumerBindings.New(shared)
   {target='DialogueEffects',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'DIALOGUE'}},
   {target='ResearchTraditionEffects',takeover='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'TRADITION'}},
   {target='StandardizationEffects',method='Audit',ordered='AcceptFact',source=true,request=true,skipPendingProof=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','NETWORK','HISTORY'},topics={'TEMPLATES','ENGINEERING'}},
-  {target='CultureNetwork',method='Audit',ordered='AcceptFact',source=true,request=true,skipPendingProof=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK','HISTORY'},topics={'INSIGHTS'}},
+  {target='CultureNetwork',method='Audit',ordered='AcceptFact',source=true,request=true,skipPendingProof=true,coverOn=proofCoverage,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK','HISTORY'},topics={'INSIGHTS'}},
   {target='EngineeringStudy',method='CreditChanged',kinds={'HISTORY'},topics={'WONDER_CREDIT'}},
   {target='DialogueProjects',method='RefreshAccess',cityOnly=true,kinds=role},
   {target='Commerce',takeover='AcceptFact',proofStatus=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS','HISTORY','NETWORK'},topics={'COMMERCE'}},
@@ -104,8 +104,8 @@ function SPCFactConsumerBindings.New(shared)
     q.holders=q.holders or {}
     q.holders[key]=e.evidence and e.evidence.cityToken or false
    end
-   group[#group+1]=function(accepted)
-    resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key])
+   group[#group+1]=function(accepted,reason)
+    resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key],reason)
    end
    receiptCounts[row.target]=(receiptCounts[row.target] or 0)+1
    return true
@@ -166,14 +166,14 @@ function SPCFactConsumerBindings.New(shared)
    subscribeLegacy(row,function(e)collect(row,e)end)
   end
  end
- local function complete(groups,accepted,city)
+ local function complete(groups,accepted,city,reason)
   for _,q in pairs(groups)do
    local receipts=q.receipts
    if receipts and city~=nil then
-    for _,resolve in ipairs(receipts[city] or {})do resolve(accepted)end
+    for _,resolve in ipairs(receipts[city] or {})do resolve(accepted,reason)end
     receipts[city]=nil
    elseif receipts then
-    for _,group in pairs(receipts)do for _,resolve in ipairs(group)do resolve(accepted)end end
+    for _,group in pairs(receipts)do for _,resolve in ipairs(group)do resolve(accepted,reason)end end
     q.receipts=nil
    end
   end
@@ -195,11 +195,11 @@ function SPCFactConsumerBindings.New(shared)
   local value=target(row.target);local fn=value and value[row.ordered or row.method]
   if not value then
    -- A failed or skipped start is a real absence; an ordered receipt stays held.
-   if row.ordered then complete(covered,false);error('FACT_BINDING_TARGET_UNAVAILABLE',0)end
+   if row.ordered then error('FACT_BINDING_TARGET_UNAVAILABLE',0)end
    return
   end
   -- A started owner always defines its declared method; a missing one is a bug.
-  if type(fn)~='function'then complete(covered or {},false);error('FACT_BINDING_METHOD_MISSING '..row.target,0)end
+  if type(fn)~='function'then error('FACT_BINDING_METHOD_MISSING '..row.target,0)end
   local failure
   -- C2 producer gets only real declared input causes, never a global write pulse
   -- or its own sample reply. This is a scalar wake, not an extra fact read.
@@ -218,38 +218,47 @@ function SPCFactConsumerBindings.New(shared)
   if not hasScope then if failure then error(failure,0)end;return end
   local function call(...)
    if registry.closed or shared.FactChanges~=registry then return false end
-   local ok,result=pcall(fn,...)
-   if not ok then local safe,text=pcall(tostring,result);failure=safe and text:sub(1,180) or 'FACT_BINDING_FAILED'
-   -- A later refusal must not hide an earlier city's specific exception.
-   elseif row.ordered and result~=true and not failure then failure='FACT_BINDING_NOT_REGISTERED'end
-   return ok and result==true
+   local ok,result,reason=pcall(fn,...)
+   if not ok then
+    local safe,text=pcall(tostring,result);reason=safe and text:sub(1,180) or 'FACT_BINDING_FAILED'
+   elseif row.ordered and result~=true then
+    reason=reason and tostring(reason):sub(1,180) or 'FACT_BINDING_REFUSED'
+   else return result==true end
+   -- Keep the first specific failure for the binding and this call's own
+   -- reason for each receipt. A false return is not a missing registration.
+   if not failure or failure=='FACT_BINDING_REFUSED'then failure=reason end
+   return false,reason
   end
   if row.cityOnly and q.all and not ownerAllowed(row,q)then
    for _,id in ipairs(q.order)do
     if row.method=='Audit'then
-     local accepted=call({player=q.player,city=id})
-     if row.ordered then complete(covered,accepted,id)end
+     local accepted,reason=call({player=q.player,city=id})
+     if row.ordered then complete(covered,accepted,id,reason)end
     else call(q.player,id)end
    end
    if failure then error(failure,0)end;return
   end
   local switchOnly=not q.all and next(q.causes)=='NETWORK_SWITCH' and not next(q.causes,'NETWORK_SWITCH')
   if row.source and not switchOnly then
-   local accepted=call({player=q.player,changed=not q.all and q.cities or nil})
-   complete(covered,accepted)
+   local scope={player=q.player,changed=not q.all and q.cities or nil,holders=q.holders,coverage=q.recovery and q.recovery.cities}
+   local accepted,reason=call(scope)
+   -- A source can change several receivers. The source witness alone cannot
+   -- discharge their earlier work while any contribution is still retained.
+   if accepted and q.recovery and scope.coverageConfirmed then confirmCoverage(q)end
+   complete(covered,accepted,nil,reason)
    if q.requestProof then
     local bridge=target('NetworkBridge');if bridge and bridge.RequestPendingProof then bridge.RequestPendingProof(q.player)end
    end
   elseif row.method=='Audit'then
    if q.all then
-    local accepted=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities})
+    local accepted,reason=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities})
     if accepted and q.recovery then confirmCoverage(q)end
-    if row.ordered then complete(covered,accepted)end
+    if row.ordered then complete(covered,accepted,nil,reason)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
     -- A writer can visit every city and still answer only this request.
-    local accepted=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil,holders=q.holders})
-    if row.ordered then complete(covered,accepted,id)end
+    local accepted,reason=call({player=q.player,city=id,investment=proof,switchOnly=switchOnly or nil,holders=q.holders})
+    if row.ordered then complete(covered,accepted,id,reason)end
    end end
   elseif row.method=='CreditChanged' then call(q.player)
   elseif q.all then call(q.player)
@@ -269,7 +278,7 @@ function SPCFactConsumerBindings.New(shared)
    for _,q in pairs(selected)do
     local covered=row.ordered and (collapse and owners or {q}) or nil
     local ok,err=pcall(invoke,row,q,covered)
-    if covered then complete(covered,false)end -- any unvisited receipt stays held
+    if covered then complete(covered,false,nil,not ok and err or 'FACT_BINDING_UNVISITED')end -- unvisited stays held
     -- B576 (Advisor S5): the slot shows the latest outcome; the original cause stays in ErrorLog.
     if ok then d.errors[row.target]=nil else SPCSafeCallbacks.Record(shared,'FactBinding:'..row.target..'.'..tostring(row.ordered or row.method),err)
      local safe,value=pcall(tostring,err);d.errors[row.target]=safe and value:sub(1,180) or 'FACT_BINDING_FAILED'end

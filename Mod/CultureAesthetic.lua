@@ -189,13 +189,13 @@ function M.Start(P,shared)
  local function audit(scope,taking)
   local live={}
   return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
-   local accepted=true
+   local accepted,first=true
    local ok,why=pcall(function()
     local collection=assert(player:GetCities(),'AE_CITIES_UNKNOWN')
     local function visit(c)
      if not c then return end;P.Count('city_scan');local key=cityKey(pid,c);live[key]=true
      local good,err=pcall(reconcile,pid,c);d.errors[key]=not good and tostring(err) or nil
-     if not good then accepted=false end
+     if not good then accepted=false;first=first or d.errors[key] end
     end
     if scope and scope.city~=nil then visit(collection:FindID(scope.city)) else
      for _,c in collection:Members()do visit(c)end
@@ -206,7 +206,7 @@ function M.Start(P,shared)
     end
    end)
    d.error=not ok and tostring(why) or nil
-   return ok and accepted
+   return ok and accepted,first or d.error
   end,taking)
  end
  d.Audit,d.MarkAudit,d.FlushAudit,d.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,d,'CultureAesthetic',audit,{receipts=true})

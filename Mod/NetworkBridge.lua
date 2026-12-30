@@ -884,7 +884,10 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
  end
  function d.CurrentCultureBatch(pid,selection)
   assert(d.ready and P.IsTestPlayer(pid),'NETWORK_NOT_READY_OR_OWNER')
-  local v=currentView(pid,true);local rows=v.recipients.CULTURE or {}
+  -- Pending proof is a normal result. A broken private view still throws.
+  local v,wait=lookupView(pid,true)
+  if not v then return nil,wait end
+  local rows=v.recipients.CULTURE or {}
   local roles=v.rolesPending and v.rolesPending.CULTURE
   if selection then -- callers pass {sources=...,targets=...} or nothing
    local candidates={};local scoped=true

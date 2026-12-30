@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0233",
-    "status": "S1313",
-    "runtime": "B627.655 / modinfo655",
+    "architecture": "A0234",
+    "status": "S1314",
+    "runtime": "B628.656 / modinfo656",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B627.655 implementation complete on develop. B626.654 remains installed. Preserve the scoped Science acceptance. Verify Culture, independent city settlement, withdrawal, theming and movement when observed. No new implementation, installation, game launch, promotion or release.",
+  "goal": "B628.656 complete on develop. Combine the next ordinary startup trace with outstanding Meaning checks on a suitable develop build. Keep B626.654 installed and preserve its scoped Science acceptance. No further implementation, installation, game launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,18 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Startup fact delivery and Culture network confirmation (S1314)",
+      "reason": "Native sequence limits, first refusal, owner and city coverage, work counts and validation"
+    },
+    {
+      "path": "Specialization/Status/Playtest_Backlog.md",
+      "kind": "section",
+      "selector": "### Other observations",
+      "reason": "Combine ordinary B628 startup evidence and prior B627 comparisons on a suitable playtest"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -623,6 +635,7 @@
     }
   ],
   "dependencies": [
+    "B628. FactChanges owns ordered obligations. Bindings deliver named owner outcomes. CultureNetwork may witness the original city only during an existing successful player proof. Bridge confirms that publication after the pass. Optional observers cannot resolve work.",
     "B627. GreatWorkFacts supplies accepted eligible placements and a theme flag. CultureMeaning reads current specialization and Shared D, applies all six yields and publishes work attribution after confirmation. The gallery reads the same plan. Dialogue uses the catalogue coverage proof for Tourism only.",
     "Release cleanup. Formal Expedition, UnitActions, InvestmentAction and Store keep their transaction authority. NetworkBridge supplies the warning. Optional observers may inspect confirmed outcomes only. Check the separate package against its source and registry.",
     "B622. NetworkBridge accepted view and proof revision, NetworkReception published cost and preference, effect summaries, detached PlayerActionReplies, CityPotential, InstitutionOverview and Institutions. NetworkReceptionUI sends both actions through the existing script request.",
@@ -656,6 +669,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B628. Preserve all gameplay writers. Replace the ordered false-return label, diagnostic-text wait decision and reads of unavailable readiness fields. Preserve the actual takeover check and the first production error.",
     "B627. The 101 city parts are the sole positive Meaning targets. Keep the 92 earlier definitions for exact withdrawal. The earlier object writer and the trial switch are removed. Legacy GWA remains retired.",
     "Release cleanup. Remove test Expedition creation and destruction, developer shortcuts and old center investment. No replacement writer. Preserve real training, name binding, travel, missions, archive, strict investment site, ledger, holds and receipts.",
     "B622. NetworkReception remains the only cost writer. The existing script and Store persist the same city preference. Details replace the compact header and rows. No new project, price writer or production queue entry.",
@@ -679,6 +693,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B628. No economic, persistence, identity, retry or deployment changes. Earlier snapshots have no original city or timestamp. Same-turn recapture remains separate. No icon changes without visible evidence.",
     "B627. No new rule, persistence, fallback, save conversion, HD or game edit, deployment, launch, promotion or release. The B626 observation remains version-specific.",
     "S1311 archives the B626.654 native evidence. No adoption, gameplay change, error handling change, new deployment, promotion or release.",
     "S1310 records the completed temporary switch to B626.654. No game launch, extra replacement, Design change, promotion or release.",
@@ -707,6 +722,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1314 B628.656 LOCAL_SIMULATION_PASS. CurrentGameplay 603/603. Focused network, Commerce and city evidence 144/144. Diagnostic and isolation checks 146/146. USER_GAME_TEST_REQUIRED for startup order and outstanding Meaning comparisons.",
     "S1313 B627.655 LOCAL_SIMULATION_PASS. Matched all 946 tested inputs to the implementation commit. The archive tests passed 5/5 and both package profiles passed 369/369. No installation or release.",
     "S1312 B627.655 LOCAL_SIMULATION_PASS. CurrentGameplay 586/586. Both database profiles, per-work and city amounts, closure of the retired writer, real UI functions with simulated inputs, reload and ownership checks. USER_GAME_TEST_REQUIRED for independent city settlement, Culture and remaining native observations.",
     "S1311 B626.654 USER_GAME_TEST_PASS for the submitted Amphitheater case. Both gallery totals show 10 Science including 6 from Meaning. Verified the four level readings. No isolated city settlement. See Status #b626-meaning-acceptance.",
@@ -816,12 +832,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b627-meaning-packages",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b628-delivery",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b627-meaning",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b628-delivery",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B627.655 USER_GAME_TEST_REQUIRED. B626.654 Owner acceptance covers the New Orleans Science view only. Check Culture, city credit, themes, movement and withdrawal separately. See Playtest Backlog #meaning-work-trial.",
+      "native_validation": "B628.656 USER_GAME_TEST_REQUIRED. Check the ordinary startup delivery sequence alongside B627 Meaning on a suitable develop build. B626.654 accepted for the sampled Science view only. See Playtest Backlog #other-observations and #meaning-work-trial.",
       "deployment": "B626.654 / modinfo654 temporary, 322/322 MATCH at 466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818. Receipt B626.654-75f6cd4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B621.649 backups verified."
     }
   }

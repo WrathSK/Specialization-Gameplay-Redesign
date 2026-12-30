@@ -20,6 +20,8 @@ function SPCReadinessSummary.Start(P,shared)
   local ok,v=pcall(function()
    local module=shared[pair[2]];if not module then return 'MISSING'end
    if pair[1]=='FR'then return module.FreshReady()end
+   if pair[2]=='TimedProjectReaders'then return module.epoch>0 end
+   if pair[2]=='DialogueProjects'then return module.IsReady()end
    return module.ready
   end)
   if not ok then return 'READ_ERROR'end

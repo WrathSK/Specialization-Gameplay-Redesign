@@ -124,9 +124,9 @@
       "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "7db10c18a55eeb0545090f2ff7e41dfb6654fb40fce6f38586b07a5aa3b67245",
+      "sha256": "c6a9e15fbd3ffb6a8dcd414c4fb26da0ca9b503d6dc9b22ae2a166d6343597ee",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -159,9 +159,9 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "dff0ac9155c40ce7e43f735fa1779a004cb3394d65a8dd1b2cba528c9dd16980",
+      "sha256": "4de9d511058413b3fc366a8148be09bf910a9ec4ac09c0b9b72ca9f86c3d7523",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
@@ -472,9 +472,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/DialogueProjects.lua": {
-      "sha256": "732ca7ee2cc41852625cbc6291acee39b74ae8fb8b01fb3676ea75edb60f272d",
+      "sha256": "072bfbd527f50be8621ea577c815a496b8606b40c55bcdee5260bf8efef6b4a5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B603.631 6B.2b. Stop a failed qualification read before checking era and access. Keep confirmed cancellation first. S1276."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/DistrictCompleteness.lua": {
       "sha256": "e00c42dbcb7317213ea679c87255207618a4b99d4ec9c0fdfb02884a91c34023",
@@ -526,14 +526,14 @@
       "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
     },
     "Mod/ExpeditionTraining.lua": {
-      "sha256": "e982494f4018d67d16949b61e86f81631f4b0ff030c48d91eb0e9ed42de924a6",
+      "sha256": "f46f314e210d6a82ce7db4a723b24da8a86579476acb21331cdf2128199e44e5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Match the current archive or order on destruction and process late receipts through the existing release checks. S1271."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "e7f137e2965af6eea4f5f359e399e5d19c7b079ce3e8e8c1336cb29cb73299c3",
+      "sha256": "03f76cdb94e1a9e4d743ad4023014666e7d43054e3c4b5ba05700514c1095d16",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "fbca7e60b0825a198b847f42d2a42f132fe3ba15be29f4caa2dbff8859b7394c",
+      "sha256": "6ce5537629ba8638470e9221a988bed175a00f817e10588c1fd5f030aee195f4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "d351a17d001055d02552ddad7130ef4d81208682439f8d050bafd9da0a19dfce",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "4022c782947bb7a5b9f230d11b4b048441487493054a0a9986eb206a6cc31118",
+      "sha256": "5967dd4cb0faf5af90c64ab28280d090aa79489088b59adb80ffcec332eda780",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "e78cad76140f7be60aa07ee4773872ee0298e26dd3aa38de5e413a6a77255212",
@@ -654,9 +654,9 @@
       "provenance": "B588.616 D3.3. Optional developer tools and protected manual report sinks under SPCProbe. S1260."
     },
     "Mod/ReadinessSummary.lua": {
-      "sha256": "04942c90aa011f3f3802f29bf2b2cea88f3dc5423c38a25870959aa3a92d6d40",
+      "sha256": "1d75903363bd79682fb3fbaad2904dd8baa01d4c98e75f58e60e3b1d6d1431f5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1088 confirms in the actual local package that the existing load-close and supported-turn callbacks take over B055 Great Work cleanup with the old startup UI absent."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ResearchApply.lua": {
       "sha256": "757bbfa8a154d42cf59abdd579c10940c51276e1ab99972564f87fcedda74e72",
@@ -669,9 +669,9 @@
       "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "0eb717034f0b3fc6f6b8f624b4289020fc86640e8ff47d0c352edd6a84450973",
+      "sha256": "ac9187b045972d9929346acf63bed37acc044f68c863a7aa9555e9d238516fcc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ResearchChairModel.lua": {
       "sha256": "749f36977835073e1109e5a7dcc55ad61fd6b61f4d938ee9bf26593a9f245500",
@@ -762,9 +762,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "c685fc9a3efc2f107c279b53b7d2480acc459300e13ad98d57bae68a20e11f11",
+      "sha256": "a205516dab8e62e48e652c811f2c6fa3c5303143c12cbb98589a577a1842377e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "a10ba95cee53f93687ca58af089ab36ccbb0dc16ab1ee83bc72473da3c7c1d8b",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "3d882f4913bed43d0267895ae44ae307f0e44352d529d20fdd7e5e467ee57c3d",
+      "sha256": "8560191d8b800c9b0574cd22a5679f366cbd9f033e414909bba2f70ec2a7f4bc",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1407,14 +1407,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "a1424c9b076abc5f3c95beca68cfe75c2424e1896a3bf09f0f0ab2029cac680f",
+      "sha256": "e555c0b7d9e241b1fac01a8eb4263db5087d3291161f6553c39bb17abbb18f55",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "562fef43afcb8df61712d7838cf7f2d3a10e8ea0b09f086953493f85d1bf64c9",
+      "sha256": "efd66c6ea9d222c14264de635d493227d0ff64ce3f13e2ad0dcf5c0d22bf07ad",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B618.646 G2 · Recompute Academic Exchange for each delivered city request. See Status #g2-exchange-delivery."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1702,9 +1702,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "bde0bcb3f2976c944f3f0d3a350a8b3bf5cb4ccdea8ad431d4904b36fd5ef09b",
+      "sha256": "b371166533836150adc31499b6a59cbd9c4c32a1b84482dcdeba5166b8496f92",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1722,7 +1722,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1313 D0080 A0233. B627.655 checked on the committed source and both local package profiles. See Status #b627-meaning-packages. B626.654 remains installed.",
-  "source_runtime": "B627.655 / modinfo655 develop, 322 files.",
-  "tested_source_snapshot_sha256": "7621498cb94d1799b5a84de600e516b9a3c4fa1cc71ec20f80c2c7b90505d89f"
+  "source_review": "S1314 D0080 A0234. B628.656 scoped delivery results, Culture proof accounting, training and readiness. See Status #b628-delivery. B626.654 remains installed.",
+  "source_runtime": "B628.656 / modinfo656 develop, 322 files.",
+  "tested_source_snapshot_sha256": "387928c302341e525de1cfd8c626744b0295a60eaa496d657378dfb4d26372d3"
 }

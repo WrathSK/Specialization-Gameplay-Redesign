@@ -244,3 +244,16 @@ class ContentComparison(unittest.TestCase):
         waiting(false);dirty();confirm()
         assert(fc.retained==0 and not fc.errors.Binding_ResearchChair)
         """, 'INDUSTRY')
+
+    def test_content_does_not_expand_culture_coverage(self):
+        session(CULTURE).execute(COMPARE + """
+        cn.busy=true
+        click(3,false)
+        cn.busy=false
+        assert(fc.retained==1 and fc.errors.Binding_CultureNetwork)
+        local rev=revision()
+        waiting(true);signal()
+        assert(revision()==rev+1 and fc.retained==1 and fc.errors.Binding_CultureNetwork)
+        waiting(false);dirty();confirm()
+        assert(fc.retained==0 and not fc.errors.Binding_CultureNetwork)
+        """, 'CULTURE')

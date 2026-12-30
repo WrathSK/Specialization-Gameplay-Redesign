@@ -166,6 +166,16 @@ assert(ownedGold(c)==18 and commerceWrites==0 and propertyWrites==0)
 def warm_commerce():
     lua = commerce()
     lua.execute("""
+-- Only Commerce, the Bridge and Culture are present in this network scene.
+-- Give the omitted network owners explicit outcomes before the first proof.
+for _,name in ipairs({'ResearchChair','ResearchExchange','StandardizationEffects'})do
+ assert(not shared[name],name)
+ shared[name]={AcceptFact=function()return true end}
+end
+local function outside(e)return shared.FactChanges.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end
+assert(not shared.CapitalInvestment and not shared.DevelopmentInvestment)
+shared.CapitalInvestment={AcceptFact=outside,Mark=function()end}
+shared.DevelopmentInvestment={AcceptFact=outside,SourceChanged=function()end}
 routeRows='0,4,0,2,10;0,2,0,1,11;0,2,0,5,12'
 send(routeRows,3)
 assert(toggle(2,'DISTRICT_CAMPUS',true))
@@ -275,6 +285,10 @@ assert(ownedGold(cities[2])==10 and view(2).stage=='RETAINED' and not view(2).ca
         lua.globals().include('CapitalInvestment')
         lua.execute("""
 local store=shared.CityProgressionStore
+local onDestroy
+store.RegisterDestruction=function(name,fn)
+ assert(name=='CapitalInvestment' and not onDestroy);onDestroy=fn
+end
 store.CapitalState=function()return {}end
 store.CapitalReference=function(token)
  for _,c in pairs(cities)do if c.token==token then
@@ -288,6 +302,7 @@ Game.GetRandNum=function()rolls=rolls+1;return 0 end
 Players[0].GetTreasury=function()return {
  GetGoldBalance=function()return 1000 end,ChangeGoldBalance=function()debits=debits+1 end}end
 SPCCapitalInvestment.Start(P,shared);local cap=shared.CapitalInvestment
+assert(type(onDestroy)=='function')
 local function open()
  return cap.Request(0,{Action='CAPITAL_OPEN',CityID=2,Token='OPEN'})
 end

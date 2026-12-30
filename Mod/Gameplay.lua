@@ -593,7 +593,7 @@ composition.Run('CityIdentityDefinition',{}, {},function()include('CityIdentityR
 
 
 composition.Run('FactChanges',{}, {'FactChanges'},function()
- include('FactChanges');local changes=SPCFactChanges.New(shared)
+ include('FactChanges');local changes=SPCFactChanges.New(shared,results.FactDelivery)
  local draining=false
  local function drain()
   if not composition.sealed or draining then return end;draining=true

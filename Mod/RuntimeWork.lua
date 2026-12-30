@@ -47,17 +47,19 @@ function SPCRuntimeWork.Cities(collection,scope)
 end
 -- Scope admission is independent of each owner's calculation and writes.
 function SPCRuntimeWork.AuditOwners(P,scope,visit,taking)
- local accepted=true;local foundOwner=false
+ local accepted,first=true;local foundOwner=false
  for pid,player in pairs(Players)do
   if SPCRuntimeWork.Player(scope,pid)then
    foundOwner=true
    local eligible,_,status=P.IsTestPlayer(pid)
    if eligible then
-    if visit(pid,player)==false then accepted=false end
-   elseif taking and status~='INELIGIBLE'then accepted=false end
+    local done,reason=visit(pid,player)
+    if done==false then accepted=false;first=first or reason end
+   elseif taking and status~='INELIGIBLE'then accepted=false;first=first or 'FACT_OWNER_UNAVAILABLE' end
   end
  end
- return accepted and (not scope or scope.player==nil or foundOwner)
+ if scope and scope.player~=nil and not foundOwner then return false,'FACT_OWNER_UNAVAILABLE'end
+ return accepted,first
 end
 function SPCRuntimeWork.AuditCityOwned(city,pid,taking)
  local owner=city:GetOwner()
@@ -110,13 +112,26 @@ local function witnessCities(shared,requested)
   end
  end
 end
+-- Only an existing ordered delivery may bind a refused city or witness a
+-- reconciled one. A wider audit never acquires identities by enumeration here.
+function SPCRuntimeWork.OrderedAudit(shared,run)
+ return function(scope)
+  if scope and scope.coverage then scope.onReconciled=witnessCities(shared,scope.coverage)end
+  local accepted,reason=run(scope,true)
+  if not accepted and scope and scope.holders then
+   if scope.city~=nil then captureHolder(shared,scope,scope.city)
+   else for id in pairs(scope.holders)do captureHolder(shared,scope,id)end end
+  end
+  return accepted,reason
+ end
+end
 -- The two Research city writers share traversal and scope accounting.
 function SPCRuntimeWork.AuditCities(P,scope,errors,reconcile,taking)
  return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
   if not (scope and scope.city~=nil)then errors[pid]={}end
   errors[pid]=errors[pid] or {}
-  local cities=player:GetCities();if not cities then return false end
-  local accepted=true
+  local cities=player:GetCities();if not cities then return false,'RUNTIME_AUDIT_CITIES_UNAVAILABLE' end
+  local accepted,first=true
   for _,c in SPCRuntimeWork.Cities(cities,scope)do
    local id=c:GetID()
    local ok,why=pcall(function()
@@ -126,9 +141,9 @@ function SPCRuntimeWork.AuditCities(P,scope,errors,reconcile,taking)
     end
    end)
    errors[pid][id]=not ok and tostring(why) or nil
-   if not ok then accepted=false end
+   if not ok then accepted=false;first=first or errors[pid][id] end
   end
-  return accepted
+  return accepted,first
  end,taking)
 end
 -- Scope-only busy work: no native objects, automatic retry, timers or UNKNOWN
@@ -160,23 +175,26 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
  end
  local function runAudit(scope,taking)
   if type(scope)~='table'then scope=nil end
-  if not data.ready then return false end
+  if not data.ready then return false,'FACT_OWNER_NOT_READY' end
   if type(scope)=='table' and scope.player~=nil and not targetOwner then
    local eligible,_,status=P.IsTestPlayer(scope.player)
-   if not eligible then return taking and status=='INELIGIBLE' or false end
+   if not eligible then
+    if taking and status=='INELIGIBLE'then return true end
+    return false,'FACT_OWNER_UNAVAILABLE'
+   end
   end
   if data.busy then
    P.Count('busy_skip')
    if not taking then mark(scope)end
-   return false
+   return false,'FACT_OWNER_BUSY'
   end
   data.busy=true;P.Observe('audit',label)
-  local ok,why=pcall(run,scope,taking);data.busy=false
+  local ok,why,reason=pcall(run,scope,taking);data.busy=false
   local safe,text=pcall(tostring,why)
   data.auditError=not ok and (safe and text:sub(1,180) or 'RUNTIME_AUDIT_FAILED') or nil
-  return ok and (not taking or why==true)
+  return ok and (not taking or why==true),data.auditError or reason
  end
- local function audit(scope)return runAudit(scope,false)end
+ local function audit(scope)return (runAudit(scope,false))end
  local function flush()
   if draining or data.busy or not data.ready or not next(pending) and not next(transfers)then return false end
   draining=true;local work,moved=pending,transfers;pending={};transfers={};total=0
@@ -192,15 +210,7 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
  local e=P.Field(Events,'GameCoreEventPublishComplete');if e and e.Add then e.Add(flush)end
  local load=P.Field(Events,'LoadScreenClose');if load and load.Add then load.Add(function()pending={};transfers={};total=0 end)end
  local accept
- if options and options.receipts then accept=function(scope)
-  if scope and scope.coverage then scope.onReconciled=witnessCities(shared,scope.coverage)end
-  local accepted=runAudit(scope,true)
-  if not accepted and scope and scope.holders then
-   if scope.city~=nil then captureHolder(shared,scope,scope.city)
-   else for id in pairs(scope.holders)do captureHolder(shared,scope,id)end end
-  end
-  return accepted
- end end
+ if options and options.receipts then accept=SPCRuntimeWork.OrderedAudit(shared,runAudit)end
  return audit,mark,flush,accept
 end
 -- Only a named, committed investment result may narrow these two writers.

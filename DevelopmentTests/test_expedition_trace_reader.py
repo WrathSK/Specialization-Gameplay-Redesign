@@ -423,8 +423,8 @@ class ActualLuaTests(unittest.TestCase):
         self.assertEqual(len(live), 8)
         self.assertEqual([reader.hd_line('UI: ' + row) for row in live], live)
         for name in ('ResearchCross','ResearchApply','ResearchExchange','CultureMeaning'):
-            self.assertTrue(any('Binding_' + name + ' FACT_DELIVERY_UNACKNOWLEDGED' in r for r in live))
-            self.assertTrue(any('FactBinding:' + name + '.AcceptFact FACT_BINDING_NOT_REGISTERED' in r for r in live))
+            self.assertTrue(any('Binding_' + name + ' FACT_DELIVERY_UNACKNOWLEDGED owner=0 city=1 cause=FIXTURE_FACT' in r for r in live))
+            self.assertTrue(any('FactBinding:' + name + '.AcceptFact FACT_BINDING_REFUSED' in r for r in live))
         query = reader.command('record','MARK ','MARK DONE')
         for _ in range(2):
             out.clear()
@@ -432,6 +432,14 @@ class ActualLuaTests(unittest.TestCase):
             self.assertEqual([r.removeprefix('MARK ERR_ENTRY ') for r in out if 'ERR_ENTRY ' in r],
                              [r.removeprefix(reader.ERR_PREFIX) for r in live])
         lua.execute("assert(shared.ErrorLog.seq==8 and #shared.ErrorLog.entries==8 and fc.errors.Binding_ResearchApply)")
+        lua.execute("""fc.Emit({owner=0,cityID=1,reference='REF1',kinds={'D'},cause='FIXTURE_FACT'})
+          fc.Flush();bindings.Flush();fire()""")
+        out.clear()
+        lua.execute(query)
+        repeated = [r.removeprefix('MARK ERR_ENTRY ') for r in out if 'ERR_ENTRY ' in r]
+        self.assertEqual(repeated, [r.removeprefix(reader.ERR_PREFIX).replace(' label=', ' occurrences=2 label=')
+                                    for r in live])
+        self.assertTrue(all(reader.ERR_PATTERN.fullmatch(reader.ERR_PREFIX + r) for r in repeated))
         lua.execute("for i=1,35 do SPCSafeCallbacks.Record(shared,'Test.'..i,'root cause')end")
         out.clear()
         lua.execute(query)

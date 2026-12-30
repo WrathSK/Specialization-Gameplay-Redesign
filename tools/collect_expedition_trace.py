@@ -82,7 +82,9 @@ class Session:
         self.gate_total = 0
         self.errors = 0
         self.retained_errors = 0
-        self.error_sequences = set()
+        self.error_sequences = {}
+        self.delivery_last = OrderedDict()
+        self.delivery_truncated = False
         self.hd_total = 0
         self.hd_dropped = 0
         self.meta_counts = {}
@@ -121,6 +123,20 @@ class Session:
             self.highest_sequence = max(self.highest_sequence, int(f['seq']))
         self.stages[stage] += 1
         self.record_total += 1
+        if stage == 'FACT_DELIVERY' and f.get('seq', '').isdigit():
+            # A live tail can precede an older snapshot. Keep each writer's
+            # latest observation in its own load, never infer missing results.
+            key = (self.trace_epoch, f.get('gp'), f.get('deliveryEpoch'), f.get('deliveryConsumer'))
+            previous = self.delivery_last.get(key)
+            if previous is None or int(f['seq']) > int(previous['seq']):
+                self.delivery_last[key] = {k: f[k] for k in (
+                    'seq', 'gp', 'deliveryEpoch', 'deliveryConsumer', 'turn', 'deliveryBatch',
+                    'deliveryTicket', 'relatedTicket', 'phase', 'heldCount', 'deliveryScope',
+                    'owner', 'city', 'deliveryCause', 'reason') if k in f}
+                self.delivery_last.move_to_end(key)
+                if len(self.delivery_last) > 32:
+                    self.delivery_last.popitem(last=False)
+                    self.delivery_truncated = True
         if stage in ('PLAYTEST_TREASURY', 'PLAYTEST_POSITION', 'PLAYTEST_PROBE_STATUS'):
             if f.get('eventTruncated') == 'true':
                 self.alert('PLAYTEST_BOUNDARY_TRUNCATED point=%s context=%s' %
@@ -193,20 +209,25 @@ class Session:
     def add_error(self, line, retained):
         # Both forms passed the reader's fixed ERR_PATTERN. Sequence identity
         # belongs to this load, not the message text or the collection time.
-        seq = int(reader.ERR_PATTERN.fullmatch(line).group(1))
-        if seq in self.error_sequences:
+        match = reader.ERR_PATTERN.fullmatch(line)
+        seq, count = int(match.group(1)), int(match.group(2) or 1)
+        previous = self.error_sequences.get(seq, 0)
+        if count <= previous:
             return None
         if retained and seq > max(self.error_sequences, default=0) + 1:
             self.alert('ERROR_LOG_GAP epoch=%s next=%d' % (self.trace_epoch, seq))
-        self.error_sequences.add(seq)
+        self.error_sequences[seq] = count
         if len(self.error_sequences) > reader.MAX_ERROR_ENTRIES:
-            self.error_sequences.remove(min(self.error_sequences))
-        if retained:
+            del self.error_sequences[min(self.error_sequences)]
+        if previous:
+            # A larger cumulative count updates one existing entry.
+            self.event('error_count', trace_epoch=self.trace_epoch, seq=seq, occurrences=count)
+        elif retained:
             self.retained_errors += 1
         else:
             self.errors += 1
         stamp = datetime.now(timezone.utc).strftime('%H:%M:%S')
-        self.records.write(stamp + (' err-snapshot ' if retained else ' err ') + line + '\n')
+        self.records.write(stamp + (' err-count ' if previous else ' err-snapshot ' if retained else ' err ') + line + '\n')
         self.records.flush()
         return ('[retained] ' if retained else '') + line
 
@@ -277,6 +298,13 @@ class Session:
         lines.append('hd_prints: %d (dropped by reader: %d)' % (self.hd_total, self.hd_dropped))
         lines.extend(self.memory.summary())
         lines.extend(self.timing.summary())
+        if self.delivery_last:
+            lines.append('fact_delivery_scope: last observed held count per writer and Gameplay load. Check trace gaps before interpreting.')
+            for (epoch, *_), row in self.delivery_last.items():
+                lines.append('fact_delivery_last: traceEpoch=%s ' % epoch +
+                             ' '.join('%s=%s' % kv for kv in row.items()))
+            if self.delivery_truncated:
+                lines.append('fact_delivery_summary_truncated: latest 32 shown. See records.log for earlier loads.')
         if self.boundary_rows:
             lines.append('playtest_boundary_scope: removable read-only samples; balances and positions are observations, not posting-origin or gameplay proof')
             for row in self.boundary_rows:

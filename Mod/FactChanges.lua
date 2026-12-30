@@ -49,7 +49,7 @@ local function transfer(value,owner,city)
  assert(city==nil or owner==value.owner and city==value.city,'FACT_TRANSFER_CITY')
  return {owner=value.owner,city=value.city,oldOwner=value.oldOwner}
 end
-function M.New(shared)
+function M.New(shared,onDelivery)
  local previous=shared.FactChanges
  if previous and type(previous.Close)=='function'then previous.Close()end
  M.epoch=(M.epoch or 0)+1
@@ -169,7 +169,16 @@ function M.New(shared)
   d.retained=d.retained-1;return true
  end
  local function install(consumer,entry)
-  for _,old in ipairs(entry.replaces)do remove(consumer,old)end
+  for _,old in ipairs(entry.replaces)do
+   -- Do not invoke observers inside a reservation. Carry just the refused
+   -- ticket numbers across same-scope coalescing until the next result.
+   if onDelivery and (old.error or old.previous)then
+    entry.previous=entry.previous or {}
+    if old.error then entry.previous[#entry.previous+1]=old.row.sequence
+    else for _,ticket in ipairs(old.previous)do entry.previous[#entry.previous+1]=ticket end end
+   end
+   remove(consumer,old)
+  end
   entry.replaces=nil
   consumer.deliveries[entry.key]=entry;consumer.byScope[entry.scope]=consumer.byScope[entry.scope] or {}
   consumer.byScope[entry.scope][entry.batch]=entry;d.retained=d.retained+1
@@ -324,25 +333,48 @@ function M.New(shared)
   end
   return woke
  end
- local function finish(consumer,entry,ok,result,prior)
+ local function report(consumer,entry,phase,reason,related)
+  local row=entry.row
+  pcall(onDelivery,phase,consumer.name,d.epoch,row.sequence,entry.batch,row.player,row.city,row.cause,
+   consumer.failures,reason,related)
+ end
+ local function reportResult(consumer,entry,phase,reason)
+  if entry.previous then
+   for _,ticket in ipairs(entry.previous)do report(consumer,entry,'SUPERSEDED',nil,ticket)end
+   entry.previous=nil
+  end
+  report(consumer,entry,phase,reason)
+ end
+ local function finish(consumer,entry,ok,result,prior,reason)
   -- Reentrant Emit/Close owns the newer entry.
   if d.closed or consumer.deliveries[entry.key]~=entry then return end
   local event={delivery={epoch=d.epoch,consumer=consumer.name,ticket=entry.row.sequence}}
   if ok and d.AcceptsReceipt(event,result)then
    if prior and result.status=='REGISTERED'then
     for _,item in ipairs(prior)do
-     if item.claim.covered and item.entry.state=='HELD'then remove(consumer,item.entry)end
+     if item.claim.covered and item.entry.state=='HELD'then
+      local removed=remove(consumer,item.entry)
+      if removed and onDelivery then report(consumer,item.entry,'COVERED',nil,entry.row.sequence)end
+     end
     end
    end
    remove(consumer,entry)
+   if onDelivery and (entry.error or entry.previous)then
+    reportResult(consumer,entry,result.status,result.reason)
+   end
   else
+   local safe,text=pcall(tostring,result)
+   local detail=not ok and (safe and text:sub(1,180) or 'FACT_CALLBACK_FAILED') or reason
    if not entry.error then consumer.failures=consumer.failures+1
     -- B576 (Advisor S5): the ticket's first cause, once, before a later generic summary.
-    SPCSafeCallbacks.Record(shared,'FactDelivery:'..consumer.name,ok and 'FACT_DELIVERY_UNACKNOWLEDGED' or result)
+    local row=entry.row
+    local message=ok and ('FACT_DELIVERY_UNACKNOWLEDGED owner='..tostring(row.player or 'ALL')
+     ..' city='..tostring(row.city or 'ALL')..' cause='..row.cause..(detail and ' reason='..detail or '')) or result
+    SPCSafeCallbacks.Record(shared,'FactDelivery:'..consumer.name,message)
    end
-   local safe,text=pcall(tostring,result)
-   entry.error=not ok and (safe and text:sub(1,180) or 'FACT_CALLBACK_FAILED') or 'FACT_DELIVERY_UNACKNOWLEDGED'
+   entry.error=not ok and detail or 'FACT_DELIVERY_UNACKNOWLEDGED'
    entry.state='HELD'
+   if onDelivery then reportResult(consumer,entry,'HELD',detail or entry.error)end
   end
   if consumer.ordered then d.errors[consumer.name]=consumer.failures>0 and 'FACT_DELIVERY_UNACKNOWLEDGED' or nil end
  end
@@ -387,12 +419,12 @@ function M.New(shared)
      if entry.row.causes[cause]then cities,prior=priorCities(consumer,entry,snapshot);break end
     end
    end
-   resolve=function(receipt,holder)
+   resolve=function(receipt,holder,reason)
     if resolved then return end;resolved=true
     local current=consumers[name];local received=current and current.deliveries[key]
     if received and received.row.sequence==ticket then
      if holder and not received.holder then received.holder=holder end
-     finish(current,received,true,receipt,prior)
+     finish(current,received,true,receipt,prior,reason)
     end
    end
   end

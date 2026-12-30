@@ -30,7 +30,7 @@ end
   if value==nil then return 'NONE'end
   if type(value)=='boolean' or type(value)=='number'then return tostring(value)end
   if type(value)~='string'then return 'UNKNOWN'end
-  return (value:match('(CN_[A-Z0-9_]+)') or value:match('([A-Z][A-Z0-9_]+)$') or 'READ_ERROR'):sub(1,48)
+  return (value:match('(CN_[A-Z0-9_]+)') or value:match('(NETWORK_[A-Z0-9_]+)') or value:match('([A-Z][A-Z0-9_]+)$') or 'READ_ERROR'):sub(1,48)
  end
 function M.Start(P,shared,trace,onNetwork,onWait)
  local store=assert(shared.CityProgressionStore,'CN_STORE_REQUIRED')
@@ -191,21 +191,22 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   end
   return out
  end
- local function network(batch,pid)
-  if batch.networkFailed then error(batch.networkFailed,0)end
-  if batch.network then return batch.network end
+ local function readNetwork(batch,pid)
   local bridge=assert(shared.NetworkBridge,'CN_NETWORK_UNAVAILABLE');local input=bridge.Input(pid)
-  if input.validity=='CONFIRMED_INVALID' then batch.network={input=input,recipients={}};return batch.network end
+  if input.validity=='CONFIRMED_INVALID' then return {input=input,recipients={}}end
   -- The current Bridge already owns a follow-up for its own pending proof.
   batch.proofPending=bridge.ready and input.revalidation=='NEEDS_REVALIDATION'
-  local current=bridge.CurrentCultureBatch(pid,batch.selection)
-  assert(current.input.validity=='VERIFIED' and (current.input.effectAvailability=='AVAILABLE' or current.input.continuityOnly),'CN_NETWORK_PENDING')
-  batch.network=current;return current
+  local current,wait=bridge.CurrentCultureBatch(pid,batch.selection)
+  if wait then return nil,wait end
+  if current.input.effectAvailability~='AVAILABLE' and not current.input.continuityOnly then return nil,'CN_NETWORK_PENDING'end
+  return current
  end
  local function plan(batch,pid,c,old)
   local kind,plot=anchor(batch,pid,c);local p={kind=kind,plot=plot,n=0,set={},sources={},contributors={},contributions={},provenance={}}
   if not kind then return p end
-  local view=network(batch,pid)
+  if batch.networkWait then return nil,batch.networkWait end
+  if batch.networkFailed then error(batch.networkFailed,0)end
+  local view=batch.network
   local restoring=old and old.loaded
   -- Restored bits describe the aggregate, never the contributing sources.
   assert(not restoring or not view.input.continuityOnly,'CN_COLD_TOPOLOGY_PENDING')
@@ -274,7 +275,8 @@ function M.Start(P,shared,trace,onNetwork,onWait)
  local function reconcile(batch,pid,c)
   local id=c:GetID();local k=key(pid,id);local reference=ref(c);local old=d.records[k]
   if old and old.reference~=reference then clear(c);d.records[k]=nil;dependents.Remove(pid,id);old=nil end
-  local ok,p=pcall(plan,batch,pid,c,old)
+  local ok,p,wait=pcall(plan,batch,pid,c,old)
+  if wait then ok,p=false,wait end
   local view=batch.network
   local pending=batch.networkFailed or view and view.input.continuityOnly
   local previousFailure=old and old.writeUnconfirmed
@@ -295,6 +297,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
      for id,f in pairs(old.provenance or {})do provenance[id]={reference=f.reference,status=f.status=='UNKNOWN' and 'UNKNOWN' or 'RETAINED'}end
      old.provenance=provenance
     end
+    if wait then return wait end
     error(reason,0)
    end
   end
@@ -366,14 +369,14 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   -- Real gameplay events/publications can initialize after a missed UI load event.
   if not taking and scope and scope.player~=nil and (not P.IsTestPlayer(scope.player) or isolated(scope.player))then return false end
   if d.busy then
-   if taking then return false end
+   if taking then return false,'FACT_OWNER_BUSY'end
    if scope and scope.changed then for cid in pairs(scope.changed)do d.Mark(scope.player,cid)end
    else d.Mark(scope and scope.player,scope and scope.city)end
    return false
   end
   d.busy=true;d.error=nil;d.failure=nil
   local phase='DEFINITION_VALIDATION';local failureOwner,failureCity
-  local good,why=pcall(function()
+  local good,why,reason=pcall(function()
    validate()
    if not initialized then
     -- Preserve current owned installed values until reliable topology/source facts.
@@ -398,7 +401,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    end
    return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
     if isolated(pid)then return true end
-    local accepted=true
+    local accepted,first=true
     phase='PLAYER_RECONCILIATION';failureOwner=pid;failureCity=nil
     local changed=scope and (scope.changed or scope.city~=nil and {[scope.city]=true})
     local affected={};local indexed=true
@@ -408,8 +411,17 @@ function M.Start(P,shared,trace,onNetwork,onWait)
      if prior then for cid in pairs(prior)do affected[cid]=true end else indexed=false end
     end end end
     local batch={facts={},sources={},selection=changed and indexed and {sources=changed,targets=affected}or nil}
-    local viewOk,view=pcall(network,batch,pid);if not viewOk then batch.networkFailed=tostring(view)end;local ids={}
-    d.playerError=d.playerError or {};d.playerError[pid]=not viewOk and tostring(view):sub(1,180) or nil
+    local read,view,wait=pcall(readNetwork,batch,pid)
+    local viewOk=read and not wait
+    batch.network=viewOk and view or nil
+    batch.networkWait=wait
+    batch.networkFailed=wait or not read and tostring(view) or nil
+    -- An anchor loss may still withdraw the effect below. That withdrawal
+    -- cannot turn a failed Bridge read into a successful delivery.
+    if not read then accepted=false;first=batch.networkFailed end
+    local complete=viewOk and not view.input.continuityOnly
+    local ids={}
+    d.playerError=d.playerError or {};d.playerError[pid]=batch.networkFailed and batch.networkFailed:sub(1,180) or nil
     if changed and indexed and viewOk and view.scoped==true then
      for cid in pairs(view.candidates)do
       if d.records[key(pid,cid)]or view.recipients[cid]or scope.city==cid then ids[cid]=true end
@@ -440,19 +452,23 @@ function M.Start(P,shared,trace,onNetwork,onWait)
         local applied,why=pcall(reconcile,batch,pid,c)
         if trace then pcall(observe,pid,c,previous)end
         if not applied then error(why,0)end
+        if why or d.errors[k]then complete=false
+        elseif taking and scope and scope.onReconciled then scope.onReconciled(pid,c,cid)end
+        return why
        else d.records[k]=nil;dependents.Remove(pid,cid);d.errors[k]=nil;forgetSource(pid,cid)end
       end)
-      if not ok then
+      if not ok or err then
        d.errors[k]=tostring(err):sub(1,180)
-       local reason=diagnosticCode(batch.networkFailed)
-       local expected=batch.proofPending and err==batch.networkFailed
-        and (reason=='CN_NETWORK_PENDING' or reason=='NETWORK_REFRESH_PENDING' or reason=='NETWORK_FACTS_PENDING')
-       if not expected then accepted=false end
+       complete=false
+       -- Only a returned wait with a Bridge-owned follow-up is accounted
+       -- for. A thrown error never becomes a wait by matching its text.
+       if not ok or not batch.proofPending then accepted=false;first=first or d.errors[k]end
       end
      end
     end
-    health(pid,not viewOk and diagnosticCode(view) or 'CN_READY')
-    return accepted
+    if taking and scope and scope.coverage then scope.coverageConfirmed=complete end
+    health(pid,viewOk and 'CN_READY' or wait or diagnosticCode(view))
+    return accepted,first
    end,taking)
   end)
   d.busy=false;d.error=not good and tostring(why):sub(1,180) or nil
@@ -461,10 +477,10 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    d.failure.owner=failureOwner;d.failure.city=failureCity
    health(scope and scope.player,d.failure.errorCode,d.failure)
   end
-  return good and why==true
+  return good and why==true,d.error or reason
  end
  function d.Audit(scope)audit(scope,false)end
- function d.AcceptFact(scope)return audit(scope,true)end
+ d.AcceptFact=SPCRuntimeWork.OrderedAudit(shared,audit)
  -- The successful Insight writer actively calls this in the same event.
  -- History is an effect input, not a topology signature: update dependent cities
  -- directly, or request the outstanding route proof and let recovery notify us.

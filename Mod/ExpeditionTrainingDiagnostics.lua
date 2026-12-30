@@ -4,7 +4,8 @@ local M=SPCExpeditionTrainingDiagnostics
 local KEY='SPC_B205TrainingTrace'
 local keys={'specialization','potential','active','activeStatus','projectionRevision','diagnosticStatus','diagnosticErrorCode','diagnosticErrorClass','diagnosticErrorFile','diagnosticErrorLine','readErrorCode','readErrorClass','readPoint','writeStatus','recordType','capitalType','contractType','diffPath','diffCount','expectedType','actualType','expectedNumber','actualNumber','viewStage','canSign','capitalD','capitalS','capitalC','capitalR','requestedDelta','moneyError','moneyTolerance','moneyAccepted','balanceBefore','balanceAfter','principal','returnAmount','profitRate','probability','contractID','contractDomain','contractDue','contractStage','baseCapacity','baseInput','projectType','lockedPrice','paused','actualDelta','afterProgress','targetChanged','wonderType','wonderEra','wonderCount','eraCount','historyCoverage','historyRevision','templateCount','districtTemplateCount','errorCode','errorClass','errorFile','errorLine','errorSymbol','routeCount','sourceCount','centerCount','recipientCount','networkSwitch','networkCost','networkCostKinds','networkCostPending','relation','networkKind','workers','expected','releaseBranch','networkLayer','networkValidity','networkAvailability','networkInputRevision','networkDerivedFor','networkRevalidation','networkError','bridgeReady','readyToSelect','sleepVisible','sleepAllowed','wakeVisible','wakeAllowed','wakeLegacyAllowed','evaluationOrigin','signalOrigin','coreBusy','operationEvent','lastOperationHash','stage','context','previous','gp','ui','bridge','reader','readerLoad','turn','owner','city','population','phase','reservation','queued','born','completed','eventOwner','eventCity','eventKind','eventIndex','eventUnit','cancelled','unitIndex','unitHash','unitReverse','definitionCost','costModel','costStep','populationCost','spyCost','nativeCost','nativeProgress','queueSize','currentHash','markerIndex','markerHash','markerReverse','markerPresent','wanted','count','priorReader','loads','loadSequence','spyNativeCost','popSource','popEvents','popDelta','popTo','popSum','popMin','popMax','popTurn','readStatus','activityKey','teamKey','mode','activity','activitySampleTurn','awake','hold','sleep','operationEnum','ready','eligibility','eligibilityStatus','guardStatus','guardError','requested','attempted','reason','x','y','actualX','actualY','operationHash','reasonQueryStatus','reasonResultHint','reasonPermission','unitType','nativeResultType','nativeReasonStatus','nativeReasonCount','nativeReasonTruncated','nativeReason1','nativeReason2','nativeReason3','nativeReason4','nativeOwner','nativeUnit','nativeActivity','movesRemaining','maxMoves','nativeReady','spyOperation','spyEndTurn','ownerTurnActive','localPlayer','interfaceMode','sourceCity','targetOwner','targetCity','targetX','targetY','entryX','entryY','arrivalRoute','requestAction','requestResult','requestKey','requestAccepted','storeStatus','storeRevision','savedPhase','savedMatches','taskStart','taskDue','owned','releasePending','submitStatus','missionCategory','requestMission'}
 local extraKeys={'buildingMaintenance','districtMaintenance','unitMaintenance','wmdMaintenance','eventX','eventY','observationSeq','observationEpoch','observationCycle','point','lastVerifiedSeq','eventBatch','eventCount','eventTotal','eventTruncated','eventPublishCount','counterBatch','counterTotal','counterOther','counterRest','counterGroup','observerSide','observerErrors','packetSeq','packetTurn','packetSignal','packetEpoch','traceRole','throttleLimit','sampleSuppressed','sealed','loadBeforeSeal','loadSeen','notReady','writerState','controlState','goldBalance','goldYield','maintenance','commerceWrites','carrierGold','heldCount','senderResult','senderFailedTurn','senderTurn','senderTurnActive','networkSignal','routeSignal','buildingIndex','present','pillaged','carrierCount','unreadableCount','originalOwner',
- 'capacityRevision','capacityTotal','capacityUsed','cityCount','allocatedBefore','allocated','effectiveBefore','effective','residualBefore','residual','ledgerTurn','steps','tracked','viewResult','viewReason'}
+ 'capacityRevision','capacityTotal','capacityUsed','cityCount','allocatedBefore','allocated','effectiveBefore','effective','residualBefore','residual','ledgerTurn','steps','tracked','viewResult','viewReason',
+ 'deliveryConsumer','deliveryEpoch','deliveryTicket','deliveryBatch','deliveryCause','deliveryScope','relatedTicket'}
 for _,k in ipairs(extraKeys)do keys[#keys+1]=k end
 local changeOnly={REST_ACCESS=true,COMMERCE=true,COMMERCE_DOMAIN=true,NETWORK_PENDING=true,NETWORK_SIGNAL_STALE=true,NETWORK_RECEIVE_REJECT=true,NETWORK_RECEIVE_DROP=true,NETWORK_VERIFIED=true,NETWORK_SAMPLE_FAILED=true,CARRIER_PILLAGED_PRESENT=true,CARRIER_PILLAGE_CLEARED=true}
 local identityKeys={'owner','city','targetOwner','targetCity','targetX','targetY','sourceCity','networkKind','contractDomain','projectType','buildingIndex'}
@@ -295,7 +296,7 @@ function M.Training(P)
   a.Event('QUEUE_SAMPLE',c,nil,sample)
  end
  local function sync(sample,valid,allowed)
-  sample.eligibility=allowed;sample.reason=not valid and 'FACTS_INELIGIBLE' or not allowed and 'CAPACITY_UNAVAILABLE' or 'AVAILABLE'
+  sample.eligibility=allowed;sample.reason=sample.reason or not valid and 'FACTS_READ_FAILED' or not allowed and 'CAPACITY_UNAVAILABLE' or 'AVAILABLE'
   a.Record('TRAINING_SYNC_FACTS',sample)
  end
  return {Bind=bind,Turn=turnMark,Flush=function(pid)popFlush('POP_SUMMARY',pid)end,
@@ -512,6 +513,19 @@ end
 -- Open only optional result listeners. No service looks up the factory.
 function M.BindGameplay(P,out)
  local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
+ local delivery=listen('FACT_DELIVERY')
+ if delivery then
+  out.FactDelivery=function(phase,consumer,epoch,ticket,batch,owner,city,cause,held,reason,related)
+   local code
+   if reason then
+    local message=reason:match('^[^\r\n]*')
+    code=message:match('([A-Z][A-Z0-9]*_[A-Z0-9_]+)') or 'READ_ERROR'
+   end
+   delivery('FACT_DELIVERY',{phase=phase,deliveryConsumer=consumer,deliveryEpoch=epoch,deliveryTicket=ticket,
+    deliveryBatch=batch,owner=owner,city=city,deliveryScope=city and 'CITY' or owner and 'PLAYER' or 'GLOBAL',
+    deliveryCause=cause,heldCount=held,reason=code,relatedTicket=related})
+  end
+ end
  out.IndustryHistory=listen('INDUSTRY_HISTORY')
  out.IndustrySupport=listen('INDUSTRY_SUPPORT')
  out.Standardization=listen('INDUSTRY_TEMPLATES')

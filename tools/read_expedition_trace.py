@@ -38,7 +38,8 @@ ERR_PREFIX = '[SPC][ERR] '
 # Gameplay also has a scoped label with spaces. Its scope is part of
 # the label, so all 400 bytes of the original exception still fit.
 ERR_LABEL = r'(?:[A-Za-z0-9:_.-]{1,64}|CULTURE_INSIGHTS_READ [A-Za-z0-9:_.-]{1,30} CITY_LOOKUP)'
-ERR_PATTERN = re.compile(r'\[SPC\]\[ERR\] seq=(\d{1,9}) label=' + ERR_LABEL + r' [^\x00-\x1f]{1,400}$')
+ERR_PATTERN = re.compile(r'\[SPC\]\[ERR\] seq=(\d{1,9})(?: occurrences=([1-9][0-9]{0,15}))? label='
+                         + ERR_LABEL + r' [^\x00-\x1f]{1,400}$')
 MAX_ERROR_ENTRIES = 32  # SafeCallbacks.LOG_CAP, additional record-mode snapshot rows only.
 MAX_FRAMES = 16384
 PREFIX = '[SPC][B205][READ] '
@@ -178,7 +179,8 @@ if type(log)=='table' and type(log.entries)=='table' then
  for i=1,32 do
   local e=log.entries[i];if e==nil then break end;
   if type(e)=='table' and type(e.seq)=='number' and type(e.label)=='string' and #e.label<=64 and type(e.text)=='string' and #e.text<=400 then
-   out('ERR_ENTRY seq='..e.seq..' label='..e.label:gsub('%c',' ')..' '..e.text:gsub('%c',' '));
+   local repeated=type(e.count)=='number' and e.count>1 and (' occurrences='..string.format('%.0f',e.count)) or '';
+   out('ERR_ENTRY seq='..e.seq..repeated..' label='..e.label:gsub('%c',' ')..' '..e.text:gsub('%c',' '));
   end;
  end;
 end;

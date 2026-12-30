@@ -102,11 +102,47 @@ class ReturnedSource(unittest.TestCase):
 
     def test_sync_rejection_records_the_reason_code(self):
         runtime(capture=True).execute("""
+        local read=shared.EffectiveFacts.Read
+        shared.EffectiveFacts.Read=function(pid,c)
+         local f=read(pid,c);f.active=3;return f
+        end
+        assert(not request(home,'SYNC','below_IV').eligible)
+        local denial=rows[#rows].row
+        assert(denial.active==3 and denial.reason=='CULTURE_ACTIVE_IV_REQUIRED' and not denial.readErrorCode)
+        shared.EffectiveFacts.Read=read
         home.s.values.TOKEN='FOREIGN_TOKEN'
         assert(not request(home,'SYNC','sync_D').eligible)
         local hit
         for _,r in ipairs(rows)do if r.stage=='TRAINING_SYNC_FACTS' and r.row.requestKey=='sync_D' then hit=r.row end end
-        assert(hit and hit.reason=='FACTS_INELIGIBLE' and hit.readErrorCode=='PROGRESSION_BINDING_CONFLICT',hit and tostring(hit.readErrorCode))
+        assert(hit and hit.reason=='FACTS_READ_FAILED' and hit.readErrorCode=='PROGRESSION_BINDING_CONFLICT',hit and tostring(hit.readErrorCode))
+        """)
+
+    def test_known_lower_level_is_ineligible_and_reservation_stays_strict(self):
+        runtime().execute("""
+        local read=shared.EffectiveFacts.Read
+        for i,level in ipairs({0,3})do
+         shared.EffectiveFacts.Read=function(pid,c)
+          local f=read(pid,c);f.active=level;return f
+         end
+         assert(not request(home,'SYNC','lower'..i).eligible)
+         assert(not shared.ExpeditionTraining.lastSyncFailure)
+        end
+        local r=request(home,'RESERVE','denied')
+        assert(not r.reserved and r.error=='CULTURE_ACTIVE_IV_REQUIRED' and teamWrites==0)
+        shared.EffectiveFacts.Read=read
+        assert(request(home,'SYNC','restored').eligible)
+        """)
+
+    def test_native_message_before_stack_keeps_the_fact_failure(self):
+        runtime().execute(r"""
+        shared.EffectiveFacts.Read=function()
+         error("PROGRESSION_HELD\nstack traceback:\n\tMod/ExpeditionTraining.lua:91: in function 'eligible'",0)
+        end
+        assert(not request(home,'SYNC','held').eligible)
+        local e=shared.ExpeditionTraining.lastSyncFailure
+        assert(e.reason=='PROGRESSION_HELD' and e.detail:find('PROGRESSION_HELD',1,true))
+        assert(request(home,'RESERVE','held_reserve').error==e.reason)
+        assert(teamWrites==0)
         """)
 
 

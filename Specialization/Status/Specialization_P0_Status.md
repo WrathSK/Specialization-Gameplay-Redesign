@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1313
-Implementation Build: develop B627.655 / modinfo655. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0233
+Status Revision: S1314
+Implementation Build: develop B628.656 / modinfo656. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
 Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
@@ -13,14 +13,35 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B627.655](#b627-meaning) adopts per-work Meaning for all nine domains and six yields, including Culture from Government Plaza and Diplomatic Quarter. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
-| Source and installation | Develop is [B627.655 / modinfo655](#b627-meaning-packages). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
+| Objective | [B628.656](#b628-delivery) distinguishes startup waits, refusals and true failures, and accounts for proven Culture deliveries. [B627 Meaning](#b627-meaning) covers all nine domains. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
+| Source and installation | Develop is [B628.656 / modinfo656](#b628-delivery). The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | [Remaining comparisons](Playtest_Backlog.md#meaning-work-trial) cover independent city settlement, Culture, two buildings, slot tooltips, movement, withdrawal and theming. No repeat of the accepted Science view requested. |
+| Owner test | Combine the next [ordinary load capture](Playtest_Backlog.md#other-observations) with [remaining Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) on a suitable develop build. No repeat of the accepted Science view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Local validation of the approved migration. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Local validation of delivery, readiness and diagnostic changes. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b628-delivery"></a>
+### Startup fact delivery and Culture network confirmation (S1314)
+
+**Owner scope · B628.656 on develop.** Continue the reviewed B621/B626 log investigation through accurate refusal causes, removable observation and a decision on Culture's outstanding city deliveries. Leave icons for a visible reproduction. Keep B626 installed and combine the outstanding B627 checks with the next suitable playtest.
+
+**Runtime Impact Contract · L3 · T01/T02/T04/T05/T08.** District changes and capacity still invalidate and notify through FactChanges. Bindings ask each writer for its own result. Keep the first refusal and original scope, distinguish a missing method from a waiting or failed writer, and observe its disposition through the existing optional B205 channel. Use typed Bridge availability for Culture, preserve confirmed reductions and real errors, and distinguish ordinary training ineligibility from read failures. No observer may decide an acknowledgement. No save field, transaction, native hook, route request, new retry, extra city traversal or change of effect rules.
+
+Only a verified whole-player network publication can cover older Culture city work. Require actual reconciliation, matching Store identity, current complete proof and success across the affected recipients. Reuse the existing bounded delivery slots and traversal. Keep uncertain, failed, superseded and unvisited work distinct. Compare cold player and city notifications, a changed holder, dependent loss, reentrant publication and a repeated idle window, with and without observation. Retain the earlier transfer uncertainty and the [B626 evidence limits](#b626-meaning-acceptance).
+
+**Native observations.** Two [B621 sessions](#b621-meaning-hd) and [B626](#b626-meaning-acceptance) retained the same three pairs of messages. On B626, sequences 95–98 showed four cities waiting for initial routes. Sequence 99 lost the reason in the aggregate health message. Load was seen at 105, the next district signal at 115, verified routes at 117 and Culture network readiness at 126. These points do not date the six retained errors. All 19 training samples carrying `FACTS_READ_ERROR` across those three sessions had known active levels below IV. No missed settlement is established.
+
+**Local reproduction.** In separate Lua 5.1 runs with B621, B626 and B627, a player-wide district signal and four city signals could both produce the same six retained messages. The former closed after owner confirmation and Great Work readiness. The latter held four Culture city receipts through 100 idle publications. A separate capacity change before first proof also held one Culture receipt while both sampled effects were correct. This matches the earlier [4B observation](#network-research-receipts). The ordering is simulated.
+
+**Implementation.** [Bindings](../../Mod/FactConsumerBindings.lua) preserve the actual ordered refusal and distinguish absent methods from unsuccessful calls. [FactChanges](../../Mod/FactChanges.lua) retains bounded scope and cause details. The optional [listener](../../Mod/ExpeditionTrainingDiagnostics.lua) receives scalar delivery outcomes only. The [collector](../../tools/README.md#fixed-expedition-diagnostic-read-b205) preserves increasing occurrence counts, links replaced and covered tickets, and shows the last observed count by load and writer. Timed reader and Dialogue readiness now come from their own initialization state. Training separates ordinary denial from a genuine failed read and keeps the first message before the native stack.
+
+**Culture.** [Bridge](../../Mod/NetworkBridge.lua) returns pending state directly. [CultureNetwork](../../Mod/CultureNetwork.lua) can now witness an older city in the existing full proof pass. A thrown error with the same wording still fails delivery, even if confirmed anchor loss withdraws an effect. The [new comparisons](../../DevelopmentTests/test_fact_delivery_resolution.py) show 12 → 5 → 0 held receipts across four district updates, network confirmation and Great Work readiness. For five cities the full pass read five city facts and one Store token with one held city, then five facts and no tokens on the next clean pass. Incomplete history retained the prior contribution and the earlier duty. A confirmed source downgrade reduced the capital from two contributions to one. Global work, replacement holders, a failed receiver, a missing visit, superseding work and a stale proof remained distinct.
+
+**Fixture review.** The prior Commerce test started with five unrelated missing owners whose errors had been combined across different causes. The [fixture](../../DevelopmentTests/test_refactor_s4b.py) now declares those omitted services explicitly and provides the current destruction hook for the quotation case. The [quiet-wait assertion](../../DevelopmentTests/test_network_commerce_contracts.py) starts with zero failures and zero held obligations. No Commerce logic changed.
+
+**B628.656 · 2026-12-30 · LOCAL_SIMULATION_PASS · USER_GAME_TEST_REQUIRED.** CurrentGameplay passed 603/603 with 2,002 Lua 5.1 instances, stable read-only inputs, no skips and no new static alarms. The 947-file input SHA256 was `387928c302341e525de1cfd8c626744b0295a60eaa496d657378dfb4d26372d3` (local artifact `CurrentGameplay-2ee903cc58a54e8193e201a5528b1596`). Overlapping focused runs passed 144/144 for effects and delivery and 146/146 for diagnostics, isolation and training. [Next ordinary playtest](Playtest_Backlog.md#other-observations) remains separate. The installed 322 B626 files, 310 stable backup files and 320 outgoing B621 backup files matched their receipts.
 
 <a id="b627-meaning-packages"></a>
 ### Meaning package verification on B627.655 (S1313)

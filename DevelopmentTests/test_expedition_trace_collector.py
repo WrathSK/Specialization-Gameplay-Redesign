@@ -195,13 +195,59 @@ class CollectorTests(unittest.TestCase):
         self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
         for n in range(9, 73):
             self.session.add_error(reader.ERR_PREFIX + 'seq=%d label=DevelopmentInvestment cause' % n, True)
-        self.assertEqual(self.session.error_sequences, set(range(41,73)))
+        self.assertEqual(self.session.error_sequences, dict.fromkeys(range(41,73), 1))
         self.assertEqual(self.session.alerts, ['ERROR_LOG_GAP epoch=one next=9'])
+
+    def test_larger_snapshot_count_is_not_another_error_or_replay(self):
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
+        def send(n):
+            count = ' occurrences=%d' % n if n > 1 else ''
+            row = 'seq=1%s label=FactBinding:ResearchChair.AcceptFact FACT_OWNER_BUSY' % count
+            return self.session.add_error(reader.ERR_PREFIX + row, n > 1)
+        self.assertTrue(send(1))
+        self.assertTrue(send(4))
+        self.assertIsNone(send(3))
+        self.assertIsNone(send(4))
+        self.assertIsNone(send(1))
+        self.assertEqual((self.session.errors, self.session.retained_errors), (1, 0))
+        self.assertEqual(self.session.error_sequences, {1: 4})
+        log = (self.session.directory / 'records.log').read_text()
+        self.assertEqual(log.count(' err-count '), 1)
+        self.assertIn('occurrences=4', log)
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=two')
+        self.assertTrue(send(2))
+        self.assertEqual(self.session.error_sequences, {1: 2})
+
+    def test_delivery_summary_respects_sequence_and_load_with_a_bounded_history(self):
+        def add(seq, phase, held, gp='a'):
+            record = (reader.TRAIN_PREFIX + 'seq=%d stage=FACT_DELIVERY gp=%s deliveryEpoch=1 '
+                      'deliveryConsumer=Binding_CultureNetwork deliveryScope=CITY deliveryTicket=7 '
+                      'owner=0 city=5 phase=%s heldCount=%d' % (seq, gp, phase, held))
+            self.assertEqual(collector.train_line(snap(seq, record)), record)
+            self.session.add(record, 'snap')
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
+        add(8, 'COVERED', 0)
+        add(7, 'HELD', 1)
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=two')
+        add(1, 'HELD', 1)
+        self.session.summary('END')
+        text = (self.session.directory / 'summary.txt').read_text()
+        self.assertIn('fact_delivery_last: traceEpoch=one seq=8', text)
+        self.assertIn('phase=COVERED heldCount=0', text)
+        self.assertIn('fact_delivery_last: traceEpoch=two seq=1', text)
+        self.assertIn('phase=HELD heldCount=1', text)
+        self.assertNotIn('seq=7 ', text)
+        for i in range(33):
+            add(i+2, 'HELD', 1, gp=str(i))
+        self.assertEqual(len(self.session.delivery_last), 32)
+        self.assertTrue(self.session.delivery_truncated)
 
     def test_retained_errors_have_their_own_bounded_snapshot_budget(self):
         entry = 'ERR_ENTRY seq=1 label=FactBinding:ResearchApply.AcceptFact refused'
         for rows, why in [([entry]*33, 'OUTPUT_RECORD_LIMIT'),
-                          (['ERR_ENTRY seq=1 label=invalid/name refused'], 'ERROR_ENTRY_INVALID')]:
+                          (['ERR_ENTRY seq=1 label=invalid/name refused'], 'ERROR_ENTRY_INVALID'),
+                          (['ERR_ENTRY seq=1 occurrences=0 label=Test bad'], 'ERROR_ENTRY_INVALID'),
+                          (['ERR_ENTRY seq=1 occurrences=2.3 label=Test bad'], 'ERROR_ENTRY_INVALID')]:
             with self.subTest(why=why):
                 capture = self.actual_capture(FakeClock(), [rows], [])
                 with self.assertRaisesRegex(reader.CaptureError, why):

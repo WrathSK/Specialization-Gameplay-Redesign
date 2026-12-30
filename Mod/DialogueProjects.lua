@@ -19,6 +19,7 @@ function SPCDialogueProjects.Start(P,shared)
  local function key(pid,id)return tostring(pid)..':'..tostring(id)end
  -- B395: owner readiness follows confirmed Store readiness, not a possibly missed UI Sync/load.
  -- Repeated explicit causes are O(1) after initialization; no idle recovery scan.
+ function d.IsReady()return ready end
  local function initialize()
   if ready then return true end
   local ok,status=pcall(function()return store.HistoryStartStatus()end)
