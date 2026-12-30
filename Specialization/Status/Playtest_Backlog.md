@@ -4,6 +4,8 @@ Document Owner: Codex
 
 ## Current playtest
 
+**Paused by the Owner on B628.656.** [Turn 4 incident](Specialization_P0_Status.md#b628-paused). An unbound Expedition appeared immediately after 外交办 (Chancery) and the Owner could not end the turn. Boston showed a checked box with no network details. Keep the checkpoint before the Chancery separate from any later save. No further playtest is requested. The comparisons below remain open.
+
 <a id="meaning-work-trial"></a>
 ### B627.655 Meaning on individual Great Works
 
@@ -24,11 +26,13 @@ The [implementation decision](../Architecture/v2/P0_L2_Meaning.md#meaning-by-wor
 
 The two [B621 captures](Specialization_P0_Status.md#b621-meaning-hd) and the [B626 capture](Specialization_P0_Status.md#b626-meaning-acceptance) contain the same six retained errors. They lack city and original event time. The [B628 investigation](Specialization_P0_Status.md#b628-delivery) reproduced several possible orders locally. Track the seven size-22 unit icon lookup errors separately if a missing icon is seen.
 
-**B628.656 combined session.** Combine this check with the [remaining Meaning comparisons](#meaning-work-trial). Keep the normal [collector](../../tools/README.md#fixed-expedition-diagnostic-read-b205) running from before load through the first normal turn and any reload. Leave the development panel closed. No special timing, transfer or forced failure is required. Review `FACT_DELIVERY` by load and writer for ResearchChair, CultureAesthetic and CultureNetwork. Link each held city to its own later result or a current covering ticket. Check the last observed held count and any gaps. Compare reader readiness, Dialogue readiness and Expedition eligibility with their own evidence. A remaining count calls for investigation. A zero count alone cannot prove income or UI freshness.
+**B628.656 load capture.** All 24 observed holds cleared across [two turn 4 loads](Specialization_P0_Status.md#b628-paused). The capture ended before turn 5. After acceptance resumes, keep the normal [collector](../../tools/README.md#fixed-expedition-diagnostic-read-b205) running through a turn change when convenient. Check later holds by load, writer, city and ticket. A zero count alone cannot prove income or UI freshness.
+
+**Expedition blocker.** A future fix must leave the Chancery reward with an ordinary Spy and preserve the free promotion and Spy capacity. Check turn completion and independent Culture IV training, source binding and dispatch. Avoid assigning the accidental unit a training source. A team losing its archive is a separate case.
 
 [B621.649, 2026-12-29](Specialization_P0_Status.md#b621-playtest) confirmed the sampled reception costs and the 6/22 → 4/22 HUD update on loss. The Owner saw the expected switch reset on same-turn recapture after a Cheat Panel transfer. [S1300](Specialization_P0_Status.md#b621-capture-review) fixed dropped binding labels in the collector and reproduced one possible handover window locally. If a return occurs again, keep the session through the next verified route publication. Compare old and new city IDs, production causes, binding results and later receipts. A retained error's timestamp is its collection time. The B621 refresh failure at the old ID and the four final receipts remain unresolved.
 
-**Next regular playtest.** The Owner will check the [B622.650 layout](Specialization_P0_Status.md#network-city-details) during the next session that includes it. B626 includes this change. Check the separate 专业网络 heading, switch, signed amenity total and source lines in the normal city details tab. Include a city with no specialization or route, a contributing city, a trade hub and a mixed free/paid type if available. Check long city names and multiple sources at normal UI scale. Both actions should show the same forecast. Pause should restore only the confirmed charge. Compare retained and revalidated results when routes change. Keep native city-panel refresh latency separate from the Gameplay readback.
+**Network layout failed in Boston.** After a correction, check the [B622.650 layout](Specialization_P0_Status.md#network-city-details) in the normal city details tab. Confirm the separate 专业网络 heading, reception state beside the switch, signed amenity total and source lines. Include a city with no specialization or route, a contributing city, a trade hub and a mixed free/paid type if available. Check long city names and multiple sources at normal UI scale. Both actions should show the same forecast. Pause should restore only the confirmed charge. Compare retained and revalidated results when routes change. Keep native city-panel refresh latency separate from the Gameplay readback.
 
 **Other checks when the situation occurs.** No separate session requested.
 

@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1316
+Status Revision: S1317
 Implementation Build: develop B628.656 / modinfo656. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -16,11 +16,28 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Objective | [B628.656](#b628-delivery) distinguishes startup waits, refusals and true failures, and accounts for proven Culture deliveries. [B627 Meaning](#b627-meaning) covers all nine domains. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
 | Source and installation | [B628.656 / modinfo656](#b628-delivery-packages) is [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | Combine the B628 [ordinary load capture](Playtest_Backlog.md#other-observations) with [remaining Meaning comparisons](Playtest_Backlog.md#meaning-work-trial). No repeat of the accepted Science view requested. |
+| Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Temporary deployment verified. Await the Owner's game evidence. No game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Incident review only. Await approval before any change to runtime or deployment. No test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b628-paused"></a>
+### Chancery grant and missing network details on B628.656 (S1317)
+
+**2026-12-30 · USER_GAME_TEST_FAIL · Owner paused acceptance.** On turn 4 the Owner could not end the turn after an unbound Expedition appeared. The Boston screenshot shows “单位需要命令” and an incomplete network section. It does not identify the unit awaiting orders. The [Culture comparison](Playtest_Backlog.md#meaning-work-trial) stopped before acceptance. The earlier [B626 observation](#b626-meaning-acceptance) keeps its original scope.
+
+**Unit birth.** On the second load, player 0 completed 领事馆 (Consulate, sequence 373) and then 外交办 (Chancery, 375) in city 196610. The next two records identify `UNIT_SPC_EXPEDITION_SPY` 1245187 and `ready=false` at birth. The next training read showed Culture potential IV, active 0 and `CULTURE_ACTIVE_IV_REQUIRED`. Three later reads of that unit returned `IDLE` (records.log lines 431–433). [Training](../../Mod/ExpeditionTraining.lua) takes birth evidence only for a training reservation. With no matching activity view the [unit panel](../../Mod/UI/ExpeditionSpyUnitPanel.lua) returns an empty list before adding Skip or Sleep. This explains the reported block. The native turn blocker ID was unavailable.
+
+**Grant evidence.** The loaded database attaches `CHANCERY_ADD_SPY_WITH_PROMOTION` to the Chancery. Its effect is `EFFECT_GRANT_UNIT_OF_CLASS_AND_APPLY_ABILITY`. Both `UnitType=UNIT_SPY` and `UnitPromotionClassType=PROMOTION_CLASS_SPY` are present. Only the ordinary Spy and [our Expedition](../../Mod/Data/ExpeditionSpyGate.sql) share that class. The Consulate has no such grant. The callback order and database strongly implicate the Chancery reward. The trace does not expose the invoking modifier or the engine's selection algorithm. The same overlap exists in the B413 database. A separate espionage emergency reward also specifies the class, with no observed failure here. Preserve the [single team and training source rules](../Design/Culture.md). No automatic adoption, replacement or deletion was tested or authorized.
+
+**Boston UI.** The screenshot shows the 专业网络 title and a checked box. State, total and all rows are absent. On the second load the network was verified at 328 and Industry had one source at 340. The Industry III reply for city 262147 was ready at 432–433. [CityPotential](../../Mod/UI/CityPotential.lua) records that status before notifying the renderer. The screenshot does not establish the charge. No native Lua stack identified the failing call.
+
+**Local isolation.** [Institutions](../../Mod/UI/Institutions.lua) calls `switch:SetText` immediately after setting the check and before the total and rows. The stock CityPanel uses `GetTextButton():SetText` for checkbox text. The [fixture](../../DevelopmentTests/test_culture_institutions.py) gives every control a direct setter. In a separate Lua 5.1 comparison with the [existing pair](../../DevelopmentTests/test_network_details.py), an enabled Industry III city showed three rows and one note. Giving only the checkbox child a text setter reproduced the partial display at line 73. A repeat of the same view skipped rendering because its signature was already recorded. Delegating text to the child in the fixture restored the display. This isolates a likely API mismatch locally. The actual control still needs native confirmation. All 11 network tests passed unchanged, as did the [unbound unit](../../DevelopmentTests/test_expedition_spy_persistence.py) and [missing activity](../../DevelopmentTests/test_expedition_spy_actions_ui.py) tests.
+
+**Load evidence.** Both loads stayed on turn 4. On each load three writers initially held updates for four cities each. All 24 outcomes matched their initial records by Gameplay instance, consumer, epoch, ticket, owner and city. Research Chair and Culture Network each covered eight through later proofs. Culture Aesthetic registered eight. Last held counts were zero for every writer on both loads. The 15 retained error entries include 12 city refusals and three binding summaries. Receipt time cannot date them. On each first publication the Timed Project readers were ready and Dialogue was pending. Both were ready after each load. All five training reads reported ordinary ineligibility. No next-turn settlement or Great Work credit was verified.
+
+**Local evidence.** `local/diagnostics/B205/session-20261230T232559Z-fa32f8` contains consecutive sequences 1–447. The native print mirror reached its budget and collection ended by interruption. The original PNG retained its SHA-256 after moving to `local/legacy-workspace/Specialization/Status/Validation/Evidence/B628_UI_Expedition_20261230/`. The manifest links eight native logs, the relevant read-only database rows and the collector files. The installed 322 files matched [B628.656](#b628-playtest). No runtime, save or installation change.
 
 <a id="b628-playtest"></a>
 ### Combined playtest installation on B628.656 (S1316)

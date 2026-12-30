@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1316",
+    "status": "S1317",
     "runtime": "B628.656 / modinfo656",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await the Owner’s B628.656 combined playtest. Review load-time delivery, per-work Meaning and actual city credit, plus network presentation if observed. No further installation, implementation, game launch, promotion or release.",
+  "goal": "The Owner paused B628.656 acceptance. An unbound Expedition appeared after the Chancery, the Owner could not end the turn and Boston showed incomplete network details. Keep Meaning checks open. Incident review only. No implementation, deployment, game launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Chancery grant and missing network details on B628.656 (S1317)",
+      "reason": "Owner pause, Chancery and unit order, UI reproduction, remaining native uncertainties and matched delivery records"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -49,7 +55,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "### Other observations",
-      "reason": "Combine ordinary B628 startup evidence and prior B627 comparisons on a suitable playtest"
+      "reason": "Deferred turn change, Spy reward isolation and network layout checks after the B628 pause"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -705,6 +711,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1317 records native failures and the Owner pause. No automatic unit adoption or removal, save changes, runtime edits, deployment or further testing request.",
     "S1316 records the temporary switch to B628.656. No game launch, other replacement, Design change, promotion or release.",
     "B628. No economic, persistence, identity, retry or deployment changes. Earlier snapshots have no original city or timestamp. Same-turn recapture remains separate. No icon changes without visible evidence.",
     "B627. No new rule, persistence, fallback, save conversion, HD or game edit, deployment, launch, promotion or release. The B626 observation remains version-specific.",
@@ -735,6 +742,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1317 B628.656 USER_GAME_TEST_FAIL for the reported turn block and missing Boston network details. All 24 observed holds resolved on the two loads. Local control comparison and 13 focused checks. No Meaning acceptance. See Status #b628-paused.",
     "S1316 B628.656 temporary deployment verified. Live 322/322, stable recovery 310/310, outgoing B626.654 backup 322/322. No pending transaction. See Status #b628-playtest. USER_GAME_TEST_REQUIRED.",
     "S1315 B628.656 LOCAL_SIMULATION_PASS. Matched all 947 tested inputs to 1d24c370d672. Archive checks 5/5 and both profiles 382/382. The offline collector followed 12 → 5 → 0 held obligations and parsed all four prior sessions. No deployment or native validation.",
     "S1314 B628.656 LOCAL_SIMULATION_PASS. CurrentGameplay 603/603. Focused network, Commerce and city evidence 144/144. Diagnostic and isolation checks 146/146. USER_GAME_TEST_REQUIRED for startup order and outstanding Meaning comparisons.",
@@ -847,12 +855,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b628-paused",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b628-paused",
       "accepted_design": "D0080",
-      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
-      "native_validation": "B628.656 USER_GAME_TEST_REQUIRED. Collect ordinary startup delivery, check Meaning per work and in the city, review Culture, withdrawal, movement and reload. Check network presentation during normal play. See Playtest Backlog #current-playtest.",
+      "status": "USER_GAME_TEST_FAIL",
+      "native_validation": "B628.656 acceptance paused by the Owner. Unbound Expedition after the Chancery, blocked turn reported and incomplete Boston network section. Next-turn and Meaning checks remain open. No new test requested.",
       "deployment": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified."
     }
   }
