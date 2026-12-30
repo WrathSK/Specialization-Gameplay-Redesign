@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "55326c25907e115c5dbdbb9ed43d6e0fb91dde9623cff3eef6322091b4b1aa03",
+      "sha256": "1b83adce6d39f906d054165b96596f1741eba51c3ab12bf778ed8e3faf2a7a11",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B609.637 7C. Separate processed and accepted collections. Retain only failed city work and remove Inspiration from D delivery. S1283."
+      "provenance": "B622.650 · Selected-city read comment only. See Status #network-city-details."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -578,9 +578,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B172_Inspiration_Automatic_Local.md"
     },
     "Mod/InstitutionPresentation.lua": {
-      "sha256": "292ccf945bb11f1439ef1104e99eb274920744e106353c79f8c65224e9498a44",
+      "sha256": "9cf43e0fa3af9c8437be86f92b133442d168e7bdc1fbb573c6385ec0e4c44777",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/InvestmentAction.lua": {
       "sha256": "561cba66126201bc1dafe645db7bdc58b302d255521ddc404a27b8df6f495b0d",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "ab0187028a309c7ba8d62c023a72f90b6734353e17b15f93167ba635cd93e6b7",
+      "sha256": "be4c7d738b25434bb1dcd0df63c580d9221db178f28eb2ea5dcd1b9bb2152d4c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "e78cad76140f7be60aa07ee4773872ee0298e26dd3aa38de5e413a6a77255212",
@@ -624,9 +624,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NetworkPresentation.lua": {
-      "sha256": "e2ff7f7f5c63e965fb567d4215820df120a1beef741e0303800cb049e6f33ddc",
+      "sha256": "d8bf2dbde8d198a0b425603a3d3f769ec6dfc71c7cca36be8fd7e87e6e099de1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/NetworkSender.lua": {
       "sha256": "b000171d1675fcd48ce9ef66bd445ef16fa3261b5fc84b27aa66df3b4b7008fc",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "131253c1ef97d1965e48c8adba4943dc10732986c08607a2f15dce940517b383",
+      "sha256": "7a0d09569214efe9db2baea25fcf395ce9d94ce1f75bc73fb7ee3732af803a55",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B621.649 G2 follow-up · Build identity only. See Status #g2-exchange-diagnostics."
+      "provenance": "B622.650 · Build identity only. See Status #network-city-details."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -864,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "07fc8f14e1b782c16073b7604632333cda68682c33b8bae5434d4121e1a9e65a",
+      "sha256": "c11717e83a2bcdec98d44f5ba4db9b8f5993244eb42b0eb2e2cc3e2d5e010d6c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1067,9 +1067,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/CityPotential.lua": {
-      "sha256": "08edc98b44a82eb801ff01b5f1de5d7163828773c380642daf52feba799ac078",
+      "sha256": "7dbb48039cd5bd38fbb1be09c44bd263378ea7551c1711be4b742ec3416e57aa",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/UI/CityPotential.xml": {
       "sha256": "ee21aabc5a688151475978bc1fbd261edfeb64368c8f73e7f91789ed35e24043",
@@ -1242,20 +1242,20 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UI/InstitutionOverview.lua": {
-      "sha256": "c099fa8538b4780e51aefadfbea0b94cb5316cadc33ff2fa950452da8a302177",
+      "sha256": "f0e685df0f2050e689baac218b36733c68cbeb8de6c648a4d09b8980bef30b45",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0944 B442 connects the existing city presentation to the selected official and HD bases. Native interaction pending."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/UI/Institutions.lua": {
-      "sha256": "e8bc86fff475fc1098cc50af5885f71194125ba397a052eb7b01ccfcf1e57cbf",
+      "sha256": "098606516648d12a7a8eb3e68957a1dc61bfa5f639540ac0f9b44be8eb1eb511",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243.",
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B256_Icon_Size_Repair.md"
     },
     "Mod/UI/Institutions.xml": {
-      "sha256": "66c0eb0c8b44f68cc162709148b16a47fe9db25096a5b17fea719481f42c65bb",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B578 D0075 network section or build identity; S1231.",
+      "sha256": "9f277b21a8bca24f44649fb884b098f4a607e061f5b045ea62e0dadb028977ef",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B254_Level_Icons.md"
     },
     "Mod/UI/LevelBannerModel.lua": {
@@ -1516,9 +1516,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B355_Refactor_S9b3.md"
     },
     "Mod/PlayerActionReplies.lua": {
-      "sha256": "549754e137b0699519895b45deef878bd4d477a5a51cc8017cf52c5ed43a9342",
+      "sha256": "db1420dafd88f25a4ddc516d90396a244a6a971f2bb1cee74ea4216f726e3f40",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243.",
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B363_Refactor_S9c6a.md"
     },
     "Mod/StoreDeferredLifecycle.lua": {
@@ -1697,14 +1697,14 @@
       "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
     },
     "Mod/UI/NetworkReceptionUI.lua": {
-      "sha256": "f57c7da8d99cb69d00d85f6b90f75665054a798ff831c904e36948fed1f82665",
+      "sha256": "661c568d8e495e25b4a0ae90f76d373982641db2523617b5b8c4875ff3a8f4de",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "0fba10d141e1a0b96b79be7467d036b291902ea46c51e00ce74e52d60ae6a9a6",
+      "sha256": "68a7c8508f566de8244e060a9c5e0e07cac0360b69686b91b031a23b425867d1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B621.649 G2 follow-up · Build identity only. See Status #g2-exchange-diagnostics."
+      "provenance": "B622.650 · Build identity only. See Status #network-city-details."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1297 D0079 A0228. Academic Exchange preserves the failed depth read and both city IDs. CurrentGameplay 547/547 locally. See Status #g2-exchange-diagnostics.",
-  "source_runtime": "B621.649 / modinfo649 develop, 320 files.",
-  "tested_source_snapshot_sha256": "4245c8b7d869f3b2a7bd44a073fb2bca7f2fbc8a276cc3577bec04930a5eb8ec"
+  "source_review": "S1301 D0080 A0229. B622.650 adds the two-line city network section and shared reception action. CurrentGameplay 559/559 locally. See Status #network-city-details.",
+  "source_runtime": "B622.650 / modinfo650 develop, 320 files.",
+  "tested_source_snapshot_sha256": "01c08ab744b28c9725e41d9baf20ecb60a1b3565cca407b6bc535e869190e33d"
 }

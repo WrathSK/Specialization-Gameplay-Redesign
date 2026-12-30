@@ -27,13 +27,13 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0072--d0071--d0070--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0079 / D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+## Current accepted content — D0080 / D0079 / D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
 | 内容 | 当前正文 |
 |---|---|
-| 共同规则／容量／Tier／网络／恢复 | [Shared D0078](Shared_D0078.json) |
+| 共同规则／容量／Tier／网络／恢复 | [Shared D0080](Shared_D0080.json) |
 | 科研 | [Research D0078](Research_D0078.json) |
 | 文化 | [Culture D0079](Culture_D0079.json) |
 | 商业 | [Commerce D0074](Commerce_D0074.json) |
@@ -47,11 +47,13 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 | 阅读位置 | 当前适用条款 |
 |---|---|
-| Shared D0078 的 `consumer_confirmation.absolute_D` | 该清单仍引用 Culture D0045。按 [Culture D0079](Culture_D0079.json) 的 `contracts.inspiration`，D0049 起巨作启迪按当前本城合格馆藏的不同时代数计算。D0058 将上限修订为八个时代。意义延展仍使用 D。D0072 增加学术协作，按其他接收城的学院 D 汇总。见[现行 D 用途](../Shared.md#区域基础设施深度)。 |
+| Shared D0080 的 `consumer_confirmation.absolute_D` | 该清单仍引用 Culture D0045。按 [Culture D0079](Culture_D0079.json) 的 `contracts.inspiration`，D0049 起巨作启迪按当前本城合格馆藏的不同时代数计算。D0058 将上限修订为八个时代。意义延展仍使用 D。D0072 增加学术协作，按其他接收城的学院 D 汇总。见[现行 D 用途](../Shared.md#区域基础设施深度)。 |
 | Commerce D0074 中发展投资的输入清单、网络摘要、面板和 `COM-BLOCK-02` | 其中沿用的单向要求已由 D0072 取代。以 [Commerce D0074](Commerce_D0074.json) 的 `contracts.development_investment.qualification` 为准。签约时两城间有任一方向的直接国内商路即可。已有合同不因后来断路而失效。此规则只决定签约资格，保留[共同网络方向](../Network.md)。 |
 | Research D0078 的 `contracts.network_effect` | 学术协作的设计系数仍为 0.5。当前[整数实现](../Research.md#学术协作academic-exchange)按来源汇总后向下取整一次，无小数账本。其他路径能否承载小数仍未确定。 |
 
 ### 近次修订记录
+
+D0080 更新专业网络的城市详情和接收入口，保留原接收、贡献与计费规则。[接受记录](../Design_ChangeLog.md#accepted-d0080--2026-12-29)
 
 D0079 将训练期间失城的考察团订单与名额规则扩展到确认永久毁城的情况。[接受记录](../Design_ChangeLog.md#accepted-d0079--2026-12-27)
 

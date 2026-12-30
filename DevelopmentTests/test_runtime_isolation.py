@@ -508,7 +508,7 @@ class UILogIsolation(unittest.TestCase):
 UI_ROOTS = (
     'BackgroundRoutes', 'CapitalInvestmentPanel', 'CityPotential', 'CommercePanel',
     'CrewProjectOrder', 'DevelopmentInvestmentPanel', 'DialogueRefresh', 'ExpeditionSpyActivity',
-    'ExpeditionSpyWindow', 'ExpeditionTrainingName', 'GPPRefresh', 'IndustryRefresh',
+    'ExpeditionSpyWindow', 'ExpeditionTrainingName', 'GPPRefresh', 'IndustryRefresh', 'Institutions',
     'ManagementCapacityPreview', 'P0Panel', 'ResearchCrossRefresh', 'UnitPanelActions',
     'UnitSites', 'UnitTargetMarkers',
 )
@@ -581,11 +581,51 @@ SELECT_CITY = """
 UI.GetHeadSelectedCity=function()return {GetID=function()return 4 end,GetOwner=function()return 0 end}end
 """
 
+# This context subscribes only to the selected overview. No engine hook,
+# action or frame is needed to construct the empty network section.
+DETAILS_CONTROLS = """
+local function noop()end
+function Controls.NetworkSwitch:RegisterCheckHandler(fn)self.click=fn end
+function Controls.NetworkSwitch:SetCheck(v)self.checked=v end
+Controls.NetworkTotal.SetColorByName=noop
+Controls.InstitutionContainer.ChangeParent=noop
+local parent={GetChildren=function()return {Controls.InstitutionContainer}end,
+ CalculateSize=noop,ReprocessAnchoring=noop,CalculateInternalSize=noop,DestroyChild=noop}
+ContextPtr.LookUpControl=function()return parent end
+function InstanceManager:new(template)
+ return {ResetInstances=noop,DestroyInstances=noop,GetInstance=function()
+  assert(template=='NetworkNoteInstance')
+  return {Top=Controls.Top,Heading=Controls.Heading,Body=Controls.Body,Empty=Controls.Empty}
+ end}
+end
+"""
+
+DETAILS_CLICK = """
+local city={GetOwner=function()return 0 end,GetID=function()return 4 end,
+ GetX=function()return 8 end,GetY=function()return 9 end}
+local b={owner=0,city=4,x=8,y=9,enabled=false,cost=0,charged={},preview={},destinations={},
+ hasRoute=false,rows={},token='TENURE',revision=5,epoch=1,turn=Game.GetCurrentGameTurn()}
+data.NetworkReception={ready=true,views={['0:4']=b}}
+UI.GetHeadSelectedCity=function()return city end
+local requests=0
+UI.RequestPlayerOperation=function(pid,op,p)
+ assert(pid==0 and op==PlayerOperations.EXECUTE_SCRIPT and p.OnStart=='SPC_SetNetworkReception')
+ assert(p.CityID==4 and p.Revision==5 and p.Token=='TENURE' and p.Enabled==1)
+ requests=requests+1
+end
+LuaEvents.SPC_InstitutionOverview({City=city},{owner=0,cityID=4,x=8,y=9,specialization='NONE',network=b})
+assert(requests==0 and Controls.NetworkSwitch.checked==false)
+Controls.NetworkSwitch.click(true)
+assert(requests==1 and Controls.NetworkSwitch.checked==false)
+"""
+
 
 def ui_root(name, profile, base=None):
     vm = Context('UI/' + name, vfs=profile)
     vm.loads = deque(maxlen=512)
     vm.execute(NATIVE + UI_SHAPE)
+    if name == 'Institutions':
+        vm.execute(DETAILS_CONTROLS)
     native = []
     load = vm.globals().include
 
@@ -801,11 +841,18 @@ class ProductionSeparation(unittest.TestCase):
                     actions = [v for _, v in sorted(vm.eval('packets').items())]
                     self.assertEqual(actions, UI_ACTIONS.get(name, []))
                     hooks = vm.eval('Events.LoadScreenClose.Count(),Events.GameCoreEventPublishComplete.Count()')
-                    self.assertGreater(hooks[0], 0)
+                    if name == 'Institutions':
+                        self.assertEqual(hooks, (0, 0))
+                        self.assertEqual(vm.eval('LuaEvents.SPC_InstitutionOverview.Count()'), 1)
+                        vm.execute(DETAILS_CLICK)
+                    else:
+                        self.assertGreater(hooks[0], 0)
                     if expected is None:
                         expected = hooks
                     self.assertEqual(hooks, expected)
                     vm.execute('if shutdown then shutdown()end')
+                    if name == 'Institutions':
+                        self.assertEqual(vm.eval('LuaEvents.SPC_InstitutionOverview.Count()'), 0)
 
     def test_production_wrappers_lose_only_crew_diagnostic_hook(self):
         for base in ('DL_ProductionPanel', 'ProductionPanel', 'ProductionPanel_Babylon_Heroes'):

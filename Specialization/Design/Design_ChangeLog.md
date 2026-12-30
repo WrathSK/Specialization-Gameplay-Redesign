@@ -3,8 +3,17 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0079
+Latest Accepted Design Revision: D0080
 Document State: ACCEPTED
+
+## Accepted D0080 — 2026-12-29
+
+负责人批准第一种分行方案。所有己方城市常驻[专业网络](Shared.md#机构与能力如何呈现)，开关状态和宜居度总变化并列。网络名称与该类代价同列，来源城和生效等级另起一行。本城贡献、贸易中心、无接收和待确认各自说明。城市项目与详情开关共用“开始接收专业网络”和“暂停接收专业网络”。仅更新展示和操作入口，沿用[既有玩法](Network.md)。
+
+Accepted Spec SHA256: `69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1`
+- [Shared D0080](Content/Shared_D0080.json) SHA256 `113e1d862efca52fc666332950d561f58af79fddd98e6ae0d1ea5687761a06b7`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/fd6051352a623d61176191d872f854bf8bf00926/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0079 — 2026-12-27
 

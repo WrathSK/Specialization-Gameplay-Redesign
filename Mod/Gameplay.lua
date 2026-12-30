@@ -265,7 +265,7 @@ local function request(playerID,params)
         if got and a then s.manuscripts=a.earned-a.spent;s.reserved=a.reserved else s.manuscriptKnown=false end
        end
       else f.institutionSummary={known=false}end
-      -- D0075 network rows: read-only; a failure blanks only the network section.
+      -- D0080 read-only snapshot. A failed section has no action or quoted price.
       local good,n=pcall(function()return SPCNetworkPresentation.Read(shared,playerID,c,f.specialization,f.active)end)
       f.network=good and n or {rows={},error=tostring(n)}
       -- Bind to this same selected native city inside the protected read.

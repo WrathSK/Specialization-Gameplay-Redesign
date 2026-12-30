@@ -959,19 +959,35 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   local v=currentView(pid,true);local b=d.players[pid];local id=selected:GetID()
   assert(selected:GetOwner()==pid and v.references[id]==SPCNetworkInput.Reference(selected),'NETWORK_SELECTED_REFERENCE_CHANGED')
   local own=b.input.cities[id];local out={token=own.token,kind=v.sources[id],receives={},self={},levels={},continuityOnly=b.continuityOnly==true,
-   available=b.effectAvailability=='AVAILABLE'}
-  if out.kind then for _,set in pairs(v.centers)do if set[id]then out.reaches=true;break end end end
+   available=b.effectAvailability=='AVAILABLE' and not b.queuedWork and not b.negativeHeld and b.signal==shared.RouteSignalRevision,
+   destinations={},hasRoute=false}
+  -- Only the selected origin's outbound domestic routes count. The capital's
+  -- inherent access never creates a fictitious contribution to itself.
+  local seen={}
+  for _,r in ipairs(b.routes)do
+   if r.op==pid and r.oc==id and r.dp==pid and r.dc~=id and v.centers[r.dc]then
+    out.hasRoute=true
+    if v.centers[r.dc][id] and not seen[r.dc]then
+     seen[r.dc]=true;out.destinations[#out.destinations+1]=r.dc
+    end
+   end
+  end
+  table.sort(out.destinations)
+  out.reaches=#out.destinations>0 or v.centers[id] and v.centers[id][id] or nil
   for kind,rows in pairs(v.recipients)do
-   -- Source self effect is independent of contribution or capital access.
-   if rows[id] and rows[id][id] then out.self[kind]=true end
-   local list={};for src in pairs(rows[id] or {})do if src~=id then list[#list+1]=src
-    local f=b.input.cities[src];if kind=='RESEARCH'and f then out.levels[src]=f.provenance~='UNKNOWN'and f.active or nil end end end
+   local list={}
+   for src in pairs(rows[id] or {})do
+    if src==id then out.self[kind]=true else list[#list+1]=src end
+    local f=b.input.cities[src]
+    out.levels[src]=f.provenance~='UNKNOWN' and f.active or nil
+    if f.provenance=='RETAINED'then out.pending=true end
+   end
    if #list>0 then table.sort(list);out.receives[kind]=list end
   end
   if v.centers[id]then
    local kinds={};for kind in pairs(v.connected[id] or {})do kinds[#kinds+1]=kind end;table.sort(kinds);out.hub=kinds
   end
-  local pending=v.rolesPending or {};out.pending=v.researchPending and v.researchPending[id]==true or nil
+  local pending=v.rolesPending or {};out.pending=out.pending or v.researchPending and v.researchPending[id]==true or nil
   for _,set in pairs(pending)do if set[id]then out.pending=true end end
   return out
  end

@@ -29,6 +29,7 @@ def presentation(setup=None, load=None):
    function c:ChangeParent(v)self.parent=v end
    function c:RegisterCallback(_,f)self.click=f end
    function c:CalculateSize()layouts=layouts+1 end
+   function c:CalculateInternalSize()scrollUpdates=(scrollUpdates or 0)+1 end
    function c:ReprocessAnchoring()end
    function c:GetParent()return self.parent end
    function c:DestroyChild(v)self.destroyed=v end

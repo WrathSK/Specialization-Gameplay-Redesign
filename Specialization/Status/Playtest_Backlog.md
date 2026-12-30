@@ -4,7 +4,9 @@ Document Owner: Codex
 
 ## Current playtest
 
-[B621.649, 2026-12-29](Specialization_P0_Status.md#b621-playtest) confirmed the sampled reception costs and the 6/22 → 4/22 HUD update on loss. The Owner saw the expected switch reset on same-turn recapture after a Cheat Panel transfer. Investigate the concurrent refresh failure and four unacknowledged deliveries. The trace reader drops dotted binding labels. Review this diagnostic gap before drawing conclusions about recovery.
+[B621.649, 2026-12-29](Specialization_P0_Status.md#b621-playtest) confirmed the sampled reception costs and the 6/22 → 4/22 HUD update on loss. The Owner saw the expected switch reset on same-turn recapture after a Cheat Panel transfer. [S1300](Specialization_P0_Status.md#b621-capture-review) fixed dropped binding labels in the collector and reproduced one possible handover window locally. If a return occurs again, keep the session through the next verified route publication. Compare old and new city IDs, production causes, binding results and later receipts. A retained error's timestamp is its collection time. The B621 refresh failure at the old ID and the four final receipts remain unresolved.
+
+[B622.650](Specialization_P0_Status.md#network-city-details) is develop source only. On a future installation, check the separate 专业网络 heading, switch, signed amenity total and source lines in the normal city details tab. Include a city with no specialization or route, a contributing city, a trade hub and a mixed free/paid type if available. Check long city names and multiple sources at normal UI scale. Both actions should show the same forecast. Pause should restore only the confirmed charge. Compare retained and revalidated results when routes change. Keep native city-panel refresh latency separate from the Gameplay readback.
 
 A cold check in the pinned 28-target official profile and a reload after positive Culture Network benefit remain unobserved. The precise HD Engineering Study uplift also remains open. See the [accepted closeout](../Reports/Proposals/Architecture_Convergence_Closeout_Review.md#结项后继续保留的事项) for the remaining scoped limits.
 

@@ -121,18 +121,22 @@ function SPCPlayerActionReplies.New(epoch,version,scope)
   end
   local net=s.network
   if net~=nil then
-   local v=copy(net,{'enabled','cost','costPending','pending'},{error=512});v.rows={}
+   local v=copy(net,{'enabled','cost','costPending','pending','hasRoute','revision','epoch','turn'},
+    {token=256,contribution=16,error=512})
+   local function array(src,dst,k,limit)
+    if src[k]==nil then return end
+    local values={};dst[k]=values
+    for j,x in ipairs(src[k])do
+     if j>limit then over=true;break end
+     values[j]=type(x)=='table'and copy(x,{'city','active'})or x
+    end
+   end
+   array(net,v,'destinations',64);array(net,v,'charged',3);array(net,v,'preview',3)
+   v.rows={}
    for i,r in ipairs(net.rows or {})do
     if i>4 then over=true;break end
     local row=copy(r,{'source','receiver','paid','pending','level','received','count','total','points','exchangeReceivers','exchangeSum','n','targets'},{kind=16,error=512})
-    for _,k in ipairs({'sources','kinds'})do
-     if r[k]~=nil then row[k]={}
-      for j,x in ipairs(r[k])do
-       if j>64 then over=true;break end
-       row[k][j]=type(x)=='table'and copy(x,{'city','active'})or x
-      end
-     end
-    end
+    array(r,row,'sources',64);array(r,row,'members',64);array(r,row,'kinds',3)
     v.rows[i]=row
    end
    out.network=v

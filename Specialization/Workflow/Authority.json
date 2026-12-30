@@ -2,16 +2,16 @@
   "workflow": "W0001",
   "role": "Navigation/review basis only. User is final semantic authority; Primary is authorized recorder/engineer, not gameplay owner. See Workflow README W0005. Referenced accepted Design/Architecture govern their respective subjects; hash match proves unchanged, not correct.",
   "versions": {
-    "design": "D0079",
+    "design": "D0080",
     "research": "D0078",
     "industry": "D0074",
     "culture": "D0079",
     "commerce": "D0074",
-    "shared": "D0078",
+    "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0228",
-    "status": "S1300",
-    "runtime": "B621.649 / modinfo649",
+    "architecture": "A0229",
+    "status": "S1301",
+    "runtime": "B622.650 / modinfo650",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -22,7 +22,7 @@
     "industry": "Specialization/Design/Content/Industry_D0074.json",
     "culture": "Specialization/Design/Content/Culture_D0079.json",
     "commerce": "Specialization/Design/Content/Commerce_D0074.json",
-    "shared": "Specialization/Design/Content/Shared_D0078.json",
+    "shared": "Specialization/Design/Content/Shared_D0080.json",
     "presentation": "Specialization/Historical/Design/Records/Culture_Era_Presentation_D0032.md",
     "architecture": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
     "status": "Specialization/Status/Specialization_P0_Status.md",
@@ -35,8 +35,8 @@
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "c856b6357f95edd48030551e6e8e9df095568c19",
-  "current_batch": "AUTHORIZED",
-  "next_batch": "Implement the approved professional network presentation on develop. Keep gameplay, B621 temporary installation and main unchanged. No game launch or release.",
+  "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "next_batch": "Both approved steps are complete on develop. Await Owner review of the presentation and timing of any playtest. Keep the B621 return investigation open. No deployment, game launch, promotion or release.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1300 D0079 A0228. B621 error collection and controlled return comparison complete locally. Owner approved network presentation next. See Status #b621-capture-review.",
+  "context_review_status": "S1301 D0080 A0229. B622.650 adds the two-line city network section and shared reception action. CurrentGameplay 559/559 locally. See Status #network-city-details.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B621.649 / modinfo649 develop at c856b635 matches the temporary installation. CurrentGameplay 547/547 locally. See Status #g2-exchange-diagnostics and #b621-playtest.",
+  "source_status": "B622.650 / modinfo650 on develop. CurrentGameplay 559/559 locally. B621.649 remains the temporary installation. See Status #network-city-details and #b621-capture-review.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

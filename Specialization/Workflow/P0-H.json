@@ -1,31 +1,49 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "AUTHORIZED",
+  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
-    "design": "D0079",
+    "design": "D0080",
     "research": "D0078",
     "industry": "D0074",
     "culture": "D0079",
     "commerce": "D0074",
-    "shared": "D0078",
+    "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0228",
-    "status": "S1300",
-    "runtime": "B621.649 / modinfo649",
+    "architecture": "A0229",
+    "status": "S1301",
+    "runtime": "B622.650 / modinfo650",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Implement the approved professional network presentation on develop. Keep gameplay, B621 temporary installation and main unchanged. No game launch or release.",
-  "implementation_authorized": true,
+  "goal": "Both approved steps are complete on develop. Await Owner review of the presentation and timing of any playtest. Keep the B621 return investigation open. No deployment, game launch, promotion or release.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Professional network in city details (B622)",
+      "reason": "D0080 presentation, selected-city route proof and native checks"
+    },
+    {
+      "path": "Specialization/Design/Shared.md",
+      "kind": "section",
+      "selector": "## 机构与能力如何呈现",
+      "reason": "Always-visible network status, source lines and costs"
+    },
+    {
+      "path": "Specialization/Design/Network.md",
+      "kind": "section",
+      "selector": "## 接收开关：经由本城发出的商路接收（D0076）",
+      "reason": "Two UI locations for the same city preference"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -190,7 +208,7 @@
       "reason": "Foundation, capacity and effective level publication"
     },
     {
-      "path": "Specialization/Design/Content/Shared_D0078.json",
+      "path": "Specialization/Design/Content/Shared_D0080.json",
       "kind": "json",
       "selector": "/concepts/SPECIALIZATION_MANAGEMENT_CAPACITY",
       "reason": "Current ACTIVE, allocation and withdrawal"
@@ -400,7 +418,7 @@
       "reason": "Admission ownership, completion delivery, refoundation evidence and native limits"
     },
     {
-      "path": "Specialization/Design/Content/Shared_D0078.json",
+      "path": "Specialization/Design/Content/Shared_D0080.json",
       "kind": "json",
       "selector": "/concepts/LONG_TERM_STATE_LIFECYCLE/CITY_TRANSFER_AND_REFOUNDATION",
       "reason": "Transfer continuity, first acquisition, permanent destruction and successor identity"
@@ -454,10 +472,10 @@
       "reason": "Applied contributions, confirmed losses, passive hold and independent strict checks"
     },
     {
-      "path": "Specialization/Design/Content/Shared_D0078.json",
+      "path": "Specialization/Design/Content/Shared_D0080.json",
       "kind": "json",
       "selector": "/concepts/NETWORK_LAYER",
-      "reason": "Contribution, self effects, reception and cost"
+      "reason": "Contribution, self effects, reception, costs and D0080 city presentation"
     },
     {
       "path": "Specialization/Design/Content/Research_D0078.json",
@@ -503,6 +521,7 @@
     }
   ],
   "dependencies": [
+    "B622. NetworkBridge accepted view and proof revision, NetworkReception published cost and preference, effect summaries, detached PlayerActionReplies, CityPotential, InstitutionOverview and Institutions. NetworkReceptionUI sends both actions through the existing script request.",
     "F4. NetworkInput compares CultureNetwork and StandardizationEffects content on existing free and paid overlaps. NetworkReception settles independent prices and uses the ordered city receipt rules on full content and proof publications.",
     "F1. Store supplies the last local city ID. NetworkBridge uses it for immediate and queued losses. StandardizationEffects, IndustrySupport and DevelopmentInvestment retire only their own local records. F4 covers the subsequent content comparison boundary.",
     "8B. Reports observe current collection references without changing production facts. Formal readers and lifecycle handlers still own invalidation.",
@@ -533,6 +552,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B622. NetworkReception remains the only cost writer. The existing script and Store persist the same city preference. Details replace the compact header and rows. No new project, price writer or production queue entry.",
     "F4. NetworkBridge owns comparison publication. The two source writers keep their own ledger and contribution rules. NetworkReception owns cost readback. ResearchChair and ResearchExchange retain proof-only coverage.",
     "F1. Existing owners remove their own carriers. The shared exit adapter keeps its two-argument cleanup and resolves the live foreign target again on retry. Transfer tickets, investment settlement and permanent records retain their owners.",
     "The existing Culture, Research Infrastructure and Commerce writers keep all effects, confirmation and cleanup. No new effect owner or history writer.",
@@ -553,6 +573,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1301 changes the reception display and entry points only. No new gameplay rule, retry, save field, deployment, game launch, promotion or release.",
     "S1300 grants no gameplay recovery or deployment. Only the approved network display and actions remain in scope.",
     "S1299 records the B621 playtest and diagnostic review only. Preserve gameplay, the installed package and the approved design.",
     "S1298 covers the approved move from B580 to B621 for the Owner’s playtest. No gameplay changes, game launch, promotion or release.",
@@ -573,6 +594,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1301 B622.650 LOCAL_SIMULATION_PASS 559/559 including D0080 city panel, two-context actions and joint observer removal. User-game presentation remains unverified.",
     "S1300 LOCAL_SIMULATION_PASS 80/80. Bounded error capture and isolated pre/post-transfer comparison. B621 native return remains open.",
     "S1299 B621.649 USER_GAME_TEST_PASS for observed switch costs, withdrawal and capacity release. USER_GAME_TEST_FAIL for error-free same-turn recapture. Local fixture confirmed dropped labels. See Status #b621-playtest for exact scope.",
     "S1298 B621.649 temporary deployment verified. Live matches all 320 files, stable backup 310/310, outgoing B580 retained 318/318. No transaction pending. See Status #b621-playtest. USER_GAME_TEST_REQUIRED.",
@@ -669,12 +691,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b621-capture-review",
+      "report": "Specialization/Status/Specialization_P0_Status.md#network-city-details",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b621-capture-review",
-      "accepted_design": "D0079",
+      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
+      "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "USER_GAME_TEST_PASS for sampled reception and HUD release. USER_GAME_TEST_FAIL for error-free same-turn recapture. See Status #b621-playtest.",
+      "native_validation": "B622.650 has not been installed or tested in game. B621 observed reception and HUD release passed. Its error-free return check failed. See Status #b621-playtest and #b621-capture-review.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }

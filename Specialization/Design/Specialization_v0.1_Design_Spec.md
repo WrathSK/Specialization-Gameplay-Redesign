@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0079
+Design Revision: D0080
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-27
-Acceptance Evidence: 负责人确认训练城永久毁灭时沿用 D0063 的订单作废和全国名额释放规则。
-Previous Accepted Revision: [D0078原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/08d34e26bab7c19716e8c4ea44a42a841f6f0137/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0079
+Acceptance Date: 2026-12-29
+Acceptance Evidence: 负责人批准专业网络分行显示方案，城市详情和城市项目共用接收开关。
+Previous Accepted Revision: [D0079原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/fd6051352a623d61176191d872f854bf8bf00926/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0080
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0080）** 更新 NET-003 的接收入口和[城市详情](Shared.md#机构与能力如何呈现)。每座己方城市常驻“专业网络”，按类别列出代价，按来源分行显示城市和等级。贡献、接收资格、计费和效果均不变。见 [Shared D0080](Content/Shared_D0080.json)。
 
 **SCOPE-001（D0079）** 确认永久毁灭的训练城适用 D0063 的人文考察团训练订单规则。已成团的单位仍按 D0061、D0065 重新挂靠。见 [Culture D0079](Content/Culture_D0079.json)。
 
@@ -335,7 +337,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **NET-002 — Contribution = center receives free / ACCEPTED（D0076取代分发部分）** 己方城市S→己方Trade Center H的每条有效国内商路，只要S满足该专业当前来源资格，即把S的专业网络贡献给H；贡献不需要开关，也不受S的接收开关影响。H随之持有该类network set、自动成为合法recipient并获得network effects，不付宜居度代价。首都天然self-connection同样适用。无须H→H路线、Commerce IV或额外self-reception资格。H自身按city UID去重，只计一次。D0076起H→己方城市D的路线不再携带接收资格。
 
-**NET-003 — Reception switch / ACCEPTED（D0076取代distribution reception）** 每座城市有一个城市级接收开关，默认关闭。打开后，本城发出的每条到己方Trade Center H的有效国内商路，把H当前可供接收的网络整包带回本城：H被直接贡献的网络，及H为首都时的首都自身接入；不含H自己经开关收到的网络（non-recursive）。同类按种类去重，效果按各专业规则合并；整包不可逐领域选择。本城自己的贡献不经开关回到本城。开关不影响贡献；切换立即生效，无冷却、费用或最短期限；城市易主时清除，重新取得从关闭开始。入口为城市项目列表中的即时切换行（工作名“接收网络”），不进入生产队列。外贸、道路或贸易站本身不构成贡献或接收。被贡献的免费接收、首都自接入与开关接收共存；失去一种而仍有其它有效资格时保留接收，但不会据接收资格反推贡献。
+**NET-003 — Reception switch / ACCEPTED（D0076取代distribution reception）** 每座城市有一个城市级接收开关，默认关闭。打开后，本城发出的每条到己方Trade Center H的有效国内商路，把H当前可供接收的网络整包带回本城：H被直接贡献的网络，及H为首都时的首都自身接入；不含H自己经开关收到的网络（non-recursive）。同类按种类去重，效果按各专业规则合并；整包不可逐领域选择。本城自己的贡献不经开关回到本城。开关不影响贡献；切换立即生效，无冷却、费用或最短期限；城市易主时清除，重新取得从关闭开始。D0080 起，城市详情的“专业网络”开关与城市项目“开始接收专业网络”或“暂停接收专业网络”操作同一选择，不进入生产队列。外贸、道路或贸易站本身不构成贡献或接收。被贡献的免费接收、首都自接入与开关接收共存；失去一种而仍有其它有效资格时保留接收，但不会据接收资格反推贡献。
 
 **NET-004** 确认路线结束、取消、战争/征服/端点失效等使路线不再有效时，相关贡献/接收资格及开关接收的宜居度代价撤销，不能仅因过去曾建立过路线而继续享受网络。读档后应反映当前真实集合，无需玩家打开贸易界面恢复网络；待确认期间的临时载体处理依NET-005，不把未知当确认空网。
 

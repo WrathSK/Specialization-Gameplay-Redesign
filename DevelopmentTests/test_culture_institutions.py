@@ -25,30 +25,66 @@ def display(language="zh_Hans_CN"):
       Locale={Lookup=function(k,...)local t=loc[k]or k;for i,x in ipairs({...})do t=t:gsub('{ '..i..' }',tostring(x)):gsub('{'..i..'}',tostring(x))end;return t end}
       local function event()local e={};function e.Add(f)e.f=f end;function e.Remove(f)if e.f==f then e.f=nil end end;return setmetatable(e,{__call=function(_,...)if e.f then return e.f(...)end end})end
       LuaEvents={SPC_InstitutionOverview=event(),SPC_PresentationChanged=event(),SPC_PresentationConsumerReady=event()}
-      ExposedMembers={SPC_P0={}};Game={GetLocalPlayer=function()return 0 end}
+      ExposedMembers={SPC_P0={}};turn=1;Game={GetLocalPlayer=function()return 0 end,GetCurrentGameTurn=function()return turn end}
+      SPCP0={IsTestPlayer=function(id)return id==0 end};PlayerOperations={EXECUTE_SCRIPT=91}
       city={GetID=function()return 4 end,GetOwner=function()return 0 end,GetX=function()return 8 end,GetY=function()return 9 end}
-      UI={GetHeadSelectedCity=function()return city end}
+      towns={}
+      function town(id,name)
+       towns[id]={GetID=function()return id end,GetOwner=function()return 0 end,GetName=function()return name end}
+      end
+      Players={[0]={GetCities=function()return {FindID=function(_,id)return towns[id]end}end}}
+      sent={};measured={}
+      UI={GetHeadSelectedCity=function()return city end,RequestPlayerOperation=function(pid,op,p)
+       sent[#sent+1]={pid=pid,op=op,p=p}
+      end}
       local function control()local c={}
        function c:SetHide(v)self.hidden=v end;function c:IsHidden()return self.hidden or false end
        function c:SetIcon(v,size)self.icon=v;self.iconSize=size end;function c:SetSizeVal(w,h)self.w=w;self.h=h end;function c:SetText(v)self.text=v end;function c:SetAlpha(v)self.alpha=v end;function c:SetColorByName(v)self.color=v end
        function c:SetToolTipString(v)self.tip=v end;function c:CalculateSize()sizes=sizes+1 end
+       function c:SetDisabled(v)self.disabled=v end;function c:SetCheck(v)self.checked=v end
+       function c:RegisterCheckHandler(f)self.toggle=f end
+       function c:SetOffsetY(v)self.y=v end;function c:SetSizeY(v)self.h=v end
+       function c:GetSizeY()return self.h or measured[self.text] or 18 end
+       function c:CalculateInternalSize()scrollUpdates=(scrollUpdates or 0)+1 end
        function c:ReprocessAnchoring()end;function c:ChangeParent()parents=parents+1 end
        function c:DestroyChild()end
        return c
       end
       sizes=0;parents=0;nativeRenders=0;resets=0
       Controls={InstitutionContainer=control(),InstitutionRows=control(),InstitutionHeader=control(),PanelBreakdown=control(),
-       NetworkHeaderGrid=control(),NetworkHeader=control(),NetworkRows=control()}
+       InstitutionHeaderGrid=control(),NetworkHeaderGrid=control(),NetworkHeader=control(),NetworkRows=control(),
+       NetworkSection=control(),NetworkNotes=control(),NetworkSummary=control(),NetworkSwitch=control(),NetworkTotal=control()}
       parent=control();parent.GetChildren=function()return {Controls.InstitutionContainer}end
       parent.SortChildren=function()error('already first; no re-sort')end
       ContextPtr={SetHide=function()end,LookUpControl=function()return parent end,
        SetInitHandler=function(self,f)init=f end,SetShutdown=function(self,f)shutdown=f end}
-      InstanceManager={new=function()local m={items={}}
-       function m:GetInstance()local row={Top=control(),Icon=control(),Stage=control(),Name=control(),State=control()};self.items[#self.items+1]=row;return row end
-       function m:ResetInstances()if self==rows then resets=resets+1 end;self.items={}end -- one count per rebuild
-       function m:DestroyInstances()self.items={}end
-       -- The first manager is the institution list; the second the D0075 network section.
-       if rows then networkRows=m else rows=m end;return m
+      InstanceManager={new=function(_,template,_,container)local m={items={},pool={}}
+       function m:GetInstance()
+        local row=table.remove(self.pool) or {Top=control(),Icon=control(),Stage=control(),Name=control(),State=control(),
+         Kind=control(),Emblem=control(),Cost=control(),Sources=control(),City=control(),Level=control(),
+         Heading=control(),Body=control(),Empty=control()}
+        self.items[#self.items+1]=row;return row
+       end
+       function m:ResetInstances()
+        if self==rows then resets=resets+1 end
+        while #self.items>0 do local r=table.remove(self.items);if r.OnResetting then r:OnResetting()end
+         self.pool[#self.pool+1]=r end
+       end
+       function m:DestroyInstances()
+        self:ResetInstances()
+        for _,r in ipairs(self.pool)do if r.OnDestroying then r:OnDestroying()end end
+        self.pool={}
+       end
+       if template=='InstitutionRowInstance'then rows=m
+       elseif template=='NetworkKindInstance'then networkRows=m
+       elseif template=='NetworkNoteInstance'then networkNotes=m
+       elseif template=='NetworkSourceInstance'then
+        function container:CalculateSize()
+         self.h=math.max(0,#m.items-1)*4
+         for _,line in ipairs(m.items)do self.h=self.h+line.Top:GetSizeY()end
+        end
+       else error(template)end
+       return m
       end}
       local buildings={{BuildingType='BUILDING_SPC_OWN',InternalOnly=true},{BuildingType='BUILDING_OTHER_MOD',InternalOnly=true}}
       GameInfo={Buildings=function()return ipairs(buildings)end}
@@ -66,7 +102,7 @@ def display(language="zh_Hans_CN"):
       function deliverDisplay()
        deliveries=deliveries+1
        local s=ExposedMembers.SPC_P0;local value=s.CityPresentationView
-       local m={owner=0,cityID=4,x=8,y=9,backend=s,parent=s.PlayerActionReplies,channel=service,
+       local m={owner=data.Owner,cityID=data.City:GetID(),x=data.City:GetX(),y=data.City:GetY(),backend=s,parent=s.PlayerActionReplies,channel=service,
         epoch=1,has=service.Has,take=service.Take,discard=service.Discard}
        return {status=value and not value.error and 'READY'or 'UNAVAILABLE',view=value,meta=m,sourceSequence=0,deliverySequence=deliveries,version='DISPLAY'}
       end
@@ -76,7 +112,7 @@ def display(language="zh_Hans_CN"):
        if e.f then return e.f(packet)end
       end})
     ''')
-    for filename in ['InstitutionPresentation.lua','UI/InstitutionOverview.lua','UI/Institutions.lua']:
+    for filename in ['InstitutionPresentation.lua','UI/InstitutionOverview.lua','UI/NetworkReceptionUI.lua','UI/Institutions.lua']:
         lua.execute((ROOT/'Mod'/filename).read_text())
     lua.execute('init();LuaEvents.SPC_PresentationChanged(deliverDisplay());ViewPanelBreakdown(data)')
     return lua

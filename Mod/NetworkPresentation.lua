@@ -1,4 +1,4 @@
--- D0075 network section of the city institution list. Read-only: this city's
+-- D0080 professional networks. Read-only: this city's
 -- role from the accepted network view plus each consumer's last written result.
 -- No network refresh or derivation, no consumer audit, no carrier read.
 SPCNetworkPresentation={}
@@ -20,7 +20,7 @@ function M.Read(shared,pid,c,identity,active)
  local ok,net=false,'NETWORK_UNAVAILABLE'
  local bridge=shared.NetworkBridge
  if bridge and bridge.CitySummary then ok,net=pcall(bridge.CitySummary,pid,c)end
- local pending=not ok or not net.available or net.continuityOnly
+ local pending=not ok or not net.available or net.continuityOnly or net.pending
  local chair=summary(shared.ResearchChair,pid,cid)
  local exchange=summary(shared.ResearchExchange,pid,cid)
  local culture=summary(shared.CultureNetwork,pid,c)
@@ -32,34 +32,41 @@ function M.Read(shared,pid,c,identity,active)
  local paid={};for _,kind in ipairs(v and v.charged or {})do paid[kind]=true end
  local rows={}
  local function add(row)
-  if ok and net.pending then row.pending=true end
   if pending then row.pending=true end
   rows[#rows+1]=row
  end
  local level=type(active)=='number' and active or 0
  for _,kind in ipairs(M.Order)do
-  local row={kind=kind}
+  local row={kind=kind,members={}}
   local outputs=identity==kind and level>=M.SourceLevel[kind]
   if ok then
-   row.source=outputs and net.kind==kind
+   row.source=net.kind==kind
    row.receiver=net.receives[kind]~=nil or net.self[kind]==true
+   -- Display accepted membership independently of the number of buildings,
+   -- templates or civilizations that actually benefit in this city.
+   if row.source then
+    row.level=net.levels[cid]
+    row.members[1]={city=cid,active=row.level}
+   end
+   for _,id in ipairs(net.receives[kind] or {})do
+    row.members[#row.members+1]={city=id,active=net.levels[id]}
+   end
   end
   if kind=='RESEARCH' then
-   row.level=row.source and level or nil
    row.received=chair.level;row.count=chair.count;row.total=chair.total;row.sources=chair.sources
    if row.source and level>=4 then row.points=exchange.points;row.exchangeReceivers=exchange.receivers;row.exchangeSum=exchange.sum end
    row.error=chair.error or (row.source and level>=4 and exchange.error) or nil
-   -- A receiver row needs an ACTIVE source; a pending view falls back to the last written plan.
-   -- An unreadable consumer summary keeps a bridge-proven row as pending instead of hiding it.
-   if ok then row.receiver=row.receiver and ((chair.level or 0)>=1 or chair.failed==true)
-   else row.receiver=(chair.level or 0)>=1;row.source=outputs and (exchange.receivers or 0)>0 end
+   if not ok then
+    row.receiver=(chair.level or 0)>=1;row.source=outputs and (exchange.receivers or 0)>0
+    row.level=row.source and level or nil
+   end
   elseif kind=='CULTURE' then
    row.n=culture.n;row.sources=list(culture.sources);row.error=culture.error
-   if ok then row.receiver=row.receiver and ((culture.n or 0)>0 or culture.failed==true)else row.receiver=(culture.n or 0)>0 end
+   if not ok then row.receiver=(culture.n or 0)>0 end
    if culture.unconfirmed or culture.retained or culture.failed then row.pending=true end
   else
    row.targets=std.targets;row.sources=list(std.sources);row.error=std.error
-   if ok then row.receiver=row.receiver and ((std.targets or 0)>0 or std.failed==true)else row.receiver=(std.targets or 0)>0 end
+   if not ok then row.receiver=(std.targets or 0)>0 end
    if std.unconfirmed or std.failed then row.pending=true end
   end
   if row.source and row.receiver and kind~='RESEARCH' then
@@ -71,8 +78,25 @@ function M.Read(shared,pid,c,identity,active)
    if ok and net.receives[kind] and (not row.sources or #row.sources==0)then row.sources=list(net.receives[kind])end
   end
   if kind=='RESEARCH' and chair.failed and row.receiver then row.pending=true end
+  if not ok then
+   for _,src in ipairs(row.sources or {})do
+    if kind=='RESEARCH'then row.members[#row.members+1]={city=src.city,active=src.active}
+    else row.members[#row.members+1]={city=src}end
+   end
+  end
   if row.source or row.receiver then add(row)end
  end
- if ok and net.hub and #net.hub>0 then add({kind='HUB',kinds=list(net.hub)})end
- return {rows=rows,enabled=v and v.enabled,cost=v and #v.charged,costPending=(v and v.pending or failed~=nil) and true or nil,pending=pending or nil,error=not ok and tostring(net) or nil}
+ if ok and net.hub then add({kind='HUB',kinds=list(net.hub)})end
+ local result={rows=rows,pending=pending or nil,error=not ok and tostring(net) or nil,
+  costPending=(v and v.pending or failed~=nil) and true or nil}
+ if ok then
+  result.hasRoute=net.hasRoute;result.destinations=net.destinations;result.contribution=net.kind
+ end
+ if v then
+  result.enabled=v.enabled;result.cost=#v.charged
+  result.charged=list(v.charged);result.preview=list(v.preview)
+  result.token=v.token;result.revision=v.revision;result.epoch=bridge.epoch
+  result.turn=Game.GetCurrentGameTurn()
+ end
+ return result
 end

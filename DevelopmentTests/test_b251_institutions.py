@@ -180,7 +180,7 @@ class StoreSummary(unittest.TestCase):
   l=self.runtime()
   source=(ROOT/'Mod/Gameplay.lua').read_text()
   branch=source.split("  if params.Action=='CITY_PRESENTATION_READ' then",1)[1].split("  if params.Action=='INSPIRE_STATUS'",1)[0]
-  l.execute("function presentation(params)local playerID=0;if params.Action=='CITY_PRESENTATION_READ' then"+branch+"end")
+  l.execute("local results={};function presentation(params)local playerID=0;if params.Action=='CITY_PRESENTATION_READ' then"+branch+"end")
   l.execute("""
    GameConfiguration.GetGameSpeedType=function()return 'GAMESPEED_STANDARD'end
    GameInfo.GameSpeeds={GAMESPEED_STANDARD={CostMultiplier=100}}

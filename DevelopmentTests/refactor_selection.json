@@ -15,7 +15,8 @@
     "test_research_apply_gold_range.GoldRange.test_real_sql_has_gold_weight_32_and_five_bits_elsewhere",
     "test_current_localization.Localization.test_in_game_text",
     "test_current_localization.Localization.test_front_end_text",
-    "test_current_localization.Localization.test_package_text"
+    "test_current_localization.Localization.test_package_text",
+    "test_network_details.NativeLayout.test_dedicated_wrapped_controls_do_not_inherit_the_short_state_column"
   ],
   "stages": {
     "CurrentGameplay": [
@@ -42,7 +43,7 @@
       "test_network_section_b578.Rows.test_pending_network_keeps_last_result",
       "test_network_section_b578.Rows.test_presentation_failure_blanks_only_the_section",
       "test_network_section_b578.Rows.test_reads_no_consumer_plan_or_carrier",
-      "test_network_section_b578.Rows.test_receiver_without_effect_shows_no_row",
+      "test_network_section_b578.Rows.test_membership_survives_an_empty_effect_summary",
       "test_network_section_b578.Rows.test_source_receiver_hub_and_none",
       "test_network_section_b578.ResearchSummary.test_last_written_guidance",
       "test_network_section_b578.ResearchSummary.test_summary_is_a_copy_and_does_not_audit",
@@ -51,6 +52,18 @@
       "test_network_section_b578.Display.test_rows_under_the_institutions",
       "test_network_section_b578.Publish.test_more_rows_than_networks_is_rejected",
       "test_network_section_b578.Publish.test_rows_are_copied_and_detached",
+      "test_network_details.NetworkDetails.test_action_confirmed_only_and_project_parity_in_both_locales",
+      "test_network_details.NetworkDetails.test_unassigned_city_empty_hub_free_origins_and_contribution",
+      "test_network_details.NetworkDetails.test_multiple_sources_one_charge_wrapping_and_free_transition",
+      "test_network_details.NetworkDetails.test_pending_snapshot_retains_cost_then_drops_only_the_lost_type",
+      "test_network_details.NetworkDetails.test_no_action_or_zero_quote_without_confirmation",
+      "test_network_details.NetworkDetails.test_stale_actions_selection_epoch_and_teardown",
+      "test_network_details.NetworkDetails.test_owner_network_revision_refreshes_selection_on_existing_boundaries",
+      "test_network_details.NetworkDetails.test_selected_packet_detaches_sources_and_limits_new_arrays",
+      "test_network_details.NativeLayout.test_dedicated_wrapped_controls_do_not_inherit_the_short_state_column",
+      "test_recapture_delivery_window.ReturnObservation.test_same_notification_on_each_side_of_transfer",
+      "test_network_details.NetworkDetails.test_outbound_contribution_deduplicates_hubs_and_excludes_incoming_routes",
+      "test_network_details.NetworkDetails.test_unchanged_cost_does_not_hide_source_level_or_offer_changes",
       "test_success_path_work_b577.RetrySnapshot.test_armed_retry_still_snapshots_and_delivers",
       "test_success_path_work_b577.RetrySnapshot.test_no_armed_retry_skips_the_retained_walk",
       "test_success_path_work_b577.CapacityPhase.test_one_read_per_phase_and_fresh_after_write_or_generation",

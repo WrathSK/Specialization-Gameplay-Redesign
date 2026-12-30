@@ -146,7 +146,12 @@ local function refresh()
   if stopped or causeVersion~=cycle then return end
  end
  local f=d and d.views[pid..':'..id] or {}
+ -- A contribution or source level can change without changing this city's
+ -- price or carriers. Observe the owner's existing network publication.
+ local bridge=shared.NetworkBridge
+ local proofs=bridge and bridge.proofRevisions
  local signature=table.concat({Game.GetCurrentGameTurn(),ExposedMembers.SPC_RuntimeUIRevision or 0,
+  bridge and bridge.epoch or 0,proofs and proofs[pid] or 0,
   f.specialization or '',f.potential or -1,f.active or -1,f.activeStatus or ''},':')
  if signature~=observed then observed=signature;dirty=true end
  local service=shared.PlayerActionReplies;local port=service and service.Presentations

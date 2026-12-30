@@ -1,4 +1,4 @@
-"""B578.605 D0075 network section under the city institutions. LOCAL only.
+"""B578.605 institution network section with the D0080 successor. LOCAL only.
 
 The section reads this city's role from the accepted network view and each
 consumer's last written result. It must not refresh or derive the network,
@@ -69,7 +69,7 @@ class Rows(unittest.TestCase):
         # Hub row for the Commerce center, plus what it receives itself.
         self.assertEqual(l.eval("joined(find(r2,'HUB').kinds)"), 'CULTURE,INDUSTRY,RESEARCH')
         self.assertTrue(l.eval("find(r2,'CULTURE').receiver"))
-        # No participation, no section.
+        # No participation. The D0080 section remains visible with an empty list.
         self.assertEqual(l.eval("#r3.rows"), 0)
         self.assertFalse(l.eval("find(r1,'CULTURE').pending==true"))
 
@@ -85,11 +85,13 @@ class Rows(unittest.TestCase):
         l.execute("send('',0)")
         self.assertTrue(l.eval("find(rows(5,'INDUSTRY',3),'INDUSTRY').source"))
 
-    def test_receiver_without_effect_shows_no_row(self):
+    def test_membership_survives_an_empty_effect_summary(self):
         l = culture()
         # City 5 is reached by Culture but its record carries no civilizations yet.
         l.execute("cn.records['0:5'].n=0")
-        self.assertIsNone(l.eval("find(rows(5,'INDUSTRY',3),'CULTURE')"))
+        l.execute("r=find(rows(5,'INDUSTRY',3),'CULTURE')")
+        self.assertTrue(l.eval("r.receiver and r.n==0 and #r.members==1"))
+        self.assertTrue(l.eval("r.members[1].city==4 and r.members[1].active==4"))
 
     def test_reads_no_consumer_plan_or_carrier(self):
         l = culture()
@@ -164,35 +166,36 @@ class Display(unittest.TestCase):
     def view(self, rows):
         from test_culture_institutions import display
         l = display()
-        l.execute("v.network={rows=" + rows + "};LuaEvents.SPC_PresentationChanged()")
+        l.execute("v.network={enabled=false,cost=0,rows=" + rows + "};LuaEvents.SPC_PresentationChanged()")
         return l
 
     def test_rows_under_the_institutions(self):
-        l = self.view("{{kind='RESEARCH',receiver=true,received=3,count=3,total=6,sources={{city=4,active=3}}},"
-                      "{kind='CULTURE',source=true},{kind='HUB',kinds={'CULTURE','RESEARCH'}}}")
-        self.assertFalse(l.eval("Controls.NetworkHeaderGrid.hidden"))
-        self.assertEqual(l.eval("Controls.NetworkHeader.text"), '网络')
-        self.assertEqual(l.eval("#networkRows.items"), 3)
-        self.assertEqual(l.eval("networkRows.items[1].Name.text"), '科研网络')
-        self.assertEqual(l.eval("networkRows.items[1].State.text"), '接收 III')
-        self.assertEqual(l.eval("networkRows.items[2].State.text"), '来源')
-        self.assertEqual(l.eval("networkRows.items[3].Name.text"), '贸易中心')
-        self.assertEqual(l.eval("networkRows.items[3].State.text"), '可供接收 2 类')
+        l = self.view("{{kind='RESEARCH',receiver=true,received=3,count=3,total=6,sources={{city=4,active=3}},members={{city=4,active=3}}},"
+                      "{kind='CULTURE',source=true,members={{city=4,active=4}}},{kind='HUB',kinds={'CULTURE','RESEARCH'}}}")
+        self.assertFalse(l.eval("Controls.NetworkSection.hidden"))
+        self.assertEqual(l.eval("Controls.NetworkHeader.text"), '专业网络')
+        self.assertEqual(l.eval("#networkRows.items"), 2)
+        self.assertEqual(l.eval("networkRows.items[1].Kind.text"), '科研网络')
+        self.assertEqual(l.eval("networkRows.items[1].lines.items[1].Level.text"), '等级 III')
+        self.assertEqual(l.eval("networkRows.items[2].lines.items[1].City.text"), '本城')
+        self.assertEqual(l.eval("networkNotes.items[1].Heading.text"), '贸易中心')
+        self.assertEqual(l.eval("networkNotes.items[1].Body.text"), '可供接收 2 类网络')
         tip = l.eval("networkRows.items[1].Top.tip")
-        self.assertIn('合计 +6 科技', tip)
+        self.assertIn('合计 +6 [ICON_Science] 科技值', tip)
         self.assertIn('取最高 III 级', tip)
-        self.assertIn('文化网络、科研网络', l.eval("networkRows.items[3].Top.tip"))
+        self.assertIn('文化网络、科研网络', l.eval("networkNotes.items[1].Top.tip"))
 
     def test_pending_and_none(self):
-        l = self.view("{{kind='CULTURE',receiver=true,pending=true,n=2,sources={4}}}")
-        self.assertEqual(l.eval("networkRows.items[1].State.text"), '待确认')
-        self.assertIn('上次生效', l.eval("networkRows.items[1].Top.tip"))
-        l.execute("v.network={rows={}};LuaEvents.SPC_PresentationChanged()")
-        self.assertTrue(l.eval("Controls.NetworkHeaderGrid.hidden"))
+        l = self.view("{{kind='CULTURE',receiver=true,pending=true,n=2,sources={4},members={{city=4}}}}")
+        self.assertEqual(l.eval("networkRows.items[1].lines.items[1].Level.text"), '待确认')
+        self.assertIn('上次确认', l.eval("networkRows.items[1].Top.tip"))
+        l.execute("v.network={rows={},enabled=false,cost=0,hasRoute=false};LuaEvents.SPC_PresentationChanged()")
+        self.assertFalse(l.eval("Controls.NetworkSection.hidden"))
+        self.assertEqual(l.eval("networkNotes.items[1].Empty.text"), '暂无通往己方贸易中心的商路')
         self.assertEqual(l.eval("#networkRows.items"), 0)
 
     def test_network_change_rebuilds_and_no_change_does_not(self):
-        l = self.view("{{kind='CULTURE',receiver=true,n=2,sources={4}}}")
+        l = self.view("{{kind='CULTURE',receiver=true,n=2,sources={4},members={{city=4,active=4}}}}")
         l.execute("n=resets;for i=1,100 do LuaEvents.SPC_PresentationChanged()end")
         self.assertEqual(l.eval("resets-n"), 0)
         l.execute("v.network.rows[1].n=3;LuaEvents.SPC_PresentationChanged()")

@@ -1,26 +1,43 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1300
-Implementation Build: develop B621.649 / modinfo649. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0228
-Design Revision Reviewed: D0079
-Latest Accepted Design Revision: D0079
-Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: AUTHORIZED
+Status Revision: S1301
+Implementation Build: develop B622.650 / modinfo650. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0229
+Design Revision Reviewed: D0080
+Latest Accepted Design Revision: D0080
+Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
+Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Error capture and return investigation](#b621-capture-review) complete locally. Implement the approved two-line professional network panel and project wording. |
-| Source and installation | Develop B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
+| Objective | [Error capture and return investigation](#b621-capture-review) and [D0080 network presentation](#network-city-details) complete locally. Native checks remain open. |
+| Source and installation | Develop B622.650 / modinfo650 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
-| Other observations | The Owner approved replacing the [compact rows](#network-section-d0075). Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
-| Current boundary | Implement the approved professional network presentation on develop. Keep gameplay, B621 temporary installation and main unchanged. No game launch or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | The [two-line panel](#network-city-details) supersedes the [compact rows](#network-section-d0075). Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
+| Current boundary | Both approved steps are complete on develop. Await Owner review of the presentation and timing of any playtest. Keep the B621 return investigation open. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="network-city-details"></a>
+### Professional network in city details (B622)
+
+The Owner selected the two-line proposal for every owned city. Put the reception switch and total amenity change under a separate heading. Group sources and their effective levels under each network, with one cost per type. Show contributions, trade center offers, empty and pending states explicitly. The project and panel use the same start or pause action and preview. This supersedes the presentation limits of D0075 and the single action location in D0076. Eligibility, free access, charging, settlements and save rules stay as specified through D0078.
+
+**Runtime Impact Contract · L2, T01/T02/T04/T06/T07/T08.** On the existing selected-city read, NetworkBridge supplies the accepted sources, levels, destinations and route status for that city. NetworkPresentation joins them to the existing consumer summaries and NetworkReception's published preference, preview, confirmed charges and action identity. Keep the bounded, detached PlayerActionReplies channel and its version, ownership, selection and shutdown barriers. CityPotential and InstitutionOverview deliver changes through their current events. Render only that city, reusing the existing native details stack. No fresh topology derivation, city scan, native effect read, polling, hover request, extra save field or observer dependency.
+
+The new click uses the same checked script request as the project. The owner, site, city, token, revision, epoch and turn must still match. Only Gameplay can change preference, effects or cost. Display retained results as pending, never infer a zero price or a new offer from missing facts. Discard the action on close, loss or replacement. Check free and paid overlap, no route, long and multiple sources, stale clicks, bounded transport, render scope, observer removal, both locales, package identity and CurrentGameplay. Native layout and timing remain Owner checks.
+
+**S1301 · B622.650 · LOCAL_SIMULATION_PASS.** [D0080](../Design/Design_ChangeLog.md#accepted-d0080--2026-12-29) and [A0229](../Architecture/Specialization_v0.1_Architecture.md#网络与跨context数据) apply. [Details](../../Mod/UI/Institutions.lua) show a native checkbox, confirmed total, per-type costs, wrapped source names, effective levels, hub offers and contributions. No empty institution heading. Free memberships remain visible when paused. Receiving a type can cost an amenity even with zero eligible targets. The [shared action](../../Mod/UI/NetworkReceptionUI.lua) previews additions when off and restores only confirmed charges on pause. It never changes the displayed state ahead of publication.
+
+[CityPotential](../../Mod/UI/CityPotential.lua) now observes the existing owner proof revision and bridge epoch on its usual boundaries. A contribution or source level can change without a local price or carrier change. The isolated details UI loads one RuntimeCore for the player gate and subscribes only to the overview. It adds no engine event listener. The selected-city reply keeps its existing overall text budget, with up to four rows, 64 entries per source or destination list and three kinds per offer or charge list. No raw native objects cross the channel.
+
+**Verification.** [Eleven focused tests](../../DevelopmentTests/test_network_details.py) cover two Lua contexts, real Gameplay projection and charges, equivalent project/panel actions, stale requests, empty and mixed cities, duplicate routes, withdrawal, pending and revalidated results, wrapped labels, reuse, shutdown and packet budgets. The [isolation suite](../../DevelopmentTests/test_runtime_isolation.py) now exercises all 19 UI entry points with and without optional observers. The simulated native controls deliver one request per tested click in all three profiles and send nothing on render. CurrentGameplay passed 559/559 with Lua 5.1, no skips, stable source and read-only database, and no widened static alarms. Snapshot SHA256 `01c08ab744b28c9725e41d9baf20ecb60a1b3565cca407b6bc535e869190e33d` over 937 source inputs. All 186 Lua files compiled, 25 XML files parsed and all 319 modinfo entries matched. Chinese and English text passed local validation.
+
+**Native boundary.** At an assumed 252-unit usable width, the installed Chinese and English font metrics leave the fixed text and a 22-unit icon allowance within their reserved columns. Wrapping and heights in the fixtures use simulated controls. Actual checkbox layout, icon spacing, scroll extent, city selection and Tuner collection still need a game session. See [the playtest list](Playtest_Backlog.md#current-playtest). No native test, deployment or main change.
 
 <a id="b621-capture-review"></a>
 ### Error capture and return investigation (S1300)
@@ -686,7 +703,7 @@ Lua 5.1 on [base 84fceaf6](https://github.com/WrathSK/Specialization-Gameplay-Re
 
 **USER_GAME_TEST_FAIL for the error-free return check.** At 02:47:55 UTC, the new city reported `PROGRESSION_HELD`, Development Investment reported `DEVELOPMENT_STATE_UNKNOWN` during refresh of the old ID, and four deliveries lacked acknowledgements (ResearchCross, ResearchApply, ResearchExchange, CultureMeaning, 1809–1821). Their printed messages lack city IDs. The bridge verified two routes again and Culture Network reported ready (1825–1851). Neither proves those four receipts cleared or identifies a shared cause. Separately, before the loss, Washington had no Culture calculation record (1471, screenshots 4–5) while the common network was verified. No Culture source was active. Check the report's handling of absent records separately.
 
-**Collector limitation.** Two trace sequences covered 1–1433 and 1–409. The separate error channel captured only entries 10, 12, 14 and 18. The [reader](../../tools/read_expedition_trace.py) excludes dots in labels emitted by [FactConsumerBindings](../../Mod/FactConsumerBindings.lua). A Lua 5.1 fixture refusing four deliveries produced eight prints via the real error probe. Only the four generic delivery messages survived the reader. This demonstrates a capture gap. It cannot reconstruct unseen entries, prove the underlying cause or establish a need for gameplay recovery.
+**Collector limitation.** Two trace sequences covered 1–1433 and 1–409. The separate error channel captured only entries 10, 12, 14 and 18. The [reader at playtest time](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/fd6051352a623d61176191d872f854bf8bf00926/tools/read_expedition_trace.py) excluded dots in labels emitted by [FactConsumerBindings](../../Mod/FactConsumerBindings.lua). A Lua 5.1 fixture refusing four deliveries produced eight prints via the real error probe. Only the four generic delivery messages survived the reader. [S1300](#b621-capture-review) fixed the reader. The fixture cannot reconstruct unseen entries, prove the underlying cause or establish a need for gameplay recovery.
 
 **Other diagnostics.** The readiness observer reads a public `ready` field. TimedProjectReaders and DialogueProjects do not expose one, so their UNKNOWN entries alone cannot establish startup failure. NetworkReception reached READY. The native UI log also contains 29 failed icon lookups for 12 SPC unit and carrier icon names. A visible missing icon and a connection to the network effects remain unverified.
 

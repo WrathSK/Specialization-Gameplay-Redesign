@@ -1,12 +1,12 @@
-# Specialization v0.1 Architecture — A0228
+# Specialization v0.1 Architecture — A0229
 
 Document Owner: Codex
-Architecture Revision: A0228
-Design Spec Synced Through: D0079
-Design Spec SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
-Latest Accepted Design Revision: D0079
-Latest Accepted Design SHA256: 85d95d963d78a6a518e278fb6a94a8107017e0483d91fea28ca5d581f2e5d957
-Sync Status: D0079_SYNCED_FOUR_PROFESSION_CONTRACTS
+Architecture Revision: A0229
+Design Spec Synced Through: D0080
+Design Spec SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
+Latest Accepted Design Revision: D0080
+Latest Accepted Design SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
+Sync Status: D0080_SYNCED_NETWORK_PRESENTATION
 Implementation / live evidence: see Status CURRENT and Workflow/Authority.json; this document defines target contracts, not a parallel deployment ledger.
 
 ## CURRENT AUTHORITATIVE STATE
@@ -22,6 +22,7 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 | D0068–D0070 | [Research, housing and commercial effects](#收益应用与玩家呈现) consume current facts. Project commitments and signed terms have distinct lifetimes. |
 | D0072, D0075–D0078 | [Route purposes, network contributions and reception](#网络与跨context数据), costs, research roles and published city details. |
 | [D0079](../Design/Design_ChangeLog.md#accepted-d0079--2026-12-27) | [Expedition training orders](#考察团训练期间失城) after permanent destruction. The existing team keeps its national place and may choose a new archive. |
+| [D0080](../Design/Design_ChangeLog.md#accepted-d0080--2026-12-29) | [City network presentation](#网络与跨context数据) and one reception action in two locations. |
 
 ### Engineering principles
 
@@ -306,7 +307,9 @@ The actual Settler transaction now returns call-local final-readback evidence th
 | What does a city receive? | When D enables reception, its own outgoing D → H routes bring back H's direct offers. Exclude D's own contribution and anything H received through a switch. A route H → D alone gives D no such entitlement. Contribution is independent of the switch. |
 | What counts as an addition? | Compare the combined offer with free holdings by type. Compare highest Research ACTIVE, union of completed Culture expedition civilizations, or Industry template and efficiency improvements. Keep dependencies on comparisons even when they add nothing today. A held type with no addition is excluded from switch reception **for every purpose**, including Academic Exchange. Retain any independent free relationship. A new type counts even if the city cannot use its benefit yet. |
 | Who writes the cost? | [NetworkReception](../../Mod/NetworkReception.lua) alone reconciles one [A carrier](../../Mod/Data/NetworkReceptionCost.sql) per charged type, each worth −1 amenity. Multiple routes or sources cannot multiply the charge. Check native readback and distinguish preview, applied cost and unresolved changes. [NetworkBridge](../../Mod/NetworkBridge.lua) returns an unavailable reception plan while the input or its generation awaits confirmation. An internal view or reference error reaches the city audit and leaves its cost delivery unacknowledged. [NetworkPresentation](../../Mod/NetworkPresentation.lua) and UI only display published results. |
-| What survives? | The [project-list action](../../Mod/UI/NetworkReceptionUI.lua) toggles immediately without entering the production queue. Gameplay checks current owner, reference, session, turn and view. Store binds the saved preference to the holder and city token, with the city ID as the enabled value. Absence means off. Clear it on confirmed loss. Recompute topology, benefits and costs on reliable changes or same-build load. |
+| What survives? | The [same action](../../Mod/UI/NetworkReceptionUI.lua) in city details and the project list toggles immediately without entering the production queue. Gameplay checks current owner, reference, session, turn and view. Store binds the saved preference to the holder and city token, with the city ID as the enabled value. Absence means off. Clear it on confirmed loss. Recompute topology, benefits and costs on reliable changes or same-build load. |
+
+Each selected local city has a network section, even with no specialization, route or active reception. [NetworkPresentation](../../Mod/NetworkPresentation.lua) joins accepted membership and source levels with published consumer results and confirmed charges. Count a type once even with several sources. Keep the preference separate from active charges and free effects. A missing result never implies zero. The selected-city reader observes the existing network epoch and owner proof revision alongside the current UI revision. A changed contribution or source level can require a new read even when the cost and native carriers are unchanged. [PlayerActionReplies](../../Mod/PlayerActionReplies.lua) detaches the selected view and its action identity. [The panel](../../Mod/UI/Institutions.lua) renders that reply, checks the displayed action against the current selection on click and waits for authoritative publication. No new update loop or effect write belongs to this UI.
 
 [ResearchChair](../../Mod/ResearchChair.lua) implements 科研指导. It uses the highest eligible source level for qualifying Campus buildings. [ResearchExchange](../../Mod/ResearchExchange.lua) implements 学术协作. Each ACTIVE IV source uses the combined Campus depth of its distinct qualifying receivers, excluding itself. The current writer floors half the sum and keeps no fractional ledger. The [Design formula](../Design/Research.md#学术协作academic-exchange) and the implementation's precision remain distinguishable. CultureNetwork and StandardizationEffects own their respective union and per-template effects. Shared topology does not transfer permanent knowledge.
 
@@ -396,7 +399,7 @@ The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the
 
 **UI log isolation (B587).** [GPPRefresh](../../Mod/UI/GPPRefresh.lua) retains the first failed send of the latest failed batch, including the original token and worker scope. Merging dirty work, rearming after a new event and releasing the send guard stay local. [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) keeps its latest exceptional refresh with the input revision, epoch and generation even after its current error clears. Each retains one bounded scalar record for that context. [DiagnosticLog](../../Mod/DiagnosticLog.lua) owns formatting and deduplication. Failure to load, construct or deliver a log cannot block startup, consume a retry or acknowledge work.
 
-**Shared services and manual reports (B588).** Gameplay and the 18 affected UI roots load [RuntimeCore](../../Mod/RuntimeCore.lua). It owns the per-context SPCP0 table, player gate, district families, Crew values, route relevance, native access and mutation fences. EffectiveFacts attaches to the same table. A failed native mutation closes its write ticket and propagates the original error. Only a successful return advances the UI revision. Counter delivery cannot affect either path.
+**Shared services and manual reports (B588, updated B622).** Gameplay and the 19 participating UI contexts, including the city details action, load [RuntimeCore](../../Mod/RuntimeCore.lua). It owns the per-context SPCP0 table, player gate, district families, Crew values, route relevance, native access and mutation fences. EffectiveFacts attaches to the same table. A failed native mutation closes its write ticket and propagates the original error. Only a successful return advances the UI revision. Counter delivery cannot affect either path.
 
 [SelectedCityReports](../../Mod/SelectedCityReports.lua) answers the existing specialist and culture history requests. [Store](../../Mod/CityProgressionStore.lua) owns persisted history validation and the 192-entry bound. Its `ReadExpeditionInsights` returns a detached history or a reason for an unregistered city or isolated history. The effect and expedition callers retain the strict getter. The report checks the selected city and native owner data, trusts the Store result and shows UNKNOWN for unavailable history. Only an authoritative empty set counts as zero. CultureInsightsTourism and CultureNetwork describe their own committed results and pending state.
 
