@@ -10,7 +10,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0232",
-    "status": "S1309",
+    "status": "S1310",
     "runtime": "B626.654 / modinfo654",
     "military": "D0071",
     "harbor": "D0074",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "c856b6357f95edd48030551e6e8e9df095568c19",
+  "runtime_commit": "75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "The Owner selected B626.654 for a temporary test after local checks and publication. Verify the B621 receipt and game exit, then restore stable and activate the reviewed trial. The Owner runs the game. See Status #meaning-work-trial and the Playtest Backlog.",
+  "next_batch": "Await the Owner’s B626.654 playtest. Review individual work attribution, city settlement and the other retained checks if observed. No further installation, implementation, game launch, promotion or release.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified.",
+  "live": "B626.654 / modinfo654 temporary, 322/322 MATCH at 466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818. Receipt B626.654-75f6cd4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B621.649 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1309 D0080 A0232. B626.654 retained the Great Works host entry and all city contributions in both package profiles. The native gate remains open.",
+  "context_review_status": "S1310 D0080 A0232. B626.654 temporary installation verified for the Meaning trial. Actual settlement, rendering and adoption remain open. See Status #b626-playtest.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

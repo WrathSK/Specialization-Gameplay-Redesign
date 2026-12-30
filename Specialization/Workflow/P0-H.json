@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0232",
-    "status": "S1309",
+    "status": "S1310",
     "runtime": "B626.654 / modinfo654",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "The Owner selected B626.654 for a temporary test after local checks and publication. Verify the B621 receipt and game exit, then restore stable and activate the reviewed trial. The Owner runs the game. See Status #meaning-work-trial and the Playtest Backlog.",
+  "goal": "Await the Owner’s B626.654 playtest. Review individual work attribution, city settlement and the other retained checks if observed. No further installation, implementation, game launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Meaning trial installation on B626.654 (S1310)",
+      "reason": "Owner-selected test build, verified package and recovery, native evidence boundary"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -649,6 +655,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1310 records the completed temporary switch to B626.654. No game launch, extra replacement, Design change, promotion or release.",
     "B626. No HD or native asset edits, migration, permanent fields, fallback to object effects, Design acceptance, game launch, promotion or release. The approved temporary switch is a separate verified transaction.",
     "S1307 records evidence only. No Meaning rule, carrier, runtime or deployment change. Equal-value removal and actual settlement remain unverified in play.",
     "B623–B625 cleanup scope. No new gameplay, native behavior assumption, refund, recovery or save changes. No deployment, game launch, main change or public release.",
@@ -674,6 +681,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1310 B626.654 temporary deployment verified. Live 322/322, stable recovery 310/310 and outgoing B621.649 backup 320/320. No pending transaction. See Status #b626-playtest. USER_GAME_TEST_REQUIRED.",
     "S1309 LOCAL_SIMULATION_PASS. Two isolated packages passed the same 366 checks, including all 30 retained UI entries. Final CurrentGameplay 583/583. Use the 322-file development package for the approved switch.",
     "S1308 LOCAL_SIMULATION_PASS. CurrentGameplay 583/583, targeted suite 10/10 with both fixed environment profiles. Two installed gallery hosts exercised offline. Follow Playtest Backlog #meaning-work-trial for actual loading, amounts, withdrawal and presentation.",
     "S1307 B621.649 USER_GAME_TEST_FAIL for additive Science and Faith on HD Writing, USER_GAME_TEST_PASS for the observed control transitions. Verified both macOS readers and 18 targeted local tests. See Status #b621-meaning-hd.",
@@ -779,13 +787,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#meaning-work-trial",
-      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
-      "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
+      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
       "accepted_design": "D0080",
-      "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B626.654 USER_GAME_TEST_REQUIRED. Verify gallery and city credits independently. D0080 remains open for the next regular playtest. See Status #b621-meaning-hd and #b621-capture-review.",
-      "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
+      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
+      "native_validation": "B626.654 USER_GAME_TEST_REQUIRED. Compare the two Writing slots, building and national totals, city credit, withdrawal and recovery. D0080 is included for ordinary play. See Status #meaning-work-trial and Playtest Backlog #meaning-work-trial.",
+      "deployment": "B626.654 / modinfo654 temporary, 322/322 MATCH at 466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818. Receipt B626.654-75f6cd4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B621.649 backups verified."
     }
   }
 }

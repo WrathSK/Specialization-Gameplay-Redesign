@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1309
-Implementation Build: develop B626.654 / modinfo654. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
+Status Revision: S1310
+Implementation Build: develop B626.654 / modinfo654. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0232
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -14,13 +14,23 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | Test [Meaning on individual works](#meaning-work-trial) against the [B621 flat bonus conflict](#b621-meaning-hd). Check [D0080](#network-city-details) when convenient during normal play. |
-| Source and installation | Develop B626.654 / modinfo654 awaits the authorized switch. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
-| Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
-| Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
-| Current boundary | The Owner authorized the trial and selected B626.654 for temporary installation after local verification and publication. Actual credits, rendering and acceptance remain open. No change to Design or main. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Source and installation | Develop and the [temporary installation](#b626-playtest) match B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
+| Owner test | Use the [two-Writing comparison](Playtest_Backlog.md#meaning-work-trial). Check the individual work, building and national displays and the actual change in city output. The Owner launches the game. No developer panel is required. |
+| Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
+| Current boundary | B626.654 installed. Await the Owner’s observations. Actual credits, rendering and adoption remain open. No new Design, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b626-playtest"></a>
+### Meaning trial installation on B626.654 (S1310)
+
+**2026-12-30 · STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT · USER_GAME_TEST_REQUIRED.** The Owner chose to replace B621 with B626 for the [work-level trial](#meaning-work-trial). The [published develop input](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c) matches the [verified input](#meaning-profile-check) and the same Mod tree as 71961dce. Both worktrees were clean and matched their tracking branches. OS process checks found no running game before either change. Both transactions used the [temporary deployment tool](../../tools/temporary_playtest.py) in check mode first and applied the same reviewed inputs.
+
+1. Restored B528.555 using `B621.649-c856b63-playtest.json`. The receipt reached `STABLE_RESTORED`. The main check matched 310/310 files at `1722ed6e5e93b4d320345248cb29778c1a108e3fc51b515ad2eff3aef0cb3095`. The outgoing B621.649 backup matches 320/320 files at `9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38`.
+2. Activated B626.654 with the same 15 individually reviewed stable-only paths as B621. The receipt `B626.654-75f6cd4-playtest.json` reached `DEVELOP_ACTIVE`. The installed 322/322 files matched develop and the runtime review index at `466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818`. Verified the new 310-file stable recovery copy. No pending marker, duplicate UUID or unexplained path remained. No game launch, save modification or main change.
+
+The Owner can use a copy of the pre-IV New Orleans save for [this focused check](Playtest_Backlog.md#meaning-work-trial). Verify city credit separately from work presentation. Formal acceptance still requires the supported build and save scope. The [network presentation](#network-city-details) is included for incidental review.
 
 <a id="meaning-profile-check"></a>
 ### Meaning package comparison (S1309)
