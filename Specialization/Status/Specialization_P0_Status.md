@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1301
+Status Revision: S1302
 Implementation Build: develop B622.650 / modinfo650. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0229
 Design Revision Reviewed: D0080
@@ -13,14 +13,31 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Error capture and return investigation](#b621-capture-review) and [D0080 network presentation](#network-city-details) complete locally. Native checks remain open. |
+| Objective | [Release diagnostic audit](#release-diagnostics) complete locally. [Proposed cleanup order](Playtest_Backlog.md#release-cleanup-order) awaits review. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
 | Source and installation | Develop B622.650 / modinfo650 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
-| Other observations | The [two-line panel](#network-city-details) supersedes the [compact rows](#network-section-d0075). Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
-| Current boundary | Both approved steps are complete on develop. Await Owner review of the presentation and timing of any playtest. Keep the B621 return investigation open. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. Avoid “结束并移除验证团” in the development panel with a trained team. See the [local control check](#release-diagnostics). |
+| Current boundary | Review the proposed release cleanup order before implementation. Check the D0080 layout during the next regular playtest containing it. Keep the B621 return investigation open. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="release-diagnostics"></a>
+### Release diagnostic audit (S1302)
+
+The Owner deferred the [D0080 layout check](Playtest_Backlog.md#current-playtest) to the next regular playtest containing it. Reviewed [B622.650](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/f6777f1110a1bafdfa88bcd08291db9bef7126c8) against [diagnostic isolation](../Architecture/Specialization_v0.1_Architecture.md#diagnostic-isolation). No runtime, test, package, deployment or gameplay changes. The [release checklist](Playtest_Backlog.md#v01-public-release-checklist) owns the proposed work.
+
+**Separate developer writes first.** On the full development source, two linked UI fixtures followed the visible [专业化诊断 button callbacks](../../Mod/UI/P0Panel.lua) into [人文考察·验证](../../Mod/UI/ExpeditionSpyWindow.lua). Opening the window on an idle trained team requested a read. Clicking “结束并移除验证团” destroyed that team once in each simulated birth/completion order. With no training order and an eligible selected city, “① 创建Spy验证团” created one team. The [handler](../../Mod/ExpeditionSpyGate.lua) checks ownership and count on END without distinguishing a trained team. These controls and the handler match B621. No native click or loss was observed. In the reduced copy these outcomes required an explicitly injected event or request. Ordinary travel requested one dispatch.
+
+**Hidden investment route.** [P0](../../Mod/UI/P0Panel.xml) hides the original investment buttons. In a local exercise of the [dispatcher](../../Mod/Gameplay.lua), Store and [InvestmentAction](../../Mod/InvestmentAction.lua), the current unit action required the specialization district. Directly supplying the old INVEST_PREPARE and INVEST_CONFIRM requests at the city center consumed one Settler and raised Potential from 1 to 2. A repeated confirmation did not debit again. This establishes a surviving request path only. [UnitActions](../../Mod/UnitActions.lua) already rejects UNIT_ACTION_SPAWN.
+
+**Removal comparison · LOCAL_SIMULATION_PASS for the sampled paths.** Temporary physical copies excluded the [14 observers](../../DevelopmentTests/test_runtime_isolation.py) and RuntimeAudit/ErrorProbe UI pairs (18 files), then P0Panel/UnitSites pairs and GPPReadout, InspirationReadout, UI/TimedProjectRead (7), then ExpeditionGateRead and UI/ExpeditionGateWindow.xml (2). Files went from 320 to 302, 295 and 293. Only the manifest changed among retained files. Four UI registrations were removed in total. The full, 302-file and 293-file copies started 63 services and exercised 27 distinct retained UI roots across simulated configurations, plus the Heroes variant and two banner extensions. Both tested subsets covered throwing and silent missing imports. Removing another module individually exposed startup or read dependencies in CityIdentityRead, CityIdentityExperiment, CityIdentityMapping, TimedProject, RuntimeGC, Lv4CopyRead and SelectedCityReports. A silent missing SelectedCityReports passed startup but failed the first Culture Insights read.
+
+**Coverage and limits.** 88/88 targeted tests on develop. The same 122 tests passed on both full and reduced inputs with the existing observer-free fixture option and no skips. The full default also passed. The default [Culture fixture](../../DevelopmentTests/test_culture_network.py) on the reduced copy produced 21 setup errors in 20 methods from directly loading ExpeditionTrainingDiagnostics. Suites overlap. The reduced manifest resolved, 164 Lua files compiled and 20 XML files parsed. Full official SQL (54 files), scoped HD replay (12 files) and effective bilingual rows (905 in-game and 322 front-end tags per language) matched each respective baseline. Eight earlier scope checks also passed. No release or native acceptance inferred.
+
+**Remaining work inside retained modules.** Reviewed 47 static print sites in 17 files. Of these, 19 concern failures and rejections, 11 mix state and warnings, 11 serve developer reads or sampling and six log ordinary events. The [placement observer](../../Mod/ExpeditionSpyGate.lua) sampled plot occupants twice on simulated entry-city relocation and zero times on direct arrival, in addition to the common read. The [activity UI](../../Mod/UI/ExpeditionSpyActivity.lua) made one diagnostic eligibility read before the two operational checks for Sleep. One Sleep and one Wake were requested. This held with and without the 27 files. Preserve the required checks, first cause, receipts and player warnings. No native cost or timing claim.
+
+**Local evidence.** CPython 3.14.8, Lupa 2.8, assertions on, `PYTHONPATH=DevelopmentTests` and the two pinned read-only [assembly inputs](../../DevelopmentTests/test_environment_assembly.py). With `D=local/contract-audit/B622-diagnostic-review-f6777f11`, run `python3 -B "$D/check.py" --official-db "$SPC_OFFICIAL_DB" --hd-db "$SPC_HD_DB"`. Additional checks use `python3 -B "$D/clicks.py"`, `python3 -B "$D/trace_cost.py"`, `python3 -B "$D/outputs.py"` and `python3 -B "$D/scope-check.py" --root "$PWD" --official-db "$SPC_OFFICIAL_DB" --hd-db "$SPC_HD_DB"`. Local scripts, inputs by hash, inventory and results are in `$D/B622-diagnostic-review.zip` (SHA256 `ae917d70c2b48725e9a065ab372f6154df68c58995846fc7597d099d6127116c`).
 
 <a id="network-city-details"></a>
 ### Professional network in city details (B622)

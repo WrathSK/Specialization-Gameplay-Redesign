@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0229",
-    "status": "S1301",
+    "status": "S1302",
     "runtime": "B622.650 / modinfo650",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Both approved steps are complete on develop. Await Owner review of the presentation and timing of any playtest. Keep the B621 return investigation open. No deployment, game launch, promotion or release.",
+  "goal": "Review the proposed release cleanup order before implementation. Check the D0080 layout during the next regular playtest containing it. Keep the B621 return investigation open. No deployment, game launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Release diagnostic audit (S1302)",
+      "reason": "Local removal evidence, development actions and retained production duties"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -121,7 +127,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "## v0.1 public release checklist",
-      "reason": "Native and release decisions outside this technical review"
+      "reason": "Proposed diagnostic cleanup order and remaining public release decisions"
     },
     {
       "path": "DevelopmentTests/README.md",
@@ -573,6 +579,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1302 records the release cleanup audit and playtest priorities. No runtime or test changes, removal, deployment, game launch, promotion or release.",
     "S1301 changes the reception display and entry points only. No new gameplay rule, retry, save field, deployment, game launch, promotion or release.",
     "S1300 grants no gameplay recovery or deployment. Only the approved network display and actions remain in scope.",
     "S1299 records the B621 playtest and diagnostic review only. Preserve gameplay, the installed package and the approved design.",
@@ -594,6 +601,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1302 LOCAL_SIMULATION_PASS for the sampled comparison only. See Status #release-diagnostics for 88 targeted checks, 122 paired cases, the default fixture dependency and simulated developer writes.",
     "S1301 B622.650 LOCAL_SIMULATION_PASS 559/559 including D0080 city panel, two-context actions and joint observer removal. User-game presentation remains unverified.",
     "S1300 LOCAL_SIMULATION_PASS 80/80. Bounded error capture and isolated pre/post-transfer comparison. B621 native return remains open.",
     "S1299 B621.649 USER_GAME_TEST_PASS for observed switch costs, withdrawal and capacity release. USER_GAME_TEST_FAIL for error-free same-turn recapture. Local fixture confirmed dropped labels. See Status #b621-playtest for exact scope.",
@@ -691,12 +699,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#network-city-details",
+      "report": "Specialization/Status/Specialization_P0_Status.md#release-diagnostics",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
       "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B622.650 has not been installed or tested in game. B621 observed reception and HUD release passed. Its error-free return check failed. See Status #b621-playtest and #b621-capture-review.",
+      "native_validation": "Check D0080 incidentally at the next regular playtest containing it. B622.650 is uninstalled. The developer button paths were simulated locally. B621 reception and HUD release passed in the observed cases. The error-free return check failed. See Status #b621-playtest and #b621-capture-review.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }
