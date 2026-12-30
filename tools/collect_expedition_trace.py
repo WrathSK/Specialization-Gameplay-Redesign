@@ -81,6 +81,8 @@ class Session:
         self.gate = Counter()
         self.gate_total = 0
         self.errors = 0
+        self.retained_errors = 0
+        self.error_sequences = set()
         self.hd_total = 0
         self.hd_dropped = 0
         self.meta_counts = {}
@@ -188,6 +190,26 @@ class Session:
             self.alerts.append(text)
             self.event('alert', text=text)
 
+    def add_error(self, line, retained):
+        # Both forms passed the reader's fixed ERR_PATTERN. Sequence identity
+        # belongs to this load, not the message text or the collection time.
+        seq = int(reader.ERR_PATTERN.fullmatch(line).group(1))
+        if seq in self.error_sequences:
+            return None
+        if retained and seq > max(self.error_sequences, default=0) + 1:
+            self.alert('ERROR_LOG_GAP epoch=%s next=%d' % (self.trace_epoch, seq))
+        self.error_sequences.add(seq)
+        if len(self.error_sequences) > reader.MAX_ERROR_ENTRIES:
+            self.error_sequences.remove(min(self.error_sequences))
+        if retained:
+            self.retained_errors += 1
+        else:
+            self.errors += 1
+        stamp = datetime.now(timezone.utc).strftime('%H:%M:%S')
+        self.records.write(stamp + (' err-snapshot ' if retained else ' err ') + line + '\n')
+        self.records.flush()
+        return ('[retained] ' if retained else '') + line
+
     def add_meta(self, line):
         # Keep bounded reader metadata in the evidence, never arbitrary engine output.
         stamp = datetime.now(timezone.utc).strftime('%H:%M:%S')
@@ -200,6 +222,7 @@ class Session:
                 self.trace_epoch = epoch
                 self.highest_sequence = 0
                 self.meta_counts = {}
+                self.error_sequences.clear()
             if first.isdigit() and int(first) > self.highest_sequence + 1:
                 self.alert('TRACE_RING_GAP epoch=%s missing=%d..%d' % (epoch, self.highest_sequence + 1, int(first) - 1))
                 self.event('capture_gap', code='TRACE_RING_GAP', phase='SNAPSHOT')
@@ -271,6 +294,7 @@ class Session:
             lines.append('culture_diagnostic_scope: optional bounded observations; handler return is not committed acceptance; carrier plan is not measured final GPP')
         lines.append('gate_prints: %d' % self.gate_total)
         lines.append('error_prints: %d' % self.errors)
+        lines.append('errors_from_snapshot: %d (receipt time only)' % self.retained_errors)
         lines += ['gate: %s x%d' % kv for kv in sorted(self.gate.items())]
         lines += ['hd: %s x%d' % kv for kv in sorted(self.hd.items())]
         lines += ['alert: ' + text for text in self.alerts] or ['alerts: none']
@@ -302,6 +326,14 @@ def run(session, capture=reader.capture, clock=time.monotonic, sleep=time.sleep,
         try:
             def on_record(line):
                 nonlocal listening, connected_once, last_ok, waiting_reported, last_wait
+                retained = line.startswith(reader.RETAINED_ERROR)
+                if retained or line.startswith(reader.ERR_PREFIX):
+                    if retained:
+                        line = reader.ERR_PREFIX + line[len(reader.RETAINED_ERROR):]
+                    shown = session.add_error(line, retained)
+                    if shown:
+                        out(shown)
+                    return
                 record = train_line(line)
                 if record:
                     shown = session.add(record, 'snap' if 'ENTRY ' in line else 'live')
@@ -317,11 +349,6 @@ def run(session, capture=reader.capture, clock=time.monotonic, sleep=time.sleep,
                     session.memory.write('gc_print', text=line)
                 elif line.startswith(reader.PREFIX + 'META '):
                     session.add_meta(line)
-                elif line.startswith('[SPC][ERR] '):
-                    session.errors += 1
-                    session.records.write(datetime.now(timezone.utc).strftime('%H:%M:%S') + ' err ' + line + '\n')
-                    session.records.flush()
-                    out(line)
                 elif line.startswith(reader.GATE_PREFIX):
                     shown = session.add_gate(line)
                     if shown:

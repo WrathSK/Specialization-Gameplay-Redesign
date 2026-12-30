@@ -3,7 +3,7 @@
 
 Protocol reference: https://github.com/PatrickJYKang/civ6-logger/blob/main/docs/ARCHITECTURE.md
 Only localhost4318 / advertised GameCore_Tuner; no arbitrary Lua or config writes.
-Record sends one snapshot query, then passively receives B205 diagnostic prints
+Record includes up to 32 retained errors in its one snapshot, then receives live prints
 and (B206) a fixed allowlist of HD population/hospital prints, capped per window.
 It never polls, reconnects, trains, changes Properties, launches the game or runs GC.
 """
@@ -34,9 +34,15 @@ GATE_PREFIX = '[SPC][B212][GATE] '
 # Expedition Gate fixed-format action/task prints and explicitly requested Insight reports.
 GATE_PATTERN = re.compile(r'\[SPC\]\[B191\]\[N1_(?:SPY|SPY_ERROR|SPY_REQUEST|TASK|INSIGHT)\] [^\x00-\x1f]{1,400}$')
 # Production error log printed by the isolated UI/ErrorProbe context (Owner policy 2026-11-25).
-ERR_PATTERN = re.compile(r'\[SPC\]\[ERR\] seq=\d{1,9} label=[A-Za-z0-9:_-]{1,64} [^\x00-\x1f]{1,400}$')
+ERR_PREFIX = '[SPC][ERR] '
+# Gameplay also has a scoped label with spaces. Its scope is part of
+# the label, so all 400 bytes of the original exception still fit.
+ERR_LABEL = r'(?:[A-Za-z0-9:_.-]{1,64}|CULTURE_INSIGHTS_READ [A-Za-z0-9:_.-]{1,30} CITY_LOOKUP)'
+ERR_PATTERN = re.compile(r'\[SPC\]\[ERR\] seq=(\d{1,9}) label=' + ERR_LABEL + r' [^\x00-\x1f]{1,400}$')
+MAX_ERROR_ENTRIES = 32  # SafeCallbacks.LOG_CAP, additional record-mode snapshot rows only.
 MAX_FRAMES = 16384
 PREFIX = '[SPC][B205][READ] '
+RETAINED_ERROR = PREFIX + 'ERR_ENTRY '
 TRAIN_PREFIX = '[SPC][B205][TRAIN] '
 LOG_DIR = Path(__file__).resolve().parents[1] / 'local/diagnostics/B205'
 
@@ -120,7 +126,7 @@ def command(mode, marker, sentinel):
                "out('PROBE turn='..tostring(type(turn)=='number' and turn or 'UNKNOWN')" \
                "..' exposed='..type(ExposedMembers)..' spc='" \
                "..type(type(ExposedMembers)=='table' and ExposedMembers.SPC_P0 or nil)); "
-    elif mode == 'trace':
+    elif mode in ('trace', 'record'):
         body = """local t=type(ExposedMembers)=='table' and ExposedMembers.SPC_B205TrainingTrace;
 local function scalar(v)
  if type(v)=='number' or type(v)=='boolean' then return tostring(v) end
@@ -163,6 +169,19 @@ if type(m)=='table' and m.schema==1 and type(m.rows)=='table' then
   end;
  end;
 elseif type(shared)=='table' then out('MEM_UNAVAILABLE') end;
+"""
+        if mode == 'record':
+            # Same fixed query as the trace. An entry can outlive its one UI
+            # print during a disconnected window. Never drain or acknowledge it.
+            body += """local log=type(shared)=='table' and shared.ErrorLog;
+if type(log)=='table' and type(log.entries)=='table' then
+ for i=1,32 do
+  local e=log.entries[i];if e==nil then break end;
+  if type(e)=='table' and type(e.seq)=='number' and type(e.label)=='string' and #e.label<=64 and type(e.text)=='string' and #e.text<=400 then
+   out('ERR_ENTRY seq='..e.seq..' label='..e.label:gsub('%c',' ')..' '..e.text:gsub('%c',' '));
+  end;
+ end;
+end;
 """
     else:
         raise CaptureError('MODE_INVALID')
@@ -209,11 +228,12 @@ def gc_line(line):
 
 
 def hd_line(line):
-    """Return one allowlisted HD population print or Expedition Gate print, or None."""
+    """Accept just the bounded Gate, production error and HD print formats."""
     match = GATE_PATTERN.search(line.rstrip())
     if match:
         return GATE_PREFIX + match.group(0)
-    match = ERR_PATTERN.search(line.rstrip())
+    # Native traceback frames can contain tabs after the producer joins lines.
+    match = ERR_PATTERN.search(line.rstrip().replace('\t', ' '))
     if match:
         return match.group(0)
     for pattern in HD_PATTERNS:
@@ -256,7 +276,8 @@ def capture(mode, connect=socket.create_connection, clock=time.monotonic,
             if tag == 4:
                 context = select_context(payload)
         phase = 'SNAPSHOT'
-        wire.send(3, 'CMD:' + str(context) + ':' + command('trace' if mode == 'record' else mode, marker, sentinel))
+        wire.send(3, 'CMD:' + str(context) + ':' + command(mode, marker, sentinel))
+        retained = 0
         while True:
             before = wire.total
             try:
@@ -283,9 +304,15 @@ def capture(mode, connect=socket.create_connection, clock=time.monotonic,
                     item = line[pos:]
                     if len(item) > len(marker) + 4200:
                         raise CaptureError('OUTPUT_LINE_LIMIT')
-                    if len(records) >= MAX_RECORDS:
-                        raise CaptureError('OUTPUT_RECORD_LIMIT')
                     value = PREFIX + item[len(marker):]
+                    if mode == 'record' and value.startswith(RETAINED_ERROR):
+                        retained += 1
+                        if retained > MAX_ERROR_ENTRIES:
+                            raise CaptureError('OUTPUT_RECORD_LIMIT')
+                        if not ERR_PATTERN.fullmatch(ERR_PREFIX + value[len(RETAINED_ERROR):]):
+                            raise CaptureError('ERROR_ENTRY_INVALID')
+                    elif len(records) - retained >= MAX_RECORDS:
+                        raise CaptureError('OUTPUT_RECORD_LIMIT')
                     records.append(value)
                     emit(value)  # Flush before waiting for the next frame/sentinel.
                     has_trace_error |= value.startswith(PREFIX + 'ERROR ')

@@ -1,26 +1,41 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1299
+Status Revision: S1300
 Implementation Build: develop B621.649 / modinfo649. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
 Latest Accepted Design Revision: D0079
 Design Sync State: D0079_EXPEDITION_ORDER_ACCEPTED
-Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | Review the [B621.649 playtest](#b621-playtest) and decide the next diagnostic and network presentation work. |
+| Objective | [Error capture and return investigation](#b621-capture-review) complete locally. Implement the approved two-line professional network panel and project wording. |
 | Source and installation | Develop B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
-| Other observations | [Network rows](#network-section-d0075) and project text need review. Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
-| Current boundary | Await Owner review of the B621.649 findings and network UI proposal. Keep recapture diagnostics separate from presentation. No implementation, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | The Owner approved replacing the [compact rows](#network-section-d0075). Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
+| Current boundary | Implement the approved professional network presentation on develop. Keep gameplay, B621 temporary installation and main unchanged. No game launch or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b621-capture-review"></a>
+### Error capture and return investigation (S1300)
+
+The Owner approved two consecutive steps. First, correct the B205 reader and investigate the [B621 recapture](#b621-playtest). Second, implement the selected two-line professional network display and action wording. Leave the installed B621 package, stable branch and gameplay rules unchanged.
+
+**Runtime Impact Contract · capture.** The optional collector reads the existing production error log during its one fixed record snapshot. The existing 32-entry log, trace epoch and bounded frame and byte budgets govern coverage. No new game callback, request, retry, save field or automatic production dependency. Distinguish receipt time from the original event. Verify dotted labels, error text, duplicate live/snapshot entries, rollover and reload with the real Lua probe, local transport fixtures and the B621 records. Trace the transfer through Store, current facts, four consumers and Development Investment. Do not infer a missing cause or add a gameplay fallback from a simulation.
+
+**Capture · LOCAL_SIMULATION_PASS.** The [reader](../../tools/read_expedition_trace.py) accepts dotted binding labels and native traceback tabs. Its same fixed record query can read up to 32 retained production errors. The [collector](../../tools/collect_expedition_trace.py) separates live prints from first sightings in a snapshot and deduplicates by load and sequence. A snapshot timestamp is a receipt time. The pre-change reader kept four of eight prints in the four-refusal fixture. The updated reader kept all eight and read the same eight without a live connection during their emission. A binding can report `FACT_BINDING_NOT_REGISTERED` on a false return from a registered writer. This message alone cannot identify the original city error.
+
+**Return · controlled comparison.** The [Lua 5.1 test](../../DevelopmentTests/test_recapture_delivery_window.py) issues one simulated D notification to the same new local ID on either side of final transfer, in independent runs. Store owns the site before final transfer, but its record is still `HELD_TRANSFER`. Research Cross, Apply and Exchange encounter `PROGRESSION_HELD` at Store line 366. Culture Meaning reports `ME_FACT_UNKNOWN` and retains the same original cause. All four refuse delivery. With the final transfer committed first, all four accept. These are two fresh deliveries. No inference about retry or discharge of an earlier receipt follows.
+
+**Native limits.** [B621](#b621-playtest) recorded that Store error for GPP at 327681, four unacknowledged bindings without city IDs, and a Development Investment REFRESH failure at 131073. [Refresh](../../Mod/DevelopmentInvestment.lua) exits before its failure branch on a nil city. The fixture's exact lookup returns nil for the old ID. Only the new ID produced the development failure in the held window. The resolved native object, triggering fact, four original causes and final receipt state remain unknown. Network verification and the panel cannot prove acknowledgement. Preserve this as an open native check, without a gameplay workaround.
+
+**S1300.** 80/80 local tests passed across the reader, collector, error contracts, return comparison and exit checks. This includes current 256-entry trace, 394-row and 2 MiB limits, scoped operation labels, disconnection, ring overwrite and load reset. No change to Mod, game files or prior evidence. No live Tuner recapture.
 
 维护约定（Owner 2026-12-07）：CURRENT 只写当前事实，覆盖而不叠加；每条进行中的工作线只保留一条滚动记录，安装并入其中；工作线结束后记录退出本文件，从下方 Git 链接取回。
 

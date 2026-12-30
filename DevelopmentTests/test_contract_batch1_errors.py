@@ -96,22 +96,29 @@ class Contracts(unittest.TestCase):
                             ('CrewProjects', 'Crew'), ('Restructuring', 'Restructuring'),
                             ('DevelopmentInvestment', 'DevelopmentInvestment')):
             src = (MOD / (name + '.lua')).read_text()
-            body = re.search(r'local function code\((\w)\)\n(.*?)\n end', src, re.S)
+            operation = name == 'Restructuring'
+            parameters = r'(\w),operation' if operation else r'(\w)'
+            body = re.search(r'local function code\(' + parameters + r'\)\n(.*?)\n end', src, re.S)
             self.assertIsNotNone(body, name)
-            self.assertIn("SPCSafeCallbacks.Record(shared,'%s'," % label, body.group(2), name)
+            prefix = 'operation or ' if operation else ''
+            self.assertIn("SPCSafeCallbacks.Record(shared,%s'%s'," % (prefix, label), body.group(2), name)
         # Restructuring no longer treats an arbitrary upper-case word as a reason.
         lua = runtime()
         lua.execute("""
           shared={};include('SafeCallbacks')
           local src=assert(io.open(MOD_ROOT..'/Restructuring.lua')):read('*a')
-          local body=src:match('local function code%(e%)\\n(.-)\\n end')
-          code=assert(loadstring('return function(e)\\n'..body..'\\n end'))()
+          local body=src:match('local function code%(e,operation%)\\n(.-)\\n end')
+          code=assert(loadstring('return function(e,operation)\\n'..body..'\\n end'))()
         """)
         lua.execute("""
           assert(code('x: REST_TARGET_CHANGED')=='REST_TARGET_CHANGED')
           assert(code('x: STORE_BUSY')=='STORE_BUSY')
           assert(code('attempt to index field NIL')=='REST_READ_FAILED')
           assert(shared.ErrorLog.entries[1].text=='attempt to index field NIL')
+          assert(shared.ErrorLog.entries[1].label=='Restructuring')
+          assert(code('x: STORE_BUSY','Restructuring.Sync.0:23')=='STORE_BUSY')
+          assert(shared.ErrorLog.entries[2].label=='Restructuring.Sync.0:23')
+          assert(shared.ErrorLog.entries[2].text=='x: STORE_BUSY')
         """)
 
 

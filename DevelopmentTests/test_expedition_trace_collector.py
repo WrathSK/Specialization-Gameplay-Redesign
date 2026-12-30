@@ -170,6 +170,43 @@ class CollectorTests(unittest.TestCase):
                                   on_record=on_record, record_seconds=record_seconds)
         return capture
 
+    def test_missing_live_error_is_retained_once_per_load(self):
+        clock, out, sockets = FakeClock(), [], []
+        first = 'seq=1 label=FactDelivery:Binding_ResearchApply FACT_DELIVERY_UNACKNOWLEDGED'
+        second = 'seq=2 label=FactBinding:ResearchApply.AcceptFact FACT_BINDING_NOT_REGISTERED'
+        rows = ['META traceEpoch=one', 'ERR_ENTRY ' + first, 'ERR_ENTRY ' + second]
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
+        self.session.add_error(reader.ERR_PREFIX + first, False)
+        responses = [rows, rows, ['META traceEpoch=two', 'ERR_ENTRY ' + first]]
+        collector.run(self.session, capture=self.actual_capture(clock, responses, sockets),
+                      clock=clock, sleep=clock.sleep, window=10, max_seconds=30, out=out.append)
+        log = (self.session.directory / 'records.log').read_text()
+        self.assertEqual(log.count(' err '), 1)
+        self.assertEqual(log.count(' err-snapshot '), 2)
+        self.assertEqual(log.count(first), 2)
+        self.assertEqual(log.count(second), 1)
+        self.assertFalse(self.session.alerts)
+        self.assertEqual(self.session.errors, 1)
+        self.assertEqual(self.session.retained_errors, 2)
+        self.assertEqual(self.session.record_total, 0)
+        self.assertEqual(len(sockets), 3)
+
+    def test_error_ring_overwrite_is_visible_and_deduplication_is_bounded(self):
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
+        for n in range(9, 73):
+            self.session.add_error(reader.ERR_PREFIX + 'seq=%d label=DevelopmentInvestment cause' % n, True)
+        self.assertEqual(self.session.error_sequences, set(range(41,73)))
+        self.assertEqual(self.session.alerts, ['ERROR_LOG_GAP epoch=one next=9'])
+
+    def test_retained_errors_have_their_own_bounded_snapshot_budget(self):
+        entry = 'ERR_ENTRY seq=1 label=FactBinding:ResearchApply.AcceptFact refused'
+        for rows, why in [([entry]*33, 'OUTPUT_RECORD_LIMIT'),
+                          (['ERR_ENTRY seq=1 label=invalid/name refused'], 'ERROR_ENTRY_INVALID')]:
+            with self.subTest(why=why):
+                capture = self.actual_capture(FakeClock(), [rows], [])
+                with self.assertRaisesRegex(reader.CaptureError, why):
+                    capture('record', lambda line: None, 1)
+
     def test_actual_reader_trace_unavailable_is_throttled_without_false_connected(self):
         clock, out, sockets = FakeClock(), [], []
         reason = collector.run(self.session,

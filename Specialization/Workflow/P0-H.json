@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0079",
     "research": "D0078",
@@ -11,21 +11,27 @@
     "shared": "D0078",
     "presentation": "D0032",
     "architecture": "A0228",
-    "status": "S1299",
+    "status": "S1300",
     "runtime": "B621.649 / modinfo649",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await Owner review of the B621.649 findings and network UI proposal. Keep recapture diagnostics separate from presentation. No implementation, deployment, game launch, promotion or release.",
-  "implementation_authorized": false,
+  "goal": "Implement the approved professional network presentation on develop. Keep gameplay, B621 temporary installation and main unchanged. No game launch or release.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Error capture and return investigation (S1300)",
+      "reason": "Collector evidence, controlled delivery comparison and native limits"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -547,6 +553,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1300 grants no gameplay recovery or deployment. Only the approved network display and actions remain in scope.",
     "S1299 records the B621 playtest and diagnostic review only. Preserve gameplay, the installed package and the approved design.",
     "S1298 covers the approved move from B580 to B621 for the Owner’s playtest. No gameplay changes, game launch, promotion or release.",
     "The G2 correction and the preceding audit preserved gameplay, save authority, activation scope and the B580 installation through S1297.",
@@ -566,6 +573,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1300 LOCAL_SIMULATION_PASS 80/80. Bounded error capture and isolated pre/post-transfer comparison. B621 native return remains open.",
     "S1299 B621.649 USER_GAME_TEST_PASS for observed switch costs, withdrawal and capacity release. USER_GAME_TEST_FAIL for error-free same-turn recapture. Local fixture confirmed dropped labels. See Status #b621-playtest for exact scope.",
     "S1298 B621.649 temporary deployment verified. Live matches all 320 files, stable backup 310/310, outgoing B580 retained 318/318. No transaction pending. See Status #b621-playtest. USER_GAME_TEST_REQUIRED.",
     "S1297 · B621.649 · Academic Exchange depth exceptions. CurrentGameplay 547/547 locally. See Status #g2-exchange-diagnostics for the comparison with B620 and observer removal checks.",
@@ -661,11 +669,11 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b621-capture-review",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b621-capture-review",
       "accepted_design": "D0079",
-      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
+      "status": "LOCAL_SIMULATION_PASS",
       "native_validation": "USER_GAME_TEST_PASS for sampled reception and HUD release. USER_GAME_TEST_FAIL for error-free same-turn recapture. See Status #b621-playtest.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }

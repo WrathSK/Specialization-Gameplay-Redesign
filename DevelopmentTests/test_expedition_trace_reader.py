@@ -92,7 +92,9 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("ExposedMembers.SPC_B205TrainingTrace", command)
         self.assertNotIn("rawget(", command)
         self.assertIn("t.schema~=205", command)
-        self.assertIn('for i=1,64 do', command)
+        self.assertIn('for i=1,256 do', command)
+        self.assertIn('entries[257]', command)
+        self.assertNotIn('shared.ErrorLog', command)
         self.assertIn('#line<=4096', command)
         self.assertIn('TRACE_ENTRIES_OVER_LIMIT', command)
         self.assertEqual(output[-1], reader.PREFIX + 'DONE')
@@ -122,7 +124,9 @@ class ReaderTests(unittest.TestCase):
             self.run_capture(fake)
 
     def test_total_byte_limit(self):
-        fake = FakeSocket(initial=frame(5, b'x' * reader.MAX_FRAME) * 5, chunk=reader.MAX_FRAME)
+        self.assertEqual(reader.MAX_TOTAL, 2 * 1048576)
+        frames = reader.MAX_TOTAL // reader.MAX_FRAME + 1
+        fake = FakeSocket(initial=frame(5, b'x' * reader.MAX_FRAME) * frames, chunk=reader.MAX_FRAME)
         with self.assertRaisesRegex(reader.CaptureError, 'TOTAL_BYTE_LIMIT'):
             self.run_capture(fake)
 
@@ -168,6 +172,7 @@ class ReaderTests(unittest.TestCase):
         self.assertIn('TRACE_UNAVAILABLE', out.getvalue())
 
     def test_output_record_limit(self):
+        self.assertEqual(reader.MAX_RECORDS, 394)
         fake = FakeSocket(result='x')
         original = fake.sendall
         def flood(value):
@@ -175,7 +180,7 @@ class ReaderTests(unittest.TestCase):
             text = value[8:].rstrip(b'\0').decode()
             if text.startswith('CMD:'):
                 marker = re.search(r"print\('([^']+)'\.\.s\)", text).group(1)
-                fake.incoming = bytearray(frame(0xFFFFFFFF, ('0\0' + marker + 'ENTRY 1 x\0').encode()) * 71)
+                fake.incoming = bytearray(frame(0xFFFFFFFF, ('0\0' + marker + 'ENTRY 1 x\0').encode()) * (reader.MAX_RECORDS + 1))
         fake.sendall = flood
         with self.assertRaisesRegex(reader.CaptureError, 'OUTPUT_RECORD_LIMIT'):
             self.run_capture(fake)
@@ -288,6 +293,20 @@ class RecorderTests(unittest.TestCase):
         self.assertTrue(reader.hd_line('[SPC][B191][N1_SPY] action=DISPATCH owner=2 unit=40 phase=TRAVELLING error=nil').startswith(reader.GATE_PREFIX))
         self.assertIsNone(reader.hd_line('[SPC][B191][N1_OTHER] secret'))
 
+    def test_error_labels_and_native_stack_frames_reach_the_passive_receiver(self):
+        row = '[SPC][ERR] seq=11 label=FactBinding:ResearchCross.AcceptFact reason\ttrace'
+        fake, clock = self.fixture(frame(0xffffffff, '0\0Lua: ' + row + '\0'))
+        seen = []
+        self.capture(fake, clock=clock, record_seconds=1, on_record=seen.append)
+        self.assertIn(row.replace('\t', ' '), seen)
+        scoped = '[SPC][ERR] seq=12 label=CULTURE_INSIGHTS_READ 0:902 CITY_LOOKUP ' + 'e' * 400
+        self.assertEqual(reader.hd_line(scoped), scoped)
+        self.assertIn('for i=1,32 do', fake.sent[2][1])
+        self.assertEqual(sum(text.startswith('CMD:') for _, text in fake.sent), 1)
+        for invalid in ('bad/label msg', 'A' * 65 + ' msg', 'A ' + 'x' * 401,
+                        'A x\x01private', 'A msg\nother'):
+            self.assertIsNone(reader.hd_line('[SPC][ERR] seq=9 label=' + invalid))
+
     def test_insight_report_passive_allowlist_and_existing_bounds(self):
         summary = '[SPC][B191][N1_INSIGHT] status=KNOWN owner=0 city=1 historical=192 effective=192'
         items = ['[SPC][B191][N1_INSIGHT] civ=CIVILIZATION_%d category=WORKS effective=true' % i
@@ -375,6 +394,51 @@ class RecorderTests(unittest.TestCase):
                 self.assertEqual([json.loads(x)['event'] for x in p.read_text().splitlines()],['start','record',event])
 
 class ActualLuaTests(unittest.TestCase):
+    def test_real_ordered_refusals_emit_both_records_and_survive_disconnection(self):
+        from lupa.lua51 import LuaRuntime as LegacyLua
+        mod = HERE.parent / 'Mod'
+        lua = LegacyLua()
+        out = []
+        lua.globals().print = out.append
+        for name in ('SafeCallbacks', 'FactChanges', 'FactConsumerBindings'):
+            lua.execute((mod / (name + '.lua')).read_text())
+        lua.execute("""
+          shared={};fc=SPCFactChanges.New(shared);bindings=SPCFactConsumerBindings.New(shared)
+          for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','IndustrySupport',
+            'ResearchInfrastructure','ResearchChair','CultureAesthetic','CultureNetwork'})do
+           shared[name]={AcceptFact=function()return true end}
+          end
+          for _,name in ipairs({'ResearchCross','ResearchApply','ResearchExchange','CultureMeaning'})do
+           shared[name]={AcceptFact=function()return false end}
+          end
+          shared.Commerce={AcceptFact=function(e)return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end}
+          ExposedMembers={SPC_P0=shared,SPC_B205TrainingTrace={schema=205,entries={},epoch='loaded'}}
+          local event={Add=function(fn)fire=fn end}
+          Events={LocalPlayerTurnBegin=event,LocalPlayerTurnEnd=event,GameCoreEventPublishComplete=event}
+        """)
+        lua.execute((mod / 'UI/ErrorProbe.lua').read_text())
+        lua.execute("""fc.Emit({owner=0,cityID=1,reference='REF1',kinds={'D'},cause='FIXTURE_FACT'})
+          fc.Flush();bindings.Flush();fire();rawget=nil""")
+        live = list(out)
+        self.assertEqual(len(live), 8)
+        self.assertEqual([reader.hd_line('UI: ' + row) for row in live], live)
+        for name in ('ResearchCross','ResearchApply','ResearchExchange','CultureMeaning'):
+            self.assertTrue(any('Binding_' + name + ' FACT_DELIVERY_UNACKNOWLEDGED' in r for r in live))
+            self.assertTrue(any('FactBinding:' + name + '.AcceptFact FACT_BINDING_NOT_REGISTERED' in r for r in live))
+        query = reader.command('record','MARK ','MARK DONE')
+        for _ in range(2):
+            out.clear()
+            lua.execute(query)
+            self.assertEqual([r.removeprefix('MARK ERR_ENTRY ') for r in out if 'ERR_ENTRY ' in r],
+                             [r.removeprefix(reader.ERR_PREFIX) for r in live])
+        lua.execute("assert(shared.ErrorLog.seq==8 and #shared.ErrorLog.entries==8 and fc.errors.Binding_ResearchApply)")
+        lua.execute("for i=1,35 do SPCSafeCallbacks.Record(shared,'Test.'..i,'root cause')end")
+        out.clear()
+        lua.execute(query)
+        retained = [r for r in out if 'ERR_ENTRY ' in r]
+        self.assertEqual(len(retained), 32)
+        self.assertIn('seq=12 ', retained[0])
+        self.assertIn('seq=43 ', retained[-1])
     def execute(self,setup):
         lua=LuaRuntime();out=[];lua.globals().print=lambda s:out.append(s)
         lua.execute('rawget=nil; ExposedMembers={}; '+setup)
