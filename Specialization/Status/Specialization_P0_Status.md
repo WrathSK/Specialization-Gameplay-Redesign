@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1298
+Status Revision: S1299
 Implementation Build: develop B621.649 / modinfo649. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0228
 Design Revision Reviewed: D0079
@@ -13,12 +13,12 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Test the [network reception switch on B621.649](#b621-playtest) and observe normal play. The Owner does not need to exercise each revised ability separately. |
+| Objective | Review the [B621.649 playtest](#b621-playtest) and decide the next diagnostic and network presentation work. |
 | Source and installation | Develop B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
-| Owner test | Apply the [B580 reception scenarios](#b580-plan) to B621.649. [A was selected](#amenity-comparison). Record any observed issues with [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) or [city exits](#returned-city-exits) on this build. Unobserved scenarios remain open. |
-| Other observations | During ordinary play, note [network rows](#network-section-d0075), capacity HUD refresh, an overdue network hold or Expedition training after return. See [open checks](Playtest_Backlog.md#current-playtest), [capacity](#management-capacity), [audit follow-up](#b566-audit-follow-up) and [previous evidence by build](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#current-authoritative-state). |
-| Current boundary | Await the Owner’s B621.649 playtest. Review network reception and any errors observed during ordinary play. No further deployment, game launch, implementation, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
+| Other observations | [Network rows](#network-section-d0075) and project text need review. Keep the [remaining checks](Playtest_Backlog.md#current-playtest), including [Capital](#b581-c2), [city return](#city-return-admission), [Expedition departure](#expedition-departure) and [city exits](#returned-city-exits), scoped to what was actually exercised. |
+| Current boundary | Await Owner review of the B621.649 findings and network UI proposal. Keep recapture diagnostics separate from presentation. No implementation, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -661,7 +661,25 @@ Lua 5.1 on [base 84fceaf6](https://github.com/WrathSK/Specialization-Gameplay-Re
 **待实机（仅限已包含 C2 的构建）。** 标准速度下，选择一座有三个可报价领域的商业城，左键打开「资本投资」并记录报价。在另一座没有相关商路的城市左键点击「接收网络 · 点击开启」，同回合回到商业城重新打开「资本投资」。再点击「接收网络 · 点击关闭」并复核。其它条件不变时三项报价均应保留，无需过回合。如果选择签约，核对只扣一次本金。B580 不能验证本次修复。
 
 <a id="b621-playtest"></a>
-### Network reception and ordinary play on B621.649 (S1298)
+### Network reception and ordinary play on B621.649 (S1299)
+
+**2026-12-29 local · Owner playtest.** The Owner saw Research guidance appear as capacity took effect, before opening the P0 panel. At Research II, the eligible Library and University benefited and higher tiers did not. The Owner attributed the separate Library point to a newly met scientific city-state. Pausing removed the benefit and cost. Reselecting a city could refresh the native amenity display. [B579](#amenity-comparison) independently documented a lag. This session did not sample the Gameplay total at each click.
+
+**USER_GAME_TEST_PASS for the observed cases.** In the first load, published reception results at revision 36 were confirmed with no pending cost. New Orleans received Research and Industry for −2, Boston had its own Industry and paid −1 for Research, and Washington received both contributions for free with its switch off (records 1381–1386, 1429–1434, 1463–1477). The next load verified three routes. There was no second set of per-city price reports proving exact persistence, and no positive Culture Network payout was observed.
+
+**Loss and same-turn return, T4.** The Owner used Cheat Panel to make Baltimore a Free City and reported the expected withdrawal and a disabled switch on return. The native trade log ended Baltimore → Washington. At 02:44:54 UTC capacity removed city 131073 (2 allocated, 2 effective), published 4/22 and set the HUD to 4/22, previously 6/22 (1600, 1719–1720, 1729). This confirms the UI text assignment. On return, city 327681 had Research potential II and zero allocation, effective capacity and ACTIVE. Boston retained four allocated points (1883–1886). The last screenshot shows Boston's project, so the returned switch observation comes from the Owner.
+
+**USER_GAME_TEST_FAIL for the error-free return check.** At 02:47:55 UTC, the new city reported `PROGRESSION_HELD`, Development Investment reported `DEVELOPMENT_STATE_UNKNOWN` during refresh of the old ID, and four deliveries lacked acknowledgements (ResearchCross, ResearchApply, ResearchExchange, CultureMeaning, 1809–1821). Their printed messages lack city IDs. The bridge verified two routes again and Culture Network reported ready (1825–1851). Neither proves those four receipts cleared or identifies a shared cause. Separately, before the loss, Washington had no Culture calculation record (1471, screenshots 4–5) while the common network was verified. No Culture source was active. Check the report's handling of absent records separately.
+
+**Collector limitation.** Two trace sequences covered 1–1433 and 1–409. The separate error channel captured only entries 10, 12, 14 and 18. The [reader](../../tools/read_expedition_trace.py) excludes dots in labels emitted by [FactConsumerBindings](../../Mod/FactConsumerBindings.lua). A Lua 5.1 fixture refusing four deliveries produced eight prints via the real error probe. Only the four generic delivery messages survived the reader. This demonstrates a capture gap. It cannot reconstruct unseen entries, prove the underlying cause or establish a need for gameplay recovery.
+
+**Other diagnostics.** The readiness observer reads a public `ready` field. TimedProjectReaders and DialogueProjects do not expose one, so their UNKNOWN entries alone cannot establish startup failure. NetworkReception reached READY. The native UI log also contains 29 failed icon lookups for 12 SPC unit and carrier icon names. A visible missing icon and a connection to the network effects remain unverified.
+
+**UI feedback.** Screenshot 1 shows a crowded combined header and ambiguous self-reception. Screenshot 6 shows an enable preview for a disable action. Further clipping was reported without a screenshot. The Owner requested a dedicated 专业网络 heading, current status and total cost, per-type sources and costs, clear project names, and coverage for cities without a network. Layout and any new action entry await review.
+
+**Evidence.** Local B205 `session-20261230T021550Z-a531df`, 2026-12-30 UTC. References above are line numbers in `records.log`. The ignored evidence archive `B621_Network_Reception_20261229/manifest.json` records six verified screenshots, four native logs and the session file hashes. No runtime or deployment change.
+
+#### Installation and test scope (S1298)
 
 The Owner chose B621.649 for the pending [network test](#b580-plan) and ordinary play on 2026-12-29. Report new evidence against this build. The expected outcome in normal play is zero runtime errors. No deliberate fault injection or separate tour of the other modules is requested. Use a clean save copy untouched by the B579 comparison, or start a new game. Keep the original save. [Release acceptance](../Architecture/Playtest_Workflow.md#saves-and-native-evidence) requires a new game and reloads on the same build.
 

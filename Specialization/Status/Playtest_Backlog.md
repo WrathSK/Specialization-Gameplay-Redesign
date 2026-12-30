@@ -4,6 +4,8 @@ Document Owner: Codex
 
 ## Current playtest
 
+[B621.649, 2026-12-29](Specialization_P0_Status.md#b621-playtest) confirmed the sampled reception costs and the 6/22 → 4/22 HUD update on loss. The Owner saw the expected switch reset on same-turn recapture after a Cheat Panel transfer. Investigate the concurrent refresh failure and four unacknowledged deliveries. The trace reader drops dotted binding labels. Review this diagnostic gap before drawing conclusions about recovery.
+
 A cold check in the pinned 28-target official profile and a reload after positive Culture Network benefit remain unobserved. The precise HD Engineering Study uplift also remains open. See the [accepted closeout](../Reports/Proposals/Architecture_Convergence_Closeout_Review.md#结项后继续保留的事项) for the remaining scoped limits.
 
 ### City ownership follow-up
@@ -23,7 +25,7 @@ Use [Status CURRENT](Specialization_P0_Status.md#current-authoritative-state) fo
 
 On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. The four specializations are Research, Culture, Commerce and Industry. Only the dedicated civilization can use them. The player guide must state that limit. The order below is a proposal. The technical audit leaves the public package and release decisions with the Owner.
 
-1. **Network rules.** The Owner selected A in B579.607. [B580](Specialization_P0_Status.md#b580-plan) integrated D0076–D0078 and removed both comparison probes. Check the switch, benefits, costs, reload and withdrawal on the [installed B621.649 build](Specialization_P0_Status.md#b621-playtest).
+1. **Network rules.** The Owner selected A in B579.607. [B580](Specialization_P0_Status.md#b580-plan) integrated D0076–D0078 and removed both comparison probes. See [B621 observations](Specialization_P0_Status.md#b621-playtest). Exact per-city enabled costs across reload and isolated withdrawal of one paid type with another retained still need direct evidence.
 2. **Rule decisions before release.** Changing the accepted rules or shipping a reduced scope requires the Owner’s decision (`DESIGN_DECISION_REQUIRED`).
    - **意义延展.** [Design](../Design/Culture.md#意义延展) specifies nine domains. The [current writer](../../Mod/CultureMeaningModel.lua) uses seven domains and five yields. Extra Culture from the Government Plaza and Diplomatic Quarter remains disabled. In [B157](Validation/Results/Specialization_B157_Modifier_Comparison_Native.md), an active +3 modifier left the work at 4 Culture instead of the expected 7. [B166](../Architecture/v2/P0_L2_Meaning.md#当前切片与停止点) covers the smaller scope. A restoration still needs a compatible native result, including coexistence with HD.
    - **标准化.** [Design](../Design/Industry.md#合法目标目录) covers legal purchases by template. [Engineering Study](../../Mod/Data/EngineeringStudy.sql) discounts eligible buildings. Both pinned databases yielded 279 district production entries (31 targets × 9 levels) and zero matching district purchase entries. The only observed district purchase cost effect applies to all districts. Keep the narrower rule visible until the exact target and price are verified. No new purchase channel or substitute discount has been approved.
@@ -38,7 +40,7 @@ On 2026-12-24 the Owner decided that v0.1 will be released publicly to players. 
 4. **Release documents.** Player guide with supported scope (Gathering Storm, single player, dedicated civilization, Commerce investments at Standard speed only, new game per version), known limits, a refreshed README roadmap, and a license choice (the repository has none).
 5. **Release candidate.** Follow the [build and acceptance boundaries](../Workflow/README.md#build-and-acceptance-scope). Use the [current settlement check](../../DevelopmentTests/test_capital_settlement.py) for the three-domain case. Run candidate regression, a cold start in the official environment and in HD and one complete Owner game before considering promotion to `main`. Publishing to a public platform is the Owner's own step.
 
-Checks to make during ordinary play: network section rows; capacity HUD after losing a city; no network hold alert in normal play; the counter on stacked 洞见突破 notifications; Expedition training in a returned Culture city; Claim after peaceful acquisition or Free City conquest; the exact HD Engineering Study uplift; reload after positive Culture Network benefit.
+During ordinary play, check the network rows, overdue network holds, stacked 洞见突破 notifications, Expedition training in a returned Culture city, Claim after peaceful acquisition or Free City conquest, the exact HD Engineering Study uplift and reload after a positive Culture Network benefit.
 
 After v0.1: support for other civilizations (its own work line), seven deferred performance simplifications, the optional city-card emblem, other game speeds for Commerce investments.
 
@@ -46,9 +48,9 @@ After v0.1: support for other civilizations (its own work line), seven deferred 
 
 **Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and retire the unused B544 `SPC_Institutions_24.dds` atlas, which B545 replaced with the coloured `SPC_Level_Icons_24.dds`.
 
-**[Amenity comparison](Specialization_P0_Status.md#amenity-comparison) closed.** Use A. No repeat needed. Integrated withdrawal and ownership checks remain open on [B621.649](Specialization_P0_Status.md#b621-playtest).
+**[Amenity comparison](Specialization_P0_Status.md#amenity-comparison) closed.** Use A. No repeat needed. [B621.649](Specialization_P0_Status.md#b621-playtest) records the visible withdrawal and the separate recapture errors.
 
-**Network section (D0075, B578.605, installed with B579.606).** The Owner placed network abilities in a new section under the I–IV institutions of city details (working names “xx网络”, a “贸易中心” row for Commerce hubs). Open a Research source, a Research receiver, a Culture or Industry receiver and a Commerce hub and check that the rows and tooltips match. See [Status](Specialization_P0_Status.md#network-section-d0075).
+**Network section ([D0075](Specialization_P0_Status.md#network-section-d0075)).** See [B621 feedback](Specialization_P0_Status.md#b621-playtest) on header spacing, source names, cost visibility, empty cities and action-specific descriptions. Check the chosen layout on a source, receiver, hub and city without a network after approval and implementation.
 
 **Optional, not scheduled: city-card emblem.** The city card currently shows the native district icon (Campus, Theater Square and so on). Possible alternatives are the emblem from the city banner, or the ordinary profession level badge for the city's current level. Recorded on 2026-11-25 as an option for the polish pass. Nothing has changed yet.
 
