@@ -17,22 +17,20 @@ function SPCInvestmentAction.Start(P,shared)
   assert(P.IsTestPlayer(pid) and c:GetOwner()==pid,'OWNER_CHANGED')
   return shared.EffectiveFacts.Read(pid,c)
  end
- local function settler(pid,c,id,site)
+ local function settler(pid,c,id)
   assert(type(id)=='number' and id>=0 and id%1==0,'SELECT_SETTLER')
   local u=Players[pid]:GetUnits():FindID(id)
   assert(u and u:GetOwner()==pid,'SETTLER_MISSING_OR_OWNER_CHANGED')
   local info=GameInfo.Units[u:GetType()]
   assert(info and info.UnitType=='UNIT_SETTLER','NOT_A_SETTLER')
-  if site then
-   local f=facts(pid,c);local found=false
-   local districts=SPCUnitSiteFacts.Districts(P,pid,c)
-   for _,d in ipairs(districts)do
-    local dc=d:GetCity();local di=P.Info('Districts',d:GetType())
-    if dc and dc:GetOwner()==pid and dc:GetID()==c:GetID() and f.first and d:GetID()==f.first.districtID
-     and di and di.DistrictType==f.first.type and d:IsComplete() and u:GetX()==d:GetX() and u:GetY()==d:GetY() then found=true end
-   end
-   assert(found,'MOVE_SETTLER_TO_IDENTITY_DISTRICT')
-  else assert(u:GetX()==c:GetX() and u:GetY()==c:GetY(),'MOVE_SETTLER_TO_CITY_CENTER') end
+  local f=facts(pid,c);local found=false
+  local districts=SPCUnitSiteFacts.Districts(P,pid,c)
+  for _,d in ipairs(districts)do
+   local dc=d:GetCity();local di=P.Info('Districts',d:GetType())
+   if dc and dc:GetOwner()==pid and dc:GetID()==c:GetID() and f.first and d:GetID()==f.first.districtID
+    and di and di.DistrictType==f.first.type and d:IsComplete() and u:GetX()==d:GetX() and u:GetY()==d:GetY() then found=true end
+  end
+  assert(found,'MOVE_SETTLER_TO_IDENTITY_DISTRICT')
   return u
  end
  -- The Store is the only investment ledger authority (legacy City Property ledger retired B547).
@@ -61,13 +59,13 @@ function SPCInvestmentAction.Start(P,shared)
   local ok,err=pcall(function()
    assert(not busy[pid] and not halted[hk(pid,c)],'INVESTMENT_HELD')
    local f=facts(pid,c);assert(f.specialization~='NONE','SPECIALIZATION_REQUIRED')
-   settler(pid,c,id,true)
+   settler(pid,c,id)
    v.specialization=f.specialization;v.potential=f.potential;v.nextPotential=f.potential+1
    assert(not f.investmentPending,'PENDING_REQUIRES_REVIEW');assert(f.potential<4,'POTENTIAL_CAP_4')
    local u=Players[pid]:GetUnits():FindID(id);assert(u:GetProperty(UNIT_KEY)==nil,'UNIT_ALREADY_RESERVED')
    v.legal=true
    local p=plans[pid]
-   v.prepared=p~=nil and p.site and p.owner==pid and p.cityID==c:GetID() and p.unitID==id
+   v.prepared=p~=nil and p.owner==pid and p.cityID==c:GetID() and p.unitID==id
     and p.turn==Game.GetCurrentGameTurn() and same(anchor(f),p.anchor)
     and same(ledgerRead(pid,c),p.ledger) and f.potential==p.potential
    if v.prepared then v.planToken=p.token end
@@ -81,14 +79,14 @@ function SPCInvestmentAction.Start(P,shared)
  function data.CancelPreview(pid,id)
   if plans[pid] and plans[pid].unitID==id then plans[pid]=nil;shared.InvestmentPreview=nil end
  end
- function data.Prepare(pid,c,unitID,requestToken,site)
+ function data.Prepare(pid,c,unitID,requestToken)
   shared.InvestmentPreview=nil;plans[pid]=nil
   local ok,out=pcall(function()
    assert(not busy[pid] and not halted[hk(pid,c)],'INVESTMENT_HELD')
    local f=facts(pid,c);assert(f.specialization~='NONE','SPECIALIZATION_REQUIRED')
    assert(not f.investmentPending,'PENDING_REQUIRES_REVIEW');assert(f.potential<4,'POTENTIAL_CAP_4')
-   settler(pid,c,unitID,site)
-   local plan={site=site==true,owner=pid,cityID=c:GetID(),unitID=unitID,token=f.token..':R'..(f.investmentCount+1)..':'..requestToken,
+   settler(pid,c,unitID)
+   local plan={owner=pid,cityID=c:GetID(),unitID=unitID,token=f.token..':R'..(f.investmentCount+1)..':'..requestToken,
     turn=Game.GetCurrentGameTurn(),anchor=anchor(f),potential=f.potential,ledger=cp(ledgerRead(pid,c))}
    plans[pid]=plan
    shared.InvestmentPreview={owner=pid,cityID=plan.cityID,unitID=unitID,token=plan.token}
@@ -117,14 +115,14 @@ function SPCInvestmentAction.Start(P,shared)
    assert(p.turn==Game.GetCurrentGameTurn(),'PREVIEW_EXPIRED_PREPARE_AGAIN')
    assert(same(anchor(f),p.anchor) and same(old,p.ledger) and f.potential==p.potential,'PREVIEW_CHANGED_PREPARE_AGAIN')
    assert(not f.investmentPending and f.potential>=1 and f.potential<4,'POTENTIAL_OR_PENDING_CHANGED')
-   local u=settler(pid,c,p.unitID,p.site)
+   local u=settler(pid,c,p.unitID)
    assert(u:GetProperty(UNIT_KEY)==nil,'UNIT_ALREADY_RESERVED')
    local uid=f.token..':'..pid..':'..p.unitID..':'..token
    local intent=old and cp(old) or {schema=1,anchor=anchor(f),revision=1,investments={}}
    intent.pending={stage='INTENT',receipt=token,unitUID=uid,unitID=p.unitID,owner=pid,
     cityUID=f.token,expectedRevision=intent.revision}
    destructive=true;write(pid,c,old,intent)
-   u=settler(pid,c,p.unitID,p.site);P.SetProperty(u,UNIT_KEY,uid)
+   u=settler(pid,c,p.unitID);P.SetProperty(u,UNIT_KEY,uid)
    assert(u:GetProperty(UNIT_KEY)==uid and not halted[hk(pid,c)],'UNIT_RESERVATION_UNCONFIRMED')
    Players[pid]:GetUnits():Destroy(u)
    assert(not Players[pid]:GetUnits():FindID(p.unitID),'UNIT_DEBIT_UNCONFIRMED')

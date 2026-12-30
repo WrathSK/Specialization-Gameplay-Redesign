@@ -1023,12 +1023,17 @@ class ExpeditionIsolation(unittest.TestCase):
             with self.subTest(mode=mode):
                 c=expedition_ui('ExpeditionSpyWindow',mode)
                 c.execute("""
-                  gateOpen();Controls.CreateButton.click();assert(initCalls==1)
+                  formTeam('diagnostics');assert(initCalls==0 and nameConfirmCalls==1)
+                  selectedID=40;UI.GetHeadSelectedUnit=function()return units[selectedID]end
+                  gateOpen()
                   Controls.TravelButton.click();assert(Controls.Report.text:find('GAIN_BLOCKED'))
-                  Controls.ArmButton.click();assert(nativeCalls==1 and placeCalls==0)
+                  Controls.CloseButton.click();gateOpen('TRAVEL',40)
+                  instanceManagers.SPCExpeditionDestination.instances[1].DestinationButton.click()
+                  Controls.NormalConfirmButton.click();assert(nativeCalls==1 and placeCalls==0)
                   units[40].x=15;units[40].y=8;currentTurn=85;ownTurn(2)
+                  Controls.CloseButton.click();gateOpen()
                   Controls.RefreshButton.click();assert(Controls.Report.text:find('PHASE_ARRIVED'))
-                  Controls.EndButton.click();assert(destroys==1 and nativeCalls==1)
+                  assert(not Controls.EndButton and destroys==0 and nativeCalls==1)
                   shutdown();assert(not mission and not publish and not gateOpen and not turnBegin)
                 """)
                 if mode in ('event','factory','report'):

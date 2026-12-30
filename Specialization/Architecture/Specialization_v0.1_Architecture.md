@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0229
+# Specialization v0.1 Architecture — A0230
 
 Document Owner: Codex
-Architecture Revision: A0229
+Architecture Revision: A0230
 Design Spec Synced Through: D0080
 Design Spec SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
 Latest Accepted Design Revision: D0080
@@ -291,7 +291,7 @@ Store仍唯一拥有提交权，完整record校验、manager旧snapshot和Game�
 
 ### Scoped investment publication (B174)
 
-The actual Settler transaction now returns call-local final-readback evidence through both Gameplay/UnitActions entrances. A named composition function uses only COMMITTED to scope Lv2Housing and Lv2GPP to the proved city; other outcomes keep their existing player fallback. Each writer checks current reference/binding and owns its own facts batch, carriers and failure record. One consumer failure does not stop the other or replay a debit. Native hooks, cross-city Network scope, Store schema and player-wide district enumeration remain unchanged. This establishes one bounded publication contract, not a general bus or complete migration of the central consumer lists. [Implementation and measured limits](../Status/Validation/Results/Specialization_B174_Investment_Propagation_Local.md); source/live/native status remains in Status.
+Only the formal UnitActions Settler transaction can prepare and confirm an investment. Both operations require the completed identity district, including the final site check before debit. The transaction returns call-local final-readback evidence. The retired city-center shortcut has no Gameplay handler. A named composition function uses only COMMITTED to scope Lv2Housing and Lv2GPP to the proved city; other outcomes keep their existing player fallback. Each writer checks current reference/binding and owns its own facts batch, carriers and failure record. One consumer failure does not stop the other or replay a debit. Native hooks, cross-city Network scope, Store schema and player-wide district enumeration remain unchanged. This establishes one bounded publication contract, not a general bus or complete migration of the central consumer lists. [Implementation and measured limits](../Status/Validation/Results/Specialization_B174_Investment_Propagation_Local.md); source/live/native status remains in Status.
 
 ### 网络与跨context数据
 

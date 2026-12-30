@@ -134,8 +134,6 @@ def normal_window(arrived=False):
     l=gate(ui=True,window=True)
     l.globals().print=lambda *args:None
     l.execute("""
-     -- Exercise the real CREATE entry, including its ordinary-Spy audit and
-     -- asynchronous-name confirmation. A direct req('CREATE') omits that state.
      function chooseCity(index)
       local row=instanceManagers.SPCExpeditionDestination.instances[index or 1]
       assert(row,'explicit city choice requires an available row');row.DestinationButton.click()
@@ -144,10 +142,10 @@ def normal_window(arrived=False):
       local row=instanceManagers.SPCExpeditionMission.instances[1]
       assert(row,'explicit task choice requires an available row');row.MissionButton.click()
      end
-     gateOpen();Controls.CreateButton.click()
+     formTeam('normal')
      assert(ExposedMembers.SPC_ExpeditionGateReply.phase=='CREATED' and nameConfirmCalls==1)
      selectedID=40;UI.GetHeadSelectedUnit=function()return units[selectedID]end
-     Controls.CloseButton.click();assert(ContextPtr.hidden)
+     assert(ContextPtr.hidden)
     """)
     if arrived:
         l.execute("nativeDispatch('normal-window-travel');arrival(41,true,false);selectedID=41")
@@ -229,7 +227,10 @@ class ExplicitWindow(unittest.TestCase):
                 l=normal_window(arrived=True)
                 l.execute("gateOpen('"+mode+"',41);before=sent")
                 l.execute("""
-                 for _,name in ipairs({'CreateButton','EndButton','ArmButton','TaskButton','TravelButton','RefreshButton','PreviousButton','NextButton'})do
+                 for _,name in ipairs({'CreateButton','EndButton','ArmButton','TaskButton'})do
+                  assert(not Controls[name] or not Controls[name].click)
+                 end
+                 for _,name in ipairs({'TravelButton','RefreshButton','PreviousButton','NextButton'})do
                   Controls[name].click()
                  end
                  assert(sent==before and ExposedMembers.SPC_ExpeditionActivity.phase=='ARRIVED' and destroys==0)

@@ -529,7 +529,7 @@ local function request(playerID,params)
      reason=not ok and capacity.Code(err) or nil,viewResult=viewOK,viewReason=not viewOK and capacity.Code(view) or nil})end
     return
   end
-  if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="INVEST_PREPARE" and params.Action~="INVEST_CONFIRM" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end
+  if params.Action~="LV2_GPP_READ" and params.Action~="LV2_HOUSING_READ" and params.Action~="PROGRESSION_READ" and params.Action~="NETWORK_DETAIL" and params.Action~="NETWORK_READ" and params.Action~="RESEARCH_READ" and params.Action~="SPECIALISTS" then return end
   if not P.IsTestPlayer(playerID) then return end
   shared.LastToken=nil
   shared.RequestToken=params.Token
@@ -539,17 +539,6 @@ local function request(playerID,params)
   local player=Players[playerID]
   local city=type(params.CityID)=="number" and player:GetCities():FindID(params.CityID)
   if not city or city:GetOwner()~=playerID then stage("REJECT_CITY");return end
-  if params.Action=="INVEST_PREPARE" or params.Action=="INVEST_CONFIRM" then
-    local result
-    if params.Action=="INVEST_PREPARE" then
-      shared.Snapshot=shared.InvestmentAction.Prepare(playerID,city,params.UnitID,params.Token)
-    elseif type(params.PlanToken)=="string" and #params.PlanToken<=400 then
-      shared.Snapshot,result=shared.InvestmentAction.Confirm(playerID,city,params.PlanToken)
-    else shared.Snapshot="B033 REJECTED: PREPARE_FIRST" end
-    shared.LastToken=params.Token -- primary result already returned; observers cannot revoke ACK
-    SPCSafeCallbacks.Call(shared,'request-facts',refreshInvestmentSupport,playerID,result)
-    shared.LastToken=params.Token;stage("ACK INVESTMENT");return
-  end
   if params.Action=="LV2_GPP_READ" then
     shared.Snapshot=shared.Lv2GPP.Describe(playerID,city,params.Token,params.CityID)
     shared.LastToken=params.Token;stage("ACK LV2_GPP");return

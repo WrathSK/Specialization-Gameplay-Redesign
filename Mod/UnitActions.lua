@@ -73,7 +73,7 @@ function SPCUnitActions.Start(P,shared)
     plans[pid]=nil
     if kind=='UNIT_SETTLER' then
      local c=target(pid,u)
-     local text=shared.InvestmentAction.Prepare(pid,c,u:GetID(),p.Token,true)
+     local text=shared.InvestmentAction.Prepare(pid,c,u:GetID(),p.Token)
      local preview=shared.InvestmentPreview
      if preview and preview.owner==pid and preview.unitID==u:GetID() then plans[pid]={kind=kind,cityID=c:GetID(),unitID=u:GetID(),token=preview.token} end
      outcome={status=plans[pid]and 'PREPARED'or 'REJECTED',kind='INVESTMENT',phase='PREPARE'}

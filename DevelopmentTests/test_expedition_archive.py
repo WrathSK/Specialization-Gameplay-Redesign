@@ -160,7 +160,7 @@ class MissionLoss(unittest.TestCase):
         with patch.object(gate_fixture, 'LuaRuntime', LuaRuntime):
             vm = gate()
         vm.execute("""
-        req('CREATE','new');nativeDispatch('travel')
+        formTeam('new');nativeDispatch('travel')
         local t=shared.ExpeditionGate.Training;local s=t.Read(2)
         t.LoseArchive(2,s.sourceRef,s.teamKey)
         assert(t.Read(2).phase=='TRAVELLING' and t.Read(2).stop=='ARCHIVE_SOURCE_LOST')

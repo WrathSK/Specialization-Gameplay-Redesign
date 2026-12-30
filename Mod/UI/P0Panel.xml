@@ -5,8 +5,6 @@
     <Box Size="840,664" Color="12,19,27,250" />
     <Label ID="Title" Anchor="L,T" Offset="18,15" Style="FontNormal18" String="Specialization diagnostics" />
     <GridButton ID="CloseButton" Anchor="R,T" Offset="12,8" Size="90,32" Style="MainButton"><Label ID="CloseButtonCaption" Anchor="C,C" Style="FontNormal14" String="关闭" Color="255,255,255,255" /></GridButton>
-    <GridButton Hidden="1" ID="InvestPrepareButton" Anchor="L,B" Offset="18,18" Size="240,32" Style="MainButton" String="Prepare investment" />
-    <GridButton Hidden="1" ID="InvestConfirmButton" Anchor="L,B" Offset="280,18" Size="240,32" Style="MainButton" String="Confirm investment" />
     <GridButton ID="InheritReadButton" Anchor="L,B" Offset="542,138" Size="240,32" Style="MainButton" Hidden="1"><Label ID="InheritReadButtonCaption" Anchor="C,C" Style="FontNormal14" String="实验对照" Color="255,255,255,255" /></GridButton>
     <GridButton Hidden="1" ID="ResearchReadButton" Anchor="L,B" Offset="542,106" Size="240,32" Style="MainButton" String="Read auto Lv1" />
     <GridButton ID="GWCityButton" Anchor="L,B" Offset="280,18" Size="240,32" Style="MainButton" Hidden="0"><Label ID="DialogueProjectCaption" Anchor="C,C" Style="FontNormal14" String="LOC_SPC_DIALOGUE_PROJECT_REPORT" Color="255,255,255,255" /></GridButton>

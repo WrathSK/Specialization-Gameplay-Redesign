@@ -20,6 +20,11 @@
   ],
   "stages": {
     "CurrentGameplay": [
+      "test_release_actions.ReleaseActions.test_empty_expedition_request_cannot_spawn_a_team",
+      "test_release_actions.ReleaseActions.test_trained_team_survives_the_retired_request_and_dispatches_once",
+      "test_release_actions.ReleaseActions.test_developer_window_is_read_only",
+      "test_release_actions.ReleaseActions.test_center_requests_have_no_authority_even_with_a_valid_plan",
+      "test_release_actions.ReleaseActions.test_investment_rechecks_district_and_allows_cancellation",
       "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
       "test_network_reception_b580.Package.test_package_and_removal",
       "test_network_reception_b580.Reception.test_same_turn_closure_and_scope",
@@ -83,7 +88,7 @@
       "test_qualification_loss_ordering.MarkerFailure.test_manuscript_confirmed_loss_cancels_despite_marker_failure",
       "test_qualification_loss_ordering.MarkerFailure.test_manuscript_pending_round_cancels_despite_marker_failure",
       "test_expedition_returned_source.ReturnedSource.test_conflicting_property_is_rejected",
-      "test_expedition_returned_source.ReturnedSource.test_gate_create_accepts_the_returned_source_identity",
+      "test_expedition_returned_source.ReturnedSource.test_gate_accepts_the_returned_source_identity_for_training_only",
       "test_expedition_returned_source.ReturnedSource.test_ordinary_city_reference_is_unchanged",
       "test_expedition_returned_source.ReturnedSource.test_replacement_city_at_the_site_has_no_source_identity",
       "test_expedition_returned_source.ReturnedSource.test_returned_city_trains_with_the_store_proved_reference",

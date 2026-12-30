@@ -73,7 +73,18 @@ def gate(ui=False, window=False):
       P.GameInfo=GameInfo
       -- Gameplay-only fixture intentionally exposes no off-map Spy API.
       -- That evidence is read in UI and sent as an explicit current-turn sample.
+      -- A trained native birth replaces the retired free prototype setup.
       rawreq=req
+      function formTeam(token)
+       local t=shared.ExpeditionGate.Training
+       t.Reserve(2,1,token);t.Evidence(2,token,'trainingQueued',true)
+       units[40]=unit(40,100,2,1,1);units[40].name=nativeName
+       t.Evidence(2,token,'trainingBorn',40);t.Evidence(2,token,'trainingCompleted',true)
+       t.Finish(2,token)
+       local result=confirmName(token..':name',40)
+       assert(result.phase=='CREATED' and result.trainingToken==token and not result.error,result.error)
+       return result
+      end
       function confirmName(token,id,name)
        handler(2,{Action='NAME',Token=token,UnitID=id or 40,Name=name or units[id or 40].name,NameOffmapChecked=true,NameSampleTurn=currentTurn})
        return ExposedMembers.SPC_ExpeditionGateReply

@@ -504,9 +504,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B182_Expedition_Spy0_Local.md"
     },
     "Mod/ExpeditionSpyGate.lua": {
-      "sha256": "5cdda5b3a959516c13eae90dea43910ccb7067ee364acb8658068443eb06383f",
+      "sha256": "ae1eae05996be04b980ad01bc71dd052b460854d1695336373c97cbee8001d00",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B598.626 Distinguish the two causes of order loss in the existing record and share capacity checks. S1271."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/ExpeditionSpyRead.lua": {
       "sha256": "2b692a403068f8553484e1eb4ef1a0cf9a69de45be728fd9f2b5e05a16cc0fa7",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "1b83adce6d39f906d054165b96596f1741eba51c3ab12bf778ed8e3faf2a7a11",
+      "sha256": "0ad92f2b6a8b01104d65713ab61236dfecb6b3c43a47f2813ba328316bd2ba8d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · Selected-city read comment only. See Status #network-city-details."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -583,9 +583,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/InvestmentAction.lua": {
-      "sha256": "561cba66126201bc1dafe645db7bdc58b302d255521ddc404a27b8df6f495b0d",
+      "sha256": "31756df8cd5b43c8b4e9f982f87fb3fbca1fd8c5b447cfd31ed4bf89382776f1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B606.634 6E–F. Check pending debits at the Store read boundary. Use the verified revision for committed levels. S1280.",
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B313_Refactor_S6i.md"
     },
     "Mod/LevelBannerState.lua": {
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "7a0d09569214efe9db2baea25fcf395ce9d94ce1f75bc73fb7ee3732af803a55",
+      "sha256": "22c7fdeb6b4fddee96128ad8108f79cfcf96e1d4d8a4cb19dfadf088c0a95692",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · Build identity only. See Status #network-city-details."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -834,9 +834,9 @@
       "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
     },
     "Mod/Text/ExpeditionGate.sql": {
-      "sha256": "1de75f20e4f8356f721baf3c325b7e4540dfedbc68e349b49076933ab58fafa3",
+      "sha256": "27c98dc9e5fffd24ba875735b660ad56facd3a68fa7378363cf467c5f351becf",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B613.641 9B. Check the assembled English and Chinese text and record release limits. S1288."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/Text/LevelBanners.sql": {
       "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
@@ -1194,14 +1194,14 @@
       "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
     },
     "Mod/UI/ExpeditionSpyWindow.lua": {
-      "sha256": "578445d331f3f8c3285bb2d24ea812b1a067bf18325f787c71770f0da6af53c9",
+      "sha256": "4a64532cd49d07e75d55eef0e1a9583d8c232333a050b6d3d5e9bf28b5b9c356",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/UI/ExpeditionSpyWindow.xml": {
-      "sha256": "8a9b2f5ee3d27541f2880bf412ada76f19b5e265f6a8fae92a6fad6bc4109ec3",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B268 explicitly selected raw-art replacement; targeted checks and separate fixed-DDS review complete; native rendering pending.",
+      "sha256": "2b7ea80ba67b614cf519bdcf0132f7bf3c54e2a8a6036e584a784724e6e6d0ca",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/ExpeditionTrainingName.lua": {
@@ -1277,14 +1277,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/P0Panel.lua": {
-      "sha256": "ff44c711d8aff5549a016f540055bd5017a79de18ac041fe796fa1c4da211a76",
+      "sha256": "12a5ef7cb91f97b819cbf8cf195954dac69c3aa7518b4bcbff50f5d2a1767a3c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "ee8efd086ff758903c128ce0267784543ba728288ca36c164d292f6aeddd9389",
+      "sha256": "fbd5551569d573cad2d75cbd4a2208055dac9a6a4b9c9e5bab77aace4d41159b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",
@@ -1369,9 +1369,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UnitActions.lua": {
-      "sha256": "bc1fd17379d5850afa6a091979972841cc78256d90ecbedb30dfd48fcbb0dc1f",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B549 contract audit batch 4 (dead presence checks) or build identity; S1163.",
+      "sha256": "8b1766a17e38b15a49858dc3fb940b4fea5f91bf862ee5631e5c383d4bbab895",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B329_Refactor_S7d5.md"
     },
     "Mod/UnitTargets.lua": {
@@ -1702,9 +1702,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "68a7c8508f566de8244e060a9c5e0e07cac0360b69686b91b031a23b425867d1",
+      "sha256": "836fd015f62b7e21a5752dc2f85dd9173e67ba08a3612e9e89a6152a96f1d03c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · Build identity only. See Status #network-city-details."
+      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1301 D0080 A0229. B622.650 adds the two-line city network section and shared reception action. CurrentGameplay 559/559 locally. See Status #network-city-details.",
-  "source_runtime": "B622.650 / modinfo650 develop, 320 files.",
-  "tested_source_snapshot_sha256": "01c08ab744b28c9725e41d9baf20ecb60a1b3565cca407b6bc535e869190e33d"
+  "source_review": "S1303 D0080 A0230. B623.651 stage 1/4. Retired the prototype commands and city-center investment. CurrentGameplay 564/564 locally. See Status #release-cleanup.",
+  "source_runtime": "B623.651 / modinfo651 develop, 320 files.",
+  "tested_source_snapshot_sha256": "06ef07f17240c4d3c61c280cfe8849f0200151eb564721bd812979a03eff9479"
 }

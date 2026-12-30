@@ -73,6 +73,30 @@ end
     ai_source = (R / "DevelopmentTests/test_b111_district_snapshot.py").read_text()
     acquisition = ai_source.split("cases=r" + chr(39)*3, 1)[1].split("-- One candidate", 1)[0]
     lua.execute(base + helpers + acquisition + r'''
+-- The original E2 fixture predates the unit panel and spawned at the center.
+-- Give the current transaction a real district position without changing its site reader.
+local oldComplete,oldDistrict,oldAddUnit=complete,district,addunit
+local function locate(d,x)
+ d.GetX=function()return x end;d.GetY=function()return 5 end
+ return d
+end
+complete=function(city,kind)
+ oldComplete(city,kind)
+ local x=city:GetX()+1;locate(ds[x..':5'],x)
+end
+district=function(city,kind,id,done)return locate(oldDistrict(city,kind,id,done),id)end
+function addunit(id,city)
+ oldAddUnit(id,city)
+ local u=units[id];u.GetID=function()return id end
+ local target=city or c
+ for _,site in Players[0]:GetDistricts():Members() do
+  if site:GetCity()==target and site:IsComplete() then
+   local x,y=site:GetX(),site:GetY()
+   u.GetX=function()return x end;u.GetY=function()return y end
+   break
+  end
+ end
+end
 T={}
 T.ai=ai;T.district=district;T.take=take
 T.start=function(...)local result=start(...);Players[0].IsTurnActive=function()return true end;return result end

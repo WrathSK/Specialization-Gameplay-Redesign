@@ -58,12 +58,15 @@ class ReturnedSource(unittest.TestCase):
         assert(home:GetProperty('SPC_DEV_BINDING_B013_TOKEN')==nil,'no binding property is written back')
         """)
 
-    def test_gate_create_accepts_the_returned_source_identity(self):
+    def test_gate_accepts_the_returned_source_identity_for_training_only(self):
         runtime().execute("""
-        shared.ExpeditionGate.Request(0,{Action='CREATE',Token='create_R',CityID=home:GetID()})
-        local e=ExposedMembers.SPC_ExpeditionGateReply.error
-        -- The fixture has no expedition unit row: the next check after the source identity stops it.
-        assert(e=='TEST_DATABASE_NOT_READY',tostring(e))
+        local id=home:GetID()
+        assert(SPCExpeditionSpyGate.SourceReference(shared,home,token)==proven(home,id))
+        local writes=teamWrites
+        shared.ExpeditionGate.Request(0,{Action='CREATE',Token='create_R',CityID=id})
+        assert(ExposedMembers.SPC_ExpeditionGateReply.error=='BAD_ACTION' and teamWrites==writes)
+        capacity.Reserve(0,id,'return')
+        assert(capacity.Read(0).sourceRef==proven(home,id))
         """)
 
     def test_conflicting_property_is_rejected(self):
@@ -71,8 +74,8 @@ class ReturnedSource(unittest.TestCase):
         home.s.values.TOKEN='FOREIGN_TOKEN'
         assert(not request(home,'SYNC','sync_C').eligible)
         local r=request(home,'RESERVE','reserve_C');assert(not r.reserved and r.error=='PROGRESSION_BINDING_CONFLICT',tostring(r.error))
-        shared.ExpeditionGate.Request(0,{Action='CREATE',Token='create_C',CityID=home:GetID()})
-        assert(ExposedMembers.SPC_ExpeditionGateReply.error=='PROGRESSION_BINDING_CONFLICT')
+        local ok,err=pcall(SPCExpeditionSpyGate.SourceReference,shared,home,token)
+        assert(not ok and tostring(err):find('PROGRESSION_BINDING_CONFLICT',1,true),tostring(err))
         """)
 
     def test_replacement_city_at_the_site_has_no_source_identity(self):

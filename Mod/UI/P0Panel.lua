@@ -85,16 +85,6 @@ request=function(action,advance)
   if not eligible then trace("玩家资格检查未通过："..tostring(reason));return end
   local storageAction=action=='EVENT_ORDER_TOGGLE' or action=='MEMORY_GC_READ' or action=='MEMORY_GC_COLLECT' or action=='MEMORY_GC_AUTO_ON' or action=='MEMORY_GC_AUTO_OFF' or action=="IDENTITY_EXPERIMENT_READ" or action=="IDENTITY_COMPARE" or action=="IDENTITY_DETAIL"
   local city=not storageAction and UI.GetHeadSelectedCity() or nil
-  local investmentUnitID,investmentPlanToken
-  if action=="INVEST_PREPARE" then
-    local unit=UI.GetHeadSelectedUnit()
-    if not unit or unit:GetOwner()~=playerID then trace("Select an owned Settler at a city center.");return end
-    city=CityManager.GetCityAt(unit:GetX(),unit:GetY());investmentUnitID=unit:GetID()
-  elseif action=="INVEST_CONFIRM" then
-    local preview=ExposedMembers.SPC_P0 and ExposedMembers.SPC_P0.InvestmentPreview
-    if not preview or preview.owner~=playerID then trace("Prepare an investment first.");return end
-    city=Players[playerID]:GetCities():FindID(preview.cityID);investmentPlanToken=preview.token
-  end
   if not storageAction and (not city or city:GetOwner()~=playerID) then trace("Select an owned test city.");return end
   if advance and pageAction==action and city and pageCity==city:GetID() then page=page%512+1 else page=1 end
   pageAction=action;pageCity=city and city:GetID();localReport=nil
@@ -102,7 +92,7 @@ request=function(action,advance)
   pendingToken=P.VERSION..":"..tostring(Game.GetCurrentGameTurn())..":"..tostring(ExposedMembers.SPC_P0_UISequence)
   pendingAction=action
   trace("BEFORE_DISPATCH "..action.." city="..tostring(city and city:GetID()))
-  local packet={OnStart="SPC_P0_Request",Action=action,Token=pendingToken,CityID=city and city:GetID(),Page=page,UnitID=investmentUnitID,PlanToken=investmentPlanToken}
+  local packet={OnStart="SPC_P0_Request",Action=action,Token=pendingToken,CityID=city and city:GetID(),Page=page}
   local ok,err=pcall(UI.RequestPlayerOperation,playerID,PlayerOperations.EXECUTE_SCRIPT,packet)
   trace(ok and ("READING "..action) or ("DISPATCH_ERROR "..P.Scalar(err)))
   if ok then waitForResponse() end
@@ -232,8 +222,6 @@ local function initialize()
   Controls.InheritReadButton:SetToolTipString('左键：读取选中城市的专业、潜力和投资；新城自动登记，无需迁移。')
   Controls.SourceYieldButton:RegisterCallback(Mouse.eLClick,function() request("PROGRESSION_READ") end)
   Controls.Lv2HousingButton:RegisterCallback(Mouse.eLClick,function() request("LV2_HOUSING_READ") end)
-  Controls.InvestPrepareButton:RegisterCallback(Mouse.eLClick,function() request("INVEST_PREPARE") end)
-  Controls.InvestConfirmButton:RegisterCallback(Mouse.eLClick,function() request("INVEST_CONFIRM") end)
   Controls.NetworkButtonCaption:SetText('网络概况')
   Controls.NetworkButton:RegisterCallback(Mouse.eLClick,function() request('NETWORK_READ') end)
   Controls.NetworkButton:RegisterCallback(Mouse.eRClick,function() request('NETWORK_DETAIL') end)

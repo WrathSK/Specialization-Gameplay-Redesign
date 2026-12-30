@@ -27,8 +27,9 @@ class Retirement(unittest.TestCase):
                     vm.execute("""
                         assert(SPCExpeditionGate == nil and SPCExpeditionGateRead == nil)
                         assert(type(shared.ExpeditionGate.Training.Available) == 'function')
-                        assert(req('CREATE', 'one').phase == 'CREATED' and initCalls == 1)
-                        assert(req('READ', 'observe').unitID == 40 and initCalls == 1)
+                        assert(rawreq('CREATE', 'old').error == 'BAD_ACTION' and initCalls == 0)
+                        assert(formTeam('one').phase == 'CREATED' and initCalls == 0)
+                        assert(req('READ', 'observe').unitID == 40 and initCalls == 0)
                     """)
                     if window:
                         vm.execute("assert(SPCExpeditionSpyUI and type(init) == 'function')")

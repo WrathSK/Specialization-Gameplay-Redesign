@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
+  "status": "AUTHORIZED",
   "authority_versions": {
     "design": "D0080",
     "research": "D0078",
@@ -10,16 +10,16 @@
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0229",
-    "status": "S1302",
-    "runtime": "B622.650 / modinfo650",
+    "architecture": "A0230",
+    "status": "S1303",
+    "runtime": "B623.651 / modinfo651",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Review the proposed release cleanup order before implementation. Check the D0080 layout during the next regular playtest containing it. Keep the B621 return investigation open. No deployment, game launch, promotion or release.",
-  "implementation_authorized": false,
+  "goal": "Continue the authorized cleanup with player feedback, optional sampling and a separate local candidate. Leave B621 installed. No promotion or public release.",
+  "implementation_authorized": true,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -30,8 +30,26 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
+      "selector": "### Four-stage release cleanup",
+      "reason": "Owner-approved stages, Runtime Impact Contract and verification"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
       "selector": "### Release diagnostic audit (S1302)",
       "reason": "Local removal evidence, development actions and retained production duties"
+    },
+    {
+      "path": "Specialization/Design/Culture.md",
+      "kind": "section",
+      "selector": "## 四级：人文考察团",
+      "reason": "Formal training, preserved teams and archive rules"
+    },
+    {
+      "path": "Specialization/Design/Shared.md",
+      "kind": "section",
+      "selector": "### 开拓者投资与专业管理容量",
+      "reason": "One Settler, one receipt and permanent Potential"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -527,6 +545,7 @@
     }
   ],
   "dependencies": [
+    "Release cleanup. Formal Expedition, UnitActions, InvestmentAction and Store keep their transaction authority. NetworkBridge supplies the warning. Optional observers may inspect confirmed outcomes only. Check the separate package against its source and registry.",
     "B622. NetworkBridge accepted view and proof revision, NetworkReception published cost and preference, effect summaries, detached PlayerActionReplies, CityPotential, InstitutionOverview and Institutions. NetworkReceptionUI sends both actions through the existing script request.",
     "F4. NetworkInput compares CultureNetwork and StandardizationEffects content on existing free and paid overlaps. NetworkReception settles independent prices and uses the ordered city receipt rules on full content and proof publications.",
     "F1. Store supplies the last local city ID. NetworkBridge uses it for immediate and queued losses. StandardizationEffects, IndustrySupport and DevelopmentInvestment retire only their own local records. F4 covers the subsequent content comparison boundary.",
@@ -558,6 +577,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "Release cleanup. Remove test Expedition creation and destruction, developer shortcuts and old center investment. No replacement writer. Preserve real training, name binding, travel, missions, archive, strict investment site, ledger, holds and receipts.",
     "B622. NetworkReception remains the only cost writer. The existing script and Store persist the same city preference. Details replace the compact header and rows. No new project, price writer or production queue entry.",
     "F4. NetworkBridge owns comparison publication. The two source writers keep their own ledger and contribution rules. NetworkReception owns cost readback. ResearchChair and ResearchExchange retain proof-only coverage.",
     "F1. Existing owners remove their own carriers. The shared exit adapter keeps its two-argument cleanup and resolves the live foreign target again on retry. Transfer tickets, investment settlement and permanent records retain their owners.",
@@ -579,6 +599,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "No new gameplay, native behavior assumption, refund, recovery or save changes. No deployment, game launch, main change or public release.",
     "S1302 records the release cleanup audit and playtest priorities. No runtime or test changes, removal, deployment, game launch, promotion or release.",
     "S1301 changes the reception display and entry points only. No new gameplay rule, retry, save field, deployment, game launch, promotion or release.",
     "S1300 grants no gameplay recovery or deployment. Only the approved network display and actions remain in scope.",
@@ -601,6 +622,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1303 LOCAL_SIMULATION_PASS. Retired the prototype commands and city-center investment. CurrentGameplay 564/564 locally. See Status #release-cleanup.",
     "S1302 LOCAL_SIMULATION_PASS for the sampled comparison only. See Status #release-diagnostics for 88 targeted checks, 122 paired cases, the default fixture dependency and simulated developer writes.",
     "S1301 B622.650 LOCAL_SIMULATION_PASS 559/559 including D0080 city panel, two-context actions and joint observer removal. User-game presentation remains unverified.",
     "S1300 LOCAL_SIMULATION_PASS 80/80. Bounded error capture and isolated pre/post-transfer comparison. B621 native return remains open.",
@@ -699,12 +721,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#release-diagnostics",
+      "report": "Specialization/Status/Specialization_P0_Status.md#release-cleanup",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b621-playtest",
       "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "Check D0080 incidentally at the next regular playtest containing it. B622.650 is uninstalled. The developer button paths were simulated locally. B621 reception and HUD release passed in the observed cases. The error-free return check failed. See Status #b621-playtest and #b621-capture-review.",
+      "native_validation": "B623.651 has not been installed. Check D0080 in the next regular playtest containing it. B621 reception and HUD release passed in the observed cases. Same-turn return had errors. See Status #b621-capture-review.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }

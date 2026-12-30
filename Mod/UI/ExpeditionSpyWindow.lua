@@ -13,14 +13,12 @@ pcall(function()
  travelUnit=travel and travel.Unit
 end)
 local viewMode='DIAGNOSTIC';local requestedUnitID;local close
-local current,pending,pendingAction,travel,gain,before,audit,comparison
+local current,pending,pendingAction,travel,gain
 local diagnosticPhase,diagnosticRevision,diagnosticTurn
 local targets={};local selected=1;local taskSelected=false;local request;local lastNativePermit
 local refreshHeader,populateSidebar;local taskDisplay;local previewRow;local districtStrips={};local missionRows={};local missionKey;local missionSite
 -- B212: the three Design missions (Culture D0049).
 local MISSIONS={{key='PEOPLE',icon='ICON_UNITOPERATION_SPY_LISTENING_POST'},{key='WORKS',icon='ICON_SPC_RAW_WORKS'},{key='PLACES',icon='ICON_DISTRICT_WONDER'}}
-local naming,nameStage,nameReason,nameObservation
-local auditSourceID
 local cityRows=InstanceManager:new('SPCExpeditionDestination','DestinationButton',Controls.DestinationStack)
 local taskRows=InstanceManager:new('SPCExpeditionMission','MissionButton',Controls.MissionStack)
 local normalRows={};local rowGeneration=0
@@ -55,13 +53,11 @@ end
 local function screenChanged(kind)
  if kind==SystemUpdateUI.ScreenResize then resizeSidebar()end
 end
-local taskBefore,taskAfter,taskEventsBefore,afterPublish
 local function taskRead()
  if current and current.unitID and current.targetID then
   return R.TaskRead(Game.GetLocalPlayer(),current.unitID,{owner=current.targetOwner,id=current.targetID,x=current.targetX,y=current.targetY})
  end
 end
-local missionEvents=0;local lastMission;local observing=false
 local function L(k,...)return Locale.Lookup('LOC_SPC_EXPEDITION_SPY_'..k,...)end
 local function common(k,...)return Locale.Lookup('LOC_SPC_EXPEDITION_GATE_'..k,...)end
 local function value(v)return v==nil and 'UNKNOWN' or tostring(v)end
@@ -154,7 +150,7 @@ local function normalExact()
   and current.unitID==requestedUnitID and activityView()~=nil
 end
 local function normalCanAct()
- return normalExact() and current.bound==true and not pending and not naming
+ return normalExact() and current.bound==true and not pending
   and U.CanOpen(viewMode,UI.GetHeadSelectedUnit())
 end
 local function setReport(s)
@@ -243,7 +239,6 @@ local function render()
  if v.activityMode and (v.taskStart or v.phase=='TASK_PREPARING' or v.activityMode~='NONE')then
   o[#o+1]=L('ACTIVITY_'..v.activityMode)
  end
- if nameStage and not held then o[#o+1]=L('NAME_STAGE',L('NAME_STAGE_'..nameStage),nameReason or '—')end
  if failure and not activityFailure then o[#o+1]=failureText(v);o[#o+1]=common('ERROR',failure)end
  local trainingError=ExposedMembers.SPC_ExpeditionTrainingUIError or ExposedMembers.SPC_ExpeditionTrainingNameError
  if trainingError then o[#o+1]=L('TRAINING_ERROR',trainingError)end
@@ -257,7 +252,6 @@ local function render()
    or L('RETAINED_SOURCE',Locale.Lookup(v.sourceName),v.sourceCity)end
  end
  if v.namePoolCivilization or v.namePoolCount then o[#o+1]=L('NAME_POOL',value(v.namePoolCivilization),value(v.namePoolCount))end
- if nameObservation then o[#o+1]=L('NAME_OBSERVATION',value(nameObservation.name),value(nameObservation.defaultName),value(nameObservation.poolCount),value(nameObservation.offmapCount))end
  if v.expectedName and (not held or heldFresh)then o[#o+1]=L('NAME_READBACK',v.expectedName,v.observedName or 'UNKNOWN',L(v.nameVerified and 'NAME_VERIFIED' or 'NAME_WAITING'))end
  if v.bound then o[#o+1]=L('BOUND',v.createdID,v.unitID)end
  if v.identity and (not held or heldFresh)then
@@ -272,14 +266,9 @@ local function render()
  end
  if v.taskStart then
   o[#o+1]=L('TASK_PROGRESS',v.taskStart,v.taskDue,v.taskCompletions or 0)
-  o[#o+1]=L('TASK_ISOLATION',value(taskBefore and taskBefore.sourceTurns),value(taskAfter and taskAfter.sourceTurns),value(taskAfter and taskAfter.operation),missionEvents-(taskEventsBefore or missionEvents))
  end
  if v.phase=='TRAVELLING' then o[#o+1]=L('JOURNEY',Locale.Lookup(v.targetName),v.dueTurn)
  elseif v.coLocated~=nil then o[#o+1]=common('COLOCATED',v.coLocated)end
- if before and audit then
-  o[#o+1]=L('AUDIT',value(before.capacity),value(audit.capacity),value(before.normal),value(audit.normal),yes(before.trainable),yes(audit.trainable))
-  o[#o+1]=L('CLASSIFIED',value(audit.nativeTotal),L('COMPARE_'..(comparison or 'PARTIAL')))
- end
  if travel then
   o[#o+1]=travel.status=='READ_OK' and L('TIMING',travel.travel,travel.establish,yes(travel.nativeAllowed)) or L('READ_ERROR',travel.error or 'UNKNOWN')
  end
@@ -288,67 +277,9 @@ local function render()
   o[#o+1]=L('GAIN_BLOCKED')
   if gain.error then o[#o+1]=L('READ_ERROR',gain.error)end
  end
- if observing or missionEvents>0 then o[#o+1]=L('EVENTS',missionEvents,lastMission or 'NONE')end
  if v.errorStep then o[#o+1]=common('FAILURE_STEP',v.errorStep)end
  if v.errorDetail then o[#o+1]=common('FAILURE_DETAIL',v.errorDetail)end
  o[#o+1]=L('STOP_HINT');setReport(table.concat(o,'[NEWLINE]'))
-end
-local function updateAudit()
- if before then
-  audit=R.Audit(Game.GetLocalPlayer(),auditSourceID)
-  comparison=R.Compare(before,audit)
- end
-end
-local function stopName(reason)
- naming=nil;ContextPtr:ClearUpdate();nameReason=reason
- request('STOP',reason)
- return true
-end
-local function checkName()
- if not naming then return end
- local n=naming
- if ContextPtr:IsHidden() or Game.GetLocalPlayer()~=n.owner or not P.IsTestPlayer(n.owner)then
-  naming=nil;ContextPtr:ClearUpdate();return true
- end
- if n.stage=='READINESS' then
-  local status,reason=R.NameReadiness(n.owner,n.id)
-  local changed=nameReason~=reason;nameReason=reason
-  if status=='PENDING' then if changed then render()end;return end
-  if status~='READY' then return stopName(reason)end
-  -- Only now is the new unit visible in UI. Do not compare a stale post-create
-  -- snapshot or submit a command while exact unit identity is still unknown.
-  updateAudit();afterPublish=false
-  if comparison=='CHANGED' or comparison=='UNKNOWN' then
-   return stopName('ORDINARY_SPY_PREFLIGHT_'..comparison)
-  end
-  n.stage='READING';n.elapsed=0;n.poll=0;nameStage='READING';nameReason=nil
- end
- if n.stage~='READING' then return end
- local observation=R.NativeName(n.owner,n.id)
- if naming~=n then return true end -- A close/shutdown must cancel any later confirmation.
- local changed=not nameObservation or nameObservation.reason~=observation.reason or nameObservation.name~=observation.name
- nameObservation=observation;nameReason=observation.reason
- if observation.status=='PENDING' then if changed then render()end;return end
- if observation.status~='READY' then return stopName(observation.reason)end
- naming=nil;ContextPtr:ClearUpdate();nameStage='GAMEPLAY';nameReason=nil
- -- Gameplay verifies this evidence independently. It remains the only binding
- -- writer; UI never sets a unit name, source binding or persistent Property.
- request('NAME',observation.name)
- return true
-end
-local function prepareName(v)
- naming={owner=v.owner,id=v.unitID,stage='READINESS',elapsed=0,poll=0}
- nameStage='READINESS';nameReason=nil;nameObservation=nil;render()
- if checkName()then return end
- local n=naming
- ContextPtr:SetUpdate(function(dt)
-  if naming~=n then return end
-  n.elapsed=n.elapsed+dt;n.poll=n.poll+dt
-  if n.elapsed>=10 then
-   stopName(n.stage=='READINESS' and ('TEAM_UI_READY_TIMEOUT:'..(nameReason or 'UNKNOWN')) or ('TEAM_NATIVE_NAME_TIMEOUT:'..(nameReason or 'UNKNOWN')));return
-  end
-  if n.poll>=0.25 then n.poll=0;checkName()end
- end)
 end
 local function reply()
  if not pending then return end
@@ -365,12 +296,7 @@ local function reply()
    targets=v.archives or {};selected=nil;populateSidebar();render();return true
   end
  end
- if action=='CREATE' and not v.error then
-  observing=true;missionEvents=0;lastMission=nil;taskBefore=nil;taskAfter=nil;taskEventsBefore=nil;afterPublish=false
-  prepareName(v);return true
- elseif action=='READ' and v.phase=='NAMING' and not v.trainingToken and not v.error then
-  prepareName(v);return true
- elseif action=='DISPATCH' and not v.error and v.nativePermit and v.nativePermit~=lastNativePermit then
+ if action=='DISPATCH' and not v.error and v.nativePermit and v.nativePermit~=lastNativePermit then
   lastNativePermit=v.nativePermit -- Consume before a native request, including exceptions.
   local target={owner=v.targetOwner,id=v.targetID,x=v.targetX,y=v.targetY,entryX=v.entryX,entryY=v.entryY}
   local ok,err=R.SubmitTravel(v.owner,v.unitID,target,v.nativePermit,travelUnit)
@@ -378,10 +304,9 @@ local function reply()
   print('[SPC][B191][N1_SPY_REQUEST] submitted unit='..tostring(v.unitID))
   -- Native travel may replace the UnitID. Close this exact-unit view; arrival
   -- requires a new explicit action against the freshly selected team.
-  if viewMode=='TRAVEL'then close(true);return true end
-  request('READ');return true
+  close(true);return true
  elseif action=='TASK' and not v.error then
-  taskAfter=taskRead();syncActivity()
+  syncActivity()
   local a=activityView()
   -- Accepted TASK owns the independent activity lease, not this window. A
   -- synchronous bridge failure can already supersede the preparing reply.
@@ -391,11 +316,7 @@ local function reply()
    and not v.stop and not v.activityFailure and not a.error and not a.activityFailure then
    close(true);return true
   end
- elseif action=='END' and not v.error then
-  observing=false;travel=nil;gain=nil;taskBefore=nil;taskAfter=nil;nameStage=nil;nameReason=nil;nameObservation=nil;updateAudit();afterPublish=true
  end
- if v.nameVerified and v.bound and nameStage then nameStage='CONFIRMED';nameReason=nil end
- if v.taskStart and v.unitID then taskAfter=taskRead()end
  if action=='READ' and viewMode=='TASK' and refreshHeader then
   taskDisplay=nil;refreshHeader()
   if not v.error and not taskSelected then setReport('')end
@@ -409,7 +330,7 @@ local function readChecks()
  local t=targets[selected];if not t then setReport(common('NO_TARGET'));return false end
  travel=R.Read(Game.GetLocalPlayer(),current.unitID,t)
  if viewMode=='DIAGNOSTIC'then gain=R.GainSources(Game.GetLocalPlayer(),current.unitID,t)end
- updateAudit();render()
+ render()
  if gain then
   print('[SPC][B191][N1_SPY_READ] travel='..travel.status..' native='..tostring(travel.nativeAllowed)..' sources='..value(gain.sourceTurns)..' gainAllowed='..yes(gain.canStart)..' undetected='..value(gain.ESPIONAGE_SUCCESS_UNDETECTED)..' detected='..value(gain.ESPIONAGE_SUCCESS_MUST_ESCAPE)..' execution=BLOCKED')
  end
@@ -430,40 +351,24 @@ request=function(action,detail)
   end
  end
  if (action=='TASK' or action=='DISPATCH') and activityLocked()then setReport(L('ACTIVITY_WAIT'));return end
- if pending or naming then setReport(common('WAIT'));return end
+ if pending then setReport(common('WAIT'));return end
  local pid=Game.GetLocalPlayer();if not P.IsTestPlayer(pid)then return end
- local c=UI.GetHeadSelectedCity();local id=current and (action=='STOP' and current.trackedID or current.unitID)
- if (action=='DISPATCH' or action=='END' or action=='STOP' or action=='TASK' or action=='NAME') and not id then setReport(common('TEAM_CHANGED'));return end
- if action=='CREATE' then
-  if not c or c:GetOwner()~=pid then setReport(common('OWN_CITY'));return end
-  auditSourceID=c:GetID();before=R.Audit(pid,auditSourceID);audit=nil;comparison=nil;travel=nil;gain=nil;nameStage=nil;nameReason=nil;nameObservation=nil
-  if before.status~='KNOWN' then setReport(L('READ_ERROR',before.error or 'CAPACITY_UNKNOWN'));return end
- end
+ local id=current and (action=='STOP' and current.trackedID or current.unitID)
+ if (action=='DISPATCH' or action=='STOP' or action=='TASK') and not id then setReport(common('TEAM_CHANGED'));return end
+ local taskBefore
  if action=='TASK' then
   if not current or not current.bound or current.phase~='ARRIVED' then setReport(L('TASK_REQUIRES_ARRIVAL'));return end
-  taskBefore=taskRead();taskEventsBefore=missionEvents
+  taskBefore=taskRead()
   if not taskBefore or taskBefore.status~='KNOWN' or taskBefore.operation~=-1 then setReport(L('TASK_NATIVE_NOT_IDLE'));return end
-  -- B212: the chosen mission (the P0 diagnostic panel uses the first available one).
-  local display=taskDisplay or R.Presentation(pid,current.unitID,{owner=current.targetOwner,id=current.targetID,x=current.targetX,y=current.targetY})
-  local config=PlayerConfigurations and PlayerConfigurations[current.targetOwner]
-  local civ=config and config:GetCivilizationTypeName()
-  local done={};for _,k in ipairs(current.insightKeys or {})do done[k]=true end
+  -- Only an explicit selection in the regular mission chooser can start a task.
   missionKey=taskSelected
-  if not missionKey then
-   for _,m in ipairs(MISSIONS)do if not missionKey and display.sites and display.sites[m.key] and not (civ and done[civ..':'..m.key])then missionKey=m.key end end
-  end
-  missionSite=missionKey and display.sites and display.sites[missionKey]
+  missionSite=taskDisplay and taskDisplay.sites and taskDisplay.sites[missionKey]
   if not missionSite or (civ and done[civ..':'..missionKey])then setReport(L('MISSION_UNAVAILABLE'));return end
  end
- if action=='DISPATCH' then
-  if not readChecks()then return end
-  -- Creation owns the before/after ordinary-Spy isolation check. Later player
-  -- actions may legitimately change that fingerprint/capacity. Keep it as
-  -- diagnostics; dispatch authority is the exact current team/target preflight.
- end
+ if action=='DISPATCH' and not readChecks()then return end
  ExposedMembers.SPC_ExpeditionGateSequence=(ExposedMembers.SPC_ExpeditionGateSequence or 0)+1
  pending='N1:'..P.VERSION..':'..ExposedMembers.SPC_ExpeditionGateSequence;pendingAction=action
- local packet={OnStart='SPC_ExpeditionGateRequest',Token=pending,Action=action,CityID=c and c:GetID(),UnitID=id,Detail=detail}
+ local packet={OnStart='SPC_ExpeditionGateRequest',Token=pending,Action=action,UnitID=id,Detail=detail}
  if action=='ARCHIVES' then
   local unit=UI.GetHeadSelectedUnit();local view=U.ActivityView(unit)
   if not view or unit:GetID()~=requestedUnitID then pending=nil;pendingAction=nil;return end
@@ -471,11 +376,6 @@ request=function(action,detail)
  elseif action=='REBIND' then
   local city=targets[selected]
   packet.TeamKey=current.teamKey;packet.Revision=current.storeRevision;packet.CityID=city.id;packet.ArchiveRef=city.ref
- end
- if action=='NAME' then
-  -- Only the READY NativeName path calls NAME; Gameplay validates the current
-  -- turn and raw name, while off-map enumeration remains this UI read boundary.
-  packet.Name=detail;packet.Detail=nil;packet.NameOffmapChecked=true;packet.NameSampleTurn=Game.GetCurrentGameTurn()
  end
  if action=='TASK' then
   packet.SampleTurn=Game.GetCurrentGameTurn();packet.NativeOperation=taskBefore.operation
@@ -492,8 +392,7 @@ request=function(action,detail)
  end
  local token=pending
  local ok,err=pcall(UI.RequestPlayerOperation,pid,PlayerOperations.EXECUTE_SCRIPT,packet)
- -- A synchronous publish can consume this reply/start naming, or close can
- -- cancel it. This request must not replace that newer timer or reopen a wait.
+ -- A synchronous publication can consume the reply or close the window.
  if pending~=token then return end
  if not ok then pending=nil;pendingAction=nil;setReport(common('SEND_ERROR',tostring(err)));return end
  setReport(common('WAIT'));if reply()then return end
@@ -700,16 +599,15 @@ close=function(force)
  if not force and viewMode~='DIAGNOSTIC' and (pendingAction=='DISPATCH' or pendingAction=='TASK')then
   setReport(common('WAIT'));return false
  end
- if naming or pendingAction=='CREATE' then nameStage='CANCELLED';nameReason='UI_NAME_WAIT_CANCELLED' end
  -- Hide immediately only after the pending-action guard. The native generic
  -- close animation callback must not bypass our request acknowledgement.
  clearRows();Controls.SlideAnim:Stop()
  Controls.Window:SetHide(true);ContextPtr:SetHide(true);ExposedMembers.SPC_ExpeditionGateUIOpenVersion=nil
- ContextPtr:ClearUpdate();pending=nil;pendingAction=nil;naming=nil;afterPublish=false;targets={};travel=nil;gain=nil
+ ContextPtr:ClearUpdate();pending=nil;pendingAction=nil;targets={};travel=nil;gain=nil
  requestedUnitID=nil;taskDisplay=nil;selected=nil;taskSelected=false;return true
 end
 local function open(mode,id)
- if not P.IsTestPlayer(Game.GetLocalPlayer()) or pending or naming then return end
+ if not P.IsTestPlayer(Game.GetLocalPlayer()) or pending then return end
  if mode~=nil and mode~='TRAVEL' and mode~='TASK' and mode~='ARCHIVE'then return end
  if mode then
   local u=UI.GetHeadSelectedUnit()
@@ -740,28 +638,9 @@ local function visibility()
  if not P.IsTestPlayer(Game.GetLocalPlayer())then close(true)
  elseif not ContextPtr:IsHidden() and viewMode~='DIAGNOSTIC'then render()end
 end
-local function missionEvent(pid,id)
- if not observing or not P.IsTestPlayer(pid)then return end
- missionEvents=math.min(99,missionEvents+1)
- local ok,m=pcall(function()return Players[pid]:GetDiplomacy():GetMission(pid,id)end)
- lastMission=ok and type(m)=='table' and tostring(m.Operation):sub(1,40) or 'UNKNOWN'
- -- Player-level event only: never infer ownership from a matching unit name.
- print('[SPC][B191][N1_SPY_EVENT] player='..pid..' mission='..tostring(id)..' operation='..lastMission..' attribution=UNKNOWN')
-end
-local function published()
- if naming and checkName()then return end
- local waiting=afterPublish
- reply()
- if waiting then
-  afterPublish=false;updateAudit()
-  if current and current.taskStart then taskAfter=taskRead()end
-  if not ContextPtr:IsHidden()then render()end
- end
-end
 local function activityChanged()
  if ContextPtr:IsHidden() or not activityView()then return end
  syncActivity()
- if current.taskStart then taskAfter=taskRead()end
  render()
 end
 local initialized=false
@@ -770,14 +649,10 @@ local function initialize()
  Controls.CloseButton:RegisterCallback(Mouse.eLClick,function()close()end)
  Controls.NormalCloseButton:RegisterCallback(Mouse.eLClick,function()close()end)
  Controls.NormalCancelButton:RegisterCallback(Mouse.eLClick,function()close()end)
- Controls.CreateButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then request('CREATE')end end)
- Controls.RefreshButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then refreshTargets();updateAudit();request('READ')end end)
- Controls.ArmButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then request('DISPATCH')end end)
- Controls.TaskButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then request('TASK')end end)
- Controls.EndButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then request('END')end end)
- Controls.TravelButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC' and not pending and not naming then readChecks()end end)
+ Controls.RefreshButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then refreshTargets();request('READ')end end)
+ Controls.TravelButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC' and not pending then readChecks()end end)
  local function move(delta)
-  if pending or naming or (viewMode~='DIAGNOSTIC' and (viewMode~='TRAVEL' or not normalCanAct()))then return end
+  if pending then return end
   if #targets>0 then selected=((selected-1+delta)%#targets)+1;travel=nil;gain=nil;updateTarget();render()end
  end
  Controls.PreviousButton:RegisterCallback(Mouse.eLClick,function()if viewMode=='DIAGNOSTIC'then move(-1)end end)
@@ -786,12 +661,11 @@ local function initialize()
   if viewMode=='DIAGNOSTIC' or not normalCanAct()then return end
   request(viewMode=='ARCHIVE' and 'REBIND' or viewMode=='TRAVEL' and 'DISPATCH' or 'TASK')
  end)
- for c,k in pairs({CreateButtonCaption='CREATE',TravelButtonCaption='CHECK',ArmButtonCaption='DISPATCH',TaskButtonCaption='TASK'})do Controls[c]:SetText(L(k))end
- for c,k in pairs({CloseButtonCaption='CLOSE',RefreshButtonCaption='REFRESH',EndButtonCaption='END',PreviousButtonCaption='PREVIOUS',NextButtonCaption='NEXT'})do Controls[c]:SetText(common(k))end
+ Controls.TravelButtonCaption:SetText(L('CHECK'))
+ for c,k in pairs({CloseButtonCaption='CLOSE',RefreshButtonCaption='REFRESH',PreviousButtonCaption='PREVIOUS',NextButtonCaption='NEXT'})do Controls[c]:SetText(common(k))end
  LuaEvents.SPC_ExpeditionGateOpen.Add(open);Events.LoadScreenClose.Add(visibility);Events.LocalPlayerTurnBegin.Add(visibility)
- Events.GameCoreEventPublishComplete.Add(published)
+ Events.GameCoreEventPublishComplete.Add(reply)
  LuaEvents.SPC_ExpeditionActivityChanged.Add(activityChanged)
- if Events.SpyMissionCompleted then Events.SpyMissionCompleted.Add(missionEvent)end
  Events.SystemUpdateUI.Add(screenChanged)
  ContextPtr:SetInputHandler(function(message,key)
   -- Native input uses an InputStruct; retain the existing legacy signature too.
@@ -805,13 +679,12 @@ local function initialize()
 end
 ContextPtr:SetInitHandler(initialize)
 ContextPtr:SetShutdown(function()
- close(true);observing=false
+ close(true)
  if initialized then
   Events.SystemUpdateUI.Remove(screenChanged)
   LuaEvents.SPC_ExpeditionGateOpen.Remove(open);Events.LoadScreenClose.Remove(visibility);Events.LocalPlayerTurnBegin.Remove(visibility)
-  Events.GameCoreEventPublishComplete.Remove(published)
+  Events.GameCoreEventPublishComplete.Remove(reply)
   LuaEvents.SPC_ExpeditionActivityChanged.Remove(activityChanged)
-  if Events.SpyMissionCompleted then Events.SpyMissionCompleted.Remove(missionEvent)end
   ExposedMembers.SPC_ExpeditionGateUIVersion=nil;initialized=false
  end
 end)

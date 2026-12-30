@@ -61,7 +61,7 @@ class Continuity(unittest.TestCase):
 
 class Timer(unittest.TestCase):
     def ready(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');arrival(41,true,false)");return l
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');arrival(41,true,false)");return l
     def test_two_turn_task_has_no_rewards_native_operations_or_extra_writes(self):
         l=self.ready();l.execute("local r=task('t');assert(r.phase=='TASK_RUNNING' and r.taskDue==85);currentTurn=84;ownTurn(2);assert(req('READ','r').taskCompletions==0);currentTurn=85;ownTurn(2);ownTurn(2);r=req('READ','s');assert(r.phase=='TASK_COMPLETE' and r.taskCompletions==1 and nativeCalls==0 and properties==0 and placeCalls==0 and finishCalls==0 and destroys==0)")
     def test_completed_team_redispatches_after_release_and_runs_another_task(self):

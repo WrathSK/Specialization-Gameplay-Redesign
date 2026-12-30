@@ -101,6 +101,7 @@ end
 function H.district(c,kind,complete)
  local index=districts[kind].Index;local x=c:GetX()+index*200;local y=c:GetY()
  local d={GetCity=function()return c end,GetOwner=function()return c:GetOwner()end,GetID=function()return index*100+c:GetID()end,
+ GetX=function()return x end,GetY=function()return y end,
  GetType=function()return index end,IsComplete=function()return complete end}
  H.native[x..':'..y]=d;GameEvents.OnDistrictConstructed.Fire(c:GetOwner(),index,x,y);return d,x,y
 end

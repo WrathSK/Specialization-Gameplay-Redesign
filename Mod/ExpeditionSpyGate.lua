@@ -126,7 +126,6 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   if state.activityMode~='BLOCKED' then state.activityMode=(state.activityOwned or state.activityPending) and 'RELEASE' or 'NONE' end
  end
  local function int(n)return type(n)=='number' and n==n and n>=0 and n<math.huge and n%1==0 end
- local function flag(v)return v==true or v==1 end
  local function row(u)return u and P.Info('Units',u:GetType())end
  local function list(pid,requireKnownTypes)
   local out={}
@@ -139,9 +138,9 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   end
   return out
  end
- local function owned(pid,id,allowLegacy)
+ local function owned(pid,id)
   local u=Players[pid]:GetUnits():FindID(id);local r=row(u)
-  assert(u and u:GetID()==id and u:GetOwner()==pid and r and (r.UnitType==M.KIND or allowLegacy and (r.UnitType==M.LEGACY or r.UnitType==M.ZERO)),'TEST_TEAM_CHANGED')
+  assert(u and u:GetID()==id and u:GetOwner()==pid and r and r.UnitType==M.KIND,'TEST_TEAM_CHANGED')
   return u
  end
  local function occupants(x,y)
@@ -153,12 +152,6 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
    out[#out+1]={owner=u:GetOwner(),id=u:GetID(),kind=u:GetType(),x=u:GetX(),y=u:GetY()}
   end
   return out
- end
- local function unchangedOthers(before)
-  for _,a in ipairs(before)do
-   local p=Players[a.owner];local u=p and p:GetUnits():FindID(a.id)
-   assert(u and u:GetOwner()==a.owner and u:GetType()==a.kind and u:GetX()==a.x and u:GetY()==a.y,'OTHER_UNIT_CHANGED_STOP')
-  end
  end
  local function source()
   local c=Players[state.owner]:GetCities():FindID(state.sourceCity)
@@ -656,8 +649,8 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
  local function handle(pid,p)
   assert(type(p)=='table' and type(p.Token)=='string' and #p.Token>0 and #p.Token<=100,'BAD_REQUEST')
   assert(P.IsTestPlayer(pid),'SUPPORTED_PLAYER_REQUIRED')
-  assert(p.Action=='READ' or p.Action=='CREATE' or p.Action=='NAME' or p.Action=='DISPATCH' or p.Action=='STOP' or p.Action=='TASK' or p.Action=='ACTIVITY' or p.Action=='END' or p.Action=='ARCHIVES' or p.Action=='REBIND','BAD_ACTION')
-  if p.Action=='END' or p.Action=='STOP' or p.Action=='DISPATCH' or p.Action=='CREATE' then closePlacement('ACTION_CLOSE')end
+  assert(p.Action=='READ' or p.Action=='NAME' or p.Action=='DISPATCH' or p.Action=='STOP' or p.Action=='TASK' or p.Action=='ACTIVITY' or p.Action=='ARCHIVES' or p.Action=='REBIND','BAD_ACTION')
+  if p.Action=='STOP' or p.Action=='DISPATCH' then closePlacement('ACTION_CLOSE')end
   load(pid);step=p.Action
   if p.Action=='READ' then return snapshot(pid)end
   assert(not storeBlocked,'EXPEDITION_STORE_UNAVAILABLE')
@@ -684,47 +677,6 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
    state.stop=nil;state.errorStep=nil;state.errorDetail=nil;state.activityFailure=nil
    save()
    return {owner=pid,unitID=state.unitID,teamKey=state.teamKey,phase=state.phase,archiveAccepted=true}
-  elseif p.Action=='CREATE' then
-   assert(state.phase~='TRAINING' and state.phase~='CREATING' and state.phase~='HELD' and (not state.unitID or state.phase=='ENDED'),'SPAWN_UNCERTAIN_NO_RETRY')
-   assert(#list(pid)==0,'EXISTING_TEST_TEAM_COUNTS')
-   local c=Players[pid]:GetCities():FindID(p.CityID)
-   assert(c and c:GetOwner()==pid and c:GetID()==p.CityID,'OWN_CITY_REQUIRED')
-   local f=shared.EffectiveFacts.Read(pid,c)
-   assert(f.specialization=='CULTURE' and f.active==4 and not f.investmentPending,'CULTURE_ACTIVE_IV_REQUIRED')
-   assert(type(f.token)=='string' and #f.token>0,'SOURCE_REFERENCE_UNKNOWN')
-   SPCExpeditionSpyGate.SourceReference(shared,c,f.token)
-   local r=P.Info('Units',M.KIND)
-   assert(r and flag(r.Spy) and flag(r.IgnoreMoves) and flag(r.Stackable)
-    and (r.CanRetreatWhenCaptured==false or r.CanRetreatWhenCaptured==0)
-    and r.PromotionClass=='PROMOTION_CLASS_SPY','TEST_DATABASE_NOT_READY')
-   local _,poolCount,civ=namePool(pid)
-   local x,y=c:GetX(),c:GetY();assert(int(x) and int(y),'SOURCE_REFERENCE_UNKNOWN')
-   local function currentSource(expectedRef)
-    local current=Players[pid]:GetCities():FindID(p.CityID)
-    assert(current and current:GetOwner()==pid and current:GetID()==p.CityID
-     and current:GetX()==x and current:GetY()==y,'SOURCE_REFERENCE_CHANGED')
-    local ok,ref=pcall(SPCExpeditionSpyGate.SourceReference,shared,current,f.token)
-    assert(ok,'SOURCE_REFERENCE_CHANGED')
-    assert(type(ref)=='string' and #ref>0 and #ref<=2048,'SOURCE_REFERENCE_UNKNOWN')
-    assert(not expectedRef or ref==expectedRef,'SOURCE_REFERENCE_CHANGED')
-    return current,ref
-   end
-   local before=occupants(x,y)
-   local ref;c,ref=currentSource() -- Occupancy/native readers may change the source.
-   mutating=true;state={owner=pid,phase='CREATING',sourceCity=c:GetID(),sourceName=c:GetName(),sourceRef=ref,x=x,y=y,namePoolCount=poolCount,namePoolCivilization=civ}
-   save(true) -- Reserve before InitUnit; ambiguous outcome never retries or frees cap.
-   currentSource(ref) -- Readback callbacks cannot invalidate the source then spawn.
-   local u=UnitManager.InitUnit(pid,M.KIND,x,y)
-   assert(u and u:GetOwner()==pid,'SPAWN_UNCONFIRMED')
-   state.unitID=u:GetID();state.createdID=state.unitID;owned(pid,state.unitID)
-   assert(type(u.GetName)=='function','TEAM_NAME_API_UNAVAILABLE')
-   state.teamKey=string.format('E%X-%X-%X',pid,state.createdID,envelope.generation)
-   -- Monotonic saved generation survives END and native UnitID reuse.
-   state.nameVerified=false
-   assert(#list(pid)==1,'SPAWN_COUNT_UNCONFIRMED')
-   assert(u:GetX()==state.x and u:GetY()==state.y,'EXACT_PLACEMENT_REJECTED')
-   unchangedOthers(before);source();state.phase='NAMING'
-   save();restored=false -- Only a confirmed fresh native creation resets this diagnostic.
   elseif p.Action=='NAME' then
    mutating=true;acceptName(pid,p)
   elseif p.Action=='DISPATCH' then
@@ -872,15 +824,6 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   elseif p.Action=='STOP' then
    assert(state.owner==pid and state.unitID==p.UnitID and state.phase~='ENDED','BOUND_TEAM_REQUIRED')
    mutating=true;error('ISOLATION_OR_REQUEST_STOP: '..tostring(p.Detail or 'UNKNOWN'):sub(1,180))
-  elseif p.Action=='END' then
-   -- Explicit cleanup of the exact currently owned prototype, including an unbound loaded one.
-   local u=owned(pid,p.UnitID,true)
-   assert(#list(pid)==1,'SPAWN_COUNT_UNCONFIRMED')
-   mutating=true;state.owner=pid;state.unitID=p.UnitID;state.phase='ENDING';recovering=false
-   save() -- Native destruction follows durable reservation.
-   Players[pid]:GetUnits():Destroy(u)
-   assert(not Players[pid]:GetUnits():FindID(p.UnitID) and #list(pid)==0,'END_UNCONFIRMED')
-   state={owner=pid,phase='ENDED'};missionStatus=nil;missionReason=nil;missionRetryKey=nil;missionUnknownReads=0
   end
   if mutating then save()end
   local v=snapshot(pid)

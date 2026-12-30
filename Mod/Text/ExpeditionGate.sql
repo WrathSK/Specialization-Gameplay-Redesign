@@ -1,6 +1,6 @@
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_UNIT','考察团 #{1_ID}：己方，位置 ({2_X}, {3_Y})。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_OPEN','人文考察·验证'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_OPEN','人文考察·报告'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TITLE','人文考察团：Spy=0 派遣与共存验证'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_CLOSE','关闭'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_INTRO','独立容量与来源绑定；只通过本窗口派遣。等待期间暂留原地，到期尝试抵达外国城中心；无任务奖励。'),
@@ -21,7 +21,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_END_FAILED','移除未得到确认。请停止并回传报告。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_DB','验证单位数据库未加载或不符合保护配置，请停止并回传报告。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_ERROR','当前操作未完成：{1_Reason}。请停止并回传报告。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_COUNT','验证团：{1_Count}／1（免费原型，不是正式训练）。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_COUNT','人文考察团数量：{1_Count}／1。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_ENDED','验证团已移除。本批没有写入城市历史或发放收益。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_MISSING','原单位不再属于原Owner或类型已变。测试停止，不创建替代单位。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_WATCH','标记单位 #{1_ID} 仍属于原Owner：标记位置 ({2_X}, {3_Y}) → 当前 ({4_X}, {5_Y})。'),
@@ -35,7 +35,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TIMEOUT','等待结果超时。请点击刷新核对单位；不会自动重发创建请求。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_SEND_ERROR','请求未确认：{1_Error}。先刷新核对，不自动重发。'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_UNIT','Your Expedition #{1_ID} is at ({2_X}, {3_Y}).'),
-('en_US','LOC_SPC_EXPEDITION_GATE_OPEN','Expedition Verification'),
+('en_US','LOC_SPC_EXPEDITION_GATE_OPEN','Expedition Report'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_TITLE','Expedition (Spy=0) — Dispatch and Coexistence'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_CLOSE','Close'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_INTRO','The Expedition has its own slot and home city. Dispatch it here. It waits in place until the turn it tries to enter a foreign City Center. No rewards.'),
@@ -56,7 +56,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_EXPEDITION_GATE_END_FAILED','Removal could not be confirmed. Stop and send the report.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_DB','The test unit is missing or its protection settings do not match. Stop and send the report.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_ERROR','Action incomplete ({1_Reason}). Stop and send the report.'),
-('en_US','LOC_SPC_EXPEDITION_GATE_COUNT','Test Expeditions ({1_Count}/1). This prototype is free and does not use normal training.'),
+('en_US','LOC_SPC_EXPEDITION_GATE_COUNT','Humanities Expeditions ({1_Count}/1).'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_ENDED','Test Expedition removed. This test recorded no city history and granted no rewards.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_MISSING','The unit changed owners or type, or is missing. The test has stopped. No replacement will be created.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_WATCH','Unit #{1_ID} still belongs to its original owner. Recorded position ({2_X}, {3_Y}) → current position ({4_X}, {5_Y}).'),
@@ -76,14 +76,14 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 
 -- B179: P0 entry and readable unavailable state; Chinese remains the UI language.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_UI_UNAVAILABLE','人文考察验证窗口尚未就绪（{1_Version}）。请停止并回传此提示；本次没有创建单位。'),
-('en_US','LOC_SPC_EXPEDITION_GATE_UI_UNAVAILABLE','The Expedition test window is not ready ({1_Version}). Stop and send this message. No unit was created.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_PANEL_HINT','选中城市后查看专业与文化报告。人文考察团测试请点击右下方“人文考察·验证”。[NEWLINE]已完成阶段的诊断入口暂时隐藏，相关能力仍正常运行。'),
-('en_US','LOC_SPC_EXPEDITION_GATE_PANEL_HINT','Select a city to view its specialization and Culture reports. To test a Humanities Expedition, choose “Expedition Verification” at the bottom right.[NEWLINE]Diagnostics for completed tests are temporarily hidden. Their features remain active.');
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_UI_UNAVAILABLE','考察团报告尚未就绪（{1_Version}）。'),
+('en_US','LOC_SPC_EXPEDITION_GATE_UI_UNAVAILABLE','Expedition Report is not ready ({1_Version}).'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_PANEL_HINT','选中城市查看专业与文化报告。选择“人文考察·报告”查看考察团的状态。'),
+('en_US','LOC_SPC_EXPEDITION_GATE_PANEL_HINT','Select a city to view its specialization and Culture reports. Choose Expedition Report to check your team.');
 
 INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
-('zh_Hans_CN', 'LOC_SPC_EXPEDITION_GATE_UI_OPEN_FAILED', '人文考察验证窗口未能打开，当前面板已保留。请截图此提示并暂停本项测试；不要重复点击创建单位。'),
-('en_US', 'LOC_SPC_EXPEDITION_GATE_UI_OPEN_FAILED', 'The Expedition test window could not open. This panel remains open. Take a screenshot and pause the test. Do not click Create again.');
+('zh_Hans_CN', 'LOC_SPC_EXPEDITION_GATE_UI_OPEN_FAILED', '考察团报告未能打开。'),
+('en_US', 'LOC_SPC_EXPEDITION_GATE_UI_OPEN_FAILED', 'Could not open the Expedition Report.');
 
 -- B181: readable target navigation; no glyph-only arrows.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
@@ -166,16 +166,16 @@ INSERT INTO LocalizedText(Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_NAME','Humanities Expedition'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','派遣人文考察团前往已遇见的外国主要文明。每个来源城市在同一文明首次成功完成每类任务时，各获得 1 份文化见闻。[NEWLINE][NEWLINE]考察团占用 1 个间谍名额，只执行考察任务。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','Send this unit to a foreign major civilization you have met. The first success of each mission type in that civilization earns 1 Cultural Insight for its source city.[NEWLINE][NEWLINE]Uses 1 Spy slot. The unit carries out expedition missions only.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_TITLE','人文考察·Spy=1隔离验证'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_TITLE','Expedition: Spy=1 isolation'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INTRO','验证：派遣后绑定 → 独立2回合计时 → 无奖励。暂占1个原生间谍名额；仅新建验证团可测试。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_INTRO','Verify arrival binding, an independent two-turn timer and no reward. Temporarily uses one native Spy slot. Create a fresh probe.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INITIAL','请选择文化IV来源城，创建一支验证团。旧验证团须先结束。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_INITIAL','Select a Culture IV source and create one probe. End any old probe first.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_TITLE','人文考察团报告'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_TITLE','Expedition Report'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INTRO','可查看考察团状态和前往各城市的派遣条件。派遣和开展任务请使用考察团的单位操作。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_INTRO','Review your Expedition and check travel conditions. Use the unit panel to travel or start a mission.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INITIAL','刷新报告以查看考察团状态。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_INITIAL','Refresh the report to check your Expedition.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_CREATE','① 创建Spy验证团'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_CREATE','1. Create Spy probe'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_CHECK','② 读取派遣与情报隔离'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_CHECK','2. Read travel/source isolation'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_CHECK','查看派遣条件'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_CHECK','Check Travel Conditions'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_DISPATCH','③ 原生派遣'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_DISPATCH','3. Native dispatch'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_YES','是'),
@@ -184,8 +184,8 @@ INSERT INTO LocalizedText(Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_NO','no'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_RESERVED','途中/身份未确认：容量仍保留；当前可见验证团{1}支。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_RESERVED','Travelling/unconfirmed identity: capacity reserved; {1} visible probes.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_UNBOUND','旧团或未绑定团：只计入容量，可明确结束，不自动接回来源。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_UNBOUND','Old/unbound probe: counts against capacity; explicit END only, no automatic rebinding.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_UNBOUND','考察团的身份尚未确认，仍占用名额。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_UNBOUND','The Expedition has not been identified and still occupies a slot.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_JOURNEY','原生派遣至{1}；预计T{2}附近抵达，届时核对完整原生命名。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_JOURNEY','Native travel to {1}; expected near T{2}, followed by native-name verification.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_AUDIT','原生上限 {1}→{2}；普通间谍 {3}→{4}；来源城可训练普通间谍 {5}→{6}。'),
@@ -210,8 +210,8 @@ INSERT INTO LocalizedText(Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_GAIN_BLOCKED','Gain Sources: execution blocked. Native sources and HD completion rewards lack scoped isolation; 100% success is not absence of side effects.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_EVENTS','观察期间玩家级间谍完成事件：{1}；最近操作：{2}。归属未确认，不按名字猜测。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_EVENTS','Player-level Spy completion events during observation: {1}; latest operation: {2}. Attribution unknown; no name matching.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_STOP_HINT','出现暂停、原生任务弹窗或额外奖励请停止；旧/未绑定团只能明确结束。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_STOP_HINT','Stop on a hold, native mission popup or unexpected reward. Old/unbound probes allow explicit END only.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_STOP_HINT','若任务暂停或出现异常，请保留当前报告。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_STOP_HINT','Keep this report if a mission stops or an error occurs.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_BOUND_REQUIRED','考察团尚未确认绑定来源城市或已暂停，当前无法派遣。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_BOUND_REQUIRED','The source city is awaiting confirmation. Travel is unavailable.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_PHASE_IDLE','尚未创建本次验证团'),

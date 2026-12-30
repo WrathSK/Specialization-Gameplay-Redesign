@@ -1,26 +1,39 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1302
-Implementation Build: develop B622.650 / modinfo650. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0229
+Status Revision: S1303
+Implementation Build: develop B623.651 / modinfo651. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0230
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
 Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
-Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
+Work State: AUTHORIZED
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Release diagnostic audit](#release-diagnostics) complete locally. [Proposed cleanup order](Playtest_Backlog.md#release-cleanup-order) awaits review. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
-| Source and installation | Develop B622.650 / modinfo650 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
+| Objective | [Four cleanup stages](#release-cleanup) · 1/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
+| Source and installation | Develop B623.651 / modinfo651 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
-| Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. Avoid “结束并移除验证团” in the development panel with a trained team. See the [local control check](#release-diagnostics). |
-| Current boundary | Review the proposed release cleanup order before implementation. Check the D0080 layout during the next regular playtest containing it. Keep the B621 return investigation open. No deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
+| Current boundary | Continue the authorized cleanup with player feedback, optional sampling and a separate local candidate. Leave B621 installed. No promotion or public release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="release-cleanup"></a>
+### Four-stage release cleanup
+
+The Owner authorized all four stages in [S1302 order](Playtest_Backlog.md#release-cleanup-order). Keep the regular development diagnostics, Tuner capture and official player controls available. No promotion, live replacement, game launch or public release. Check the D0080 layout during the next applicable regular playtest.
+
+**Runtime Impact Contract · L3 · T01/T02/T06/T07/T08.** Retire the developer Expedition create/remove operations, diagnostic dispatch and task shortcuts, and the old city-center investment request at their UI and Gameplay boundaries. Verify the surviving trained team through birth in either order, naming, dispatch, cancellation and archive changes. Preserve confirmation-time district and identity reads, one debit, receipts and scoped fact publication. Keep the original cause and user feedback for missing receipts or overdue network proof without a P0 dependency. Isolate optional placement samples, activity reads and routine traces from the actual native checks and request order. Count queries on direct and entry travel and on Sleep. No new production subscription, scan, retry, save field, disband rule, recovery or GC policy. Compare present, absent and failing observers and the next valid event. Rebuild an independent candidate with production bytes unchanged apart from package registration. Check startup, current gameplay, side effects, failure information, bilingual text and official/HD assembly on its own files. Local controls and injected failures cannot establish the native trigger, rendering, settlement or acceptance.
+
+**S1303 · B623.651 · Stage 1.** Removed free team creation, diagnostic dispatch and task buttons, developer team removal and the P0 investment pair. The shared request channel still serves trained teams, naming, the formal mission window, Stop and archive rebinding. A raw CREATE or END reaches BAD_ACTION. A stale investment packet cannot prepare a transaction or spend a valid token. UnitActions owns the district path. No change to identity, legacy occupancy, refunds, training, cancellation or saved receipts.
+
+The five new tests in [test_release_actions](../../DevelopmentTests/test_release_actions.py) exposed the old paths before removal and passed on B623. The 141 focused checks covered loss and return, archive changes, duplicate packets and one successful debit. The first full run also identified doubles lacking district coordinates, a diagnostic scenario clicking retired buttons and a stale build assertion. The updated fixtures use actual district coordinates and normal training and confirmation. All 123 checks in those modules then passed. Historical prototype scenarios remain evidence for their original builds.
+
+CurrentGameplay 564/564 locally. Lua 5.1 under CPython 3.14.8 and Lupa 2.8. Run `local/refactor/CurrentGameplay-b2415ed00d6d4d09a3ac6f6ed49c5704/closure.json`, stable source snapshot `06ef07f17240c4d3c61c280cfe8849f0200151eb564721bd812979a03eff9479`.
 
 <a id="release-diagnostics"></a>
 ### Release diagnostic audit (S1302)
