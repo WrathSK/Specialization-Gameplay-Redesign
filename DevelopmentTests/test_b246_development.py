@@ -103,12 +103,14 @@ function reload()
 end
 setupDevelopment();assert(open(),dev.lastRequest.reason)
 '''
-def runtime():
+def runtime(*, observers=True):
  l=capital_runtime()
  l.globals().include('DevelopmentInvestment')
  l.execute((R/'Mod/UI/DevelopmentInvestmentRead.lua').read_text())
- l.globals().include('ExpeditionTrainingDiagnostics')
- l.execute('results={};SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
+ l.execute('results={}')
+ if observers:
+  l.globals().include('ExpeditionTrainingDiagnostics')
+  l.execute('SPCExpeditionTrainingDiagnostics.BindGameplay(P,results)')
  l.execute(SETUP.replace('SPCDevelopmentInvestment.Start(P,shared)','SPCDevelopmentInvestment.Start(P,shared,results.DevelopmentInvestment)'))
  return l
 

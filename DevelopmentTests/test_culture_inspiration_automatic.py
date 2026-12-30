@@ -20,7 +20,7 @@ class InspirationAutomaticTests(unittest.TestCase):
   cls.sql.executescript((R/'Mod/Data/CultureInspiration.sql').read_text())
  @classmethod
  def tearDownClass(cls):cls.sql.close()
- def runtime(self,ready=True,real=False,*,historical=False):
+ def runtime(self,ready=True,real=False,*,historical=False,readout=True):
   h=meaning.AutomaticMeaningTests();h.sql=self.sql;l=h.runtime(ready=False,real=real)
   for table,key in [('ModifierArguments','ModifierId'),('BuildingModifiers','BuildingType'),('GreatPersonClasses','GreatPersonClassType'),('DynamicModifiers','ModifierType')]:
    cur=self.sql.execute('SELECT * FROM '+table);cols=[x[0]for x in cur.description];rows=[dict(zip(cols,x))for x in cur]
@@ -33,7 +33,7 @@ class InspirationAutomaticTests(unittest.TestCase):
   else:
    l.globals().include('CultureInspiration')
    l.execute("assert(SPCCultureInspirationProbe==nil and shared.CultureInspirationProbe==nil)")
-  l.globals().include('InspirationReadout')
+  if readout:l.globals().include('InspirationReadout')
   l.execute(r"""
    Locale.Lookup=function(k,...)local t={k};for _,v in ipairs({...})do t[#t+1]=tostring(v)end;return table.concat(t,' | ')end
    SPCCultureInspiration.Start(P,shared);ins=shared.CultureInspiration

@@ -120,12 +120,13 @@ function H.newIndustry()
 end
 '''
 
-def runtime():
+def runtime(*, observers=True):
     l = fixture()
-    for n in ('SafeCallbacks', 'ExpeditionTrainingDiagnostics', 'StandardizationCatalog', 'Standardization', 'IndustryHistory'):
+    optional = ('ExpeditionTrainingDiagnostics',) if observers else ()
+    for n in ('SafeCallbacks', *optional, 'StandardizationCatalog', 'Standardization', 'IndustryHistory'):
         l.execute((R / 'Mod' / (n + '.lua')).read_text())
     l.execute(SETUP)
-    l.execute('H.start(SPCExpeditionTrainingDiagnostics.BindGameplay)')
+    l.execute('H.start(SPCExpeditionTrainingDiagnostics.BindGameplay)' if observers else 'H.start()')
     return l
 
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "batch": "P0-H",
-  "status": "AUTHORIZED",
+  "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
     "design": "D0080",
     "research": "D0078",
@@ -11,15 +11,15 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0231",
-    "status": "S1305",
+    "status": "S1306",
     "runtime": "B625.653 / modinfo653",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Build and verify the authorized local candidate only. Keep B621 installed. No promotion or public release.",
-  "implementation_authorized": true,
+  "goal": "Four cleanup stages complete locally. Keep B621 installed. Check D0080 with the next applicable playtest. Further implementation, promotion and publication remain outside this batch.",
+  "implementation_authorized": false,
   "context": [
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -145,7 +145,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "## v0.1 public release checklist",
-      "reason": "Proposed diagnostic cleanup order and remaining public release decisions"
+      "reason": "Completed local cleanup and remaining public release decisions"
     },
     {
       "path": "DevelopmentTests/README.md",
@@ -622,6 +622,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1306 LOCAL_SIMULATION_PASS. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1305 LOCAL_SIMULATION_PASS. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1304 LOCAL_SIMULATION_PASS. Made native holds and player action feedback independent of P0. CurrentGameplay 569/569 locally. See Status #release-cleanup.",
     "S1303 LOCAL_SIMULATION_PASS. Retired the prototype commands and city-center investment. CurrentGameplay 564/564 locally. See Status #release-cleanup.",

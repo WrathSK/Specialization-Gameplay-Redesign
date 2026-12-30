@@ -17,6 +17,14 @@ Document Owner: Codex
 
 Use [trigger evidence](../Specialization/Workflow/README.md#audit-findings-and-trigger-evidence) to record which modules ran, which native responses or orders were injected, and what was actually observed. Report each set of results separately and avoid adding overlapping checks. For example, [B580 at S1244](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#b580-plan) records overlapping current and targeted checks, a separate historical comparison and pending native verification.
 
+### Local candidate comparison
+
+Use a Python environment with Lupa and Lua 5.1, the verified `SPC_OFFICIAL_DB` and `SPC_HD_DB` snapshots, and Git history containing `4f26050`. Run `python3 -B -m unittest DevelopmentTests.test_release_candidate` for the [package checks](test_release_candidate.py) and the [builder](../tools/README.md#local-cleanup-candidate) for the paired run. Run [CurrentGameplay](#current-gameplay-regression) separately on develop, including enabled, disabled and faulty observers.
+
+The [comparison](release_profile.py) runs the same named tests in two fresh processes. One has the full physical package. The other has only the verified ZIP contents. The Research summary fixture reads two historical SQL definitions from Git. Both current packages use their own Lua, XML, SQL and modinfo. Production fixtures explicitly omit the log listener and diagnostic readout. The development-only trace assertion for the returned training source stays in CurrentGameplay.
+
+The paired run checks load paths, every retained UI entry under its applicable simulated base, startup, first report failure and next request, placement and activity, network receipts, investment and same-build reload cases. It also checks both ordered localization tables and the official full and HD scoped SQL replays. The recorded IDs and results must match, with no skips. Actual rendering, engine timing, cold starts and Owner acceptance remain separate.
+
 ### Replaying historical audit cases
 
 Use the original commit to reproduce a historical assertion. For the audit before [B604](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6691101c), the comparison point is [1dc7cb0f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/1dc7cb0f4058ad8eac49da0511136baac1b671c9). Keep historical results separate from CurrentGameplay even when method names overlap.

@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1305 D0080 A0231. B625.653 stage 3/4. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
+  "source_review": "S1306 D0080 A0231. B625.653 stage 4/4. Verified the separate 293-file local candidate and 356 matched tests in each package. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
   "source_runtime": "B625.653 / modinfo653 develop, 320 files.",
-  "tested_source_snapshot_sha256": "056fb84faf00f55ccecc46d82b86e806b1d21a5d0dd778182e8519961a3c0b2e"
+  "tested_source_snapshot_sha256": "1f0193a846b069dbe0ca8c0b02ccff19dd107b5119669da0153991565385ca1f"
 }

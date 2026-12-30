@@ -113,6 +113,15 @@ def fixture(ready=True, *, observers=bind_trace):
  if ready:l.execute("send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);fire('LoadScreenClose')")
  return l
 
+def published_network():
+ # This fixture starts the real registry before the first route. The low-level
+ # fixture remains available to tests that install their own consumers.
+ from refactor_defect_fixtures import fact_publication_profile
+ l=fact_publication_profile(fixture(ready=False))
+ l.execute("send('0,4,0,2,10;0,1,0,2,11;0,5,0,2,12',3);fire('LoadScreenClose')")
+ return l
+
+
 class Projection(unittest.TestCase):
  def test_three_categories_independent_per_city_then_union_no_recursion(self):
   l=fixture();l.execute("""
@@ -138,7 +147,7 @@ class Projection(unittest.TestCase):
  def test_no_topology_change_new_record_updates_all_related_receivers(self):
   l=fixture();l.execute("complete(4,1);local v=net.Input(0).inputVersion;cn.SourceChanged(0,4);assert(net.Input(0).inputVersion==v and amount(cities[1])==1 and amount(cities[5])==1);local a=created;cn.SourceChanged(0,4);assert(created==a)")
  def test_union_dedup_owner_filter_and_beyond_64(self):
-  l=fixture();l.execute("""
+  l=published_network();l.execute("""
    cities[3].kind='CULTURE';cities[3].active=4;cities[3].potential=4
    for n=1,40 do complete(4,n)end;for n=35,70 do complete(3,n)end
    send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
@@ -157,17 +166,19 @@ class Projection(unittest.TestCase):
    with self.subTest(kind=kind):
     l=fixture();l.execute("complete(4,1);cities[1].kind='"+kind+"';cities[1].active=0;cn.Audit({player=0});assert(amount(cities[1])=="+('0' if kind=='NONE' else '1')+");cities[1].pillaged=true;cn.Audit({player=0});assert(amount(cities[1])==0)")
  def test_source_downgrade_recovers_and_disconnection_withdraws(self):
-  l=fixture();l.execute("""
+  l=published_network();l.execute("""
    complete(4,1);cn.SourceChanged(0,4);assert(amount(cities[1])==1)
-   cities[4].active=3;fire('GovernorChanged',0);fire('GameCoreEventPublishComplete');assert(amount(cities[1])==0)
-   cities[4].active=4;fire('GovernorEstablished',0);fire('GameCoreEventPublishComplete');assert(amount(cities[1])==1)
+   -- B566+ emits ACTIVE when the effective capacity changes.
+   cities[4].active=3;shared.NativeFacts.Capacity(0,{4});fire('GameCoreEventPublishComplete');assert(amount(cities[1])==0)
+   cities[4].active=4;shared.NativeFacts.Capacity(0,{4});fire('GameCoreEventPublishComplete');assert(amount(cities[1])==1)
    send('',0);assert(amount(cities[1])==0 and next(history[4])~=nil)
   """)
  def test_unknown_holds_but_never_contributing_low_source_does_not_force_clear(self):
-  l=fixture();l.execute("""
+  l=published_network();l.execute("""
    complete(4,1);cn.SourceChanged(0,4)
    cities[3].kind='CULTURE';cities[3].active=3;cities[3].potential=4
    send('0,4,0,2,10;0,3,0,2,13;0,1,0,2,11',3)
+   assert(amount(cities[5])==0 and amount(cities[1])==1)
    cities[4].historyUnknown=true;local n=created+removed;cn.Audit({player=0})
    assert(amount(cities[1])==1 and created+removed==n and cn.errors['0:1'])
   """)

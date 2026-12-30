@@ -1,24 +1,24 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1305
+Status Revision: S1306
 Implementation Build: develop B625.653 / modinfo653. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0231
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
 Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
-Work State: AUTHORIZED
+Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [Four cleanup stages](#release-cleanup) · 3/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
+| Objective | [Four cleanup stages](#release-cleanup) · 4/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
 | Source and installation | Develop B625.653 / modinfo653 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
 | Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
-| Current boundary | Build and verify the authorized local candidate only. Keep B621 installed. No promotion or public release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Four cleanup stages complete locally. Keep B621 installed. Check D0080 with the next applicable playtest. Further implementation, promotion and publication remain outside this batch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -50,6 +50,18 @@ Rechecked the startup graph and report consumers. Keep CityIdentityRead, CityIde
 520 focused checks passed. A shared investment fixture initially omitted the Commercial Hub catalog entry when restoring each city's actual identity district. With the test catalog corrected, all 49 investment checks passed, including sibling contracts and loss. No production investment change. All 81 distinct cases affected by the retired entries passed after fixture migration. The separate historical comparison against B622 d909630e on nine matched module selections ran 1,889 tests per version including repeats. Both had 236 error or failure records across 148 distinct labels. No new label or change in multiplicity. This comparison does not establish identical causes. The local counts and modules are in `local/contract-audit/B625-historical-056fb84faf00/comparison.json`. These runs overlap. The maintained fixtures now train through reservations and both receipts, load legacy records as data, and exercise current controls. Frozen evidence was left intact.
 
 CurrentGameplay 574/574 locally. Lua 5.1 under CPython 3.14.8 and Lupa 2.8. Run `local/refactor/CurrentGameplay-edb459f4628c442d92615cc3acbf90de/closure.json`, stable source snapshot `056fb84faf00f55ccecc46d82b86e806b1d21a5d0dd778182e8519961a3c0b2e`.
+
+**S1306 · B625.653 · Stage 4.** [Local candidate](../../tools/README.md#local-cleanup-candidate) from [d85e6e04](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/d85e6e049ddd2ca1a05b2a3b1f475aa2dbfd8d9c) with the same UUID, development title, author and version. The [builder](../../tools/build_release_candidate.py) omitted 18 observer files, seven panel files, two legacy Expedition files, 22 common imports and four dedicated UI registrations. All 292 retained assets match the committed Mod tree byte for byte. Only the manifest changed. The ZIP contains one SpecializationP0 root and no comparison data or tooling. A second build produced the same ZIP digest and the independent verification run matched the saved report. The 320-file development tree still includes the observers, panel and legacy sources.
+
+[Paired run](../../DevelopmentTests/README.md#local-candidate-comparison) with pinned inputs and separate physical trees. Each passed 356/356 identical cases with no skips. The candidate compiled all 164 Lua files and parsed 20 XML files. All 63 startup services, 27 retained UI entries, the Heroes production variant and both banner extensions passed the local checks. Missing includes were tested with exceptions and silent nil. Checked direct and entry travel, both Sleep guards, independent unit feedback, load and settlement, receipt counts, the first failing Culture report and its next valid read. Official full SQL and HD scoped replay used 54 and 12 files respectively. Both language pairs and their ordered text digests matched (932 in-game and 340 front-end keys per language). Rechecked 92 Meaning carriers, 55 in the active encoding catalog and 385 corresponding links.
+
+The comparison exposed unconditional observer setup in test fixtures. They now select a no-observer setup explicitly and omit the developer readout for cold-effect tests. Three historical Culture projections needed actual fact delivery. The capacity case now uses the B566 ACTIVE notification. The known route loss is delivered before testing unknown history. Both profiles retain the effect assertions. No production behavior changed in this stage. The separate 97 development checks include observer faults, the returned-training trace, Inspiration readout and [five package tests](../../DevelopmentTests/test_release_candidate.py). Counts overlap with CurrentGameplay. Its static review found no new alarms.
+
+A final comparison against B622 d909630e repeated the same nine historical selections on both trees. No added or removed error or failure labels, including multiplicity (236 occurrences, 148 distinct labels, 1,889 tests per tree). The history suite remains non-passing. See `local/contract-audit/B625-historical-1f0193a846b0/comparison.json`. The [trace reader](../../DevelopmentTests/test_expedition_trace_reader.py) and [collector](../../DevelopmentTests/test_expedition_trace_collector.py) passed 64/64 offline. No Tuner session or user game was used.
+
+Run `python3 -B -m tools.build_release_candidate` followed by `python3 -B -m tools.build_release_candidate --verify` with the documented environment. Ignored output `local/release-candidates/B625.653-d85e6e049ddd/` contains the ZIP, unpacked profile and `comparison.json`. ZIP SHA256 `ca40107d7553be1b2eda3fb3321acc050c21f2ea6b12b4c5d706137876fcf47e`. The candidate is for local technical review only. D0080 rendering, native official and HD cold starts, actual same-build play and the [public release checklist](Playtest_Backlog.md#v01-public-release-checklist) remain separate.
+
+CurrentGameplay 574/574 locally. Lua 5.1 under CPython 3.14.8 and Lupa 2.8. Run `local/refactor/CurrentGameplay-c114bbbbf644402f84ec2ff9ac86e3eb/closure.json`, stable source snapshot `1f0193a846b069dbe0ca8c0b02ccff19dd107b5119669da0153991565385ca1f`.
 
 <a id="release-diagnostics"></a>
 ### Release diagnostic audit (S1302)

@@ -19,7 +19,7 @@ class CultureProjection(unittest.TestCase):
     def tearDownClass(cls):cls.sql.close()
     def fixture(self,real=False,ready=True):
         helper=automatic.InspirationAutomaticTests();helper.sql=self.sql
-        with legacy_source_observation(),patch.object(ae,'FIX',ae.FIX+EXTRA):l=helper.runtime(real=real,ready=ready)
+        with legacy_source_observation(),patch.object(ae,'FIX',ae.FIX+EXTRA):l=helper.runtime(real=real,ready=ready,readout=False)
         with legacy_source_observation():fact_publication_profile(l,False)
         l.execute("""
         local create=P.CreateBuilding

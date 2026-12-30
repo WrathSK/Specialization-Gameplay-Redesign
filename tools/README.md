@@ -16,6 +16,19 @@ Both tools check the target path, project UUID, manifest references, duplicate i
 
 Staging and backups stay in `SpecializationDeploymentBackups` outside Mods. A stable swap retains a `.SpecializationP0-backup-*` package and emits a separate receipt when removing files. Preserve the backup even when no receipt was emitted.
 
+## Local cleanup candidate
+
+The [four-stage cleanup](../Specialization/Status/Specialization_P0_Status.md#release-cleanup) retains the full development tree. To generate a separate candidate from the reviewed, committed `Mod/` tree, run the [builder](build_release_candidate.py) at the repository root with the [test environment](../DevelopmentTests/README.md#local-candidate-comparison). Set absolute paths for `SPC_OFFICIAL_DB` and `SPC_HD_DB` to the pinned read-only inputs.
+
+```sh
+python3 -B -m tools.build_release_candidate
+python3 -B -m tools.build_release_candidate --verify
+```
+
+The first command writes a new directory under ignored `local/release-candidates/<build>-<last-Mod-commit>/` only after comparison passes. It contains the unpacked `SpecializationP0/`, a ZIP with that single root, and `comparison.json` with per-file hashes, exclusions, tests and results. The four UI registrations and the two file lists are the only changes to the manifest. Every other retained file must match the development input. No install, game launch or publication occurs.
+
+The second command reopens the ZIP, verifies the unpacked copy and reruns the checks against the same inputs. An existing bundle is never replaced. Keep the original checkout revision for repeat checks. The local candidate keeps the development UUID, name, author and version. Keep it out of Mods while the test build is installed.
+
 ## Interruption boundary
 
 Two directory renames leave a window in which an interruption can leave the target absent. A pending marker blocks the next attempt. Inspect its phase, any referenced receipt, the actual directories and the recorded digests. The earliest marker may lack stage or backup details. Follow [interrupted transaction recovery](../Specialization/Architecture/Playtest_Workflow.md#interrupted-transactions-and-rollback) before taking action. Never rerun a pending swap, clear its marker or prune a recovery package.
