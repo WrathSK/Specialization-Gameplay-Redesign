@@ -797,7 +797,7 @@ composition.Run('CultureInsightsTourism',{'CityProgressionStore','EffectiveFacts
 
 composition.Run('CultureNetwork',{'CityProgressionStore','EffectiveFacts','NetworkBridge','NativeFacts'},{'CultureNetwork'},function() include('CultureNetwork');SPCCultureNetwork.Start(P,shared,results.CultureNetwork,onNetwork,onNetworkWait) end,nil,{deferNativeSubscriptions=true})
 
-composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared,results.GateUnit) end)
+composition.Run('ExpeditionSpyGate',{'CityProgressionStore','EffectiveFacts'},{'ExpeditionGate'},function() include('ExpeditionSpyStore');include('ExpeditionSpyGate');SPCExpeditionSpyGate.Start(P,shared,results.GateUnit,results.GateSamples) end)
 
 composition.Run('ExpeditionTraining',{'ExpeditionSpyGate','CityProgressionStore','EffectiveFacts'},{'ExpeditionTraining'},function() include('ExpeditionTraining');SPCExpeditionTraining.Start(P,shared,results.Training) end)
 

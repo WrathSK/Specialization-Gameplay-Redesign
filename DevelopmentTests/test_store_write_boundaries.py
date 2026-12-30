@@ -89,8 +89,11 @@ function addunit(id,city)
  oldAddUnit(id,city)
  local u=units[id];u.GetID=function()return id end
  local target=city or c
+ -- After restructuring the first completed district can differ from the current identity.
+ local r=record(target)
+ local first=r and (r.restructuring and r.restructuring.first or r.base and r.base.first)
  for _,site in Players[0]:GetDistricts():Members() do
-  if site:GetCity()==target and site:IsComplete() then
+  if site:GetCity()==target and site:IsComplete() and (not first or site:GetID()==first.districtID) then
    local x,y=site:GetX(),site:GetY()
    u.GetX=function()return x end;u.GetY=function()return y end
    break

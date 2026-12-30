@@ -74,7 +74,7 @@ class Rejection(unittest.TestCase):
 
     def test_armed_permission_change_preserves_ambiguous_ownership(self):
         l=integrated();l.execute("""
-         local count=0;UnitManager.CanStartOperation=function()count=count+1;return count<3 end
+         local count=0;UnitManager.CanStartOperation=function()count=count+1;return count<2 end -- SLEEP allows, ARMED denies
          beginTask();assert(#armPackets==1 and sleepCalls==0 and not view().taskStart)
          assert(allActivityPackets[2].Result=='FAILED' and allActivityPackets[2].Owned)
          assert(view().phase=='HELD')
@@ -83,7 +83,7 @@ class Rejection(unittest.TestCase):
     def test_changed_identity_or_native_activity_during_denial_never_unwinds_to_idle(self):
         for change in ("u.name='different'",'u.x=16','u.operation=7','u.activity=3'):
             with self.subTest(change=change):
-                l=integrated();l.execute("local reads=0;UnitManager.CanStartOperation=function(u)reads=reads+1;if reads==2 then "+change+" end;return false end;beginTask()")
+                l=integrated();l.execute("local reads=0;UnitManager.CanStartOperation=function(u)reads=reads+1;if reads==1 then "+change+" end;return false end;beginTask()")
                 l.execute("assert(view().phase=='HELD' and not view().taskStart and sleepCalls==0 and allActivityPackets[1].Result=='FAILED')")
 
     def test_gate_rejects_unproven_stale_or_owned_cancel_without_mutation(self):

@@ -20,6 +20,11 @@
   ],
   "stages": {
     "CurrentGameplay": [
+      "test_refactor_s7b1.Retained.test_exp_reload_ended_record_retains_generation_and_new_team_key_survives_id_reuse",
+      "test_release_sampling.Sampling.test_direct_or_entry_only_the_observer_sweeps_occupants",
+      "test_release_sampling.Sampling.test_observer_cannot_authorize_an_inexact_move_or_hide_a_native_error",
+      "test_release_sampling.Sampling.test_two_guards_and_one_sleep_wake_regardless_of_startup_sample",
+      "test_release_sampling.Sampling.test_denial_explanation_is_optional_and_cannot_override_permission",
       "test_release_feedback.Feedback.test_native_notification_contains_its_own_evidence_in_both_languages",
       "test_release_feedback.Feedback.test_uncertain_debit_stays_visible_after_the_unit_is_gone",
       "test_release_feedback.Feedback.test_rejected_prepare_has_a_stable_reason_and_no_raw_lua_path",

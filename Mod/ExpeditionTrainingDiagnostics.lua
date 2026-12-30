@@ -365,6 +365,150 @@ function M.RouteSender(publish)
   publish(result,failedTurn or 'NONE',ok and turn or 'UNAVAILABLE',status)
  end
 end
+-- B222: native UnitPanel reads this second return for denial explanations.
+-- Keep at most four localization keys, never arbitrary native text or objects.
+local function captureNativeReasons(n,result,hash)
+ n.operationHash=hash;n.nativeResultType=type(result);n.nativeReasonStatus='UNKNOWN'
+ n.nativeReasonCount=0;n.nativeReasonTruncated=false
+ for i=1,4 do n['nativeReason'..i]=nil end
+ if result==nil then n.nativeReasonStatus='NO_RESULT';return end
+ if type(result)~='table' and type(result)~='userdata'then n.nativeReasonStatus='INVALID_RESULT';return end
+ local key=UnitOperationResults and UnitOperationResults.FAILURE_REASONS
+ if key==nil then n.nativeReasonStatus='NO_REASON_KEY';return end
+ local reasons=result[key]
+ if reasons==nil then n.nativeReasonStatus='NO_REASONS';return end
+ if type(reasons)~='table'then n.nativeReasonStatus='INVALID_REASONS';return end
+ n.nativeReasonStatus='EMPTY'
+ for i=1,4 do
+  local value=reasons[i];if value==nil then break end
+  n.nativeReasonCount=i;if n.nativeReasonStatus~='PARTIAL_REDACTED'then n.nativeReasonStatus='KEYS'end
+  if type(value)=='string' and #value<=100 and value:match('^LOC_[A-Z0-9_]+$')then n['nativeReason'..i]=value
+  else n['nativeReason'..i]='REDACTED_NON_KEY';n.nativeReasonStatus='PARTIAL_REDACTED' end
+ end
+ n.nativeReasonTruncated=reasons[5]~=nil
+end
+-- The decision query deliberately requests no result payload (false). Only a
+-- denial needs this one observational query, using the native UnitPanel hint.
+-- Missing hints/errors/disagreement never authorize a request or an automatic retry.
+function M.ActivityDenial(u,hash)
+ local n={operationHash=hash}
+ n.reasonQueryStatus='HINT_UNAVAILABLE'
+ local hint=OperationResultsTypes and OperationResultsTypes.NO_TARGETS
+ if type(hint)~='number' or hint~=hint or hint%1~=0 then
+  n.nativeReasonStatus='RESULT_HINT_UNAVAILABLE';return n
+ end
+ n.reasonResultHint=hint;n.reasonQueryStatus='READ_ERROR'
+ local allowed,results=UnitManager.CanStartOperation(u,hash,nil,false,hint)
+ n.reasonQueryStatus='READ_OK'
+ n.reasonPermission=allowed==true and 'ALLOWED' or allowed==false and 'DENIED' or 'UNKNOWN_VALUE'
+ captureNativeReasons(n,results,hash)
+ return n
+end
+-- The optional startup sample never supplies permission to the action.
+function M.ActivitySample(u,activity,actionHash,diagnosticText)
+ local function observe(fn)
+  local ok,v=pcall(fn)
+  if not ok then return ('UNKNOWN: '..tostring(v):gsub('[%c%[%]]',' ')):sub(1,100),nil end
+  return diagnosticText(v),v
+ end
+ local d={turn=Game.GetCurrentGameTurn(),
+  activity=diagnosticText(activity),awake=diagnosticText(ActivityTypes.ACTIVITY_AWAKE),
+  hold=diagnosticText(ActivityTypes.ACTIVITY_HOLD),sleep=diagnosticText(ActivityTypes.ACTIVITY_SLEEP),
+  operationEnum=diagnosticText(ActivityTypes.ACTIVITY_OPERATION)}
+ d.ready=observe(function()
+  assert(type(u.IsReadyToMove)=='function','READINESS_READER_UNAVAILABLE');return u:IsReadyToMove()
+ end)
+ d.operation=observe(function()return u:GetSpyOperation()end)
+ d.endTurn=observe(function()
+  assert(type(u.GetSpyOperationEndTurn)=='function','SPY_END_TURN_READER_UNAVAILABLE');return u:GetSpyOperationEndTurn()
+ end)
+ local hash;d.hash,hash=observe(function()return actionHash('UnitOperations','UNITOPERATION_SLEEP','SLEEP')end)
+ local allowed
+ d.eligibility,allowed=observe(function()
+  assert(hash~=nil,'SLEEP_HASH_UNAVAILABLE')
+  assert(type(UnitManager.CanStartOperation)=='function','SLEEP_ELIGIBILITY_READER_UNAVAILABLE')
+  return UnitManager.CanStartOperation(u,hash,nil,false,false)
+ end)
+ d.eligibilityStatus=allowed==true and 'ALLOWED' or (allowed==false and 'DENIED' or 'UNKNOWN')
+ return d
+end
+-- Development-only Expedition samples. The optional factory owns the movement
+-- listener and its bounded watch. Nothing here can place, resume or approve a unit.
+function M.GateSamples(P)
+ if not M.ENABLED then return end
+ local function occupants(x,y)
+  assert(Units and type(Units.GetUnitsInPlot)=='function','OCCUPANTS_UNAVAILABLE')
+  local native=Units.GetUnitsInPlot(x,y);assert(type(native)=='table','OCCUPANTS_UNAVAILABLE')
+  local out={}
+  for _,u in pairs(native)do
+   assert(#out<64,'OCCUPANTS_UNAVAILABLE')
+   out[#out+1]={owner=u:GetOwner(),id=u:GetID(),kind=u:GetType(),x=u:GetX(),y=u:GetY()}
+  end
+  return out
+ end
+ -- B218: bounded read-only placement evidence; never resumes or repairs a task.
+ -- One scalar watch, no persisted fields, timer, polling or global unit scan.
+ local placementWatch;local placementSequence=0
+ local function diagnosticValue(u,key)
+  local ok,value=pcall(function()return u[key](u)end)
+  if ok and (type(value)=='number' or type(value)=='boolean')then return tostring(value)end
+  return 'UNKNOWN'
+ end
+ local function placementSample(stage,ex,ey,record)
+  local w=record or placementWatch;if not w then return end
+  -- Diagnostics must never replace the original placement result/error.
+  pcall(function()
+   local player=Players[w.owner];local u=player and player:GetUnits():FindID(w.id)
+   local prefix='[SPC][B191][N1_TASK] placement='..stage..' seq='..w.sequence..' owner='..w.owner..' unit='..w.id
+   print(prefix..' requested='..w.x..','..w.y..' actual='..diagnosticValue(u,'GetX')..','..diagnosticValue(u,'GetY')
+    ..' readOwner='..diagnosticValue(u,'GetOwner')..' readID='..diagnosticValue(u,'GetID')..' type='..diagnosticValue(u,'GetType')
+    ..' operation='..diagnosticValue(u,'GetSpyOperation')..' event='..tostring(ex or 'NA')..','..tostring(ey or 'NA'))
+   local ok,native=pcall(function()return Units.GetUnitsInPlot(w.x,w.y)end)
+   if not ok or type(native)~='table' then print(prefix..' occupants=UNKNOWN');return end
+   local n=0
+   for _,other in pairs(native)do
+    if n==8 then print(prefix..' occupants=TRUNCATED limit=8');return end
+    n=n+1
+    local kind=diagnosticValue(other,'GetType');local info=P.Info('Units',tonumber(kind)) or {}
+    print(prefix..' occupant='..n..' otherOwner='..diagnosticValue(other,'GetOwner')..' otherID='..diagnosticValue(other,'GetID')
+     ..' type='..kind..' xy='..diagnosticValue(other,'GetX')..','..diagnosticValue(other,'GetY')
+     ..' spy='..tostring(info.Spy)..' stackable='..tostring(info.Stackable))
+   end
+   print(prefix..' occupants='..n)
+  end)
+ end
+ local function closePlacement(stage)
+  placementSample(stage);placementWatch=nil
+ end
+ if Events.UnitMoveComplete then Events.UnitMoveComplete.Add(function(pid,id,x,y)
+  local w=placementWatch;if not M.ENABLED or not w or pid~=w.owner or id~=w.id then return end
+  w.events=w.events+1;placementSample('MOVE_EVENT',x,y)
+  if w.events>=6 then closePlacement('EVENT_LIMIT')end
+ end)end
+ return function(stage,a,b,x,y)
+  if not M.ENABLED then return end
+  if stage=='OCCUPANTS' then
+   local count,found=0,false
+   for _,row in ipairs(occupants(x,y))do
+    if row.owner==a and row.id==b then found=true else count=count+1 end
+   end
+   return count,found
+  end
+  if stage=='LINE' then print(a);return end
+  if stage=='PRE' then
+   placementSequence=placementSequence+1
+   local record={owner=a,id=b:GetID(),x=x,y=y,sequence=placementSequence,events=0}
+   placementWatch=record
+   placementSample('PRE')
+   pcall(print,'[SPC][B191][N1_TASK] placement=CHANNEL moveEvent='..tostring(Events.UnitMoveComplete~=nil))
+   return record
+  end
+  if stage=='POST' or stage=='API_ERROR' then placementSample(stage,nil,nil,a);return end
+  local w=placementWatch
+  if not w or stage=='TURN_CLOSE' and a~=w.owner or stage=='REMOVED_CLOSE' and (a~=w.owner or b~=w.id)then return end
+  closePlacement(stage)
+ end
+end
 -- Open only optional result listeners. No service looks up the factory.
 function M.BindGameplay(P,out)
  local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
@@ -386,6 +530,7 @@ function M.BindGameplay(P,out)
  out.ManagementCapacity=listen('CAPACITY')
  local gate=M.Open(P,'GATE')
  out.GateUnit=gate and gate.Unit
+ out.GateSamples=gate and M.GateSamples
  out.Training=M.Training(P)
  local presentation=listen('PRESENTATION_GAMEPLAY')
  if presentation then

@@ -90,8 +90,9 @@ class NativeSample(unittest.TestCase):
         l=diagnostic();l.execute("""
          reads=0;u={GetOwner=function()reads=reads+1;return 2 end}
          for i=1,200 do a.Unit('REPEAT',u,{eventUnit=i})end
-         assert(reads==95 and trace().sequence==96 and #trace().entries==64 and trace().suppressed==105)
-         M.ENABLED=false;local off=M.New(P,'OFF');off.Unit('OFF',u);assert(reads==95);unchanged()
+         -- The startup row does not consume a native sample. Failed admission reads nothing.
+         assert(M.BUDGET==96 and reads==96 and trace().sequence==97 and #trace().entries==97 and trace().sampleSuppressed==104 and trace().suppressed==0)
+         M.ENABLED=false;local off=M.New(P,'OFF');off.Unit('OFF',u);assert(reads==96);unchanged()
         """)
 
     def test_reentrant_trace_notification_does_not_resample(self):
@@ -105,7 +106,7 @@ class NativeSample(unittest.TestCase):
 class TravelAndArrival(unittest.TestCase):
     def test_manual_sleep_dispatch_and_engine_return_sample_without_wake(self):
         l=enable(gate(ui=True));l.execute("""
-         req('CREATE','create');equip(units[40],4,1)
+         formTeam('create');equip(units[40],4,1)
          local r=nativeDispatch('travel');assert(r.nativePermit)
          local original=UnitManager.RequestOperation
          UnitManager.RequestOperation=function(u,op,p)local result=original(u,op,p);u.x=-1;u.y=-1;u.moves=0;u.activity=3;return result end
@@ -119,7 +120,7 @@ class TravelAndArrival(unittest.TestCase):
 
     def test_direct_arrival_keeps_moves_and_binding_and_is_recorded_once(self):
         l=enable(gate());l.execute("""
-         req('CREATE','create');local source=req('READ','before');nativeDispatch('travel')
+         formTeam('create');local source=req('READ','before');nativeDispatch('travel')
          local original=unit;unit=function(...)return equip(original(...),2,0)end
          local r=arrival(41,true,false)
          local pre=latest('ARRIVAL_BEFORE');local post=latest('ARRIVAL_CONFIRMED')
@@ -137,7 +138,7 @@ class TravelAndArrival(unittest.TestCase):
          for k,v in pairs(targetCity)do if type(v)=='function'then entryCity[k]=v end end
          targetCities.Members=function()local list={targetCity,entryCity};local i=0;return function()i=i+1;if list[i]then return i,list[i]end end end
          PlayersVisibility={[2]={IsRevealed=function(self,x,y)return not (x==15 and y==8)end}}
-         req('CREATE','a');nativeDispatch('b',{EntryX=18,EntryY=8})
+         formTeam('a');nativeDispatch('b',{EntryX=18,EntryY=8})
          local old=units[40];local u=equip(unit(41,100,2,18,8),4,0);u.name=old.name;units[40]=nil;units[41]=u
          currentTurn=83;ownTurn(2);local r=req('READ','arr')
          local pre=latest('ARRIVAL_BEFORE');local post=latest('ARRIVAL_CONFIRMED')
@@ -148,7 +149,7 @@ class TravelAndArrival(unittest.TestCase):
 
     def test_arrival_write_failure_is_not_confirmed(self):
         l=enable(gate());l.execute("""
-         req('CREATE','create');nativeDispatch('travel');storeNoop=true
+         formTeam('create');nativeDispatch('travel');storeNoop=true
          local r=arrival(41,true,false)
          assert(r.phase=='HELD' and #records('ARRIVAL_BEFORE')==1 and #records('ARRIVAL_CONFIRMED')==0)
          assert(properties==0 and insightWrites==0)
@@ -156,7 +157,7 @@ class TravelAndArrival(unittest.TestCase):
 
     def test_trace_failure_does_not_change_travel_submission(self):
         l=enable(gate(ui=True));l.execute("""
-         req('CREATE','create');local r=nativeDispatch('travel')
+         formTeam('create');local r=nativeDispatch('travel')
          SPCExpeditionTrainingDiagnostics.New=function()error('DIAGNOSTIC_UNAVAILABLE')end
          assert(submitObservedTravel(2,40,target,r.nativePermit) and nativeCalls==1 and properties==0)
         """)

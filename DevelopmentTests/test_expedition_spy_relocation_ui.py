@@ -1,4 +1,4 @@
-"""B198 relocation regression through actual UI creation and dispatch.
+"""B198 relocation scenarios after training, using the production dispatch window.
 
 Uses current Gate/Read/Window Lua with isolated native fixtures. It proves the
 permission boundary locally, not native travel, coexistence or visual rendering.
@@ -16,9 +16,9 @@ def created_window():
        local row=instanceManagers.SPCExpeditionDestination.instances[index or 1]
        assert(row,'explicit city choice requires an available row');row.DestinationButton.click()
       end
-      units[50]=unit(50,103);gateOpen();Controls.CreateButton.click()
+      units[50]=unit(50,103);formTeam('preview');before=reader.Audit(2,1);gateOpen()
       assert(ExposedMembers.SPC_ExpeditionGateReply.phase=='CREATED')
-      assert(nameConfirmCalls==1 and initCalls==1 and units[40])
+      assert(nameConfirmCalls==1 and initCalls==0 and units[40])
       selectedID=40;UI.GetHeadSelectedUnit=function()return units[selectedID]end
       Controls.CloseButton.click();assert(ContextPtr.hidden)
     """)
@@ -43,9 +43,9 @@ class RelocationPermission(unittest.TestCase):
                 lua=created_window()
                 lua.execute(change)
                 lua.execute("""
-                  -- The original snapshot is retained: diagnostics still report
-                  -- CHANGED. It must no longer serve as dispatch permission.
-                  gateOpen();Controls.RefreshButton.click();assert(Controls.Report.text:find('COMPARE_CHANGED'))
+                  -- Explicit comparison stays diagnostic. The production window does not consult it.
+                  assert(reader.Compare(before,reader.Audit(2,1))=='CHANGED')
+                  gateOpen();Controls.RefreshButton.click();assert(lastPacket.Action=='READ')
                   Controls.CloseButton.click();gateOpen('TRAVEL',40);chooseCity()
                   Controls.NormalConfirmButton.click()
                   assert(lastPacket.Action=='DISPATCH' and nativeCalls==1)
@@ -58,42 +58,30 @@ class RelocationPermission(unittest.TestCase):
         lua=created_window()
         lua.execute("""
           spyCapacity=nil;gateOpen();Controls.RefreshButton.click()
-          assert(Controls.Report.text:find('COMPARE_UNKNOWN'))
+          assert(reader.Compare(before,reader.Audit(2,1))=='UNKNOWN' and lastPacket.Action=='READ')
           Controls.CloseButton.click();gateOpen('TRAVEL',40);chooseCity();Controls.NormalConfirmButton.click()
           assert(lastPacket.Action=='DISPATCH' and nativeCalls==1)
           assert(ExposedMembers.SPC_ExpeditionActivity.phase=='TRAVELLING' and properties==0)
         """)
 
-    def test_creation_time_changed_ordinary_spy_still_holds_before_name_binding(self):
-        lua=gate(ui=True,window=True);lua.globals().print=lambda *args:None
+    def test_ordinary_spy_change_is_observable_without_prototype_creation(self):
+        lua=gate(ui=True,window=True)
         lua.execute("""
-          units[50]=unit(50,103)
-          local original=UnitManager.InitUnit
-          UnitManager.InitUnit=function(...)local u=original(...);units[50].operation=27;return u end
-          gateOpen();Controls.CreateButton.click()
-          local r=ExposedMembers.SPC_ExpeditionGateReply
-          assert(initCalls==1 and nameConfirmCalls==0 and nativeCalls==0)
-          assert(r.phase=='HELD' and r.error=='ISOLATION_OR_REQUEST_STOP')
-          assert(r.errorDetail:find('ORDINARY_SPY_PREFLIGHT_CHANGED',1,true))
-          Controls.ArmButton.click();assert(nativeCalls==0 and properties==0)
+          units[50]=unit(50,103);local before=reader.Audit(2,1);units[50].operation=27
+          gateOpen();Controls.RefreshButton.click()
+          assert(reader.Compare(before,reader.Audit(2,1))=='CHANGED')
+          assert(not Controls.CreateButton and initCalls==0 and nameConfirmCalls==0)
+          assert(units[50].operation==27 and nativeCalls==0 and properties==0)
         """)
 
-    def test_creation_time_unknown_audit_is_still_a_stop(self):
-        for timing in ['before','after']:
-            with self.subTest(timing=timing):
-                lua=gate(ui=True,window=True);lua.globals().print=lambda *args:None
-                if timing=='before':
-                    lua.execute("spyCapacity=nil;gateOpen();Controls.CreateButton.click();assert(initCalls==0 and nameConfirmCalls==0)")
-                else:
-                    lua.execute("""
-                      local original=UnitManager.InitUnit
-                      UnitManager.InitUnit=function(...)local u=original(...);spyCapacity=nil;return u end
-                      gateOpen();Controls.CreateButton.click()
-                      local r=ExposedMembers.SPC_ExpeditionGateReply
-                      assert(initCalls==1 and nameConfirmCalls==0 and r.phase=='HELD')
-                      assert(r.errorDetail:find('ORDINARY_SPY_PREFLIGHT_UNKNOWN',1,true))
-                    """)
-                lua.execute("assert(nativeCalls==0 and properties==0)")
+    def test_unknown_audit_cannot_create_or_name_a_team(self):
+        lua=gate(ui=True,window=True)
+        lua.execute("""
+          spyCapacity=nil;gateOpen();Controls.RefreshButton.click()
+          assert(reader.Audit(2,1).status=='UNKNOWN')
+          assert(not Controls.CreateButton and initCalls==0 and nameConfirmCalls==0)
+          assert(nativeCalls==0 and properties==0)
+        """)
 
     def test_real_create_does_not_relax_exact_team_or_source_proof(self):
         for change in ["city.token='replacement'", "city.owner=3", "units[40].owner=3", "units[40].name='not-the-bound-name'", "units[40].type_=103"]:

@@ -121,8 +121,8 @@ local function consume(u)
  local message=s.error or (s.mode..' purple targets='..#plots..' | unknown cities='..#(s.unknown or {}))
  ExposedMembers.SPC_TargetMarkerStatus=message
  if message~=lastLog then
-  print('[SPC][TARGETS] '..message)
-  for _,v in ipairs(s.unknown or {})do print('[SPC][TARGET_UNKNOWN] '..v.cityID..' '..v.reason)end
+  if s.error then pcall(print,'[SPC][TARGETS] '..message)end
+  for _,v in ipairs(s.unknown or {})do pcall(print,'[SPC][TARGET_UNKNOWN] '..v.cityID..' '..v.reason)end
   lastLog=message
  end
 end

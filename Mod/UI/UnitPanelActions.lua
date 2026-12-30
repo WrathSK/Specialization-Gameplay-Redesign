@@ -81,7 +81,6 @@ local function consumeAction()
   elseif outcome.status=='BUSY'then warn('BUSY')end
  else feedback=warn('UNCONFIRMED')end
  ExposedMembers.SPC_UnitPanelStatus=feedback
- if valid then print('[SPC][B045][PANEL_RESULT] '..feedback)end
  view=nil;clearView();dirty=true
  return true
 end
@@ -96,7 +95,7 @@ local function preview(u)
  if p and p.owner==u:GetOwner() and p.unitID==u:GetID() and p.turn==Game.GetCurrentGameTurn()
   and p.x==u:GetX() and p.y==u:GetY() then return p end
 end
--- Raw responses remain in SPC_UnitPanelStatus/log; tooltips use structured views.
+-- Raw responses remain in SPC_UnitPanelStatus. Tooltips use structured views.
 local function crewView(u)
  if view and view.owner==u:GetOwner() and view.unitID==u:GetID()
   and view.turn==Game.GetCurrentGameTurn() and view.x==u:GetX() and view.y==u:GetY() then return view end

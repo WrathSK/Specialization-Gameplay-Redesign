@@ -20,7 +20,8 @@ defs={
  {BuildingType='BUILDING_DEV_DUMMY',Name='Dummy',Index=105,Hash=1105,PrereqDistrict='DISTRICT_CAMPUS',Tier=0,Cost=1,InternalOnly=true},
  {BuildingType='BUILDING_DEV_WONDER',Name='Wonder',Index=106,Hash=1106,PrereqDistrict='DISTRICT_CAMPUS',Tier=0,Cost=1,IsWonder=true}}
 GameInfo.Buildings=tableInfo(defs,'BuildingType')
-GameInfo.Districts=tableInfo({{DistrictType='DISTRICT_CAMPUS',Index=1,Name='Campus'},{DistrictType='DISTRICT_INDUSTRIAL_ZONE',Index=2,Name='Industry'}},'DistrictType')
+GameInfo.Districts=tableInfo({{DistrictType='DISTRICT_CAMPUS',Index=1,Name='Campus'},{DistrictType='DISTRICT_INDUSTRIAL_ZONE',Index=2,Name='Industry'},
+ {DistrictType='DISTRICT_COMMERCIAL_HUB',Index=3,Name='Commerce'}},'DistrictType')
 GameInfo.HD_BuildingTiers=tableInfo(defs,'BuildingType');GameInfo.DistrictReplaces=tableInfo({},'CivUniqueDistrictType');GameInfo.HD_DUMMY_BUILDINGS=tableInfo({},'BuildingType')
 -- This transaction fixture supplies detached synthetic definitions. The actual
 -- SQL and native upgrade graph are exercised in test_effective_building_tiers.
@@ -49,7 +50,21 @@ prices={[1101]=400.125,[1102]=480,[1103]=800,[1104]=600};eligible={[1101]=true,[
 function equip(c)
  C.equip(c)
  c.markers.CanProduce=function(_,hash,visible,continue)assert(visible==false and continue==true);return eligible[hash]==true end
- function c:GetDistricts()return {IsComplete=function()return true end,Members=function()return ipairs({{GetType=function()return 1 end,IsComplete=function()return true end},{GetType=function()return 2 end,IsComplete=function()return true end}})end}end
+ function c:GetDistricts()
+  -- Keep each city's real identity site. Add only missing transaction targets.
+  local rows,seen={},{}
+  for _,d in Players[0]:GetDistricts():Members()do
+   if d:GetCity()==self then rows[#rows+1]=d;seen[d:GetType()]=true end
+  end
+  for i=1,2 do
+   local kind=GameInfo.Districts[i].DistrictType
+   if not seen[kind]then
+    rows[#rows+1]={GetCity=function()return self end,GetID=function()return self:GetID()*10+i end,
+     GetType=function()return kind end,IsComplete=function()return true end}
+   end
+  end
+  return {IsComplete=function()return true end,Members=function()return ipairs(rows)end}
+ end
  function c:GetGold()return {GetPurchaseCost=function(_,yield,hash)assert(yield==0);readCalls=readCalls+1;if priceFail then error('NATIVE_PRICE_READ_FAIL')end;return prices[hash]end}end
 end
 equip(source);equip(research);equip(other)

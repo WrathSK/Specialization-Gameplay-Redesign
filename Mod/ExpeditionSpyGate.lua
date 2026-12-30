@@ -30,7 +30,7 @@ function SPCExpeditionSpyGate.SourceReference(shared,c,token)
  assert(type(h.token)=='string' and #h.token>0 and (token==nil or h.token==token),'SOURCE_REFERENCE_UNKNOWN')
  return SPCNetworkInput.ReferenceParts(h.owner,h.cityID,h.x,h.y,h.token)
 end
-function SPCExpeditionSpyGate.Start(P,shared,onUnit)
+function SPCExpeditionSpyGate.Start(P,shared,onUnit,sampleFactory)
  local M=SPCExpeditionSpyGate
  local selectEntry=assert(SPCExpeditionEntry and SPCExpeditionEntry.Select,'ENTRY_RULE_UNAVAILABLE')
  -- v0.1 supports standard speed only; Design floor(2 x speed multiplier) is deferred.
@@ -142,16 +142,6 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   local u=Players[pid]:GetUnits():FindID(id);local r=row(u)
   assert(u and u:GetID()==id and u:GetOwner()==pid and r and r.UnitType==M.KIND,'TEST_TEAM_CHANGED')
   return u
- end
- local function occupants(x,y)
-  assert(Units and type(Units.GetUnitsInPlot)=='function','OCCUPANTS_UNAVAILABLE')
-  local native=Units.GetUnitsInPlot(x,y);assert(type(native)=='table','OCCUPANTS_UNAVAILABLE')
-  local out={}
-  for _,u in pairs(native)do
-   assert(#out<64,'OCCUPANTS_UNAVAILABLE')
-   out[#out+1]={owner=u:GetOwner(),id=u:GetID(),kind=u:GetType(),x=u:GetX(),y=u:GetY()}
-  end
-  return out
  end
  local function source()
   local c=Players[state.owner]:GetCities():FindID(state.sourceCity)
@@ -289,56 +279,22 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   return {category=state.missionCategory,x=state.missionX,y=state.missionY,building=building~='' and building or nil,
    slot=tonumber(slot),work=work~='' and work or nil,workID=state.missionWorkID,requireWorkID=true}
  end
- -- B218: bounded read-only placement evidence; never resumes or repairs a task.
- -- One scalar watch, no persisted fields, timer, polling or global unit scan.
- local placementWatch;local placementSequence=0
- local function diagnosticValue(u,key)
-  local ok,value=pcall(function()return u[key](u)end)
-  if ok and (type(value)=='number' or type(value)=='boolean')then return tostring(value)end
-  return 'UNKNOWN'
+ -- Optional evidence only. A failed or absent observer cannot authorize a move.
+ local sample
+ if sampleFactory then
+  local ok,listener=pcall(sampleFactory,P)
+  if ok then sample=listener end
  end
- local function placementSample(stage,ex,ey,record)
-  local w=record or placementWatch;if not w then return end
-  -- Diagnostics must never replace the original placement result/error.
-  pcall(function()
-   local player=Players[w.owner];local u=player and player:GetUnits():FindID(w.id)
-   local prefix='[SPC][B191][N1_TASK] placement='..stage..' seq='..w.sequence..' owner='..w.owner..' unit='..w.id
-   print(prefix..' requested='..w.x..','..w.y..' actual='..diagnosticValue(u,'GetX')..','..diagnosticValue(u,'GetY')
-    ..' readOwner='..diagnosticValue(u,'GetOwner')..' readID='..diagnosticValue(u,'GetID')..' type='..diagnosticValue(u,'GetType')
-    ..' operation='..diagnosticValue(u,'GetSpyOperation')..' event='..tostring(ex or 'NA')..','..tostring(ey or 'NA'))
-   local ok,native=pcall(function()return Units.GetUnitsInPlot(w.x,w.y)end)
-   if not ok or type(native)~='table' then print(prefix..' occupants=UNKNOWN');return end
-   local n=0
-   for _,other in pairs(native)do
-    if n==8 then print(prefix..' occupants=TRUNCATED limit=8');return end
-    n=n+1
-    local kind=diagnosticValue(other,'GetType');local info=P.Info('Units',tonumber(kind)) or {}
-    print(prefix..' occupant='..n..' otherOwner='..diagnosticValue(other,'GetOwner')..' otherID='..diagnosticValue(other,'GetID')
-     ..' type='..kind..' xy='..diagnosticValue(other,'GetX')..','..diagnosticValue(other,'GetY')
-     ..' spy='..tostring(info.Spy)..' stackable='..tostring(info.Stackable))
-   end
-   print(prefix..' occupants='..n)
-  end)
+ local function sampleGate(stage,...)
+  if sample then local ok,value=pcall(sample,stage,...);if ok then return value end end
  end
- local function closePlacement(stage)
-  placementSample(stage);placementWatch=nil
- end
- if Events.UnitMoveComplete then Events.UnitMoveComplete.Add(function(pid,id,x,y)
-  local w=placementWatch;if not w or pid~=w.owner or id~=w.id then return end
-  w.events=w.events+1;placementSample('MOVE_EVENT',x,y)
-  if w.events>=6 then closePlacement('EVENT_LIMIT')end
- end)end
  local function relocate(u,x,y)
   assert(UnitManager and type(UnitManager.PlaceUnit)=='function','PLACEMENT_UNAVAILABLE')
-  placementSequence=placementSequence+1
-  placementWatch={owner=state.owner,id=u:GetID(),x=x,y=y,sequence=placementSequence,events=0}
-  local placementRecord=placementWatch
-  placementSample('PRE')
-  pcall(print,'[SPC][B191][N1_TASK] placement=CHANNEL moveEvent='..tostring(Events.UnitMoveComplete~=nil))
-  if u:GetX()==x and u:GetY()==y then closePlacement('ALREADY_THERE');return u end
+  local record=sampleGate('PRE',state.owner,u,x,y)
+  if u:GetX()==x and u:GetY()==y then sampleGate('ALREADY_THERE');return u end
   if type(UnitManager.RestoreMovement)=='function' then UnitManager.RestoreMovement(u)end
   local placementOK,placementError=pcall(UnitManager.PlaceUnit,u,x,y)
-  placementSample(placementOK and 'POST' or 'API_ERROR',nil,nil,placementRecord)
+  if record then sampleGate(placementOK and 'POST' or 'API_ERROR',record)end
   if not placementOK then error(placementError,0)end
   local placed=owned(state.owner,u:GetID())
   assert(placed:GetX()==x and placed:GetY()==y,'EXACT_PLACEMENT_REJECTED')
@@ -524,7 +480,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
     -- B212 target invalidation: cancel, no Insight, no quota; the unit returns to the centre.
     state.phase='TASK_COMPLETE';state.taskCompleted=Game.GetCurrentGameTurn();state.taskOutcome='CANCELLED'
     state.taskCompletions=0;releaseActivity();if state.activityMode=='NONE' then returnToCentre()end;save()
-    print('[SPC][B191][N1_TASK] mission='..tostring(m.category)..' outcome=CANCELLED reason=TARGET_INVALID')
+    sampleGate('LINE','[SPC][B191][N1_TASK] mission='..tostring(m.category)..' outcome=CANCELLED reason=TARGET_INVALID')
    elseif allowTaskCompletion and turn>=state.taskDue then
     local civ=assert(completionCiv,'MISSION_COMPLETION_UNCONFIRMED')
     state.missionCompletionUnknownTurn=nil
@@ -535,7 +491,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
     state.taskCompletions=1
     state.taskCount=(state.taskCount or 0)+1 -- Successful tasks only; never used as an attempt identifier.
     releaseActivity();if state.activityMode=='NONE' then returnToCentre()end;save()
-    print('[SPC][B191][N1_TASK] mission='..m.category..' outcome=SUCCESS civ='..civ..' insight='..(added and 'NEW' or 'EXISTING'))
+    sampleGate('LINE','[SPC][B191][N1_TASK] mission='..m.category..' outcome=SUCCESS civ='..civ..' insight='..(added and 'NEW' or 'EXISTING'))
     -- Only a new confirmed Store insight emits INSIGHTS; task release/ACK is independent.
    end
   end
@@ -598,17 +554,13 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
     d.candidateName=#units==0 and 'NO_UNIT' or 'AMBIGUOUS';d.lookupName=d.candidateName
    end
   end
+  -- Only the explicit report uses co-location evidence. Its absence is never a failed move.
   if v.unitID and not v.legacy and v.x>=0 and v.y>=0 then
-   local ok,o=pcall(occupants,v.x,v.y)
-   if ok then
-    v.coLocated=0;local found=false
-    for _,a in ipairs(o)do
-     if a.owner==pid and a.id==v.unitID then found=true else v.coLocated=v.coLocated+1 end
-    end
-    if v.identity then v.identity.plotStatus=found and 'PRESENT' or 'ABSENT' end
-   else
-    v.occupancyUnknown=true;if v.identity then v.identity.plotStatus='UNREADABLE' end
-   end
+   if sample then
+    local ok,count,found=pcall(sample,'OCCUPANTS',pid,v.unitID,v.x,v.y)
+    if ok then v.coLocated=count else v.occupancyUnknown=true end
+    if v.identity then v.identity.plotStatus=not ok and 'UNREADABLE' or found and 'PRESENT' or 'ABSENT' end
+   elseif v.identity then v.identity.plotStatus='UNKNOWN' end
   elseif v.identity and v.unitID and v.x and v.y and (v.x<0 or v.y<0)then
    v.identity.plotStatus='OFF_MAP'
   end
@@ -625,7 +577,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   -- No return teleport: all tasks now execute at this exact centre.
   state.taskStart=nil;state.taskDue=nil;state.taskCompleted=nil;state.taskCompletions=nil;state.activityKey=nil
   state.activityMode=nil;state.activityOwned=nil;state.activityPending=nil;state.sleepConfirmed=nil
-  print('[SPC][B191][N1_TASK] mission='..tostring(state.missionCategory)..' outcome='..tostring(state.taskOutcome)..' returned=CENTRE')
+  sampleGate('LINE','[SPC][B191][N1_TASK] mission='..tostring(state.missionCategory)..' outcome='..tostring(state.taskOutcome)..' returned=CENTRE')
   state.missionCategory=nil;state.missionX=nil;state.missionY=nil;state.missionEvidence=nil;state.missionWorkID=nil;state.missionCompletionUnknownTurn=nil;state.taskOutcome=nil;missionStatus=nil;missionReason=nil;missionRetryKey=nil;missionUnknownReads=0
   state.phase='ARRIVED'
  end
@@ -650,7 +602,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   assert(type(p)=='table' and type(p.Token)=='string' and #p.Token>0 and #p.Token<=100,'BAD_REQUEST')
   assert(P.IsTestPlayer(pid),'SUPPORTED_PLAYER_REQUIRED')
   assert(p.Action=='READ' or p.Action=='NAME' or p.Action=='DISPATCH' or p.Action=='STOP' or p.Action=='TASK' or p.Action=='ACTIVITY' or p.Action=='ARCHIVES' or p.Action=='REBIND','BAD_ACTION')
-  if p.Action=='STOP' or p.Action=='DISPATCH' then closePlacement('ACTION_CLOSE')end
+  if p.Action=='STOP' or p.Action=='DISPATCH' then sampleGate('ACTION_CLOSE')end
   load(pid);step=p.Action
   if p.Action=='READ' then return snapshot(pid)end
   assert(not storeBlocked,'EXPEDITION_STORE_UNAVAILABLE')
@@ -732,7 +684,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
    assert(u:GetX()==state.target.x and u:GetY()==state.target.y,'TEAM_NOT_AT_CENTRE')
    state.missionCategory=m.category;state.missionX=m.x;state.missionY=m.y;state.missionEvidence=evidence;state.missionWorkID=workID;state.missionCompletionUnknownTurn=nil;state.taskOutcome=nil
    state.x=u:GetX();state.y=u:GetY()
-   print('[SPC][B191][N1_TASK] mission='..m.category..' execution=CENTRE actual='..state.x..','..state.y..' evidence='..m.x..','..m.y)
+   sampleGate('LINE','[SPC][B191][N1_TASK] mission='..m.category..' execution=CENTRE actual='..state.x..','..state.y..' evidence='..m.x..','..m.y)
    -- Do not advance the independent timer before native sleep is observed.
    -- Next durable revision identifies this attempt, even when the previous one cancelled.
    mutating=true;state.activityKey=state.teamKey..':attempt'..tostring(envelope.revision+1);state.activityMode='SLEEP';state.activityOwned=false;state.activityPending=true
@@ -786,7 +738,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
     state.taskCompletions=nil;state.missionCategory=nil;state.missionX=nil;state.missionY=nil;state.missionEvidence=nil;state.missionWorkID=nil;state.missionCompletionUnknownTurn=nil;state.taskOutcome=nil
     missionStatus=nil;missionReason=nil;missionRetryKey=nil;missionUnknownReads=0
     state.activityFailure='ACTIVITY_SLEEP_NOT_ALLOWED' -- Replaceable session feedback, not persistent history.
-    print('[SPC][B191][N1_TASK] admission=REJECTED reason=ACTIVITY_SLEEP_NOT_ALLOWED nativeRequested=false')
+    sampleGate('LINE','[SPC][B191][N1_TASK] admission=REJECTED reason=ACTIVITY_SLEEP_NOT_ALLOWED nativeRequested=false')
    elseif p.Result=='ARMED' then
     assert(not recovering and state.phase=='TASK_PREPARING' and state.activityMode=='SLEEP','ACTIVITY_NOT_PENDING')
     assert(p.SampleTurn==Game.GetCurrentGameTurn() and p.NativeOperation==-1 and p.Owned and p.Awake==true and p.Sleeping==false,'STALE_ACTIVITY_SAMPLE')
@@ -935,6 +887,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   state.trainingReceiptTurn=nil;state.trainingBorn=nil;state.trainingCompleted=nil;state.trainingQueued=nil;state.trainingTurn=nil
   save();source();local confirmed=owned(pid,state.unitID)
   assert(confirmed:GetX()==state.x and confirmed:GetY()==state.y,'TRAINING_BIRTH_ENDPOINT_CHANGED')
+  restored=false -- The verified new team was born here, even after a restored tombstone.
   publishActivity()
  end
  -- B210: no Expedition-family unit exists for the player (live native read).
@@ -1019,7 +972,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
     requestKey=p.ActivityKey,requestMission=({PEOPLE=true,WORKS=true,PLACES=true})[p.Mission] and p.Mission or nil,
     requestAccepted=ok and v.error==nil,reason=v.error})
   end
-  print('[SPC][B191][N1_SPY] action='..tostring(p.Action)..' owner='..pid..' unit='..tostring(v.unitID)..' phase='..v.phase..' error='..tostring(v.error))
+  if sample then sampleGate('LINE','[SPC][B191][N1_SPY] action='..tostring(p.Action)..' owner='..pid..' unit='..tostring(v.unitID)..' phase='..v.phase..' error='..tostring(v.error))end
  end
  GameEvents.SPC_ExpeditionGateRequest.Add(data.Request)
  -- B227: a confirmed SLEEP intent cannot have issued a native request: only
@@ -1047,7 +1000,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
   traceState('ACTIVITY_UNARMED_EXIT',u,{requestKey=oldKey,reason='ACTIVITY_START_NOT_ARMED'})
  end
  function data.Turn(pid,loadOnly)
-  if placementWatch and pid==placementWatch.owner then closePlacement('TURN_CLOSE')end
+  sampleGate('TURN_CLOSE',pid)
   if P.IsTestPlayer(pid)then load(pid)end
   cultureObserve('EXPEDITION_TURN_STATE',function()
    if state.owner~=pid or not state.unitID then return end
@@ -1070,7 +1023,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
  end
  if Events.LoadScreenClose then Events.LoadScreenClose.Add(function()
   loadReady=true
-  closePlacement('LOAD_CLOSE')
+  sampleGate('LOAD_CLOSE')
   if state.owner then data.Turn(state.owner,true)end
   publishActivity()
  end)end
@@ -1084,7 +1037,7 @@ function SPCExpeditionSpyGate.Start(P,shared,onUnit)
  end)end
  if Events.UnitRemovedFromMap then Events.UnitRemovedFromMap.Add(function(pid,id)
   unitCapacityChanged(pid) -- private observer; no type lookup or public callback before cleanup
-  if placementWatch and pid==placementWatch.owner and id==placementWatch.id then closePlacement('REMOVED_CLOSE')end
+  sampleGate('REMOVED_CLOSE',pid,id)
   if pid==state.owner and id==state.unitID then state.removedEvents=math.min(99,(state.removedEvents or 0)+1)end
  end)end
 end

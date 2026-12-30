@@ -39,25 +39,25 @@ class Continuity(unittest.TestCase):
     def test_name_not_native_id_proves_arrival_including_lookup_alias(self):
         for alias in ['true','false']:
             with self.subTest(alias=alias):
-                l=gate();l.execute("req('CREATE','a');nativeDispatch('b');local r=arrival(41,true,"+alias+");assert(r.phase=='ARRIVED' and r.bound and not r.unbound and r.unitID==41 and r.createdID==40 and r.sourceCity==1 and r.count==1 and properties==0)")
+                l=gate();l.execute("formTeam('a');nativeDispatch('b');local r=arrival(41,true,"+alias+");assert(r.phase=='ARRIVED' and r.bound and not r.unbound and r.unitID==41 and r.createdID==40 and r.sourceCity==1 and r.count==1 and properties==0)")
     def test_default_name_coordinates_and_sole_unit_do_not_rebind(self):
         for change in ['units[41].name=nil','units[41].name="wrong"','units[41].owner=3','units[41].type_=103']:
             with self.subTest(change=change):
-                l=gate();l.execute("req('CREATE','a');nativeDispatch('b');arrival(41,false,false);"+change+";currentTurn=85;ownTurn(2);local r=req('READ','c');assert(r.phase=='HELD' and not r.bound and r.sourceCity==1 and destroys==0 and properties==0)")
+                l=gate();l.execute("formTeam('a');nativeDispatch('b');arrival(41,false,false);"+change+";currentTurn=85;ownTurn(2);local r=req('READ','c');assert(r.phase=='HELD' and not r.bound and r.sourceCity==1 and destroys==0 and properties==0)")
     def test_two_name_matches_are_ambiguous(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');units[41]=unit(41,100,2,15,8);units[42]=unit(42,100,2,15,8);units[41].name=units[40].name;units[42].name=units[40].name;units[40]=nil;currentTurn=83;ownTurn(2);assert(req('READ','c').stop=='TEAM_NAME_AMBIGUOUS' and destroys==0 and properties==0)")
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');units[41]=unit(41,100,2,15,8);units[42]=unit(42,100,2,15,8);units[41].name=units[40].name;units[42].name=units[40].name;units[40]=nil;currentTurn=83;ownTurn(2);assert(req('READ','c').stop=='TEAM_NAME_AMBIGUOUS' and destroys==0 and properties==0)")
     def test_same_name_elsewhere_does_not_count_as_arrival(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');units[40].x=16;units[40].y=8;currentTurn=85;ownTurn(2);assert(req('READ','r').phase=='HELD' and not req('READ','s').bound)")
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');units[40].x=16;units[40].y=8;currentTurn=85;ownTurn(2);assert(req('READ','r').phase=='HELD' and not req('READ','s').bound)")
     def test_source_replacement_during_travel_never_reattaches(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');city.token='replacement';local r=arrival(41,true,true);assert(r.phase=='HELD' and not r.bound and r.createdID==40 and r.sourceCity==1 and properties==0)")
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');city.token='replacement';local r=arrival(41,true,true);assert(r.phase=='HELD' and not r.bound and r.createdID==40 and r.sourceCity==1 and properties==0)")
     def test_name_pending_does_not_create_or_dispatch_again(self):
-        l=gate();l.execute("rawreq('CREATE','a');rawreq('CREATE','b');local r=nativeDispatch('d');assert(initCalls==1 and not r.nativePermit and r.phase=='NAMING' and properties==0)")
-    def test_unbound_name_lost_team_can_be_explicitly_cleaned_not_adopted(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');arrival(41,false,false);currentTurn=85;ownTurn(2);local r=req('READ','c');assert(not r.bound and r.unitID==41);req('END','e',41);assert(destroys==1 and req('READ','f').count==0)")
+        l=gate();l.execute("trainUnnamed('a');assert(rawreq('CREATE','b').error=='BAD_ACTION');local r=nativeDispatch('d');assert(initCalls==0 and trainedBirths==1 and not r.nativePermit and r.phase=='NAMING' and properties==0)")
+    def test_unbound_name_lost_team_cannot_be_removed_or_adopted(self):
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');arrival(41,false,false);currentTurn=85;ownTurn(2);local r=req('READ','c');assert(not r.bound and r.unitID==41);req('END','e',41);assert(destroys==0 and units[41] and req('READ','f').count==1)")
     def test_cold_session_never_claims_a_surviving_name(self):
-        l=gate();l.execute("req('CREATE','a');gameProperties={};SPCExpeditionSpyGate.Start(P,shared);local r=req('READ','new');assert(r.unbound and not r.bound and r.unitID==40);req('CREATE','new2');assert(initCalls==1);req('END','e',40);assert(destroys==1)")
+        l=gate();l.execute("formTeam('a');gameProperties={};SPCExpeditionSpyGate.Start(P,shared);local r=req('READ','new');assert(r.unbound and not r.bound and r.unitID==40);req('CREATE','new2');assert(initCalls==0 and trainedBirths==1);req('END','e',40);assert(destroys==0 and units[40])")
     def test_strict_id_guard_rejects_ui_dispatch_or_end_through_alias(self):
-        l=gate(ui=True);l.execute("req('CREATE','a');nativeDispatch('b');arrival(41,true,true);assert(not reader.SubmitTravel(2,40,target,'stale'));req('END','e',40);assert(destroys==0 and units[41])")
+        l=gate(ui=True);l.execute("formTeam('a');nativeDispatch('b');arrival(41,true,true);assert(not reader.SubmitTravel(2,40,target,'stale'));req('END','e',40);assert(destroys==0 and units[41])")
 
 class Timer(unittest.TestCase):
     def ready(self):
@@ -122,9 +122,16 @@ class Timer(unittest.TestCase):
     def test_source_and_team_only_no_per_turn_player_scan_after_arrival(self):
         l=self.ready();l.execute("task('t');local us=Players[2]:GetUnits();local original=us.Members;us.Members=function()error('unexpected all-unit scan')end;currentTurn=84;ownTurn(2);currentTurn=85;ownTurn(2);us.Members=original;local r=req('READ','after');assert(shared.RequestDepth==0 and r.phase=='TASK_COMPLETE' and r.taskCompletions==1)")
     def test_window_closed_timer_and_source_diagnostics(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();Controls.ArmButton.click();arrival(41,true,false);Controls.RefreshButton.click();Controls.TaskButton.click();assert(lastPacket.Action=='TASK');local key=ExposedMembers.SPC_ExpeditionActivity.activityKey;handler(2,{Action='ACTIVITY',Token='arm',UnitID=41,ActivityKey=key,Result='ARMED',Owned=true,Awake=true,Sleeping=false,SampleTurn=currentTurn,NativeOperation=-1});handler(2,{Action='ACTIVITY',Token=key..':sleep',UnitID=41,ActivityKey=key,Result='ASLEEP',Owned=true,SampleTurn=currentTurn,NativeOperation=-1});Controls.CloseButton.click();currentTurn=85;ownTurn(2);gateOpen();assert(Controls.Report.text:find('PHASE_TASK_COMPLETE') and Controls.Report.text:find('TASK_ISOLATION:0,0,-1,0',1,true));Controls.EndButton.click();publish();assert(destroys==1 and Controls.Report.text:find('PHASE_ENDED'))")
+        from test_expedition_spy_actions_ui import normal_window
+        l=normal_window(arrived=True);l.execute("gateOpen('TASK',41);chooseTask();Controls.NormalConfirmButton.click();assert(lastPacket.Action=='TASK');local key=ExposedMembers.SPC_ExpeditionActivity.activityKey;handler(2,{Action='ACTIVITY',Token='arm',UnitID=41,ActivityKey=key,Result='ARMED',Owned=true,Awake=true,Sleeping=false,SampleTurn=currentTurn,NativeOperation=-1});handler(2,{Action='ACTIVITY',Token=key..':sleep',UnitID=41,ActivityKey=key,Result='ASLEEP',Owned=true,SampleTurn=currentTurn,NativeOperation=-1});Controls.CloseButton.click();currentTurn=85;ownTurn(2);gateOpen();assert(Controls.Report.text:find('PHASE_TASK_COMPLETE') and Controls.Report.text:find('TASK_PROGRESS:83,85,1',1,true) and nativeCalls==0 and properties==0 and insightWrites==1);assert(not Controls.EndButton and destroys==0 and units[41])")
     def test_task_button_requires_verified_arrival_and_idle_native_state(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();local n=sent;Controls.TaskButton.click();assert(sent==n);Controls.ArmButton.click();arrival(41,true,false);Controls.RefreshButton.click();units[41].operation=9;n=sent;Controls.TaskButton.click();assert(sent==n and Controls.Report.text:find('TASK_NATIVE_NOT_IDLE'))")
+        from test_expedition_spy_actions_ui import normal_window
+        l=normal_window();l.execute("""
+         local n=sent;gateOpen('TASK',40);assert(sent==n and ContextPtr.hidden)
+         nativeDispatch('b');arrival(41,true,false);selectedID=41
+         gateOpen('TASK',41);chooseTask();units[41].operation=9;n=sent
+         Controls.NormalConfirmButton.click();assert(sent==n and Controls.NormalFeedback.text:find('TASK_NATIVE_NOT_IDLE'))
+        """)
 
 def ui(kind):
     l=LuaRuntime(unpack_returned_tuples=True)

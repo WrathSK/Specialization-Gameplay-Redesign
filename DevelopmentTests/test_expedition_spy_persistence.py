@@ -8,8 +8,12 @@ import unittest
 import test_expedition_spy_gate as previous
 
 
-def fixture():
-    lua = previous.gate()
+def fixture(training=False):
+    if training:
+        from test_expedition_training import fixture as training_fixture
+        lua = training_fixture()
+    else:
+        lua = previous.gate()
     lua.execute("""
       function copy(value)
        if type(value)~='table'then return value end
@@ -20,7 +24,7 @@ def fixture():
        ExposedMembers={};SPCExpeditionSpyGate.Start(P,shared)
       end
       function saved()return gameProperties.SPC_EXPEDITION_TEAM_P2 end
-      function create()return req('CREATE','create')end
+      function create()return formTeam('create')end
       function arrive()
        local old=units[40];local name=old and old.name or saved().state.expectedName
        units[40]=nil;units[41]=unit(41,100,2,15,8);units[41].name=name
@@ -64,17 +68,17 @@ class Reconstruction(unittest.TestCase):
           create();local before=req('READ','before');local writes=storeWrites;restart()
           local r=req('READ','after');assert(r.phase=='CREATED' and r.bound and r.persistence=='RESTORED')
           assert(r.teamKey==before.teamKey and r.expectedName==before.expectedName and r.sourceCity==1)
-          assert(r.generation==before.generation and r.unitID==40 and storeWrites==writes and initCalls==1)
+          assert(r.generation==before.generation and r.unitID==40 and storeWrites==writes and initCalls==0 and trainedBirths==1)
           noNativeSideEffects()
         """)
 
     def test_naming_load_does_not_invent_confirmation(self):
         lua = fixture()
         lua.execute("""
-          rawreq('CREATE','create');assert(saved().state.phase=='NAMING');restart()
+          trainUnnamed('create');assert(saved().state.phase=='NAMING');restart()
           local r=req('READ','after');assert(r.phase=='NAMING' and not r.bound and not r.expectedName)
           assert(not nativeDispatch('premature').nativePermit);denyRespawn('duplicate')
-          r=confirmName('confirm');assert(r.phase=='CREATED' and r.bound and initCalls==1)
+          r=confirmName('confirm');assert(r.phase=='CREATED' and r.bound and initCalls==0 and trainedBirths==1)
         """)
 
     def test_offmap_load_reserves_capacity_without_replaying_native_travel(self):
@@ -84,7 +88,7 @@ class Reconstruction(unittest.TestCase):
           local writes=storeWrites;local r=req('READ','after')
           assert(r.phase=='TRAVELLING' and r.count==1 and r.observedCount==0 and r.reservedCapacity)
           assert(not r.unitID and r.trackedID==40 and r.sourceCity==1 and not r.nativePermit)
-          denyRespawn('duplicate');ownTurn(2);assert(storeWrites==writes and initCalls==1);noNativeSideEffects()
+          denyRespawn('duplicate');ownTurn(2);assert(storeWrites==writes and initCalls==0 and trainedBirths==1);noNativeSideEffects()
         """)
 
     def test_changed_id_arrival_updates_saved_binding_after_reload(self):
@@ -93,7 +97,7 @@ class Reconstruction(unittest.TestCase):
           create();nativeDispatch('dispatch');units[40]=nil;restart();local r=arrive()
           assert(r.phase=='ARRIVED' and r.bound and r.unitID==41 and r.createdID==40 and r.sourceCity==1)
           assert(saved().state.unitID==41 and saved().state.createdID==40)
-          restart();r=req('READ','again');assert(r.phase=='ARRIVED' and r.bound and initCalls==1)
+          restart();r=req('READ','again');assert(r.phase=='ARRIVED' and r.bound and initCalls==0 and trainedBirths==1)
         """)
 
     def test_two_arrival_candidates_are_held_not_adopted(self):
@@ -103,48 +107,58 @@ class Reconstruction(unittest.TestCase):
           for _,id in ipairs({41,42})do units[id]=unit(id,100,2,15,8);units[id].name=name end
           currentTurn=83;ownTurn(2);local r=req('READ','after')
           assert(r.phase=='HELD' and r.stop=='TEAM_NAME_AMBIGUOUS' and not r.bound)
-          assert(saved().state.unitID==40);denyRespawn('duplicate');assert(initCalls==1 and destroys==0)
+          assert(saved().state.unitID==40);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and destroys==0)
         """)
 
     def test_default_name_or_wrong_destination_does_not_reconstruct_identity(self):
         for change in ("units[41].name='LOC_TEST_DEFAULT'", "units[41].x=16"):
             with self.subTest(change=change):
                 lua = fixture()
-                lua.execute("create();nativeDispatch('dispatch');local name=units[40].name;units[40]=nil;restart();units[41]=unit(41,100,2,15,8);units[41].name=name;" + change + ";currentTurn=85;ownTurn(2);local r=req('READ','after');assert(r.phase=='HELD' and not r.bound and saved().state.unitID==40);denyRespawn('duplicate');assert(initCalls==1)")
+                lua.execute("create();nativeDispatch('dispatch');local name=units[40].name;units[40]=nil;restart();units[41]=unit(41,100,2,15,8);units[41].name=name;" + change + ";currentTurn=85;ownTurn(2);local r=req('READ','after');assert(r.phase=='HELD' and not r.bound and saved().state.unitID==40);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1)")
 
-    def test_prebatch_survivor_with_absent_record_is_cleanup_only(self):
+    def test_unbound_survivor_blocks_training_and_cannot_be_ended(self):
         lua = fixture()
         lua.execute("""
           units[8]=unit(8,100,2,1,1);units[8].name='LOC_CITIZEN_TEST_A';restart()
           local r=req('READ','old');assert(r.persistence=='ABSENT' and r.unbound and r.count==1)
           denyRespawn('duplicate');assert(not nativeDispatch('dispatch',{UnitID=8}).nativePermit)
-          req('END','end',8);assert(destroys==1 and not units[8] and saved().state.phase=='ENDED')
+          assert(req('END','end',8).error=='BAD_ACTION');assert(destroys==0 and units[8] and not saved())
         """)
 
     def test_ended_record_retains_generation_and_new_team_key_survives_id_reuse(self):
         lua = fixture()
         lua.execute("""
-          create();local oldKey=saved().state.teamKey;req('END','end',40);restart()
+          create();local oldKey=saved().state.teamKey
+          -- A B622 ENDED save is a tombstone. Production no longer offers removal.
+          saved().state={owner=2,phase='ENDED'};units[40]=nil;restart()
           local r=req('READ','ended');assert(r.phase=='ENDED' and r.count==0 and r.generation==1)
           create();r=req('READ','new');assert(r.phase=='CREATED' and r.generation==2 and r.unitID==40 and r.persistence=='CONFIRMED')
-          assert(r.teamKey~=oldKey and initCalls==2 and destroys==1)
+          assert(r.teamKey~=oldKey and initCalls==0 and trainedBirths==2 and destroys==0)
         """)
 
     def test_reloaded_uncertain_create_or_end_never_replays_native_action(self):
         for phase in ("CREATING", "ENDING"):
             with self.subTest(phase=phase):
                 lua = fixture()
-                lua.execute("create();saved().state.phase='" + phase + "';restart();local r=req('READ','after');assert(r.phase=='HELD' and r.stop=='EXPEDITION_NATIVE_TRANSACTION_UNCONFIRMED');denyRespawn('duplicate');assert(initCalls==1 and destroys==0);noNativeSideEffects()")
+                lua.execute("create();saved().state.phase='" + phase + "';restart();local r=req('READ','after');assert(r.phase=='HELD' and r.stop=='EXPEDITION_NATIVE_TRANSACTION_UNCONFIRMED');denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and destroys==0);noNativeSideEffects()")
 
-    def test_spawn_exception_without_unit_keeps_capacity_across_restart(self):
+    def test_interrupted_creation_without_unit_keeps_capacity_across_restart(self):
         lua = fixture()
-        lua.execute("initThrowBefore=true;create();assert(not units[40]);restart();local r=req('READ','after');assert(r.phase=='HELD' and r.count==1 and r.observedCount==0 and r.reservedCapacity);initThrowBefore=false;denyRespawn('duplicate');assert(initCalls==1 and destroys==0)")
+        lua.execute("""
+          -- Interrupted prototype creation, with no engine unit or name confirmation.
+          gameProperties.SPC_EXPEDITION_TEAM_P2={schema=1,owner=2,generation=1,revision=1,
+           state={owner=2,phase='CREATING',sourceCity=1,x=1,y=1}}
+          restart();local r=req('READ','after')
+          assert(r.phase=='HELD' and r.stop=='EXPEDITION_NATIVE_TRANSACTION_UNCONFIRMED')
+          assert(r.count==1 and r.observedCount==0 and r.reservedCapacity)
+          denyRespawn('duplicate');assert(initCalls==0 and destroys==0)
+        """)
 
     def test_loaded_record_never_adopts_same_id_wrong_owner_type_or_name(self):
         for change in ("units[40].owner=3", "units[40].type_=103", "units[40].name='different'"):
             with self.subTest(change=change):
                 lua = fixture()
-                lua.execute("create();" + change + ";restart();local r=req('READ','after');assert(r.phase=='HELD' and not r.bound and r.reservedCapacity);denyRespawn('duplicate');assert(initCalls==1 and destroys==0)")
+                lua.execute("create();" + change + ";restart();local r=req('READ','after');assert(r.phase=='HELD' and not r.bound and r.reservedCapacity);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and destroys==0)")
 
 
 class ActivityReconstruction(unittest.TestCase):
@@ -266,7 +280,7 @@ class ActivityReconstruction(unittest.TestCase):
         lua = fixture()
         lua.execute("""
           ready();prepare();local oldKey=ExposedMembers.SPC_ExpeditionActivity.activityKey
-          req('END','end',41);restart();currentTurn=81;ready();prepare()
+          saved().state={owner=2,phase='ENDED'};units[41]=nil;restart();currentTurn=81;ready();prepare()
           local newKey=ExposedMembers.SPC_ExpeditionActivity.activityKey;assert(newKey~=oldKey)
           local r=activity('ARMED','oldreply',{ActivityKey=oldKey})
           assert(r.error=='ACTIVITY_REFERENCE_CHANGED' and saved().state.activityMode=='SLEEP')
@@ -278,94 +292,102 @@ class SourcePreflight(unittest.TestCase):
     def test_invalid_reference_before_reservation_never_spawns(self):
         for ref in ("nil", "''", "string.rep('x',2049)"):
             with self.subTest(reference=ref):
-                lua = fixture()
+                lua = fixture(training=True)
                 # B574: the source reference is built from the Store-proved identity via ReferenceParts.
-                lua.execute("SPCNetworkInput.ReferenceParts=function()return " + ref + " end;local r=create();assert(r.error=='SOURCE_REFERENCE_UNKNOWN' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
+                lua.execute("SPCNetworkInput.ReferenceParts=function()return " + ref + " end;local r=train('RESERVE','r');assert(r.error=='STORE_CANDIDATE_INVALID' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
 
-    def test_occupancy_reader_source_mutation_never_reserves_or_spawns(self):
-        for change in ("city.token=nil", "city.token='replacement'", "city.owner=3", "city.id=9", "city.x=2"):
-            with self.subTest(change=change):
-                lua = fixture()
-                lua.execute("local read=Units.GetUnitsInPlot;Units.GetUnitsInPlot=function(...)local out=read(...);" + change + ";return out end;local r=create();assert(r.error=='SOURCE_REFERENCE_CHANGED' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
+    def test_training_reservation_never_uses_plot_occupants(self):
+        lua = fixture(training=True)
+        lua.execute("""
+          local reads=0
+          Units.GetUnitsInPlot=function()reads=reads+1;error('REPORT_ONLY')end
+          local r=train('RESERVE','r')
+          assert(r.reserved and reads==0 and initCalls==0 and saved().state.phase=='TRAINING')
+          noNativeSideEffects()
+        """)
 
     def test_reservation_callback_source_mutation_holds_without_spawning(self):
         for change in ("city.token=nil", "city.token='replacement'", "city.owner=3", "city.id=9", "city.x=2"):
             with self.subTest(change=change):
-                lua = fixture()
+                lua = fixture(training=True)
                 lua.execute("""
                   local write=P.SetProperty
                   P.SetProperty=function(object,key,value)
                    local result=write(object,key,value)
-                   if value.state.phase=='CREATING' then SOURCE_MUTATION end
+                   if value.state.phase=='TRAINING' then SOURCE_MUTATION end
                    return result
                   end
-                  local r=create();assert(r.phase=='HELD' and r.error=='SOURCE_REFERENCE_CHANGED' and initCalls==0)
+                  local failure=train('RESERVE','r');local r=req('READ','failed')
+                  assert(r.phase=='HELD' and failure.error=='SOURCE_REFERENCE_CHANGED' and initCalls==0)
                   assert(saved().state.phase=='HELD' and saved().state.sourceRef and r.reservedCapacity)
                   denyRespawn('duplicate');restart();r=req('READ','cold')
                   assert(r.phase=='HELD' and r.reservedCapacity and initCalls==0 and destroys==0);noNativeSideEffects()
                 """.replace('SOURCE_MUTATION',change))
 
-    def test_exact_city_lookup_alias_is_rejected_before_native_creation(self):
-        lua = fixture()
-        lua.execute("city.id=9;local r=create();assert(r.error=='OWN_CITY_REQUIRED' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
+    def test_retired_create_cannot_use_an_aliased_city_lookup(self):
+        lua = fixture(training=True)
+        lua.execute("city.id=9;local r=req('CREATE','old');assert(r.error=='BAD_ACTION' and initCalls==0 and storeWrites==0 and not saved());noNativeSideEffects()")
 
 
 class StoreFailureBoundaries(unittest.TestCase):
     def test_reservation_write_failure_prevents_init_and_retry(self):
         for fault in ("storeNoop=true", "storeThrowBefore=true", "storeThird=true", "storeMalformed=true", "storeReadError=true"):
             with self.subTest(fault=fault):
-                lua = fixture()
-                lua.execute(fault + ";create();local r=req('READ','after');assert(r.phase=='HELD' and r.count==1 and r.reservedCapacity);denyRespawn('duplicate');assert(initCalls==0 and destroys==0);noNativeSideEffects()")
+                lua = fixture(training=True)
+                lua.execute(fault + ";assert(train('RESERVE','r').error);local r=req('READ','after');assert(r.phase=='HELD' and r.count==1 and r.reservedCapacity);denyRespawn('duplicate');assert(initCalls==0 and destroys==0);noNativeSideEffects()")
 
     def test_failed_postspawn_write_retains_exact_survivor_and_reservation(self):
-        lua = fixture()
+        lua = fixture(training=True)
         lua.execute("""
-          local oldInit=UnitManager.InitUnit
-          UnitManager.InitUnit=function(...)local u=oldInit(...);storeNoop=true;return u end
-          create();local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and units[40])
-          denyRespawn('duplicate');assert(initCalls==1 and destroys==0)
+          reserve();born();complete();storeNoop=true;pulse()
+          local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and units[50])
+          denyRespawn('duplicate');assert(initCalls==0 and destroys==0)
           storeNoop=false;restart();r=req('READ','cold');assert(r.phase=='HELD' and r.reservedCapacity)
-          denyRespawn('aftercold');assert(initCalls==1)
+          denyRespawn('aftercold');assert(initCalls==0 and units[50])
         """)
 
     def test_unconfirmed_dispatch_write_never_grants_native_permit(self):
         lua = fixture()
-        lua.execute("create();storeNoop=true;local r=nativeDispatch('dispatch');assert(r.phase=='HELD' and not r.nativePermit);denyRespawn('duplicate');assert(saved().state.phase=='CREATED' and initCalls==1);noNativeSideEffects()")
+        lua.execute("create();storeNoop=true;local r=nativeDispatch('dispatch');assert(r.phase=='HELD' and not r.nativePermit);denyRespawn('duplicate');assert(saved().state.phase=='CREATED' and initCalls==0 and trainedBirths==1);noNativeSideEffects()")
 
     def test_arrival_write_failure_holds_and_does_not_publish_bound_success(self):
         lua = fixture()
-        lua.execute("create();nativeDispatch('dispatch');storeNoop=true;local r=arrive();assert(r.phase=='HELD' and not r.bound and r.persistence=='UNAVAILABLE' and units[41]);denyRespawn('duplicate');assert(initCalls==1 and saved().state.unitID==40 and destroys==0)")
+        lua.execute("create();nativeDispatch('dispatch');storeNoop=true;local r=arrive();assert(r.phase=='HELD' and not r.bound and r.persistence=='UNAVAILABLE' and units[41]);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and saved().state.unitID==40 and destroys==0)")
 
-    def test_end_intent_failure_prevents_destroy(self):
-        lua = fixture()
-        lua.execute("create();storeNoop=true;req('END','end',40);local r=req('READ','after');assert(r.phase=='HELD' and units[40] and destroys==0);denyRespawn('duplicate');assert(initCalls==1)")
-
-    def test_failed_end_tombstone_keeps_no_unit_reservation_on_reload(self):
+    def test_retired_end_never_writes_or_destroys(self):
         lua = fixture()
         lua.execute("""
-          create();local us=Players[2]:GetUnits();local oldDestroy=us.Destroy
-          us.Destroy=function(self,u)oldDestroy(self,u);storeNoop=true end
-          req('END','end',40);assert(not units[40] and destroys==1 and saved().state.phase=='ENDING')
-          storeNoop=false;restart();local r=req('READ','after')
-          assert(r.phase=='HELD' and r.observedCount==0 and r.count==1 and r.reservedCapacity)
-          denyRespawn('duplicate');assert(initCalls==1 and destroys==1)
+          create();local n=storeWrites;storeNoop=true;local r=req('END','end',40)
+          assert(r.error=='BAD_ACTION' and r.phase=='CREATED' and units[40] and destroys==0)
+          denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and n==storeWrites)
+        """)
+
+    def test_interrupted_end_reserves_capacity_after_unit_loss_on_reload(self):
+        lua = fixture()
+        lua.execute("""
+          -- Existing B622 END intent after destruction, before the tombstone was saved.
+          create();saved().state.phase='ENDING';units[40]=nil;restart()
+          local r=req('READ','after')
+          assert(r.phase=='HELD' and r.stop=='EXPEDITION_NATIVE_TRANSACTION_UNCONFIRMED')
+          assert(r.observedCount==0 and r.count==1 and r.reservedCapacity)
+          denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and destroys==0)
         """)
 
     def test_write_exception_after_exact_readback_is_success_not_second_spawn(self):
         lua = fixture()
-        lua.execute("storeThrowAfter=true;local r=create();assert(r.phase=='CREATED' and r.bound and not r.error);restart();r=req('READ','after');assert(r.phase=='CREATED' and r.bound and initCalls==1);denyRespawn('duplicate')")
+        lua.execute("storeThrowAfter=true;local r=create();assert(r.phase=='CREATED' and r.bound and not r.error);restart();r=req('READ','after');assert(r.phase=='CREATED' and r.bound and initCalls==0 and trainedBirths==1);denyRespawn('duplicate')")
 
     def test_corrupt_or_unreadable_offmap_record_is_not_absence(self):
         for change in ("gameProperties.SPC_EXPEDITION_TEAM_P2='corrupt'", "storeReadError=true"):
             with self.subTest(change=change):
                 lua = fixture()
-                lua.execute("create();nativeDispatch('dispatch');units[40]=nil;" + change + ";restart();local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and r.count==1 and r.reservedCapacity and not r.unitID);denyRespawn('duplicate');assert(initCalls==1 and destroys==0)")
+                lua.execute("create();nativeDispatch('dispatch');units[40]=nil;" + change + ";restart();local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and r.count==1 and r.reservedCapacity and not r.unitID);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1 and destroys==0)")
 
     def test_third_or_malformed_readback_retains_reservation_without_known_unit(self):
         for fault in ("storeThird=true", "storeMalformed=true"):
             with self.subTest(fault=fault):
                 lua = fixture()
-                lua.execute("create();nativeDispatch('dispatch');units[40]=nil;" + fault + ";currentTurn=85;ownTurn(2);local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and r.count==1 and r.reservedCapacity and not r.unitID);denyRespawn('duplicate');assert(initCalls==1)")
+                lua.execute("create();nativeDispatch('dispatch');units[40]=nil;" + fault + ";currentTurn=85;ownTurn(2);local r=req('READ','after');assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and r.count==1 and r.reservedCapacity and not r.unitID);denyRespawn('duplicate');assert(initCalls==0 and trainedBirths==1)")
 
     def test_stale_external_write_is_not_overwritten(self):
         lua = fixture()
@@ -377,16 +399,16 @@ class StoreFailureBoundaries(unittest.TestCase):
         """)
 
     def test_postspawn_unreadable_readback_holds_and_preserves_uncertain_unit(self):
-        lua = fixture()
+        lua = fixture(training=True)
         lua.execute("""
+          reserve()
           local oldWrite=P.SetProperty
           P.SetProperty=function(object,key,value)
            local out=oldWrite(object,key,value)
-           if storeWrites==2 then storeReadError=true end
-           return out
+           storeReadError=true;return out
           end
-          create();local r=req('READ','after')
-          assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and units[40] and initCalls==1)
+          born();local r=req('READ','after')
+          assert(r.phase=='HELD' and r.persistence=='UNAVAILABLE' and units[50] and initCalls==0)
           denyRespawn('duplicate');restart();r=req('READ','cold')
           assert(r.phase=='HELD' and r.count==1 and r.reservedCapacity and destroys==0)
         """)
@@ -400,7 +422,7 @@ class LifecycleAndIsolation(unittest.TestCase):
           for i=1,5 do req('READ','read'..i);ownTurn(2);transfer()end
           assert(storeWrites==n);nativeDispatch('dispatch');units[40]=nil;currentTurn=82;n=storeWrites
           for i=1,5 do req('READ','travel'..i);ownTurn(2);removed(2,40)end
-          assert(storeWrites==n and initCalls==1)
+          assert(storeWrites==n and initCalls==0 and trainedBirths==1)
         """)
 
     def test_duplicate_start_completion_and_release_write_once_per_transition(self):
@@ -437,7 +459,7 @@ class LifecycleAndIsolation(unittest.TestCase):
           activity('RELEASED','release');req('END','end',41)
           assert(units[9].x==7 and units[9].y==9 and units[10].x==3 and foreignUnits[7].owner==3)
           assert(gameProperties.UNRELATED.value==9 and gameProperties.SPC_EXPEDITION_TEAM_P3.unrelated=='preserved')
-          assert(city.token=='source-token' and destroys==1);noNativeSideEffects()
+          assert(city.token=='source-token' and units[41] and destroys==0);noNativeSideEffects()
         """)
 
 

@@ -349,7 +349,7 @@ class EntryTravel(unittest.TestCase):
           for k,v in pairs(targetCity)do if type(v)=='function' then entryCity[k]=v end end
           targetCities.Members=function()local list={targetCity,entryCity};local i=0;return function()i=i+1;if list[i]then return i,list[i]end end end
           PlayersVisibility={[2]={IsRevealed=function(self,x,y)return not (x==15 and y==8)end}}
-          req('CREATE','a')
+          formTeam('a')
           local blocked=nativeDispatch('blind');assert(blocked.error=='ENTRY_UNKNOWN')
           local r=nativeDispatch('b',{EntryX=18,EntryY=8});assert(r.phase=='TRAVELLING' and not r.error and r.entryX==18)
           local old=units[40];local u=unit(41,100,2,18,8);u.name=old.name;units[40]=nil;units[41]=u
@@ -361,7 +361,7 @@ class EntryTravel(unittest.TestCase):
         l = base.gate()
         l.execute(MISSION_FIXTURE)
         l.execute("""
-          req('CREATE','a')
+          formTeam('a')
           local r=nativeDispatch('b',{EntryX=30,EntryY=30});assert(r.error=='ENTRY_CHANGED' and req('READ','r').phase=='CREATED')
         """)
 

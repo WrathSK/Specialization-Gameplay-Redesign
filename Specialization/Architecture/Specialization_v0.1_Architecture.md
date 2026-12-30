@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0230
+# Specialization v0.1 Architecture — A0231
 
 Document Owner: Codex
-Architecture Revision: A0230
+Architecture Revision: A0231
 Design Spec Synced Through: D0080
 Design Spec SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
 Latest Accepted Design Revision: D0080
@@ -392,6 +392,10 @@ The [D1 removal check](../Status/Specialization_P0_Status.md#b582-d1) covers the
 **Network, Commerce and capacity (B584).** [NetworkBridge](../../Mod/NetworkBridge.lua) owns the hold clock, player warning, required report and current transaction proof. An observer sees a detached projection only. The [Commerce](../../Mod/Commerce.lua) turn sampler lives in [the optional observer](../../Mod/ExpeditionTrainingDiagnostics.lua). It uses scalar readers during that callback and has no authority over the next update. Omission skips registration and the additional city, Treasury and carrier reads. [Development Investment](../../Mod/DevelopmentInvestment.lua) retains the last failed Store comparison outcome and last debit attempt in the session. The saved contract and receipts remain authoritative. Capacity replies, including a successful SET followed by a failed view, and city presentation errors remain available without trace formatting.
 
 **Expedition and UI (B585).** [Gameplay](../../Mod/Gameplay.lua) and the affected UI entry points attach the [shared observer](../../Mod/ExpeditionTrainingDiagnostics.lua) in protected setup. Carrier health stays out of the production startup results. [Training](../../Mod/ExpeditionTraining.lua) keeps the latest rejected SYNC cause. [The Gate](../../Mod/ExpeditionSpyGate.lua) exposes a detached view of an already loaded training reservation. Only the observer subscribes to the training population samples. The [queue reader](../../Mod/UI/ExpeditionTrainingUI.lua) returns the same owner, city, turn and count in every profile. An optional scratch table carries reader provenance for that call. Neither a trace nor a presentation callback acknowledges an order.
+
+**Player feedback and optional samples (B624–625).** [NetworkHold](../../Mod/Text/NetworkHold.sql) describes the overdue location, start turn and reason in the warning itself. [UnitPanelActions](../../Mod/UI/UnitPanelActions.lua) retains its separate notice after a unit disappears. Neither requires a diagnostic window. Owners keep their first failure, pending action and receipts.
+
+The [Expedition Gate](../../Mod/ExpeditionSpyGate.lua) owns placement, exact identity and coordinate readback. The optional [observer](../../Mod/ExpeditionTrainingDiagnostics.lua) owns the short movement watch, plot occupant reads and trace output. [Activity](../../Mod/UI/ExpeditionSpyActivity.lua) checks native Sleep permission at SLEEP and ARMED, and retains the rejection, exact activity key and Wake checks. The optional observer can sample initial readiness, inspect a native denial and describe it. A missing or failed sample supplies no evidence for admission, acknowledgement or retry. The [local tests](../../DevelopmentTests/test_release_sampling.py) count these reads independently of the business outcome.
 
 [City presentation](../../Mod/UI/CityPotential.lua) and [capacity preview](../../Mod/UI/ManagementCapacityPreview.lua) keep bounded failure details in their UI contexts with the [production classifier](../../Mod/ReadFailure.lua). [The sender](../../Mod/NetworkSender.lua) keeps the last unconfirmed delivery and distinguishes a conflicting route fingerprint from a send exception. Only the existing receipt rules determine confirmation and recovery. No new persistent field, subscription for business work or retry path. See the [D2 removal checks](../Status/Specialization_P0_Status.md#d2-isolation) for the exact coverage and remaining native limits.
 

@@ -504,9 +504,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B182_Expedition_Spy0_Local.md"
     },
     "Mod/ExpeditionSpyGate.lua": {
-      "sha256": "ae1eae05996be04b980ad01bc71dd052b460854d1695336373c97cbee8001d00",
+      "sha256": "c80d2b70edeb8cd774f4e21a83ef1bc11b3a134c6d2b1d6838835dd4e88c313e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/ExpeditionSpyRead.lua": {
       "sha256": "2b692a403068f8553484e1eb4ef1a0cf9a69de45be728fd9f2b5e05a16cc0fa7",
@@ -531,9 +531,9 @@
       "provenance": "B598.626 Match the current archive or order on destruction and process late receipts through the existing release checks. S1271."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "baa7d96f1bea946bf6ba1d38babe02433ad8930f1a8cfaf190a838ae22b5484b",
+      "sha256": "e7f137e2965af6eea4f5f359e399e5d19c7b079ce3e8e8c1336cb29cb73299c3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B585.613 D2.3. Keep Expedition, UI requests, delivery evidence and production startup independent of optional shared observation. S1256."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "320569edbf4762ee259df6ec3b02fd6b5b9da125d0623ce90d67b3be04549e2c",
+      "sha256": "fbca7e60b0825a198b847f42d2a42f132fe3ba15be29f4caa2dbff8859b7394c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e5e630f422a99a6c03fb2886c1782717a9d4c7daaa744cbba154e6f315897089",
+      "sha256": "1f65d47bd54c4d0aa1b1660f48b9096ccefbb8221ae1604661991e49b13b8e93",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1165,9 +1165,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B180_N1_Native_and_B181_Panel.md"
     },
     "Mod/UI/ExpeditionSpyActivity.lua": {
-      "sha256": "696d17e58286fdc0c9ecc507b4d299b3e14782454925c381fed170c23a011c53",
+      "sha256": "13ca1190acb2c27295644180558b1623b65008764cbd8e4d2bb36fa7227e3c68",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B395_Culture_Recovery.md"
     },
     "Mod/UI/ExpeditionSpyActivity.xml": {
@@ -1189,14 +1189,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B196_Expedition_Explicit_Actions_Local.md"
     },
     "Mod/UI/ExpeditionSpyUnitPanel.lua": {
-      "sha256": "b2d33516370f60467998ea50c42dd74884c78dfa90d608acb480cc6a1a5b260a",
+      "sha256": "a0eda41b8d0c7a37ce7bfbb5e78c000aa5c637a9f40f97176c3876245ab73191",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1138 B537. Verified Expedition archive transfer and explicit city selection."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/UI/ExpeditionSpyWindow.lua": {
-      "sha256": "4a64532cd49d07e75d55eef0e1a9583d8c232333a050b6d3d5e9bf28b5b9c356",
+      "sha256": "0e5318b3e7c636650a69df4c2731b30ec2b1e2ec41d589e0dba0f26f85f39a4a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/UI/ExpeditionSpyWindow.xml": {
       "sha256": "2b7ea80ba67b614cf519bdcf0132f7bf3c54e2a8a6036e584a784724e6e6d0ca",
@@ -1205,9 +1205,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/ExpeditionTrainingName.lua": {
-      "sha256": "1457802273890eaa6255378d2f50a1a1e52e84d76bd8d24b72fef580cc791d65",
+      "sha256": "6d06b8a91f606d0e303b0eb3215379393618711a0baf01250fd88b3b16ae4ed5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/UI/ExpeditionTrainingName.xml": {
       "sha256": "e0e9aedef6807f84f4028d03ca9defd52bee6040b978ed040a7c533e6f205c4e",
@@ -1338,9 +1338,9 @@
       "provenance": "B273 S3 approved ordered startup/callback/adapter failure containment and readiness latch; current commit/schema/formulas retained. Scope-specific local/static evidence; no native acceptance/deployment."
     },
     "Mod/UI/UnitPanelActions.lua": {
-      "sha256": "8ae3b02a56fd1de05984f2b7e6289448fd09293d41280929b2c3544df6a5867a",
+      "sha256": "9b5266dd067da446c252cd67f4cfa3c761c112cf1abae727fcbbecb470d7e3f2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/UI/UnitPanelActions.xml": {
       "sha256": "e2fd8353c65e380df31cc72a375059bea2e363d3d8390ca7d16fa3a9474909ef",
@@ -1358,9 +1358,9 @@
       "provenance": "S0957 B447 exact site diagnostic retirement and retained City Sequence routing."
     },
     "Mod/UI/UnitTargetMarkers.lua": {
-      "sha256": "0986dedca98d3d1f567086b84e7d9a083be78ac9dd65ac4df043062b88093107",
+      "sha256": "ac3132cd6e2abe2b238d3be565716515b539dc51cc1d5127bd558f9a3ce8554b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260.",
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/UI/UnitTargetMarkers.xml": {
@@ -1702,9 +1702,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "73a8974189febcecbad7d5839f28cfc08265328e2d5242291dd573a4df78aff3",
+      "sha256": "ff1f8f9ec28410d57beb4a5b24010aabac16e96eabb3905507b5211d57dd79fe",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1304 D0080 A0230. B624.652 stage 2/4. Made native holds and player action feedback independent of P0. CurrentGameplay 569/569 locally. See Status #release-cleanup.",
-  "source_runtime": "B624.652 / modinfo652 develop, 320 files.",
-  "tested_source_snapshot_sha256": "32b9280aaca05fe4bc76491b1c27a695a15546077fe747ba9c0f057af5ed8001"
+  "source_review": "S1305 D0080 A0231. B625.653 stage 3/4. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
+  "source_runtime": "B625.653 / modinfo653 develop, 320 files.",
+  "tested_source_snapshot_sha256": "056fb84faf00f55ccecc46d82b86e806b1d21a5d0dd778182e8519961a3c0b2e"
 }

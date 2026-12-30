@@ -6,7 +6,7 @@ from test_expedition_spy_task import gate, ui
 def ready():
     l=gate()
     l.execute("""
-      req('CREATE','a');nativeDispatch('b');arrival(41,true,false)
+      formTeam('a');nativeDispatch('b');arrival(41,true,false)
       function begin()
        handler(2,{Action='TASK',Token='task',UnitID=41,SampleTurn=currentTurn,NativeOperation=-1,Mission='PEOPLE',MissionX=15,MissionY=8})
        return ExposedMembers.SPC_ExpeditionGateReply
@@ -28,13 +28,13 @@ def ready():
 
 class ActivityGate(unittest.TestCase):
     def test_pending_sleep_does_not_start_timer_or_complete(self):
-        l=ready();l.execute("local r=begin();assert(r.phase=='TASK_PREPARING' and not r.taskStart);currentTurn=85;ownTurn(2);r=req('READ','pending');assert(r.phase=='TASK_PREPARING' and not r.taskStart and r.taskCompletions==0);local v=ExposedMembers.SPC_ExpeditionActivity;assert(v.locked and v.mode=='SLEEP' and not v.owned)")
+        l=ready();l.execute("local r=begin();assert(r.phase=='TASK_PREPARING' and not r.taskStart);currentTurn=85;ownTurn(2);r=req('READ','pending');assert(r.phase=='ARRIVED' and r.activityFailure=='ACTIVITY_START_NOT_ARMED' and not r.taskStart and insightWrites==0);local v=ExposedMembers.SPC_ExpeditionActivity;assert(not v.locked and v.mode=='NONE' and not v.owned)")
 
     def test_ack_starts_two_turns_then_releases_and_unlocks(self):
         l=ready();l.execute("begin();currentTurn=84;local r=ack('ASLEEP',true);assert(r.phase=='TASK_RUNNING' and r.taskDue==86);currentTurn=85;ownTurn(2);assert(ExposedMembers.SPC_ExpeditionActivity.mode=='ASLEEP');currentTurn=86;ownTurn(2);local v=ExposedMembers.SPC_ExpeditionActivity;assert(v.mode=='RELEASE' and v.locked and v.taskCompletions==1);ack('RELEASED',true);v=ExposedMembers.SPC_ExpeditionActivity;assert(v.phase=='ARRIVED' and v.mode=='NONE' and not v.locked and not v.owned);ownTurn(2);assert(insightWrites==1 and nativeCalls==0 and properties==0)")
 
     def test_preexisting_sleep_is_not_released(self):
-        l=ready();l.execute("begin();ack('ASLEEP',false);currentTurn=85;ownTurn(2);local v=ExposedMembers.SPC_ExpeditionActivity;assert(v.mode=='NONE' and not v.owned and v.taskCompletions==1)")
+        l=ready();l.execute("begin();ack('ASLEEP',false);currentTurn=85;ownTurn(2);local v=ExposedMembers.SPC_ExpeditionActivity;assert(v.mode=='NONE' and not v.owned and v.phase=='ARRIVED' and insightWrites==1);ownTurn(2);assert(insightWrites==1)")
 
     def test_stale_key_owner_unit_or_turn_cannot_accept(self):
         for p in ["ActivityKey='other'", "UnitID=40", "Owned=3"]:
@@ -74,8 +74,8 @@ class ActivityGate(unittest.TestCase):
             with self.subTest(change=change):
                 l=ready();l.execute("begin();ack('ASLEEP',true);currentTurn=85;ownTurn(2);"+change+";local r=ack('RELEASED',true);assert(r.error and r.activityOwned and r.activityMode=='BLOCKED' and destroys==0)")
 
-    def test_end_clears_mirror_and_late_ack_never_mutates(self):
-        l=ready();l.execute("begin();ack('ASLEEP',true);req('END','end',41);assert(ExposedMembers.SPC_ExpeditionActivity.mode=='NONE' and not ExposedMembers.SPC_ExpeditionActivity.unitID);ack('ASLEEP',true);assert(destroys==1 and ExposedMembers.SPC_ExpeditionActivity.phase=='ENDED')")
+    def test_retired_end_and_late_ack_do_not_interrupt_the_task(self):
+        l=ready();l.execute("begin();ack('ASLEEP',true);local n=storeWrites;assert(req('END','end',41).error=='BAD_ACTION');assert(ExposedMembers.SPC_ExpeditionActivity.mode=='ASLEEP' and ExposedMembers.SPC_ExpeditionActivity.unitID==41);ack('ASLEEP',true);assert(destroys==0 and storeWrites==n and ExposedMembers.SPC_ExpeditionActivity.phase=='TASK_RUNNING')")
 
     def test_cold_context_never_rebuilds_activity_ownership(self):
         l=ready();l.execute("begin();ack('ASLEEP',true);gameProperties={};SPCExpeditionSpyGate.Start(P,shared);local v=ExposedMembers.SPC_ExpeditionActivity;assert(v.mode=='NONE' and not v.unitID);assert(req('READ','cold').unbound and properties==0)")

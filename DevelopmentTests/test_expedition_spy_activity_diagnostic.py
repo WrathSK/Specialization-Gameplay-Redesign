@@ -7,7 +7,7 @@ from test_expedition_spy_activity_ui import bridge
 
 
 def diagnostic_bridge():
-    lua = bridge()
+    lua = bridge(sample_only=True)
     lua.execute("""
       readinessReads=0;endTurnReads=0
       units[41].IsReadyToMove=function(self)readinessReads=readinessReads+1;return true end

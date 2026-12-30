@@ -72,7 +72,7 @@ def integrated(window=False, load_closed=True):
        -- Publish before the caller returns, exercising synchronous/reentrant ordering.
        Events.GameCoreEventPublishComplete()
       end
-      req('CREATE','setup-create');nativeDispatch('setup-travel');arrival(41,true,false)
+      formTeam('setup-create');nativeDispatch('setup-travel');arrival(41,true,false)
       units[41].activity=0
       activityContext={SetInitHandler=function(self,f)activityInit=f end,
        SetShutdown=function(self,f)activityShutdown=f end,
@@ -244,10 +244,12 @@ class ActivityIntegration(unittest.TestCase):
 
     def test_activity_reply_cannot_overwrite_window_request_even_when_reentrant(self):
         l=integrated(window=True);l.execute("""
-          gateOpen();Controls.TaskButton.click()
+          UI.GetHeadSelectedUnit=function()return units[41]end
+          gateOpen('TASK',41);instanceManagers.SPCExpeditionMission.instances[1].MissionButton.click()
+          Controls.NormalConfirmButton.click()
           local reply=ExposedMembers.SPC_ExpeditionGateReply
           assert(reply.phase=='TASK_PREPARING' and reply.token~='Activity:1')
-          assert(view().phase=='TASK_RUNNING' and Controls.Report.text:find('PHASE_TASK_RUNNING'))
+          assert(view().phase=='TASK_RUNNING' and ContextPtr.hidden)
           assert(sleepCalls==1 and not update and not activityUpdate)
           local token=reply.token;deliver(activityPackets[1])
           assert(ExposedMembers.SPC_ExpeditionGateReply.token==token and not update)

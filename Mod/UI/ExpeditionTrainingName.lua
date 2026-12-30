@@ -43,8 +43,8 @@ local function publish(status,reason)
   status=status,reason=reason,attempts=record.attempts,trigger=record.trigger,
   readAttempted=record.readAttempted==true,requestAttempted=record.requestAttempted==true,
   lastReadReason=record.lastReadReason}
- print('[SPC][B204][TRAIN_NAME] stage='..status..' trigger='..detail(record.trigger)..
-  ' unit='..tostring(record.id)..' attempt='..tostring(record.attempts)..' reason='..(reason or '-'))
+ if diag or status=='STOPPED' then pcall(print,'[SPC][B204][TRAIN_NAME] stage='..status..' trigger='..detail(record.trigger)..
+  ' unit='..tostring(record.id)..' attempt='..tostring(record.attempts)..' reason='..(reason or '-'))end
  notify()
 end
 local function stop(status,reason)cancel();publish(status,reason)end
@@ -157,12 +157,11 @@ local function initialize()
  end)
  Events.GameCoreEventPublishComplete.Add(published);Events.LoadScreenClose.Add(loaded)
  Events.LocalPlayerTurnBegin.Add(turn);Events.UnitSelectionChanged.Add(selection)
- idle();print('[SPC][B204][TRAIN_NAME] stage=INITIALIZED')
+ idle()
  pump(false,'INIT')
 end
 -- One transient health/status record; no diagnostic history or persistent fields.
 ExposedMembers.SPC_ExpeditionTrainingNameStatus={version=P.VERSION,initialized=false,status='LOADED'}
-print('[SPC][B204][TRAIN_NAME] stage=LOADED')
 ContextPtr:SetInitHandler(initialize)
 ContextPtr:SetShutdown(function()
  if diag then pcall(diag.Stop)end

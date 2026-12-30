@@ -9,7 +9,7 @@ from project_paths import external_database
 from retired_crew_sources import B223, package
 R=Path(__file__).resolve().parents[1]
 
-def gate(ui=False, window=False):
+def gate(ui=False, window=False, *, samples=None):
     l = previous.Gate.environment()
     if ui or window:
         previous.Reader.environment(l)
@@ -75,12 +75,16 @@ def gate(ui=False, window=False):
       -- That evidence is read in UI and sent as an explicit current-turn sample.
       -- A trained native birth replaces the retired free prototype setup.
       rawreq=req
-      function formTeam(token)
+      function trainUnnamed(token)
        local t=shared.ExpeditionGate.Training
        t.Reserve(2,1,token);t.Evidence(2,token,'trainingQueued',true)
        units[40]=unit(40,100,2,1,1);units[40].name=nativeName
        t.Evidence(2,token,'trainingBorn',40);t.Evidence(2,token,'trainingCompleted',true)
        t.Finish(2,token)
+       trainedBirths=(trainedBirths or 0)+1
+      end
+      function formTeam(token)
+       trainUnnamed(token)
        local result=confirmName(token..':name',40)
        assert(result.phase=='CREATED' and result.trainingToken==token and not result.error,result.error)
        return result
@@ -88,13 +92,6 @@ def gate(ui=False, window=False):
       function confirmName(token,id,name)
        handler(2,{Action='NAME',Token=token,UnitID=id or 40,Name=name or units[id or 40].name,NameOffmapChecked=true,NameSampleTurn=currentTurn})
        return ExposedMembers.SPC_ExpeditionGateReply
-      end
-      function req(action,token,...)
-       local r=rawreq(action,token,...)
-       if action=='CREATE' and r.phase=='NAMING' and not r.error then
-        r=confirmName(token..':fixture-name',r.unitID)
-       end
-       return r
       end
       Locale=Locale or {Lookup=function(s)return s end}
       local baseLookup=Locale.Lookup
@@ -113,7 +110,10 @@ def gate(ui=False, window=False):
     l.execute((R/'Mod/ExpeditionEntry.lua').read_text())
     # B576: the Gate records first mission-read causes through the real SafeCallbacks log.
     if not l.eval('SPCSafeCallbacks'):l.execute((R/'Mod/SafeCallbacks.lua').read_text())
-    l.execute((R/'Mod/ExpeditionSpyGate.lua').read_text());l.execute("SPCExpeditionSpyGate.Start(P,shared);ExposedMembers.SPC_P0=shared;local h=handler;handler=function(pid,p)if p.Action=='NAME' then nameConfirmCalls=nameConfirmCalls+1 end;return h(pid,p)end")
+    if samples:
+        l.execute((R/'Mod/ExpeditionTrainingDiagnostics.lua').read_text())
+        l.execute(samples)
+    l.execute((R/'Mod/ExpeditionSpyGate.lua').read_text());l.execute("SPCExpeditionSpyGate.Start(P,shared,nil,sampleFactory);ExposedMembers.SPC_P0=shared;local h=handler;handler=function(pid,p)if p.Action=='NAME' then nameConfirmCalls=nameConfirmCalls+1 end;return h(pid,p)end")
     if ui or window:
         l.execute("""
           Players[2].GetDiplomacy=function()return {HasMet=function()return met~=false end,
@@ -143,7 +143,12 @@ def gate(ui=False, window=False):
         l.execute((R/'Mod/GreatWorkCatalog.lua').read_text())
         l.execute((R/'Mod/ExpeditionSpyRead.lua').read_text());l.execute('reader=SPCExpeditionSpyRead')
     if window:
-        l.execute("LuaEvents.SPC_ExpeditionActivityChanged={Add=function(fn)activityChanged=fn end,Remove=function(fn)assert(activityChanged==fn);activityChanged=nil end};makeControl('TaskButton');makeControl('TaskButtonCaption');P.VERSION='P0-B-189.216';Events.SpyMissionCompleted={Add=function(fn)mission=fn end,Remove=function(fn)assert(mission==fn);mission=nil end}")
+        l.execute("LuaEvents.SPC_ExpeditionActivityChanged={Add=function(fn)activityChanged=fn end,Remove=function(fn)assert(activityChanged==fn);activityChanged=nil end};makeControl('TaskButton');makeControl('TaskButtonCaption');P.VERSION='P0-B-189.216'")
+        l.execute("""
+          nativeCompletions=0
+          Events.SpyMissionCompleted={Add=function(fn)mission=fn end,Remove=function(fn)assert(mission==fn);mission=nil end,
+           fire=function(...)nativeCompletions=nativeCompletions+1;if mission then mission(...)end end}
+        """)
         # Current presentation controls and instance templates; native rendering is
         # still a user-game gate. No fake old controls are retained after removal.
         l.execute("""
@@ -212,85 +217,130 @@ def gate(ui=False, window=False):
 
 class Gate(unittest.TestCase):
     def test_create_own_source_capacity_one_native_name_and_no_native_mission(self):
-        l=gate();l.execute("units[7]=unit(7,101);req('CREATE','a');req('CREATE','a');local r=req('READ','b');assert(r.phase=='CREATED' and r.count==1 and r.coLocated==1 and r.sourceCity==1 and r.unitID==40 and initCalls==1 and properties==0 and finishCalls==0 and placeCalls==0 and units[7])")
-    def test_old_fixtures_count_and_cleanup_only(self):
+        l=gate(samples='sampleFactory=SPCExpeditionTrainingDiagnostics.GateSamples');l.execute("units[7]=unit(7,101);formTeam('a');assert(req('CREATE','a').error=='BAD_ACTION');local r=req('READ','b');assert(r.phase=='CREATED' and r.count==1 and r.coLocated==1 and r.sourceCity==1 and r.unitID==40 and trainedBirths==1 and initCalls==0 and properties==0 and finishCalls==0 and placeCalls==0 and units[7])")
+    def test_legacy_teams_block_training_and_cannot_be_ended(self):
         for kind in ['UNIT_SPC_EXPEDITION_GATE','UNIT_SPC_EXPEDITION_ZERO']:
             with self.subTest(kind=kind):
-                l=gate();l.execute(f"info[102].UnitType='{kind}';units[5]=unit(5,102);assert(req('READ','a').legacy);req('CREATE','b');assert(initCalls==0);req('END','c',5);assert(destroys==1)")
+                l=gate();l.execute(f"info[102].UnitType='{kind}';units[5]=unit(5,102);assert(req('READ','a').legacy);req('CREATE','b');assert(initCalls==0);assert(req('END','c',5).error=='BAD_ACTION');assert(destroys==0 and units[5] and not shared.ExpeditionGate.Training.Available(2))")
     def test_native_permission_required_before_permit(self):
         for p in ["NativeAllowed=false","NativeStatus='UNKNOWN'","Travel=-1","FromX=4","SampleTurn=80","TargetID=123"]:
             with self.subTest(p=p):
-                l=gate();l.execute("req('CREATE','a');local r=nativeDispatch('b',{"+p+"});assert(r.error and r.phase=='CREATED' and not r.nativePermit and placeCalls==0)")
+                l=gate();l.execute("formTeam('a');local r=nativeDispatch('b',{"+p+"});assert(r.error and r.phase=='CREATED' and not r.nativePermit and placeCalls==0)")
     def test_native_offmap_reserves_cap_no_resurrection_or_second_create(self):
-        l=gate();l.execute("req('CREATE','a');local r=nativeDispatch('b');assert(r.nativePermit=='b');units[40]=nil;removed(2,40);currentTurn=82;ownTurn(2);r=req('READ','c');assert(r.phase=='TRAVELLING' and r.count==1 and r.observedCount==0 and r.reservedCapacity and not r.unitID);req('CREATE','d');assert(initCalls==1 and destroys==0 and placeCalls==0)")
+        l=gate();l.execute("formTeam('a');local r=nativeDispatch('b');assert(r.nativePermit=='b');units[40]=nil;removed(2,40);currentTurn=82;ownTurn(2);r=req('READ','c');assert(r.phase=='TRAVELLING' and r.count==1 and r.observedCount==0 and r.reservedCapacity and not r.unitID);assert(not shared.ExpeditionGate.Training.Available(2));assert(req('CREATE','d').error=='BAD_ACTION');assert(initCalls==0 and trainedBirths==1 and destroys==0 and placeCalls==0)")
     def test_unknown_live_identity_prevents_create_without_intermediate_read(self):
-        l=gate();l.execute("req('CREATE','a');units[40]=nil;req('CREATE','b');assert(initCalls==1 and ExposedMembers.SPC_ExpeditionGateReply.phase=='HELD')")
+        l=gate();l.execute("formTeam('a');units[40]=nil;assert(not pcall(shared.ExpeditionGate.Training.Reserve,2,1,'b'));assert(initCalls==0 and trainedBirths==1 and not shared.ExpeditionGate.Training.Available(2))")
     def test_same_id_arrival_and_active_decline(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');active=1;spec='REALLOCATING';units[40].x=15;units[40].y=8;foreignUnits[9]=unit(9,101,3,15,8);currentTurn=83;ownTurn(2);ownTurn(2);local r=req('READ','c');assert(r.phase=='ARRIVED' and r.sameUnit and r.sourceCity==1 and r.count==1 and r.coLocated==1 and foreignUnits[9] and placeCalls==0 and properties==0)")
+        l=gate(samples='sampleFactory=SPCExpeditionTrainingDiagnostics.GateSamples');l.execute("formTeam('a');nativeDispatch('b');active=1;spec='REALLOCATING';units[40].x=15;units[40].y=8;foreignUnits[9]=unit(9,101,3,15,8);currentTurn=83;ownTurn(2);ownTurn(2);local r=req('READ','c');assert(r.phase=='ARRIVED' and r.sameUnit and r.sourceCity==1 and r.count==1 and r.coLocated==1 and foreignUnits[9] and placeCalls==0 and properties==0)")
     def test_changed_id_never_rebound_and_missing_arrival_stops(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');units[40]=nil;units[41]=unit(41,100,2,15,8);currentTurn=85;ownTurn(2);local r=req('READ','c');assert(r.phase=='HELD' and r.stop=='NATIVE_IDENTITY_UNCONFIRMED' and r.unitID==41 and not r.bound and r.createdID==40 and r.reservedCapacity and units[41] and destroys==0)")
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');units[40]=nil;units[41]=unit(41,100,2,15,8);currentTurn=85;ownTurn(2);local r=req('READ','c');assert(r.phase=='HELD' and r.stop=='NATIVE_IDENTITY_UNCONFIRMED' and r.unitID==41 and not r.bound and r.createdID==40 and r.reservedCapacity and units[41] and destroys==0)")
     def test_source_unknown_loss_or_target_change_retains_original_without_further_writes(self):
         for change in ['city.token=nil','city.token="new"','city.owner=3','targetCity.owner=4','met=false']:
             with self.subTest(change=change):
-                l=gate();l.execute("req('CREATE','a');nativeDispatch('b');"+change+";transfer();assert(req('READ','c').phase=='HELD' and units[40] and properties==0 and destroys==0)")
+                l=gate();l.execute("formTeam('a');nativeDispatch('b');"+change+";transfer();assert(req('READ','c').phase=='HELD' and units[40] and properties==0 and destroys==0)")
     def test_end_never_destroys_ordinary_spy_or_foreign_unit(self):
         for change in ['units[40].type_=103','units[40].owner=3']:
             with self.subTest(change=change):
-                l=gate();l.execute("req('CREATE','a');"+change+";req('END','b',40);assert(units[40] and destroys==0)")
-    def test_end_exact_prototype_only_and_repeated_token(self):
-        l=gate();l.execute("req('CREATE','a');units[5]=unit(5,103);req('END','b',40);req('END','b',40);assert(destroys==1 and units[5] and not units[40] and properties==0)")
-    def test_explicit_stop_blocks_dispatch_but_allows_exact_cleanup(self):
-        l=gate();l.execute("req('CREATE','a');handler(2,{Action='STOP',Token='s',UnitID=40,Detail='ordinary spy changed'});assert(req('READ','r').phase=='HELD');nativeDispatch('b');assert(not ExposedMembers.SPC_ExpeditionGateReply.nativePermit);req('END','e',40);assert(destroys==1)")
+                l=gate();l.execute("formTeam('a');"+change+";req('END','b',40);assert(units[40] and destroys==0)")
+    def test_retired_end_rejects_exact_team_and_repeated_token(self):
+        l=gate();l.execute("formTeam('a');units[5]=unit(5,103);local n=storeWrites;assert(req('END','b',40).error=='BAD_ACTION');req('END','b',40);assert(destroys==0 and units[5] and units[40] and properties==0 and n==storeWrites)")
+    def test_explicit_stop_blocks_dispatch_and_survives_retired_end(self):
+        l=gate();l.execute("formTeam('a');handler(2,{Action='STOP',Token='s',UnitID=40,Detail='ordinary spy changed'});assert(req('READ','r').phase=='HELD');nativeDispatch('b');assert(not ExposedMembers.SPC_ExpeditionGateReply.nativePermit);local cause=req('END','e',40);assert(cause.phase=='HELD' and cause.stop=='ISOLATION_OR_REQUEST_STOP' and destroys==0 and units[40])")
     def test_qualification_unknown_never_creates(self):
         for change in ['active=3','active=nil','spec="RESEARCH"','pending=true','factsError=true','city.token=nil','city.owner=3']:
             with self.subTest(change=change):
-                l=gate();l.execute(change+";req('CREATE','a');assert(initCalls==0 and ExposedMembers.SPC_ExpeditionGateReply.error)")
+                l=gate();l.execute(change+";assert(not pcall(shared.ExpeditionGate.Training.Reserve,2,1,'qualification'));assert(initCalls==0 and storeWrites==0)")
     def test_bad_spy_definition_never_creates(self):
         for change in ['info[100].Spy=false','info[100].Stackable=false','info[100].IgnoreMoves=false','info[100].CanRetreatWhenCaptured=true','info[100].PromotionClass=nil']:
             with self.subTest(change=change):
-                l=gate();l.execute(change+";req('CREATE','a');assert(initCalls==0 and ExposedMembers.SPC_ExpeditionGateReply.error=='TEST_DATABASE_NOT_READY')")
+                l=gate();l.execute(change+";req('CREATE','a');assert(initCalls==0 and storeWrites==0 and ExposedMembers.SPC_ExpeditionGateReply.error=='BAD_ACTION')")
     def test_foreign_turn_does_not_observe_or_write(self):
-        l=gate();l.execute("req('CREATE','a');nativeDispatch('b');units[40]=nil;currentTurn=999;ownTurn(3);assert(ExposedMembers.SPC_ExpeditionGateReply.phase=='TRAVELLING' and placeCalls==0 and properties==0)")
-    def test_failed_create_locks_no_blind_retry(self):
+        l=gate();l.execute("formTeam('a');nativeDispatch('b');units[40]=nil;currentTurn=999;ownTurn(3);assert(ExposedMembers.SPC_ExpeditionGateReply.phase=='TRAVELLING' and placeCalls==0 and properties==0)")
+    def test_retired_create_cannot_reach_native_init_even_on_repeat(self):
         for change in ['initNil=true','initThrowBefore=true','initThrowAfter=true']:
             with self.subTest(change=change):
-                l=gate();l.execute(change+";req('CREATE','a');req('CREATE','b');assert(initCalls==1 and ExposedMembers.SPC_ExpeditionGateReply.phase=='HELD')")
+                l=gate();l.execute(change+";assert(req('CREATE','a').error=='BAD_ACTION');assert(req('CREATE','b').error=='BAD_ACTION');assert(initCalls==0 and storeWrites==0 and not units[40])")
 
 class Reader(unittest.TestCase):
     def test_gain_sources_is_read_only_even_with_undetected_one(self):
-        l=gate(ui=True);l.execute("req('CREATE','a');sourceTurns=6;local r=reader.GainSources(2,40,target);assert(r.readOK and r.canStart and r.ESPIONAGE_SUCCESS_UNDETECTED==1 and r.sourceTurns==6 and r.status=='NOT_ISOLATED' and not r.executionAllowed and nativeCalls==0 and properties==0)")
+        l=gate(ui=True);l.execute("formTeam('a');sourceTurns=6;local r=reader.GainSources(2,40,target);assert(r.readOK and r.canStart and r.ESPIONAGE_SUCCESS_UNDETECTED==1 and r.sourceTurns==6 and r.status=='NOT_ISOLATED' and not r.executionAllowed and nativeCalls==0 and properties==0)")
     def test_gain_sources_unknown_never_zero_or_success(self):
-        l=gate(ui=True);l.execute("req('CREATE','a');sourceTurns=nil;UnitManager.GetResultProbability=nil;local r=reader.GainSources(2,40,target);assert(r.sourceTurns==nil and r.ESPIONAGE_SUCCESS_UNDETECTED==nil and not r.executionAllowed and nativeCalls==0)")
+        l=gate(ui=True);l.execute("formTeam('a');sourceTurns=nil;UnitManager.GetResultProbability=nil;local r=reader.GainSources(2,40,target);assert(r.sourceTurns==nil and r.ESPIONAGE_SUCCESS_UNDETECTED==nil and not r.executionAllowed and nativeCalls==0)")
     def test_one_shot_native_travel_no_gain_sources_request(self):
-        l=gate(ui=True);l.execute("req('CREATE','a');assert(reader.SubmitTravel(2,40,target,'one'));assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==1)")
+        l=gate(ui=True);l.execute("formTeam('a');assert(reader.SubmitTravel(2,40,target,'one'));assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==1)")
     def test_native_unknown_result_consumes_permit(self):
         for change in ['nativeThrow=true','nativeFalse=true']:
             with self.subTest(change=change):
-                l=gate(ui=True);l.execute("req('CREATE','a');"+change+";assert(not reader.SubmitTravel(2,40,target,'one'));assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==1)")
+                l=gate(ui=True);l.execute("formTeam('a');"+change+";assert(not reader.SubmitTravel(2,40,target,'one'));assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==1)")
     def test_native_reject_foreign_or_ordinary_never_requested(self):
         for change in ['nativeAllow=false','units[40].owner=3','units[40].type_=103','targetCity.owner=4']:
             with self.subTest(change=change):
-                l=gate(ui=True);l.execute("req('CREATE','a');"+change+";assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==0)")
+                l=gate(ui=True);l.execute("formTeam('a');"+change+";assert(not reader.SubmitTravel(2,40,target,'one'));assert(nativeCalls==0)")
     def test_ordinary_spy_classification_not_confused_with_own_cap(self):
-        l=gate(ui=True);l.execute("units[8]=unit(8,103);local b=reader.Audit(2,1);req('CREATE','a');local a=reader.Audit(2,1);assert(a.nativeTotal==2 and a.normal==1 and a.capacity==2 and reader.Compare(b,a)=='SLOT_COST_ACCEPTED');trainable=false;assert(reader.Compare(b,reader.Audit(2,1))=='SLOT_COST_ACCEPTED')")
+        l=gate(ui=True);l.execute("units[8]=unit(8,103);local b=reader.Audit(2,1);formTeam('a');local a=reader.Audit(2,1);assert(a.nativeTotal==2 and a.normal==1 and a.capacity==2 and reader.Compare(b,a)=='SLOT_COST_ACCEPTED');trainable=false;assert(reader.Compare(b,reader.Audit(2,1))=='SLOT_COST_ACCEPTED')")
     def test_no_native_capacity_evidence_does_not_claim_isolation(self):
         l=gate(ui=True);l.execute("trainable=false;local b=reader.Audit(2,1);assert(reader.Compare(b,b)=='PARTIAL');spyCapacity=nil;assert(reader.Compare(b,reader.Audit(2,1))=='UNKNOWN')")
 
 class Window(unittest.TestCase):
+    def window(self):
+        from test_expedition_spy_actions_ui import normal_window
+        return normal_window()
+
     def test_actual_ui_roundtrip_native_request_once_gain_sources_never(self):
-        l=gate(window=True);l.execute("assert(sent==0 and nativeCalls==0 and Controls.Window.hidden);gateOpen();Controls.CreateButton.click();assert(initCalls==1);Controls.TravelButton.click();assert(Controls.Report.text:find('GAIN_BLOCKED'));Controls.ArmButton.click();assert(nativeCalls==1 and placeCalls==0 and not Controls.Window.hidden);units[40].x=15;units[40].y=8;currentTurn=85;ownTurn(2);Controls.RefreshButton.click();assert(Controls.Report.text:find('PHASE_ARRIVED'));Controls.EndButton.click();assert(destroys==1 and Controls.Report.text:find('PHASE_ENDED'))")
-    def test_accepted_native_slot_trainability_cost_does_not_stop_creation(self):
-        l=gate(window=True);l.execute("local f=UnitManager.InitUnit;UnitManager.InitUnit=function(...)local u=f(...);trainable=false;return u end;gateOpen();Controls.CreateButton.click();assert(Controls.Report.text:find('PHASE_CREATED') and Controls.Report.text:find('SLOT_COST_ACCEPTED') and nativeCalls==0 and units[40]);Controls.EndButton.click();assert(destroys==1)")
-    def test_native_request_throw_holds_and_not_retried(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();nativeThrow=true;Controls.ArmButton.click();publish();Controls.ArmButton.click();assert(nativeCalls==1 and Controls.Report.text:find('BOUND_REQUIRED'))")
+        self.window().execute("""
+          assert(sent==0 and nativeCalls==0 and Controls.Window.hidden)
+          gateOpen();Controls.TravelButton.click()
+          assert(Controls.Report.text:find('GAIN_BLOCKED') and nativeCalls==0)
+          Controls.CloseButton.click();gateOpen('TRAVEL',40);chooseCity();Controls.NormalConfirmButton.click()
+          assert(nativeCalls==1 and placeCalls==0 and initCalls==0)
+          units[40].x=15;units[40].y=8;currentTurn=85;ownTurn(2);gateOpen();Controls.RefreshButton.click()
+          assert(Controls.Report.text:find('PHASE_ARRIVED') and not Controls.EndButton and destroys==0)
+        """)
+
+    def test_accepted_native_slot_trainability_cost_does_not_stop_the_team(self):
+        self.window().execute("""
+          local before=reader.Audit(2,1);trainable=false
+          assert(reader.Compare(before,reader.Audit(2,1))=='SLOT_COST_ACCEPTED')
+          gateOpen();assert(Controls.Report.text:find('PHASE_CREATED') and nativeCalls==0 and units[40])
+        """)
+
+    def test_native_request_throw_holds_and_is_not_retried(self):
+        self.window().execute("""
+          gateOpen('TRAVEL',40);chooseCity();nativeThrow=true;Controls.NormalConfirmButton.click()
+          publish();Controls.NormalConfirmButton.click()
+          assert(nativeCalls==1 and ExposedMembers.SPC_ExpeditionActivity.phase=='HELD')
+        """)
+
     def test_close_shutdown_no_creation_or_lingering_callbacks(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();Controls.CloseButton.click();assert(ContextPtr.hidden);shutdown();assert(not mission and not publish and not gateOpen and not turnBegin and units[40] and destroys==0)")
-    def test_completion_event_is_read_only_bounded_and_never_attributed(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();for i=1,105 do mission(2,i)end;Controls.RefreshButton.click();assert(Controls.Report.text:find('EVENTS:99,UNKNOWN') and properties==0 and nativeCalls==0 and destroys==0)")
+        self.window().execute("""
+          gateOpen();Controls.CloseButton.click();assert(ContextPtr.hidden);shutdown()
+          assert(not mission and not publish and not gateOpen and not turnBegin and units[40] and destroys==0)
+        """)
+
+    def test_completion_events_stay_native_and_never_enter_expedition_report(self):
+        self.window().execute("""
+          gateOpen();Controls.RefreshButton.click()
+          local before,writes=Controls.Report.text,storeWrites
+          assert(not mission and before:find('PHASE_CREATED'))
+          for i=1,105 do Events.SpyMissionCompleted.fire(2,i)end
+          Controls.RefreshButton.click()
+          assert(nativeCompletions==105 and not mission and Controls.Report.text==before)
+          assert(storeWrites==writes and insightWrites==0 and properties==0 and nativeCalls==0 and destroys==0)
+        """)
+
     def test_native_rejection_report_does_not_send_dispatch(self):
-        l=gate(window=True);l.execute("gateOpen();Controls.CreateButton.click();nativeAllow=false;local n=sent;Controls.ArmButton.click();assert(sent==n and nativeCalls==0 and Controls.Report.text:find('TIMING'))")
+        self.window().execute("""
+          gateOpen('TRAVEL',40);chooseCity();nativeAllow=false;local n=sent;Controls.NormalConfirmButton.click()
+          assert(sent==n and nativeCalls==0 and Controls.NormalFeedback.text:find('NORMAL_FAILURE_NATIVE'))
+        """)
+
     def test_timeout_does_not_retry(self):
-        l=gate(window=True);l.execute("gateOpen();deferred=true;Controls.CreateButton.click();local n=sent;update(11);publish();assert(sent==n and nativeCalls==0 and Controls.Report.text:find('TIMEOUT'))")
+        self.window().execute("""
+          gateOpen('TRAVEL',40);chooseCity();deferred=true;Controls.NormalConfirmButton.click()
+          local n=sent;update(11);publish()
+          assert(sent==n and nativeCalls==0 and Controls.NormalFeedback.text:find('TIMEOUT'))
+        """)
+
 
 class Package(unittest.TestCase):
     def test_sql_exact_new_type_ordinary_spy_operations_globals_and_modifiers_unchanged(self):

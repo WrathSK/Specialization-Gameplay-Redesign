@@ -301,7 +301,7 @@ local function reply()
   local target={owner=v.targetOwner,id=v.targetID,x=v.targetX,y=v.targetY,entryX=v.entryX,entryY=v.entryY}
   local ok,err=R.SubmitTravel(v.owner,v.unitID,target,v.nativePermit,travelUnit)
   if not ok then request('STOP',err);return true end
-  print('[SPC][B191][N1_SPY_REQUEST] submitted unit='..tostring(v.unitID))
+  if travelUnit then pcall(print,'[SPC][B191][N1_SPY_REQUEST] submitted unit='..tostring(v.unitID))end
   -- Native travel may replace the UnitID. Close this exact-unit view; arrival
   -- requires a new explicit action against the freshly selected team.
   close(true);return true
@@ -331,8 +331,8 @@ local function readChecks()
  travel=R.Read(Game.GetLocalPlayer(),current.unitID,t)
  if viewMode=='DIAGNOSTIC'then gain=R.GainSources(Game.GetLocalPlayer(),current.unitID,t)end
  render()
- if gain then
-  print('[SPC][B191][N1_SPY_READ] travel='..travel.status..' native='..tostring(travel.nativeAllowed)..' sources='..value(gain.sourceTurns)..' gainAllowed='..yes(gain.canStart)..' undetected='..value(gain.ESPIONAGE_SUCCESS_UNDETECTED)..' detected='..value(gain.ESPIONAGE_SUCCESS_MUST_ESCAPE)..' execution=BLOCKED')
+ if gain and report then
+  pcall(print,'[SPC][B191][N1_SPY_READ] travel='..travel.status..' native='..tostring(travel.nativeAllowed)..' sources='..value(gain.sourceTurns)..' gainAllowed='..yes(gain.canStart)..' undetected='..value(gain.ESPIONAGE_SUCCESS_UNDETECTED)..' detected='..value(gain.ESPIONAGE_SUCCESS_MUST_ESCAPE)..' execution=BLOCKED')
  end
  local allowed=travel.status=='READ_OK' and travel.nativeStatus=='KNOWN' and travel.nativeAllowed==true
  if not allowed and viewMode~='DIAGNOSTIC'then setReport(L(travel.nativeStatus=='KNOWN' and travel.nativeAllowed==false and 'NORMAL_FAILURE_NATIVE' or 'NORMAL_PREFLIGHT_UNKNOWN'))end

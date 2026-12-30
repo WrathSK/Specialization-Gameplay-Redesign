@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0230",
-    "status": "S1304",
-    "runtime": "B624.652 / modinfo652",
+    "architecture": "A0231",
+    "status": "S1305",
+    "runtime": "B625.653 / modinfo653",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Finish optional sampling isolation and verify an independent local candidate. Keep B621 installed. No promotion or public release.",
+  "goal": "Build and verify the authorized local candidate only. Keep B621 installed. No promotion or public release.",
   "implementation_authorized": true,
   "context": [
     {
@@ -622,6 +622,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1305 LOCAL_SIMULATION_PASS. Isolated Expedition placement and activity samples and retained native proof. CurrentGameplay 574/574 locally. See Status #release-cleanup.",
     "S1304 LOCAL_SIMULATION_PASS. Made native holds and player action feedback independent of P0. CurrentGameplay 569/569 locally. See Status #release-cleanup.",
     "S1303 LOCAL_SIMULATION_PASS. Retired the prototype commands and city-center investment. CurrentGameplay 564/564 locally. See Status #release-cleanup.",
     "S1302 LOCAL_SIMULATION_PASS for the sampled comparison only. See Status #release-diagnostics for 88 targeted checks, 122 paired cases, the default fixture dependency and simulated developer writes.",
@@ -727,7 +728,7 @@
       "owner_decision": "Specialization/Design/Design_ChangeLog.md#accepted-d0080--2026-12-29",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B624.652 has not been installed. Check D0080 in the next regular playtest containing it. B621 reception and HUD release passed in the observed cases. Same-turn return had errors. See Status #b621-capture-review.",
+      "native_validation": "B625.653 has not been installed. Check D0080 in the next regular playtest containing it. B621 reception and HUD release passed in the observed cases. Same-turn return had errors. See Status #b621-capture-review.",
       "deployment": "B621.649 / modinfo649 temporary, 320/320 MATCH at 9560c0ce80aeec07337ebf164a1cac672bfb5f9d4907c0884e5612508846ad38. Receipt B621.649-c856b63-playtest.json DEVELOP_ACTIVE. Stable B528.555 backup verified."
     }
   }

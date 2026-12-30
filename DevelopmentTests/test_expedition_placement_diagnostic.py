@@ -10,15 +10,16 @@ from read_expedition_trace import GATE_PATTERN
 class PlacementDiagnostic(unittest.TestCase):
     def ready(self):
         l=base.gate()
+        l.execute((base.R/'Mod/ExpeditionTrainingDiagnostics.lua').read_text())
         l.execute("""
          Events.UnitMoveComplete={Add=function(fn)movementEvent=fn end}
-         SPCExpeditionSpyGate.Start(P,shared)
+         SPCExpeditionSpyGate.Start(P,shared,nil,SPCExpeditionTrainingDiagnostics.GateSamples)
          targetCity.y=9
          entryCity={id=11,owner=3,x=15,y=8}
          for k,v in pairs(targetCity)do if type(v)=='function'then entryCity[k]=v end end
          targetCities.Members=function()local a={targetCity,entryCity};local i=0;return function()i=i+1;if a[i]then return i,a[i]end end end
          PlayersVisibility={[2]={IsRevealed=function(self,x,y)return y~=9 end}}
-         req('CREATE','a');nativeDispatch('b',{TargetY=9,EntryX=15,EntryY=8})
+         formTeam('a');nativeDispatch('b',{TargetY=9,EntryX=15,EntryY=8})
          function entryArrival()
           local old=units[40];local u=unit(41,100,2,15,8);u.name=old.name
           units[40]=nil;units[41]=u;currentTurn=83;ownTurn(2);return req('READ','arrival')
@@ -76,8 +77,8 @@ class PlacementDiagnostic(unittest.TestCase):
         self.assertEqual(6,sum('placement=MOVE_EVENT' in x and 'requested=' in x for x in lines))
         n=len(lines);l.execute("movementEvent(2,41,15,9)");self.assertEqual(n,len(lines))
 
-    def test_turn_and_end_clear_watch_even_when_held(self):
-        for action in ["ownTurn(2)","req('END','end',41)","removed(2,41)"]:
+    def test_turn_stop_and_removal_clear_watch_even_when_held(self):
+        for action in ["ownTurn(2)","req('STOP','stop',41)","removed(2,41)"]:
             with self.subTest(action=action):
                 l,lines=self.ready();l.execute("placeNoop=true;entryArrival();"+action)
                 n=len(lines);l.execute("movementEvent(2,41,15,9)");self.assertEqual(n,len(lines))

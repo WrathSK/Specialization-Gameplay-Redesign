@@ -89,9 +89,10 @@ class ActivityTrace(unittest.TestCase):
     def test_budget_and_ring_remain_bounded(self):
         l=fixture();l.execute("""
          local a=SPCExpeditionTrainingDiagnostics.New(SPCP0,'TEST')
-         for i=1,200 do a.Record('ACTIVITY_FAILURE',{eventUnit=i})end
+         for i=1,600 do a.Record('ACTIVITY_FAILURE',{eventUnit=i})end
          local r=ExposedMembers.SPC_B205TrainingTrace
-         assert(#r.entries==64 and r.suppressed>0)
+         assert(SPCExpeditionTrainingDiagnostics.TURN_LIMIT==512 and #r.entries==256 and r.suppressed==89)
+         assert(r.entries[1].sequence==r.sequence-255 and r.entries[256].stage=='TRACE_THROTTLED')
         """)
 
 if __name__=='__main__':unittest.main()

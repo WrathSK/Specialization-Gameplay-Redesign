@@ -31,7 +31,7 @@ def load_request(l):
 
 
 def active_investment():
-    l=investment();l.execute("t=prepare(c,401,false);drain();confirm(c,401,t,false);drain();assert(shared.EffectiveFacts.Read(0,c).active==2)")
+    l=investment();l.execute("t=prepare(c,401,true);drain();confirm(c,401,t,true);drain();assert(shared.EffectiveFacts.Read(0,c).active==2)")
     with legacy_source_observation():fact_publication_profile(l,False)
     return l
 

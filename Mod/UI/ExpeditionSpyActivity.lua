@@ -18,8 +18,8 @@ local signal='INIT';local coreState='UNAVAILABLE';local operationEvent='NONE';lo
 local schedule
 local job;local seen={};local lastRevision
 local pump
-local dispatchSignature
-local trace
+local tracedRevision,tracedCoreState
+local trace,startSample,denialSample
 local traceFailure
 local workReader
 local function detail(err)return tostring(err):gsub('[%c]',' '):sub(1,180)end
@@ -47,7 +47,7 @@ local function positionDetail(n)
  return 'expected='..tostring(n.x)..','..tostring(n.y)..' actual='..tostring(n.actualX)..','..tostring(n.actualY)
 end
 local function positionLog(n,status)
- print('[SPC][B191][N1_TASK] position='..status..' owner='..n.owner..' unit='..n.unitID..' key='..n.activityKey..' phase='..tostring(n.phase)..' '..positionDetail(n))
+ if trace then pcall(print,'[SPC][B191][N1_TASK] position='..status..' owner='..n.owner..' unit='..n.unitID..' key='..n.activityKey..' phase='..tostring(n.phase)..' '..positionDetail(n))end
 end
 local function read(n)
  assert(Game.GetLocalPlayer()==n.owner and P.IsTestPlayer(n.owner),'ACTIVITY_LOCAL_OWNER_CHANGED')
@@ -137,54 +137,12 @@ local function diagnosticText(v)
  if kind~='nil' and kind~='boolean' and kind~='number' and kind~='string' then return '('..kind..')' end
  return (tostring(v):gsub('[%c%[%]]',' ')..' ('..kind..')'):sub(1,100)
 end
-local function observe(fn)
- local ok,v=pcall(fn)
- if not ok then return ('UNKNOWN: '..detail(v):gsub('[%[%]]',' ')):sub(1,100),nil end
- return diagnosticText(v),v
-end
 -- B221: fixed scalar records reuse the bounded, reconnect-readable training ring.
 -- No name, arbitrary native error, object, Property, new timer or writer is logged.
 local function traceValue(v)
  if type(v)~='string'then return v end
  if v:sub(1,8)=='UNKNOWN:'then return 'UNKNOWN_READ_ERROR'end
  return v:gsub('[^%w_:%-%.|]','_'):sub(1,100)
-end
--- B222: native UnitPanel reads this second return for denial explanations.
--- Keep at most four localization keys, never arbitrary native text or objects.
-local function captureNativeReasons(n,result,hash)
- n.operationHash=hash;n.nativeResultType=type(result);n.nativeReasonStatus='UNKNOWN'
- n.nativeReasonCount=0;n.nativeReasonTruncated=false
- for i=1,4 do n['nativeReason'..i]=nil end
- if result==nil then n.nativeReasonStatus='NO_RESULT';return end
- if type(result)~='table' and type(result)~='userdata'then n.nativeReasonStatus='INVALID_RESULT';return end
- local key=UnitOperationResults and UnitOperationResults.FAILURE_REASONS
- if key==nil then n.nativeReasonStatus='NO_REASON_KEY';return end
- local reasons=result[key]
- if reasons==nil then n.nativeReasonStatus='NO_REASONS';return end
- if type(reasons)~='table'then n.nativeReasonStatus='INVALID_REASONS';return end
- n.nativeReasonStatus='EMPTY'
- for i=1,4 do
-  local value=reasons[i];if value==nil then break end
-  n.nativeReasonCount=i;if n.nativeReasonStatus~='PARTIAL_REDACTED'then n.nativeReasonStatus='KEYS'end
-  if type(value)=='string' and #value<=100 and value:match('^LOC_[A-Z0-9_]+$')then n['nativeReason'..i]=value
-  else n['nativeReason'..i]='REDACTED_NON_KEY';n.nativeReasonStatus='PARTIAL_REDACTED' end
- end
- n.nativeReasonTruncated=reasons[5]~=nil
-end
--- The decision query deliberately requests no result payload (false). Only a
--- denial needs this one observational query, using the native UnitPanel hint.
--- Missing hints/errors/disagreement never authorize a request or an automatic retry.
-local function captureDeniedReasons(n,u,hash)
- n.reasonQueryStatus='HINT_UNAVAILABLE'
- local hint=OperationResultsTypes and OperationResultsTypes.NO_TARGETS
- if type(hint)~='number' or hint~=hint or hint%1~=0 then
-  n.nativeReasonStatus='RESULT_HINT_UNAVAILABLE';return
- end
- n.reasonResultHint=hint;n.reasonQueryStatus='READ_ERROR'
- local allowed,results=UnitManager.CanStartOperation(u,hash,nil,false,hint)
- n.reasonQueryStatus='READ_OK'
- n.reasonPermission=allowed==true and 'ALLOWED' or allowed==false and 'DENIED' or 'UNKNOWN_VALUE'
- captureNativeReasons(n,results,hash)
 end
 local function recordActivity(n,stage,reason,d)
  if not trace or not same(view(),n)then return end
@@ -196,7 +154,8 @@ local function recordActivity(n,stage,reason,d)
   requested=n.requested==true,attempted=seen.attempted==true,
   guardStatus=n.guardStatus or 'NOT_QUERIED',guardError=n.guardError,
   reason=reason and (tostring(reason):match('ACTIVITY_[A-Z_]+') or 'READ_ERROR')}
- for _,k in ipairs({'operationHash','reasonQueryStatus','reasonResultHint','reasonPermission','nativeResultType','nativeReasonStatus','nativeReasonCount','nativeReasonTruncated','nativeReason1','nativeReason2','nativeReason3','nativeReason4'})do v[k]=n[k]end
+ local denial=n.denial or n
+ for _,k in ipairs({'operationHash','reasonQueryStatus','reasonResultHint','reasonPermission','nativeResultType','nativeReasonStatus','nativeReasonCount','nativeReasonTruncated','nativeReason1','nativeReason2','nativeReason3','nativeReason4'})do v[k]=denial[k]end
  v.unitType=KIND
  -- Startup observations are explicitly separate from the actual decision guard.
  if d then
@@ -230,31 +189,13 @@ local function rejectBeforeRequest(n,err)
  return true
 end
 local function captureDiagnostic(n,u,activity)
- local d={owner=n.owner,unitID=n.unitID,teamKey=n.teamKey,activityKey=n.activityKey,
-  expectedName=n.expectedName,x=n.x,y=n.y,turn=Game.GetCurrentGameTurn(),
-  activity=diagnosticText(activity),awake=diagnosticText(ActivityTypes.ACTIVITY_AWAKE),
-  hold=diagnosticText(ActivityTypes.ACTIVITY_HOLD),sleep=diagnosticText(ActivityTypes.ACTIVITY_SLEEP),
-  operationEnum=diagnosticText(ActivityTypes.ACTIVITY_OPERATION)}
- d.ready=observe(function()
-  assert(type(u.IsReadyToMove)=='function','READINESS_READER_UNAVAILABLE');return u:IsReadyToMove()
- end)
- d.operation=observe(function()return u:GetSpyOperation()end)
- d.endTurn=observe(function()
-  assert(type(u.GetSpyOperationEndTurn)=='function','SPY_END_TURN_READER_UNAVAILABLE');return u:GetSpyOperationEndTurn()
- end)
- local hash;d.hash,hash=observe(function()return actionHash('UnitOperations','UNITOPERATION_SLEEP','SLEEP')end)
- local allowed
- d.eligibility,allowed=observe(function()
-  assert(hash~=nil,'SLEEP_HASH_UNAVAILABLE')
-  assert(type(UnitManager.CanStartOperation)=='function','SLEEP_ELIGIBILITY_READER_UNAVAILABLE')
-  return UnitManager.CanStartOperation(u,hash,nil,false,false)
- end)
- d.eligibilityStatus=allowed==true and 'ALLOWED' or (allowed==false and 'DENIED' or 'UNKNOWN')
- -- A reentrant publication may have changed the target during a reader call.
- if same(view(),n) then
-  ExposedMembers.SPC_ExpeditionActivityDiagnostic=d
-  recordActivity(n,'ACTIVITY_START',nil,d)
- end
+ local d=startSample(u,activity,actionHash,diagnosticText)
+ -- Observers do not own the job. A reader may have published another target.
+ if job~=n or not same(view(),n)then return end
+ d.owner=n.owner;d.unitID=n.unitID;d.teamKey=n.teamKey;d.activityKey=n.activityKey
+ d.expectedName=n.expectedName;d.x=n.x;d.y=n.y
+ ExposedMembers.SPC_ExpeditionActivityDiagnostic=d
+ recordActivity(n,'ACTIVITY_START',nil,d)
 end
 -- Preserve the exact failing evaluation separately from the first startup sample.
 -- This observes existing control flags; an attempted request is not native acceptance.
@@ -316,10 +257,10 @@ local function evaluate(n)
   return
  end
  if n.mode=='SLEEP' or n.mode=='ARMED' then
-  if not seen.diagnosed then
+  if startSample and not seen.diagnosed then
    seen.diagnosed=true
    local captured,err=pcall(captureDiagnostic,n,u,activity)
-   if not captured then print('[SPC][B192][ACTIVITY_DIAGNOSTIC_UNAVAILABLE] '..detail(err))end
+   if not captured then pcall(print,'[SPC][B192][ACTIVITY_DIAGNOSTIC_UNAVAILABLE] '..detail(err))end
    if job~=n or not same(view(),n)then return end
   end
   local sleep=ActivityTypes.ACTIVITY_SLEEP
@@ -334,7 +275,7 @@ local function evaluate(n)
   local awake,hold=ActivityTypes.ACTIVITY_AWAKE,ActivityTypes.ACTIVITY_HOLD
   if activity~=awake and activity~=hold then
    local captured,err=pcall(captureFailureDiagnostic,n,activity,awake,hold,sleep)
-   if not captured then print('[SPC][B193][ACTIVITY_FAILURE_DIAGNOSTIC_UNAVAILABLE] '..detail(err))end
+   if not captured then pcall(print,'[SPC][B193][ACTIVITY_FAILURE_DIAGNOSTIC_UNAVAILABLE] '..detail(err))end
    fail(n,'ACTIVITY_UNEXPECTED_STATE');return
   end
   if not n.requested then
@@ -345,9 +286,9 @@ local function evaluate(n)
     local permission=UnitManager.CanStartOperation(u,hash,nil,false,false)
     n.guardStatus=permission==true and 'ALLOWED' or (permission==false and 'DENIED' or 'UNKNOWN_VALUE')
     n.operationHash=hash;n.reasonQueryStatus='NOT_NEEDED'
-    if permission==false then
-     local captured=pcall(captureDeniedReasons,n,u,hash)
-     if not captured then n.nativeReasonStatus='READ_ERROR' end
+    if permission==false and denialSample then
+     local captured,evidence=pcall(denialSample,u,hash)
+     if captured then n.denial=evidence else n.reasonQueryStatus='READ_ERROR';n.nativeReasonStatus='READ_ERROR' end
     end
     assert(permission==true,'ACTIVITY_SLEEP_NOT_ALLOWED')
     return hash
@@ -389,7 +330,7 @@ local function evaluate(n)
     return hash
    end)
    if not allowed then fail(n,hash);return end
-   recordActivity(n,'ACTIVITY_WAKE_REQUEST')
+   pcall(recordActivity,n,'ACTIVITY_WAKE_REQUEST')
    n.requested=true
    local sent,err=pcall(function()
     assert(UnitManager.RequestCommand(u,hash)~=false,'ACTIVITY_WAKE_REJECTED')
@@ -469,9 +410,8 @@ pump=function()
  coreState=not known and 'READ_ERROR' or type(value)~='boolean' and 'UNAVAILABLE' or value
  local v=view()
  if trace and type(v)=='table' and v.activityKey then
-  local signature=tostring(v.revision)..':'..tostring(coreState)
-  if signature~=dispatchSignature then
-   dispatchSignature=signature
+  if v.revision~=tracedRevision or coreState~=tracedCoreState then
+   tracedRevision,tracedCoreState=v.revision,coreState
    pcall(trace.Record,'ACTIVITY_EVENT',{owner=v.owner,eventUnit=v.unitID,activityKey=v.activityKey,
     phase=v.phase,mode=v.mode,evaluationOrigin='NATIVE_EVENT',signalOrigin=signal,coreBusy=coreState})
   end
@@ -543,7 +483,9 @@ local function initialize()
  ExposedMembers.SPC_ExpeditionWorkRead=workReader
  pcall(function()
   include('ExpeditionTrainingDiagnostics')
-  trace=SPCExpeditionTrainingDiagnostics.Open(P,'ACTIVITY_UI')
+  local observer=SPCExpeditionTrainingDiagnostics
+  trace=observer.Open(P,'ACTIVITY_UI')
+  if trace then startSample,denialSample=observer.ActivitySample,observer.ActivityDenial end
  end)
  ExposedMembers.SPC_ExpeditionActivityDiagnostic=nil
  ExposedMembers.SPC_ExpeditionActivityFailureDiagnostic=nil
