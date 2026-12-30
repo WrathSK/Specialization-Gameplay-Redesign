@@ -460,6 +460,9 @@ local function request(playerID,params)
     else
       shared.Snapshot=text;shared.LastToken=params.Token -- Explicit DEV/legacy compatibility.
     end
+    if outcome.status=='HELD' or outcome.reason=='ACTION_REJECTED'then
+      SPCSafeCallbacks.Record(shared,'UnitAction:'..params.Action,outcome.error)
+    end
     SPCSafeCallbacks.Call(shared,'request-facts',refreshInvestmentSupport,playerID,result)
     return
   end

@@ -112,27 +112,30 @@ function SPCUnitActions.Start(P,shared)
   if not ok then outcome={status='REJECTED',kind=outcome.kind,phase='PRECHECK',error=tostring(result)}end
   local output=ok and result or ('REJECTED: '..tostring(result):match('[^\r\n]+'))
   if outcome.status=='REJECTED'or outcome.status=='HELD'then
-   print('[SPC][B043][UNIT_ACTION_DETAIL] '..output)
-   local hints={
-    MOVE_TO_LEGAL_TARGET='请先移动到高亮的目标地块。施工队前往当前施工目标；移民前往本城专业区域。',
-    MOVE_SETTLER_TO_IDENTITY_DISTRICT='请将移民移动到本城已确定专业的区域。',
-    POTENTIAL_CAP_4='专业潜力已达到4级，不需要继续投资。',
-    PREPARE_THIS_UNIT_FIRST='请先准备当前单位的操作。',
-    PREVIEW_TOKEN_CHANGED='准备内容已变化，请重新准备。',
-    TARGET_CHANGED_PREPARE_AGAIN='建设目标或进度已变化，请重新准备。',
-    CREW_SOURCE_UNAVAILABLE='施工队缺少可靠来源绑定，请停止操作并回传日志。',
-    CREW_WONDER_REQUIRED='施工队只能用于当前正在建造的奇观。',
-    CREW_PAID_FORMATION_REQUIRED='请从工业城市生产列表付费组建施工队。',
-    CREW_REQUIRES_EXACTLY_ONE_CHARGE='施工队劳动力不是1，已停止操作，请回传诊断。',
-    MOVE_CIVILIAN_OFF_CITY_CENTER='请先将平民单位移出市中心。',
-   }
-   for code,hint in pairs(hints) do
-    if output:find(code,1,true) and outcome.status=='REJECTED'then return 'REJECTED: '..hint..' ['..code..']',investment,outcome end
+   outcome.error=output -- the bounded production record stays on the Gameplay side
+   if outcome.status=='HELD'then return 'HELD: UNIT_ACTION_UNCONFIRMED',investment,outcome end
+   -- Only stable reasons cross the player-facing boundary. Keep the original cause above.
+   for _,code in ipairs({
+    'MOVE_TO_LEGAL_TARGET',
+    'MOVE_SETTLER_TO_IDENTITY_DISTRICT',
+    'POTENTIAL_CAP_4',
+    'PREPARE_THIS_UNIT_FIRST',
+    'PREVIEW_TOKEN_CHANGED',
+    'TARGET_CHANGED_PREPARE_AGAIN',
+    'CREW_SOURCE_UNAVAILABLE',
+    'CREW_WONDER_REQUIRED',
+    'CREW_PAID_FORMATION_REQUIRED',
+    'CREW_REQUIRES_EXACTLY_ONE_CHARGE',
+    'MOVE_CIVILIAN_OFF_CITY_CENTER',
+   })do
+    if output:find(code,1,true)then
+     outcome.reason=code
+     return 'REJECTED: ['..code..']',investment,outcome
+    end
    end
-   if outcome.status=='HELD'then return 'HELD: 操作结果尚未确认，请停止重试并回传日志。',investment,outcome end
-   -- Preserve stable uppercase reason identifiers, not Lua paths/line numbers.
-   local reason=output:match(':%d+:%s*([A-Z][A-Z0-9_]+)') or 'ACTION_REJECTED'
-   return 'REJECTED: 当前操作不可执行。['..reason..'] 详细信息已写入日志。',investment,outcome
+   outcome.reason='ACTION_REJECTED'
+   local reason=output:match(':%d+:%s*([A-Z][A-Z0-9_]+)') or outcome.reason
+   return 'REJECTED: ['..reason..']',investment,outcome
   end
   return output,investment,outcome
  end

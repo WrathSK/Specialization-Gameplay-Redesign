@@ -13,4 +13,11 @@
    <Label Anchor="C,B" Offset="0,1" Style="FontNormal12" String="LOC_SPC_UNIT_ACTION_CONFIRM_LABEL" />
   </Button>
  </Grid>
+ <Container ID="ActionWarning" Anchor="C,T" Offset="0,86" Size="526,96" Hidden="1">
+  <Box Size="526,96" Color="12,19,27,248" />
+  <Label ID="ActionWarningText" Anchor="L,C" Offset="18,0" WrapWidth="386" Style="FontNormal16" Color="255,236,190,255" />
+  <GridButton ID="ActionWarningClose" Anchor="R,C" Offset="14,0" Size="88,32" Style="MainButtonSmall">
+   <Label Anchor="C,C" Style="FontNormal14" String="LOC_SPC_UNIT_ACTION_DISMISS" />
+  </GridButton>
+ </Container>
 </Context>

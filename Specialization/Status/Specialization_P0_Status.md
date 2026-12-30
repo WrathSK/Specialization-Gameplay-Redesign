@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1303
-Implementation Build: develop B623.651 / modinfo651. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
+Status Revision: S1304
+Implementation Build: develop B624.652 / modinfo652. Installed temporary B621.649 / modinfo649. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0230
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,12 +13,12 @@ Work State: AUTHORIZED
 
 | Area | Current state |
 |---|---|
-| Objective | [Four cleanup stages](#release-cleanup) · 1/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
-| Source and installation | Develop B623.651 / modinfo651 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
+| Objective | [Four cleanup stages](#release-cleanup) · 2/4 complete locally. The Owner will check the [D0080 presentation](#network-city-details) during the next regular playtest containing it. |
+| Source and installation | Develop B624.652 / modinfo652 has not been installed. B621.649 / modinfo649 from [c856b635](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c856b6357f95edd48030551e6e8e9df095568c19) is the temporary installation. Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt at installation was `B621.649-c856b63-playtest.json` (`DEVELOP_ACTIVE`). B580.608 was retained separately. Recheck live bytes and the stable backup before any authorized change. [Installation record](#b621-playtest) · [Restore procedure](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration) |
 | Owner test | Research guidance, reception changes and withdrawal behaved as observed. Losing Baltimore released two capacity points. The HUD set 4/22. Same-turn recapture produced internal errors despite the visible recovery. See [evidence and limits](#b621-playtest). |
 | Other observations | [S1300](#b621-capture-review) improved error capture. The [remaining checks](Playtest_Backlog.md#current-playtest) include costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. In the installed B621 development panel, avoid “结束并移除验证团” with a trained team. This control was retired in B623. See the [local control check](#release-diagnostics). |
-| Current boundary | Continue the authorized cleanup with player feedback, optional sampling and a separate local candidate. Leave B621 installed. No promotion or public release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Finish optional sampling isolation and verify an independent local candidate. Keep B621 installed. No promotion or public release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
 
@@ -34,6 +34,12 @@ The Owner authorized all four stages in [S1302 order](Playtest_Backlog.md#releas
 The five new tests in [test_release_actions](../../DevelopmentTests/test_release_actions.py) exposed the old paths before removal and passed on B623. The 141 focused checks covered loss and return, archive changes, duplicate packets and one successful debit. The first full run also identified doubles lacking district coordinates, a diagnostic scenario clicking retired buttons and a stale build assertion. The updated fixtures use actual district coordinates and normal training and confirmation. All 123 checks in those modules then passed. Historical prototype scenarios remain evidence for their original builds.
 
 CurrentGameplay 564/564 locally. Lua 5.1 under CPython 3.14.8 and Lupa 2.8. Run `local/refactor/CurrentGameplay-b2415ed00d6d4d09a3ac6f6ed49c5704/closure.json`, stable source snapshot `06ef07f17240c4d3c61c280cfe8849f0200151eb564721bd812979a03eff9479`.
+
+**S1304 · B624.652 · Stage 2.** Overdue network notifications now include each newly overdue city or the whole network, the first turn and the current reason in both languages. The warning still fires once per continuous hold starting at T+2 with the original location. Reused the same details for the on-demand report. The unit panel has one dismissible notice independent of the selected unit and the developer panels. Rejection reasons come from the transaction. A missing channel means no send. An ambiguous send, bad receipt, timeout or held debit warns against repeating it. The timeout changes the notice once without polling or refreshing the panel. Gameplay keeps the original held or unclassified failure in the bounded production ErrorLog. Updated the Expedition guidance without changing training, travel or mission permissions.
+
+[Five new tests](../../DevelopmentTests/test_release_feedback.py) and 118 other focused checks passed, including ordered localization, notification position and timing, late delivery, one debit and no second grant after a native throw. An additional exploratory invocation of historical stage loaders recursively ran 1,889 cases, with duplicates. The same command on pre-cleanup d909630e already gave 236 failure/error records. Of the 162 added records on the intermediate working copy, 69 distinct Expedition cases and 12 investment cases used retired commands or old site fixtures. Track these separately in the following stages. These are historical test results, not 81 native failures. Native layout and visibility remain untested.
+
+CurrentGameplay 569/569 locally. Lua 5.1 under CPython 3.14.8 and Lupa 2.8. Run `local/refactor/CurrentGameplay-23c8492cd3cd4d3cb222b1d0bcecd782/closure.json`, stable source snapshot `32b9280aaca05fe4bc76491b1c27a695a15546077fe747ba9c0f057af5ed8001`.
 
 <a id="release-diagnostics"></a>
 ### Release diagnostic audit (S1302)

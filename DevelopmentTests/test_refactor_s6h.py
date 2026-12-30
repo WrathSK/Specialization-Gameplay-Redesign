@@ -25,7 +25,7 @@ Game={GetLocalPlayer=function()return localPlayer end,GetCurrentGameTurn=functio
 InterfaceModeTypes={SELECTION=1};PlayerOperations={EXECUTE_SCRIPT=1};Mouse={eLClick=1};Locale={Lookup=function(k)return k end}
 parent={CalculateSize=function()counts.layout=counts.layout+1;if layoutFailure then error('LAYOUT_FAILURE')end end,ReprocessAnchoring=function()counts.layout=counts.layout+1 end}
 Controls=setmetatable({},{__index=function(t,k)local c={
- SetHide=function(self,v)self.hide=v end,SetDisabled=function(self,v)self.disabled=v end,SetSizeX=function(self,v)self.width=v end,SetOffsetX=function(self,v)self.offset=v end,
+ SetText=function(self,v)self.text=v end,SetHide=function(self,v)self.hide=v end,SetDisabled=function(self,v)self.disabled=v end,SetSizeX=function(self,v)self.width=v end,SetOffsetX=function(self,v)self.offset=v end,
  SetIcon=function(self,v,n)self.icon=v;self.cell=n;if iconFailure then error('ICON_FAILURE')end end,SetToolTipString=function(self,v)self.tip=v end,
  ChangeParent=function(self,p)self.parent=p end,RegisterCallback=function(self,_,f)self.click=f end};t[k]=c;return c end})
 ContextPtr={SetInitHandler=function(_,f)init=f end,SetShutdown=function(_,f)shutdown=f end,SetUpdate=function(_,f)tick=f end,ClearUpdate=function()tick=nil end,SetHide=function()end,LookUpControl=function()if not missingParent then return parent end end}

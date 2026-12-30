@@ -20,6 +20,11 @@
   ],
   "stages": {
     "CurrentGameplay": [
+      "test_release_feedback.Feedback.test_native_notification_contains_its_own_evidence_in_both_languages",
+      "test_release_feedback.Feedback.test_uncertain_debit_stays_visible_after_the_unit_is_gone",
+      "test_release_feedback.Feedback.test_rejected_prepare_has_a_stable_reason_and_no_raw_lua_path",
+      "test_release_feedback.Feedback.test_timeout_warns_once_without_polling_or_replaying",
+      "test_release_feedback.Feedback.test_dispatch_error_invalid_receipt_and_channel_unavailable_are_distinct",
       "test_release_actions.ReleaseActions.test_empty_expedition_request_cannot_spawn_a_team",
       "test_release_actions.ReleaseActions.test_trained_team_survives_the_retired_request_and_dispatches_once",
       "test_release_actions.ReleaseActions.test_developer_window_is_read_only",

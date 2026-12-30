@@ -541,9 +541,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "0ad92f2b6a8b01104d65713ab61236dfecb6b3c43a47f2813ba328316bd2ba8d",
+      "sha256": "320569edbf4762ee259df6ec3b02fd6b5b9da125d0623ce90d67b3be04549e2c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
@@ -609,9 +609,9 @@
       "provenance": "S1076 moves the existing copy report notice to the read-only report owner and drops two retired startups and their inert request aliases. Simulated network isolation admission and strict current proof match the prior build."
     },
     "Mod/NetworkBridge.lua": {
-      "sha256": "be4c7d738b25434bb1dcd0df63c580d9221db178f28eb2ea5dcd1b9bb2152d4c",
+      "sha256": "4022c782947bb7a5b9f230d11b4b048441487493054a0a9986eb206a6cc31118",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/NetworkInput.lua": {
       "sha256": "e78cad76140f7be60aa07ee4773872ee0298e26dd3aa38de5e413a6a77255212",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "22c7fdeb6b4fddee96128ad8108f79cfcf96e1d4d8a4cb19dfadf088c0a95692",
+      "sha256": "e5e630f422a99a6c03fb2886c1782717a9d4c7daaa744cbba154e6f315897089",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -834,9 +834,9 @@
       "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
     },
     "Mod/Text/ExpeditionGate.sql": {
-      "sha256": "27c98dc9e5fffd24ba875735b660ad56facd3a68fa7378363cf467c5f351becf",
+      "sha256": "aa289ea6e94d6e143add0022ae3e8853e84c1cd9073e1b5c1ca794299ac3fe23",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/Text/LevelBanners.sql": {
       "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
@@ -844,9 +844,9 @@
       "provenance": "S1067/B506.533 Terra tooltip wording with explicit active, potential and pre-rounding context."
     },
     "Mod/Text/NetworkHold.sql": {
-      "sha256": "420512fd4aefa69fa1aaf4dd8fe0fc1fb4bc2fbebc1d501914d6110471055883",
+      "sha256": "476cbc7e37a9224460d9e1f2d4d4667f6b2fe78be2db3e9230946f587810d956",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B572 NET05 network hold timeout alert (Owner 2026-12-18) or build identity; S1222."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/Text/ResearchManuscript.sql": {
       "sha256": "d311c675bb082d8aed7b07e2e7760034c2cb1a8b0a23897e13288bf553ec9b29",
@@ -864,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "c11717e83a2bcdec98d44f5ba4db9b8f5993244eb42b0eb2e2cc3e2d5e010d6c",
+      "sha256": "17a4e339fd28efd2c23bf7d43cb353936d9d63a5ee741ca2b28942325c372ab8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1338,14 +1338,14 @@
       "provenance": "B273 S3 approved ordered startup/callback/adapter failure containment and readiness latch; current commit/schema/formulas retained. Scope-specific local/static evidence; no native acceptance/deployment."
     },
     "Mod/UI/UnitPanelActions.lua": {
-      "sha256": "5f93999188256e2289e48276f26cacc3f4422093c749e0de055528f0f94e0e75",
+      "sha256": "8ae3b02a56fd1de05984f2b7e6289448fd09293d41280929b2c3544df6a5867a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/UI/UnitPanelActions.xml": {
-      "sha256": "3a2731ea36f269dc5e834061c5b27c6e27822ccab18a04e6fe946c486eb6adf6",
+      "sha256": "e2fd8353c65e380df31cc72a375059bea2e363d3d8390ca7d16fa3a9474909ef",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1063/B502.529 Terra construction and settler action copy with positional operands and original control layout."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/UI/UnitSites.lua": {
       "sha256": "06c5b40b031e0702a65b21503fc51d3d6f55696301eba0137218c3d38f492c6b",
@@ -1369,9 +1369,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UnitActions.lua": {
-      "sha256": "8b1766a17e38b15a49858dc3fb940b4fea5f91bf862ee5631e5c383d4bbab895",
+      "sha256": "d77219689af717a1de5061f0d2def306054f074547a7eb12f6e11abeff9c807c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303.",
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B329_Refactor_S7d5.md"
     },
     "Mod/UnitTargets.lua": {
@@ -1516,9 +1516,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B355_Refactor_S9b3.md"
     },
     "Mod/PlayerActionReplies.lua": {
-      "sha256": "db1420dafd88f25a4ddc516d90396a244a6a971f2bb1cee74ea4216f726e3f40",
+      "sha256": "846cee0fd1b9a7ce3891415eddd42ab90697339e66cacf7ae62b89088300f074",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B363_Refactor_S9c6a.md"
     },
     "Mod/StoreDeferredLifecycle.lua": {
@@ -1702,9 +1702,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "836fd015f62b7e21a5752dc2f85dd9173e67ba08a3612e9e89a6152a96f1d03c",
+      "sha256": "73a8974189febcecbad7d5839f28cfc08265328e2d5242291dd573a4df78aff3",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,7 +1712,7 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     }
   },
-  "source_review": "S1303 D0080 A0230. B623.651 stage 1/4. Retired the prototype commands and city-center investment. CurrentGameplay 564/564 locally. See Status #release-cleanup.",
-  "source_runtime": "B623.651 / modinfo651 develop, 320 files.",
-  "tested_source_snapshot_sha256": "06ef07f17240c4d3c61c280cfe8849f0200151eb564721bd812979a03eff9479"
+  "source_review": "S1304 D0080 A0230. B624.652 stage 2/4. Made native holds and player action feedback independent of P0. CurrentGameplay 569/569 locally. See Status #release-cleanup.",
+  "source_runtime": "B624.652 / modinfo652 develop, 320 files.",
+  "tested_source_snapshot_sha256": "32b9280aaca05fe4bc76491b1c27a695a15546077fe747ba9c0f057af5ed8001"
 }

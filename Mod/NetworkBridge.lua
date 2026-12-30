@@ -119,10 +119,9 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
    h[key]=nil
   end end
  end
- local holdLabels={NETWORK='整个专业网络',TOPOLOGY_UNKNOWN='商路尚未确认',PROOF_PENDING='商路待重新确认',CONTINUITY_ONLY='商路变化待确认',
-  QUEUED_WORK='网络更新排队中',UNKNOWN='城市事实从未确认',RETAINED='城市事实暂不可读，沿用上次',ROLE_PENDING='专业身份待确认'}
+ local function holdText(key,...)return Locale.Lookup('LOC_SPC_NOTIFICATION_NETWORK_HOLD_'..key,...)end
  local function holdName(pid,key)
-  if key=='NETWORK' then return holdLabels.NETWORK end
+  if key=='NETWORK' then return holdText('NETWORK')end
   local c=Players[pid]:GetCities():FindID(key)
   return c and Locale.Lookup(c:GetName()) or ('#'..key)
  end
@@ -131,14 +130,17 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   table.sort(out,function(a,b)if a=='NETWORK' or b=='NETWORK' then return a=='NETWORK' and b~='NETWORK' end;return a<b end)
   return out
  end
- -- One player-visible line; nil when nothing is overdue.
- function d.OverdueText(pid)
-  local keys=overdueKeys(pid);if #keys==0 then return nil end
+ -- Include the same city, start turn and reason in the native warning itself.
+ local function holdSummary(pid,keys)
   local parts={}
   for _,key in ipairs(keys)do local v=holds[pid][key]
-   parts[#parts+1]=holdName(pid,key)..'（自第'..v.since..'回合，'..(holdLabels[v.reason] or v.reason)..'）'
+   parts[#parts+1]=holdText('DETAIL',holdName(pid,key),v.since,holdText(v.reason))
   end
-  return '严重：以下网络保留已超过一个完整回合未确认，相关网络加成为上次结果，未对账。这是需要排查的问题，请保留日志。\n'..table.concat(parts,'；')
+  return holdText('SUMMARY',table.concat(parts,'[NEWLINE]'))
+ end
+ function d.OverdueText(pid)
+  local keys=overdueKeys(pid);if #keys==0 then return nil end
+  return (holdSummary(pid,keys):gsub('%[NEWLINE%]','\n'))
  end
  local NOTICE='NOTIFICATION_SPC_NETWORK_HOLD_OVERDUE'
  -- A hold started in turn T and still present when turn T+2 activates has lasted all of T+1.
@@ -155,12 +157,11 @@ function SPCNetworkBridge.Start(P,shared,reportTrace,stateTrace,holdTrace,onRout
   end
   if #fresh==0 then return end
   table.sort(fresh,function(a,b)if a=='NETWORK' or b=='NETWORK' then return a=='NETWORK' and b~='NETWORK' end;return a<b end)
-  local names={};for _,key in ipairs(fresh)do names[#names+1]=holdName(pid,key)end
   -- Located like the other mod notification (S1185): the first city, else the capital.
   local cities=Players[pid]:GetCities()
   local at=fresh[1]~='NETWORK' and cities:FindID(fresh[1]) or cities:GetCapitalCity()
-  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),Locale.Lookup('LOC_SPC_NOTIFICATION_NETWORK_HOLD_MESSAGE'),
-   Locale.Lookup('LOC_SPC_NOTIFICATION_NETWORK_HOLD_SUMMARY',table.concat(names,'、')),at and at:GetX() or -1,at and at:GetY() or -1)
+  NotificationManager.SendNotification(pid,DB.MakeHash(NOTICE),holdText('MESSAGE'),
+   holdSummary(pid,fresh),at and at:GetX() or -1,at and at:GetY() or -1)
  end
  local function copy(v)
   if type(v)~='table' then return v end

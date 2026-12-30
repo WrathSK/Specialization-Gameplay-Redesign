@@ -5,6 +5,9 @@ activates (all of T+1 passed) is overdue. Real NetworkBridge + NetworkInput.
 Topology: source 4 -> hub 2 -> receivers 1 and 5. LOCAL only.
 """
 import unittest
+from functools import lru_cache
+from xml.etree import ElementTree as ET
+from test_current_localization import localized_rows
 from lupa.lua55 import LuaRuntime
 from refactor_harness import EF_DOUBLE_METHODS
 from test_culture_network import ADAPT, BASE, M
@@ -14,15 +17,24 @@ STUBS = r"""
 notes={};traces={}
 NotificationManager={SendNotification=function(pid,h,m,s,x,y)notes[#notes+1]={pid=pid,hash=h,message=m,summary=s,x=x,y=y}end}
 DB={MakeHash=function(s)return s end}
-Locale={Lookup=function(k,...)local a={...};return k..(a[1] and ('|'..tostring(a[1])) or '')end}
+Locale={Lookup=function(k,...)
+ local args={...}
+ return ((translations[k] or k):gsub('{(%d+)[^}]*}',function(i)return tostring(args[tonumber(i)])end))
+end}
 function turnTo(n)turn=n;fire('PlayerTurnActivated',0)end
 function last(name)for i=#traces,1,-1 do if traces[i].stage==name then return traces[i].row end end end
 function stages(name,key)local n=0;for _,t in ipairs(traces)do if t.stage==name and (key==nil or t.row.holdKey==key)then n=n+1 end end;return n end
 """
 
 
-def runtime(packet=True, *, observer='capture'):
+@lru_cache(None)
+def texts():
+    return localized_rows(ET.parse(M/'SpecializationP0.modinfo'), 'InGameActions')
+
+
+def runtime(packet=True, *, observer='capture', language='zh_Hans_CN'):
     l = LuaRuntime(unpack_returned_tuples=True)
+    l.globals().translations = l.table_from(texts()[language])
     l.execute(BASE); l.execute(ADAPT); l.execute(EF_DOUBLE_METHODS); l.execute(STUBS)
     l.globals().include = lambda name: l.execute((M/(name+'.lua')).read_text())
     l.execute((M/'NetworkBridge.lua').read_text())

@@ -54,6 +54,15 @@ local function actionReady()
  if not sameChannel(m)then return true end -- one explicit invalidation, never replay
  local ok,value=pcall(m.has,m.owner,m.token);return not ok or value==true
 end
+local function actionText(code)return Locale.Lookup('LOC_SPC_UNIT_ACTION_'..code)end
+local function dismiss()Controls.ActionWarning:SetHide(true)end
+-- Independent of the reparented unit buttons. The source unit may already be gone.
+local function warn(code)
+ local message=actionText(code)
+ Controls.ActionWarningText:SetText(message)
+ Controls.ActionWarning:SetHide(false)
+ return message
+end
 local function consumeAction()
  local m=pendingMeta;if not m or not actionReady()then return false end
  local localOwner=Game.GetLocalPlayer()
@@ -63,7 +72,14 @@ local function consumeAction()
   and row.action==m.action and row.unitID==m.unitID and row.epoch==m.epoch
   and row.version==P.VERSION and type(row.text)=='string'and not stopped and sameChannel(m)
  clearAction() -- release before controls/notify can reenter
- feedback=valid and row.text or '操作结果暂不可确认；请查看诊断，不要重复确认。'
+ if stopped or localOwner~=m.owner then return true end
+ if valid then
+  feedback=row.text
+  local outcome=row.outcome
+  if outcome.status=='REJECTED'then warn(outcome.reason)
+  elseif outcome.status=='HELD'then warn('UNCONFIRMED')
+  elseif outcome.status=='BUSY'then warn('BUSY')end
+ else feedback=warn('UNCONFIRMED')end
  ExposedMembers.SPC_UnitPanelStatus=feedback
  if valid then print('[SPC][B045][PANEL_RESULT] '..feedback)end
  view=nil;clearView();dirty=true
@@ -167,9 +183,9 @@ local function dispatch(confirm)
  if not shared or shared.Version~=P.VERSION or not channel or channel.version~=P.VERSION
   or channel.scope~='UNIT_ACTION'or type(channel.epoch)~='number'or type(channel.Has)~='function'
   or type(channel.Take)~='function'or type(channel.Discard)~='function'then
-  ExposedMembers.SPC_UnitPanelStatus='操作结果通道尚未就绪；未发送操作。';return
+  ExposedMembers.SPC_UnitPanelStatus=warn('NOT_SENT');return
  end
- clearView()
+ dismiss();clearView()
  pending=P.VERSION..':PANEL:'..turn..':'..ExposedMembers.SPC_P0_UISequence;elapsed=0;renderDirty=true
  local action=confirm and 'UNIT_ACTION_CONFIRM'or 'UNIT_ACTION_PREPARE'
  pendingMeta={owner=owner,unitID=id,token=pending,action=action,backend=shared,channel=channel,
@@ -179,8 +195,12 @@ local function dispatch(confirm)
   {OnStart='SPC_P0_Request',Action=action,UnitID=id,Token=pending,PlanToken=p and p.token,
    ReplyChannel='UNIT_ACTION',ReplyEpoch=channel.epoch})
  if stopped or not sameIdentity(pendingMeta,attempt)then return end -- an older send cannot clear a later action
- feedback=ok and '正在处理，请稍候。' or '请求未送达，请查看日志。'
- if not ok then print('[SPC][B043][PANEL_ERROR] '..tostring(err));clearAction()end
+ if ok then feedback=actionText('PROCESSING')
+ else
+  clearAction()
+  print('[SPC][B043][PANEL_ERROR] '..tostring(err))
+  feedback=warn('UNCONFIRMED');ExposedMembers.SPC_UnitPanelStatus=feedback
+ end
 end
 local function refresh()
  if not parent then
@@ -230,15 +250,15 @@ local function refresh()
  end
  parent:CalculateSize();parent:ReprocessAnchoring()
 end
--- The existing scalar timeout also releases its bounded reply slot. It performs
--- no game reads, reply polling, request, render or time-based retry.
+-- The existing timeout releases the slot and shows one warning at the threshold.
+-- No game reads, reply polling, panel refresh, request or retry on ticks.
 local function tick(dt)
  clock=clock+dt
  if pending then
   elapsed=elapsed+dt
   if elapsed>10 then
    clearAction();view=nil;clearView();renderDirty=true
-   feedback='等待结果超时；请查看专业化诊断中的移民 / 施工队，不要重复确认。'
+   feedback=warn('TIMEOUT')
    ExposedMembers.SPC_UnitPanelStatus=feedback
   end
  end
@@ -275,6 +295,7 @@ local function bind(name,fn)
 end
 ContextPtr:SetInitHandler(function()
  stopped=false;ContextPtr:SetHide(false)
+ Controls.ActionWarningClose:RegisterCallback(Mouse.eLClick,dismiss)
  for _,name in ipairs({'CityProductionChanged','CityProductionUpdated','CityProductionCompleted','CityBuildQueueChanged',
   'DistrictBuildProgressChanged','DistrictRemovedFromMap','PlayerTurnActivated'})do bind(name,mark)end
  local capacity=P.Field(LuaEvents,'SPC_ManagementCapacityChanged');if capacity and capacity.Add then capacity.Add(mark);hooks[#hooks+1]={capacity,mark}end
@@ -285,14 +306,14 @@ ContextPtr:SetInitHandler(function()
  bind('UnitTeleported',function()selectedChanged()end)
  bind('UnitSelectionChanged',selectedChanged)
  bind('InterfaceModeChanged',function()signal();pump()end)
- bind('LocalPlayerChanged',function()clearAction();backend=nil;signal();pump()end)
- bind('LoadScreenClose',function()clearAction();backend=nil;signal();pump()end)
+ bind('LocalPlayerChanged',function()dismiss();clearAction();backend=nil;signal();pump()end)
+ bind('LoadScreenClose',function()dismiss();clearAction();backend=nil;signal();pump()end)
  bind('GameCoreEventPublishComplete',pump);bind('GameCoreEventPlaybackComplete',pump)
  Controls.PrepareButton:RegisterCallback(Mouse.eLClick,function()dispatch(false)end)
  Controls.ConfirmButton:RegisterCallback(Mouse.eLClick,function()dispatch(true)end)
  ContextPtr:SetUpdate(tick);pump()
 end)
 ContextPtr:SetShutdown(function()
- stopped=true;clearAction();view=nil;clearView();ContextPtr:ClearUpdate();Controls.ActionGroup:SetHide(true)
+ stopped=true;dismiss();clearAction();view=nil;clearView();ContextPtr:ClearUpdate();Controls.ActionGroup:SetHide(true)
  for _,h in ipairs(hooks)do h[1].Remove(h[2])end
 end)

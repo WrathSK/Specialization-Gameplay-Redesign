@@ -714,3 +714,42 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LO
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_PRICE_ONE','{1} [ICON_Amenities] Amenity');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_NETWORK_VERIFYING','效果待确认');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_NETWORK_VERIFYING','Pending');
+
+-- Player-facing action feedback remains available without the developer panels.
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_MOVE_TO_LEGAL_TARGET','请将移民移到本城的专业区域，或将施工队移到当前施工目标。'),
+('en_US','LOC_SPC_UNIT_ACTION_MOVE_TO_LEGAL_TARGET','Move the Settler to the city’s specialization district or the Crew to the current construction site.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_MOVE_SETTLER_TO_IDENTITY_DISTRICT','请将移民移到本城已确定专业的区域。'),
+('en_US','LOC_SPC_UNIT_ACTION_MOVE_SETTLER_TO_IDENTITY_DISTRICT','Move the Settler to the district that defines this city’s specialization.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_POTENTIAL_CAP_4','专业潜力已达到 IV 级，无需继续投资。'),
+('en_US','LOC_SPC_UNIT_ACTION_POTENTIAL_CAP_4','Specialization potential is already at level IV. No further investment is needed.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_PREPARE_THIS_UNIT_FIRST','请先为当前单位准备操作。'),
+('en_US','LOC_SPC_UNIT_ACTION_PREPARE_THIS_UNIT_FIRST','Prepare the selected unit’s action first.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_PREVIEW_TOKEN_CHANGED','准备内容已变化，请重新准备。'),
+('en_US','LOC_SPC_UNIT_ACTION_PREVIEW_TOKEN_CHANGED','The preview has changed. Prepare the action again.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_TARGET_CHANGED_PREPARE_AGAIN','施工目标或进度已变化，请重新准备。'),
+('en_US','LOC_SPC_UNIT_ACTION_TARGET_CHANGED_PREPARE_AGAIN','The construction target or progress has changed. Prepare the action again.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_CREW_SOURCE_UNAVAILABLE','无法确认施工队的来源城市。请暂停操作并保留游戏日志。'),
+('en_US','LOC_SPC_UNIT_ACTION_CREW_SOURCE_UNAVAILABLE','The Crew’s home city could not be verified. Stop here and keep the game logs.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_CREW_WONDER_REQUIRED','施工队只能用于当前正在建造的奇观。'),
+('en_US','LOC_SPC_UNIT_ACTION_CREW_WONDER_REQUIRED','The Crew can only work on a Wonder that is under construction.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_CREW_PAID_FORMATION_REQUIRED','请从工业城市的生产列表组建施工队。'),
+('en_US','LOC_SPC_UNIT_ACTION_CREW_PAID_FORMATION_REQUIRED','Train a Crew from an industrial city’s production list.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_CREW_REQUIRES_EXACTLY_ONE_CHARGE','施工队的劳动力异常。请暂停操作并保留游戏日志。'),
+('en_US','LOC_SPC_UNIT_ACTION_CREW_REQUIRES_EXACTLY_ONE_CHARGE','The Crew has an unexpected number of charges. Stop here and keep the game logs.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_MOVE_CIVILIAN_OFF_CITY_CENTER','请先将平民单位移出市中心。'),
+('en_US','LOC_SPC_UNIT_ACTION_MOVE_CIVILIAN_OFF_CITY_CENTER','Move the civilian unit out of the City Center first.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_ACTION_REJECTED','当前无法执行这项操作。请保留游戏日志以便排查。'),
+('en_US','LOC_SPC_UNIT_ACTION_ACTION_REJECTED','This action is unavailable. Please keep the game logs.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_BUSY','上一项操作仍在处理中，请勿重复提交。'),
+('en_US','LOC_SPC_UNIT_ACTION_BUSY','An action is still in progress. Do not submit it again.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_NOT_SENT','单位操作尚未就绪，本次请求未发送。'),
+('en_US','LOC_SPC_UNIT_ACTION_NOT_SENT','Unit actions are unavailable. No request was sent.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_UNCONFIRMED','单位操作结果尚未确认。请勿重复提交。请核对单位和城市状态，并保留游戏日志。'),
+('en_US','LOC_SPC_UNIT_ACTION_UNCONFIRMED','Unit action unconfirmed. Do not submit again. Check the unit and city and keep the game logs.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_TIMEOUT','等待单位操作结果超时。请勿重复提交。请核对单位和城市状态，并保留游戏日志。'),
+('en_US','LOC_SPC_UNIT_ACTION_TIMEOUT','No reply to the unit action. Do not submit again. Check the unit and city and keep the game logs.'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_PROCESSING','正在处理单位操作，请稍候。'),
+('en_US','LOC_SPC_UNIT_ACTION_PROCESSING','Processing unit action…'),
+('zh_Hans_CN','LOC_SPC_UNIT_ACTION_DISMISS','关闭'),
+('en_US','LOC_SPC_UNIT_ACTION_DISMISS','Close');

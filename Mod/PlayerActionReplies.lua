@@ -40,7 +40,7 @@ function SPCPlayerActionReplies.New(epoch,version,scope)
   if not d.Accepts(pid,p)then return false,'STALE_OR_INVALID_REQUEST'end
   if #value>200000 then return false,'TEXT_BUDGET'end
   local result
-  if outcome~=nil then result={status=outcome.status,kind=outcome.kind,phase=outcome.phase}end
+  if outcome~=nil then result={status=outcome.status,kind=outcome.kind,phase=outcome.phase,reason=outcome.reason}end
   return put(pid,p,{text=value,outcome=result})
  end
  function d.PublishView(pid,p,view)
