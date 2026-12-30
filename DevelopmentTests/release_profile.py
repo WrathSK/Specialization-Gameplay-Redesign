@@ -117,20 +117,20 @@ def inventory(reduced):
 
 
 def data():
-    # Check the old object definitions for retirement and the B626 city additions separately.
+    # Check object definitions for exact withdrawal and the city additions independently.
     lua = LuaRuntime()
     lua.execute((MOD / 'CultureMeaningModel.lua').read_text())
     model = lua.globals().SPCCultureMeaningModel
-    owned = set(model.Owned.values())
-    active = set()
-    for kind in model.ActiveWriteYields.values():
-        for value in range(1, model.FinalLimits[kind] + 1):
-            parts = model.Parts(kind, value)
-            assert len(parts) == 1
-            active.add(parts[1])
-    assert len(owned) == 92 and len(active) == 55 and active < owned
-    live = set(model.WorkProjection().live.values())
-    assert len(live) == 101 and not live & owned
+    retired = set(model.Retired.values())
+    live = set(model.Live.values())
+    assert len(retired) == 92 and len(live) == 101 and not live & retired
+    assert len(model.Owned) == 193 and set(model.Owned.values()) == retired | live
+    assert len(model.Domains) == 9 and len(model.WriteYields) == 6
+    # Keep the original 55 final-value definitions under test after retiring the writer.
+    previous = {f'BUILDING_SPC_MEANING_PROBE_{kind}_VALUE_{n}'
+                for kind, top in dict(SCIENCE=5, PRODUCTION=10, GOLD=30, FOOD=5, FAITH=5).items()
+                for n in range(1, top + 1)}
+    assert len(previous) == 55 and previous < retired
     sql = {}
     for hd, key in ((False, 'SPC_OFFICIAL_DB'), (True, 'SPC_HD_DB')):
         with closing(assembly.snapshot(key)) as db:
@@ -140,16 +140,18 @@ def data():
             files = assembly.replay(db, hd, assembly.ASSEMBLY_ACTIONS | {'SPC_MeaningYields'} if hd else None)
             assert len(files) == (13 if hd else 55)
             condition = " WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_PROBE_*'"
-            assert owned == {n for n, in db.execute('SELECT BuildingType FROM Buildings' + condition)}
+            assert retired == {n for n, in db.execute('SELECT BuildingType FROM Buildings' + condition)}
             pairs = assembly.rows(db, 'SELECT BuildingType,ModifierId FROM BuildingModifiers' + condition)
-            selected = sorted((n, m) for n, m in pairs if n in active)
-            assert len(selected) == 385 and all(sum(b == n for b, _ in selected) == 7 for n in active)
-            trial = sorted(assembly.rows(db, "SELECT BuildingType,ModifierId FROM BuildingModifiers WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_CITY_*'"))
-            assert trial == sorted((name, name) for name in live)
+            kinds = ('WRITING', 'MUSIC', 'SCULPTURE', 'PORTRAIT', 'LANDSCAPE', 'RELIGIOUS', 'ARTIFACT')
+            assert sorted(pairs) == sorted((n, n.removeprefix('BUILDING_')+'_'+k) for n in retired for k in kinds)
+            selected = sorted((n, m) for n, m in pairs if n in previous)
+            assert len(selected) == 385 and all(sum(b == n for b, _ in selected) == 7 for n in previous)
+            current = sorted(assembly.rows(db, "SELECT BuildingType,ModifierId FROM BuildingModifiers WHERE BuildingType GLOB 'BUILDING_SPC_MEANING_CITY_*'"))
+            assert current == sorted((name, name) for name in live)
             assert len(assembly.rows(db, "SELECT BuildingType FROM Buildings WHERE BuildingType GLOB 'BUILDING_SPC_INSPIRE_PROBE_*'")) == 4
             assert len(assembly.rows(db, "SELECT UnitType FROM Units WHERE UnitType GLOB 'UNIT_SPC_EXPEDITION*'")) == 3
             sql[key] = dict(inputs=files, db=assembly.DB_SHA256[key], legacy_meaning_links=len(selected),
-                            meaning_links=len(trial), links_sha256=sha256(json.dumps([selected, trial]).encode()).hexdigest())
+                            meaning_links=len(current), links_sha256=sha256(json.dumps([sorted(pairs), current]).encode()).hexdigest())
     text = {}
     for actions in ('InGameActions', 'FrontEndActions'):
         rows = localization.localized_rows(XML, actions)

@@ -10,11 +10,11 @@ Authority: Spec D0036 Culture节 → Culture_D0029.contracts.work_pool；A0161/D
 [Status](../../Status/Specialization_P0_Status.md#current-authoritative-state) identifies the current build. The B147 and B173 evidence below predates the B626 trial.
 
 <a id="work-placements"></a>
-### B626 work placements
+### B627 work placements
 
-[DialogueRefresh](../../../Mod/UI/DialogueRefresh.lua) uses the existing dirty collection. The trial reads the native theme flag once per occupied building. Each serialized placement includes the owning city ID, building index, zero-based slot, work instance ID, type and that flag. [GreatWorkFacts](../../../Mod/GreatWorkFacts.lua) enforces the wire format, reference, unique slots and IDs, and one flag per building. The completion sample for Dialogue continues to use the existing catalogue without any theme dependency.
+[DialogueRefresh](../../../Mod/UI/DialogueRefresh.lua) uses the existing dirty collection. The background reader samples the native theme flag once per occupied building. B627 retains the B626 six-field format as the only accepted format. Each serialized placement includes the owning city ID, building index, zero-based slot, work instance ID, type and that flag. [GreatWorkFacts](../../../Mod/GreatWorkFacts.lua) enforces the wire format, reference, unique slots and IDs, and one flag per building. The completion sample for Dialogue continues to use the existing catalogue without any theme dependency.
 
-The producer builds a layout signature from eligible works. A placement subscription receives both ordinary summary changes and layout changes. Only [Meaning](P0_L2_Meaning.md#meaning-work-trial) opts in. It rereads the current detached placements through `Summary(pid,cid,true)`. No placement history is replayed. The ordinary callbacks still use the scalar summary, and all consumers keep the same delivery tickets, lifecycle and error reporting. Availability changes still reach the ordinary consumers even if counts happen to match.
+The producer builds a layout signature from eligible works. A placement subscription receives both ordinary summary changes and layout changes. Only [Meaning](P0_L2_Meaning.md#meaning-by-work) opts in. It rereads the current detached placements through `Summary(pid,cid,true)`. No placement history is replayed. The ordinary callbacks still use the scalar summary, and all consumers keep the same delivery tickets, lifecycle and error reporting. Availability changes still reach the ordinary consumers even if counts happen to match.
 
 ## 馆藏消费者通知（B173）
 

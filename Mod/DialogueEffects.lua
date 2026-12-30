@@ -3,7 +3,6 @@ include('SafeCallbacks')
 -- B177: saved city history -> current Tourism-only technical fallback.
 -- No new persistence. One final-value carrier; no stacked bit multipliers.
 include('DialogueProjectModel')
-include('CultureMeaningModel')
 include('GreatWorkCatalog')
 include('NetworkInput')
 SPCDialogueEffects={}
@@ -80,7 +79,7 @@ function SPCDialogueEffects.Start(P,shared)
     if eligibility=='INELIGIBLE' then project(c,0)end
    end end end
    -- Reuse the reviewed category-coverage proof, once per loaded game.
-   coverage=SPCCultureMeaningModel.RecipientCoverage(P)
+   coverage=SPCGreatWorkCatalog.RecipientCoverage(P)
    d.ready=true
   end)
   d.initializing=false

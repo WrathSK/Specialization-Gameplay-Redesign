@@ -1,9 +1,9 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1311
-Implementation Build: develop B626.654 / modinfo654. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0232
+Status Revision: S1312
+Implementation Build: develop B627.655 / modinfo655. Installed temporary B626.654 / modinfo654. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0233
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
 Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
@@ -13,14 +13,28 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | The Owner accepted the [B626 New Orleans run](#b626-meaning-acceptance). Two Writings show the original 4 Science and 6 more from 意义延展. Keep the [remaining trial checks](Playtest_Backlog.md#meaning-work-trial) separate. |
-| Source and installation | Develop and the [temporary installation](#b626-playtest) match B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
+| Objective | [B627.655](#b627-meaning) adopts per-work Meaning for all nine domains and six yields, including Culture from Government Plaza and Diplomatic Quarter. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
+| Source and installation | Develop is B627.655 / modinfo655. The [temporary installation](#b626-playtest) remains B626.654 / modinfo654 from [75f6cd4a](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/75f6cd4aab67c25b4ba7e36e58fd0a6f6e86dc1c). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B626.654-75f6cd4-playtest.json` (`DEVELOP_ACTIVE`). Both the stable recovery copy and the outgoing B621 package were verified. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | The Amphitheater card, Science attribution and gallery total agree at IV. The trace confirms the level changes. Independent city settlement, the two-building comparison, slot tooltips, movement and theming remain open. No repeat of the accepted view requested. |
+| Owner test | [Remaining comparisons](Playtest_Backlog.md#meaning-work-trial) cover independent city settlement, Culture, two buildings, slot tooltips, movement, withdrawal and theming. No repeat of the accepted Science view requested. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | B626.654 remains installed. This review records evidence only. No adoption decision, implementation, deployment, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Local validation of the approved migration. No installation change, game launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b627-meaning"></a>
+### Meaning for all nine domains (S1312)
+
+**B627.655 · 2026-12-30 · LOCAL_SIMULATION_PASS · USER_GAME_TEST_REQUIRED.** After the [B626 observation](#b626-meaning-acceptance), the Owner requested full adoption of the tested mechanism, explicitly including Culture. [D0079](../Design/Culture.md#意义延展) already covers the nine domains and six yields. [A0233](../Architecture/v2/P0_L2_Meaning.md#meaning-by-work) replaces the two selectable paths with one. The B626 playtest had already selected the nine-domain path. Culture is counted once.
+
+- **Application.** The [writer](../../Mod/CultureMeaning.lua) requests placements and theme status for eligible cities from the [collection](../../Mod/GreatWorkFacts.lua). Current specialization, confirmed works and Shared D remain authoritative. The [model](../../Mod/CultureMeaningModel.lua) floors each domain independently. Two unthemed works with Government Plaza D3 and Diplomatic Quarter D3 receive (1 + 1) × 2 = **4 Culture**. The gallery reuses the confirmed result. Dialogue retains its Tourism coverage check in the catalogue. It does not amplify these additions.
+- **Retirement.** The 101 city parts are the only positive write targets. Keep all 92 earlier definitions for withdrawal. The load and ownership paths cover both sets. No new save authority, polling, recovery path, HD edit or deployment. A failed partial withdrawal preserves the first write error and records the secondary error separately. This fault injection verifies diagnostics only.
+- **Local checks.** [42 focused cases](../../DevelopmentTests/test_meaning_by_work.py) across six modules and 32 additional cases passed, with overlap with CurrentGameplay. The production chain responded to depth changes without another collection. Two unthemed Writings gave 4 → 2 → 0 → 2 → 4 → 8 → 12 added Culture as the two depths changed, then 0 → 12 on loss and return of IV. The Oxford comparison gave 8 themed and 4 unthemed, at equal work and era counts. The [Shared D comparison](../../DevelopmentTests/test_shared_d_fact_read.py) preserves the frozen calculation with explicit domain and earlier contract deltas.
+- **Independent comparison.** With Lua 5.1, compared the B626 enabled model at `f7eba5b8` with B627 and separate integer formulas. Varied each single-source depth and all pairs of like-yield depths from 0 to 10, plus all domains at 10. Four synthetic work layouts included 0%, 100%, 200% and mixed themes. All 1,588 nonempty plans, per-work and building amounts, city totals and encoded parts matched. The ownership and withdrawal sets also matched.
+- **UI check.** Read the B626 cache without changing it. The two Qu Yuan Writings each contribute 2 native Culture and the HD Amphitheater adds 2 each. Supplied this subtotal of 8 to the installed base and Great Works Viewer Lua slot, tooltip and accumulator functions with Gathering Storm and HD support in memory. On both hosts III → IV → III → IV showed **8 → 12 → 8 → 12** on the card and in the total. Both work tooltips retained their original contents and showed +2 with both source names at IV. A separate synthetic third slot stayed empty. The native yield getters, controls and input events were simulated. These checks cannot establish rendering or turn settlement.
+- **Historical controls.** The B164 catalogue revision assertion passes at `e09ba9b8` and the old implicit restart assertion passes at `55e1ea13` (B548). Both already fail on unmodified `f7eba5b8` before this migration. Keep those historical expectations separate. Current tests use effective depth and [explicit session shutdown](../../DevelopmentTests/test_great_work_delivery.py).
+- **CurrentGameplay.** All 586 cases passed under Lua 5.1 with stable inputs, no skips and no new static alarms. The first run detected a changing test input and was excluded. Final run `local/refactor/CurrentGameplay-d2787a4b845745849dd07f6651bdf3d7/closure.json`, 946 inputs, SHA-256 `7621498cb94d1799b5a84de600e516b9a3c4fa1cc71ec20f80c2c7b90505d89f`.
+- **Next.** [Native checks](Playtest_Backlog.md#meaning-work-trial) remain open for independent settlement, Culture, theming, moves, withdrawal and UI. The accepted B626 Science example retains its original scope.
 
 <a id="b626-meaning-acceptance"></a>
 ### Meaning in the New Orleans Amphitheater (S1311)

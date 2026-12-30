@@ -17,9 +17,9 @@ Document Owner: Codex
 
 Use [trigger evidence](../Specialization/Workflow/README.md#audit-findings-and-trigger-evidence) to record which modules ran, which native responses or orders were injected, and what was actually observed. Report each set of results separately and avoid adding overlapping checks. For example, [B580 at S1244](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/88f5e73dcf3291655d55c76732ddbd7cfd3a25b9/Specialization/Status/Specialization_P0_Status.md#b580-plan) records overlapping current and targeted checks, a separate historical comparison and pending native verification.
 
-### Per-work Meaning trial
+### Meaning on individual Great Works
 
-Run `python3 -B -m unittest test_meaning_by_work` with the dependencies above, `DevelopmentTests` on `PYTHONPATH`, and the same two pinned databases as the candidate comparison. The [trial suite](test_meaning_by_work.py) exercises background collection, scoped delivery, the active city projection, native health, reload and a gallery host double. Its Lua methods run in CurrentGameplay. The separate `Profiles` check requires both database snapshots. A card sum, a verified building and a credit to the player are distinct observations. See the [native test](../Specialization/Status/Playtest_Backlog.md#meaning-work-trial).
+Run `python3 -B -m unittest test_meaning_by_work` with the dependencies above, `DevelopmentTests` on `PYTHONPATH`, and the two pinned databases used in the candidate comparison. The [suite](test_meaning_by_work.py) exercises the production collection and city writer, separate Culture sources, same-count theme and slot changes, transfer, reload and all 92 old IDs. The gallery double checks both languages. It supplies the original Culture subtotal and verifies the visible total and each work's contribution through III and IV. Its Lua cases run in CurrentGameplay. The separate `Profiles` check verifies both databases. Only [in-game testing](../Specialization/Status/Playtest_Backlog.md#meaning-work-trial) can establish player settlement and actual rendering.
 
 ### Local candidate comparison
 

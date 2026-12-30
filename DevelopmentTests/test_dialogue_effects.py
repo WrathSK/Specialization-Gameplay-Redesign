@@ -97,7 +97,7 @@ class Effects(unittest.TestCase):
     def test_collection_unknown_empty_and_restored(self):
         l=self.runtime();l.execute("a.worksUnknown=true;one();assert(total(a)==5 and effects.errors['0:1']);a.worksUnknown=false;a.workCount=0;one();assert(total(a)==0);a.workCount=2;one();assert(total(a)==5)")
     def test_real_transport_ack_and_meaning_unchanged(self):
-        l=self.runtime(real=True);l.execute("sample(1,1,1);assert(total(a)==5);local n=finalAmount(a,'SCIENCE');sample(2,2,1);assert(total(a)==5 and finalAmount(a,'SCIENCE')==n);assert(dialogue.seq[0]==2 and shared.GreatWorkFacts.ack==2);assert(not pcall(dialogue.HoldMeaningProbe,0,a,100))")
+        l=self.runtime(real=True);l.execute("sample(1,1,1);assert(total(a)==5);local n=finalAmount(a,'SCIENCE');sample(2,2,1);assert(total(a)==5 and n==3 and meaning.records['0:1'].each.SCIENCE==n and finalAmount(a,'SCIENCE')==2*n);assert(dialogue.seq[0]==2 and shared.GreatWorkFacts.ack==2);assert(not pcall(dialogue.HoldMeaningProbe,0,a,100))")
     def test_stale_manual_ingress_is_read_only(self):
         l=self.runtime(real=True);l.execute(r"""
           sample(1,1,1)
@@ -118,7 +118,7 @@ class Effects(unittest.TestCase):
     def test_ordinary_building_event_does_not_rescan_history_and_damage_recovers(self):
         l=self.runtime();l.execute("local read=shared.CityProgressionStore.DialogueState;local n=0;shared.CityProgressionStore.DialogueState=function(...)n=n+1;return read(...)end;fire('CityBuildingsChanged',0,1);assert(n==0);local id=GameInfo.Buildings.BUILDING_SPC_DIALOGUE_TOTAL_5.Index;a.pillaged[id]=true;fire('CityBuildingsChanged',0,1);assert(n==1 and total(a)==5 and not a.pillaged[id])")
     def test_unknown_recipient_metadata_blocks_before_projection(self):
-        l=self.runtime(boot=False);l.execute("SPCCultureMeaningModel.RecipientCoverage=function()return {status='BLOCKED_LOADED_SET'}end;boot();assert(total(a)==0 and effects.errors['0:1']:find('CATALOG_UNVERIFIED'))")
+        l=self.runtime(boot=False);l.execute("SPCGreatWorkCatalog.RecipientCoverage=function()return {status='BLOCKED_LOADED_SET'}end;boot();assert(total(a)==0 and effects.errors['0:1']:find('CATALOG_UNVERIFIED'))")
     def test_database_covers_each_legal_total_only_tourism_and_seven_categories(self):
         d=self.sql;eras=d.execute('SELECT COUNT(*) FROM Eras').fetchone()[0]
         values=[r[0]for r in d.execute('SELECT Bonus FROM SPC_DialogueTotals ORDER BY Bonus')]

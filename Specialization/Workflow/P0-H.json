@@ -10,15 +10,15 @@
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0232",
-    "status": "S1311",
-    "runtime": "B626.654 / modinfo654",
+    "architecture": "A0233",
+    "status": "S1312",
+    "runtime": "B627.655 / modinfo655",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B626.654 remains installed. Retain the scoped Meaning acceptance. Review independent city credit, the two-building comparison and other open checks when observed. No implementation, installation, game launch, promotion or release.",
+  "goal": "B627.655 implementation complete on develop. B626.654 remains installed. Preserve the scoped Science acceptance. Verify Culture, independent city settlement, withdrawal, theming and movement when observed. No new implementation, installation, game launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Meaning for all nine domains (S1312)",
+      "reason": "Owner adoption of per-work Meaning, both Culture sources, retirement, local evidence and pending native checks"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -54,19 +60,25 @@
     {
       "path": "Specialization/Architecture/v2/P0_L2_Meaning.md",
       "kind": "section",
+      "selector": "## B627 · Meaning on individual Great Works",
+      "reason": "Current single writer, independent Culture floors, placements, gallery and exact retirement"
+    },
+    {
+      "path": "Specialization/Architecture/v2/P0_L2_Meaning.md",
+      "kind": "section",
       "selector": "## B626 · Work-level trial",
-      "reason": "Runtime impact, per-work attribution, city settlement and non-stacking boundary"
+      "reason": "Historical trial mechanism and boundary of the B626 playtest"
     },
     {
       "path": "Specialization/Architecture/v2/P0_K_Great_Work_Facts.md",
       "kind": "section",
-      "selector": "### B626 work placements",
+      "selector": "### B627 work placements",
       "reason": "Placement-aware subscription, dirty samples and preservation of summary consumers"
     },
     {
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
-      "selector": "### B626.654 Meaning on individual Great Works",
+      "selector": "### B627.655 Meaning on individual Great Works",
       "reason": "New Orleans comparison, actual credits, theming, moves and Culture"
     },
     {
@@ -605,7 +617,7 @@
     }
   ],
   "dependencies": [
-    "B626. GreatWorkFacts supplies confirmed eligible placements and native theme status. CultureMeaning reads current specialization and Shared D, owns the city adjustment and publishes the applied attribution. GreatWorksOverview consumes it without gameplay writes.",
+    "B627. GreatWorkFacts supplies accepted eligible placements and a theme flag. CultureMeaning reads current specialization and Shared D, applies all six yields and publishes work attribution after confirmation. The gallery reads the same plan. Dialogue uses the catalogue coverage proof for Tourism only.",
     "Release cleanup. Formal Expedition, UnitActions, InvestmentAction and Store keep their transaction authority. NetworkBridge supplies the warning. Optional observers may inspect confirmed outcomes only. Check the separate package against its source and registry.",
     "B622. NetworkBridge accepted view and proof revision, NetworkReception published cost and preference, effect summaries, detached PlayerActionReplies, CityPotential, InstitutionOverview and Institutions. NetworkReceptionUI sends both actions through the existing script request.",
     "F4. NetworkInput compares CultureNetwork and StandardizationEffects content on existing free and paid overlaps. NetworkReception settles independent prices and uses the ordered city receipt rules on full content and proof publications.",
@@ -638,7 +650,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
-    "B626. The former category-wide Meaning writer never runs alongside the city projection. Retain all 92 definitions for exact withdrawal. Only the new city parts change on ordinary trial updates. GWA remains retired.",
+    "B627. The 101 city parts are the sole positive Meaning targets. Keep the 92 earlier definitions for exact withdrawal. The earlier object writer and the trial switch are removed. Legacy GWA remains retired.",
     "Release cleanup. Remove test Expedition creation and destruction, developer shortcuts and old center investment. No replacement writer. Preserve real training, name binding, travel, missions, archive, strict investment site, ledger, holds and receipts.",
     "B622. NetworkReception remains the only cost writer. The existing script and Store persist the same city preference. Details replace the compact header and rows. No new project, price writer or production queue entry.",
     "F4. NetworkBridge owns comparison publication. The two source writers keep their own ledger and contribution rules. NetworkReception owns cost readback. ResearchChair and ResearchExchange retain proof-only coverage.",
@@ -661,6 +673,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B627. No new rule, persistence, fallback, save conversion, HD or game edit, deployment, launch, promotion or release. The B626 observation remains version-specific.",
     "S1311 archives the B626.654 native evidence. No adoption, gameplay change, error handling change, new deployment, promotion or release.",
     "S1310 records the completed temporary switch to B626.654. No game launch, extra replacement, Design change, promotion or release.",
     "B626. No HD or native asset edits, migration, permanent fields, fallback to object effects, Design acceptance, game launch, promotion or release. The approved temporary switch is a separate verified transaction.",
@@ -688,6 +701,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1312 B627.655 LOCAL_SIMULATION_PASS. CurrentGameplay 586/586. Both database profiles, per-work and city amounts, closure of the retired writer, real UI functions with simulated inputs, reload and ownership checks. USER_GAME_TEST_REQUIRED for independent city settlement, Culture and remaining native observations.",
     "S1311 B626.654 USER_GAME_TEST_PASS for the submitted Amphitheater case. Both gallery totals show 10 Science including 6 from Meaning. Verified the four level readings. No isolated city settlement. See Status #b626-meaning-acceptance.",
     "S1310 B626.654 temporary deployment verified. Live 322/322, stable recovery 310/310 and outgoing B621.649 backup 320/320. No pending transaction. See Status #b626-playtest. USER_GAME_TEST_REQUIRED.",
     "S1309 LOCAL_SIMULATION_PASS. Two isolated packages passed the same 366 checks, including all 30 retained UI entries. Final CurrentGameplay 583/583. Use the 322-file development package for the approved switch.",
@@ -795,12 +809,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b626-meaning-acceptance",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b627-meaning",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b626-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b626-meaning-acceptance",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b627-meaning",
       "accepted_design": "D0080",
-      "status": "USER_GAME_TEST_PASS",
-      "native_validation": "B626.654 USER_GAME_TEST_PASS for the Amphitheater Science subtotal, attribution and matching gallery total at IV. The Owner reported no issue. The trace confirms III → IV → III → IV. Separate city credit, slot tooltips, the two-building comparison and remaining cases are open. See Playtest Backlog #meaning-work-trial.",
+      "status": "LOCAL_SIMULATION_PASS",
+      "native_validation": "B627.655 USER_GAME_TEST_REQUIRED. B626.654 Owner acceptance covers the New Orleans Science view only. Check Culture, city credit, themes, movement and withdrawal separately. See Playtest Backlog #meaning-work-trial.",
       "deployment": "B626.654 / modinfo654 temporary, 322/322 MATCH at 466e92b06fb7a44141622db939517a2e1aa42a4e03f9a331af1490948f8e1818. Receipt B626.654-75f6cd4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B621.649 backups verified."
     }
   }

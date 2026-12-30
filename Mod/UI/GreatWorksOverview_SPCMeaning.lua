@@ -2,7 +2,6 @@
 -- Install at Initialize, after expansion and other tooltip overrides. Never
 -- replace the host screen, its placement handlers or its calculation of yields.
 include('RuntimeCore')
-if not SPCP0.MeaningByWork then return end
 include('NetworkInput')
 local version=SPCP0.VERSION
 local lookup=Locale.Lookup

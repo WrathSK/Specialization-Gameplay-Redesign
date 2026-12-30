@@ -51,7 +51,7 @@ local function refresh()
  end
  if not dirty then return end
  busy=true;dirty=false;local thisRevision=revision
- collect=collect or SPCGreatWorkFacts.Collector(P,P.MeaningByWork)
+ collect=collect or SPCGreatWorkFacts.Collector(P,true)
  -- Preserve the existing packet slots for the retired adjacency collection.
  local adjData,adjCount='',0
  local rows,signature,facts,refs={}, {}, {}, {};local factsCount,factsCities=0,0

@@ -149,14 +149,14 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "917dd806740cfa9e173dadf70853544c1c152c3e91cbc38d69c519a4a92c6151",
+      "sha256": "990a5536e750b25288a3b298a4e810f2539caa2348d30bc174e71d736b6c9f5b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/CultureMeaningModel.lua": {
-      "sha256": "7f0948d0272f576bcf6e56607b5e14d4afbc3de523128edf0606be63cc2d7c1a",
+      "sha256": "7548353ec2f0404410fd04ae7c3e2d2232ec599fb1c9070a13ae25bb3ba78db6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/CultureNetwork.lua": {
       "sha256": "dff0ac9155c40ce7e43f735fa1779a004cb3394d65a8dd1b2cba528c9dd16980",
@@ -462,9 +462,9 @@
       "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
-      "sha256": "7d3bf616f731248736b23ab128c79691aea07eb6d0c4ef635b28475ef05f98ea",
+      "sha256": "67d9d66e175963c217e27ec31af7e3e951ec56a72de434818261ecaec547f133",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B619.647 G3 · Collection delivery and call-local city error reporting. See Status #g3-collection-delivery."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/DialogueProjectModel.lua": {
       "sha256": "8909380cdeeac6ded73eb144a6e9cf34ed89d3d025c3bb0c20bea772bdd940b8",
@@ -546,14 +546,14 @@
       "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/GreatWorkCatalog.lua": {
-      "sha256": "c0669180efe21a4c2fd91289be9c0a1a4828ac785a3791ca1b059507cc2fec72",
-      "review_source": "Specialization/Architecture/v2/P0_K_Great_Work_Facts.md",
-      "provenance": "B147 P0-K authorized facts-only registry, scoped shared producer, independent bridge and diagnostic; targeted26 local PASS, native pending; no old writer retirement."
+      "sha256": "d351a17d001055d02552ddad7130ef4d81208682439f8d050bafd9da0a19dfce",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "7f581fc49a7e6fbe1c183ccf50cba1312bb72d167f5ff7259904fac3de0cd117",
+      "sha256": "fb102d4ec2f857afb3a79750e65d8706a6469429ff6a1ca36445bb378deca3a5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "c86f0e5f1155112047fb2c64625dde780e4db8a87f40f9d8c16bca498c5a8e4f",
@@ -788,9 +788,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "e27a4e0410e29d2859533fc08e709ad9cbcb881c50ae396bec819829e34c6827",
+      "sha256": "3d882f4913bed43d0267895ae44ae307f0e44352d529d20fdd7e5e467ee57c3d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -864,9 +864,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "13f4b2acb0fec92d031b2ca0d062c897dd2ad950f7483ea2d8cbd42b0f8fb037",
+      "sha256": "d3d754d421ca00ea17029639108ee5f0dffc9d7dac4028c4479ef9bb67af8ae7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1144,9 +1144,9 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/DialogueRefresh.lua": {
-      "sha256": "c0b88d9cb290ade52b9baecc953554559d6529956f0f35a98f7ea0aacc3a0f77",
+      "sha256": "2ac41dd75d4f81dd0d28df4747f8c62d0c89f53bab6e46a2778459f120d8a78a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/UI/DialogueRefresh.xml": {
       "sha256": "3d057cb0cace85ccbe28a3a94199e135fcb22389736c26ec411ad775e6b909a0",
@@ -1282,9 +1282,9 @@
       "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
     },
     "Mod/UI/P0Panel.xml": {
-      "sha256": "fbd5551569d573cad2d75cbd4a2208055dac9a6a4b9c9e5bab77aace4d41159b",
+      "sha256": "f21821ac5243f0b37e405aa8c74346076bcb9526d265ed0114c6bd6298fe98d9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/UI/ProjectTurnRead.lua": {
       "sha256": "bc1da1838096e017f93c61a07f9d7eeb68ff2694cd30c938d21fe478b6e8c093",
@@ -1702,9 +1702,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "401055df05fc237db0724bdaa8dad4ea777721029e645a828426b96996a7ed43",
+      "sha256": "bde0bcb3f2976c944f3f0d3a350a8b3bf5cb4ccdea8ad431d4904b36fd5ef09b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1712,17 +1712,17 @@
       "provenance": "B591.619 Trust validated Store histories and preserve the unavailable result. S1264."
     },
     "Mod/Data/CultureMeaningYields.sql": {
-      "sha256": "40c0674064ea514d3d9ecbbf888eec04cd5d156101a23e005a9070bb21824dd4",
+      "sha256": "de93b2a16518b43f4955a0ec4b8a836c9c42078187f32181426cc838b1236347",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/UI/GreatWorksOverview_SPCMeaning.lua": {
-      "sha256": "ac882e4dd0fa85caf3d7023700c628200e85af713a6a53839fec0e0f0e7ec5bc",
+      "sha256": "eb84a3d1987c34264e6aacefadc48cc39b86560624e665141b602ebb424a1a09",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B626.654 Meaning trial · Work placements, city credit and Great Works presentation. See Status #meaning-work-trial."
+      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1309 D0080 A0232. B626.654 retained the Great Works host entry and all city contributions in both package profiles. The native gate remains open.",
-  "source_runtime": "B626.654 / modinfo654 develop, 322 files.",
-  "tested_source_snapshot_sha256": "9db6a4b2d5dbffdeaeb5a6adb1185ca5f984cf5e93ea47b8edf4b65497c5f795"
+  "source_review": "S1312 D0080 A0233. B627.655 adopts per-work Meaning for nine domains and six yields. B626.654 remains installed. See Status #b627-meaning.",
+  "source_runtime": "B627.655 / modinfo655 develop, 322 files.",
+  "tested_source_snapshot_sha256": "7621498cb94d1799b5a84de600e516b9a3c4fa1cc71ec20f80c2c7b90505d89f"
 }

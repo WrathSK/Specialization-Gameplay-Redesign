@@ -1,33 +1,24 @@
 include('RuntimeWork')
 include('CultureMeaningModel')
-include('GreatWorkCatalog')
 include('CurrentSpecializationFacts')
 include('SafeCallbacks')
 include('NetworkInput')
 if not SPCLegacyCleanupCatalog then include('LegacyCleanupCatalog')end
--- B166: current derived projection only. No saved ACTIVE/yield authority.
+-- Current collection and district facts are the sole basis for the derived city and gallery amounts.
 SPCCultureMeaning={}
 function SPCCultureMeaning.Start(P,shared)
- assert(not shared.CultureMeaningProbe,'ME_PROBE_CONFLICT')
  local M=SPCCultureMeaningModel
  local d={ready=false,busy=false,records={},errors={},changes=0};shared.CultureMeaning=d
- local trial
- if P.MeaningByWork then
-  trial=M.WorkProjection()
-  d.gallery={revision=0,cities={},domains=trial.domains}
- end
+ d.gallery={revision=0,cities={},domains=M.Domains}
  local ownedIndex={}
  local health=SPCRuntimeWork.NativeHealth(P,shared,d,function(id)return ownedIndex[id]==true end,function(scope)d.MarkAudit(scope)end)
- local ids,coverage;local cleanupPending={};local owned,all={},{}
- local live=trial and trial.live or M.Owned
- for _,name in ipairs(M.Owned)do owned[name]=true;all[#all+1]=name end
- if trial then for _,name in ipairs(live)do owned[name]=true;all[#all+1]=name end end
+ local ids,bonuses;local cleanupPending={};local owned={}
+ for _,name in ipairs(M.Owned)do owned[name]=true end
  function d.IsOwnedCarrier(name)return owned[name]==true end
  local function key(pid,cid)return tostring(pid)..':'..tostring(cid) end
  -- The UI observes the very plan that was applied. No separate calculation or
  -- authority. A retained physical benefit is not a fresh placement receipt.
  local function publish(k,p)
-  if not trial then return end
   local view=d.gallery
   local old=view.cities[k]
   if p and not p.hosts then p=nil end
@@ -35,7 +26,7 @@ function SPCCultureMeaning.Start(P,shared)
   if old==p then return end
   if old and p and old.reference==p.reference and old.epoch==p.epoch and old.layout==p.layout then
    local same=true
-   for _,domain in ipairs(trial.domains)do
+   for _,domain in ipairs(M.Domains)do
     local name=domain[1]
     if old.domains[name].each~=p.domains[name].each then same=false;break end
    end
@@ -46,7 +37,7 @@ function SPCCultureMeaning.Start(P,shared)
  local function validate()
   if ids then return end
   local nextIDs,nextOwned={},{}
-  for _,name in ipairs(all)do
+  for _,name in ipairs(M.Owned)do
    local row=assert(P.Info('Buildings',name),'ME_DEFINITIONS_MISSING')
    assert((row.InternalOnly==1 or row.InternalOnly==true) and row.PrereqDistrict==(M.CarrierDistrict[name] or 'DISTRICT_CITY_CENTER') and row.CitizenSlots==0 and row.Housing==0,'ME_CARRIER_INVALID')
    nextIDs[name]=row.Index;nextOwned[row.Index]=true
@@ -56,20 +47,12 @@ function SPCCultureMeaning.Start(P,shared)
  local function installed(c,name)
   local has=P.HasBuilding(c:GetBuildings(),ids[name]);assert(type(has)=='boolean','ME_CARRIER_UNKNOWN');return has
  end
- local retired={}
- local current={}
- if not trial then
-  for _,yieldType in ipairs(M.ActiveWriteYields)do
-   for _,part in pairs(M.FinalValues[yieldType])do current[part.name]=true end
-  end
- end
- for _,name in ipairs(M.Owned)do if not current[name]then retired[#retired+1]=name end end
  local function project(c,want,expected,removeFrom)
   validate();d.writing=key(c:GetOwner(),c:GetID())
   local ok,why=pcall(function()
    local failure
    -- Same exact removal-before-add algorithm as the native-tested probe.
-   for _,name in ipairs(removeFrom or live)do
+   for _,name in ipairs(removeFrom or M.Live)do
     local good,err=pcall(function()
      local has=installed(c,name);local damaged=false
      if has and want[name]then
@@ -86,7 +69,7 @@ function SPCCultureMeaning.Start(P,shared)
     if expected then assert(c:GetOwner()==expected.owner and P.IsTestPlayer(expected.owner)
      and SPCNetworkInput.Reference(c)==expected.reference,'ME_REFERENCE_CHANGED')end
    end
-   for _,name in ipairs(live)do if want[name]then
+   for _,name in ipairs(M.Live)do if want[name]then
     currentOwner()
     if not installed(c,name)then
      health.Create(c,ids[name]);currentOwner();assert(installed(c,name),'ME_CREATE_UNCONFIRMED');d.changes=d.changes+1
@@ -113,7 +96,7 @@ function SPCCultureMeaning.Start(P,shared)
  local function prepare(c)
   retire(c)
   local _,_,eligibility=P.IsTestPlayer(c:GetOwner())
-  project(c,{},nil,eligibility~='INELIGIBLE' and retired or all)
+  project(c,{},nil,eligibility~='INELIGIBLE' and M.Retired or M.Owned)
  end
  local function ready()
   if d.ready then return true end
@@ -121,7 +104,7 @@ function SPCCultureMeaning.Start(P,shared)
   d.initializing=true
   local ok,result=pcall(function()
    validate()
-   if trial then trial.load()end
+   bonuses=M.ThemeBonuses()
    local cities={};local supported=false
    for _,player in pairs(Players)do local collection=player:GetCities();if collection then
     for _,c in collection:Members()do
@@ -133,10 +116,6 @@ function SPCCultureMeaning.Start(P,shared)
    for _,c in ipairs(cities)do
     local good,err=pcall(prepare,c)
     if not good then local k=key(c:GetOwner(),c:GetID());d.errors[k]=tostring(err):sub(1,180);cleanupPending[k]=true end
-   end
-   -- Only a category-wide modifier needs proof about every loaded definition.
-   if not trial then
-    coverage=M.RecipientCoverage(P);d.recipientStatus=coverage.status;d.recipientCount=coverage.verified
    end
    d.ready=true;return true
   end)
@@ -155,22 +134,19 @@ function SPCCultureMeaning.Start(P,shared)
    SPCCurrentSpecializationFacts.Require(shared,f,'ME_FACT_UNKNOWN',k)
    local w
    if M.Eligible(f) then
-    w=shared.GreatWorkFacts.Summary(pid,c:GetID(),P.MeaningByWork)
+    w=shared.GreatWorkFacts.Summary(pid,c:GetID(),true)
     if w then assert(w.reference==reference,'ME_WORKS_REFERENCE_CHANGED')end
    end
-   local plan=M.Plan(f,w,nil,trial)
+   local plan=M.Plan(f,w)
    if plan.status=='NEEDS_DEPTH'then
-    if not trial then assert(coverage and coverage.status=='VERIFIED_LOADED_SET','ME_RECIPIENT_CATALOG_UNVERIFIED')end
-    if plan.count==0 then plan.status='READY'
-    else plan=M.Plan(f,w,shared.DistrictCompleteness.ReadFacts(pid,c,f.token),trial)end
+    M.ApplyDepth(plan,shared.DistrictCompleteness.ReadFacts(pid,c,f.token))
+    M.Attribute(plan,w,bonuses)
     plan.epoch=shared.GreatWorkFacts.epoch
    end
    return plan
   end)
   if not ok then
-   local code=tostring(p)
-   if (old and old.reference~=reference) or code:find('ME_FIXTURE_UNSUPPORTED_WORK',1,true)
-    or code:find('ME_RECIPIENT_',1,true)then
+   if old and old.reference~=reference then
     project(c,{});d.records[k]=nil
    elseif not old then
     d.records[k]={owner=pid,reference=reference,x=c:GetX(),y=c:GetY()}
@@ -179,17 +155,14 @@ function SPCCultureMeaning.Start(P,shared)
   end
   assert(c:GetOwner()==pid and SPCNetworkInput.Reference(c)==reference,'ME_REFERENCE_CHANGED')
   local want={}
-  if p.status=='READY' and p.count>0 then
-   if trial then want=trial.carriers(p.credit)
-   else
-    for _,y in ipairs(M.ActiveWriteYields)do for _,name in ipairs(M.Parts(y,p.each[y]))do want[name]=true end end
-   end
-  end
+  if p.count>0 then want=M.Carriers(p.credit)end
   local written,why=pcall(project,c,want,{owner=pid,reference=reference})
   if not written then
-   -- A partially failed new projection is never mixed with the old writer.
+   -- Withdraw a partially installed result. Preserve the original failure if withdrawal also fails.
    local cleared,err=pcall(project,c,{})
-   d.records[k]=nil;error(cleared and why or err)
+   d.records[k]=nil
+   if not cleared then SPCSafeCallbacks.Record(shared,'CultureMeaning:Withdrawal:'..k,err)end
+   error(why,0)
   end
   p.reference=reference;p.owner=pid;p.cityID=c:GetID();p.x=c:GetX();p.y=c:GetY()
   d.records[k]=p;d.errors[k]=nil
@@ -254,24 +227,19 @@ function SPCCultureMeaning.Start(P,shared)
   elseif p.status=='INACTIVE'then lines[#lines+1]='当前未生效：需要文化身份、Potential IV及ACTIVE IV。'
   else
    lines[#lines+1]=string.format('合格巨作%d件｜ACTIVE %s',p.count,tostring(p.active))
-   for _,y in ipairs(trial and M.WriteYields or M.ActiveWriteYields)do
+   for _,y in ipairs(M.WriteYields)do
     local line=string.format('%s：每件%d｜全城基值%d',labels[y],p.each[y],p.total[y])
     if p.credit then line=line..string.format('｜含主题化%d',p.credit[y])end
     lines[#lines+1]=line
    end
   end
-  if trial then
-   lines[#lines+1]='城市加成另计。移入或移出作品后，可在巨作界面查看每件贡献。'
-   return table.concat(lines,'\n')
-  end
-  lines[#lines+1]='以上为主题化前追加基值；原生主题化及城市加成可改变最终显示。'
-  lines[#lines+1]='市政／外交文化追加暂延期；旧巨作相邻收益已退役。'
+  lines[#lines+1]='城市加成另计。移入或移出作品后，可在巨作界面查看每件贡献。'
   return table.concat(lines,'\n')
  end
  local function bind(source,name,fn)local e=P.Field(source,name);if e and e.Add then e.Add(fn)end end
  bind(Events,'LoadScreenClose',function()
-  if trial then d.gallery.cities={};d.gallery.revision=d.gallery.revision+1 end
-  d.pending=nil;d.ready=false;d.startupFailed=nil;d.startupError=nil;d.records={};d.errors={};cleanupPending={};ids=nil;coverage=nil;d.Audit()
+  d.gallery.cities={};d.gallery.revision=d.gallery.revision+1
+  d.pending=nil;d.ready=false;d.startupFailed=nil;d.startupError=nil;d.records={};d.errors={};cleanupPending={};ids=nil;bonuses=nil;d.Audit()
  end)
  SPCRuntimeWork.TargetHook(P,Events,'CityTransfered',d.MarkAudit)
  SPCRuntimeWork.TargetHook(P,Events,'CityRemovedFromMap',function(scope)d.MarkAudit({player=scope and scope.player})end)
@@ -283,11 +251,11 @@ function SPCCultureMeaning.Start(P,shared)
  shared.GreatWorkFacts.RegisterConsumer('CultureMeaning',function(pid,changed,cityScope)
   if not P.IsTestPlayer(pid)then return end
   return SPCRuntimeWork.DeliverCollection(cityScope,d,pid,changed,not d.ready,'ME_COLLECTION_DELIVERY_PENDING')
- end,P.MeaningByWork)
+ end,true)
  local store=shared.CityProgressionStore
  if store then
   store.RegisterExit('CultureMeaning',function(c,loss)
-   assert(store.IsExitTarget(c,loss),'ME_EXIT_UNCONFIRMED');store.RemoveOwned(c,loss,all)
+   assert(store.IsExitTarget(c,loss),'ME_EXIT_UNCONFIRMED');store.RemoveOwned(c,loss,M.Owned)
    for k,p in pairs(d.records)do if p.owner==loss.origin.owner and p.x==c:GetX() and p.y==c:GetY()then d.records[k]=nil;d.errors[k]=nil;publish(k,nil) end end
   end)
   store.RegisterReturn('CultureMeaning',function(pid,c)d.MarkAudit({player=pid,city=c:GetID()})end)

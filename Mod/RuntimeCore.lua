@@ -2,10 +2,7 @@
 -- The native accessors and write fences share this table with EffectiveFacts.
 SPCP0 = {}
 local P = SPCP0
-P.VERSION = "P0-B-626.654"
--- B626 development trial. Both contexts select the same protocol and writer
--- at composition time. Never switch projections on a read or write failure.
-P.MeaningByWork = true
+P.VERSION = "P0-B-627.655"
 P.Families = {DISTRICT_CAMPUS="RESEARCH", DISTRICT_THEATER="CULTURE",
   DISTRICT_INDUSTRIAL_ZONE="INDUSTRY", DISTRICT_COMMERCIAL_HUB="COMMERCE"}
 P.Specs = {{id=250,cost=390,charge=260},{cost=630,charge=420},{cost=1125,charge=750},

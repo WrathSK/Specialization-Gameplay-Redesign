@@ -1,4 +1,4 @@
-"""B626 trial. Read-only inputs, real receivers and writers, simulated native surfaces."""
+"""Work-level Meaning. Read-only inputs, production owners and simulated native surfaces."""
 from contextlib import closing
 import sqlite3
 import unittest
@@ -7,32 +7,13 @@ from xml.etree import ElementTree
 
 import test_culture_aesthetic as native
 import test_refactor_s5d4c5 as collection
+from test_culture_meaning_automatic import PIECES
 from test_current_cold_effects import projections, restore_native_city_effects
 from test_environment_assembly import replay, snapshot
 from refactor_harness import ROOT, legacy_source_observation
 
 
 MOD = ROOT / 'Mod'
-SQL = MOD / 'Data/CultureMeaningYields.sql'
-WIDTH = dict(SCIENCE=16, PRODUCTION=17, GOLD=19, FOOD=16, FAITH=16, CULTURE=17)
-PIECES = {f'BUILDING_SPC_MEANING_CITY_{y}_{i}': ('YIELD_' + y, 2**i)
-          for y, bits in WIDTH.items() for i in range(bits)}
-
-
-def current_parts(db):
-    # Rebuild just these definitions if the configured cache includes this batch.
-    for table, key in [('BuildingModifiers', 'BuildingType'), ('Buildings_XP2', 'BuildingType'),
-                       ('Buildings', 'BuildingType'), ('Types', 'Type'),
-                       ('ModifierArguments', 'ModifierId'), ('Modifiers', 'ModifierId')]:
-        db.executemany(f'DELETE FROM {table} WHERE {key}=?', [(name,) for name in PIECES])
-    db.executescript(SQL.read_text())
-
-
-def hosts(vm, db):
-    cur = db.execute('SELECT * FROM Building_GreatWorks')
-    names = [col[0] for col in cur.description]
-    data = [dict(zip(names, row)) for row in cur]
-    vm.globals().GameInfo.Building_GreatWorks = vm.globals().db(native.lua_table(vm, data), 'BuildingType')
 
 
 class Profiles(unittest.TestCase):
@@ -73,7 +54,6 @@ class Profiles(unittest.TestCase):
 
 
 BOOT = """
-P.MeaningByWork=true
 event(Events,'GreatWorkMoved')
 """
 
@@ -88,6 +68,11 @@ function paid(c,y)
   if v[1]=='YIELD_'..y and c.present[bid(name)]then t=t+v[2]end
  end
  return t
+end
+function retiredCount(c)
+ local n=0
+ for _,name in ipairs(SPCCultureMeaningModel.Retired)do if c.present[bid(name)]then n=n+1 end end
+ return n
 end
 function collect(seq,left,right,unknown)
  local p=packet(seq,0,0)
@@ -108,6 +93,13 @@ function collect(seq,left,right,unknown)
  meaningRequest(0,p);pp()
  assert(gw.acceptedSeq==seq,gw.lastError or 'sample rejected')
 end
+function civic(c)
+ local gov=district(c,8,'DISTRICT_GOVERNMENT')
+ local dip=district(c,9,'DISTRICT_DIPLOMATIC_QUARTER')
+ for _,kind in ipairs({'BUILDING_GOV_TALL','BUILDING_GOV_FAITH'})do building(c,kind,gov)end
+ for _,kind in ipairs({'BUILDING_CONSULATE','BUILDING_CHANCERY'})do building(c,kind,dip)end
+ return gov,dip
+end
 function activate(c,n)
  c.active=n
  shared.FactChanges.Emit({owner=0,cityID=c.id,kinds={'ACTIVE'},cause='CAPACITY_CHANGED'})
@@ -119,7 +111,8 @@ end
 GALLERY = """
 building(a,am,a.ds[2]);fire('LoadScreenClose')
 local holy=district(a,7,'DISTRICT_HOLY_SITE')
-for _,kind in ipairs({'BUILDING_SHRINE','BUILDING_TEMPLE','BUILDING_PAGODA'})do building(a,kind,holy)end
+local worship=nativeCulture and 'BUILDING_MOSQUE' or 'BUILDING_PAGODA'
+for _,kind in ipairs({'BUILDING_SHRINE','BUILDING_TEMPLE',worship})do building(a,kind,holy)end
 collect(1,{{am,0,101,q1},{am,1,102,q2}},{})
 local version=meaning.changes
 local function event()
@@ -160,6 +153,7 @@ function PopulateGreatWorkSlot(card,c,b,info)
   card.SlotCache[i]=slot
  end
  AddYield(row(),'LOC_YIELD_SCIENCE_NAME','[ICON_ScienceLarge]',4)
+ if nativeCulture then AddYield(row(),'LOC_YIELD_CULTURE_NAME','[ICON_CultureLarge]',nativeCulture)end
  AddYield(row(),'Tourism','[ICON_TourismLarge]',8)
  return 2
 end
@@ -174,9 +168,9 @@ include('UI/GreatWorksOverview_SPCMeaning')
 function GetGreatWorkTooltip(b,id,kind,info)return 'original HD '..id end
 ExposedMembers.SPC_P0=shared;shared.Version=SPCP0.VERSION
 Initialize();assert(initialized and meaning.changes==version)
-function check(on)
+function check(on,expectedChanges)
  assert(sums.LOC_YIELD_SCIENCE_NAME==(on and 10 or 4) and sums.Tourism==8)
- assert(sums.LOC_YIELD_FAITH_NAME==(on and 6 or nil) and #rows==(on and 5 or 2))
+ assert(sums.LOC_YIELD_FAITH_NAME==(on and 6 or nil) and #rows==(on and 5 or 2)+(nativeCulture and 1 or 0))
  assert(sums.LOC_YIELD_GOLD_NAME==(on and 6 or nil) and sums.LOC_YIELD_FOOD_NAME==(on and 2 or nil))
  assert(rows[1].Resource.text==(on and (wide and '[ICON_Science]10' or '[ICON_ScienceLarge]10') or '[ICON_ScienceLarge]4'))
  assert((rows[1].Resource.tip:find('+6',1,true)~=nil)==on)
@@ -187,30 +181,26 @@ function check(on)
   assert((tip:find('LOC_DISTRICT_HOLY_SITE_NAME',1,true)~=nil)==on)
   assert(not tip:find('LOC_SPC_',1,true) and not tip:find('{',1,true))
  end
- assert(meaning.changes==version)
+ assert(meaning.changes==(expectedChanges or version))
 end
 """
 
 
-class Trial(unittest.TestCase):
+class Meaning(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.case = cls.enterClassContext(projections(collection.CultureProjection))
-        current_parts(cls.case.sql)
 
     def fixture(self):
         with patch.object(native, 'FIX', native.FIX + BOOT):
             vm = self.case.fixture(real=True, ready=False)
-        hosts(vm, self.case.sql)
         vm.globals().bits = native.lua_table(vm, {k: list(v) for k, v in PIECES.items()})
         vm.execute(HELPERS)
         return vm
 
     def test_background_resamples_theme_only_on_collection_work(self):
-        import test_p0_k as slots
         from test_great_work_delivery import transport
-        with patch.object(slots, 'BASE', slots.BASE + '\nP.MeaningByWork=true\n'):
-            fx = transport("""
+        fx = transport("""
               a.slots[10]={100}
               local get=a.GetBuildings;reads=0
               function a:GetBuildings()
@@ -243,7 +233,7 @@ class Trial(unittest.TestCase):
         for _,n in ipairs({3,4,3,4})do
          activate(a,n)
          local p=meaning.gallery.cities['0:1']
-         assert(meaningCount(a)==0 and a.present[bid(arts)] and a.present[bid(pagoda)])
+         assert(retiredCount(a)==0 and a.present[bid(arts)] and a.present[bid(pagoda)])
          local expected=n==4 and 6 or 0
          assert(paid(a,'SCIENCE')==expected and paid(a,'FAITH')==expected)
          if n==4 then
@@ -261,7 +251,7 @@ class Trial(unittest.TestCase):
 
     def test_same_count_era_and_city_placement_only(self):
         self.fixture().execute("""
-        building(a,am,a.ds[2]);building(a,ox,a.ds[1]);fire('LoadScreenClose')
+        civic(a);building(a,am,a.ds[2]);building(a,ox,a.ds[1]);fire('LoadScreenClose')
         local calls=0
         gw.RegisterConsumer('SummaryOnly',function()calls=calls+1 end)
         for i,event in ipairs({false,true,true,false,false})do
@@ -272,6 +262,8 @@ class Trial(unittest.TestCase):
          local p=meaning.gallery.cities['0:1']
          assert(p and p.count==2 and p.total.SCIENCE==6 and gw.Summary(0,1).eraCount==1)
          assert(paid(a,'SCIENCE')==(together and 12 or 6))
+         assert(p.total.CULTURE==4 and paid(a,'CULTURE')==(together and 8 or 4))
+         assert(p.hosts[bid(ox)].each.CULTURE==(together and 4 or 2))
          assert(p.hosts[bid(ox)].bonus==(together and 100 or 0))
          assert(calls-before==((event or i==1)and 1 or 0))
          assert(gw.Summary(0,1).works==nil)
@@ -282,76 +274,134 @@ class Trial(unittest.TestCase):
 
     def test_move_unknown_exclusion_zero_and_exit(self):
         self.fixture().execute("""
-        for _,c in ipairs({a,b})do building(c,am,c.ds[2])end
+        for _,c in ipairs({a,b})do civic(c);building(c,am,c.ds[2])end
         fire('LoadScreenClose')
         local first,second={am,0,101,q1},{am,1,102,q2}
         collect(1,{first,second},{})
         assert(paid(a,'SCIENCE')==6 and paid(b,'SCIENCE')==0)
         fire('GreatWorkMoved',0,1,0,2);collect(2,{first},{second})
         assert(paid(a,'SCIENCE')==3 and paid(b,'SCIENCE')==3)
+        assert(paid(a,'CULTURE')==2 and paid(b,'CULTURE')==2)
         collect(3,{},{second},true)
         assert(gw.Summary(0,1).availability=='UNKNOWN' and paid(a,'SCIENCE')==3)
-        assert(not meaning.gallery.cities['0:1'] and meaning.gallery.cities['0:2'])
+        assert(paid(a,'CULTURE')==2 and not meaning.gallery.cities['0:1'] and meaning.gallery.cities['0:2'])
         collect(4,{{'BUILDING_PALACE',0,991,'GREATWORK_RELIC_1'}},{second})
         assert(paid(a,'SCIENCE')==0 and not meaning.gallery.cities['0:1'])
-        assert(gw.Read(0,1).excluded[1].id==991)
+        assert(paid(a,'CULTURE')==0 and gw.Read(0,1).excluded[1].id==991)
         b.owner=3;exits.CultureMeaning(b,{confirmed=true,targetID=2,origin={owner=0}})
-        assert(not meaning.gallery.cities['0:2'] and paid(b,'SCIENCE')==0)
+        assert(not meaning.gallery.cities['0:2'] and paid(b,'SCIENCE')==0 and paid(b,'CULTURE')==0)
         b.owner=0;b.active=3;returns.CultureMeaning(0,b);pp()
         collect(5,{first},{});assert(paid(a,'SCIENCE')==3 and paid(b,'SCIENCE')==0)
         collect(6,{},{});assert(paid(a,'SCIENCE')==0)
         """)
 
+    def test_culture_sources_and_neighborhood_follow_depth_without_new_collection(self):
+        self.fixture().execute("""
+        local gov,dip=civic(a)
+        building(a,'BUILDING_HD_VILLA',a.ds[5]);building(a,'BUILDING_FOOD_MARKET',a.ds[5])
+        fire('LoadScreenClose');collect(1,{{am,0,101,q1},{am,1,102,q2}},{{am,0,103,bh}})
+        local function change(kind,where,add)
+         building(a,kind,where,add);fire(add and 'BuildingAddedToMap' or 'BuildingRemovedFromMap',where.x,0,bid(kind),0);pp()
+        end
+        local function check(g,q)
+         local p=meaning.gallery.cities['0:1']
+         assert(p.domains.DISTRICT_GOVERNMENT.value==g,p.domains.DISTRICT_GOVERNMENT.value)
+         assert(p.domains.DISTRICT_DIPLOMATIC_QUARTER.value==q,p.domains.DISTRICT_DIPLOMATIC_QUARTER.value)
+         assert(paid(a,'FOOD')==6 and paid(a,'SCIENCE')==6 and paid(b,'CULTURE')==0 and paid(b,'SCIENCE')==3)
+         local each=math.floor(g/2)+math.floor(q/2)
+         assert(p.each.CULTURE==each and p.hosts[bid(am)].each.CULTURE==each)
+         assert(p.total.CULTURE==each*2 and p.credit.CULTURE==each*2 and paid(a,'CULTURE')==each*2)
+         assert(retiredCount(a)==0 and gw.acceptedSeq==1)
+        end
+        check(3,3)
+        assert(meaning.Describe(0,a):find('文化：每件2｜全城基值4｜含主题化4',1,true))
+        change('BUILDING_GOV_FAITH',gov,false);check(1,3)
+        change('BUILDING_CHANCERY',dip,false);check(1,1)
+        change('BUILDING_GOV_FAITH',gov,true);check(3,1)
+        change('BUILDING_CHANCERY',dip,true);check(3,3)
+        change('BUILDING_GOV_CULTURE',gov,true);check(6,3)
+        change('BUILDING_HD_REGIONAL_COUNCIL_CENTER',dip,true);check(6,6)
+        activate(a,3)
+        assert(paid(a,'CULTURE')==0 and paid(a,'FOOD')==0 and not meaning.gallery.cities['0:1'])
+        activate(a,4);check(6,6)
+        """)
+
+    def test_failed_withdrawal_keeps_first_write_cause(self):
+        self.fixture().execute("""
+        fire('LoadScreenClose')
+        local first=bid('BUILDING_SPC_MEANING_CITY_SCIENCE_0')
+        local second=bid('BUILDING_SPC_MEANING_CITY_SCIENCE_1')
+        local create=P.CreateBuilding
+        P.CreateBuilding=function(q,id)
+         if id==second then error('FIRST_WRITE_CAUSE')end
+         return create(q,id)
+        end
+        failRemove=first;local works={{am,0,101,q1}};collect(1,works,{})
+        assert(meaning.errors['0:1']:find('FIRST_WRITE_CAUSE') and not meaning.gallery.cities['0:1'])
+        assert(paid(a,'SCIENCE')==1 and retiredCount(a)==0)
+        local withdrawal
+        for _,row in ipairs(shared.ErrorLog.entries)do
+         if row.label=='CultureMeaning:Withdrawal:0:1'then withdrawal=row.text end
+        end
+        assert(withdrawal:find('ME_REMOVE_UNCONFIRMED'))
+        failRemove=nil;P.CreateBuilding=create;collect(2,works,{})
+        assert(paid(a,'SCIENCE')==3 and meaning.gallery.cities['0:1'] and not meaning.errors['0:1'])
+        """)
+
     def test_nine_domains_individual_floor_native_theme_and_bounds(self):
         self.fixture().execute("""
-        local gov=district(a,7,'DISTRICT_GOVERNMENT')
-        local dip=district(a,8,'DISTRICT_DIPLOMATIC_QUARTER')
-        for _,kind in ipairs({'BUILDING_GOV_TALL','BUILDING_GOV_FAITH'})do building(a,kind,gov)end
-        for _,kind in ipairs({'BUILDING_CONSULATE','BUILDING_CHANCERY'})do building(a,kind,dip)end
+        civic(a)
         building(a,am,a.ds[2]);fire('LoadScreenClose')
         collect(1,{{am,0,101,q1},{am,1,102,q2}},{})
         local plan=meaning.gallery.cities['0:1']
         assert(plan.domains.DISTRICT_GOVERNMENT.value==3 and plan.domains.DISTRICT_DIPLOMATIC_QUARTER.value==3)
         assert(plan.each.CULTURE==2 and paid(a,'CULTURE')==4)
         local M=SPCCultureMeaningModel
-        local t=M.WorkProjection();t.load()
-        assert(#t.domains==9 and #t.live==101)
+        local bonuses=M.ThemeBonuses()
+        assert(#M.Domains==9 and #M.Live==101 and #M.Retired==92 and #M.Owned==193)
         local depth={availability='READY',validity='VERIFIED',value={domains={}}}
-        for _,d in ipairs(t.domains)do depth.value.domains[d[1]]={value=10}end
+        for _,d in ipairs(M.Domains)do depth.value.domains[d[1]]={value=10}end
         local works={hasConfirmed=true,availability='KNOWN',count=1,works={
          {building=bid('BUILDING_HERMITAGE'),id=91,slot=0,themed=true}}}
         local f={identity='CULTURE',active=4}
-        local p=M.Plan(f,works,depth,t)
+        local p=M.Plan(f,works,depth);M.Attribute(p,works,bonuses)
         for y,value in pairs({SCIENCE=5,PRODUCTION=10,GOLD=30,FOOD=5,FAITH=5,CULTURE=10})do
          assert(p.each[y]==value and p.credit[y]==value*3)
          p.credit[y]=p.credit[y]*4096
         end
         local paid={}
-        for name in pairs(t.carriers(p.credit))do
+        for name in pairs(M.Carriers(p.credit))do
          local part=bits[name];local y=part[1]:sub(7);paid[y]=(paid[y]or 0)+part[2]
         end
         for y,v in pairs(p.credit)do assert(paid[y]==v)end
         depth.value.domains.DISTRICT_COMMERCIAL_HUB.value=1;depth.value.domains.DISTRICT_HARBOR.value=1
-        assert(M.Plan(f,works,depth,t).each.GOLD==2)
+        assert(M.Plan(f,works,depth).each.GOLD==2)
         """)
 
     def test_reloaded_parts_retired_writer_and_native_health(self):
         before,after=self.fixture(),self.fixture()
         before.execute("""
-        seed(a,'BUILDING_SPC_MEANING_PROBE_SCIENCE_VALUE_3')
+        civic(a)
+        for _,name in ipairs(SPCCultureMeaningModel.Retired)do
+         building(a,name,SPCCultureMeaningModel.CarrierDistrict[name] and a.ds[2] or a.ds[1])
+        end
+        assert(retiredCount(a)==92)
         building(a,am,a.ds[2]);fire('LoadScreenClose')
         assert(meaningCount(a)==0)
         collect(1,{{am,0,101,q1}},{});assert(paid(a,'SCIENCE')==3)
         """)
+        before.execute("assert(paid(a,'CULTURE')==2 and retiredCount(a)==0)")
+        after.execute('civic(a)')
         restore_native_city_effects(before, after)
         after.execute("""
         fire('LoadScreenClose');pp()
+        assert(paid(a,'CULTURE')==2 and retiredCount(a)==0)
         assert(paid(a,'SCIENCE')==3 and meaning.changes==0 and not meaning.gallery.cities['0:1'])
         collect(1,{{am,0,101,q1}},{});assert(meaning.changes==0 and meaning.gallery.cities['0:1'])
         local id=bid('BUILDING_SPC_MEANING_CITY_SCIENCE_0')
         loss(a,id);pp();assert(paid(a,'SCIENCE')==3 and meaning.changes==1)
         local n=writes;for i=1,100 do pp()end;assert(n==writes)
-        collect(2,{},{});assert(paid(a,'SCIENCE')==0 and not meaning.gallery.cities['0:1'])
+        collect(2,{},{});assert(paid(a,'SCIENCE')==0 and paid(a,'CULTURE')==0 and not meaning.gallery.cities['0:1'])
         """)
 
     def test_failed_creation_has_no_receipt_or_old_writer(self):
@@ -385,18 +435,57 @@ class Trial(unittest.TestCase):
         local ok,code=gw.Receive(0,p)
         assert(not ok and code=='GW_INCONSISTENT_THEME' and gw.acceptedSeq==nil)
         assert(paid(a,'SCIENCE')==12)
+        p.Seq=3;p.FactsData=p.FactsData:gsub(',[01];',';')
+        ok,code=gw.Receive(0,p)
+        assert(not ok and code=='GW_WORK_FORMAT' and gw.acceptedSeq==nil and paid(a,'SCIENCE')==12)
         """)
 
-    def test_gallery_keeps_original_tooltips_reuses_rows_and_waits_for_drag(self):
+    def gallery(self, language, culture=False):
+        vm = self.fixture()
         with closing(sqlite3.connect(':memory:')) as db:
             db.execute('CREATE TABLE LocalizedText(Language,Tag,Text,PRIMARY KEY(Language,Tag))')
             db.executescript((MOD/'Text/TestText.sql').read_text())
-            for language in ('zh_Hans_CN', 'en_US'):
-                vm = self.fixture()
-                vm.globals().loc = vm.table_from(dict(db.execute(
-                    "SELECT Tag,Text FROM LocalizedText WHERE Language=? AND Tag GLOB 'LOC_SPC_MEANING_*'", (language,))))
-                with legacy_source_observation():
-                    vm.execute(GALLERY)
+            vm.globals().loc = vm.table_from(dict(db.execute(
+                "SELECT Tag,Text FROM LocalizedText WHERE Language=? AND Tag GLOB 'LOC_SPC_MEANING_*'", (language,))))
+        if culture:
+            zh = language == 'zh_Hans_CN'
+            vm.globals().loc['LOC_DISTRICT_GOVERNMENT_NAME'] = '市政广场' if zh else 'Government Plaza'
+            vm.globals().loc['LOC_DISTRICT_DIPLOMATIC_QUARTER_NAME'] = '外交区' if zh else 'Diplomatic Quarter'
+            # Model a native subtotal of 8, without any additional Writing percentage.
+            vm.execute('civic(a);nativeCulture=8')
+        with legacy_source_observation():
+            vm.execute(GALLERY)
+        return vm
+
+    def test_gallery_native_culture_two_sources_and_reentry(self):
+        for language in ('zh_Hans_CN', 'en_US'):
+            with self.subTest(language=language):
+                self.gallery(language, culture=True).execute("""
+                UpdateGreatWorks()
+                for _,n in ipairs({4,3,4})do
+                 activate(a,n);local version=meaning.changes
+                 wide=n==4 and draws>1;publish()
+                 local on=n==4
+                 check(on,version)
+                 assert(sums.LOC_YIELD_CULTURE_NAME==(on and 12 or 8))
+                 local row=rows[2].Resource
+                 assert(row.text==(on and (wide and '[ICON_Culture]12' or '[ICON_CultureLarge]12') or '[ICON_CultureLarge]8'))
+                 assert((row.tip:find('+4',1,true)~=nil)==on)
+                 for _,slot in ipairs(card.SlotCache)do
+                  local tip=slot.EmptySlot.tip
+                  assert((tip:find('+2 [ICON_Culture]',1,true)~=nil)==on)
+                  local pair=Locale.Lookup('LOC_SPC_MEANING_JOIN',loc.LOC_DISTRICT_GOVERNMENT_NAME,loc.LOC_DISTRICT_DIPLOMATIC_QUARTER_NAME)
+                  assert((tip:find(pair,1,true)~=nil)==on)
+                 end
+                 assert(paid(a,'CULTURE')==(on and 4 or 0))
+                end
+                OnShutdown()
+                """)
+
+    def test_gallery_keeps_original_tooltips_reuses_rows_and_waits_for_drag(self):
+        for language in ('zh_Hans_CN', 'en_US'):
+            with self.subTest(language=language):
+                vm = self.gallery(language)
                 vm.execute("""
                 UpdateGreatWorks();check(true);publish();playback();assert(draws==1)
                 wide=true;UpdateGreatWorks();check(true)

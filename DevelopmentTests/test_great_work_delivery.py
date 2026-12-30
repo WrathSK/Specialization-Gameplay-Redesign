@@ -215,11 +215,11 @@ class CityReceipts(unittest.TestCase):
         -- Keep the real Audit and fail one of its input reads.
         local summary=f.Summary
         local injected=false
-        f.Summary=function(pid,cid)
+        f.Summary=function(pid,cid,placements)
          if target.busy and cid==failed and not injected then
           injected=true;error('CITY_WORKS_READ_FAILED',0)
          end
-         return summary(pid,cid)
+         return summary(pid,cid,placements)
         end
         sample(2,0,0)
         checkSiblings()

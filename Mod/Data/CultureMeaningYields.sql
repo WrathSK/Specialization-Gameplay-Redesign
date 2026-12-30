@@ -1,4 +1,4 @@
--- Integer city additions for the work-level trial. Existing Great Work effects
+-- Integer city additions for the confirmed works in each city. Existing Great Work effects
 -- and the legacy carriers retain their own definitions and ownership.
 CREATE TEMP TABLE SPC_MeaningParts (
   Carrier TEXT PRIMARY KEY, YieldType TEXT NOT NULL, Amount INTEGER NOT NULL

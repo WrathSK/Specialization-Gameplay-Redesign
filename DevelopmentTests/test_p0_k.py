@@ -105,6 +105,7 @@ function city(id,name,kind)
    c.slotCalls=c.slotCalls+1;return (c.slots[bid]or {})[slot+1]
   end
   function b:GetGreatWorkTypeFromIndex(id)return instances[id]end
+  function b:IsBuildingThemedCorrectly(bid)return false end
   return b
  end
  return c
@@ -147,7 +148,7 @@ function packet(seq,rows,status)
   p.FactsCities=p.FactsCities+1
  end
  for _,w in ipairs(rows or {})do
-  p.FactsData=p.FactsData..table.concat(w,',')..';';p.FactsCount=p.FactsCount+1
+  p.FactsData=p.FactsData..table.concat(w,',')..',0;';p.FactsCount=p.FactsCount+1
  end
  return p
 end
@@ -462,7 +463,7 @@ class ProducerTests(unittest.TestCase):
         init();local p=lastPacket;local ui=ExposedMembers.SPC_DialogueBackground
         assert(p.Valid==1 and p.Count==6 and p.FactsCount==3 and p.FactsCities==3)
         assert(p.Data=='7,-1,EMPTY;7,100,GREATWORK_BHASA_1;7,102,GREATWORK_YING_1;8,-1,EMPTY;8,103,GREATWORK_BACH_1;9,-1,EMPTY')
-        assert(p.FactsData=='7,10,1,100,GREATWORK_BHASA_1;7,10,0,102,GREATWORK_YING_1;8,20,0,103,GREATWORK_BACH_1;')
+        assert(p.FactsData=='7,10,1,100,GREATWORK_BHASA_1,0;7,10,0,102,GREATWORK_YING_1,0;8,20,0,103,GREATWORK_BACH_1,0;')
         assert(a.slotCalls==3 and b.slotCalls==1 and c.slotCalls==0 and ui.slotReads==3)
         local scanned,sent,reads=ui.scans,ui.sends,ui.slotReads;local counters=encode(scans)
         for _=1,500 do fire('SystemUpdateUI');fire('GameCoreEventPublishComplete');fire('GameCoreEventPlaybackComplete')end

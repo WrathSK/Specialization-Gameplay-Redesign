@@ -133,16 +133,8 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_CULTURE_AESTHETIC','风雅熏陶'),
 ('en_US','LOC_SPC_CULTURE_AESTHETIC','Aesthetic influence');
 
--- L2A single-city reversible experiment; native precision is pending.
+-- Previous object definitions remain available for exact withdrawal.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
-('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_CONFIG','结束验证'),
-('en_US','LOC_SPC_CULTURE_MEANING_CONFIG','End yield gate'),
-('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_CONFIG_HINT','左／右键均结束本城实验：先撤销追加，再按当前事实恢复旧系统；不再切换文化候选。'),
-('en_US','LOC_SPC_CULTURE_MEANING_CONFIG_HINT','Either click ends this city probe: withdraw additions before restoring legacy consumers from current facts. Legacy Culture candidates are not cycled.'),
-('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_PROBE','意义延展·接入门禁'),
-('en_US','LOC_SPC_CULTURE_MEANING_PROBE','Meaning: Integration Gates'),
-('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_PROBE_HINT','文化ACTIVE4及确认馆藏；先核对当前已加载作品定义。左键：正常时代对话基线 → 五产出追加 → 结束。主题状态保持，逐领域Floor不变。右键查看差值与普通建筑真实进度；文化追加暂隔离，HD保持。可随时结束。'),
-('en_US','LOC_SPC_CULTURE_MEANING_PROBE_HINT','Culture ACTIVE4 with confirmed works. Verify loaded definitions before baseline, five final yields, and end. Normal Dialogue and theming remain in effect. Right click reads differences and normal-building progress. Culture additions are deferred; HD is unchanged. End at any stage.'),
 ('zh_Hans_CN','LOC_SPC_MEANING_PROBE_CARRIER','意义延展验证载体'),
 ('en_US','LOC_SPC_MEANING_PROBE_CARRIER','Meaning probe carrier');
 
@@ -159,8 +151,8 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_MEANING_SUBTOTAL','{1_Yield}[NEWLINE]其中 +{2_Amount} 来自意义延展'),
 ('en_US','LOC_SPC_MEANING_SUBTOTAL','{1_Yield}[NEWLINE]Includes +{2_Amount} from Meaning Extension'),
 ('en_US','LOC_SPC_CULTURE_MEANING_AUTO','Meaning Extension'),
-('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_AUTO_HINT','文化专业启用至 IV 级时生效。查看每件巨作的基础收益和本城合计。可在巨作界面查看每件作品的额外产出。'),
-('en_US','LOC_SPC_CULTURE_MEANING_AUTO_HINT','Active at Culture level IV. View base yields per work and the city total. The Great Works screen shows the extra yields of each work.');
+('zh_Hans_CN','LOC_SPC_CULTURE_MEANING_AUTO_HINT','文化专业启用至 IV 级时，本城合格巨作获得额外产出。市政广场和外交区分别计算，每 2 点基础设施深度为每件作品提供 +1 [ICON_Culture] 文化值。可在巨作界面查看每件作品的加成。'),
+('en_US','LOC_SPC_CULTURE_MEANING_AUTO_HINT','At Culture level IV, eligible Great Works in this city gain extra yields. The Government Plaza and Diplomatic Quarter each grant +1 [ICON_Culture] Culture per work for every 2 points of infrastructure depth. See the Great Works screen for details.');
 
 -- B167 L3-A native precision gate.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_INSPIRE_TITLE','巨作启迪：小数伟人点数测试');

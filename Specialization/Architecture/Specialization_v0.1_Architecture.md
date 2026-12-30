@@ -1,7 +1,7 @@
-# Specialization v0.1 Architecture — A0232
+# Specialization v0.1 Architecture — A0233
 
 Document Owner: Codex
-Architecture Revision: A0232
+Architecture Revision: A0233
 Design Spec Synced Through: D0080
 Design Spec SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
 Latest Accepted Design Revision: D0080
@@ -170,7 +170,7 @@ A0178保留D0032目标架构；D0035 Shared/Lv2澄清及[D0036模板生命周期
 
 风雅熏陶：[L1投影合同](v2/P0_L1_Aesthetic.md#b148175--implementation-checkpoint)分离逐栋普通建筑贡献与实际区域原生旅游投影；ordinary身份和D/Tier资格分离。master/plot flags仅为当前效应配置，Gameplay事实是权威；原生门禁仍以Status为准。
 
-**意义延展.** The [B626 trial](v2/P0_L2_Meaning.md#meaning-work-trial) uses the current collection and Shared D. CultureMeaning attributes six yields from nine domains to eligible works and applies one city projection. Only confirmed writes publish the matching contributions to the Great Works screen. The [B166 writer](v2/P0_L2_Meaning.md#b166已授权--意义延展自动接入) and the city writer are mutually exclusive. Earlier object-based evidence stays with its original mechanism. Legacy GWA remains withdrawal-only.
+**意义延展.** [CultureMeaning](v2/P0_L2_Meaning.md#meaning-by-work) reads eligible placements and Shared D. It floors all nine domains independently, including Government Plaza and Diplomatic Quarter for Culture. Each work receives the resulting six yields with its own building's theme bonus. The same plan supplies the city addition and, after confirmed application, the per-work and building contributions in the gallery. The gallery preserves the host's original subtotal. Only city parts can be created. Retain the 92 earlier object definitions and the separate legacy GWA identities for exact withdrawal. [Dialogue](../../Mod/DialogueEffects.lua) uses the catalogue's category coverage proof for its Tourism effect. It cannot amplify the additions.
 
 - [B247 current Identity and restructuring](v2/Commerce_Preparation.md#b247-implementation-and-validation): original city admission/history remains intact; an explicit Store transaction projects current Identity/Potential, owns one-time liquidation and separately confirmed native consumption, and publishes committed changes to existing consumers. No general save-framework rewrite. Each profession history and signed contract keeps its own lifecycle. Event-driven native training/UI/disruption; five game turns enable explicit same-city configuration, without wall-clock timers. Native gate pending.
 - [B248 training access follow-up](v2/Commerce_Preparation.md#b248-training-access-follow-up): committed investments notify the affected city; bounded read-only diagnostics separate derived access from native list eligibility. Investor art is presentation only. The reported load-time absence remains a native gate.
@@ -226,7 +226,7 @@ Meaningful records are separate from bounded optional native sampling. Identity-
 
 **Collection delivery.** [DialogueRefresh](../../Mod/UI/DialogueRefresh.lua) stops transport retries once both endpoints process the sequence. Only [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) can mark its sequence accepted. An accepted sample can contain an unavailable city and still suppress a duplicate. A rejected one leaves the next real dirty observation eligible, even with identical content. A failed ability does not request a UI rescan. Epoch, input revision, generation, turn and bounded retry rules still apply. The retired pair remains separate.
 
-The [B626 collection contract](v2/P0_K_Great_Work_Facts.md#work-placements) lets Meaning observe changes to an eligible work's identity, building, slot or theme even at equal counts and era diversity. The existing summary consumers retain their own notification scopes. The gallery only reads the last confirmed attribution for the current city reference and work locations. It cannot request scans or alter the delivery result.
+The [collection contract](v2/P0_K_Great_Work_Facts.md#work-placements) lets Meaning observe changes to an eligible work's identity, building, slot or theme even at equal counts and era diversity. The existing summary consumers retain their own notification scopes. The gallery only reads the last confirmed attribution for the current city reference and work locations. It cannot request scans or alter the delivery result.
 
 [The four consumers](../../Mod/RuntimeWork.lua) read current facts for the notified IDs. Startup can require one player pass. Each ordinary city audit uses the callback's `cityScope(id)`. It creates a fresh scope and identifies the city for this call's error report. Only the returned failure map and the exact pending entries determine which cities are acknowledged.
 

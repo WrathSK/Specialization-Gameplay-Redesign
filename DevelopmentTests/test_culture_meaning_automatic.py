@@ -11,14 +11,31 @@ import test_culture_aesthetic as ae
 import test_culture_meaning_probe as legacy
 R=Path(__file__).resolve().parents[1]
 
+WIDTH = dict(SCIENCE=16, PRODUCTION=17, GOLD=19, FOOD=16, FAITH=16, CULTURE=17)
+PIECES = {f'BUILDING_SPC_MEANING_CITY_{y}_{i}': ('YIELD_' + y, 2**i)
+          for y, bits in WIDTH.items() for i in range(bits)}
+
+
+def current_parts(db):
+    # Rebuild just these definitions if the configured cache includes this batch.
+    pieces = [(name,) for name in PIECES]
+    for table, key in [('BuildingModifiers', 'BuildingType'), ('Buildings_XP2', 'BuildingType'),
+                       ('Buildings', 'BuildingType'), ('Types', 'Type'),
+                       ('ModifierArguments', 'ModifierId'), ('Modifiers', 'ModifierId')]:
+        db.executemany(f'DELETE FROM {table} WHERE {key}=?', pieces)
+    db.executescript((R/'Mod/Data/CultureMeaningYields.sql').read_text())
+
+
 class AutomaticMeaningTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.sql=legacy.database()
     @classmethod
     def tearDownClass(cls): cls.sql.close()
     def runtime(self, ready=True, real=False, *, historical=None):
+        if not historical:
+            current_parts(self.sql)
         helper=ae.AestheticTests(); helper.sql=self.sql; l=helper.runtime(ready=False,historical=historical)
-        for table,key in [('GreatWorks','GreatWorkType'),('Yields','YieldType'),('GreatPersonIndividuals','GreatPersonIndividualType'),('Eras','EraType'),('GreatWork_YieldChanges','GreatWorkType')]:
+        for table,key in [('GreatWorks','GreatWorkType'),('Yields','YieldType'),('GreatPersonIndividuals','GreatPersonIndividualType'),('Eras','EraType'),('GreatWork_YieldChanges','GreatWorkType'),('Building_GreatWorks','BuildingType')]:
             cur=self.sql.execute('SELECT * FROM '+table); columns=[x[0]for x in cur.description];rows=[dict(zip(columns,x))for x in cur]
             for i,row in enumerate(rows):row['Index']=i+1
             l.globals().GameInfo[table]=l.globals().db(ae.lua_table(l,rows),key)
@@ -37,9 +54,19 @@ class AutomaticMeaningTests(unittest.TestCase):
             local campus=district(c,6,'DISTRICT_CAMPUS')
             building(c,'BUILDING_LIBRARY',campus);building(c,'BUILDING_UNIVERSITY',campus);building(c,'BUILDING_RESEARCH_LAB',campus)
           end
-          shared.GreatWorkFacts.Summary=function(pid,cid)
+          shared.GreatWorkFacts.epoch=1
+          shared.GreatWorkFacts.Summary=function(pid,cid,placements)
             local c=Players[pid]:GetCities():FindID(cid)
-            return c and {count=c.workCount,eraCount=c.eras,availability=c.worksUnknown and 'UNKNOWN' or 'KNOWN',
+            if not c then return end
+            local works
+            if placements and not c.worksUnknown then
+              works={}
+              for i=1,c.workCount do
+                works[i]={building=GameInfo.Buildings.BUILDING_AMPHITHEATER.Index,slot=i-1,
+                 id=c.id*100+i,type='GREATWORK_BHASA_1',themed=false}
+              end
+            end
+            return {works=works,layout=tostring(c.workCount),count=c.workCount,eraCount=c.eras,availability=c.worksUnknown and 'UNKNOWN' or 'KNOWN',
               hasConfirmed=not c.neverConfirmed,reference=SPCNetworkInput.Reference(c),modifierExcludedCount=c.badCount,unknownCategoryCount=c.categoryUnknown}
           end
           local priorAdjacency,priorDialogue=...
@@ -56,7 +83,19 @@ class AutomaticMeaningTests(unittest.TestCase):
           SPCCultureMeaning.Start(P,shared);meaning=shared.CultureMeaning
           assert(not shared.CultureMeaningProbe)
           function finalAmount(c,y)
-            local out=0;for _,part in ipairs(SPCCultureMeaningModel.FinalValues[y])do if c.present[GameInfo.Buildings[part.name].Index]then out=out+part.amount end end;return out
+            local out=0
+            if priorAdjacency then
+              -- The pinned B471 fixture stores an object bonus per work.
+              for _,part in ipairs(SPCCultureMeaningModel.FinalValues[y])do
+                if c.present[GameInfo.Buildings[part.name].Index]then out=out+part.amount end
+              end
+            else
+              for _,name in ipairs(SPCCultureMeaningModel.Live)do
+                local bit=name:match('^BUILDING_SPC_MEANING_CITY_'..y..'_(%d+)$')
+                if bit and c.present[GameInfo.Buildings[name].Index]then out=out+2^tonumber(bit)end
+              end
+            end
+            return out
           end
           function seed(c,name)building(c,name,c.ds[1])end
           function meaningCount(c)local n=0;for _,name in ipairs(SPCCultureMeaningModel.Owned)do if c.present[GameInfo.Buildings[name].Index]then n=n+1 end end;return n end
@@ -83,7 +122,7 @@ class AutomaticMeaningTests(unittest.TestCase):
                   p.Data=p.Data..c.id..',-1,EMPTY;';p.Count=p.Count+1
                   for i=1,(c==a and amountA or amountB)do
                     local work=c.id*100+i
-                    p.FactsData=p.FactsData..c.id..','..bid..','..(i-1)..','..work..',GREATWORK_BHASA_1;';p.FactsCount=p.FactsCount+1
+                    p.FactsData=p.FactsData..c.id..','..bid..','..(i-1)..','..work..',GREATWORK_BHASA_1,0;';p.FactsCount=p.FactsCount+1
                     p.Data=p.Data..c.id..','..work..',GREATWORK_BHASA_1;';p.Count=p.Count+1
                   end
                 end

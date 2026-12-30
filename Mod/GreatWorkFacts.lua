@@ -56,9 +56,9 @@ function F.Collector(P,withThemes)
   return raw,legacy
  end
 end
+local themeSuffix={[true]=',1;',[false]=',0;'}
 function F.EncodeWork(cid,w)
- local theme=w.themed==nil and '' or (w.themed and ',1' or ',0')
- return cid..','..w.building..','..w.slot..','..w.id..','..w.type..theme..';'
+ return cid..','..w.building..','..w.slot..','..w.id..','..w.type..themeSuffix[w.themed]
 end
 function F.Start(P,shared)
  if not SPCSafeCallbacks then include('SafeCallbacks')end
@@ -138,7 +138,7 @@ function F.Start(P,shared)
   end
   return SPCNetworkInput.Reference(c)
  end
- local rowPattern='(%d+),(%d+),(%d+),(%d+),([A-Z0-9_]+)'..(P.MeaningByWork and ',([01]);' or ';')
+ local rowPattern='(%d+),(%d+),(%d+),(%d+),([A-Z0-9_]+),([01]);'
  local function receive(pid,p)
   assert(p.FactsEpoch==d.epoch,'GW_STALE_EPOCH')
   assert(type(p.Seq)=='number' and p.Seq>0 and p.Seq%1==0,'GW_SEQUENCE')
@@ -176,12 +176,10 @@ function F.Start(P,shared)
    local slotkey=cid..':'..bid..':'..slot;assert(not slots[slotkey],'GW_DUPLICATE_SLOT');slots[slotkey]=true
    assert(P.Info('Buildings',bid) and P.Info('GreatWorks',kind),'GW_LOCATION_METADATA')
    workCount=workCount+1;assert(workCount<=4096,'GW_WORK_LIMIT')
-   local work={id=id,type=kind,building=bid,slot=slot}
-   if flag then
-    local host=cid..':'..bid
-    assert(not themes[host] or themes[host]==flag,'GW_INCONSISTENT_THEME')
-    themes[host]=flag;work.themed=flag=='1'
-   end
+   local host=cid..':'..bid
+   assert(not themes[host] or themes[host]==flag,'GW_INCONSISTENT_THEME')
+   themes[host]=flag
+   local work={id=id,type=kind,building=bid,slot=slot,themed=flag=='1'}
    r.raw[#r.raw+1]=work
    reencoded[#reencoded+1]=F.EncodeWork(cid,work)
   end
@@ -200,11 +198,9 @@ function F.Start(P,shared)
    else
     local plan=F.Plan(catalog,r.raw,function(kind)local row=P.Info('GreatWorks',kind);return row and row.GreatWorkObjectType end);r.raw=nil;r.hasConfirmed=true
     for k,v in pairs(plan)do r[k]=v end
-    if P.MeaningByWork then
-     local layout={}
-     for i,w in ipairs(r.works)do layout[i]=F.EncodeWork(cid,w) end
-     r.layout=table.concat(layout)
-    end
+    local layout={}
+    for i,w in ipairs(r.works)do layout[i]=F.EncodeWork(cid,w) end
+    r.layout=table.concat(layout)
    end
   end
   cities=candidate;signature=key;d.revision=d.revision+1;d.lastError=nil;d.dirtyScope={all=false,cities={}};rebuild();return true

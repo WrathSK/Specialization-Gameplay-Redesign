@@ -2,6 +2,20 @@
 
 [现行文化设计](../../Design/Culture.md)规定意义延展的领域和产出。[Status CURRENT](../../Status/Specialization_P0_Status.md#current-authoritative-state)记录实际构建与验收。下方各阶段保留产出、主题化和建筑进度的原始证据边界。
 
+<a id="meaning-by-work"></a>
+## B627 · Meaning on individual Great Works
+
+The Owner chose the [B626 mechanism](#meaning-work-trial) for all nine domains after the [New Orleans playtest](../../Status/Specialization_P0_Status.md#b626-meaning-acceptance), explicitly including Culture. [D0079](../../Design/Culture.md#意义延展) already defines both Culture sources. This decision replaces the implementation without revising Design or extending native acceptance.
+
+### Runtime Impact Contract
+
+1. **Ownership.** GreatWorkFacts supplies the accepted eligible placements. Shared D supplies depth. CultureMeaning owns the six additional yields and their work, building and city totals. Remove the switch and the old positive object writer. Only Dialogue still needs the loaded category coverage check for its own Tourism effect.
+2. **Updates.** Keep the [existing event and delivery scopes](P0_K_Great_Work_Facts.md#work-placements). Every background work row includes its building theme. The independent Dialogue completion reader needs no theme. Preserve layout changes at equal counts, same-turn changes and both sides of a move.
+3. **Calculation and publication.** Floor each domain before combining yields. Government Plaza and Diplomatic Quarter each give floor(D / 2) Culture per eligible work. Use the actual building theme when computing its contribution. Remove obsolete parts before adding new ones. Publish the same confirmed result to the gallery and keep the native subtotal. No increase from Dialogue or a work-only percentage on the additional Culture.
+4. **Work.** Keep the 4,096-work collection bound, one theme read per occupied building per dirty sample, 101 live city parts and the existing 92 retirement IDs. No new scan, event, timer, permanent state, retry or UI-triggered gameplay work.
+5. **Lifecycle.** Preserve exact withdrawal on cold admission, ineligibility and confirmed exit. Retain existing same-reference effects during a documented unknown without publishing a fresh placement. Preserve write failures and their causes. Keep old definitions for removal only. No save conversion, external mod change or new fallback.
+6. **Evidence.** L2 plus targeted cold load, transfer and ordering checks under T01, T02, T04, T06, T07 and T08. Exercise the production collection, D changes, multiple Culture sources, equal-count moves, theming, mixed native and added Culture, the two UI languages, receipts, both database profiles and both package profiles. The B626 Science observation does not prove city settlement or native Culture amounts.
+
 <a id="meaning-work-trial"></a>
 ## B626 · Work-level trial
 
@@ -22,9 +36,11 @@ The Owner requested a trial of the original nine-domain design with contribution
 - The [model](../../../Mod/CultureMeaningModel.lua) floors each domain independently. Each eligible work receives the sum for its yield and its building's native theme bonus. Loaded sums are 0 or 100 percent in the pinned official database and additionally 200 percent with HD. The city vector is the sum of the same building contributions used by the gallery. No extra multiplier comes from Dialogue.
 - The [trial definitions](../../../Mod/Data/CultureMeaningYields.sql) add 101 private, non-pillaging city yield parts across six yields. Integer widths cover 4,096 works at maximum D and triple yields. The gameplay owner withdraws the 92 old object carriers at startup and keeps their ownership on exit. A cold trial load keeps the installed trial parts until the applicable facts arrive. There is no permanent work ledger or migration. The installation can be restored separately from any saves.
 - The [gallery extension](../../../Mod/UI/GreatWorksOverview_SPCMeaning.lua) appends the credited amounts and district names to the host's tooltip. It reuses existing yield rows and sends only the additions through the host accumulator. The original native per-work and building getters still expose their own data. A card whose credited positions no longer match waits for the new receipt. A visible screen redraws on publication changes outside a drag. No panel is needed for gameplay.
-- **Scope.** An HD effect restricted to Great Work objects, such as the Pagoda's Culture percentage, continues to affect the native component. It cannot see these city additions. Compare each component separately. The Owner retains the adoption decision. See [local results](../../Status/Specialization_P0_Status.md#meaning-work-trial) and the [in-game checks](../../Status/Playtest_Backlog.md#meaning-work-trial).
+- **Scope.** An HD effect restricted to Great Work objects, such as the Pagoda's Culture percentage, continues to affect the native component. It cannot see these city additions. Compare each component separately. The Owner later [adopted this mechanism](#meaning-by-work). See [local results](../../Status/Specialization_P0_Status.md#meaning-work-trial) and the [in-game checks](../../Status/Playtest_Backlog.md#meaning-work-trial).
 
 ## 当前切片与停止点
+
+以下保留原生巨作载体路线的历史结论和验收边界。自 [B627](#meaning-by-work) 起，文化与其余五项产出共用逐件巨作归因和城市结算。旧载体仅用于识别和撤销。
 
 **B166 historical scope.** These tests and the following statements about the seven domains and deferred Culture belong to the earlier writer.
 

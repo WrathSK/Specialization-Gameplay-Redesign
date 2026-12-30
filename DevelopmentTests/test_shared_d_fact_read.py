@@ -21,6 +21,12 @@ MODELS = ('ResearchApplyModel', 'ResearchChairModel', 'ResearchInfrastructureSha
 @lru_cache(maxsize=6)
 def baseline_source(module):
     text = subprocess.check_output(['git', 'show', BASELINE + ':Mod/' + module + '.lua'], cwd=R, text=True)
+    if module == 'CultureMeaningModel':
+        # B627 restores D0079's two independent Culture inputs. Keep the frozen
+        # reader, all seven other inputs and its per-domain formula unchanged.
+        last = "{'DISTRICT_NEIGHBORHOOD','FOOD'}"
+        assert text.count(last) == 1, 'frozen Meaning domains changed'
+        text = text.replace(last, last + ",{'DISTRICT_GOVERNMENT','CULTURE'},{'DISTRICT_DIPLOMATIC_QUARTER','CULTURE'}")
     if module == 'ResearchApplyModel':
         # Accepted D0069 business delta (Applied Research K .5 -> 1); the read path stays frozen.
         assert text.count('.5*n') == 2, 'frozen Applied Research K changed'
@@ -119,7 +125,11 @@ function modelPlans(view)
    -- Chair name is a presentation field; all business rows/amounts stay compared.
    if name=='Chair'then for _,row in ipairs(plan.rows)do row.name=nil end end
    result[name]={ok=true,value=plan}
-  else result[name]={ok=false,code=tostring(plan):match('[A-Z][A-Z0-9_]+')}end
+  else
+   local code=tostring(plan):match('[A-Z][A-Z0-9_]+')
+   if not code and tostring(plan):match('attempt to compare .*nil')then code='NIL_COMPARISON'end
+   result[name]={ok=false,code=code}
+  end
  end
  return result
 end
@@ -199,6 +209,7 @@ class SharedDFactRead(unittest.TestCase):
             'tier0': "setBuildings(d,{'BUILDING_LIBRARY'});GameInfo.HD_BuildingTiers.BUILDING_LIBRARY.Tier=0",
             'tierNil': "setBuildings(d,{'BUILDING_LIBRARY'});GameInfo.HD_BuildingTiers.BUILDING_LIBRARY.Tier=nil",
             'tierUnsupported': "setBuildings(d,{'BUILDING_LIBRARY'});GameInfo.HD_BuildingTiers.BUILDING_LIBRARY.Tier=9",
+            'cultureSources': "local g=addDistrict(c,42,'DISTRICT_GOVERNMENT');local q=addDistrict(c,44,'DISTRICT_DIPLOMATIC_QUARTER');setBuildings(g,{'BUILDING_GOV_CULTURE'});setBuildings(q,{'BUILDING_CONSULATE','BUILDING_CHANCERY'})",
             'foreignBuildingDomain': "setBuildings(d,{'BUILDING_LIBRARY','BUILDING_BANK'})",
             'inactive': "setBuildings(d,{'BUILDING_LIBRARY'});c.active=1",
             'unknownActive': "setBuildings(d,{'BUILDING_LIBRARY'});c.active=nil",
@@ -209,7 +220,37 @@ class SharedDFactRead(unittest.TestCase):
                 values = []
                 for old in (True, False):
                     lua = fixture(old, setup)
-                    values.append(lua.execute('local v=sample(false);return encode(compact(v)),encode(modelPlans(v))'))
+                    # Adjust only the expected result of the frozen reader for the
+                    # two previously changed input contracts. Compare all fields.
+                    values.append(lua.execute("""
+                      local old,name=...
+                      local v=sample(false);local plans=modelPlans(v)
+                      if name=='cultureSources'then
+                       local p=plans.Meaning.value
+                       assert(p.each.CULTURE==2 and p.total.CULTURE==4)
+                      elseif old and name=='foreignBuildingDomain'then
+                       -- 94542034: a Bank in a Campus invalidates that depth.
+                       local reason='BUILDING_LOCATION_DOMAIN_CONFLICT'
+                       for _,row in ipairs({v.value.districts[1],v.value.domains.DISTRICT_CAMPUS})do
+                        assert(row.value==1 and not row.depthError)
+                        row.value=nil;row.depthError=reason
+                       end
+                       local i=plans.Infrastructure.value
+                       assert(i.status=='READY' and i.d==1 and i.workers==3 and i.science==15)
+                       i.status='HELD_COMPLETENESS';i.reason=reason
+                       i.workers=nil;i.d=nil;i.science=nil;i.selectedDistrict=nil
+                       assert(plans.Meaning.ok and plans.Meaning.value.domains.DISTRICT_CAMPUS.value==1)
+                       plans.Meaning={ok=false,code='ME_TIER_UNKNOWN'}
+                      elseif old and name=='unknownActive'then
+                       -- B602/603: these direct calls deliberately bypass the
+                       -- provider. Each invalid input must still raise at use.
+                       for k,prefix in pairs({Meaning='ME',Aesthetic='AE',Apply='AP'})do
+                        assert(not plans[k].ok and plans[k].code==prefix..'_ACTIVE_UNKNOWN')
+                        plans[k].code='NIL_COMPARISON'
+                       end
+                      end
+                      return encode(compact(v)),encode(plans)
+                    """, old, name))
                 self.assertEqual(values[0], values[1])
 
     def test_detail_shape_exact_legacy_and_normal_has_no_display_tree(self):
