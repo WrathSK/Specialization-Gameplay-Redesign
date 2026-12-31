@@ -7,10 +7,19 @@ local M=SPCNetworkPresentation
 -- Culture records from IV. Only eligible sources contribute.
 M.SourceLevel={RESEARCH=1,INDUSTRY=3,CULTURE=4}
 M.Order={'RESEARCH','INDUSTRY','CULTURE'}
-local function summary(service,...)
+-- Only a short symbolic reason belongs in a city reply. The producer retains
+-- its diagnostic. Membership, pending state and price never depend on this code.
+local function displayCode(reason)
+ local first=reason:match('^[^\r\n]*')
+ local code=first:match('^([A-Z]+_[A-Z0-9_]+)$') or first:match(':%d+: *([A-Z]+_[A-Z0-9_]+)$')
+ return code and #code<=64 and code or 'NETWORK_READ_FAILED'
+end
+local function summary(shared,name,pid,cid,city)
+ local service=shared[name]
  if not(service and service.Summary)then return {error='SUMMARY_UNAVAILABLE',failed=true}end
- local ok,v=pcall(service.Summary,...)
+ local ok,v=pcall(service.Summary,pid,city or cid)
  if ok then return v end
+ SPCSafeCallbacks.Record(shared,'NetworkRead:'..name..':'..pid..':'..cid,v)
  return {error=tostring(v),failed=true}
 end
 local function list(t)local out={};for i,v in ipairs(t or {})do out[i]=v end;return out end
@@ -19,12 +28,15 @@ function M.Read(shared,pid,c,identity,active)
  local cid=c:GetID()
  local ok,net=false,'NETWORK_UNAVAILABLE'
  local bridge=shared.NetworkBridge
- if bridge and bridge.CitySummary then ok,net=pcall(bridge.CitySummary,pid,c)end
+ if bridge and bridge.CitySummary then
+  ok,net=pcall(bridge.CitySummary,pid,c)
+  if not ok then SPCSafeCallbacks.Record(shared,'NetworkRead:NetworkBridge:'..pid..':'..cid,net)end
+ end
  local pending=not ok or not net.available or net.continuityOnly or net.pending
- local chair=summary(shared.ResearchChair,pid,cid)
- local exchange=summary(shared.ResearchExchange,pid,cid)
- local culture=summary(shared.CultureNetwork,pid,c)
- local std=summary(shared.StandardizationEffects,pid,c)
+ local chair=summary(shared,'ResearchChair',pid,cid)
+ local exchange=summary(shared,'ResearchExchange',pid,cid)
+ local culture=summary(shared,'CultureNetwork',pid,cid,c)
+ local std=summary(shared,'StandardizationEffects',pid,cid,c)
  local service=shared.NetworkReception
  local v=service and service.views and service.views[pid..':'..cid]
  if v and (v.owner~=pid or v.city~=cid or v.x~=c:GetX() or v.y~=c:GetY() or ok and net.token~=v.token)then v=nil end
@@ -33,6 +45,7 @@ function M.Read(shared,pid,c,identity,active)
  local rows={}
  local function add(row)
   if pending then row.pending=true end
+  if row.error then row.error=displayCode(row.error)end
   rows[#rows+1]=row
  end
  local level=type(active)=='number' and active or 0
@@ -87,7 +100,7 @@ function M.Read(shared,pid,c,identity,active)
   if row.source or row.receiver then add(row)end
  end
  if ok and net.hub then add({kind='HUB',kinds=list(net.hub)})end
- local result={rows=rows,pending=pending or nil,error=not ok and tostring(net) or nil,
+ local result={rows=rows,pending=pending or nil,error=not ok and displayCode(tostring(net)) or nil,
   costPending=(v and v.pending or failed~=nil) and true or nil}
  if ok then
   result.hasRoute=net.hasRoute;result.destinations=net.destinations;result.contribution=net.kind

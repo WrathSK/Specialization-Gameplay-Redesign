@@ -339,6 +339,107 @@ assert(Controls.NetworkTotal.text=='-2 [ICON_Amenities] 宜居度')
 assert(networkRows.items[1].Kind.text=='科研网络' and networkRows.items[2].Kind.text=='文化网络')
 """)
 
+    def test_pending_chair_trace_stays_with_owner_across_selection_and_reconfirmation(self):
+        game, ui, select = pair()
+        # Replay a pending proof with a synthetic stack on the real chair assertion.
+        # The native budget rejection alone does not identify the oversized field.
+        game.execute("""
+switch(5,1);switch(1,1)
+fire('TradeRouteActivityChanged',0);drain()
+local b=net.Input(0)
+assert(b.effectAvailability=='PENDING' and b.validity=='VERIFIED')
+local base=assert
+assert=function(v,message,...)
+ if not v and message=='CHAIR_NETWORK_PENDING' then error(debug.traceback(message,2),0)end
+ return base(v,message,...)
+end
+fc.Emit({owner=0,kinds={'NETWORK'},cause='NETWORK_PROOF_PUBLISHED',revision=net.ProofRevision(0),
+ evidence={epoch=net.epoch,inputVersion=b.inputVersion,validity=b.validity,availability=b.availability,
+ effectAvailability=b.effectAvailability,revalidation=b.revalidation}})
+drain();assert=base
+original={}
+for _,id in ipairs({1,5})do
+ local msg=shared.ResearchChair.Summary(0,id).error
+ assert(#msg>512 and msg:find('stack traceback',1,true));original[id]=msg
+end
+""")
+        for city in (1, 5):
+            select(city)
+            ui.execute("""
+local b=v.network
+assert(b.pending and b.cost==2 and b.enabled and b.rows[1].error=='CHAIR_NETWORK_PENDING')
+assert(Controls.NetworkTotal.text=='-2 [ICON_Amenities] 宜居度' and #sent==0)
+local note=networkNotes.items[#networkNotes.items]
+assert(note.Heading.text=='商路更新中' and note.Body.text=='显示上次确认的效果和代价')
+""")
+        game.execute("""
+for id,reason in pairs(original)do
+ assert(shared.ResearchChair.Summary(0,id).error==reason and cost(id)==2)
+end
+send(all,4);drain()
+""")
+        for city in (1, 5):
+            select(city)
+            ui.execute("assert(not v.network.pending and not v.network.rows[1].error and v.network.cost==2 and #sent==0)")
+
+    def test_network_codes_preserve_the_caught_cause_without_forwarding_a_stack(self):
+        game, ui, select = pair()
+        game.execute(r"""
+local stack='\nstack traceback:\n'..string.rep('frame ',120)
+shared.CultureNetwork.Summary=function()error('CN_BROKEN'..stack)end
+shared.StandardizationEffects.Summary=function()error('native read failed'..stack)end
+shared.ResearchChair.Summary=function()return {error='CHAIR_'..string.rep('X',600)}end
+function recorded(label,fragment)
+ for _,e in ipairs(shared.ErrorLog.entries)do
+  if e.label==label and e.text:find(fragment,1,true)then return true end
+ end
+end
+""")
+        select(2)
+        ui.execute("""
+local rows=v.network.rows
+assert(rows[1].error=='NETWORK_READ_FAILED' and rows[2].error=='NETWORK_READ_FAILED')
+assert(rows[3].error=='CN_BROKEN' and rows[3].pending and not rows[4].pending)
+assert(not v.network.pending and #sent==0)
+""")
+        game.execute(r"""
+assert(recorded('NetworkRead:CultureNetwork:0:2','CN_BROKEN stack traceback'))
+assert(recorded('NetworkRead:StandardizationEffects:0:2','native read failed stack traceback'))
+shared.NetworkBridge.CitySummary=function()error('NETWORK_REFRESH_PENDING\r\n'..string.rep('trace ',120))end
+""")
+        select(2)
+        ui.execute("assert(v.network.pending and v.network.error=='NETWORK_REFRESH_PENDING' and #sent==0)")
+        game.execute("assert(recorded('NetworkRead:NetworkBridge:0:2','NETWORK_REFRESH_PENDING trace'))")
+
+    def test_exchange_reason_does_not_replace_a_confirmed_source_result(self):
+        game, ui, select = pair(ready=False)
+        game.execute(r"""
+cities[1].active=4;setup()
+exchange={points=27,error='EXCHANGE_SOURCE_PENDING\n'..string.rep('trace ',120)}
+shared.ResearchExchange={Summary=function(pid,id)assert(pid==0 and id==1);return exchange end}
+""")
+        select(1)
+        ui.execute("""
+local r=v.network.rows[1]
+assert(r.source and r.points==27 and r.error=='EXCHANGE_SOURCE_PENDING')
+assert(not v.network.pending and not r.pending and #sent==0)
+""")
+        game.execute("assert(#exchange.error>512)")
+
+    def test_whole_section_failure_keeps_city_facts_and_production_diagnostic(self):
+        from test_refactor_s9c6a import Producer
+        Producer().setup().execute("""
+SPCNetworkPresentation={Read=function()error('section read failed '..string.rep('x',700))end}
+runRequest(0,pp())
+local v=d.Presentations.Take(0,'REQUEST').presentation
+assert(v.potential==4 and v.active==4 and v.institutionSummary.known and not v.error)
+local b=v.network
+assert(b.error=='NETWORK_PRESENTATION_FAILED' and #b.rows==0 and b.cost==nil and b.enabled==nil)
+assert(shared.CityPresentationView.network.error==b.error and reads.find==1 and reads.facts==1 and reads.summary==1)
+local e=shared.ErrorLog.entries[1]
+assert(e.label=='NetworkPresentation:0:3' and e.text:find('section read failed',1,true))
+""")
+
     def test_no_action_or_zero_quote_without_confirmation(self):
         game, ui, select = pair()
         select(3)
@@ -411,6 +512,14 @@ local function check(t,k,n,x)
 end
 check(b,'charged',3,'RESEARCH');check(b,'preview',3,'RESEARCH')
 check(b,'destinations',64,1);check(b.rows[1],'members',64,{city=3,active=2})
+for _,t in ipairs({b,b.rows[1]})do
+ t.error=string.rep('x',512)
+ assert(d.PublishPresentation(0,packet(),s));assert(d.Take(0,'REQUEST'))
+ t.error=t.error..'x'
+ local ok,why=d.PublishPresentation(0,packet(),s)
+ assert(not ok and why=='PRESENTATION_TEXT_BUDGET' and not d.Has(0,'REQUEST'))
+ t.error=nil
+end
 """)
 
 

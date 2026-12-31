@@ -542,9 +542,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/Gameplay.lua": {
-      "sha256": "6ce5537629ba8638470e9221a988bed175a00f817e10588c1fd5f030aee195f4",
+      "sha256": "d03054d3f58a9759648f236389d0b3a4c251010804a65f21642a937ed692bb1c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
     },
     "Mod/GreatWorkCatalog.lua": {
       "sha256": "d351a17d001055d02552ddad7130ef4d81208682439f8d050bafd9da0a19dfce",
@@ -625,9 +625,9 @@
       "provenance": "B580.608 D0076-D0078 reception, cost A, probe retirement and identity. S1243."
     },
     "Mod/NetworkPresentation.lua": {
-      "sha256": "d8bf2dbde8d198a0b425603a3d3f769ec6dfc71c7cca36be8fd7e87e6e099de1",
+      "sha256": "340eac3e9e6ba989599c40b06a92ed94e1d926831af9f8e5619c14484e81c603",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
+      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
     },
     "Mod/NetworkSender.lua": {
       "sha256": "b000171d1675fcd48ce9ef66bd445ef16fa3261b5fc84b27aa66df3b4b7008fc",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "dc98787864c8f9f5c3b69bbbc931b3b03e2b5e6b56309322a83cb42940da7e64",
+      "sha256": "dc21f2ddf5fc16c9b8de1d1f0e169b7e9ad181daf41b329ca8b9759dfeb5c7c1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
+      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "e07d9e38feb9e104d8b0c69003a66c83cad7fd493414369b0296d44d24093947",
+      "sha256": "870e30b0da90e717d19d5ec9a2b3efc3bd0450751cd2a0c68dff2fbd6b0605a4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
+      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1329 D0080 A0234. B633.661 capacity and network UI verified locally in both profiles. See Status #b633-packages. Temporary B632.660 remains installed.",
-  "source_runtime": "B633.661 / modinfo661 develop, 322 files.",
-  "tested_source_snapshot_sha256": "68a6bd5ef85896c6d791891630e959053deb61f52ae3002fa882b67b3078f57a"
+  "source_review": "S1330 D0080 A0234. B634.662 separates network display codes and owner diagnostics. See Status #b634-presentation. B632.660 remains installed.",
+  "source_runtime": "B634.662 / modinfo662 develop, 322 files.",
+  "tested_source_snapshot_sha256": "6d6914c684f07b00096348000827f0bb3abdf962ca4d49f59ecbf4e9d630e3d2"
 }

@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1329",
-    "runtime": "B633.661 / modinfo661",
+    "status": "S1330",
+    "runtime": "B634.662 / modinfo662",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B633.661 verified locally. Keep B632.660 installed. Check management after a handover and the two display changes on a future authorized switch. Review outstanding district notifications and the presentation limit separately. No additional implementation or promotion authorized.",
+  "goal": "B634.662 city replies verified locally. Continue the approved global delivery diagnostic and propose confirmation semantics. Retain temporary B632.660. No switch, promotion or game launch.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### City replies during network updates (B634.662 · S1330)",
+      "reason": "Two budget rejections, detached network reasons, saved-state evidence and native limits"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -731,6 +737,7 @@
     }
   ],
   "dependencies": [
+    "B634. The city projection reads the existing four owner summaries and bridge once. Gameplay and NetworkPresentation use the existing production error log for caught exceptions.",
     "B633. ManagementCapacityPreview uses the stock local player turn and IsTurnActive to defer one open-window read. Gameplay still owns the per-city reply. CapacitySummary supplies the separate top bar. Institutions consumes existing network rows.",
     "B632. Store uses the existing CommerceModel.OwnerChanged through commerceTransition on a verified foreign transfer. Configuration validation and the existing save verify owner and loss target together.",
     "B631. Commerce uses the existing Store exit and return arguments. View removal still marks Capital and invalidates Development Investment. The player audit covers the returning ID and surviving dependents.",
@@ -770,6 +777,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B634. The detached reply no longer contains network exception text. Existing owners retain their own reasons. The original reply guard and UI actions remain.",
     "B633. Closing abandons old reads, rows and unsubmitted drafts. Pending submissions keep their existing reply path. No new Gameplay writer or refresh loop.",
     "B632. The existing Store hop write updates available Commerce data in the same record as the loss target. Keep the first loss, return, acknowledged exits and deferred duties unchanged.",
     "B631. Replace the Commerce exit search over the recurring work list with retirement by owner and departingCityID. Reuse the existing removal publication. No change to Store or the investment owners.",
@@ -799,6 +807,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B634. No change to effects, eligibility, actions, pending policy, reply limits, allocation or installation.",
     "B633. No Gameplay, saved state, reputation, allocation timing, submission retry, network effects, installation or promotion changes.",
     "S1326 records the authorized temporary switch to B632.660. No game launch, further replacement, Design change, promotion or release.",
     "B632. No change to eligibility, reputation rules, contracts, loss evidence, proof checks, isolation, saved schema, bindings, diagnostic dependencies or installation.",
@@ -836,6 +845,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1330 B634.662 LOCAL_SIMULATION_PASS. 78 focused and 625/625 CurrentGameplay checks. The native field is unknown.",
     "S1329 B633.661 LOCAL_SIMULATION_PASS. 947 tested files matched edef60171ff4. Five archive checks plus 404/404 cases per profile on build and verification. B632 stays installed. See Status #b633-packages.",
     "S1328 B633.661 LOCAL_SIMULATION_PASS. 77 focused checks and 621 CurrentGameplay cases. Trace replay and an independent simulated return. Check committed package profiles next. See Status #b633-ui.",
     "S1327 B632.660. Six original screenshots, 2432 trace rows, 16 native logs and 11 save snapshots. Four interturn read timeouts. Local replay reproduced stale lists in both directions. See Status #b632-observations.",
@@ -961,12 +971,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b633-packages",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b634-presentation",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b633-ui",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b634-presentation",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B632.660 remains installed. After a separate switch, check the first list after loss and loyalty return, the handover wait and one confirmed allocation. Check network spacing and the capacity tooltip. See Playtest Backlog #current-playtest.",
+      "native_validation": "B632.660 remains installed. Check city details during a route update alongside the B633 window, tooltip and spacing checks on a future authorized switch.",
       "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }

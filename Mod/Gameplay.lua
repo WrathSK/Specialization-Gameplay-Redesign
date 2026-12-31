@@ -267,7 +267,11 @@ local function request(playerID,params)
       else f.institutionSummary={known=false}end
       -- D0080 read-only snapshot. A failed section has no action or quoted price.
       local good,n=pcall(function()return SPCNetworkPresentation.Read(shared,playerID,c,f.specialization,f.active)end)
-      f.network=good and n or {rows={},error=tostring(n)}
+      if good then f.network=n
+      else
+       SPCSafeCallbacks.Record(shared,'NetworkPresentation:'..playerID..':'..params.CityID,n)
+       f.network={rows={},error='NETWORK_PRESENTATION_FAILED'}
+      end
       -- Bind to this same selected native city inside the protected read.
       f.presentationX=c:GetX();f.presentationY=c:GetY()
       assert(c:GetOwner()==playerID and c:GetID()==params.CityID,'PRESENTATION_REFERENCE_CHANGED')

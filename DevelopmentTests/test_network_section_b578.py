@@ -125,7 +125,9 @@ class Rows(unittest.TestCase):
     def test_presentation_failure_blanks_only_the_section(self):
         source = (M/'Gameplay.lua').read_text()
         self.assertIn("local good,n=pcall(function()return SPCNetworkPresentation.Read(shared,playerID,c,f.specialization,f.active)end)", source)
-        self.assertIn("f.network=good and n or {rows={},error=tostring(n)}", source)
+        self.assertIn("if good then f.network=n", source)
+        self.assertIn("f.network={rows={},error='NETWORK_PRESENTATION_FAILED'}", source)
+        self.assertNotIn("f.network=good and n or {rows={},error=tostring(n)}", source)
 
 
 # Consumer summaries record the last written plan, without auditing again.

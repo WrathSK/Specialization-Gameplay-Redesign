@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1329
-Implementation Build: develop B633.661 / modinfo661. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1330
+Implementation Build: develop B634.662 / modinfo662. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,42 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | The [B633.661 UI changes](#b633-ui) passed [both local package profiles](#b633-packages). The [B632.660 observations](#b632-observations) remain the native baseline. |
-| Source and installation | Develop is [B633.661 / modinfo661](#b633-packages). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B634 city reply handling](#b634-presentation) passed local regression. The [B632 observations](#b632-observations) remain the native baseline. |
+| Source and installation | Develop is [B634.662 / modinfo662](#b634-presentation). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
-| Other observations | Follow up the three district notifications and the rejected presentation reply separately. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Keep the existing Commerce reputation rule. UI changes and local verification only. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | [Saved network states](#network-save-evidence) cover the sampled partial withdrawal and reload. The original over-budget field is unknown. See [remaining checks](Playtest_Backlog.md#current-playtest). |
+| Current boundary | Next approved step is global notification diagnostics. Acknowledgement changes require review. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b634-presentation"></a>
+### City replies during network updates (B634.662 · S1330)
+
+**2026-12-31 · Owner scope.** Fix the rejected city detail reply, then improve the separate global delivery diagnostic. Propose the acknowledgement contract for review. Keep the installed package and split network layout.
+
+**Evidence.** The [B632 capture](#b632-observations) recorded `Reply:city-presentation PRESENTATION_TEXT_BUDGET` as error 60 at line 2072 in `records.log`. Its count reached **two** at line 2389. The first entry alone understated the count. Boston request 198 on turn 24 and Baltimore request 222 on turn 29 are plausible matches during pending network reads. Later selections applied at trace sequences 1908 and 2129. The counter has no field name or request token. Its collection time cannot identify the original error.
+
+**Runtime Impact Contract.** [NetworkPresentation](../../Mod/NetworkPresentation.lua) reads the same bridge view, four owner summaries and last reception result once. The detached rows and network header carry short symbolic reasons. A failed section has no switch or quote. [Gameplay](../../Mod/Gameplay.lua) and the projection record caught exceptions through the existing bounded production error log. Returned diagnostics remain with their original owners. Optional observers have no role in producing or interpreting the reply.
+
+- No additional fact reads, refresh, registration, writer, retry, new state or carrier change. No eligibility, effect, price, pending or action decision uses the display code. The city channel still rejects fields over 512 bytes and enforces its existing total and array limits.
+- L2, T01/T04/T08. Exercise the real channel and separate UI context, held and renewed proof, local and paid roles, the other sections on failure, preserved diagnostics and observer removal. No change to the [D0080 presentation](#network-city-details) or the underlying notification contract.
+
+**Local reproduction.** With the old producer a normal local pending reason fit. Adding a synthetic Lua traceback to the same Chair assertion grew the reason to 937 bytes. Both affected selections failed while two controls passed. Injected long summary and whole-section errors also lost the city. The [regressions](../../DevelopmentTests/test_network_details.py) now retain the two-point charges and full Chair cause, pass the code to the UI, clear it on confirmation and preserve the other city details after section failure. Direct 512-byte fields pass and 513-byte fields still fail. This isolates a contract defect. The native triggering field remains unknown.
+
+**Verification.** LOCAL_SIMULATION_PASS. 78 focused checks and 625/625 CurrentGameplay checks on 2,041 Lua 5.1 instances. Stable inputs, no skips and no widened static exceptions. Tested snapshot (947 files) SHA-256 `6d6914c684f07b00096348000827f0bb3abdf962ca4d49f59ecbf4e9d630e3d2`. Local evidence `local/refactor/CurrentGameplay-c0bfc6f122784c758bfa08956c01f2e4/closure.json`. No game launch, installation or promotion.
+
+<a id="network-save-evidence"></a>
+#### Existing evidence for partial withdrawal and reload
+
+The [B621 observations](#b621-playtest) and [B632 branches](#b632-observations) already cover the two saved-state checks. Read the original saves without modifying them. For the sampled cities the paired location and owner flags agreed for all 3,784 B621 or 3,885 B632 building keys. Each installed cost building contributes −1 amenity in the pinned gameplay data.
+
+| Evidence | City and result |
+|---|---|
+| B621.649 saves -2 → -3 (`257d6880fef`, `4d1b3991ea6` SHA-256 prefixes) | New Orleans kept reception enabled. Its charge changed from Research and Industry (−2) to Industry (−1). The two Chair carriers disappeared and all 25 standardization carriers remained. Boston lost its Research charge. |
+| B632.660 saves -3, -4 and -5 (`e30c10e6419`, `c47b93d46be`, `bf1038ea4c4`) | Before return, after loyalty return and on the reloaded combat branch, Baltimore retained Industry and Culture (−2). Boston retained Research and Culture (−2). Both retained their enabled preference and the same Chair and standardization carrier counts. |
+
+No separate repetition is requested. These samples establish the saved effects and costs. A panel refresh, actual turn settlement or a future release package requires its own evidence.
 
 <a id="b633-packages"></a>
 ### Capacity and network checks on both B633.661 packages (S1329)
