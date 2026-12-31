@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1318 D0080 A0234. B629.657 excludes Expedition from Spy class rewards and corrects network details. See Status #b629-grant-ui. B628.656 stays installed.",
+  "source_review": "S1319 D0080 A0234. Both B629.657 local packages verified. See Status #b629-packages. B628.656 stays installed with acceptance paused.",
   "source_runtime": "B629.657 / modinfo657 develop, 322 files.",
   "tested_source_snapshot_sha256": "b9f537900814dcb07642ca97707b1cb393d2f6bac40236f7c26eb5496460cee3"
 }

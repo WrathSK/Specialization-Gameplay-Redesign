@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1318
+Status Revision: S1319
 Implementation Build: develop B629.657 / modinfo657. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -14,13 +14,24 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B629.657](#b629-grant-ui) removes the Expedition from Spy class grants and fixes the network detail renderer. [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B629.657 / modinfo657](#b629-grant-ui). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B629.657 / modinfo657](#b629-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
 | Current boundary | Both approved changes are on develop. No replacement or test requested. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b629-packages"></a>
+### Grant and detail checks on both B629.657 packages (S1319)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** The [implementation commit](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/dc3f3af7d66f1ea1cd56965a3797b8aa1181b599) matches all 947 files in the [608-case run](#b629-grant-ui). All five archive checks passed with committed inputs. The [builder](../../tools/README.md#local-cleanup-candidate) and its independent verification run each passed the same **387 tests per profile** on the 322-file development package and 295-file unpacked candidate. Both included grant classification, training after an ordinary Spy birth, both languages, interrupted layout and a newer selection during delivery. Results and fixtures matched with optional modules absent. Local ZIP SHA-256 `f59915e02e5f51fe83281933a6a9c927c743d5686a64926fb2dea98ed16465ab`. The installed B628.656 digest is unchanged. No distribution or game launch.
+
+**Incident database.** Replaying only the unit action in memory against the loaded HD database (SHA-256 `129c3045902016de63e5a4acb6f195811b92c88f918a3358169860ae9d97b703`) changed one of 67 unit columns, `PromotionClass`. Both class grants now match only the ordinary Spy. All other unit rows, building prerequisites, tags, buildings, modifiers and arguments, operations, abilities and globals compared equal. The external database hash stayed unchanged. The native choice, promotion, capacity, turn completion, travel and visible layout remain [unverified](Playtest_Backlog.md#current-playtest).
+
+**Separate historical comparison.** The [presentation test module](../../DevelopmentTests/test_refactor_s9c6b.py)'s `load_tests` also selected old stages. On [f5b9a39c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/f5b9a39c56019369108b34f9744d012d4199773d) and the committed implementation, the 1,000 cases each produced 903 passes, 11 failures and 86 errors. The two generated names for the retired creation check followed its rename. All 97 nonpassing IDs and normalized traces matched. An earlier extra check for uncommitted SQL differences cleared after commit. These historical results are outside CurrentGameplay.
+
+**Evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and the [pinned read-only inputs](../../DevelopmentTests/README.md#local-candidate-comparison). Run `python3 -B -m tools.build_release_candidate` from clean committed sources and repeat with `--verify`. The local package receipt is `local/release-candidates/B629.657-dc3f3af7d66f/comparison.json`. The focused selection, historical failure list, database and transcript hashes are in `local/refactor/B629.657-dc3f3af7d66f/verification.json` (SHA-256 `a7d5b3f84894a8a0bfff04bbf46841a7d0c4d888e1ca0c6596549aa74395201f`).
 
 <a id="b629-grant-ui"></a>
 ### Expedition grant isolation and network details on B629.657 (S1318)

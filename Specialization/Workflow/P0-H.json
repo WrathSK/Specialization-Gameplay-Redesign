@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1318",
+    "status": "S1319",
     "runtime": "B629.657 / modinfo657",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B629.657 implements both approved corrections on develop. Verify the committed packages. B628.656 stays installed with acceptance paused. No further implementation, replacement, launch, promotion or release.",
+  "goal": "The approved B629.657 fixes and paired verification are complete. B628.656 stays installed and acceptance is paused. Retain the pre-Chancery checkpoint and outstanding Meaning and network checks. No further implementation, replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Grant and detail checks on both B629.657 packages (S1319)",
+      "reason": "Committed package comparison, incident database delta and unchanged historical failures"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -751,6 +757,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1319 B629.657 LOCAL_SIMULATION_PASS. All 947 tested inputs matched dc3f3af7d66f. Five archive checks, 387/387 per package twice. Historical comparison unchanged. Native checks remain open. See Status #b629-packages.",
     "S1318 B629.657 LOCAL_SIMULATION_PASS. Official and HD grant matches, training, both localized renderers, interrupted layout and newer selection. 257 focused checks and CurrentGameplay 608/608. See Status #b629-grant-ui.",
     "S1317 B628.656 USER_GAME_TEST_FAIL for the reported turn block and missing Boston network details. All 24 observed holds resolved on the two loads. Local control comparison and 13 focused checks. No Meaning acceptance. See Status #b628-paused.",
     "S1316 B628.656 temporary deployment verified. Live 322/322, stable recovery 310/310, outgoing B626.654 backup 322/322. No pending transaction. See Status #b628-playtest. USER_GAME_TEST_REQUIRED.",
@@ -865,7 +872,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b629-grant-ui",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b629-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b629-grant-ui",
       "accepted_design": "D0080",
