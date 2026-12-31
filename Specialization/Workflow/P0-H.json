@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1328",
+    "status": "S1329",
     "runtime": "B633.661 / modinfo661",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Verify both committed B633.661 packages and publish develop. B632.660 stays installed. Preserve the existing Commerce reputation rule. No replacement or promotion.",
+  "goal": "B633.661 verified locally. Keep B632.660 installed. Check management after a handover and the two display changes on a future authorized switch. Review outstanding district notifications and the presentation limit separately. No additional implementation or promotion authorized.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Capacity and network checks on both B633.661 packages (S1329)",
+      "reason": "Verified source, package identities, observer removal and remaining native checks"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -830,6 +836,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1329 B633.661 LOCAL_SIMULATION_PASS. 947 tested files matched edef60171ff4. Five archive checks plus 404/404 cases per profile on build and verification. B632 stays installed. See Status #b633-packages.",
     "S1328 B633.661 LOCAL_SIMULATION_PASS. 77 focused checks and 621 CurrentGameplay cases. Trace replay and an independent simulated return. Check committed package profiles next. See Status #b633-ui.",
     "S1327 B632.660. Six original screenshots, 2432 trace rows, 16 native logs and 11 save snapshots. Four interturn read timeouts. Local replay reproduced stale lists in both directions. See Status #b632-observations.",
     "S1326 B632.660 temporary deployment verified. Live 322/322, stable recovery 310/310, outgoing B628.656 backup 322/322. No pending transaction. See Status #b632-playtest. USER_GAME_TEST_REQUIRED.",
@@ -954,7 +961,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b633-ui",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b633-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b633-ui",
       "accepted_design": "D0080",

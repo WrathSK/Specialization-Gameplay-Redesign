@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1328 D0080 A0234. B633.661 corrects capacity window reads, top bar and network spacing. See Status #b633-ui. Temporary B632.660 remains installed.",
+  "source_review": "S1329 D0080 A0234. B633.661 capacity and network UI verified locally in both profiles. See Status #b633-packages. Temporary B632.660 remains installed.",
   "source_runtime": "B633.661 / modinfo661 develop, 322 files.",
   "tested_source_snapshot_sha256": "68a6bd5ef85896c6d791891630e959053deb61f52ae3002fa882b67b3078f57a"
 }

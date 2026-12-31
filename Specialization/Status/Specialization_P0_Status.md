@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1328
+Status Revision: S1329
 Implementation Build: develop B633.661 / modinfo661. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -13,14 +13,23 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Verify the committed [B633.661 UI changes](#b633-ui) on both local package profiles. Keep the [B632.660 observations](#b632-observations) as the native baseline. |
-| Source and installation | Develop is B633.661 / modinfo661. The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | The [B633.661 UI changes](#b633-ui) passed [both local package profiles](#b633-packages). The [B632.660 observations](#b632-observations) remain the native baseline. |
+| Source and installation | Develop is [B633.661 / modinfo661](#b633-packages). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | Follow up the three district notifications and the rejected presentation reply separately. See [remaining checks](Playtest_Backlog.md#current-playtest). |
 | Current boundary | Keep the existing Commerce reputation rule. UI changes and local verification only. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b633-packages"></a>
+### Capacity and network checks on both B633.661 packages (S1329)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** Matched all 947 [tested files](#b633-ui) to the actual Git objects at [edef6017](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/edef60171ff48cc94757b6df0c4aeeae053bd5e9). The five packaging checks passed on committed source. The [local build](../../tools/README.md#local-cleanup-candidate) and its independent `--verify` run each passed **404/404 cases per profile**, including the four new window cases. Both profiles used identical fixtures and produced the same results. The 322-file development build and 295-file reduced ZIP retained identical UI code and text. Checked the ZIP entries against all 295 hashes. ZIP SHA-256 `673d8cbdbed43e648302b6e1189964468e9bb36681684f0357629c95de2b6cdb`.
+
+**Optional diagnostics.** Replayed the two B632 lists and the simulated return in the full build with the B205 trace enabled and in the reduced build with missing includes raising an error or returning silently. All three yielded the same wait, blank timeout, current rows, points and single submission. Only the full build produced trace entries. A separate bilingual layout exercise varied the cost height, removed the sources and restored two. Engine text measurement, turn timing and actual placement still need [native checks](Playtest_Backlog.md#current-playtest).
+
+**Local evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and [pinned databases](../../DevelopmentTests/README.md#local-candidate-comparison). Package results `local/release-candidates/B633.661-edef60171ff4/comparison.json` (SHA-256 `e6b65f741c80520dfc32ccec82462a4ef272c976ef0dd4b7b21859cb0ebcf67a`). Replay inputs, checks and limits in `local/refactor/B633.661-edef60171ff4/verification.json` (SHA-256 `1b76ee4fad6b3a6a645f59ab077491ace3b60c053e0d4aaabbb326ef7715e3ab`). B632.660 stays installed.
 
 <a id="b633-ui"></a>
 ### Capacity window, top bar and network layout (B633.661 · S1328)
