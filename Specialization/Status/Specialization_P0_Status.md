@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1320
+Status Revision: S1321
 Implementation Build: develop B630.658 / modinfo658. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -14,13 +14,22 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B630.658](#b630-capacity) counts management allocations only for current cities. [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B630.658 / modinfo658](#b630-capacity). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B630.658 / modinfo658](#b630-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
 | Current boundary | Capacity only. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). Commerce view retirement and the development-investment refresh remain separate. No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b630-packages"></a>
+### Same-turn capacity checks on both B630.658 packages (S1321)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** All 947 [tested inputs](#b630-capacity) matched [02febeda](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/02febeda015bae4c6d23c961cdd623dddfe90a94). Five archive checks passed. Both `python3 -B -m tools.build_release_candidate` and its `--verify` run passed **390/390 cases per profile**, including all three recapture regressions. The 322-file develop package and the 295-file unpacked candidate had identical fixtures and production results. The archive SHA-256 was `d33c3c9e8f4e024ce1392d0e0dda4177665a5bad65ba2db2124d417a3f698979`. No distribution, deployment or launch. The installed 322 files still matched B628.656.
+
+**Continuity.** With ordinary exact city lookups, 375 combinations of allocation, waiting, withdrawal and reallocation produced identical results in B629 and B630 at seven checkpoints each, including loss and return. Separate simulations used the real Store, ManagementCapacity, EffectiveFacts and NativeFacts with mock cities and events. A Research city returned by gift or conquest with potential III intact and zero effective points. New points arrived one per turn. Withdrawing and restoring them that turn immediately changed ACTIVE. All four notifications used the new ID, both with exact lookup and with a simulated old-key alias. The original [in-game return receipts](#b621-capture-review) remain unresolved.
+
+**Local evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and [pinned database inputs](../../DevelopmentTests/README.md#local-candidate-comparison). The package receipt is `local/release-candidates/B630.658-02febeda015b/comparison.json`. The 111 focused case names, input hashes, reconstruction and control scripts are in `local/refactor/B630.658-02febeda015b/verification.json` (SHA-256 `8982db2130648615fe2564c97305eb875f65610dc197bb6f1288f8df62d1e628`). [Combined checks](Playtest_Backlog.md#other-observations) remain paused.
 
 <a id="b630-capacity"></a>
 ### Management capacity after a same-turn return on B630.658 (S1320)

@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1320 D0080 A0234. B630.658 counts only current city allocations. See Status #b630-capacity. B628.656 stays installed.",
+  "source_review": "S1321 D0080 A0234. Both local B630.658 packages verified. See Status #b630-packages. B628.656 stays installed with acceptance paused.",
   "source_runtime": "B630.658 / modinfo658 develop, 322 files.",
   "tested_source_snapshot_sha256": "23c4199c607462b559b57f77b364335c833660e939329a7500174a790de860f0"
 }

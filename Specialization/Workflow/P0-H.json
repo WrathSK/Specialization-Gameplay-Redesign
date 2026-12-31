@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1320",
+    "status": "S1321",
     "runtime": "B630.658 / modinfo658",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B630.658 corrects management capacity after city return. Verify the committed packages. B628.656 stays installed and acceptance is paused. No further implementation, replacement, launch, promotion or release.",
+  "goal": "The approved B630.658 capacity fix and package verification are complete. B628.656 stays installed with acceptance paused. Commerce view retirement and the development-investment refresh remain separate. No further implementation, replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Same-turn capacity checks on both B630.658 packages (S1321)",
+      "reason": "Committed input match, paired candidate runs, notification scope and unchanged installation"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -766,6 +772,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1321 B630.658 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 02febeda015b. Five archive checks, 390/390 per profile twice. New-city notifications and retained potential passed locally. Native verification remains open. See Status #b630-packages.",
     "S1320 B630.658 LOCAL_SIMULATION_PASS. Three B629 counterexamples, reconstructed capacity views, confirmation, cold load and subsequent turns. 111 focused checks and CurrentGameplay 611/611. See Status #b630-capacity.",
     "S1319 B629.657 LOCAL_SIMULATION_PASS. All 947 tested inputs matched dc3f3af7d66f. Five archive checks, 387/387 per package twice. Historical comparison unchanged. Native checks remain open. See Status #b629-packages.",
     "S1318 B629.657 LOCAL_SIMULATION_PASS. Official and HD grant matches, training, both localized renderers, interrupted layout and newer selection. 257 focused checks and CurrentGameplay 608/608. See Status #b629-grant-ui.",
@@ -882,7 +889,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b630-capacity",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b630-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b630-capacity",
       "accepted_design": "D0080",
