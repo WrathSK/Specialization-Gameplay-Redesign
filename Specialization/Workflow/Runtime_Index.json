@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "runtime_commit": "a738ce19d65b3baef2b926e7efa7cf0793396de5",
-  "runtime": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified.",
+  "runtime_commit": "c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce",
+  "runtime": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified.",
   "historical_inventory": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/28e257c4598ff1169444a13d1482acef40c6991c/Specialization/Architecture/v2/D0032_Runtime_Inventory.json",
   "role": "Canonical Mod source review hashes; runtime/runtime_commit identify last verified deployed package, separately confirmed by receipt. No new full audit.",
   "files": {
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1325 D0080 A0234. Both local B632.660 packages verified. See Status #b632-packages. B628.656 stays installed with acceptance paused.",
+  "source_review": "S1326 D0080 A0234. B632.660 installed from c95bec4d. The Owner runs the combined test. See Status #b632-playtest.",
   "source_runtime": "B632.660 / modinfo660 develop, 322 files.",
   "tested_source_snapshot_sha256": "bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906"
 }

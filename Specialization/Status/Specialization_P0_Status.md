@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1325
-Implementation Build: develop B632.660 / modinfo660. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
+Status Revision: S1326
+Implementation Build: develop B632.660 / modinfo660. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,24 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B632.660](#b632-commerce-hop) keeps Commerce ownership in step with confirmed foreign transfers. [B631 city records](#b631-commerce), [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B632.660 / modinfo660](#b632-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
-| Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
-| Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | The two Commerce corrections are complete on develop. The original B621 lookup, four binding receipts and [in-game Commerce transfer](#b632-packages) remain open for observation. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Objective | Verify the [B632.660 combined playtest](#b632-playtest) after the [B628 turn blocker](#b628-paused). Check [Spy grants and Boston](#b629-grant-ui), [capacity](#b630-capacity), [Meaning](#b627-meaning) and [delivery](#b628-delivery). Observe [departing city records](#b631-commerce) and [foreign transfers](#b632-commerce-hop) when available. |
+| Source and installation | Develop and the temporary installation match [B632.660 / modinfo660](#b632-packages), deployed from [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
+| Owner test | **Pending.** Use a separate save before 外交办 and preserve the original. Check the ordinary Spy grant and next turn before training a team. Record the first city detail view before diagnostics. [Test sequence and evidence](Playtest_Backlog.md#current-playtest). |
+| Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to their captures. Follow [other checks](Playtest_Backlog.md#other-observations) only when relevant. |
+| Current boundary | Await Owner observations and review the corresponding logs and screenshots. No further switch, implementation, launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b632-playtest"></a>
+### Combined playtest installation on B632.660 (S1326)
+
+**2026-12-31 · STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT · USER_GAME_TEST_REQUIRED.** The Owner requested the full [verified develop package](#b632-packages) and an observation plan. The published [deployment commit c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce) has the same Mod tree as [6331beba](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6331beba59af2bff4ccc1c9f3baccf9c17e1aef5). Both worktrees were clean and matched their published branches. OS process checks found no running game before either swap. Both actions used [temporary_playtest.py](../../tools/temporary_playtest.py) in check mode first, then applied the reviewed inputs.
+
+1. Restored B528.555 using `B628.656-a738ce1-playtest.json`. The receipt reached `STABLE_RESTORED`. The read-only main comparison matched 310/310 files at `1722ed6e5e93b4d320345248cb29778c1a108e3fc51b515ad2eff3aef0cb3095`. The retained B628.656 backup matched 322/322 files at `80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf`.
+2. Activated B632.660 after checking the same 15 individually declared stable-only paths as B628. The new receipt `B632.660-c95bec4-playtest.json` reached `DEVELOP_ACTIVE`. The read-only develop comparison matched 322/322 files at `2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a`. The new stable backup matched 310/310 files. No duplicate UUID or pending marker remained. No save, game configuration or stable source changed. The Owner starts the game.
+
+**[Combined test](Playtest_Backlog.md#current-playtest).** Start with a separate checkpoint before the Chancery. Check Boston and capacity before opening diagnostics. Observe the ordinary Spy, free promotion, capacity and the turn boundary. Once Culture IV is active, compare the same works at III and IV separately from training and dispatch. The collector records selected observations, including the last checked cost on a manual network report. It cannot establish native layout, end-turn success or real Great Work income. Keep the four binding outcomes separate from any refresh under a departed ID.
 
 <a id="b632-packages"></a>
 ### Commerce ownership checks on both B632.660 packages (S1325)

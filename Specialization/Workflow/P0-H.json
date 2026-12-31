@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1325",
+    "status": "S1326",
     "runtime": "B632.660 / modinfo660",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Both approved Commerce corrections and package checks are complete. The old city lookup and four binding receipts remain open for observation. B628.656 stays installed with acceptance paused. No further implementation, replacement, launch, promotion or release.",
+  "goal": "Await the Owner’s B632.660 combined playtest. Review the Spy grant, next turn, network layout and charges, capacity, Meaning per work and training. Check returns when observed. No further installation, implementation, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,18 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Combined playtest installation on B632.660 (S1326)",
+      "reason": "Deployment source, checked target and backups, Owner test scope and remaining evidence"
+    },
+    {
+      "path": "Specialization/Status/Playtest_Backlog.md",
+      "kind": "section",
+      "selector": "## Current playtest",
+      "reason": "B632 sequence, evidence to capture and stop conditions"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -103,7 +115,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "### Other observations",
-      "reason": "Deferred turn change, Spy reward isolation and network layout checks after the B628 pause"
+      "reason": "B632 turn change, Spy reward, network layout, capacity and city ownership checks"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -767,6 +779,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "S1326 records the authorized temporary switch to B632.660. No game launch, further replacement, Design change, promotion or release.",
     "B632. No change to eligibility, reputation rules, contracts, loss evidence, proof checks, isolation, saved schema, bindings, diagnostic dependencies or installation.",
     "B631. No changes to the four binding handlers, capacity, persistence, contracts, route holds, runtime events, retries, UI, diagnostics or the installed package.",
     "B630. No gameplay change, new saved state, forced migration, new event, retry, UI change or observer dependency. Keep Commerce views, investment refresh, transfer receipts and the installed package unchanged.",
@@ -802,6 +815,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1326 B632.660 temporary deployment verified. Live 322/322, stable recovery 310/310, outgoing B628.656 backup 322/322. No pending transaction. See Status #b632-playtest. USER_GAME_TEST_REQUIRED.",
     "S1325 B632.660 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 6331beba59af. Five archive checks, 400/400 per profile twice. B559 event sequence with simulated Commerce, 16 separate-session pairs and 20 reputation controls. See Status #b632-packages.",
     "S1324 B632.660 LOCAL_SIMULATION_PASS. Six B631 failures corrected across eight paired handovers. 132 focused checks, six Store checks and CurrentGameplay 617/617. See Status #b632-commerce-hop.",
     "S1323 B631.659 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 79ea6f98cee1. Five archive checks, 393/393 per profile twice. Signed agreements stayed closed. Separate pre-existing foreign transfer issue. See Status #b631-packages.",
@@ -923,13 +937,13 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b632-packages",
-      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-commerce-hop",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
+      "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
       "accepted_design": "D0080",
-      "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B628.656 acceptance stays paused. If a Commerce city passes between foreign holders before a return, compare IDs, choices and reputation with the pre-loss state. Keep capacity, old-ID lookup, separate binding receipts, Chancery, Expedition, Boston and Meaning checks open. No deployment or test requested.",
-      "deployment": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified."
+      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
+      "native_validation": "B632.660 USER_GAME_TEST_REQUIRED. Use the pre-Chancery checkpoint. Review the ordinary Spy and end turn, first-open Boston details, capacity, network costs, work attribution, city credit and Expedition travel. Check recapture and foreign holders if available. See Playtest Backlog #current-playtest.",
+      "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }
 }
