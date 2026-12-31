@@ -40,7 +40,7 @@ CASES = (
     'test_environment_assembly.Assembly.test_hd_reconstructed_slice_preserves_exact_loaded_outputs',
     'test_environment_assembly.Assembly.test_spy_grant_candidates',
     'test_release_actions', 'test_release_feedback', 'test_culture_network.Projection',
-    'test_meaning_by_work',
+    'test_meaning_by_work', 'test_management_capacity.Recapture',
     'test_fact_delivery_resolution.CultureProof',
     'test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results',
 )

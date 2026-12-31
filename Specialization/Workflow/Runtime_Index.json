@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "6ff2333bb1c0b8453452814f7a2b73ff954d780a3e56a43af8190e8a6bc080af",
+      "sha256": "d5b458a64c20834c3a9032fe66fac9ef4bc65f9f3ae6b462f6b45fd0a70c75f0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
+      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1688,9 +1688,9 @@
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
     },
     "Mod/ManagementCapacity.lua": {
-      "sha256": "32924b14ed91465f62a6c1b58c8cb3c2aea7735c3767abd5d5fd6d84348a3f9f",
+      "sha256": "528cdcc54382b1432361ba91d07756ddb9261aa2292695e9ef7420a44916f8eb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B608.636 7B. Limit building and capacity work to evidenced cities. Release phase references. S1282."
+      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
     },
     "Mod/NetworkReception.lua": {
       "sha256": "19c5804e342c4ccdd4564e91c33de363cd0a9dfc2fa9d3ef0595c74cfd327b33",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "66a5809aa5fecd34ecd949d664c8fbc151f1ee293a775beb12155c6e3f3da7ce",
+      "sha256": "3a68d5dd9ebc43d3d13679552aa257329452fff5e0780b18c0baab576f4a14ea",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
+      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1319 D0080 A0234. Both B629.657 local packages verified. See Status #b629-packages. B628.656 stays installed with acceptance paused.",
-  "source_runtime": "B629.657 / modinfo657 develop, 322 files.",
-  "tested_source_snapshot_sha256": "b9f537900814dcb07642ca97707b1cb393d2f6bac40236f7c26eb5496460cee3"
+  "source_review": "S1320 D0080 A0234. B630.658 counts only current city allocations. See Status #b630-capacity. B628.656 stays installed.",
+  "source_runtime": "B630.658 / modinfo658 develop, 322 files.",
+  "tested_source_snapshot_sha256": "23c4199c607462b559b57f77b364335c833660e939329a7500174a790de860f0"
 }

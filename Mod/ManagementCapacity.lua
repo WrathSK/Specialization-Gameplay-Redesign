@@ -74,10 +74,6 @@ function M.Start(P,shared,trace)
  end
  local function key(pid)return M.KEY..pid end
  local function turnNow()local t=Game.GetCurrentGameTurn();assert(int(t,0,1000000000),'CAPACITY_TURN_UNKNOWN');return t end
- local function owned(pid,cityID)
-  local c=Players[pid]:GetCities():FindID(cityID)
-  return c~=nil and c:GetOwner()==pid and c or nil
- end
  local function read(pid)
   local v=Game:GetProperty(key(pid))
   if v==nil then return nil end
@@ -97,11 +93,20 @@ function M.Start(P,shared,trace)
   phaseLedger[pid]=setmetatable({[token]={generation=generation,ledger=ledger}},weakPhase)
   return ledger
  end
- -- A city that left (lost, razed, traded) never keeps its entry: city IDs change
- -- on every ownership hop, so a recaptured city starts from zero.
- local function live(pid,ledger)
+ -- B630: after a same-turn return, FindID on a departed key passed the
+ -- owner check even though that key was absent from Members. Join the
+ -- detached ledger to current IDs. A visit also sees unallocated cities.
+ local function live(pid,ledger,visit)
   local out={}
-  for k,e in pairs(ledger and ledger.cities or {})do if owned(pid,e.cityID)then out[k]=copy(e)end end
+  if not visit and not (ledger and next(ledger.cities))then return out end
+  for _,c in Players[pid]:GetCities():Members()do
+   if c:GetOwner()==pid then
+    local id=c:GetID();local k=tostring(id)
+    local e=ledger and ledger.cities[k]
+    if e then out[k]=e end
+    if visit then visit(c,id,e)end
+   end
+  end
   return out
  end
  local function used(cities)local n=0;for _,e in pairs(cities)do n=n+e.allocated end;return n end
@@ -148,9 +153,11 @@ function M.Start(P,shared,trace)
  function d.Set(pid,wanted)
   assert(P.IsTestPlayer(pid),'CAPACITY_PLAYER_INVALID')
   local ledger=read(pid) or {schema=1,turn=turnNow(),cities={}}
-  local before=live(pid,ledger);local cities=copy(before)
+  local owned={}
+  local before=live(pid,ledger,function(_,id)owned[id]=true end)
+  local cities=copy(before)
   for cityID,amount in pairs(wanted)do
-   assert(owned(pid,cityID),'CAPACITY_CITY_NOT_OWNED')
+   assert(owned[cityID],'CAPACITY_CITY_NOT_OWNED')
    local k=tostring(cityID)
    cities[k]=M.Assign(cities[k] or M.Empty(cityID),amount)
   end
@@ -181,17 +188,16 @@ function M.Start(P,shared,trace)
  end
  -- Window rows: every owned city with its allocation and current facts.
  function d.View(pid)
-  local ledger=read(pid);local cities=live(pid,ledger)
   local rows={}
-  for _,c in Players[pid]:GetCities():Members()do
-   local e=cities[tostring(c:GetID())] or M.Empty(c:GetID())
-   local row={cityID=c:GetID(),name=c:GetName(),allocated=e.allocated,effective=e.effective,specialization='UNKNOWN',potential=0,active=0}
+  local cities=live(pid,read(pid),function(c,id,e)
+   e=e or M.Empty(id)
+   local row={cityID=id,name=c:GetName(),allocated=e.allocated,effective=e.effective,specialization='UNKNOWN',potential=0,active=0}
    local ok,f=pcall(shared.EffectiveFacts.Read,pid,c)
    if ok then row.specialization=f.specialization;row.potential=f.potential;row.active=f.active end
    rows[#rows+1]=row
    note('CAPACITY_VIEW_CITY',{owner=pid,city=row.cityID,specialization=row.specialization,potential=row.potential,
     active=row.active,allocated=row.allocated,effective=row.effective,residual=e.residual,readStatus=ok and 'OK' or d.Code(f)})
-  end
+  end)
   local v={owner=pid,total=d.Pool(pid),used=used(cities),cities=rows}
   note('CAPACITY_VIEW',{owner=pid,capacityTotal=v.total,capacityUsed=v.used,cityCount=#rows})
   return v

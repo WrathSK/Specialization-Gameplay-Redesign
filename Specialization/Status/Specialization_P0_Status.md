@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1319
-Implementation Build: develop B629.657 / modinfo657. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
+Status Revision: S1320
+Implementation Build: develop B630.658 / modinfo658. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,35 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B629.657](#b629-grant-ui) removes the Expedition from Spy class grants and fixes the network detail renderer. [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B629.657 / modinfo657](#b629-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Objective | [B630.658](#b630-capacity) counts management allocations only for current cities. [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
+| Source and installation | Develop is [B630.658 / modinfo658](#b630-capacity). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Both approved changes are on develop. No replacement or test requested. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Capacity only. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). Commerce view retirement and the development-investment refresh remain separate. No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b630-capacity"></a>
+### Management capacity after a same-turn return on B630.658 (S1320)
+
+**Owner scope · 2026-12-31.** Correct [management capacity on ownership change](../Design/Shared.md#开拓者投资与专业管理容量) on develop. Keep the B628.656 installation and acceptance pause. Leave Commerce's retained city views, Development Investment and the four [return receipts](#b621-capture-review) for separate review.
+
+**Runtime Impact Contract · L3 · T01/T02/T06/T08.** [ManagementCapacity](../../Mod/ManagementCapacity.lua) owns the per-player ledger. Use the current player's city members and their full IDs for allocation totals, confirmation, turn settlement and display. Read membership afresh at each boundary, including after a write and its ACTIVE notifications. One pass per projection, with no member scan on per-city Effective reads. Keep the existing removal and governor notifications read-only. Exclude departed entries immediately and retire them at the next normal ledger write. Preserve the schema, write verification, phase invalidation, in-tenure residuals and the Store's ownership duties. No retained city objects, new subscriptions, recovery loop or observer dependency.
+
+**Acceptance.** Reproduce the discrepancy before the change. Check the summary and individual rows on same-turn return and reload, whole-draft rejection, immediate reuse of released points, subsequent arrival and withdrawal, and absence of departed-city ACTIVE work. Exercise the existing readers and writers in CurrentGameplay and both local package profiles. Keep the exact native lookup result and in-game acceptance open.
+
+**Native evidence · one save line.** In the [B621 playtest](#b621-playtest), removal of city 131073 correctly lowered the HUD from 6/22 to 4/22. After the same-turn return, city 327681 had zero points. The four rows still summed to four, but Gameplay reported six. Across five local B205 captures, all 23 complete post-return views exceeded their rows by two. Twelve tick rows in turns 5–8 still carried two allocated and two effective points under 131073. The recorded B628 view summed to eight with ten reported. The old lookup passed its owner check, but the trace does not identify the object it returned. No real draft rejection was established.
+
+The files are under `local/diagnostics/B205/session-20261230T…/records.log`. Capture suffixes and post-return view counts were `021550Z-a531df` (1), `140127Z-ad395e` (7), `141454Z-145afd` (9), `213438Z-7d5230` (5) and `232559Z-fa32f8` (1). See the first file at lines 1719–1729 and 1883–1889, the fourth at 372 and 415–419, and the fifth at 169–173.
+
+**Correction and local comparison.** Match the detached ledger to the IDs from `GetCities():Members()`. The same pass visits unallocated cities for the draft and window. [Three regression cases](../../DevelopmentTests/test_management_capacity.py) failed against dc3f3af7 with a six-point total for four allocated, a counted departed allocation on load and an accepted draft containing the departed ID. All three pass on B630. The six-point pool case spends the released two points immediately. Only current cities receive subsequent arrivals. The stored-entry case excludes the old key on load with zero writes and removes it at the next tick.
+
+An offline Lua 5.1 comparison reconstructed the four rows of each observed view plus the old two-point entry. With an absent lookup both versions matched all 23 row sums. With a simulated new-city or stale same-owner object at the old key, B629 exceeded all 23 sums by two in each variant. B630 matched all 23 in both. These were reconstructed inputs. No game save was read or modified.
+
+**Work scope.** The trade-off is a pass over current city IDs for a nonempty summary even when few cities have points. In 4, 16, 32 and 128-city simulations, a view enumerated once, an allocation or advancing tick enumerated once before writing and once for the fresh summary. Only the view read all cities' professional facts. A foreign removal and per-city Effective reads performed no traversal. Withdrawal and restoration each notified just the affected city. The [phase cache](../Architecture/Specialization_v0.1_Architecture.md) and notification ordering are unchanged.
+
+**Local verification · LOCAL_SIMULATION_PASS.** 111 focused checks passed. The changed ledger feeds professional levels across turns and ownership changes, so the broader current suite ran as well. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed all 611 cases in 2,018 Lua 5.1 instances with no skips, open counterexamples or widened static exceptions. The 947 tested inputs were stable (SHA-256 `23c4199c607462b559b57f77b364335c833660e939329a7500174a790de860f0`). Local evidence `local/refactor/CurrentGameplay-e977089e13224fad8897d93505c6bd0a/closure.json` has SHA-256 `b64d856886584b778e4c762d9eb5568a8c63732f7fc9f5015840221e628fc61c`. All 187 Lua files compiled, 25 XML files and the modinfo parsed. The 322-file develop digest is `0abc578be2d3177038a57c2cb37a8f01dea475a546e616cf94334f921e17bc56`. [Native acceptance](Playtest_Backlog.md#other-observations) stays paused.
 
 <a id="b629-packages"></a>
 ### Grant and detail checks on both B629.657 packages (S1319)

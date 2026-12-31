@@ -15,9 +15,9 @@ local function event()local e={fns={}};function e.Add(fn)e.fns[#e.fns+1]=fn end
 Events={GovernorPointsChanged=event(),CityRemovedFromMap=event()}
 turn=60;props={};points=10;writes=0
 Game={GetCurrentGameTurn=function()return turn end,GetProperty=function(self,k)return props[k]end}
-local function city(id)return {GetID=function()return id end,GetOwner=function(self)return self.owner end,owner=0,
+function fixtureCity(id)return {GetID=function()return id end,GetOwner=function(self)return self.owner end,owner=0,
  GetName=function()return 'LOC_CITY_NAME_'..id end}end
-cities={[1]=city(1),[2]=city(2),[3]=city(3)}
+cities={[1]=fixtureCity(1),[2]=fixtureCity(2),[3]=fixtureCity(3)}
 Players={[0]={GetGovernors=function()return {GetGovernorPoints=function()return points end}end,
  GetCities=function()return {FindID=function(_,id)return cities[id]end,
   Members=function()local ids={};for id in pairs(cities)do ids[#ids+1]=id end;table.sort(ids)
@@ -235,6 +235,95 @@ def capacity_request(lua):
     a = text.index('  if params.Action=="CAPACITY_READ" or params.Action=="CAPACITY_SET" then')
     b = text.index('\n  end\n', a) + len('\n  end\n')
     lua.execute('P.Scalar=tostring;results=results or {};function request(playerID,params)\n' + text[a:b] + 'end')
+
+
+class Recapture(unittest.TestCase):
+    """B630. The observed old ledger key survived outside the four current rows.
+    FindID resolving to the new object is one simulated explanation for that split.
+    """
+    ROSTER = """
+    local old,new,keeper,other,capital=131073,327681,262147,196610,65536
+    cities={[keeper]=fixtureCity(keeper),[other]=fixtureCity(other),[capital]=fixtureCity(capital)}
+    local getCities=Players[0].GetCities
+    local scans=0
+    Players[0].GetCities=function(self)
+      local list=getCities(self)
+      local find,members=list.FindID,list.Members
+      function list:FindID(id)
+        if id==old and cities[new] then return cities[new] end
+        return find(self,id)
+      end
+      function list:Members()scans=scans+1;return members(self)end
+      return list
+    end
+    """
+    RETURN = ROSTER + """
+    cities[old]=fixtureCity(old)
+    points=...;turn=1
+    assert(set({[keeper]=4,[old]=2}))
+    nextTurn();nextTurn();nextTurn()
+    assert(turn==4 and eff(old)==2 and shared.CapacitySummary.used==6)
+    local w=writes
+    cities[old]=nil;Events.CityRemovedFromMap.Fire(0,old)
+    assert(shared.CapacitySummary.used==4 and writes==w)
+    cities[new]=fixtureCity(new)
+    assert(eff(new)==0 and row(old).allocated==2)
+    """
+
+    def test_read_and_hud_agree_after_same_turn_return(self):
+        lua = runtime()
+        capacity_request(lua)
+        lua.execute(self.RETURN + """
+        local n=scans
+        request(0,{Action='CAPACITY_READ',Token='returned'})
+        local view=shared.CapacityReply.view
+        local sum,byID=0,{}
+        for _,r in ipairs(view.cities)do sum=sum+r.allocated;byID[r.cityID]=r end
+        assert(#view.cities==4 and sum==4 and not byID[old])
+        assert(view.used==sum,'four allocated points counted as '..view.used)
+        assert(byID[new].allocated==0 and byID[new].effective==0)
+        assert(scans==n+1,'the view needs only its own row traversal')
+        Events.GovernorPointsChanged.Fire(0)
+        assert(shared.CapacitySummary.used==sum and writes==w)
+        n=scans;Events.CityRemovedFromMap.Fire(62,old)
+        assert(eff(new)==0 and eff(keeper)==3 and scans==n)
+        """, 22)
+
+    def test_stale_draft_rejected_and_freed_points_reusable(self):
+        lua = runtime()
+        capacity_request(lua)
+        lua.execute(self.RETURN + """
+        request(0,{Action='CAPACITY_SET',Token='old',Allocations=old..':0;'..keeper..':1'})
+        local r=shared.CapacityReply
+        assert(not r.ok and r.reason:find('CAPACITY_CITY_NOT_OWNED'),'departed ID accepted')
+        assert(writes==w and row(keeper).allocated==4 and row(old).allocated==2 and r.view.used==4)
+        request(0,{Action='CAPACITY_SET',Token='new',Allocations=new..':1;'..other..':1'})
+        r=shared.CapacityReply
+        assert(r.ok and r.view.used==6 and shared.CapacitySummary.used==6)
+        assert(writes==w+1 and not row(old) and eff(new)==0 and eff(other)==0)
+        nextTurn()
+        assert(eff(new)==1 and eff(other)==1 and eff(keeper)==4)
+        assert(emitted[#emitted]=='196610,262147,327681')
+        """, 6)
+
+    def test_saved_departed_entry_excluded_before_normal_tick_prunes_it(self):
+        lua = runtime()
+        lua.execute(self.ROSTER + """
+        turn=4;points=22;cities[new]=fixtureCity(new)
+        props[SPCManagementCapacity.KEY..'0']={schema=1,turn=4,cities={
+          [tostring(old)]={cityID=old,allocated=2,effective=2,residual=1},
+          [tostring(keeper)]={cityID=keeper,allocated=4,effective=3,residual=0},
+          [tostring(other)]={cityID=other,allocated=4,effective=0,residual=0}}}
+        C.Tick(0)
+        assert(shared.CapacitySummary.used==8,'departed allocation counted on load')
+        assert(writes==0 and row(old) and eff(new)==0 and #emitted==0)
+        for i=1,4 do
+          nextTurn()
+          assert(not row(old) and eff(new)==0 and eff(other)==i and shared.CapacitySummary.used==8)
+          assert(emitted[i]==(i==1 and '196610,262147' or '196610'))
+        end
+        assert(writes==4 and #emitted==4 and invalidations==4)
+        """)
 
 
 class Reply(unittest.TestCase):
