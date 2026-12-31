@@ -585,6 +585,7 @@ UI.GetHeadSelectedCity=function()return {GetID=function()return 4 end,GetOwner=f
 # action or frame is needed to construct the empty network section.
 DETAILS_CONTROLS = """
 local function noop()end
+Controls.NetworkSwitch={SetDisabled=noop,SetToolTipString=noop,GetTextButton=function()return Controls.NetworkStateText end}
 function Controls.NetworkSwitch:RegisterCheckHandler(fn)self.click=fn end
 function Controls.NetworkSwitch:SetCheck(v)self.checked=v end
 Controls.NetworkTotal.SetColorByName=noop
@@ -615,6 +616,7 @@ UI.RequestPlayerOperation=function(pid,op,p)
 end
 LuaEvents.SPC_InstitutionOverview({City=city},{owner=0,cityID=4,x=8,y=9,specialization='NONE',network=b})
 assert(requests==0 and Controls.NetworkSwitch.checked==false)
+assert(Controls.NetworkSwitch:GetTextButton().text)
 Controls.NetworkSwitch.click(true)
 assert(requests==1 and Controls.NetworkSwitch.checked==false)
 """

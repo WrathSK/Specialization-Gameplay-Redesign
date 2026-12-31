@@ -28,8 +28,8 @@ def gate(ui=False, window=False, *, samples=None):
       end
       P.SetProperty=function(o,k,v)return o:SetProperty(k,v)end
       kind='UNIT_SPC_EXPEDITION_SPY';info[100].UnitType=kind;info[100].Spy=true
-      info[100].PromotionClass='PROMOTION_CLASS_SPY';info[100].Name='LOC_TEST_DEFAULT';info[kind]=info[100]
-      info[103]={UnitType='UNIT_SPY',Spy=true,Hash=103};info.UNIT_SPY=info[103]
+      info[100].Name='LOC_TEST_DEFAULT';info[kind]=info[100]
+      info[103]={UnitType='UNIT_SPY',Spy=true,Hash=103,PromotionClass='PROMOTION_CLASS_SPY'};info.UNIT_SPY=info[103]
       local originalUnit=unit
       function unit(...)
        local u=originalUnit(...);u.properties={};u.name=u.type_==100 and 'LOC_TEST_DEFAULT' or 'Native Spy'
@@ -250,8 +250,8 @@ class Gate(unittest.TestCase):
         for change in ['active=3','active=nil','spec="RESEARCH"','pending=true','factsError=true','city.token=nil','city.owner=3']:
             with self.subTest(change=change):
                 l=gate();l.execute(change+";assert(not pcall(shared.ExpeditionGate.Training.Reserve,2,1,'qualification'));assert(initCalls==0 and storeWrites==0)")
-    def test_bad_spy_definition_never_creates(self):
-        for change in ['info[100].Spy=false','info[100].Stackable=false','info[100].IgnoreMoves=false','info[100].CanRetreatWhenCaptured=true','info[100].PromotionClass=nil']:
+    def test_retired_create_rejects_changes_to_the_spy_definition(self):
+        for change in ['info[100].Spy=false','info[100].Stackable=false','info[100].IgnoreMoves=false','info[100].CanRetreatWhenCaptured=true','info[100].PromotionClass="PROMOTION_CLASS_SPY"']:
             with self.subTest(change=change):
                 l=gate();l.execute(change+";req('CREATE','a');assert(initCalls==0 and storeWrites==0 and ExposedMembers.SPC_ExpeditionGateReply.error=='BAD_ACTION')")
     def test_foreign_turn_does_not_observe_or_write(self):
@@ -358,7 +358,7 @@ class Package(unittest.TestCase):
         db.executescript((R/'Mod/Data/ExpeditionSpyGate.sql').read_text())
         for t in tables:
             after=db.execute(f'select * from {t}'+(' where UnitType != ?' if t=='Units' else '')+' order by 1',(k,) if t=='Units' else ()).fetchall();self.assertEqual(before[t],after,t)
-        self.assertEqual(db.execute('select Spy,IgnoreMoves,Stackable,CanTrain,CanCapture,CanRetreatWhenCaptured,CanEarnExperience,PromotionClass from Units where UnitType=?',(k,)).fetchone(),(1,1,1,1,0,0,0,'PROMOTION_CLASS_SPY'))
+        self.assertEqual(db.execute('select Spy,IgnoreMoves,Stackable,CanTrain,CanCapture,CanRetreatWhenCaptured,CanEarnExperience,PromotionClass from Units where UnitType=?',(k,)).fetchone(),(1,1,1,1,0,0,0,None))
         self.assertEqual(db.execute('select Tag from TypeTags where Type=?',(k,)).fetchall(),[('CLASS_LANDCIVILIAN',)])
         columns='Cost,CostProgressionModel,CostProgressionParam1'
         self.assertEqual(db.execute('select '+columns+' from Units where UnitType=?',(k,)).fetchone(),db.execute("select "+columns+" from Units where UnitType='UNIT_SPY'").fetchone())

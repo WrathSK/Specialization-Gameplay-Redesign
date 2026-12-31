@@ -2,6 +2,7 @@
   "schema": 1,
   "profile": "Lua 5.1; explicit events; no-frame default",
   "current_non_lua": [
+    "test_expedition_spy_gate.Package.test_sql_exact_new_type_ordinary_spy_operations_globals_and_modifiers_unchanged",
     "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
     "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
     "test_network_reception_b580.Package.test_package_and_removal",
@@ -20,6 +21,8 @@
   ],
   "stages": {
     "CurrentGameplay": [
+      "test_expedition_spy_gate.Package.test_sql_exact_new_type_ordinary_spy_operations_globals_and_modifiers_unchanged",
+      "test_expedition_training.Training.test_chancery_ordinary_spy_then_reserved_expedition",
       "test_meaning_by_work.Meaning.test_background_resamples_theme_only_on_collection_work",
       "test_meaning_by_work.Meaning.test_two_writings_hd_reentry_and_duplicate",
       "test_meaning_by_work.Meaning.test_same_count_era_and_city_placement_only",
@@ -80,6 +83,9 @@
       "test_network_section_b578.Publish.test_more_rows_than_networks_is_rejected",
       "test_network_section_b578.Publish.test_rows_are_copied_and_detached",
       "test_network_details.NetworkDetails.test_action_confirmed_only_and_project_parity_in_both_locales",
+      "test_network_details.NetworkDetails.test_industry_iii_checkbox_label_total_and_sources_in_both_locales",
+      "test_network_details.NetworkDetails.test_failed_layout_commits_neither_action_nor_render_signatures",
+      "test_network_details.NetworkDetails.test_newer_selection_during_overview_delivery_keeps_its_signature",
       "test_network_details.NetworkDetails.test_unassigned_city_empty_hub_free_origins_and_contribution",
       "test_network_details.NetworkDetails.test_multiple_sources_one_charge_wrapping_and_free_transition",
       "test_network_details.NetworkDetails.test_pending_snapshot_retains_cost_then_drops_only_the_lost_type",

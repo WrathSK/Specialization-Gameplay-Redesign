@@ -10,8 +10,8 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1317",
-    "runtime": "B628.656 / modinfo656",
+    "status": "S1318",
+    "runtime": "B629.657 / modinfo657",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "a738ce19d65b3baef2b926e7efa7cf0793396de5",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "The Owner paused B628.656 acceptance. An unbound Expedition appeared after the Chancery, the Owner could not end the turn and Boston showed incomplete network details. Keep Meaning checks open. Incident review only. No implementation, deployment, game launch, promotion or release.",
+  "next_batch": "B629.657 implements both approved corrections on develop. Verify the committed packages. B628.656 stays installed with acceptance paused. No further implementation, replacement, launch, promotion or release.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1317 D0080 A0234. B628.656 acceptance paused. See Status #b628-paused for the unbound Expedition, missing network text and two turn 4 loads. Installation unchanged.",
+  "context_review_status": "S1318 D0080 A0234. B629.657 excludes Expedition from Spy class rewards and corrects network details. See Status #b629-grant-ui. B628.656 stays installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B628.656 / modinfo656 on develop at 1d24c370d672, 322 files. CurrentGameplay 603/603. Both package profiles passed the same 382 cases. See Status #b628-delivery and #b628-delivery-packages.",
+  "source_status": "B629.657 / modinfo657 on develop, 322 files. CurrentGameplay 608/608. Committed package verification pending. See Status #b629-grant-ui.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

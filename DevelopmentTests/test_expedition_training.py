@@ -40,6 +40,25 @@ def fixture():
 
 class Training(unittest.TestCase):
     def check(self,code):fixture().execute(code)
+    def test_chancery_ordinary_spy_then_reserved_expedition(self):
+        # B628 event order with an ordinary Spy supplied as the native grant.
+        self.check("""
+        active=0
+        GameInfo.Buildings={[133]={BuildingType='BUILDING_CONSULATE'},[134]={BuildingType='BUILDING_CHANCERY'}}
+        local w=shared.ExpeditionTraining
+        w.Complete(2,1,1,133,false)
+        w.Complete(2,1,1,134,false)
+        units[80]=unit(80,103,2,1,1)
+        w.Birth(2,80)
+        pulse()
+        local r=req('READ','seen')
+        assert(r.count==0 and r.phase=='IDLE' and shared.ExpeditionGate.Training.Available(2))
+        assert(storeWrites==0 and markerWrites==0)
+        active=4
+        reserve();born(50);complete();pulse();confirmName('name',50)
+        assert(state().phase=='CREATED' and state().sourceCity==1 and state().unitID==50 and not marker)
+        assert(units[80] and units[80].type_==103 and destroys==0 and initCalls==0)
+        """)
     def test_reserve_before_marker_and_no_spawn(self):
         self.check("assert(train('RESERVE','r').reserved);assert(state().phase=='TRAINING' and marker and storeWrites==1 and initCalls==0)")
     def test_both_event_orders_and_unchanged_travel_binding(self):

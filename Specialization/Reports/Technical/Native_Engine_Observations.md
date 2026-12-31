@@ -111,6 +111,7 @@ Collector sessions for B565 (2026-12-08 UTC): `session-20261208T003738Z-66f5fe` 
 
 | Behaviour | Evidence | Source | Limits |
 |---|---|---|---|
+| In HD, completion of the Chancery (375) was immediately followed by the birth of the custom Spy-type Expedition (376). The unit was unbound. | NATIVE-LOG | [B628, turn 4](../../Status/Specialization_P0_Status.md#b628-paused) | One sample. Both units shared the Spy promotion class. The trace does not identify the invoking effect or its selection rule. |
 | **Spy travel replaces the unit:** off-map while travelling, a new unit ID on arrival (3276829 → 3342365), same name. A unit Property set before departure was gone. | UGTP | [R/B201 native review](../../Status/Validation/Results/Specialization_B201_Expedition_Persistence_Native_Review.md) | Custom Spy-type unit. |
 | A unit put to sleep before departure arrives awake with full moves. | NATIVE-LOG | [R/B224](../../Status/Validation/Results/Specialization_B224_Current_Works_Idle_Repair.md) | — |
 | `CanStartOperation(SLEEP)` is sometimes denied for an awake, ready Spy-type unit at a foreign city centre. | NATIVE-LOG | [R/B229](../../Status/Validation/Results/Specialization_B229_Retained_Diagnostics.md); [R/B230](../../Status/Validation/Results/Specialization_B230_Culture_Network_Readiness.md) | Not deterministic; cause unknown. |

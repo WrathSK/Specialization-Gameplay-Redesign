@@ -63,20 +63,21 @@ local function networkNote(note)
  row.Top:SetToolTipString(note.tip)
 end
 local function renderNetwork(data,v)
- action=nil;networks:ResetInstances();notes:ResetInstances()
+ networks:ResetInstances();notes:ResetInstances()
  local b=v.network;Controls.NetworkSection:SetHide(b==nil)
  if not b then return end
  Controls.NetworkHeader:SetText(M.NetworkHeader())
  local state,total=M.NetworkSummary(b)
- if b.token then action=Reception.Action(data.City,b,b.epoch,b.turn)end
+ local item=b.token and Reception.Action(data.City,b,b.epoch,b.turn)
  local switch=Controls.NetworkSwitch
- switch:SetDisabled(action==nil);switch:SetCheck(b.enabled==true);switch:SetText(state)
- local tip=action and Locale.Lookup(action.Name)..'[NEWLINE][NEWLINE]'..action.ToolTip or Locale.Lookup('LOC_SPC_NETWORK_UNCONFIRMED')
+ switch:SetCheck(b.enabled==true);switch:GetTextButton():SetText(state)
+ local tip=item and Locale.Lookup(item.Name)..'[NEWLINE][NEWLINE]'..item.ToolTip or Locale.Lookup('LOC_SPC_NETWORK_UNCONFIRMED')
  switch:SetToolTipString(tip);Controls.NetworkSummary:SetToolTipString(tip)
  Controls.NetworkTotal:SetText(total)
  Controls.NetworkTotal:SetColorByName(b.cost and b.cost>0 and 'StatBadCS' or 'White')
  for _,entry in ipairs(b.rows)do if entry.kind~='HUB' then networkRow(v,entry)end end
  for _,note in ipairs(M.NetworkNotes(v))do networkNote(note)end
+ return item
 end
 local function toggle()
  local item=action
@@ -92,13 +93,16 @@ local function render(data,v)
   if not parent then return end
   Controls.InstitutionContainer:ChangeParent(parent)
  end
+ local signature=v and table.concat({v.owner,v.cityID,v.x,v.y,M.Signature(v)},':')
+ if v and signature==last then top();return end
+ -- A partial redraw represents neither view. Publish the action only after layout.
+ last,action=nil,nil
+ Controls.NetworkSwitch:SetDisabled(true)
  top()
  if not v then
-  action=nil;last=nil;Controls.InstitutionContainer:SetHide(true)
+  Controls.InstitutionContainer:SetHide(true)
   rows:ResetInstances();networks:ResetInstances();notes:ResetInstances();size();return
  end
- local signature=table.concat({v.owner,v.cityID,v.x,v.y,M.Signature(v)},':')
- if signature==last then return end;last=signature
  Controls.InstitutionContainer:SetHide(false)
  local institutions=M.GetRows(v)
  Controls.InstitutionHeaderGrid:SetHide(#institutions==0)
@@ -125,8 +129,10 @@ local function render(data,v)
   row.State:SetAlpha(state=='ENABLED' and .65 or state=='PREVIEW' and .7 or 1)
   row.Top:SetToolTipString(M.Tooltip(index,v))
  end
- renderNetwork(data,v)
+ local item=renderNetwork(data,v)
  size()
+ if item then Controls.NetworkSwitch:SetDisabled(false)end
+ last,action=signature,item
 end
 ContextPtr:SetInitHandler(function()
  ContextPtr:SetHide(false);Controls.InstitutionContainer:SetHide(true)

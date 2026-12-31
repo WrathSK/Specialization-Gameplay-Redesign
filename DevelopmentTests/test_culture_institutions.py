@@ -41,8 +41,6 @@ def display(language="zh_Hans_CN"):
        function c:SetHide(v)self.hidden=v end;function c:IsHidden()return self.hidden or false end
        function c:SetIcon(v,size)self.icon=v;self.iconSize=size end;function c:SetSizeVal(w,h)self.w=w;self.h=h end;function c:SetText(v)self.text=v end;function c:SetAlpha(v)self.alpha=v end;function c:SetColorByName(v)self.color=v end
        function c:SetToolTipString(v)self.tip=v end;function c:CalculateSize()sizes=sizes+1 end
-       function c:SetDisabled(v)self.disabled=v end;function c:SetCheck(v)self.checked=v end
-       function c:RegisterCheckHandler(f)self.toggle=f end
        function c:SetOffsetY(v)self.y=v end;function c:SetSizeY(v)self.h=v end
        function c:GetSizeY()return self.h or measured[self.text] or 18 end
        function c:CalculateInternalSize()scrollUpdates=(scrollUpdates or 0)+1 end
@@ -50,10 +48,19 @@ def display(language="zh_Hans_CN"):
        function c:DestroyChild()end
        return c
       end
+      local function checkBox()
+       local box,label={},control()
+       function box:GetTextButton()return label end
+       function box:SetDisabled(v)self.disabled=v end
+       function box:SetCheck(v)self.checked=v end
+       function box:RegisterCheckHandler(f)self.toggle=f end
+       function box:SetToolTipString(v)self.tip=v end
+       return box
+      end
       sizes=0;parents=0;nativeRenders=0;resets=0
       Controls={InstitutionContainer=control(),InstitutionRows=control(),InstitutionHeader=control(),PanelBreakdown=control(),
        InstitutionHeaderGrid=control(),NetworkHeaderGrid=control(),NetworkHeader=control(),NetworkRows=control(),
-       NetworkSection=control(),NetworkNotes=control(),NetworkSummary=control(),NetworkSwitch=control(),NetworkTotal=control()}
+       NetworkSection=control(),NetworkNotes=control(),NetworkSummary=control(),NetworkSwitch=checkBox(),NetworkTotal=control()}
       parent=control();parent.GetChildren=function()return {Controls.InstitutionContainer}end
       parent.SortChildren=function()error('already first; no re-sort')end
       ContextPtr={SetHide=function()end,LookUpControl=function()return parent end,

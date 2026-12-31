@@ -49,10 +49,12 @@ function ViewPanelBreakdown(data)
  lastData=data
  local ok,v=eligible(data)
  if stopped or generation~=cycle then return end
- lastSignature=signature(ok,v)
+ local nextSignature=signature(ok,v)
+ lastSignature=nil
  original(M.Filter(data,ok and owned or claimOwned))
  if stopped or generation~=cycle or lastData~=data then return end
  LuaEvents.SPC_InstitutionOverview(data,ok and v or nil)
+ if not stopped and generation==cycle and lastData==data then lastSignature=nextSignature end
 end
 local function changed(packet)
  if stopped then return end

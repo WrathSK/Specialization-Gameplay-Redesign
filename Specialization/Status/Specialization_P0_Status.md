@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1317
-Implementation Build: develop B628.656 / modinfo656. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
+Status Revision: S1318
+Implementation Build: develop B629.657 / modinfo657. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,27 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B628.656](#b628-delivery) distinguishes startup waits, refusals and true failures, and accounts for proven Culture deliveries. [B627 Meaning](#b627-meaning) covers all nine domains. The [B626 Science observation](#b626-meaning-acceptance) remains scoped to that playtest. |
-| Source and installation | [B628.656 / modinfo656](#b628-delivery-packages) is [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Objective | [B629.657](#b629-grant-ui) removes the Expedition from Spy class grants and fixes the network detail renderer. [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
+| Source and installation | Develop is [B629.657 / modinfo657](#b629-grant-ui). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Incident review only. Await approval before any change to runtime or deployment. No test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Both approved changes are on develop. No replacement or test requested. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b629-grant-ui"></a>
+### Expedition grant isolation and network details on B629.657 (S1318)
+
+**Approved scope and runtime impact (L3, T08).** The Owner approved both fixes after the [B628 incident](#b628-paused). Exclude the Expedition from Spy promotion-class grants in its unit definition. Keep the exact type, Spy flag, training reservation, naming and native travel path. No new birth handler, binding, removal or save repair. The native class selector and travel behavior still need a game check. For D0080, write the checkbox label through its text button. Keep the selected-city publication, project action and cost owner. Remember a view only after the corresponding render returns and expose the action only after layout. Exercise the existing notification and reopen paths, selection changes, failures and teardown. No new event, polling, retry, acknowledgment, save field or diagnostic dependency. Verify both package profiles. Installation and acceptance stay paused.
+
+**Grant boundary.** [ExpeditionSpyGate.sql](../../Mod/Data/ExpeditionSpyGate.sql) omits `PromotionClass`. The [pinned official and HD replays](../../DevelopmentTests/test_environment_assembly.py) match the real grant arguments to unit definitions. With B628, the espionage emergency in both profiles and the HD Chancery each matched two types. With B629 only `UNIT_SPY` matches. The HD grant still specifies one unit and the free promotion. Its separate capacity effect remains +1. The [unit definition test](../../DevelopmentTests/test_expedition_spy_gate.py) checks the Spy flag, costs, tag, marker and ordinary definitions. The [training test](../../DevelopmentTests/test_expedition_training.py) supplies an ordinary Spy in the observed building order, checks for zero reservation writes and then trains a bound Expedition at active IV. Neither test executes the engine's unit selector.
+
+**Details.** [Institutions](../../Mod/UI/Institutions.lua) uses `GetTextButton():SetText` on the existing MainCheckBox, following the native TutorialGoals control. [Overview](../../Mod/UI/InstitutionOverview.lua) records the delivered signature only on normal return for the same selection and generation. Details clears the previous signature and action before changing the view. The [two-VM checks](../../DevelopmentTests/test_network_details.py) reproduce the old break with a checkbox lacking a direct setter. Both languages now show the label, signed total and sources for Industry III. A forced layout error propagates and leaves no action. The next publication, reopening and return to the previous view all redraw. Unchanged successful data stays deduplicated and a newer selection wins. This tests propagating failures only. The native screenshot provides no stack or charge value.
+
+**Local verification · 2026-12-31 · LOCAL_SIMULATION_PASS.** 257 focused unit, training, presentation, observer and harness checks passed. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed all 608 named cases with 2,015 Lua 5.1 instances. Inputs were stable with no skipped or open cases and no widening of static exceptions. The 947-file source snapshot SHA-256 is `b9f537900814dcb07642ca97707b1cb393d2f6bac40236f7c26eb5496460cee3`. Local evidence `local/refactor/CurrentGameplay-9b8ea425f1bc4ff8952920f8f0bdfe32/closure.json` has SHA-256 `2ee595b803b0c5b8be7f95f83adf822559de2c64a83d6d0cbfc4a0f795958245`. All 187 Lua files compiled and all 25 XML files and the modinfo parsed. The 322-file development package has digest `ced655daf158422b8184396b6bd2f7ea56b367560c788857ec01f7cdf873c3f0`. Historical selections and committed package checks are separate.
+
+**Native boundary.** [Follow-up](Playtest_Backlog.md#current-playtest) starts before the Chancery. Check the ordinary reward, promotion, capacity and turn completion, then independent training and travel with no promotion class. Confirm the normal city panel after selecting and reopening Boston. The change leaves any earlier stray unit untouched. No save format change or new-game requirement for the targeted check.
 
 <a id="b628-paused"></a>
 ### Chancery grant and missing network details on B628.656 (S1317)

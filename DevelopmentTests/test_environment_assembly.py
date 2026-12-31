@@ -149,6 +149,51 @@ def strip_replayed_outputs(db, outputs):
 
 
 class Assembly(unittest.TestCase):
+    def test_spy_grant_candidates(self):
+        # Match the actual grant arguments. Native choice and travel remain game checks.
+        grants = """
+            SELECT m.ModifierId, d.EffectType, u.UnitType
+            FROM Modifiers m JOIN DynamicModifiers d ON d.ModifierType=m.ModifierType
+            JOIN ModifierArguments a ON a.ModifierId=m.ModifierId
+            JOIN Units u ON u.PromotionClass=a.Value
+            WHERE a.Name='UnitPromotionClassType' AND a.Value='PROMOTION_CLASS_SPY'
+              AND m.ModifierId IN ('CHANCERY_ADD_SPY_WITH_PROMOTION','SPYING_EMERGENCY_TARGET_GRANT_SPY_REWARD')
+            ORDER BY m.ModifierId,u.UnitType
+        """
+        emergency = ('SPYING_EMERGENCY_TARGET_GRANT_SPY_REWARD', 'EFFECT_GRANT_UNIT_BY_CLASS')
+        chancery = ('CHANCERY_ADD_SPY_WITH_PROMOTION', 'EFFECT_GRANT_UNIT_OF_CLASS_AND_APPLY_ABILITY')
+        team = 'UNIT_SPC_EXPEDITION_SPY'
+        for hd, variable in ((False, 'SPC_OFFICIAL_DB'), (True, 'SPC_HD_DB')):
+            with self.subTest(profile=variable), closing(snapshot(variable)) as db:
+                effects = [chancery, emergency] if hd else [emergency]
+                before = [team, 'UNIT_SPY'] if hd else ['UNIT_SPY']
+                self.assertEqual(db.execute(grants).fetchall(), [(*e, u) for e in effects for u in before])
+                # The HD snapshot includes the old unit. Cascade only its two owned definitions.
+                db.execute('PRAGMA foreign_keys=ON')
+                if hd:
+                    db.execute("DELETE FROM Types WHERE Type IN (?,?)",
+                               (team, 'BUILDING_SPC_EXPEDITION_TRAINING_ACCESS'))
+                self.assertEqual(replay(db, hd, {'SPC_ExpeditionSpyGate'}), ['Data/ExpeditionSpyGate.sql'])
+                self.assertEqual(db.execute(grants).fetchall(), [(*e, 'UNIT_SPY') for e in effects])
+                self.assertEqual(db.execute("SELECT Spy,CanEarnExperience,PromotionClass FROM Units WHERE UnitType=?",
+                                            (team,)).fetchone(), (1, 0, None))
+                self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(), [])
+                if hd:
+                    rows = db.execute("""
+                        SELECT m.ModifierId,d.EffectType,a.Name,a.Value FROM BuildingModifiers b
+                        JOIN Modifiers m ON m.ModifierId=b.ModifierId
+                        JOIN DynamicModifiers d ON d.ModifierType=m.ModifierType
+                        JOIN ModifierArguments a ON a.ModifierId=m.ModifierId
+                        WHERE b.BuildingType='BUILDING_CHANCERY'
+                          AND b.ModifierId IN ('CHANCERY_ADD_SPY_WITH_PROMOTION','CHANCERY_SPY_CAPACITY')
+                    """)
+                    self.assertCountEqual(rows, [
+                        (*chancery, 'UnitPromotionClassType', 'PROMOTION_CLASS_SPY'),
+                        (*chancery, 'UnitType', 'UNIT_SPY'), (*chancery, 'Amount', '1'),
+                        (*chancery, 'ModifierId', 'HETAIROI_FREE_PROMOTION'),
+                        ('CHANCERY_SPY_CAPACITY', 'EFFECT_GRANT_SPY', 'Amount', '1'),
+                    ])
+
     @unittest.skipUnless(os.environ.get('SPC_LEGACY_SQLITE'), 'Set SPC_LEGACY_SQLITE for the legacy parser check')
     def test_legacy_parser_preserves_assembly_guard(self):
         fixture = """

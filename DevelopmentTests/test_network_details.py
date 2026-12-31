@@ -77,6 +77,83 @@ def pair(lang='zh_Hans_CN', ready=True):
 
 
 class NetworkDetails(unittest.TestCase):
+    def test_industry_iii_checkbox_label_total_and_sources_in_both_locales(self):
+        for lang, label, unit in [('zh_Hans_CN', '正在接收', '宜居度'), ('en_US', 'Receiving', 'Amenities')]:
+            with self.subTest(lang=lang):
+                game, ui, select = pair(lang, ready=False)
+                game.execute("cities[5].active=3;setup();switch(5,1);assert(cost(5)==2)")
+                select(5)
+                ui.execute("""
+local label,total=...
+local box=Controls.NetworkSwitch
+assert(v.specialization=='INDUSTRY' and v.active==3)
+assert(box.SetText==nil and box:GetTextButton().text==label and box.checked and not box.disabled)
+assert(Controls.NetworkTotal.text==total and #networkRows.items==3 and #networkNotes.items==1)
+for _,row in ipairs(networkRows.items)do
+ assert(row.Kind.text and row.Cost.text and #row.lines.items==1)
+ assert(row.lines.items[1].City.text and row.lines.items[1].Level.text)
+end
+assert(#sent==0)
+""", label, '-2 [ICON_Amenities] ' + unit)
+
+    def test_failed_layout_commits_neither_action_nor_render_signatures(self):
+        for resume in ('publication', 'reopen', 'previous'):
+            with self.subTest(resume=resume):
+                game, ui, select = pair()
+                select(4)
+                game.execute('switch(4,1)')
+                ui.execute("""
+previousView=v
+previousNetwork=ExposedMembers.SPC_P0.NetworkReception.views['0:4']
+completed=scrollUpdates
+local layout=parent.CalculateInternalSize
+function parent:CalculateInternalSize()error('layout interrupted')end
+local ok,why=pcall(receive,...)
+parent.CalculateInternalSize=layout
+assert(not ok and why:find('layout interrupted',1,true))
+assert(scrollUpdates==completed and #networkRows.items==3)
+assert(Controls.NetworkSwitch.disabled)
+Controls.NetworkSwitch.toggle(false)
+assert(#sent==0)
+""", cross(ui, game.eval('sendView(4)')), cross(ui, game.eval('view(4)')))
+                if resume == 'publication':
+                    select(4)
+                elif resume == 'reopen':
+                    ui.execute('ViewPanelBreakdown(data)')
+                else:
+                    ui.execute('receive(previousView,previousNetwork)')
+                ui.execute("""
+local enabled=...
+local box=Controls.NetworkSwitch
+assert(scrollUpdates==completed+1 and box.checked==enabled and not box.disabled)
+assert(#networkRows.items==(enabled and 3 or 1))
+assert(box:GetTextButton().text==(enabled and '正在接收' or '已暂停接收'))
+local n=nativeRenders
+LuaEvents.SPC_PresentationChanged()
+assert(nativeRenders==n and scrollUpdates==completed+1 and #sent==0)
+click()
+assert(#sent==1 and sent[1].p.Enabled==(enabled and 0 or 1))
+""", resume != 'previous')
+
+    def test_newer_selection_during_overview_delivery_keeps_its_signature(self):
+        game, ui, select = pair()
+        select(4)
+        game.execute('switch(4,1)')
+        ui.execute("""
+local nextCity,network=...
+local event=LuaEvents.SPC_InstitutionOverview
+local draw=event.f
+event.f=function(data,view)
+ event.f=draw
+ draw(data,view)
+ receive(nextCity,network)
+end
+""", cross(ui, game.eval('sendView(5)')), cross(ui, game.eval('view(5)')))
+        select(4)
+        ui.execute('assert(v.cityID==5 and not Controls.NetworkSwitch.checked);renders=nativeRenders')
+        select(5)
+        ui.execute('assert(nativeRenders==renders);click();assert(#sent==1 and sent[1].p.CityID==5)')
+
     def test_action_confirmed_only_and_project_parity_in_both_locales(self):
         for lang in ('zh_Hans_CN', 'en_US'):
             with self.subTest(lang=lang):
@@ -132,7 +209,7 @@ assert(#networkNotes.items==1 and #sent==2)
         ui.execute("""
 assert(Controls.InstitutionHeaderGrid.hidden and #rows.items==0 and not Controls.NetworkSection.hidden)
 assert(#networkRows.items==0 and networkNotes.items[1].Empty.text=='当前未接收专业网络')
-assert(Controls.NetworkSwitch.text=='已暂停接收' and Controls.NetworkTotal.text=='0 [ICON_Amenities] 宜居度')
+assert(Controls.NetworkSwitch:GetTextButton().text=='已暂停接收' and Controls.NetworkTotal.text=='0 [ICON_Amenities] 宜居度')
 assert(#rendered.BuildingsAndDistricts[1].Buildings==2)
 """)
         select(2)
@@ -151,7 +228,7 @@ assert(networkNotes.items[1].Empty.text=='暂无通往己方贸易中心的商�
         game.execute("switch(3,1)")
         select(3)
         ui.execute("""
-assert(Controls.NetworkSwitch.text=='接收已开启' and Controls.NetworkSwitch.checked)
+assert(Controls.NetworkSwitch:GetTextButton().text=='接收已开启' and Controls.NetworkSwitch.checked)
 assert(expectAction().ToolTip:find('当前没有额外接收的网络'))
 """)
         select(1)
@@ -172,7 +249,7 @@ assert(networkNotes.items[2].Top.tip:find('暂时没有'))
         ui.execute("""
 assert(#networkNotes.items==1 and networkNotes.items[1].Heading.text=='本城贡献')
 assert(networkNotes.items[1].Body.text=='向华盛顿、新奥尔良提供文化网络')
-assert(Controls.NetworkSwitch.text=='已暂停接收')
+assert(Controls.NetworkSwitch:GetTextButton().text=='已暂停接收')
 """)
         select(3)
         ui.execute("""
@@ -216,7 +293,7 @@ assert(#networkRows.items==1 and #a==2 and #networkNotes.items==2)
 assert(a[1].City.text=='本城' and a[1].Level.text=='等级 III')
 assert(a[2].City.text==long and a[2].Level.text=='等级 IV' and a[2].Top.h==47)
 assert(r.Top.h>=r.Sources.y+21+47+4+8 and r.Cost.text=='-1 [ICON_Amenities]')
-assert(Controls.NetworkTotal.text=='-1 [ICON_Amenities] 宜居度' and Controls.NetworkSwitch.text=='正在接收')
+assert(Controls.NetworkTotal.text=='-1 [ICON_Amenities] 宜居度' and Controls.NetworkSwitch:GetTextButton().text=='正在接收')
 assert(networkNotes.items[2].Body.text=='向新奥尔良提供科研网络')
 assert(expectAction().ToolTip:find('+1 [ICON_Amenities]',1,true))
 """)
@@ -225,7 +302,7 @@ assert(expectAction().ToolTip:find('+1 [ICON_Amenities]',1,true))
         ui.execute("""
 local r=networkRows.items[1]
 assert(#r.lines.items==2 and r.Cost.text=='0 [ICON_Amenities]')
-assert(Controls.NetworkSwitch.text=='接收已开启' and #sent==0)
+assert(Controls.NetworkSwitch:GetTextButton().text=='接收已开启' and #sent==0)
 """)
         game.execute("cities[4].active=0;net.Refresh(0);drain()")
         select(1)
@@ -264,7 +341,7 @@ assert(Controls.NetworkSwitch.disabled and networkNotes.items[1].Heading.text=='
 click();assert(#sent==0)
 v.network={rows={},error='NOT_AVAILABLE'};s.CityPresentationView=v
 LuaEvents.SPC_PresentationChanged()
-assert(Controls.NetworkSwitch.disabled and Controls.NetworkSwitch.text=='待确认')
+assert(Controls.NetworkSwitch.disabled and Controls.NetworkSwitch:GetTextButton().text=='待确认')
 assert(Controls.NetworkTotal.text=='— [ICON_Amenities] 宜居度')
 assert(networkNotes.items[1].Body.text=='效果和代价尚待确认')
 assert(not Controls.NetworkSection.hidden)

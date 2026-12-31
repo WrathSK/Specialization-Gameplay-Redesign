@@ -19,7 +19,6 @@ import test_b239_commerce as commerce
 import test_culture_network as culture
 import test_current_localization as localization
 import test_environment_assembly as assembly
-import test_expedition_gate as native
 import test_expedition_spy_task as task
 import test_refactor_s6f as investment
 import test_release_sampling as samples
@@ -39,6 +38,7 @@ CASES = (
     'test_expedition_archive', 'test_capital_settlement', 'test_current_localization',
     'test_environment_assembly.Assembly.test_official_selected_full_gameplay_sql_without_hd',
     'test_environment_assembly.Assembly.test_hd_reconstructed_slice_preserves_exact_loaded_outputs',
+    'test_environment_assembly.Assembly.test_spy_grant_candidates',
     'test_release_actions', 'test_release_feedback', 'test_culture_network.Projection',
     'test_meaning_by_work',
     'test_fact_delivery_resolution.CultureProof',
@@ -86,7 +86,7 @@ def production_tests():
           patch.object(crews, 'runtime', partial(crews.runtime, observers=False)),
           patch.object(manuscript, 'runtime', partial(manuscript.runtime, observers=False)),
           patch.object(investment, 'development_fixture', partial(investment.development_fixture, observers=False)),
-          patch.object(culture, 'LuaRuntime', LuaRuntime), patch.object(native, 'LuaRuntime', LuaRuntime),
+          patch.object(culture, 'LuaRuntime', LuaRuntime),
           patch.object(task, 'LuaRuntime', LuaRuntime), current_fixtures(LuaRuntime)):
         suite = unittest.defaultTestLoader.loadTestsFromNames((*CASES, *gameplay_cases()))
         names = sorted(ids(suite))

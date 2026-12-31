@@ -278,9 +278,10 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B182_Expedition_Spy0_Local.md"
     },
     "Mod/Data/ExpeditionSpyGate.sql": {
-      "sha256": "2e4c7595f31c041da028607550671a44fe5188f2876f9919f5081032996f6ce2",
-      "review_source": "Specialization/Status/Validation/Results/Specialization_B205_Expedition_Reload_Diagnostics_Local.md",
-      "provenance": "B209 user-approved: marker NumSupported 1 restored; same-turn immediate native completion accepted as queue evidence; 111 targeted PASS, Expedition-suite failure set identical to HEAD."
+      "sha256": "59bde9076ad8c40499fe0e202c5ca0c041b56349361154f7a2589718a1d1a8bd",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui.",
+      "historical_review_source": "Specialization/Status/Validation/Results/Specialization_B205_Expedition_Reload_Diagnostics_Local.md"
     },
     "Mod/Data/GreatWorkAdjacency.sql": {
       "sha256": "e14afd55f26d2e0727cb481d8fae9e875b8bc7f89173621c7e1657571c3b516d",
@@ -788,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "8560191d8b800c9b0574cd22a5679f366cbd9f033e414909bba2f70ec2a7f4bc",
+      "sha256": "6ff2333bb1c0b8453452814f7a2b73ff954d780a3e56a43af8190e8a6bc080af",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1242,14 +1243,14 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UI/InstitutionOverview.lua": {
-      "sha256": "f0e685df0f2050e689baac218b36733c68cbeb8de6c648a4d09b8980bef30b45",
+      "sha256": "2deb6e269176dc1a5074c8f99d7c32ba262eacc8aec83b1c5c6ff9d1df82fee4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
+      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
     },
     "Mod/UI/Institutions.lua": {
-      "sha256": "098606516648d12a7a8eb3e68957a1dc61bfa5f639540ac0f9b44be8eb1eb511",
+      "sha256": "abc0a0f44c2436a54f3498c85f312dba78adce116e48734e9d1a716cb92bcfa4",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
+      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B256_Icon_Size_Repair.md"
     },
     "Mod/UI/Institutions.xml": {
@@ -1702,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "b371166533836150adc31499b6a59cbd9c4c32a1b84482dcdeba5166b8496f92",
+      "sha256": "66a5809aa5fecd34ecd949d664c8fbc151f1ee293a775beb12155c6e3f3da7ce",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1722,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1315 D0080 A0234. B628.656 checked on committed develop and both local package profiles. See Status #b628-delivery-packages. B626.654 remains installed.",
-  "source_runtime": "B628.656 / modinfo656 develop, 322 files.",
-  "tested_source_snapshot_sha256": "387928c302341e525de1cfd8c626744b0295a60eaa496d657378dfb4d26372d3"
+  "source_review": "S1318 D0080 A0234. B629.657 excludes Expedition from Spy class rewards and corrects network details. See Status #b629-grant-ui. B628.656 stays installed.",
+  "source_runtime": "B629.657 / modinfo657 develop, 322 files.",
+  "tested_source_snapshot_sha256": "b9f537900814dcb07642ca97707b1cb393d2f6bac40236f7c26eb5496460cee3"
 }

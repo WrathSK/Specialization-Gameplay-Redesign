@@ -42,7 +42,7 @@ def current_fixtures(lua51):
     # Keep their raw VM semantics (no extra includes from TrackedLua51).
     with ExitStack() as stack:
         for name in ('test_b261_commerce', 'test_contract_cleanup_b573',
-                     'test_culture_institutions', 'test_network_hold_overdue',
+                     'test_culture_institutions', 'test_expedition_gate', 'test_network_hold_overdue',
                      'test_store_write_boundaries', 'test_shared_d_fact_read'):
             stack.enter_context(patch.object(import_module(name), 'LuaRuntime', lua51))
         yield

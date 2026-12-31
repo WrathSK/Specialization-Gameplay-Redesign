@@ -1,11 +1,10 @@
--- B184 dedicated, non-trainable probe; no ordinary Spy/operation/global changes.
+-- Keep the native Spy flag for travel. Leave PromotionClass unset so
+-- class-based Spy rewards cannot select this training-only unit.
 INSERT INTO Types(Type,Kind) VALUES('UNIT_SPC_EXPEDITION_SPY','KIND_UNIT');
 INSERT INTO Units(UnitType,Name,Description,BaseSightRange,BaseMoves,Domain,FormationClass,
- Cost,CanTrain,CanCapture,CanRetreatWhenCaptured,CanEarnExperience,Spy,ZoneOfControl,IgnoreMoves,Stackable,PromotionClass)
+ Cost,CanTrain,CanCapture,CanRetreatWhenCaptured,CanEarnExperience,Spy,ZoneOfControl,IgnoreMoves,Stackable)
 VALUES('UNIT_SPC_EXPEDITION_SPY','LOC_SPC_EXPEDITION_SPY_NAME','LOC_SPC_EXPEDITION_SPY_DESCRIPTION',
- 2,4,'DOMAIN_LAND','FORMATION_CLASS_CIVILIAN',1,0,0,0,0,1,0,1,1,'PROMOTION_CLASS_SPY');
--- No CLASS_SPY association or Spy ability/promotion grant. PromotionClass alone
--- supplies the native shell's classification; isolation remains a native gate.
+ 2,4,'DOMAIN_LAND','FORMATION_CLASS_CIVILIAN',1,0,0,0,0,1,0,1,1);
 INSERT INTO TypeTags(Type,Tag) VALUES('UNIT_SPC_EXPEDITION_SPY','CLASS_LANDCIVILIAN');
 
 -- B202: reuse resolved Spy cost fields, but native previous-copy accounting is
