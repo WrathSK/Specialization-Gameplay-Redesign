@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1326 D0080 A0234. B632.660 installed from c95bec4d. The Owner runs the combined test. See Status #b632-playtest.",
+  "source_review": "S1327 D0080 A0234. B632.660 observed. See Status #b632-observations for the capacity read failure, both New York branches and scoped passes.",
   "source_runtime": "B632.660 / modinfo660 develop, 322 files.",
   "tested_source_snapshot_sha256": "bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906"
 }

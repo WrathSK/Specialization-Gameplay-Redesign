@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1326",
+    "status": "S1327",
     "runtime": "B632.660 / modinfo660",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await the Owner’s B632.660 combined playtest. Review the Spy grant, next turn, network layout and charges, capacity, Meaning per work and training. Check returns when observed. No further installation, implementation, launch, promotion or release.",
+  "goal": "B632.660 observations recorded. Address the stale management list and the Owner's network alignment and capacity tooltip feedback within a reviewed UI batch. Preserve reputation. Review district delivery and presentation issues separately. No replacement or promotion.",
   "implementation_authorized": false,
   "context": [
     {
@@ -30,6 +30,12 @@
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
       "kind": "section",
+      "selector": "### New York, capacity and the combined B632.660 test (S1327)",
+      "reason": "Owner decisions, late list and capacity request evidence, separate return branches and open district notifications"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
       "selector": "### Combined playtest installation on B632.660 (S1326)",
       "reason": "Deployment source, checked target and backups, Owner test scope and remaining evidence"
     },
@@ -37,7 +43,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "## Current playtest",
-      "reason": "B632 sequence, evidence to capture and stop conditions"
+      "reason": "B632 observations, capacity window follow-up and focused checks"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -815,6 +821,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1327 B632.660. Six original screenshots, 2432 trace rows, 16 native logs and 11 save snapshots. Four interturn read timeouts. Local replay reproduced stale lists in both directions. See Status #b632-observations.",
     "S1326 B632.660 temporary deployment verified. Live 322/322, stable recovery 310/310, outgoing B628.656 backup 322/322. No pending transaction. See Status #b632-playtest. USER_GAME_TEST_REQUIRED.",
     "S1325 B632.660 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 6331beba59af. Five archive checks, 400/400 per profile twice. B559 event sequence with simulated Commerce, 16 separate-session pairs and 20 reputation controls. See Status #b632-packages.",
     "S1324 B632.660 LOCAL_SIMULATION_PASS. Six B631 failures corrected across eight paired handovers. 132 focused checks, six Store checks and CurrentGameplay 617/617. See Status #b632-commerce-hop.",
@@ -937,12 +944,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b632-observations",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-observations",
       "accepted_design": "D0080",
-      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
-      "native_validation": "B632.660 USER_GAME_TEST_REQUIRED. Use the pre-Chancery checkpoint. Review the ordinary Spy and end turn, first-open Boston details, capacity, network costs, work attribution, city credit and Expedition travel. Check recapture and foreign holders if available. See Playtest Backlog #current-playtest.",
+      "status": "USER_GAME_TEST_PARTIAL",
+      "native_validation": "B632.660 USER_GAME_TEST_FAIL for the stale capacity view. Owner accepted Culture and Oxford display. Trained Expedition arrived. Three ordinary Spy grants. Loyalty and conquest retained the same Commerce record. Remaining evidence in Playtest Backlog #current-playtest.",
       "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }

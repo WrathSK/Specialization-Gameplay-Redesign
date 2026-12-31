@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1326
+Status Revision: S1327
 Implementation Build: develop B632.660 / modinfo660. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -13,14 +13,46 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Verify the [B632.660 combined playtest](#b632-playtest) after the [B628 turn blocker](#b628-paused). Check [Spy grants and Boston](#b629-grant-ui), [capacity](#b630-capacity), [Meaning](#b627-meaning) and [delivery](#b628-delivery). Observe [departing city records](#b631-commerce) and [foreign transfers](#b632-commerce-hop) when available. |
+| Objective | Review the [B632.660 native results](#b632-observations). New York retained Commerce IV through both returns. The management window displayed stale lists after missing read replies. |
 | Source and installation | Develop and the temporary installation match [B632.660 / modinfo660](#b632-packages), deployed from [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | **Pending.** Use a separate save before 外交办 and preserve the original. Check the ordinary Spy grant and next turn before training a team. Record the first city detail view before diagnostics. [Test sequence and evidence](Playtest_Backlog.md#current-playtest). |
-| Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to their captures. Follow [other checks](Playtest_Backlog.md#other-observations) only when relevant. |
-| Current boundary | Await Owner observations and review the corresponding logs and screenshots. No further switch, implementation, launch, promotion or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
+| Other observations | Four management reads timed out during turn changes. Follow up the three district notifications and the rejected presentation reply separately. See [remaining checks](Playtest_Backlog.md#current-playtest). |
+| Current boundary | B632.660 remains installed. The Owner reaffirmed the existing Commerce reputation rule. Observation record only. No gameplay change, deployment or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b632-observations"></a>
+### New York, capacity and the combined B632.660 test (S1327)
+
+**2026-12-31 · Scoped Owner observations.** The [installed build](#b632-playtest) matched all 322 files. The campaign continues an earlier save. The Owner accepts the Culture comparison and Oxford theme display, reports ordinary progress past the old grant blocker and confirms that the returning city was missing from the management window. The Owner reaffirmed [retention of Commerce reputation](../Design/Commerce.md) on transfer. No rule change.
+
+**Evidence.** The six original images, 16 native logs, database selection, two branch comparisons and checksums are local in `local/legacy-workspace/Specialization/Status/Validation/Evidence/B632_Combined_20261231/`. Manifest SHA-256 `565012fe575de09d8c159c20d31e91a593c86d80a5bffba5598d7db33677f148`. Session `local/diagnostics/B205/session-20261231T125408Z-aec0ca` has one observed Gameplay load, turns 4–33, continuous sequence 1–2432. Trace print and treasury observation limits were reached. Sequence numbers below refer to that trace. Receipt times can be later than the event. The collector ended during the reload at 06:35:55 MST. The later combat branch has native logs and saved properties, without a second trace. Cheat Panel is visible in some views. Intervention details and independent same-build release acceptance remain outside this comparison.
+
+**New York at (61,27).** The player founded the Commerce city on turn 11 and traded it to Vietnam on turn 15. It became a Free City on turn 22. The city identifiers for player 0, Vietnam 3 and Free Cities 62 were 393220, 196610 and 131072. The same founding record returned to player 0 as 458756 in both branches. `Cultural_Identity.csv`, `DiplomacyDeals.log` and `CombatLog.csv` distinguish the branches. Read-only inspection of 11 manual and automatic save snapshots extracted the mod's progression record and capacity ledger in memory. The recorded ledger turn can precede the autosave number. `New_York_Selections.json` retains the relevant values and source hashes. No saved game was changed.
+
+| Observation | City record | Capacity and reputation |
+|---|---|---|
+| Loss and foreign transfer | 1461 and 1848. The foreign owner advanced 3 → 62 in the Commerce record. The saved status was `HELD_TRANSFER`. | The HUD fell from 16/22 to 12/22 (1452, 1477). The detached old key persisted until the next tick. Age stayed at 4 for both holders, including save -3 before the return. |
+| Loyalty return, turn 31 | 2256, 2277–2280, 2283. Gameplay and UI show Commerce IV with active level 0 on turns 32 and 33 (2348, 2428). The saved stage is `ACTIVE`. | No points assigned. Age 5 at ledger turn 32 and 6 in save -4 at turn 33. Capital and Development requests saw the new city ID and declined for insufficient active level (2349–2350). |
+| Combat return from the same checkpoint | The turn-31 conquest proof identifies the same previous holder and the same current key. The permanent Commerce institutions are intact. | In this branch the player allocated 4. Effective capacity advanced from 0 to 1 and age from 4 to 5 by turn 32 (save -5). |
+
+The city kept its Commerce identity. [D0040](../Design/Design_ChangeLog.md#accepted-d0040--2026-10-03) retains reputation while [D0042](../Design/Design_ChangeLog.md#accepted-d0042--2026-10-03) clears the Commercialization selection on transfer. Age can progress under an eligible owner even below active IV. Its bonuses require active IV. The observed selections were already empty before the loss. A nonempty selection and any posted income need their own evidence.
+
+**Management window · USER_GAME_TEST_FAIL.** Image 4 at 06:24:10 MST shows the no-response message, 6 free points and New York at 4/4 while the HUD shows 12/22. The last successful list was the five-city turn-15 view (1438). Two reads sent after turn 20 deactivation timed out (1709–1710, 1723–1774). The next three requests during turn 21 returned four cities, using 12/22 (1782, 1790, 1798). After the loyalty return, the Owner could not find New York or assign points. The request sent after turn 21 deactivation was still outstanding until turn 32 (1800–2351). The next read went out after turn 32 deactivation (2367–2431). No later management list was returned in the capture.
+
+All 13 reads and six writes sent in the observed player-turn windows received replies. All four reads sent between deactivation and the next player turn timed out without a corresponding `CAPACITY_REQUEST` result. A successful protected call to `UI.RequestPlayerOperation` alone does not establish delivery. The trace cannot locate a dropped call inside the engine. The window retains the previous rows while waiting and after timeout. Closing also leaves a read outstanding, so reopening can skip a fresh request. A local replay in the real B632 window with lists 1438 and 1780, withheld replies and a paused hidden update reproduced both stale lists and the skipped read. The exact hidden callback timing is unobserved. The [live ledger](#b630-capacity) and the window have distinct update paths.
+
+**Presentation and Culture.** Image 1 shows the full Boston network section at Industry III with reception enabled, zero cost, local source and a contribution to Washington. The title and two-line row have uneven margins. Images 5–6 compare the trade route and capacity tooltips. No manual cost readback appears. Images 2–3 show two Writings in the New Orleans Villa at III and IV after capacity changes 940 and 981. Science 4 → 10, Culture 4 → 6, Faith 8 → 14, Tourism 10 unchanged, Food 0 → 6 with +6 attributed to Meaning. Oxford is a separate Owner observation. These views do not independently measure posted income.
+
+**Grant and travel · observed cases passed.** In New Orleans, Boston and Washington each Consulate and Chancery pair was followed by one ordinary Spy after the Chancery (234/236/237, 2067/2076/2077 and 2088/2089/2090). Turns advanced. The Expedition was trained on turn 8 (794, 797), dispatched (828) and confirmed on turn 11 under its original team key with a new native unit ID (887, 896). All 22 turn-boundary samples from turns 12 through 33 show (19,11). The Owner saw no displacement when borders closed. The exact border event, intervening movement, free promotion and slot increase lack independent confirmation here.
+
+**Other findings.** The [delivery observer](#b628-delivery) reported 102 holds, 69 supersessions, 11 covered tickets and 53 registrations. Pairing by consumer and ticket leaves 18 unresolved obligations, matching each consumer's last held count. They trace back to three notifications. The capture cannot establish an effect failure for each outstanding entry.
+
+- Ticket 307 on turn 15 retained three old-city obligations for Research Chair, Culture Aesthetic and Meaning. The last two also have an owner-level hold on turn 31 alongside Research Cross (496). The new city-specific duties were separately acknowledged.
+- Global district notification 436 on turn 26 left 12 outstanding obligations. The record lacks an owner and city. The original native event is unidentified. Keep this distinct from the ownership chain.
+- The error stream had 85 direct entries, 22 retained entries and 66 count updates. One presentation publication hit `PRESENTATION_TEXT_BUDGET` near the Boston reads on turn 24. A subsequent view was applied (1908). The failing field is unknown. Three `CAPITAL_COMMERCE_PENDING` refreshes preceded the loss. No new retired-ID Development refresh failure was recorded. The native UI log also repeats missing icon lookups, including 458 for the Expedition at size 22. These do not establish a visible missing icon or the cause of the capacity timeout.
+
 
 <a id="b632-playtest"></a>
 ### Combined playtest installation on B632.660 (S1326)
