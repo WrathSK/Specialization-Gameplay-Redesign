@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1323
-Implementation Build: develop B631.659 / modinfo659. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
+Status Revision: S1324
+Implementation Build: develop B632.660 / modinfo660. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,31 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B631.659](#b631-commerce) retires Commerce views on departure and includes the returning city in the next audit. [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B631.659 / modinfo659](#b631-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Objective | [B632.660](#b632-commerce-hop) keeps Commerce ownership in step with confirmed foreign transfers. [B631 city records](#b631-commerce), [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
+| Source and installation | Develop is [B632.660 / modinfo660](#b632-commerce-hop). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | The Owner approved a separate correction to the [Commerce owner on foreign transfer](#b631-packages). Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Confirmed foreign transfer only. The original B621 lookup, four binding receipts and [native transfer sequence](#b632-commerce-hop) remain open for observation. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b632-commerce-hop"></a>
+### Commerce ownership through a foreign transfer in B632.660 (S1324)
+
+**Owner scope · 2026-12-31.** The Owner approved the minimal correction to the [separate Store finding](#b631-packages) and regression tests on develop. Keep B628.656 installed, leave playtesting paused and preserve the four binding handlers.
+
+**Runtime Impact Contract · L3 · T02/T06/T08.** A confirmed foreign-to-foreign transfer advances the [held loss target](../../Mod/CityProgressionStore.lua). In that same candidate, apply the existing [Commerce ownership transition](../../Mod/CommerceModel.lua) to an available record using the confirmed owner and turn. Preserve isolated records, [dormant reputation](../Design/Commerce.md), cleared configuration, completed withdrawals, contract termination and the return proof. Keep the current event sequence, founder, token, transfer, subrecord and write checks. One existing record write, no new field, scan, callback, migration or recovery path.
+
+**Acceptance.** Fail the gift and conquest cases on B631 before editing the Store. Check a second transfer, reload and return, no reputation gain during foreign tenure, rejected transfers and absence of new Commerce data where none existed. Verify local investment and isolation behavior, CurrentGameplay and both local package profiles. [Native delivery](../Reports/Technical/Engine_Reference.md#er09--城市换手身份与永久毁城) remains unverified.
+
+**Result.** [Three regression cases](../../DevelopmentTests/test_city_ownership_cases.py) use the actual Store and Commerce model with simulated cities, transfers, exit acknowledgements and persistence. On B631, gifts and conquests failed at the owner check both for a configured level III city and for a level IV city with reputation. A mismatched founder was rejected on both versions. On B632 the same accepted transfers advance the two owners together. A further transfer and return leave the configuration empty. Across a reload, reputation retained its origin and age, excluded all five turns under other owners and advanced once on the next local turn.
+
+**Work and isolation.** In eight paired cases with and without choices or reputation, B631 rejected the six cases with Commerce data. All eight returned on B632. In eight further runs, the final transfer wrote the affected record once. Repeating the final event added no writes or withdrawals. A sibling record stayed unchanged. Sixteen contract scenarios covered direct return and return via a second holder, for both a source and a target. The original two charges, final balance and termination reasons matched the direct-return controls. No old contract resumed.
+
+Injected invalid reputation or configuration created a deferred duty tied to the first foreign holder. The existing `DEFERRED_PARENT_EPISODE_CHANGED` check refused to move that duty and preserved the previous record in both versions. These four fault cases per version supply no evidence of a native trigger. No change to deferred history or isolation.
+
+**Local verification · LOCAL_SIMULATION_PASS.** 132 focused checks and six existing Commerce Store checks passed. The Store owns permanent history, so `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` also ran. All 617 cases passed in 2,029 Lua 5.1 instances with no skips, open counterexamples or widened static exceptions. The 947 input files were stable (SHA-256 `bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906`). Local evidence `local/refactor/CurrentGameplay-d0c4f5098dbf40daa26e8af36649a504/closure.json` has SHA-256 `11469f7a3bbc80c94af848ceeebc484bb2209f0dc0c232548481ea0c2c92b67c`. All 187 Lua files compiled. The 25 XML files and modinfo parsed. The 322-file development digest is `2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a`. [In-game checks](Playtest_Backlog.md#other-observations) remain paused.
 
 <a id="b631-packages"></a>
 ### Commerce transfer checks on both B631.659 packages (S1323)

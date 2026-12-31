@@ -77,9 +77,9 @@
       "provenance": "B233 authorized IND-1: supported-player Wonder events; lawful Industry-entry current-Wonder N union without E credit; typed District knowledge and structural/effect separation. Direct dependency/failure review and targeted local checks complete; native pending. No foreign completion tracking or new Industry effects."
     },
     "Mod/CityProgressionStore.lua": {
-      "sha256": "b742e7295eb3dd0ee39faced1c3853436d87745952ff954b9ee73a201a0ebc7a",
+      "sha256": "f4048a39e082ef3ec46b8a640c96029e731cc8760172bd6d34841ca2d18cd59f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
+      "provenance": "B632.660 · Store applies the existing Commerce owner transition during a confirmed foreign handover. See Status #b632-commerce-hop."
     },
     "Mod/ClaimProjects.lua": {
       "sha256": "1f028ef7376a9881cb432747fb803dbf527c6f8c273bcc30e980da59b4766c16",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "378a7fd5e1395f1f3b431caf7f47a6a02a42fe34d7846dcbeb3da5ad64d0bb38",
+      "sha256": "f33ae1f02d7d3be43c7eac3e36972c1ad9a76553bfedf3a31196925e0542ba4f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B631.659 · Commerce retires the departing ID and registers the returning city for audit. See Status #b631-commerce."
+      "provenance": "B632.660 · Store applies the existing Commerce owner transition during a confirmed foreign handover. See Status #b632-commerce-hop."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "31bb1db517c6188cfdd235135a842d05e5f8898190b10112b515c6745b7a5083",
+      "sha256": "c15d1c51e663658203407f9229b694d3796724edfa954db6a4297c014bc9351b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B631.659 · Commerce retires the departing ID and registers the returning city for audit. See Status #b631-commerce."
+      "provenance": "B632.660 · Store applies the existing Commerce owner transition during a confirmed foreign handover. See Status #b632-commerce-hop."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1323 D0080 A0234. Both local B631.659 packages verified. See Status #b631-packages. B628.656 stays installed with acceptance paused.",
-  "source_runtime": "B631.659 / modinfo659 develop, 322 files.",
-  "tested_source_snapshot_sha256": "79f6d594d39e1bd6610e588b532d315c39993e0ce7e66a360b6f4273a0d52021"
+  "source_review": "S1324 D0080 A0234. B632.660 updates the Commerce owner on foreign transfer. See Status #b632-commerce-hop. B628.656 stays installed.",
+  "source_runtime": "B632.660 / modinfo660 develop, 322 files.",
+  "tested_source_snapshot_sha256": "bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906"
 }

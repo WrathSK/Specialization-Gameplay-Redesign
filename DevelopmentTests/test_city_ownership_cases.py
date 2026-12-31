@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from lupa.lua51 import LuaRuntime
 import test_store_write_boundaries as store_fixture
+from test_b239_commerce_store import HELPERS as COMMERCE
 from test_city_peaceful_acquisition import SETUP as TRANSFER_SETUP
 
 M = Path(__file__).resolve().parents[1] / 'Mod'
@@ -177,6 +178,68 @@ class ReturnAdmission(unittest.TestCase):
         for mode, retain, combat, a, b in product(modes, flags, flags, flags, flags):
             with self.subTest(mode=mode, retain=retain, combat=combat, **{first: a, second: b}):
                 self.run_case(body, mode, retain, combat, a, b)
+
+    def test_selected_commerce_follows_each_holder_without_restoring_choices(self):
+        for combat in (False, True):
+            with self.subTest(combat=combat):
+                self.run_case(COMMERCE + """
+                C.standard();bind()
+                local combat=...
+                local c=C.make(1,3)
+                C.select(c,'DISTRICT_CAMPUS',true)
+                local token=c.s.values.TOKEN
+                local function heldBy(owner,id,hops)
+                 local r=stored(token)
+                 assert(r.stage=='HELD_TRANSFER' and r.loss.target.owner==owner and r.loss.target.cityID==id,failures())
+                 assert(#(r.loss.hops or {})==hops and r.commerce.owner==owner)
+                 assert(#r.commerce.selected==0 and not r.commerce.reputation)
+                end
+                transfer(c,3,448,false,true);heldBy(3,448,0)
+                transfer(c,4,602,combat,true);heldBy(4,602,1)
+                transfer(c,5,603,false,true);heldBy(5,603,2)
+                transfer(c,0,704,false,true)
+                local r=stored(token)
+                assert(r.stage=='ACTIVE' and r.current.cityID==704 and r.lastLoss.target.owner==5,failures())
+                assert(C.read(c).owner==0 and #C.read(c).selected==0 and not C.read(c).reputation)
+                """, combat)
+
+    def test_commerce_reputation_stays_dormant_through_transfer_and_reload(self):
+        for combat in (False, True):
+            with self.subTest(combat=combat):
+                self.run_case(COMMERCE + """
+                C.standard();bind()
+                local combat=...
+                local c=C.make(1,4);T.turn(1)
+                local before=C.read(c).reputation
+                assert(before.age==1)
+                transfer(c,3,448,false,true);T.turn(2)
+                transfer(c,4,602,combat,true)
+                local r=T.record(c)
+                assert(r.loss.target.owner==4 and r.commerce.owner==4,failures())
+                local rep=r.commerce.reputation
+                assert(rep.state=='DORMANT_OWNER' and rep.age==before.age and rep.cursor==T.now())
+                reload();T.turn(3)
+                assert(T.encode(T.record(c).commerce.reputation)==T.encode(rep))
+                transfer(c,0,704,false,true)
+                local value=C.read(c)
+                assert(value.owner==0 and value.reputation.state=='COUNTING')
+                assert(value.reputation.receipt==before.receipt and value.reputation.start==before.start)
+                assert(value.reputation.age==before.age and value.reputation.cursor==T.now())
+                T.turn(1);assert(C.age(c)==before.age+1)
+                """, combat)
+
+    def test_rejected_transfer_keeps_previous_commerce_owner_and_history(self):
+        self.run_case(COMMERCE + """
+        C.standard();bind()
+        local c=C.make(1,4);T.turn(1)
+        transfer(c,3,448,false,true)
+        local previous=T.encode(T.record(c).commerce)
+        c.s.original=9
+        transfer(c,4,602,false,true)
+        local r=T.record(c)
+        assert(failures():find('HOP:HOP_FOUNDER_MISMATCH'),failures())
+        assert(r.loss.target.owner==3 and T.encode(r.commerce)==previous)
+        """)
 
     def test_next_completion_uses_returned_history_once_without_reload(self):
         self.matrix("""

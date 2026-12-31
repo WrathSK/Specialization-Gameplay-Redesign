@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1323",
-    "runtime": "B631.659 / modinfo659",
+    "status": "S1324",
+    "runtime": "B632.660 / modinfo660",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "The B631.659 Commerce view fix and package verification are complete. The Owner approved a separate minimal correction to the Commerce owner on confirmed foreign transfers. B628.656 stays installed with acceptance paused. No replacement, launch, promotion or release.",
+  "goal": "B632.660 corrects Commerce ownership on confirmed foreign transfers. Verify the committed packages. B628.656 stays installed and acceptance is paused. No further implementation, replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Commerce ownership through a foreign transfer in B632.660 (S1324)",
+      "reason": "Owner scope, saved ownership, reputation, transfer evidence, regression and fault controls"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -689,6 +695,7 @@
     }
   ],
   "dependencies": [
+    "B632. Store uses the existing CommerceModel.OwnerChanged through commerceTransition on a verified foreign transfer. Configuration validation and the existing save verify owner and loss target together.",
     "B631. Commerce uses the existing Store exit and return arguments. View removal still marks Capital and invalidates Development Investment. The player audit covers the returning ID and surviving dependents.",
     "B630. ManagementCapacity reads current owner membership for the ledger, draft, turn and window. The existing Store tick, EffectiveFacts read, NativeFacts ACTIVE notifications and UI reply keep their scopes and write boundaries.",
     "B629. Spy class grants read the promotion class. The Expedition retains its Spy flag and exact type. The selected overview and details consume the existing city publication. The checkbox text button owns the state label. The action becomes available after layout.",
@@ -726,6 +733,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B632. The existing Store hop write updates available Commerce data in the same record as the loss target. Keep the first loss, return, acknowledged exits and deferred duties unchanged.",
     "B631. Replace the Commerce exit search over the recurring work list with retirement by owner and departingCityID. Reuse the existing removal publication. No change to Store or the investment owners.",
     "B630. Replace FindID-based ledger selection and draft membership. ManagementCapacity remains the sole writer. Removal publishes a summary only. Retire departed entries at the next normal write.",
     "B629. Remove Expedition promotion-class membership, the direct checkbox text write and early render signatures. Keep training, binding, native travel, reception, cost and project writers.",
@@ -753,6 +761,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B632. No change to eligibility, reputation rules, contracts, loss evidence, proof checks, isolation, saved schema, bindings, diagnostic dependencies or installation.",
     "B631. No changes to the four binding handlers, capacity, persistence, contracts, route holds, runtime events, retries, UI, diagnostics or the installed package.",
     "B630. No gameplay change, new saved state, forced migration, new event, retry, UI change or observer dependency. Keep Commerce views, investment refresh, transfer receipts and the installed package unchanged.",
     "B629. No change to HD, ordinary Spy definitions, saves, adoption, removal, travel requests, gameplay rules, publishing cadence or diagnostic dependencies. No installation or game launch.",
@@ -787,6 +796,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1324 B632.660 LOCAL_SIMULATION_PASS. Six B631 failures corrected across eight paired handovers. 132 focused checks, six Store checks and CurrentGameplay 617/617. See Status #b632-commerce-hop.",
     "S1323 B631.659 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 79ea6f98cee1. Five archive checks, 393/393 per profile twice. Signed agreements stayed closed. Separate pre-existing foreign transfer issue. See Status #b631-packages.",
     "S1322 B631.659 LOCAL_SIMULATION_PASS. Three B630 counterexamples. 122 focused checks, a direct exit check, 20 paired withdrawal and eight paired return simulations. CurrentGameplay 614/614. See Status #b631-commerce.",
     "S1321 B630.658 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 02febeda015b. Five archive checks, 390/390 per profile twice. New-city notifications and retained potential passed locally. Native verification remains open. See Status #b630-packages.",
@@ -906,12 +916,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b631-packages",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b632-commerce-hop",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b631-commerce",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-commerce-hop",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B628.656 acceptance remains paused. On a later recapture, check the departing and returned IDs, Development Investment refresh and four separate binding receipts alongside the capacity check. Keep the Chancery, Expedition, Boston and Meaning checks open. No deployment or test requested.",
+      "native_validation": "B628.656 acceptance stays paused. If a Commerce city passes between foreign holders before a return, compare IDs, choices and reputation with the pre-loss state. Keep capacity, old-ID lookup, separate binding receipts, Chancery, Expedition, Boston and Meaning checks open. No deployment or test requested.",
       "deployment": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified."
     }
   }

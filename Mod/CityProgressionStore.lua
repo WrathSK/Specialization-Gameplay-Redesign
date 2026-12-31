@@ -1461,6 +1461,7 @@ local function CreateProgressionRecord(P,shared,storage)
    local n=cp(root);local hops=n.loss.hops or {}
    assert(#hops<64,'HOP_LIMIT')
    hops[#hops+1]={from=cp(root.loss.target),to=cp(current),turn=transition.turn,evidence=conquest and conquestEvidence or peaceful}
+   if not isolated.commerce and n.commerce then n.commerce=commerceTransition(n,'OwnerChanged',current.owner,transition.turn)end
    n.loss.hops=hops;n.loss.target=cp(current);n.loss.removed=nil;n.revision=n.revision+1;save(n)
    -- Finished withdrawals stay finished: their carriers left with the old endpoint.
    attempts={};exitTickets={};resetChain();d.hopRejection=nil

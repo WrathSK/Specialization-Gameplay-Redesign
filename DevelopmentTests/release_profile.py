@@ -51,7 +51,7 @@ PRODUCTION_MODULES = """
     network_section_b578 current_cold_effects investment_destruction expedition_destruction
     crew_cancel_receipts expedition_returned_source network_effect_fact_receipts
     network_research_receipts network_commerce_contracts reception_capital
-    city_peaceful_acquisition returned_city_exits network_city_registration
+    city_peaceful_acquisition city_ownership_cases returned_city_exits network_city_registration
     research_guidance_unknown_source commerce_held_increase investment_network_notice
     network_content fact_delivery_capacity investment_fact_responsibility
     network_effect_write_boundary qualification_loss_ordering
