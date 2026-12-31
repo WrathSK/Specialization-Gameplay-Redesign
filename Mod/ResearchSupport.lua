@@ -30,11 +30,11 @@ function SPCResearchSupport.Start(P,shared)
   SPCSpecialistSupport.Retire(P,c,shared);local kind=desired(pid,c,batch);carriers(c,kind,true)
  end,function(pid,cid,why)data.errors[tostring(pid)..':'..cid]=why end)
  local function audit(scope,taking)
-  local ok,result=pcall(function()
+  local ok,result,reason=pcall(function()
    validate();batch=SPCRuntimeWork.New(P,shared);return targets.Run(scope,taking)
   end)
   batch=nil;if not ok then error(result,0)end
-  return result
+  return result,reason
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchSupport',audit,{targets=true,receipts=true})
  function data.Run(pid,c,action)

@@ -141,6 +141,7 @@ upgrade()
 player.GetCities=function()return nil end
 drain()
 assert(coefficient(c)==7 and fc.errors[receiptName])
+assert(bindings.errors.ResearchInfrastructure=='RUNTIME_AUDIT_CITIES_UNAVAILABLE')
 player.GetCities=get
 drain();assert(coefficient(c)==7 and fc.errors[receiptName])
 svc.MarkDirty(0,1);drain()

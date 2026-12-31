@@ -132,7 +132,7 @@ class Session:
                 self.delivery_last[key] = {k: f[k] for k in (
                     'seq', 'gp', 'deliveryEpoch', 'deliveryConsumer', 'turn', 'deliveryBatch',
                     'deliveryTicket', 'relatedTicket', 'phase', 'heldCount', 'deliveryScope',
-                    'owner', 'city', 'deliveryCause', 'reason') if k in f}
+                    'owner', 'city', 'deliveryCause', 'districtEvent', 'reason', 'unavailablePlayer') if k in f}
                 self.delivery_last.move_to_end(key)
                 if len(self.delivery_last) > 32:
                     self.delivery_last.popitem(last=False)

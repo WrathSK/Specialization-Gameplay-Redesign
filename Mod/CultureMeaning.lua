@@ -169,16 +169,15 @@ function SPCCultureMeaning.Start(P,shared)
   publish(k,p)
  end
  local function audit(scope,taking)
-  local complete=true
-  local ok,why=pcall(function()
+  local ok,why,reason=pcall(function()
    return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
-    local collection=player:GetCities();local present={}
+    local collection=player:GetCities();local present={};local complete,first=true
     local function visit(c)
      present[key(pid,c:GetID())]=true;P.Count('city_scan')
      local good,err=pcall(reconcile,pid,c)
      if not good then
       local k=key(pid,c:GetID());publish(k,nil)
-      d.errors[k]=tostring(err):sub(1,180);complete=false
+      d.errors[k]=tostring(err):sub(1,180);complete=false;first=first or d.errors[k]
      end
     end
     if scope and scope.city~=nil then
@@ -190,10 +189,11 @@ function SPCCultureMeaning.Start(P,shared)
      local prefix=pid..':'
      for k in pairs(d.errors)do if k:sub(1,#prefix)==prefix and not present[k]then d.errors[k]=nil;cleanupPending[k]=nil end end
     end
+    return complete,first
    end,taking)
   end)
   d.error=not ok and tostring(why):sub(1,180) or nil
-  return ok and why and complete
+  return ok and why,d.error or reason
  end
  local direct,mark,flush,accept=SPCRuntimeWork.NewAudit(P,shared,d,'CultureMeaning',audit,{receipts=true})
  d.MarkAudit=mark;d.FlushAudit=flush

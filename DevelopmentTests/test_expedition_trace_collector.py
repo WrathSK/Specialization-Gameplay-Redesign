@@ -218,6 +218,20 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(send(2))
         self.assertEqual(self.session.error_sequences, {1: 2})
 
+    def test_global_diagnostic_does_not_turn_an_unavailable_player_into_the_owner(self):
+        self.session.add_meta(reader.PREFIX + 'META traceEpoch=one')
+        record = (reader.TRAIN_PREFIX + 'seq=4 stage=FACT_DELIVERY gp=a deliveryEpoch=1 '
+                  'deliveryConsumer=Binding_ResearchApply deliveryTicket=23 phase=HELD heldCount=1 '
+                  'deliveryScope=GLOBAL deliveryCause=DISTRICT_FACTS_DIRTY districtEvent=OnPillage '
+                  'reason=FACT_OWNER_UNAVAILABLE unavailablePlayer=99')
+        self.session.add(record, 'snap')
+        self.session.summary('END')
+        lines = (self.session.directory / 'summary.txt').read_text().splitlines()
+        row, = [line for line in lines if line.startswith('fact_delivery_last:')]
+        self.assertIn('deliveryScope=GLOBAL deliveryCause=DISTRICT_FACTS_DIRTY districtEvent=OnPillage', row)
+        self.assertIn('reason=FACT_OWNER_UNAVAILABLE unavailablePlayer=99', row)
+        self.assertNotIn('owner=', row)
+
     def test_delivery_summary_respects_sequence_and_load_with_a_bounded_history(self):
         def add(seq, phase, held, gp='a'):
             record = (reader.TRAIN_PREFIX + 'seq=%d stage=FACT_DELIVERY gp=%s deliveryEpoch=1 '

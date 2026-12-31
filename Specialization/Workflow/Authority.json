@@ -10,8 +10,8 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1330",
-    "runtime": "B634.662 / modinfo662",
+    "status": "S1331",
+    "runtime": "B635.663 / modinfo663",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "B634.662 city replies verified locally. Continue the approved global delivery diagnostic and propose confirmation semantics. Retain temporary B632.660. No switch, promotion or game launch.",
+  "next_batch": "B635.663 verified in CurrentGameplay. Compare the two local profiles and present the notification confirmation proposal. Keep B632.660 installed. No change to acknowledgement, resampling or retry.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1330 D0080 A0234. B634.662 separates network display codes and owner diagnostics. See Status #b634-presentation. B632.660 remains installed.",
+  "context_review_status": "S1331 D0080 A0234. B635.663 preserves global district origin and audit refusal through production and optional diagnostics. See Status #b635-delivery. B632.660 stays installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B634.662 / modinfo662 on develop, 322 files. CurrentGameplay 625/625. See Status #b634-presentation.",
+  "source_status": "B635.663 / modinfo663 on develop, 322 files. CurrentGameplay 630/630. See Status #b635-delivery.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

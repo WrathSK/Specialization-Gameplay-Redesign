@@ -149,9 +149,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "990a5536e750b25288a3b298a4e810f2539caa2348d30bc174e71d736b6c9f5b",
+      "sha256": "252b9ab15aa666900974396b5cf6d1264e8149e81b4c03638b169f35712bd9b1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "7548353ec2f0404410fd04ae7c3e2d2232ec599fb1c9070a13ae25bb3ba78db6",
@@ -478,9 +478,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/DistrictCompleteness.lua": {
-      "sha256": "e00c42dbcb7317213ea679c87255207618a4b99d4ec9c0fdfb02884a91c34023",
+      "sha256": "fe7f89889454dfb65e595770d4d885aea2080b190897eb544939ab6ec6fb9617",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B611.639 8A. Separate detailed and summary reports from production district publications. S1285."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/EffectiveFacts.lua": {
       "sha256": "a3a212a11e30f65e784b9b827e1961fe75d200fcfbc2df5f63b37852e49f514b",
@@ -532,9 +532,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "03f76cdb94e1a9e4d743ad4023014666e7d43054e3c4b5ba05700514c1095d16",
+      "sha256": "8efe0d3d7effd0f9da27a5005b00e9f65e5f6445e7463347f4a3281a384c9fe1",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -563,9 +563,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
-      "sha256": "3610b1d4118eb2e13c168b592ce958c1ca5c38a30bdb3564d787403352cdf24f",
+      "sha256": "d16aef5a71aac6f745bd7480cbb60e2a68d979bfc16cf1f847cd4c81a8fd8453",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/IndustryWonderEffects.lua": {
       "sha256": "cc80abb2b8834265c2000b0a89243b27b4449686de5f67f986de6d6066ec7ddc",
@@ -595,14 +595,14 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Lv2GPP.lua": {
-      "sha256": "be67435fdee5c533bc7044cff40ce5ec826de46414aec99be22a5bda32fd1f84",
+      "sha256": "111f322ab3bd484c619ca43dfb6abffb5dfb57fa20ae3935c0f65a72e4a11a5a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/Lv2Housing.lua": {
-      "sha256": "e30dcc82c1127027356dab07be728b051f113821d8a8aeb916041fc230c58726",
+      "sha256": "193ee39ea1eebff2027cbc7027b71c6514c63ca158db88ac898d75c9a1381a68",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/Lv4CopyRead.lua": {
       "sha256": "5a20cac6a0085c459ba564e12d2ed6f579148ec52c437cf3a077cd6b1de27be9",
@@ -660,9 +660,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ResearchApply.lua": {
-      "sha256": "757bbfa8a154d42cf59abdd579c10940c51276e1ab99972564f87fcedda74e72",
+      "sha256": "300630a6cc5de5807daf73341d46b419f372a69b11b5f8207a9dfe5e978e80b9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/ResearchApplyModel.lua": {
       "sha256": "8d456b953c09febeec5ac876053fb307f04f3495a05cb43f87032838b8a40191",
@@ -681,14 +681,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "cf15b3c247b73651d41772f9f44f5d3dd5baf8355f4839d0a89be46a95183648",
+      "sha256": "e477b39bfaf60540e338935ee8e22d5f6bc6665540014872f5bac9f6a83cc991",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B621.649 G2 follow-up · Record the first Campus depth exception with both city IDs. See Status #g2-exchange-diagnostics."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/ResearchCross.lua": {
-      "sha256": "4153249d6685f7ecfb35b111cd7f53c2d65764d901128f5845ed92dc33f6b7bf",
+      "sha256": "4f1b9492338121a236ef4ff617f0fad0f91e921001e3df345402e427895c7bf5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B573 B566 audit cleanup S2/S1/S3/S6 or build identity; S1223."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/ResearchCrossModel.lua": {
       "sha256": "4324984834e6b2e5aa1f4dc779d1660c48288190a63e49de0aaa3bf8c76db145",
@@ -727,9 +727,9 @@
       "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
     },
     "Mod/ResearchSupport.lua": {
-      "sha256": "f51ebcf4c94905ae357cf9cacd4e9d6953af9b4cca6d5a21027f7093d83663e4",
+      "sha256": "f9bd21725b5db8c61bcaec806d3f4f52dfc5c905ec2e1447c340522f507ae7aa",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0919 B425.452 verifies basic specialist support ordered receipts, confirmed anchor changes and independent wakes."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/ResearchTradition.lua": {
       "sha256": "a7645393beab985282a474805375f7249254079d47c0ef6b41ffad3434950e38",
@@ -763,9 +763,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "a205516dab8e62e48e652c811f2c6fa3c5303143c12cbb98589a577a1842377e",
+      "sha256": "1afb54f6425beb45a3e64f65da27f4a1d9e034a665208ed969326509bd0dc959",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "a10ba95cee53f93687ca58af089ab36ccbb0dc16ab1ee83bc72473da3c7c1d8b",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "dc21f2ddf5fc16c9b8de1d1f0e169b7e9ad181daf41b329ca8b9759dfeb5c7c1",
+      "sha256": "6d0b5593a7b3ea70f4dfc0cc79fdd7658ecf45ebb9fa6aa5a6171e90d18e9bf0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1408,9 +1408,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "e555c0b7d9e241b1fac01a8eb4263db5087d3291161f6553c39bb17abbb18f55",
+      "sha256": "da11afaa79903fb882ef33e7368d65cca440bf3df343d9a878d776e241ad0465",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/FactConsumerBindings.lua": {
       "sha256": "efd66c6ea9d222c14264de635d493227d0ff64ce3f13e2ad0dcf5c0d22bf07ad",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "870e30b0da90e717d19d5ec9a2b3efc3bd0450751cd2a0c68dff2fbd6b0605a4",
+      "sha256": "2022bcc0ce35bc309ec40daf95f5b47c7ce755a76d45c4ca6a96acfebdc5ce1c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B634.662 · Separate network display codes from caught exceptions and owner diagnostics. See Status #b634-presentation."
+      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1330 D0080 A0234. B634.662 separates network display codes and owner diagnostics. See Status #b634-presentation. B632.660 remains installed.",
-  "source_runtime": "B634.662 / modinfo662 develop, 322 files.",
-  "tested_source_snapshot_sha256": "6d6914c684f07b00096348000827f0bb3abdf962ca4d49f59ecbf4e9d630e3d2"
+  "source_review": "S1331 D0080 A0234. B635.663 preserves global district origin and audit refusal through production and optional diagnostics. See Status #b635-delivery. B632.660 stays installed.",
+  "source_runtime": "B635.663 / modinfo663 develop, 322 files.",
+  "tested_source_snapshot_sha256": "d9c578ae8a0a1e191c3f97a5585580e34480ccb4b98a50c62252d9a6e4e2392b"
 }

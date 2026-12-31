@@ -102,12 +102,12 @@ function M.Start(P,shared)
  end
  local function audit(scope,taking)
   return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
-   local accepted=true
+   local accepted,first=true
    local single=scope and scope.city~=nil
    if not single then data.errors[pid]={};data.plans[pid]={}end
    data.errors[pid]=data.errors[pid] or {};data.plans[pid]=data.plans[pid] or {}
    local ok,result=pcall(function()
-    local cities=player:GetCities();if not cities then return false end
+    local cities=player:GetCities();if not cities then first='RUNTIME_AUDIT_CITIES_UNAVAILABLE';return false end
     for _,c in SPCRuntimeWork.Cities(cities,scope) do
      local good,p=pcall(function()
       if SPCRuntimeWork.AuditCityOwned(c,pid,taking)then P.Count('city_scan');return reconcile(pid,c)end
@@ -115,12 +115,12 @@ function M.Start(P,shared)
      local cid=c:GetID()
      data.plans[pid][cid]=good and p or nil;data.errors[pid][cid]=not good and tostring(p) or nil
      -- Receive already owns this exact city when its background input arrives.
-     if not good and p~='CROSS_SAMPLE_PENDING'then accepted=false end
+     if not good and p~='CROSS_SAMPLE_PENDING'then accepted=false;first=first or data.errors[pid][cid]end
     end
     return accepted
    end)
    if not ok then data.errors[pid].player=tostring(result)end
-   return ok and result
+   return ok and result,first or (not ok and data.errors[pid].player or nil)
   end,taking)
  end
  function data.SampleChanged()data.sampleRevision=(data.sampleRevision or 0)+1 end

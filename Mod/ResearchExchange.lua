@@ -168,7 +168,7 @@ function M.Start(P,shared)
   local single=type(scope)=='table' and scope.player~=nil and scope.city~=nil
   local receiver=single and scope.switchOnly and scope.city
   if single then scope={player=scope.player}end
-  local ok,accepted=pcall(function()
+  local ok,accepted,reason=pcall(function()
    validate();data.definitionError=nil;batch=nil
    if receiver then
     local pid=scope.player;local v=network(pid);local ids={};local accepted=true
@@ -184,7 +184,7 @@ function M.Start(P,shared)
   local incomplete=batch and batch.value.negativeOnly
   batch=nil
   if not ok then data.definitionError=tostring(accepted)end
-  return ok and accepted and not incomplete
+  return ok and accepted and not incomplete,data.definitionError or reason
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchExchange',audit,{receipts=true})
  function data.Summary(pid,cid)

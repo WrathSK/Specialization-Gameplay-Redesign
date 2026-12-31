@@ -44,6 +44,7 @@ CASES = (
     'test_management_capacity_preview.CapacityWindow',
     'test_fact_delivery_resolution.CultureProof',
     'test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results',
+    'test_fact_delivery_resolution.GlobalDelivery.test_production_keeps_first_cause_and_same_work_without_a_listener',
 )
 
 

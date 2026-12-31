@@ -182,13 +182,14 @@ function M.Start(P,shared)
   assert(valid(pid)and valid(cid),'DC_CARRIER_WRITE_SCOPE_UNKNOWN')
   markScope(pid,cid) -- a physical carrier changed, not a new ordinary-D notification
  end
- function data.MarkDirty(pid,cid,cause,transfer)
+ function data.MarkDirty(pid,cid,cause,transfer,eventName)
   if not valid(pid)then pid=nil;cid=nil elseif not valid(cid)then cid=nil end
   if pid~=nil and not P.IsTestPlayer(pid)then return end
   local changes,kinds=shared.FactChanges,{'D'}
   if changes then changes.InvalidateCommitted(pid,cid,kinds)end
   markScope(pid,cid)
-  if changes then changes.Emit({owner=pid,cityID=cid,kinds=kinds,cause=cause or 'DISTRICT_FACTS_DIRTY',transfer=transfer})end
+  if changes then changes.Emit({owner=pid,cityID=cid,kinds=kinds,cause=cause or 'DISTRICT_FACTS_DIRTY',transfer=transfer,
+   districtEvent=pid==nil and eventName or nil})end
  end
  local function forget(k)
   if cache[k]then cache[k]=nil;businessCount=businessCount-1 end
@@ -302,44 +303,44 @@ function M.Start(P,shared)
   local event=P.Field(source,name);if event and event.Add then event.Add(fn) end
  end
  -- Verified player/district/city forms; one normalized scope drives cache and consumers.
- local function dirty(scope)
-  scope=scope or {}
-  if scope.transfer then
-   local t=scope.transfer
-   -- Both sides carry the original detached routing hint. A foreign destination
-   -- is still meaningful to the supported former owner's cleanup candidates.
-   local ok,why=pcall(data.MarkDirty,t.owner,t.city,'NATIVE_CITY_TRANSFERRED',t)
-   local good,err=pcall(data.MarkDirty,t.oldOwner,nil,'NATIVE_CITY_TRANSFERRED',t)
-   if not ok or not good then
-    local safe,text=pcall(tostring,not ok and why or err)
-    data.transferError=safe and text:sub(1,180) or 'DISTRICT_TRANSFER_MARK_FAILED'
-   end
-  else data.MarkDirty(scope.player,scope.city)end
+ local function nativeDirty(name,pid,cid)
+  data.MarkDirty(pid,cid,nil,nil,name)
+ end
+ local function dirtyTransfer(t)
+  -- Both sides carry the original detached routing hint. A foreign destination
+  -- is still meaningful to the supported former owner's cleanup candidates.
+  local ok,why=pcall(data.MarkDirty,t.owner,t.city,'NATIVE_CITY_TRANSFERRED',t)
+  local good,err=pcall(data.MarkDirty,t.oldOwner,nil,'NATIVE_CITY_TRANSFERRED',t)
+  if not ok or not good then
+   local safe,text=pcall(tostring,not ok and why or err)
+   data.transferError=safe and text:sub(1,180) or 'DISTRICT_TRANSFER_MARK_FAILED'
+  end
  end
  for _,name in ipairs({'DistrictAddedToMap','DistrictBuildProgressChanged','DistrictPillaged','DistrictRemovedFromMap'})do
-  hook(Events,name,function(pid,did,cid)dirty({player=pid,city=cid})end)
+  hook(Events,name,function(pid,did,cid)nativeDirty(name,pid,cid)end)
  end
  hook(Events,'CityRemovedFromMap',function(pid,cid)
   if valid(pid)and valid(cid)and P.IsTestPlayer(pid)then forget(key(pid,cid))end
-  data.MarkDirty(pid,cid)
+  nativeDirty('CityRemovedFromMap',pid,cid)
  end)
  hook(Events,'CityTransfered',function(owner,cid,oldOwner)
-  if valid(owner) and valid(cid) and valid(oldOwner)then dirty({transfer={owner=owner,city=cid,oldOwner=oldOwner}})else dirty({})end
+  if valid(owner) and valid(cid) and valid(oldOwner)then dirtyTransfer({owner=owner,city=cid,oldOwner=oldOwner})
+  else nativeDirty('CityTransfered')end
  end)
  local function internal(index)
   local ok,row=pcall(P.Info,'Buildings',index)
   return ok and row and type(row.BuildingType)=='string' and row.BuildingType:match('^BUILDING_SPC_')~=nil
  end
  for _,name in ipairs({'BuildingConstructed','BuildingPillageStateChanged'})do
-  hook(GameEvents,name,function(pid,cid,index)if not internal(index)then data.MarkDirty(pid,cid)end end)
+  hook(GameEvents,name,function(pid,cid,index)if not internal(index)then nativeDirty(name,pid,cid)end end)
  end
- hook(GameEvents,'CityBuilt',function(pid,cid)data.MarkDirty(pid,cid)end)
- hook(GameEvents,'OnDistrictConstructed',function(pid)data.MarkDirty(pid)end) -- type/x/y are not cityID
+ hook(GameEvents,'CityBuilt',function(pid,cid)nativeDirty('CityBuilt',pid,cid)end)
+ hook(GameEvents,'OnDistrictConstructed',function(pid)nativeDirty('OnDistrictConstructed',pid)end) -- type/x/y are not cityID
  hook(GameEvents,'OnPillage',function(actor,unit,improvement,building,district,plotId)
   -- This action can carry both building and district metadata; do not infer
   -- an unchanged district from an internal building field.
   local ok,owner=pcall(function()return Map.GetPlotByIndex(plotId):GetOwner()end)
-  data.MarkDirty(ok and owner or nil) -- actor may be a foreign raider
+  nativeDirty('OnPillage',ok and owner or nil) -- actor may be a foreign raider
  end)
  hook(Events,'LoadScreenClose',function()cache={};reports={};businessCount=0;reportCount=0;catalog=nil;buildingOrder=nil;epoch=epoch+1 end)
  for _,name in ipairs({'BuildingAddedToMap','BuildingRemovedFromMap'}) do
@@ -352,12 +353,12 @@ function M.Start(P,shared)
    if ok and c then
     local good,pid,cid=pcall(function()return c:GetOwner(),c:GetID()end)
     if good and valid(pid) and valid(cid) and (not valid(owner) or owner==pid)then
-     data.MarkDirty(pid,cid);return
+     nativeDirty(name,pid,cid);return
     end
     -- Transfer/rebinding can resolve a different current city. The reliable
     -- event owner wins; its former city ID cannot be inferred from that city.
    end
-   data.MarkDirty(owner) -- reliable owner or conservative UNKNOWN; never guess zero
+   nativeDirty(name,owner) -- reliable owner or conservative UNKNOWN; never guess zero
   end)
  end
  -- Missed native events: next explicit read in a new turn reconciles once.

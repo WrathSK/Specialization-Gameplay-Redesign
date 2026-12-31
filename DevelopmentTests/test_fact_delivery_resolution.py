@@ -164,6 +164,158 @@ ownerD();confirm();readyNow();fixturePublication()
         self.assertEqual(states[0][:3], (3, 0, 0))
 
 
+# Slot 99 is a controlled unknown. It does not identify a native player in B632.
+PLAYER_SLOT = """
+local function config(civ,leader)
+ return {GetCivilizationTypeName=function()return civ end,GetLeaderTypeName=function()return leader end}
+end
+PlayerConfigurations={[0]=config('CIVILIZATION_SPC_AMERICA','LEADER_SPC_T_ROOSEVELT')}
+Players[0].IsHuman=function()return true end
+GameConfiguration=GameConfiguration or {}
+GameConfiguration.IsAnyMultiplayer=function()return false end
+P.IsTestPlayer=SPCP0.IsTestPlayer
+assert(P.IsTestPlayer(0))
+function slot(known)
+ Players[99]={};PlayerConfigurations[99]=known and config('CIVILIZATION_OTHER','LEADER_OTHER') or config()
+ local eligible,_,status=P.IsTestPlayer(99)
+ assert(not eligible and status==(known and 'INELIGIBLE' or 'UNKNOWN'))
+end
+"""
+
+
+class GlobalDelivery(unittest.TestCase):
+    def test_first_unavailable_player_and_event_survive_the_real_binding(self):
+        lua = startup()
+        lua.execute(PLAYER_SLOT + """
+ownerD();confirm();readyNow();fixturePublication();assert(fc.retained==0)
+slot(false)
+local gate=P.IsTestPlayer
+checks=0
+P.IsTestPlayer=function(id)
+ if id==99 then checks=checks+1 end
+ return gate(id)
+end
+fire('BuildingAddedToMap',3,4,127,-1);drain()
+assert(checks==4 and fc.retained==4 and fc.retainedScopes==1 and fc.retryReady==0)
+ownerD();confirm();fixturePublication()
+assert(fc.retained==4 and fc.retryReady==0)
+slot(true);fire('DistrictRemovedFromMap',-1,3,4);drain()
+assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
+""")
+        for name in ('ResearchChair', 'ResearchExchange', 'CultureAesthetic', 'CultureNetwork'):
+            rows = events(lua, name)
+            held, replaced, accepted = [r for r in rows if r.deliveryScope == 'GLOBAL']
+            self.assertTrue(all(not r.unavailablePlayer and not r.districtEvent for r in rows if r.deliveryScope == 'PLAYER'))
+            self.assertEqual((held.phase, held.deliveryScope, held.owner, held.city), ('HELD', 'GLOBAL', None, None))
+            self.assertEqual((held.deliveryCause, held.districtEvent), ('DISTRICT_FACTS_DIRTY', 'BuildingAddedToMap'))
+            self.assertEqual((held.reason, held.unavailablePlayer), ('FACT_OWNER_UNAVAILABLE', '99'))
+            self.assertEqual((replaced.phase, replaced.relatedTicket), ('SUPERSEDED', held.deliveryTicket))
+            self.assertEqual((accepted.phase, accepted.heldCount), ('REGISTERED', '0'))
+            self.assertEqual(accepted.districtEvent, 'DistrictRemovedFromMap')
+            self.assertIsNone(accepted.unavailablePlayer)
+
+    def test_latest_native_source_does_not_leak_to_other_scopes_or_later_causes(self):
+        lua = startup()
+        lua.execute("""
+Events.DistrictPillaged.Fire(-1,1,2)
+GameEvents.OnPillage.Fire(0,1,2,3,4,-1)
+assert(fc.pending==1);drain()
+cityD(1);drain()
+shared.DistrictCompleteness.MarkDirty(nil);drain()
+""")
+        held = events(lua, 'CultureNetwork', 'HELD')
+        self.assertEqual([(e.deliveryScope, e.districtEvent) for e in held],
+                         [('GLOBAL', 'OnPillage'), ('CITY', None), ('GLOBAL', None)])
+        self.assertTrue(all(e.unavailablePlayer is None and e.reason == 'NETWORK_REFRESH_PENDING' for e in held))
+
+    def test_production_keeps_first_cause_and_same_work_without_a_listener(self):
+        states = []
+        for listener in ('nil', "function()error('OBSERVER_ONLY')end", 'results.FactDelivery'):
+            lua = startup(listener)
+            lua.execute(PLAYER_SLOT + """
+ownerD();confirm();readyNow();fixturePublication()
+slot(false);fire('BuildingRemovedFromMap',3,4,127,-1);drain()
+local seen=0
+for _,e in ipairs(shared.ErrorLog.entries)do
+ if e.label:find('FactDelivery:Binding_',1,true) and e.text:find('event=BuildingRemovedFromMap',1,true)then
+  assert(e.text:find('owner=ALL city=ALL cause=DISTRICT_FACTS_DIRTY',1,true))
+  assert(e.text:find('reason=FACT_OWNER_UNAVAILABLE player=99',1,true))
+  seen=seen+1
+ end
+end
+assert(seen==4 and fc.retained==4 and fc.retryReady==0)
+local n=fc.delivered
+drain();assert(fc.delivered==n and fc.retained==4)
+slot(true);shared.DistrictCompleteness.MarkDirty(nil);drain()
+assert(fc.retained==0 and fc.retryReady==0)
+""")
+            states.append(lua.eval('fc.emitted,fc.delivered,created,removed,shared.ErrorLog.seq'))
+        self.assertEqual(states[1:], [states[0]] * 2)
+
+    def test_global_visit_refusal_preserves_a_real_city_cause(self):
+        from test_recapture_delivery_window import RECEIVERS, runtime
+        lua = runtime()
+        lua.execute("""
+pool.Set(0,{[source:GetID()]=4,[other:GetID()]=4,[research:GetID()]=0})
+for i=1,4 do turn(1)end
+""" + RECEIVERS + """
+deliver.EffectiveFacts=shared.EffectiveFacts
+mapTransfer(other,3,451);final(other,CityTransferTypes.BY_GIFT,0);publish()
+mapTransfer(other,0,902);assert(saved(peer).stage=='HELD_TRANSFER')
+local function global()
+ fc.Emit({kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+ shared.EffectiveFacts.WithPhase('FACT_PROPAGATION',function()fc.Flush();binds.Flush()end)
+end
+global();assert(fc.retained==4 and fc.retryReady==0)
+for _,name in ipairs(names)do
+ local reason=binds.errors[name]
+ assert(reason:find(name=='CultureMeaning' and 'ME_FACT_UNKNOWN' or 'PROGRESSION_HELD',1,true),name..' '..reason)
+end
+final(other,CityTransferTypes.BY_GIFT,3);assert(saved(peer).stage=='ACTIVE')
+assert(fc.retained==4)
+global();assert(fc.retained==0 and fc.retryReady==0)
+""")
+
+    def test_global_refusal_keeps_the_gate_reason_through_each_audit_wrapper(self):
+        from unittest.mock import patch
+        import test_refactor_s6c as supports
+        from refactor_harness import ROOT
+        from test_ordered_audit_receipts import fixture
+        from test_recapture_delivery_window import RECEIVERS, runtime
+        from test_refactor_s4a import industry
+
+        def specialist_supports():
+            # The historical fixture uses "audits" for both a counter and a
+            # function. Disable its counter before constructing the writers.
+            vm = supports.active()
+            vm.execute("P.Observe=function()end")
+            with patch.object(supports, 'active', return_value=vm):
+                return supports.actual_supports()
+
+        for setup, names in ((fixture, ('ResearchInfrastructure', 'ResearchApply')),
+                             (industry, ('IndustrySupport',)),
+                             (specialist_supports, ('ResearchSupport', 'Lv2Housing', 'Lv2GPP')),
+                             (runtime, ('ResearchCross', 'ResearchExchange', 'CultureMeaning'))):
+            with self.subTest(setup=setup.__name__), legacy_source_observation():
+                lua = setup()
+                if setup in (industry, specialist_supports):
+                    lua.execute((ROOT / 'Mod' / 'RuntimeCore.lua').read_text())
+                if setup == runtime:
+                    lua.execute("""
+pool.Set(0,{[source:GetID()]=4,[other:GetID()]=4,[research:GetID()]=0})
+for i=1,4 do turn(1)end
+""" + RECEIVERS)
+                lua.execute(PLAYER_SLOT)
+                for name in names:
+                    lua.execute("""
+local name=...
+slot(true);assert(shared[name].AcceptFact({}),name)
+slot(false);local ok,reason=shared[name].AcceptFact({})
+assert(ok==false and reason=='FACT_OWNER_UNAVAILABLE player=99',name..' '..tostring(reason))
+slot(true);assert(shared[name].AcceptFact({}),name)
+""", name)
+
+
 class CultureProof(unittest.TestCase):
     def test_existing_traversal_witnesses_only_the_requested_holder(self):
         lua = cold_effect()

@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1330
-Implementation Build: develop B634.662 / modinfo662. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1331
+Implementation Build: develop B635.663 / modinfo663. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,37 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B634 city reply handling](#b634-presentation) passed local regression. The [B632 observations](#b632-observations) remain the native baseline. |
-| Source and installation | Develop is [B634.662 / modinfo662](#b634-presentation). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B635 delivery diagnostics](#b635-delivery) and [B634 city replies](#b634-presentation) passed local regression. [B632](#b632-observations) remains the native baseline. |
+| Source and installation | Develop is [B635.663 / modinfo663](#b635-delivery). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
-| Other observations | [Saved network states](#network-save-evidence) cover the sampled partial withdrawal and reload. The original over-budget field is unknown. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Next approved step is global notification diagnostics. Acknowledgement changes require review. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | [B632 notifications](#b635-delivery) remain historical evidence. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
+| Current boundary | Verify both local packages and present the acknowledgement proposal for review. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b635-delivery"></a>
+### Global district notification diagnostics (B635.663 · S1331)
+
+**2026-12-31 · Owner-approved scope.** Preserve the reason a writer refused a global audit and identify the district hook. The acknowledgement contract remains a separate proposal. No change to the [installed B632.660 build](#b632-playtest).
+
+**Evidence.** All 2,432 trace sequence numbers from the [B632 session](#b632-observations) are present. Matching the 235 delivery records by consumer and ticket leaves **18 unresolved obligations on three notifications**. The result agrees with each writer's final observed count. Several replacements can remove entries before their outcomes are reported. Intermediate counts are not a replay clock. There was no recorded registry capacity failure.
+
+| Turn and notification | Observed result |
+|---|---|
+| 15 · city 307 | Research Chair, Culture Aesthetic and Meaning held the departing New York ID 393220. Their player-level obligations on 311 were independently replaced and registered on 312 and 329. |
+| 26 · global 436 | Four writers reported `FACT_OWNER_UNAVAILABLE`. Eight reported a generic refusal. Neither the originating hook nor the unavailable player is recoverable from this recording. |
+| 31 · player 496 | Research Cross, Culture Aesthetic and Meaning kept player-wide obligations. The separate city ticket 499 for ID 458756 was replaced by 514. All six city results registered or were covered by turn 32. Player-level Research Apply, Exchange and Chair had separate successors. |
+
+**Runtime Impact Contract.** [DistrictCompleteness](../../Mod/DistrictCompleteness.lua) attaches the hook name to a global notification after the existing owner resolution. [FactChanges](../../Mod/FactChanges.lua) publishes this bounded scalar with the latest cause only. It never enters the scope key, topics, evidence, eligibility, routing or confirmation. [RuntimeWork](../../Mod/RuntimeWork.lua) names the first unavailable player when that is the reported refusal. The scope stays global. The unavailable player need not have triggered the event.
+
+- The existing owner traversal and target traversal pass their reasons through the Research, Lv2, Industry and Culture wrappers. City read failures keep their own cause. The existing pending sample handoff in Cross remains accepted. A writer can still refuse without a specific reason.
+- The production error log keeps the first scoped failure. The optional [observer](../../Mod/ExpeditionTrainingDiagnostics.lua) and [collector](../../tools/README.md) expose `districtEvent` and `unavailablePlayer`. A missing field conveys no evidence. No required import of either observer, new engine query, additional visit, subscription, ticket, retry, save field or effect write.
+- L2 with T01/T05/T08 and isolation checks. The same global and narrow events retain the same work and acknowledgement boundaries. Test unknown and excluded slots, a held city, merged and later causes, a missing city collection, absent and throwing listeners and the existing capacity limits.
+
+**Local evidence.** A simulated unresolved slot reproduced the four specific and eight generic responses with the original handlers in separate Lua fixtures. Now all twelve report the unavailable slot for that input. Four real owners made four checks of that slot in one global pass. The [focused cases](../../DevelopmentTests/test_fact_delivery_resolution.py) also distinguish a genuine city failure, preserve the established number of held scopes and exercise a later, successful global publication. Injected unknown-owner inputs identified all 13 district hooks with four writers each. An earlier pending network read kept its own reason. Four generated records passed through the Lua observer, reader and summary end to end. These local inputs cannot identify the original cause of 436.
+
+**Verification.** LOCAL_SIMULATION_PASS. 255 focused checks and 630/630 CurrentGameplay checks on 2,062 Lua 5.1 instances. Stable inputs, no skips and no widened static exceptions. Tested snapshot (947 files) SHA-256 `d9c578ae8a0a1e191c3f97a5585580e34480ccb4b98a50c62252d9a6e4e2392b`. Local evidence `local/refactor/CurrentGameplay-638d153d2d5841239f97e900847de95f/closure.json`. No game launch, installation or promotion.
 
 <a id="b634-presentation"></a>
 ### City replies during network updates (B634.662 · S1330)

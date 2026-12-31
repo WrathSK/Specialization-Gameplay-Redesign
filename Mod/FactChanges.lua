@@ -233,6 +233,7 @@ function M.New(shared,onDelivery)
  function d.Emit(event)
   assert(not d.closed and type(event)=='table' and getmetatable(event)==nil,'FACT_CHANGE_STRUCTURE')
   assert(token(event.cause),'FACT_CHANGE_INVALID')
+  assert(event.districtEvent==nil or token(event.districtEvent),'FACT_DISTRICT_EVENT_INVALID')
   assert(event.owner==nil or integer(event.owner),'FACT_OWNER_INVALID')
   assert(event.cityID==nil or integer(event.cityID) and event.owner~=nil,'FACT_CITY_INVALID')
   assert(event.reference==nil or type(event.reference)=='string' and #event.reference<=512,'FACT_REFERENCE_INVALID')
@@ -264,7 +265,8 @@ function M.New(shared,onDelivery)
    end
    row.transfers=transfers
   end
-  row.cause=event.cause;row.revision=event.revision;row.sequence=d.sequence+1
+  -- The latest cause owns its event name. It never changes routing or proof.
+  row.cause=event.cause;row.districtEvent=event.districtEvent;row.revision=event.revision;row.sequence=d.sequence+1
   row.causes[event.cause]=true;if event.topic then row.topics[event.topic]=true end
   for kind in pairs(kinds)do row.kinds[kind]=true;row.revisions[kind]=event.revision end
   if evidence~=nil then row.evidence=evidence end
@@ -336,7 +338,7 @@ function M.New(shared,onDelivery)
  local function report(consumer,entry,phase,reason,related)
   local row=entry.row
   pcall(onDelivery,phase,consumer.name,d.epoch,row.sequence,entry.batch,row.player,row.city,row.cause,
-   consumer.failures,reason,related)
+   consumer.failures,reason,related,row.districtEvent)
  end
  local function reportResult(consumer,entry,phase,reason)
   if entry.previous then
@@ -369,7 +371,8 @@ function M.New(shared,onDelivery)
     -- B576 (Advisor S5): the ticket's first cause, once, before a later generic summary.
     local row=entry.row
     local message=ok and ('FACT_DELIVERY_UNACKNOWLEDGED owner='..tostring(row.player or 'ALL')
-     ..' city='..tostring(row.city or 'ALL')..' cause='..row.cause..(detail and ' reason='..detail or '')) or result
+     ..' city='..tostring(row.city or 'ALL')..' cause='..row.cause
+     ..(row.districtEvent and ' event='..row.districtEvent or '')..(detail and ' reason='..detail or '')) or result
     SPCSafeCallbacks.Record(shared,'FactDelivery:'..consumer.name,message)
    end
    entry.error=not ok and detail or 'FACT_DELIVERY_UNACKNOWLEDGED'
