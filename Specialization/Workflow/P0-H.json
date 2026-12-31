@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1322",
+    "status": "S1323",
     "runtime": "B631.659 / modinfo659",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B631.659 corrects Commerce views across departure and return. Verify the committed packages. B628.656 stays installed and acceptance is paused. No further implementation, replacement, launch, promotion or release.",
+  "goal": "The B631.659 Commerce view fix and package verification are complete. The Owner approved a separate minimal correction to the Commerce owner on confirmed foreign transfers. B628.656 stays installed with acceptance paused. No replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Commerce transfer checks on both B631.659 packages (S1323)",
+      "reason": "Committed input match, both package profiles, signed contracts and the separate Store ownership discrepancy"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -781,6 +787,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1323 B631.659 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 79ea6f98cee1. Five archive checks, 393/393 per profile twice. Signed agreements stayed closed. Separate pre-existing foreign transfer issue. See Status #b631-packages.",
     "S1322 B631.659 LOCAL_SIMULATION_PASS. Three B630 counterexamples. 122 focused checks, a direct exit check, 20 paired withdrawal and eight paired return simulations. CurrentGameplay 614/614. See Status #b631-commerce.",
     "S1321 B630.658 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 02febeda015b. Five archive checks, 390/390 per profile twice. New-city notifications and retained potential passed locally. Native verification remains open. See Status #b630-packages.",
     "S1320 B630.658 LOCAL_SIMULATION_PASS. Three B629 counterexamples, reconstructed capacity views, confirmation, cold load and subsequent turns. 111 focused checks and CurrentGameplay 611/611. See Status #b630-capacity.",
@@ -899,7 +906,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b631-commerce",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b631-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b631-commerce",
       "accepted_design": "D0080",

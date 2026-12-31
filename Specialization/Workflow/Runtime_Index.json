@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1322 D0080 A0234. B631.659 retires Commerce views by departing ID. See Status #b631-commerce. B628.656 stays installed.",
+  "source_review": "S1323 D0080 A0234. Both local B631.659 packages verified. See Status #b631-packages. B628.656 stays installed with acceptance paused.",
   "source_runtime": "B631.659 / modinfo659 develop, 322 files.",
   "tested_source_snapshot_sha256": "79f6d594d39e1bd6610e588b532d315c39993e0ce7e66a360b6f4273a0d52021"
 }

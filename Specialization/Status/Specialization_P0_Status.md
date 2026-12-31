@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1322
+Status Revision: S1323
 Implementation Build: develop B631.659 / modinfo659. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -14,13 +14,24 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B631.659](#b631-commerce) retires Commerce views on departure and includes the returning city in the next audit. [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B631.659 / modinfo659](#b631-commerce). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B631.659 / modinfo659](#b631-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Commerce city records only. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). The old ID lookup and the four binding receipts remain open for observation. No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The Owner approved a separate correction to the [Commerce owner on foreign transfer](#b631-packages). Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b631-packages"></a>
+### Commerce transfer checks on both B631.659 packages (S1323)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** All 947 [tested files](#b631-commerce) matched [79ea6f98](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/79ea6f98cee12d1ab0983a82e0a02e590072aafa). Five archive checks passed. The [builder](../../tools/README.md#local-cleanup-candidate) and its independent verification each passed **393/393 cases per profile**, including all three new Commerce regressions. The full 322-file development package and the 295-file unpacked candidate had identical fixtures and production results. Archive SHA-256 `8ce19aa4133aa196856ae15054079e5767236305c4d448173cf74a1f1b5d1dec`. The installed 322 files still matched B628.656. No distribution, deployment or launch.
+
+**Signed contracts.** Eight paired simulations began with Capital and Development contracts signed using fixture Commerce data. The transfer used actual Commerce, both investment owners and Store with mock cities and Treasury. Losing the source or target terminated both contracts. A same-turn or later direct return, with or without an ID change, then another loss, left both contracts terminated. The two original charges and balance stayed unchanged in B630 and B631.
+
+**Separate Store finding.** In both versions, a simulated transfer from one foreign owner to another left the city held when it had Commerce data. The [Store](../../Mod/CityProgressionStore.lua) advanced the loss target without updating the Commerce owner. [Configuration validation](../../Mod/CommerceModel.lua) rejected that candidate with `COMMERCE_OWNER_REFERENCE_CHANGED`. The same gift and conquest sequences without Commerce data passed. Six failures and two controls per version reproduced without loading Commerce.lua. This is a separate contract discrepancy under a [supported transfer sequence](../Reports/Technical/Engine_Reference.md#er09--城市换手身份与永久毁城). Its native occurrence remains unknown.
+
+**Local evidence.** CPython 3.14.8, Lupa 2.8, Lua 5.1 and [pinned inputs](../../DevelopmentTests/README.md#local-candidate-comparison). Package comparison `local/release-candidates/B631.659-79ea6f98cee1/comparison.json`. Focused case names, local comparisons and simulation scripts `local/refactor/B631.659-79ea6f98cee1/verification.json` (SHA-256 `5e10a438fd01ec6abf7554cbd92e44c5311a8890478605d875c13b11ae9d5462`). [Combined playtesting](Playtest_Backlog.md#other-observations) stays paused.
 
 <a id="b631-commerce"></a>
 ### Commercialization views on city transfer in B631.659 (S1322)
