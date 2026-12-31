@@ -68,8 +68,13 @@ function M.Start(P,shared,trace,onTurn)
  local function setDependencies(pid,id,sources)
   local k=key(pid,id)
   for source in pairs(byTarget[k] or {})do local t=dependencies[source];if t then t[k]=nil;if not next(t)then dependencies[source]=nil end end end
-  byTarget[k]={}
+  byTarget[k]=next(sources) and {} or nil
   for sid in pairs(sources)do local s=key(pid,sid);dependencies[s]=dependencies[s] or {};dependencies[s][k]={pid,id};byTarget[k][s]=true end
+ end
+ local function forget(pid,id)
+  local k=key(pid,id)
+  setDependencies(pid,id,{});known[k]=nil;samples[k]=nil
+  publish(pid,id,nil)
  end
  local function validate()
   if definitions[1]then return end
@@ -505,7 +510,7 @@ function M.Start(P,shared,trace,onTurn)
      else setDependencies(pid,id,x.v.identity=='COMMERCE' and x.sources or {})end
      if not x.hold and (x.v.identity~='COMMERCE' or x.v.active<3)then samples[k]=nil end
      plans[k]=x;known[k]=(x.v.identity=='COMMERCE' or x.v.stage=='HELD') and {pid,id} or nil
-    else publish(pid,id,nil);setDependencies(pid,id,{});known[k]=nil;samples[k]=nil end
+    else forget(pid,id)end
    end
    for _,x in pairs(plans)do
     local good,err=pcall(resolve,batch,x)
@@ -742,14 +747,16 @@ function M.Start(P,shared,trace,onTurn)
   -- signature/producer closure is reviewed; never route district type as cityID.
   hook(GameEvents,event,function(pid)d.Mark(type(pid)=='number' and pid or nil)end)
  end
- store.RegisterExit('Commerce',function(c,loss)
+ store.RegisterExit('Commerce',function(c,loss,_,departingCityID)
   assert(store.IsExitTarget(c,loss),'COMMERCE_EXIT_UNCONFIRMED');store.RemoveOwned(c,loss,M.Owned)
-  for k,pair in pairs(known)do if pair[1]==loss.origin.owner then
-   local v=views[k]
-   if v and v.reference==loss.origin.owner..':'..pair[2]..':'..c:GetX()..':'..c:GetY()then publish(pair[1],pair[2],nil);setDependencies(pair[1],pair[2],{});known[k]=nil;samples[k]=nil end
-  end end
+  -- Ineligible cities publish views too, even after leaving the recurring work list.
+  forget(loss.origin.owner,departingCityID)
   d.Mark(loss.origin.owner)
  end)
- store.RegisterReturn('Commerce',function(pid,c)d.Mark(pid,c:GetID())end)
+ store.RegisterReturn('Commerce',function(pid,c)
+  -- Include the new binding even if a player-wide mark absorbs this city mark.
+  local id=c:GetID();known[key(pid,id)]={pid,id}
+  d.Mark(pid,id)
+ end)
  return d
 end

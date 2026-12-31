@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1321
-Implementation Build: develop B630.658 / modinfo658. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
+Status Revision: S1322
+Implementation Build: develop B631.659 / modinfo659. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,31 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B630.658](#b630-capacity) counts management allocations only for current cities. [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B630.658 / modinfo658](#b630-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Objective | [B631.659](#b631-commerce) retires Commerce views on departure and includes the returning city in the next audit. [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
+| Source and installation | Develop is [B631.659 / modinfo659](#b631-commerce). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Capacity only. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). Commerce view retirement and the development-investment refresh remain separate. No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Commerce city records only. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). The old ID lookup and the four binding receipts remain open for observation. No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b631-commerce"></a>
+### Commercialization views on city transfer in B631.659 (S1322)
+
+**Owner scope · 2026-12-31.** Correct the Commerce record left under a departed city ID on develop. Keep the B628.656 installation and the acceptance pause. Leave the four [return receipts](#b621-capture-review) under observation.
+
+**Runtime Impact Contract · L3 · T01/T02/T06/T08.** [Commerce](../../Mod/Commerce.lua) publishes views even for ineligible cities. Its recurring work list covers only Commerce and held cities after an audit. After the Store verifies withdrawal, retire the view, target dependencies and sample by original owner and the [departing local ID](../Architecture/Specialization_v0.1_Architecture.md#和平交割与城市身份). Publish the removal through the existing Capital and Development Investment notifications. On confirmed return, include the current ID in the next audit even when city and player work merge. Preserve other targets, network holds, signed contracts and the Store's retry contract. No consumer filters, additional subscriptions, persistence, scans or recovery paths.
+
+**Acceptance.** Reproduce both endpoints against B630. Exercise Store withdrawal, investment refresh and return with unchanged and changed IDs, including another loss. Check removal failure and unaffected peers. Run focused checks, CurrentGameplay and both local package profiles. Leave the exact native lookup result and in-game acceptance open.
+
+**Correction.** The old exit loop searched the recurring work list by coordinates. After a successful audit that list no longer contains ineligible Research, Culture, Industry or unspecialized cities. Their published views kept feeding old IDs to the [Development Investment player refresh](../../Mod/DevelopmentInvestment.lua). A return mark could also be absorbed by the player mark before Commerce audited the new binding. The [Store callback](../../Mod/CityProgressionStore.lua) supplies the last local ID even after an earlier return. Use it directly after owned effects are withdrawn. Seed the returning ID once, as at initialization. Ordinary qualification determines membership thereafter.
+
+**Local comparison.** All three [regressions](../../DevelopmentTests/test_returned_city_exits.py) failed on 02febeda and passed here. They cover a Research departure, a surviving peer, returns of Research and Commerce cities with changed and unchanged IDs, a second exit and an injected unconfirmed removal. The last case left the cause visible until the existing Store retry succeeded. In 20 additional comparisons with simulated bindings across all five identities, two origin IDs and verified or pending routes, B631 retired every view and notified each investment owner once even on duplicate exit. B630 retained 16 views. Gold and the surviving Commerce city's stage agreed between versions.
+
+**Evidence boundary.** [B621](#b621-capture-review) recorded a Development Investment refresh failure under 131073. It did not record the lookup result. Eight paired Lua 5.1 simulations varied a network notice, publication before final transfer and the old ID lookup. With the notice, B630 revisited the old ID. A nil result exited normally. Injecting the returning city at that key produced `DEVELOPMENT_STATE_UNKNOWN` during transfer or a new-city view under the old key after transfer. B631 performed no later refresh under the old ID in any of the eight runs. In both versions an early publication left the four bindings pending until after final transfer in the simulation. The original lookup, event order and final in-game receipts remain unverified.
+
+**Local verification · LOCAL_SIMULATION_PASS.** 122 focused checks and the direct Commerce exit fixture passed. The changed publication reaches two investment owners, so `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` also ran. All 614 cases passed in 2,024 Lua 5.1 instances with no skips, open counterexamples or widened static exceptions. The 947 tested files were stable (SHA-256 `79f6d594d39e1bd6610e588b532d315c39993e0ce7e66a360b6f4273a0d52021`). Local evidence `local/refactor/CurrentGameplay-d2f88478d63f4e27b03c3cf64e5b16e5/closure.json` has SHA-256 `4112633174a68c4ef9b082a89e9309b3d106fc12887f428552e746dde988bee3`. All 187 Lua files compiled. The 25 XML files and modinfo parsed. The 322-file development digest is `ab3942d1813c3def2f352221b097dd8a5bedcf552a5966f8f28a630f6f9888f7`. [In-game checks](Playtest_Backlog.md#other-observations) stay paused.
 
 <a id="b630-packages"></a>
 ### Same-turn capacity checks on both B630.658 packages (S1321)

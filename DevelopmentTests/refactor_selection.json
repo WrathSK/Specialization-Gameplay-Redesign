@@ -621,6 +621,9 @@
       "test_returned_city_exits.DepartingEndpoint.test_standardization_clears_the_last_local_key_before_transfer",
       "test_returned_city_exits.DepartingEndpoint.test_industry_clears_armed_and_unarmed_work_after_exact_exit",
       "test_returned_city_exits.DepartingEndpoint.test_development_startup_failure_is_forgotten_by_store_exit",
+      "test_returned_city_exits.CommerceExit.test_ineligible_departure_stops_investment_refresh_by_old_id",
+      "test_returned_city_exits.CommerceExit.test_return_survives_player_audit_and_next_exit_uses_current_id",
+      "test_returned_city_exits.CommerceExit.test_failed_withdrawal_keeps_view_until_store_retry",
       "test_network_content.ContentComparison.test_declared_wait_and_authoritative_empty_have_distinct_outcomes",
       "test_network_content.ContentComparison.test_failure_is_distinct_from_wait_even_when_both_lack_a_price",
       "test_network_content.ContentComparison.test_missing_culture_export_never_uses_industry",
@@ -3468,6 +3471,7 @@
       "test_runtime_isolation.CounterIsolation"
     ],
     "Mod/Commerce.lua": [
+      "test_returned_city_exits.CommerceExit",
       "test_network_source_witness.Commerce",
       "test_network_effect_write_boundary.CommercializationReadback",
       "test_o7_commercial_trace",

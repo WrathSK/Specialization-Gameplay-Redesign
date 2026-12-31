@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1321",
-    "runtime": "B630.658 / modinfo658",
+    "status": "S1322",
+    "runtime": "B631.659 / modinfo659",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "The approved B630.658 capacity fix and package verification are complete. B628.656 stays installed with acceptance paused. Commerce view retirement and the development-investment refresh remain separate. No further implementation, replacement, launch, promotion or release.",
+  "goal": "B631.659 corrects Commerce views across departure and return. Verify the committed packages. B628.656 stays installed and acceptance is paused. No further implementation, replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Commercialization views on city transfer in B631.659 (S1322)",
+      "reason": "Approved scope, Store withdrawal and return, investment refresh, paired simulations and limits of the B621 evidence"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -677,6 +683,7 @@
     }
   ],
   "dependencies": [
+    "B631. Commerce uses the existing Store exit and return arguments. View removal still marks Capital and invalidates Development Investment. The player audit covers the returning ID and surviving dependents.",
     "B630. ManagementCapacity reads current owner membership for the ledger, draft, turn and window. The existing Store tick, EffectiveFacts read, NativeFacts ACTIVE notifications and UI reply keep their scopes and write boundaries.",
     "B629. Spy class grants read the promotion class. The Expedition retains its Spy flag and exact type. The selected overview and details consume the existing city publication. The checkbox text button owns the state label. The action becomes available after layout.",
     "B628. FactChanges owns ordered obligations. Bindings deliver named owner outcomes. CultureNetwork may witness the original city only during an existing successful player proof. Bridge confirms that publication after the pass. Optional observers cannot resolve work.",
@@ -713,6 +720,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B631. Replace the Commerce exit search over the recurring work list with retirement by owner and departingCityID. Reuse the existing removal publication. No change to Store or the investment owners.",
     "B630. Replace FindID-based ledger selection and draft membership. ManagementCapacity remains the sole writer. Removal publishes a summary only. Retire departed entries at the next normal write.",
     "B629. Remove Expedition promotion-class membership, the direct checkbox text write and early render signatures. Keep training, binding, native travel, reception, cost and project writers.",
     "B628. Preserve all gameplay writers. Replace the ordered false-return label, diagnostic-text wait decision and reads of unavailable readiness fields. Preserve the actual takeover check and the first production error.",
@@ -739,6 +747,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B631. No changes to the four binding handlers, capacity, persistence, contracts, route holds, runtime events, retries, UI, diagnostics or the installed package.",
     "B630. No gameplay change, new saved state, forced migration, new event, retry, UI change or observer dependency. Keep Commerce views, investment refresh, transfer receipts and the installed package unchanged.",
     "B629. No change to HD, ordinary Spy definitions, saves, adoption, removal, travel requests, gameplay rules, publishing cadence or diagnostic dependencies. No installation or game launch.",
     "S1317 records native failures and the Owner pause. No automatic unit adoption or removal, save changes, runtime edits, deployment or further testing request.",
@@ -772,6 +781,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1322 B631.659 LOCAL_SIMULATION_PASS. Three B630 counterexamples. 122 focused checks, a direct exit check, 20 paired withdrawal and eight paired return simulations. CurrentGameplay 614/614. See Status #b631-commerce.",
     "S1321 B630.658 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 02febeda015b. Five archive checks, 390/390 per profile twice. New-city notifications and retained potential passed locally. Native verification remains open. See Status #b630-packages.",
     "S1320 B630.658 LOCAL_SIMULATION_PASS. Three B629 counterexamples, reconstructed capacity views, confirmation, cold load and subsequent turns. 111 focused checks and CurrentGameplay 611/611. See Status #b630-capacity.",
     "S1319 B629.657 LOCAL_SIMULATION_PASS. All 947 tested inputs matched dc3f3af7d66f. Five archive checks, 387/387 per package twice. Historical comparison unchanged. Native checks remain open. See Status #b629-packages.",
@@ -889,12 +899,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b630-packages",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b631-commerce",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b630-capacity",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b631-commerce",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B628.656 acceptance remains paused. Check B630.658 capacity after return, reload and turn change alongside the pending Chancery reward, Expedition training and travel, Boston layout and Meaning checks when testing resumes. No test requested now.",
+      "native_validation": "B628.656 acceptance remains paused. On a later recapture, check the departing and returned IDs, Development Investment refresh and four separate binding receipts alongside the capacity check. Keep the Chancery, Expedition, Boston and Meaning checks open. No deployment or test requested.",
       "deployment": "B628.656 / modinfo656 temporary, 322/322 MATCH at 80689064a5b3375cd45d654456dcc89c040fc77c9b51e18fb6b3f5c7ed5e1aaf. Receipt B628.656-a738ce1-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B626.654 backups verified."
     }
   }

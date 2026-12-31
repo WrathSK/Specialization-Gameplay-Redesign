@@ -291,5 +291,89 @@ class DepartingEndpoint(unittest.TestCase):
                 """, changed)
 
 
+# Real Commerce, Store and both investment owners. Keep the three cities below
+# Commerce III so the test needs no synthetic route or yield calculation.
+COMMERCE = """
+pool.Set(0,{[target.id]=2,[peer.id]=0,[origin.id]=0});publish()
+local info=P.Info
+P.Info=function(t,id)
+ if t=='Buildings' and type(id)=='string' and
+    (id:match('^BUILDING_SPC_COMMER') or id:match('^BUILDING_SPC_DEV_LV3_COM_') or id:match('^BUILDING_SPC_B061_'))then
+  return {Index=id,BuildingType=id,InternalOnly=1}
+ end
+ return info(t,id)
+end
+P.Family=function(id)return P.Families[id]end
+shared.NetworkBridge.DomesticProofRevision=function()return 0 end
+include('Commerce')
+SPCCommerce.Start(P,shared)
+local com=shared.Commerce
+com.Audit();publish()
+local function handover(c,to,id)
+ local from=c:GetOwner()
+ mapTransfer(c,to,id);final(c,CityTransferTypes.BY_GIFT,from);publish()
+end
+"""
+
+
+class CommerceExit(unittest.TestCase):
+    def test_ineligible_departure_stops_investment_refresh_by_old_id(self):
+        investment().execute(LOOKUPS + COMMERCE + """
+        local k='0:'..target.id
+        local sibling=assert(com.views['0:'..peer.id])
+        assert(com.views[k].identity=='RESEARCH' and com.views[k].stage=='INELIGIBLE')
+        assert(dev.views[k].reference.cityID==target.id)
+        handover(research,6,451)
+        assert(shared.CityProgressionStore.Status(research).exitStatus=='WITHDRAWN')
+        assert(not com.views[k] and not dev.views[k],'DEPARTED_RESEARCH_VIEW')
+        local departed,live=watchCity(target.id),watchCity(peer.id)
+        dev.Audit({player=0});publish()
+        assert(departed()==0 and live()>0,'DEPARTED_INVESTMENT_REFRESH')
+        assert(com.views['0:'..peer.id]==sibling and moneyCalls==0)
+        """)
+
+    def test_return_survives_player_audit_and_next_exit_uses_current_id(self):
+        for commercial, changed in product((True, False), repeat=2):
+            with self.subTest(commercial=commercial, changed=changed):
+                investment().execute(LOOKUPS + COMMERCE + """
+                local commercial,changed=...
+                local c=commercial and source or research
+                local ref=commercial and origin or target
+                local id=changed and 902 or ref.id
+                local old,k='0:'..ref.id,'0:'..id
+                local previous=assert(com.views[old])
+                handover(c,6,451)
+                local hits=watchCity(ref.id)
+                handover(c,0,id)
+                assert(saved(ref).stage=='ACTIVE' and saved(ref).current.cityID==id)
+                local v=assert(com.views[k],'RETURNED_COMMERCE_VIEW_MISSING')
+                assert(v~=previous and v.identity==previous.identity and v.token==ref.token)
+                assert(dev.views[k].reference.cityID==id)
+                dev.Audit({player=0});publish()
+                if changed then assert(not com.views[old] and not dev.views[old] and hits()==0)end
+                handover(c,9,907)
+                assert(saved(ref).loss.origin.cityID==ref.id)
+                assert(shared.CityProgressionStore.Status(c).exitStatus=='WITHDRAWN')
+                assert(not com.views[k] and not dev.views[k],'SECOND_DEPARTURE_RETAINED')
+                assert(com.views['0:'..peer.id] and moneyCalls==0)
+                """, commercial, changed)
+
+    def test_failed_withdrawal_keeps_view_until_store_retry(self):
+        investment().execute(COMMERCE + """
+        local c,k=research,'0:'..target.id
+        local previous=assert(com.views[k])
+        local access='BUILDING_SPC_COMMERCIALIZATION_ACCESS'
+        c.markers[access]=true;c.markers.UNRELATED=true;removeFail=true
+        handover(c,6,451)
+        local store=shared.CityProgressionStore
+        local pending=store.Status(c)
+        assert(pending.exitStatus=='PARTIAL_HELD' and pending.exitErrors.Commerce:find('EXIT_REMOVE_UNCONFIRMED'))
+        assert(c.markers[access] and com.views[k]==previous)
+        removeFail=false;turn(1)
+        assert(store.Status(c).exitStatus=='WITHDRAWN' and c.markers.UNRELATED and not c.markers[access])
+        assert(not com.views[k] and not dev.views[k],'RETRIED_DEPARTURE_RETAINED')
+        """)
+
+
 if __name__ == '__main__':
     unittest.main()

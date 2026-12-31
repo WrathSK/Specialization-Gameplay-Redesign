@@ -87,9 +87,9 @@
       "provenance": "B596.624 Forget the Claim view, turn work and pending updates by the last local city ID. S1269."
     },
     "Mod/Commerce.lua": {
-      "sha256": "88c5943bba99f5b7a90382a891cdef8d145cf94fabdccfcc7122798820eb280e",
+      "sha256": "34acf09592f03e890379785831616981eb2be3c5807aa8ba0760273c7ebb745b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B631.659 · Commerce retires the departing ID and registers the returning city for audit. See Status #b631-commerce."
     },
     "Mod/CommerceCalculation.lua": {
       "sha256": "41613bf66dbd6da3bd3becb90d4aaa288e0d63d528f2269543a30ea88143487e",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "d5b458a64c20834c3a9032fe66fac9ef4bc65f9f3ae6b462f6b45fd0a70c75f0",
+      "sha256": "378a7fd5e1395f1f3b431caf7f47a6a02a42fe34d7846dcbeb3da5ad64d0bb38",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
+      "provenance": "B631.659 · Commerce retires the departing ID and registers the returning city for audit. See Status #b631-commerce."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "3a68d5dd9ebc43d3d13679552aa257329452fff5e0780b18c0baab576f4a14ea",
+      "sha256": "31bb1db517c6188cfdd235135a842d05e5f8898190b10112b515c6745b7a5083",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
+      "provenance": "B631.659 · Commerce retires the departing ID and registers the returning city for audit. See Status #b631-commerce."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1321 D0080 A0234. Both local B630.658 packages verified. See Status #b630-packages. B628.656 stays installed with acceptance paused.",
-  "source_runtime": "B630.658 / modinfo658 develop, 322 files.",
-  "tested_source_snapshot_sha256": "23c4199c607462b559b57f77b364335c833660e939329a7500174a790de860f0"
+  "source_review": "S1322 D0080 A0234. B631.659 retires Commerce views by departing ID. See Status #b631-commerce. B628.656 stays installed.",
+  "source_runtime": "B631.659 / modinfo659 develop, 322 files.",
+  "tested_source_snapshot_sha256": "79f6d594d39e1bd6610e588b532d315c39993e0ce7e66a360b6f4273a0d52021"
 }

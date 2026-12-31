@@ -392,7 +392,7 @@ class Commercialization(unittest.TestCase):
     def test_confirmed_exit_removes_exact_owned_effect_and_target_dependencies(self):
         lua=fixture();lua.execute('''
           assert(toggle(2,'DISTRICT_CAMPUS',true));cities[2].present.UNRELATED=true
-          exits.Commerce(cities[2],{confirmed=true,origin={owner=0,cityID=2}})
+          exits.Commerce(cities[2],{confirmed=true,origin={owner=0,cityID=2}},{},2)
           assert(ownedGold(cities[2])==0 and cities[2].present.UNRELATED and view(2)==nil)
         ''')
 
