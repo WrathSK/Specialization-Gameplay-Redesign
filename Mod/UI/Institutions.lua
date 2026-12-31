@@ -39,7 +39,11 @@ local function networkRow(v,entry)
  row.Emblem:SetIcon(M.NetworkIcon(entry),32);row.Emblem:SetSizeVal(32,32)
  row.Kind:SetText(M.NetworkName(entry));row.Cost:SetText(M.NetworkCost(v.network,entry))
  row.Cost:SetColorByName(entry.paid and 'StatBadCS' or 'White')
- local y=math.max(32,10+row.Kind:GetSizeY(),10+row.Cost:GetSizeY())
+ -- Center each pair on its taller label. Match the 8-unit insets and 4-unit source gap.
+ local hasSources=#entry.members>0
+ local titleHeight=math.max(hasSources and 21 or 26,row.Kind:GetSizeY(),row.Cost:GetSizeY())
+ row.TitleLine:SetSizeY(titleHeight)
+ local y=8+titleHeight+(hasSources and 4 or 0)
  row.Sources:SetOffsetY(y)
  for _,source in ipairs(entry.members)do
   local line=row.lines:GetInstance()
@@ -48,7 +52,7 @@ local function networkRow(v,entry)
   line.Top:SetSizeY(math.max(21,line.City:GetSizeY(),line.Level:GetSizeY()))
  end
  row.Sources:CalculateSize();row.Sources:ReprocessAnchoring()
- row.Top:SetSizeY(math.max(42,y+row.Sources:GetSizeY()+8))
+ row.Top:SetSizeY(y+row.Sources:GetSizeY()+8)
  row.Top:SetToolTipString(M.NetworkTooltip(entry,v))
 end
 local function networkNote(note)

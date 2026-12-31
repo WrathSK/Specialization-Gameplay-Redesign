@@ -8,7 +8,7 @@
 <Stack ID="InstitutionRows" Size="parent,auto" StackGrowth="Bottom" StackPadding="3" />
 <Stack ID="NetworkSection" Size="parent,auto" StackGrowth="Bottom" StackPadding="4" Hidden="1">
  <Grid ID="NetworkHeaderGrid" Anchor="L,T" Size="parent,36" MinSize="0,36" Style="DivHeader">
-  <Label ID="NetworkHeader" Anchor="C,C" Style="CityPanelSubPanelTitle" Align="Center" WrapWidth="parent-12" Color="244,216,158,255" String="" />
+  <Label ID="NetworkHeader" Anchor="C,C" Offset="0,4" Style="CityPanelSubPanelTitle" Align="Center" WrapWidth="parent-12" Color="244,216,158,255" String="" />
  </Grid>
  <Grid ID="NetworkSummary" Size="parent,40" Style="CityPanelSubPanelContainer">
   <CheckBox ID="NetworkSwitch" Anchor="L,C" Offset="8,0" Size="parent-130,34" Style="MainCheckBox" BoxOnLeft="1" String="" />
@@ -30,21 +30,23 @@
 <Instance Name="NetworkKindInstance">
  <Grid ID="Top" Size="parent,62" Style="CityPanelSubPanelContainer">
   <Image ID="Emblem" Anchor="L,C" Offset="3,0" Size="32,32"/>
-  <Label ID="Kind" Anchor="L,T" Offset="42,6" Style="CityPanelText" WrapWidth="parent-108" String=""/>
-  <Label ID="Cost" Anchor="R,T" Offset="8,6" Style="CityPanelText" String=""/>
-  <Stack ID="Sources" Anchor="L,T" Offset="42,32" Size="parent-50,auto" StackGrowth="Bottom" StackPadding="4"/>
+  <Container ID="TitleLine" Anchor="L,T" Offset="0,8" Size="parent,21">
+   <Label ID="Kind" Anchor="L,C" Offset="42,0" Style="CityPanelText" WrapWidth="parent-108" String=""/>
+   <Label ID="Cost" Anchor="R,C" Offset="8,0" Style="CityPanelText" String=""/>
+  </Container>
+  <Stack ID="Sources" Anchor="L,T" Offset="42,33" Size="parent-50,auto" StackGrowth="Bottom" StackPadding="4"/>
  </Grid>
 </Instance>
 <Instance Name="NetworkSourceInstance">
  <Container ID="Top" Size="parent,21">
-  <Label ID="City" Anchor="L,T" Style="CityPanelTextSmall" WrapWidth="parent-68" Color="198,221,242,255" String=""/>
-  <Label ID="Level" Anchor="R,T" Style="CityPanelTextSmall" Color="239,212,152,255" String=""/>
+  <Label ID="City" Anchor="L,C" Style="CityPanelTextSmall" WrapWidth="parent-68" Color="198,221,242,255" String=""/>
+  <Label ID="Level" Anchor="R,C" Style="CityPanelTextSmall" Color="239,212,152,255" String=""/>
  </Container>
 </Instance>
 <Instance Name="NetworkNoteInstance">
  <Grid ID="Top" Size="parent,34" Style="CityPanelSubPanelContainer">
-  <Label ID="Heading" Anchor="L,T" Offset="8,7" Style="CityPanelTextSmall" Color="239,212,152,255" WrapWidth="84" String=""/>
-  <Label ID="Body" Anchor="R,T" Offset="8,7" Style="CityPanelTextSmall" Align="Right" WrapWidth="parent-108" String=""/>
+  <Label ID="Heading" Anchor="L,C" Offset="8,0" Style="CityPanelTextSmall" Color="239,212,152,255" WrapWidth="84" String=""/>
+  <Label ID="Body" Anchor="R,C" Offset="8,0" Style="CityPanelTextSmall" Align="Right" WrapWidth="parent-108" String=""/>
   <Label ID="Empty" Anchor="C,C" Style="CityPanelTextSmall" Align="Center" WrapWidth="parent-16" String=""/>
  </Grid>
 </Instance>

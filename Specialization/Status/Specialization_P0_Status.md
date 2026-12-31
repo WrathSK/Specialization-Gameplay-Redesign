@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1327
-Implementation Build: develop B632.660 / modinfo660. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1328
+Implementation Build: develop B633.661 / modinfo661. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,33 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Review the [B632.660 native results](#b632-observations). New York retained Commerce IV through both returns. The management window displayed stale lists after missing read replies. |
-| Source and installation | Develop and the temporary installation match [B632.660 / modinfo660](#b632-packages), deployed from [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | Verify the committed [B633.661 UI changes](#b633-ui) on both local package profiles. Keep the [B632.660 observations](#b632-observations) as the native baseline. |
+| Source and installation | Develop is B633.661 / modinfo661. The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
-| Other observations | Four management reads timed out during turn changes. Follow up the three district notifications and the rejected presentation reply separately. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | B632.660 remains installed. The Owner reaffirmed the existing Commerce reputation rule. Observation record only. No gameplay change, deployment or release. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | Follow up the three district notifications and the rejected presentation reply separately. See [remaining checks](Playtest_Backlog.md#current-playtest). |
+| Current boundary | Keep the existing Commerce reputation rule. UI changes and local verification only. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b633-ui"></a>
+### Capacity window, top bar and network layout (B633.661 · S1328)
+
+**2026-12-31 · Owner-approved scope.** Keep the network lines separate and balance their margins. Follow the native trade route counter and tooltip for allocated and total capacity and its source. Replace the [stale management list](#b632-observations) with a read for the current opening. Retain Commerce reputation. No rules, deployment or promotion change.
+
+**Runtime Impact Contract.** The [capacity window](../../Mod/UI/ManagementCapacityPreview.lua) owns a disposable draft and one request. [Gameplay](../../Mod/Gameplay.lua) and [ManagementCapacity](../../Mod/ManagementCapacity.lua) still own the reply, current city membership, point ledger and validation on Confirm. Only the eligible local player's open window asks for a list. The stock UI uses `Player:IsTurnActive()` and `Events.LocalPlayerTurnBegin` (Base ActionPanel). The [four missed reads](#b632-observations) justify waiting during handover. They do not identify a defect inside the engine.
+
+- An active opening requests one current view. An off-turn opening waits without a timer, then consumes one local turn-begin event if still open. Closing abandons that wait or the outstanding read and its update callback. A later opening uses a new token. A stale reply cannot supply its rows. A missing reply leaves no previous list or free count to edit.
+- Preserve the existing single outstanding submission, acknowledgement, ten-second unconfirmed outcome and optional trace. No automatic writes or retries. A turn event cannot reissue a submission or refresh over a draft. No new Gameplay listener, save fields, retained city objects or cross-owner reads. Work per view stays linear in owned cities. An unrelated turn costs one flag check. HUD changes read only the published summary. Network layout uses existing projected rows and measured labels.
+- L3 for request timing and freshness, L1/L2 for layout and localized text. T01/T02/T05/T08 cover local scope, loss and return, close and reopen, late and missing replies, one deferred read, no submission replay and independent HUD revisions. Exercise the real Lua window, roster producer, network rendering and optional-observer removal with simulated engine events. Native checks still need the first list after loss and loyalty return, opening during handover, tooltip placement and multiline spacing.
+
+**Result.** Only the two UI contexts, their text and build identifiers changed in the 322-file mod. The top count and its tooltip share a single capacity revision. The launcher still opens the window. The route colors follow Base TopPanel and the inline district uses the Government Plaza entry in both expansions' font tables. The network title moves down four UI units against the B632 reference. Each label pair shares the taller measured line. One source at normal height gives 8 units above, 21 for the name and cost, a 4-unit gap, 21 for the source and level, and 8 below. Wrapped lines expand independently.
+
+**Regression.** The [four window checks](../../DevelopmentTests/test_management_capacity_preview.py) failed on B632 and pass on B633. One passes real Gameplay requests and ledger replies between two Lua contexts with simulated native controls and membership. It checks removal, return under a new ID and one confirmed assignment. The others cover late tokens, timeout, a closed wait, a hidden submission, repeated turn events and the counter. [Network details](../../DevelopmentTests/test_network_details.py) exercises Chinese and English, multiple sources, simulated wrapping and subsequent reuse at normal height.
+
+**B632 replay.** View 1438 showed five cities and six free. During the simulated handover the old rows and totals were absent. View 1780 then showed four cities and ten free. A deliberately missing reply left the list empty. A simulated return built from save -4 and institution sample 2428 showed five cities, New York at zero and ten free. One unconfirmed allocation remained one send over 30 further turn signals. No turn-33 management reply was present in the original trace.
+
+**Local verification · LOCAL_SIMULATION_PASS.** All 77 focused checks passed, including the three isolation modes after removing an unnecessary teardown call on an empty window. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 621/621 cases in 2,034 Lua 5.1 instances, with no skips, open counterexamples or widened static exceptions. The 947 input files and external database stayed stable. Input SHA-256 `68a6bd5ef85896c6d791891630e959053deb61f52ae3002fa882b67b3078f57a`. Local evidence `local/refactor/CurrentGameplay-030eeb4fedc94f67a326824d47920437/closure.json` has SHA-256 `df1f8d0ecf7b8624c1d6c8e2664e8e68bfd85b659087ddb1095bb911bad04613`. All 187 Lua files compiled, 25 XML files and modinfo parsed. Development digest `ca0fa75b9b7411123df18d05913d149b255d9321c650146691b5baf07d6f9cb7`. The installed digest still matches B632.660. [Native checks](Playtest_Backlog.md#current-playtest) await a separate switch.
 
 <a id="b632-observations"></a>
 ### New York, capacity and the combined B632.660 test (S1327)

@@ -68,7 +68,7 @@ def display(language="zh_Hans_CN"):
       InstanceManager={new=function(_,template,_,container)local m={items={},pool={}}
        function m:GetInstance()
         local row=table.remove(self.pool) or {Top=control(),Icon=control(),Stage=control(),Name=control(),State=control(),
-         Kind=control(),Emblem=control(),Cost=control(),Sources=control(),City=control(),Level=control(),
+         TitleLine=control(),Kind=control(),Emblem=control(),Cost=control(),Sources=control(),City=control(),Level=control(),
          Heading=control(),Body=control(),Empty=control()}
         self.items[#self.items+1]=row;return row
        end

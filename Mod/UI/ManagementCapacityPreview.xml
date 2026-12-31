@@ -2,7 +2,7 @@
 <Context Name="SPCManagementCapacityPreview" ColorSet="BodyTextCool" FontStyle="Shadow">
   <!-- Only the two HUD controls are reparented. The capacity window stays in its own context. -->
   <Container ID="Parking" Hidden="1">
-    <Grid ID="Readout" Style="SubContainerSmall2" Size="65,24" ToolTip="LOC_SPC_CAP_PREVIEW_HINT">
+    <Grid ID="Readout" Style="SubContainerSmall2" Size="65,24" ToolTip="LOC_SPC_CAP_TITLE">
       <Image Anchor="L,C" Size="22,22" Icon="ICON_DISTRICT_GOVERNMENT" IconSize="22"/>
       <Label ID="HUDCount" Anchor="L,C" Offset="24,0" Style="FontNormal14" ColorSet="TopBarValueCS"/>
     </Grid>

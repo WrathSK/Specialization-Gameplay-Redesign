@@ -13,10 +13,11 @@ end)
 local function note(stage, data) if trace then pcall(trace, stage, data) end end
 local function code(text) return type(text) == "string" and text:match("([A-Z][A-Z0-9_]+)%s*$") or nil end
 local perCity = 4
-local view           -- last Gameplay view: total, used and one row per owned city
+local view           -- current opening only: total, used and one row per owned city
 local samples = {}   -- per row: cityID, name, profession, potential, arrived, assigned, draft
 local rows = {}
 local pending        -- outstanding request {token, action}
+local waitingForTurn = false
 local notice         -- one short player-facing message, or nil for the default note
 local hudRevision
 local topStack, launchStack
@@ -80,21 +81,30 @@ local function refreshHud()
   local data = ExposedMembers.SPC_P0
   local summary = data and data.CapacitySummary
   if not summary or summary.owner ~= Game.GetLocalPlayer() then
+    if hudRevision == false then return end
     Controls.HUDCount:SetText("-")
-    if hudRevision ~= false then note("CAPACITY_HUD", {point = summary and "OTHER_OWNER" or "NO_SUMMARY"}) end
+    Controls.Readout:SetToolTipString(Locale.Lookup("LOC_SPC_CAP_TITLE"))
+    note("CAPACITY_HUD", {point = summary and "OTHER_OWNER" or "NO_SUMMARY"})
     hudRevision = false
     return
   end
   if summary.revision == hudRevision then return end
   hudRevision = summary.revision
-  Controls.HUDCount:SetText(tostring(summary.used) .. "/" .. tostring(summary.total))
+  -- Match Trade Routes. Only the allocated number changes color.
+  local used = tostring(summary.used)
+  if summary.used < summary.total then
+    used = "[COLOR_GREEN]" .. used .. "[ENDCOLOR]"
+  elseif summary.used > summary.total then
+    used = "[COLOR_RED]" .. used .. "[ENDCOLOR]"
+  end
+  Controls.HUDCount:SetText(used .. "/" .. tostring(summary.total))
+  Controls.Readout:SetToolTipString(Locale.Lookup("LOC_SPC_CAP_HUD", summary.used, summary.total))
   note("CAPACITY_HUD", {point = "SHOWN", owner = summary.owner, capacityRevision = summary.revision,
     capacityUsed = summary.used, capacityTotal = summary.total})
 end
 
 local function render()
-  local total = view and view.total or 0
-  local free = total - sum("draft")
+  local free = view and (view.total - sum("draft"))
   local dirty = false
   for i, sample in ipairs(samples) do
     local row = rows[i]
@@ -127,8 +137,8 @@ local function render()
     row.Plus:SetDisabled(pending ~= nil or sample.draft >= perCity or free <= 0)
     if sample.draft ~= sample.assigned then dirty = true end
   end
-  Controls.Available:SetText(Locale.Lookup("LOC_SPC_CAP_FREE", free))
-  Controls.Total:SetText(Locale.Lookup("LOC_SPC_CAP_TOTAL", total))
+  Controls.Available:SetText(view and Locale.Lookup("LOC_SPC_CAP_FREE", free) or "")
+  Controls.Total:SetText(view and Locale.Lookup("LOC_SPC_CAP_TOTAL", view.total) or "")
   Controls.Notice:SetText(notice or Locale.Lookup("LOC_SPC_CAP_PREVIEW_NOTE"))
   Controls.Confirm:SetDisabled(pending ~= nil or not dirty)
   Controls.Undo:SetDisabled(pending ~= nil or not dirty)
@@ -208,11 +218,16 @@ local function buildRow(sample)
   return row
 end
 
+local function clearView()
+  if not view then return end
+  view, samples, rows = nil, {}, {}
+  Controls.Cities:DestroyAllChildren()
+end
+
 -- A fresh Gameplay view replaces every row and discards any draft.
 local function apply(value)
+  clearView()
   view = value
-  samples, rows = {}, {}
-  Controls.Cities:DestroyAllChildren()
   for _, city in ipairs(value.cities) do
     local sample = {cityID=city.cityID, name=city.name, potential=city.potential or 0,
       arrived=city.effective, assigned=city.allocated, draft=city.allocated,
@@ -243,7 +258,7 @@ local function receive()
     viewResult = reply.view ~= nil, viewReason = code(reply.viewReason),
     capacityTotal = reply.view and reply.view.total, capacityUsed = reply.view and reply.view.used,
     cityCount = reply.view and #reply.view.cities})
-  if reply.view then apply(reply.view) end
+  if reply.view and UIManager:IsInPopupQueue(ContextPtr) then apply(reply.view) end
   if not reply.ok then
     notice = Locale.Lookup(action == "CAPACITY_SET" and "LOC_SPC_CAP_FAILED" or "LOC_SPC_CAP_READ_FAILED", reason(reply.reason))
   else
@@ -322,7 +337,19 @@ local function closePanel()
   end
   Controls.Backdrop:SetHide(true)
   Controls.Window:SetHide(true)
-  discard()
+  waitingForTurn = false
+  -- A read belongs to this opening. A submitted allocation still needs its reply.
+  if pending and pending.action == "CAPACITY_READ" then
+    ContextPtr:ClearUpdate()
+    pending = nil
+  end
+  clearView()
+end
+
+local function onLocalTurnBegin()
+  if not waitingForTurn then return end
+  waitingForTurn = false
+  send("CAPACITY_READ")
 end
 
 local function openPanel()
@@ -340,7 +367,14 @@ local function openPanel()
   })
   Controls.ScreenAnimIn:SetToBeginning()
   Controls.ScreenAnimIn:Play()
-  if not pending then send("CAPACITY_READ") end
+  if pending then return end
+  if Players[Game.GetLocalPlayer()]:IsTurnActive() then
+    send("CAPACITY_READ")
+  else
+    waitingForTurn = true
+    notice = Locale.Lookup("LOC_SPC_CAP_WAIT_TURN")
+    render()
+  end
 end
 
 local function resizeLaunch(stack)
@@ -429,11 +463,13 @@ Controls.Confirm:RegisterCallback(Mouse.eLClick, confirm)
 Events.LoadGameViewStateDone.Add(attach)
 Events.LoadScreenClose.Add(attach)
 Events.GameCoreEventPublishComplete.Add(refreshHud)
+Events.LocalPlayerTurnBegin.Add(onLocalTurnBegin)
 ContextPtr:SetInitHandler(function(isReload) if isReload then attach() end end)
 ContextPtr:SetShutdown(function()
   if lastFailure and ExposedMembers.SPC_CapacityUIFailure == lastFailure then ExposedMembers.SPC_CapacityUIFailure = nil end
   Events.LoadGameViewStateDone.Remove(attach)
   Events.LoadScreenClose.Remove(attach)
   Events.GameCoreEventPublishComplete.Remove(refreshHud)
+  Events.LocalPlayerTurnBegin.Remove(onLocalTurnBegin)
   detach()
 end)

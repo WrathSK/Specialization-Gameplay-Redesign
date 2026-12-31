@@ -1,5 +1,6 @@
 """B566 capacity window with the real UI Lua: drafts stay local until Confirm,
-Gameplay replies through ExposedMembers. No gameplay services are loaded here."""
+Gameplay replies through ExposedMembers. B633 pairs the window with the actual
+Gameplay capacity handler for the loss and return sequence."""
 import sqlite3
 import unittest
 from contextlib import closing
@@ -17,7 +18,8 @@ local function event()
   e.Remove = function(f) assert(e.fire == f); e.fire = nil end
   return e
 end
-Events = {LoadGameViewStateDone=event(), LoadScreenClose=event(), GameCoreEventPublishComplete=event()}
+Events = {LoadGameViewStateDone=event(), LoadScreenClose=event(), GameCoreEventPublishComplete=event(),
+          LocalPlayerTurnBegin=event()}
 Mouse = {eLClick=1}
 KeyEvents={KeyUp=2}; Keys={VK_ESCAPE=27}; PopupPriority={Low=1}
 texts = texts or {}
@@ -26,7 +28,8 @@ eligible = true
 PlayerConfigurations = {[0]={
   GetCivilizationTypeName=function() return eligible and "CIVILIZATION_SPC_AMERICA" or "OTHER" end,
   GetLeaderTypeName=function() return "LEADER_SPC_T_ROOSEVELT" end}}
-Players = {[0]={IsHuman=function() return true end}}
+activeTurn=true
+Players = {[0]={IsHuman=function() return true end, IsTurnActive=function() return activeTurn end}}
 GameConfiguration = {IsAnyMultiplayer=function() return false end}
 Game = {GetLocalPlayer=function() return 0 end, GetCurrentGameTurn=function() return 60 end}
 ExposedMembers = {SPC_P0={CapacitySummary={owner=0,revision=1,used=6,total=10}}}
@@ -156,7 +159,9 @@ end
 """
 
 
-class CapacityPreview(unittest.TestCase):
+class PanelFixture(unittest.TestCase):
+    trace = False
+
     def setUp(self):
         self.lua = LuaRuntime()
         texts = self.lua.eval("{}")
@@ -169,20 +174,158 @@ class CapacityPreview(unittest.TestCase):
                 texts[tag] = text
         self.lua.globals().texts = texts
         self.lua.execute("sources = {}")
-        for name in ("SafeCallbacks", "ReadFailure", "ExpeditionTrainingDiagnostics"):
+        modules = ["SafeCallbacks", "ReadFailure"]
+        if self.trace:
+            modules.append("ExpeditionTrainingDiagnostics")
+        for name in modules:
             self.lua.globals().sources[name] = (MOD / (name + ".lua")).read_text()
         self.lua.execute(MODEL)
         self.lua.execute((MOD / "RuntimeCore.lua").read_text())
         self.lua.execute(PANEL.with_suffix(".lua").read_text())
+
+
+class CapacityWindow(PanelFixture):
+    """B633. Ship the same list, handover and counter behavior without diagnostics."""
+
+    def test_loss_handover_and_return_use_current_roster(self):
+        from test_management_capacity import capacity_request, runtime
+        from test_network_details import cross
+
+        ui, game = self.lua, runtime()
+        capacity_request(game)
+        game.execute("""
+          points=22
+          cities={}
+          for _,id in ipairs({65536,327681,196610,262147,393220})do cities[id]=fixtureCity(id)end
+          assert(set({[65536]=4,[327681]=4,[196610]=4,[393220]=4}))
+        """)
+
+        def publish():
+            ui.execute("ExposedMembers.SPC_P0.CapacitySummary=...;Events.GameCoreEventPublishComplete.fire()",
+                       cross(ui, game.eval("shared.CapacitySummary")))
+
+        def deliver():
+            game.execute("request(0,...)", cross(game, ui.eval("packets[#packets]")))
+            ui.execute("ExposedMembers.SPC_P0.CapacityReply=...;ContextPtr.update(0.1)",
+                       cross(ui, game.eval("shared.CapacityReply")))
+
+        ui.execute("Events.LoadGameViewStateDone.fire();Controls.OpenButton.click()")
+        deliver()
+        ui.execute("""
+          assert(#rows==5 and rows[5].Points.text=='4 / 4' and Controls.Available.text=='LOC_SPC_CAP_FREE6')
+          Controls.ModalScreenClose.click()
+        """)
+        game.execute("cities[393220]=nil;Events.CityRemovedFromMap.Fire(0,393220)")
+        publish()
+        ui.execute("""
+          activeTurn=false;Controls.OpenButton.click()
+          assert(#packets==1 and not ContextPtr.update and #rows==0 and Controls.Available.text=='')
+          assert(Controls.Total.text=='' and Controls.Notice.text=='LOC_SPC_CAP_WAIT_TURN')
+          assert(Controls.Confirm.disabled and Controls.Undo.disabled)
+          for i=1,30 do Events.GameCoreEventPublishComplete.fire()end
+          assert(#packets==1 and Controls.Readout.tooltip=='LOC_SPC_CAP_HUD12/22')
+          activeTurn=true;Events.LocalPlayerTurnBegin.fire();Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==2 and packets[2].Action=='CAPACITY_READ' and #rows==0)
+        """)
+        deliver()
+        ui.execute("""
+          assert(#rows==4 and Controls.Available.text=='LOC_SPC_CAP_FREE10')
+          Controls.ModalScreenClose.click();activeTurn=false;Controls.OpenButton.click()
+          assert(#rows==0 and #packets==2)
+        """)
+        game.execute("cities[458756]=fixtureCity(458756)")
+        ui.execute("activeTurn=true;Events.LocalPlayerTurnBegin.fire();assert(#packets==3)")
+        deliver()
+        ui.execute("""
+          assert(#rows==5 and rows[5].Name.text=='LOC_CITY_NAME_458756' and rows[5].Points.text=='0 / 4')
+          assert(Controls.Available.text=='LOC_SPC_CAP_FREE10' and not rows[5].Plus.disabled)
+          rows[5].Plus.click();Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==3 and not Controls.Confirm.disabled)
+          Controls.Confirm.click()
+          assert(packets[4].Action=='CAPACITY_SET' and packets[4].Allocations=='458756:1')
+        """)
+        deliver()
+        publish()
+        ui.execute("""
+          assert(changed==1 and #packets==4 and Controls.Available.text=='LOC_SPC_CAP_FREE9')
+          assert(rows[5].Points.text=='1 / 4' and Controls.Readout.tooltip=='LOC_SPC_CAP_HUD13/22')
+        """)
+
+    def test_close_and_late_read_never_restore_an_old_list(self):
+        self.lua.execute("""
+          Events.LoadGameViewStateDone.fire();Controls.OpenButton.click();reply(true,sampleView())
+          Controls.ModalScreenClose.click();Controls.OpenButton.click()
+          local old=packets[2].Token
+          assert(#rows==0 and Controls.Available.text=='' and ContextPtr.update)
+          Controls.ModalScreenClose.click();assert(not ContextPtr.update)
+          Controls.OpenButton.click()
+          assert(#packets==3 and packets[3].Token~=old)
+          ExposedMembers.SPC_P0.CapacityReply={token=old,ok=true,view=sampleView()}
+          ContextPtr.update(0.1);assert(#rows==0 and ContextPtr.update)
+          ContextPtr.update(11)
+          assert(not ContextPtr.update and #rows==0 and Controls.Notice.text=='LOC_SPC_CAP_NO_RESPONSE')
+          assert(Controls.Total.text=='' and Controls.Available.text=='' and Controls.Confirm.disabled)
+          assert(ExposedMembers.SPC_CapacityUIFailure.token==packets[3].Token)
+          Controls.ModalScreenClose.click();activeTurn=false;Controls.OpenButton.click()
+          Controls.ModalScreenClose.click();activeTurn=true;Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==3 and not ContextPtr.update)
+          Controls.OpenButton.click();reply(false,nil,'READ_DOWN')
+          assert(#packets==4 and #rows==0 and Controls.Notice.text:find('LOC_SPC_CAP_READ_FAILED',1,true))
+          Controls.ModalScreenClose.click();activeTurn=false;Controls.OpenButton.click()
+          ContextPtr.stop();assert(not Events.LocalPlayerTurnBegin.fire and #packets==4)
+        """)
+
+    def test_turn_begin_cannot_drop_or_repeat_a_submission(self):
+        self.lua.execute("""
+          Events.LoadGameViewStateDone.fire();Controls.OpenButton.click();reply(true,sampleView())
+          rows[4].Plus.click();Controls.Confirm.click();Controls.ModalScreenClose.click()
+          assert(#packets==2 and packets[2].Action=='CAPACITY_SET' and ContextPtr.update)
+          activeTurn=false;Controls.OpenButton.click();assert(#rows==0 and Controls.Confirm.disabled)
+          activeTurn=true;Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==2 and Controls.Notice.text=='LOC_SPC_CAP_SUBMITTING')
+          reply(true,sampleView(1))
+          assert(changed==1 and #rows==5 and rows[4].Points.text=='1 / 4')
+          rows[4].Plus.click();Controls.Confirm.click();ContextPtr.update(11)
+          for i=1,30 do Events.LocalPlayerTurnBegin.fire()end
+          assert(changed==1 and #packets==3 and not Controls.Confirm.disabled)
+          assert(rows[4].Points.text=='2 / 4' and Controls.Notice.text=='LOC_SPC_CAP_NO_RESPONSE')
+          -- Only another explicit confirmation can send the draft. A hidden reply
+          -- still signals the change, without seeding the next window with rows.
+          Controls.Confirm.click();Controls.ModalScreenClose.click();reply(true,sampleView(2))
+          assert(changed==2 and #packets==4 and not ContextPtr.update and #rows==0)
+          Controls.OpenButton.click()
+          assert(#packets==5 and packets[5].Action=='CAPACITY_READ' and #rows==0)
+        """)
+
+    def test_trade_style_counter_and_owner_tooltip(self):
+        self.lua.execute("""
+          Events.LoadGameViewStateDone.fire()
+          local function check(owner,revision,used,total,label,tooltip)
+            ExposedMembers.SPC_P0.CapacitySummary={owner=owner,revision=revision,used=used,total=total}
+            Events.GameCoreEventPublishComplete.fire()
+            assert(Controls.HUDCount.text==label and Controls.Readout.tooltip==tooltip)
+          end
+          check(0,2,12,22,'[COLOR_GREEN]12[ENDCOLOR]/22','LOC_SPC_CAP_HUD12/22')
+          check(0,3,22,22,'22/22','LOC_SPC_CAP_HUD22/22')
+          check(0,4,23,22,'[COLOR_RED]23[ENDCOLOR]/22','LOC_SPC_CAP_HUD23/22')
+          check(3,5,2,8,'-','LOC_SPC_CAP_TITLE')
+          check(0,5,0,0,'0/0','LOC_SPC_CAP_HUD0/0')
+          ExposedMembers.SPC_P0.CapacitySummary=nil;Events.GameCoreEventPublishComplete.fire()
+          assert(Controls.HUDCount.text=='-' and Controls.Readout.tooltip=='LOC_SPC_CAP_TITLE' and #packets==0)
+        """)
+
+
+class CapacityPreview(PanelFixture):
+    trace = True
 
     def test_placement_and_repeat_load_then_shutdown(self):
         self.lua.execute("""
           Events.LoadGameViewStateDone.fire(); Events.LoadScreenClose.fire(); ContextPtr.init(true)
           assert(#top.children==3 and top.children[1]==trade and top.children[2]==Controls.Readout and top.children[3]==envoy)
           assert(#launch.children==2 and launch.children[1]==otherButton and launch.children[2]==Controls.LaunchItem)
-          assert(Controls.Window:IsHidden() and not Controls.Readout.click and Controls.HUDCount.text=="6/10")
+          assert(Controls.Window:IsHidden() and not Controls.Readout.click and Controls.HUDCount.text=="[COLOR_GREEN]6[ENDCOLOR]/10")
           ExposedMembers.SPC_P0.CapacitySummary={owner=0,revision=2,used=7,total=11}
-          Events.GameCoreEventPublishComplete.fire(); assert(Controls.HUDCount.text=="7/11")
+          Events.GameCoreEventPublishComplete.fire(); assert(Controls.HUDCount.text=="[COLOR_GREEN]7[ENDCOLOR]/11")
           assert(not ContextPtr.hidden, "visible HUD siblings do not imply a visible panel context")
           ContextPtr.hidden=true
           Controls.OpenButton.click(); assert(not ContextPtr.hidden and not Controls.Window:IsHidden())
@@ -197,6 +340,7 @@ class CapacityPreview(unittest.TestCase):
           ContextPtr.stop()
           assert(#top.children==2 and top.children[2]==envoy and #launch.children==1)
           assert(not Events.LoadGameViewStateDone.fire and not Events.LoadScreenClose.fire and not Events.GameCoreEventPublishComplete.fire)
+          assert(not Events.LocalPlayerTurnBegin.fire and not ContextPtr.update)
         """)
 
     def test_drafts_apply_only_on_confirmed_reply(self):
@@ -354,6 +498,14 @@ class CapacityPreview(unittest.TestCase):
             tags.discard("LOC_SPC_CAP_ABILITY")
             tags |= {f"LOC_SPC_CAP_ABILITY_{state}" for state in ("ACTIVE", "INACTIVE", "UNBUILT")}
             for language in ("zh_Hans_CN", "en_US"):
+                hud, = db.execute("select Text from LocalizedText where Language=? and Tag='LOC_SPC_CAP_HUD'",
+                                  (language,)).fetchone()
+                used, total, space, source = hud.split("[NEWLINE]")
+                self.assertTrue(used.startswith("{1_Used}") and total.startswith("{2_Total}"))
+                self.assertIn("[ICON_DISTRICT_GOVERNMENT]", used)
+                self.assertIn("[ICON_DISTRICT_GOVERNMENT]", total)
+                self.assertEqual(space, "")
+                self.assertIn("总督点" if language == "zh_Hans_CN" else "Governor Title", source)
                 self.assertEqual(tags, {row[0] for row in db.execute(
                     "select Tag from LocalizedText where Language=? and length(Text)>0", (language,))})
 

@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "f33ae1f02d7d3be43c7eac3e36972c1ad9a76553bfedf3a31196925e0542ba4f",
+      "sha256": "dc98787864c8f9f5c3b69bbbc931b3b03e2b5e6b56309322a83cb42940da7e64",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B632.660 · Store applies the existing Commerce owner transition during a confirmed foreign handover. See Status #b632-commerce-hop."
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1248,15 +1248,15 @@
       "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui."
     },
     "Mod/UI/Institutions.lua": {
-      "sha256": "abc0a0f44c2436a54f3498c85f312dba78adce116e48734e9d1a716cb92bcfa4",
+      "sha256": "26e76aacd8ede17f79e82f923fcea578f451a76b76979219d71fa96d847da4ab",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B629.657 · Expedition excluded from Spy promotion-class grants and D0080 checkbox text and render completion corrected. See Status #b629-grant-ui.",
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B256_Icon_Size_Repair.md"
     },
     "Mod/UI/Institutions.xml": {
-      "sha256": "9f277b21a8bca24f44649fb884b098f4a607e061f5b045ea62e0dadb028977ef",
+      "sha256": "6e4485e8db751897488cb6e1d120f9e8a4e6e82ff592d1588974bc74160ddb10",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details.",
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B254_Level_Icons.md"
     },
     "Mod/UI/LevelBannerModel.lua": {
@@ -1653,19 +1653,19 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/UI/ManagementCapacityPreview.xml": {
-      "sha256": "5a8fc1df46a7586045b9250ceec49feed408a7c8868cb2f19da9e24c507f1bc2",
+      "sha256": "12705c9097d9fef7531fc91331e39c4a5e9a61fb0f1b855c45c98ce4cc682c6e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B566 management capacity cutover or build identity; S1212."
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "c618caf28bd33aca2245bee0a558c4a97602c0c3820761fdead03ca9b2c7e9a9",
+      "sha256": "a8b84941f16be304f2c8db5270eaa72a5ae6c465da20642327b077cafd01927a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
-      "sha256": "bb2c6d87088a9d3485aad0ebc030aa5fc9d368f81e481e7cd887236dd60c3d0f",
+      "sha256": "6d1c702b371060d95af3ff49807bf366cd24a46f58dada6ae6d8b560897aa64b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B567 B566 audit fixes (Applied Research Gold weight-32 carrier; capacity reply separates SET from view) or build identity; S1214."
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/Textures/SPC_Institutions_24.dds": {
       "sha256": "8cba53829ee7265d85fd9da83ed65b0df1af5aaba4af77d908235c8a040d4a93",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "c15d1c51e663658203407f9229b694d3796724edfa954db6a4297c014bc9351b",
+      "sha256": "e07d9e38feb9e104d8b0c69003a66c83cad7fd493414369b0296d44d24093947",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B632.660 · Store applies the existing Commerce owner transition during a confirmed foreign handover. See Status #b632-commerce-hop."
+      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1327 D0080 A0234. B632.660 observed. See Status #b632-observations for the capacity read failure, both New York branches and scoped passes.",
-  "source_runtime": "B632.660 / modinfo660 develop, 322 files.",
-  "tested_source_snapshot_sha256": "bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906"
+  "source_review": "S1328 D0080 A0234. B633.661 corrects capacity window reads, top bar and network spacing. See Status #b633-ui. Temporary B632.660 remains installed.",
+  "source_runtime": "B633.661 / modinfo661 develop, 322 files.",
+  "tested_source_snapshot_sha256": "68a6bd5ef85896c6d791891630e959053deb61f52ae3002fa882b67b3078f57a"
 }

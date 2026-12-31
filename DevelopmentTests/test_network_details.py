@@ -91,6 +91,8 @@ assert(box.SetText==nil and box:GetTextButton().text==label and box.checked and 
 assert(Controls.NetworkTotal.text==total and #networkRows.items==3 and #networkNotes.items==1)
 for _,row in ipairs(networkRows.items)do
  assert(row.Kind.text and row.Cost.text and #row.lines.items==1)
+ assert(row.TitleLine.h==21 and row.Sources.y==8+row.TitleLine.h+4)
+ assert(row.Top.h==row.Sources.y+row.Sources.h+8 and row.Top.h==62)
  assert(row.lines.items[1].City.text and row.lines.items[1].Level.text)
 end
 assert(#sent==0)
@@ -285,14 +287,20 @@ assert(Controls.NetworkSwitch.tip:find('当前没有可新增的网络'))
 cities[4].kind='RESEARCH';cities[4].active=4
 send('0,1,0,2,10;0,4,0,2,11;0,1,0,2,12',3);fire('LoadScreenClose');switch(1,1)
 """)
-        ui.execute("long='圣弗朗西斯科－德阿西斯';town(4,long);measured[long]=47")
+        ui.execute("""
+long='圣弗朗西斯科－德阿西斯';town(4,long);measured[long]=47
+measured['科研网络']=35;measured['向新奥尔良提供科研网络']=41
+""")
         select(1)
         ui.execute("""
 local r=networkRows.items[1];local a=r.lines.items
 assert(#networkRows.items==1 and #a==2 and #networkNotes.items==2)
 assert(a[1].City.text=='本城' and a[1].Level.text=='等级 III')
 assert(a[2].City.text==long and a[2].Level.text=='等级 IV' and a[2].Top.h==47)
-assert(r.Top.h>=r.Sources.y+21+47+4+8 and r.Cost.text=='-1 [ICON_Amenities]')
+assert(r.TitleLine.h==35 and r.Sources.y==8+35+4)
+assert(r.Top.h==r.Sources.y+21+47+4+8 and r.Cost.text=='-1 [ICON_Amenities]')
+assert(networkNotes.items[2].Top.h==8+41+8)
+measured['科研网络']=nil
 assert(Controls.NetworkTotal.text=='-1 [ICON_Amenities] 宜居度' and Controls.NetworkSwitch:GetTextButton().text=='正在接收')
 assert(networkNotes.items[2].Body.text=='向新奥尔良提供科研网络')
 assert(expectAction().ToolTip:find('+1 [ICON_Amenities]',1,true))
@@ -308,6 +316,7 @@ assert(Controls.NetworkSwitch:GetTextButton().text=='接收已开启' and #sent=
         select(1)
         ui.execute("""
 local r=networkRows.items[1];assert(#r.lines.items==1 and r.Top.h==r.Sources.y+21+8)
+assert(r.TitleLine.h==21 and r.Sources.y==33 and r.Top.h==62)
 assert(r.lines.items[1].City.text=='本城')
 """)
 
@@ -417,4 +426,11 @@ class NativeLayout(unittest.TestCase):
         for label in ('Kind', 'City', 'Body', 'Empty'):
             self.assertTrue(root.find(f".//Label[@ID='{label}']").get('WrapWidth'))
         self.assertGreaterEqual(int(section.get('StackPadding')), 4)
-        self.assertEqual(root.find(".//Label[@ID='Cost']").get('Anchor'), 'R,T')
+        header = section.find(".//Label[@ID='NetworkHeader']")
+        self.assertEqual((header.get('Anchor'), header.get('Offset')), ('C,C', '0,4'))
+        title = root.find(".//Container[@ID='TitleLine']")
+        self.assertEqual(title.get('Offset'), '0,8')
+        for name, anchor in [('Kind', 'L,C'), ('Cost', 'R,C'), ('City', 'L,C'), ('Level', 'R,C'),
+                             ('Heading', 'L,C'), ('Body', 'R,C'), ('Empty', 'C,C')]:
+            parent = title if name in ('Kind', 'Cost') else root
+            self.assertEqual(parent.find(f".//Label[@ID='{name}']").get('Anchor'), anchor)
