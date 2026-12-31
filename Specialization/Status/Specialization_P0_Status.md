@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1324
+Status Revision: S1325
 Implementation Build: develop B632.660 / modinfo660. Installed temporary B628.656 / modinfo656. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -14,13 +14,26 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | [B632.660](#b632-commerce-hop) keeps Commerce ownership in step with confirmed foreign transfers. [B631 city records](#b631-commerce), [B630 capacity](#b630-capacity), [B629 grants and network details](#b629-grant-ui), [B628 delivery](#b628-delivery) and [B627 Meaning](#b627-meaning) remain in scope for later playtesting. |
-| Source and installation | Develop is [B632.660 / modinfo660](#b632-commerce-hop). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
+| Source and installation | Develop is [B632.660 / modinfo660](#b632-packages). [B628.656 / modinfo656](#b628-delivery-packages) remains [temporarily installed](#b628-playtest) from [a738ce19](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a738ce19d65b3baef2b926e7efa7cf0793396de5). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B628.656-a738ce1-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B626 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | **Paused.** [B628.656 on turn 4](#b628-paused) exposed an unbound Expedition after the Chancery and missing network details in Boston. [Meaning comparisons](Playtest_Backlog.md#meaning-work-trial) remain open. |
 | Other observations | [B621 reception](#b621-playtest) and [same-turn return errors](#b621-capture-review) remain scoped to those observations. The [remaining checks](Playtest_Backlog.md#current-playtest) include D0080, costs across reload, isolated withdrawal, Capital quotes, city return and Expedition training. |
-| Current boundary | Confirmed foreign transfer only. The original B621 lookup, four binding receipts and [native transfer sequence](#b632-commerce-hop) remain open for observation. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The two Commerce corrections are complete on develop. The original B621 lookup, four binding receipts and [in-game Commerce transfer](#b632-packages) remain open for observation. Keep the pre-Chancery checkpoint for the [combined check](Playtest_Backlog.md#current-playtest). No replacement or test requested. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b632-packages"></a>
+### Commerce ownership checks on both B632.660 packages (S1325)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** All 947 [tested files](#b632-commerce-hop) matched [6331beba](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/6331beba59af2bff4ccc1c9f3baccf9c17e1aef5). Five archive checks passed. Both the [builder](../../tools/README.md#local-cleanup-candidate) and its verification run passed **400/400 cases per profile**. This includes all seven [return admission cases](../../DevelopmentTests/test_city_ownership_cases.py), three of them new. The 322-file development package and 295-file unpacked candidate had identical fixtures and production results. Archive SHA-256 `d04dcd02de6aed39a3020ff831ba125a69e6de83cb28eb4ccdad56da7aa29671`. The 322 installed files still matched B628.656. No distribution, deployment or launch.
+
+**Recorded order, simulated Commerce.** [B559](../Reports/Technical/Native_Engine_Observations.md#city-ownership) recorded a former player city at (29,20) passing from Germany to the Free Cities on turn 28, to Japan on turn 37 and back to the player on turn 39. The [original city was Industrial](../Reports/Technical/City_Ownership_Case_Handling.md). Its return was blocked by a NetworkBridge exit. The comparison used the 18 ownership events in `local/diagnostics/B205/session-20261207T183222Z-5b69b0/records.log` at lines 481–487, 762–767 and 898–913. It supplied the initial loss, simulated city state and a completed exit. Neither Commerce data nor successful delivery of all exits came from that capture.
+
+The Industrial and empty Commerce controls returned on both versions. A configured level III city and a level IV city with reputation failed the first foreign transfer on B631. On B632 the stored Commerce owner followed 2 → 62 → 1 → 0. The level IV case retained reputation 20. Both returned with empty choices. An in-game Commerce transfer remains unverified.
+
+**Persistence.** Sixteen independent Lua 5.1 session pairs restored copied properties with simulated city and turn data after the initial loss or the later handover. With and without the original marker at return, complete transfer proof restored the correct city history. Twenty more checks covered gift, conquest, liberation and loyalty changes, the reputation cap and a simulated legacy unknown interval. The latter earned no credit for the uncertain interval.
+
+**Local evidence.** CPython 3.14.8, Lupa 2.8 and [pinned inputs](../../DevelopmentTests/README.md#local-candidate-comparison). Package results `local/release-candidates/B632.660-6331beba59af/comparison.json`. Focused test names, replay inputs and supplemental checks `local/refactor/B632.660-6331beba59af/verification.json` (SHA-256 `9cdd04e6653fc7620b923eaa4f3b9fb6884b37aa59f972830b3396b12969ed62`). [Combined playtesting](Playtest_Backlog.md#other-observations) stays paused.
 
 <a id="b632-commerce-hop"></a>
 ### Commerce ownership through a foreign transfer in B632.660 (S1324)

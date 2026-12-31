@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1324",
+    "status": "S1325",
     "runtime": "B632.660 / modinfo660",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B632.660 corrects Commerce ownership on confirmed foreign transfers. Verify the committed packages. B628.656 stays installed and acceptance is paused. No further implementation, replacement, launch, promotion or release.",
+  "goal": "Both approved Commerce corrections and package checks are complete. The old city lookup and four binding receipts remain open for observation. B628.656 stays installed with acceptance paused. No further implementation, replacement, launch, promotion or release.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Commerce ownership checks on both B632.660 packages (S1325)",
+      "reason": "Committed source match, paired profiles, replay of the B559 event order with simulated Commerce, separate Lua sessions and native limits"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -796,6 +802,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1325 B632.660 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 6331beba59af. Five archive checks, 400/400 per profile twice. B559 event sequence with simulated Commerce, 16 separate-session pairs and 20 reputation controls. See Status #b632-packages.",
     "S1324 B632.660 LOCAL_SIMULATION_PASS. Six B631 failures corrected across eight paired handovers. 132 focused checks, six Store checks and CurrentGameplay 617/617. See Status #b632-commerce-hop.",
     "S1323 B631.659 LOCAL_SIMULATION_PASS. All 947 tested inputs matched 79ea6f98cee1. Five archive checks, 393/393 per profile twice. Signed agreements stayed closed. Separate pre-existing foreign transfer issue. See Status #b631-packages.",
     "S1322 B631.659 LOCAL_SIMULATION_PASS. Three B630 counterexamples. 122 focused checks, a direct exit check, 20 paired withdrawal and eight paired return simulations. CurrentGameplay 614/614. See Status #b631-commerce.",
@@ -916,7 +923,7 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b632-commerce-hop",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b632-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b628-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b632-commerce-hop",
       "accepted_design": "D0080",

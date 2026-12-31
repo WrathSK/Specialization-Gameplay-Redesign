@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1324 D0080 A0234. B632.660 updates the Commerce owner on foreign transfer. See Status #b632-commerce-hop. B628.656 stays installed.",
+  "source_review": "S1325 D0080 A0234. Both local B632.660 packages verified. See Status #b632-packages. B628.656 stays installed with acceptance paused.",
   "source_runtime": "B632.660 / modinfo660 develop, 322 files.",
   "tested_source_snapshot_sha256": "bffe8ed3b3ed588aec56eaf5d8b28d23053019e8b5de0b82080842f462e7a906"
 }
