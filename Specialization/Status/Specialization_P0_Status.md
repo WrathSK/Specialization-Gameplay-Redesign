@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1331
+Status Revision: S1332
 Implementation Build: develop B635.663 / modinfo663. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
@@ -13,14 +13,38 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B635 delivery diagnostics](#b635-delivery) and [B634 city replies](#b634-presentation) passed local regression. [B632](#b632-observations) remains the native baseline. |
-| Source and installation | Develop is [B635.663 / modinfo663](#b635-delivery). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [Both local B635 packages](#b635-packages) passed. The [notification acknowledgement proposal](#b635-confirmation-proposal) awaits Owner review. |
+| Source and installation | Develop is [B635.663 / modinfo663](#b635-packages). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
-| Other observations | [B632 notifications](#b635-delivery) remain historical evidence. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Verify both local packages and present the acknowledgement proposal for review. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
+| Current boundary | Keep the existing confirmation policy and installed package. Review independent results for combined audits first. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b635-packages"></a>
+### Package checks and notification review (B635.663 · S1332)
+
+**2026-12-31 · LOCAL_SIMULATION_PASS.** The 947 tested files match the Git objects at [8b9b9663](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8b9b96636c8589a1f81632ffad572606326a36b0). The five archive checks passed. Both the 322-file development tree and the 295-file ZIP contents passed the same 409 cases on build and independent verification. The reduced package omits 18 observer files, seven panel files and two legacy files. The comparison includes [network error handling](#b634-presentation), [production refusal records](#b635-delivery) and startup with missing includes that throw or return silently. The [installed B632.660 package](#b632-playtest) still matches all 322 original files.
+
+**Additional comparisons.** Replayed 19 orderings in fresh copies of the 947 tracked inputs from B633, B634 and B635. The selected held counts and follow-up outcomes matched in Lua 5.1. The synthetic 937-byte Chair cause remained intact. The two affected replies failed only on B633. Both later versions sent the 21-byte display code. Repeated the orderings and twelve consumer checks against the two B635 packages. For this extra comparison used the real Inspiration fixture with its readout disabled and the Research fixture without the historical counter installer in both trees. Those test helpers otherwise load removed files directly. No production module or logger was substituted.
+
+**Local evidence.** See `local/release-candidates/B635.663-8b9b96636c85/comparison.json` (SHA-256 `d743d145ac1663ac1bdd777021ab76f798dfc5162ee5543ed863ff6b4dc2b402`). ZIP SHA-256 `aa8381a30fa546949e49c07bcd74629f5075d02ffc8d0386f63a53ba9661e248`. The [S1331](#b635-delivery) evidence directory includes `three-build-verification.json`, `delivery-scope-comparisons.json` and `delivery-package-replay.json`. This local package comparison does not establish native timing or release acceptance.
+
+<a id="b635-confirmation-proposal"></a>
+#### Notification acknowledgement proposal for Owner review
+
+**Proposal only.** Retain the requirement to read current facts and recompute for every independently delivered request. A writer can suppress downstream propagation after an unchanged result. [Bindings](../../Mod/FactConsumerBindings.lua) currently combine some city and player requests into a single audit and apply its result to all of them. [FactChanges](../../Mod/FactChanges.lua) still owns separate obligations. A wider audit can encounter a failure outside the narrower scope. The [B632 observations](#b635-delivery) and controlled comparisons separate three cases.
+
+| Scope | Observed and simulated behavior | Proposed boundary |
+|---|---|---|
+| Departed city 307 | City 307 and player 311 shared batch 107. With two Culture owners in a local loss fixture, separate delivery left two player obligations. Combined delivery left four, regardless of arrival order. A fresh Great Work sample restored known facts. A successful player notification then left zero in the separate case and two old-city obligations in the combined case. | Investigate this first. For the two independent Culture writers, examine whether the existing full traversal or a confirmed Store exit already proves the exact city's work complete. Return that specific result for the current batch only where proven. Retain all other obligations. Chair also needs evidence for affected receivers. |
+| Global 436 | Global batch 154 had twelve refusals. In a four-owner fixture a single unavailable slot left four global obligations. A local player update left all four. A new global audit with a confirmed excluded slot cleared them. | A narrower result cannot establish complete global coverage. Observe the native event and slot with B635 before considering any change to how eligibility is established or refreshed. |
+| Returned city and player 496 | Player 496 and city 499 shared batch 190. In a four-owner fixture with both notifications before the Store committed, eight remained in both combined and separate orders. The subsequent city success left four. A player-wide success cleared those four. | Keep independent player responsibility. A returned city can establish its own result. Only proof covering all the player's required work can settle the wider request. |
+
+**Acceptance criteria for a future change.** Require a matching consumer, active delivery epoch, current ticket and exact holder or departure identity. Existing Store cleanup must have completed for that owner and all required dependent work must be accounted for. Missing lookup, bare reused city ID, new-city success, elapsed time or a diagnostic code is insufficient. Keep [existing coverage requirements](../Architecture/Specialization_v0.1_Architecture.md) for earlier held tickets, including full accepted network proof and matching holders. A replacement alone proves no settlement.
+
+First compare combined and separate delivery using the same existing traversal. Check independent failure, actual withdrawal, incomplete exit, identity reuse, reentry and unvisited dependents. Preserve costs, writes, work counts and first causes with diagnostics removed. If existing evidence cannot establish independent completion, keep the hold and return for review. No new recurring scan, retry, timeout, saved field or acknowledgement policy has been implemented.
 
 <a id="b635-delivery"></a>
 ### Global district notification diagnostics (B635.663 · S1331)

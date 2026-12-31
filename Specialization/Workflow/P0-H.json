@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1331",
+    "status": "S1332",
     "runtime": "B635.663 / modinfo663",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B635.663 verified in CurrentGameplay. Compare the two local profiles and present the notification confirmation proposal. Keep B632.660 installed. No change to acknowledgement, resampling or retry.",
+  "goal": "Review the notification acknowledgement proposal in Status #b635-confirmation-proposal. Keep B632.660 installed. B635.663 verified locally. Further implementation and any switch require Owner authorization.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Package checks and notification review (B635.663 · S1332)",
+      "reason": "Both B635 packages, comparisons across three builds, and a review-only proposal on acknowledgement by scope"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -854,6 +860,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1332 B635.663 LOCAL_SIMULATION_PASS. The 947 tested inputs match 8b9b96636c85. Five archive tests, 409/409 cases per profile twice, and 19 event orders compared on three builds. Scope proposal only. No installation.",
     "S1331 B635.663 LOCAL_SIMULATION_PASS. 255 focused checks, 630/630 CurrentGameplay, 13 hooks, twelve real consumers in groups and four collector rows. B632 ticket 436 lacks source and slot.",
     "S1330 B634.662 LOCAL_SIMULATION_PASS. 78 focused and 625/625 CurrentGameplay checks. The native field is unknown.",
     "S1329 B633.661 LOCAL_SIMULATION_PASS. 947 tested files matched edef60171ff4. Five archive checks plus 404/404 cases per profile on build and verification. B632 stays installed. See Status #b633-packages.",
@@ -981,12 +988,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b635-delivery",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b635-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b635-delivery",
       "accepted_design": "D0080",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "Keep B632.660 installed. On a later switch check district delivery origin and refusal during ordinary play alongside the B633 and B634 observations. No forced scenario.",
+      "native_validation": "Temporary B632.660 still matches 322 files. After a separate authorized switch check the B633 interfaces, city details during network revalidation and B635 district diagnostics in ordinary play. See Playtest Backlog #current-playtest.",
       "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }

@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1331 D0080 A0234. B635.663 preserves global district origin and audit refusal through production and optional diagnostics. See Status #b635-delivery. B632.660 stays installed.",
+  "source_review": "S1332 D0080 A0234. Both B635.663 packages verified locally. The scoped acknowledgement proposal awaits Owner review. See Status #b635-packages. B632.660 remains installed.",
   "source_runtime": "B635.663 / modinfo663 develop, 322 files.",
   "tested_source_snapshot_sha256": "d9c578ae8a0a1e191c3f97a5585580e34480ccb4b98a50c62252d9a6e4e2392b"
 }
