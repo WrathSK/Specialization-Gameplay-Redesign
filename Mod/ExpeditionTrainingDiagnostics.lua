@@ -515,17 +515,16 @@ function M.BindGameplay(P,out)
  local function listen(role)return SPCSafeCallbacks.OpenTrace(M,P,role)end
  local delivery=listen('FACT_DELIVERY')
  if delivery then
-  out.FactDelivery=function(phase,consumer,epoch,ticket,batch,owner,city,cause,held,reason,related,districtEvent)
-   local code,unavailable
+  out.FactDelivery=function(phase,consumer,epoch,ticket,batch,owner,city,cause,held,reason,related,districtEvent,unavailablePlayer)
+   local code
    if reason then
     local message=reason:match('^[^\r\n]*')
     code=message:match('([A-Z][A-Z0-9]*_[A-Z0-9_]+)') or 'READ_ERROR'
-    unavailable=message:match('^FACT_OWNER_UNAVAILABLE player=(%d+)$')
    end
    delivery('FACT_DELIVERY',{phase=phase,deliveryConsumer=consumer,deliveryEpoch=epoch,deliveryTicket=ticket,
     deliveryBatch=batch,owner=owner,city=city,deliveryScope=city and 'CITY' or owner and 'PLAYER' or 'GLOBAL',
     deliveryCause=cause,heldCount=held,reason=code,relatedTicket=related,
-    districtEvent=districtEvent,unavailablePlayer=unavailable})
+    districtEvent=districtEvent,unavailablePlayer=unavailablePlayer})
   end
  end
  out.IndustryHistory=listen('INDUSTRY_HISTORY')

@@ -71,12 +71,7 @@ class AutomaticMeaningTests(unittest.TestCase):
           end
           local priorAdjacency,priorDialogue=...
           if priorDialogue then SPCDialogue.Start(P,shared)
-          else
-            shared.LegacyCleanup.RegisterPostCleanup=function(name,fn)
-              assert(name=='Dialogue' and type(fn)=='function')
-            end
-            SPCGreatWorkFacts.StartDialogueTransport(P,shared)
-          end
+          else SPCGreatWorkFacts.StartDialogueTransport(P,shared) end
           dialogue=shared.Dialogue
           if priorAdjacency then SPCGWAdjacency.Start(P,shared,{retired=true})
           else assert(SPCGWAdjacency==nil and not shared.GreatWorkAdjacency) end

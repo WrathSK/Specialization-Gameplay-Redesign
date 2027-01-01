@@ -124,9 +124,9 @@
       "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "fd033c81eeb66a5df8f3b305f1350c4bfbcc048b8e332879a0debf35d1febbef",
+      "sha256": "f61df273bc136dbd54e4afa9c65befc7fab7b7991aa59391d29a6f7ec39d56b5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Return each requested visit's result, including verified no-op and withdrawal. Discard the partial map on traversal failure. See Status #b636-city-results."
+      "provenance": "B637.665 · Preserve the per-city result and pass the global slot as a separate fourth return value. See Status #b637-audit-closeout."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -149,9 +149,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "421aa305bcf9912538d56106679412b7f9cf7156400ff690629b2389fc43bf5e",
+      "sha256": "3fb43f088a6094930ac459da10bfed31696af7cf0020b1ab68e4c6498e5da292",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Return the completed city's fact identity or refusal without a second read. Preserve the gallery and carrier lifecycle. See Status #b636-city-results."
+      "provenance": "B637.665 · Preserve the per-city result and pass the global slot as a separate fourth return value. See Status #b637-audit-closeout."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "7548353ec2f0404410fd04ae7c3e2d2232ec599fb1c9070a13ae25bb3ba78db6",
@@ -159,9 +159,9 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/CultureNetwork.lua": {
-      "sha256": "4de9d511058413b3fc366a8148be09bf910a9ec4ac09c0b9b72ca9f86c3d7523",
+      "sha256": "5fc66ad3f4a22071bbf440da0ca88a96084dd760109c24b1d282e6d654571a90",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/CurrentSpecializationFacts.lua": {
       "sha256": "f08ccc031c6c4829369c375ee2af1837849ee5c87c17dba3370fe67a4000f859",
@@ -463,9 +463,9 @@
       "provenance": "B587.615 D3.2. Own UI error headers and retain the existing deduplication budget. S1259."
     },
     "Mod/DialogueEffects.lua": {
-      "sha256": "67d9d66e175963c217e27ec31af7e3e951ec56a72de434818261ecaec547f133",
+      "sha256": "f7eac597e1e8a68a53830b2d5340f78ac98d0ba226677646adc5037801e46e84",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B637.665 · Remove initialization of the retired override fields. The legacy writer remains retired. See Status #b637-audit-closeout."
     },
     "Mod/DialogueProjectModel.lua": {
       "sha256": "8909380cdeeac6ded73eb144a6e9cf34ed89d3d025c3bb0c20bea772bdd940b8",
@@ -532,9 +532,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ExpeditionTrainingDiagnostics.lua": {
-      "sha256": "8efe0d3d7effd0f9da27a5005b00e9f65e5f6445e7463347f4a3281a384c9fe1",
+      "sha256": "c801c1d63411404ecbe759b2c00b20f94c79623e19824ac9a306d3be086490c7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Report the supplied slot without inferring a player from the reason text. See Status #b637-audit-closeout."
     },
     "Mod/GPPReadout.lua": {
       "sha256": "94e5f5543a50a751bb64c1bce17fb9d141cebb5e32d356b721f002a43364c243",
@@ -552,9 +552,9 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     },
     "Mod/GreatWorkFacts.lua": {
-      "sha256": "fb102d4ec2f857afb3a79750e65d8706a6469429ff6a1ca36445bb378deca3a5",
+      "sha256": "ffd6187089c62ea8e1ef3464fd5cb783767ecebd084d0697b4baa2410a957236",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B637.665 · Retire the carrier-test override callback and retain load cleanup and the return reset. See Status #b637-audit-closeout."
     },
     "Mod/IndustryHistory.lua": {
       "sha256": "c86f0e5f1155112047fb2c64625dde780e4db8a87f40f9d8c16bca498c5a8e4f",
@@ -563,9 +563,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B348_Refactor_S8b8.md"
     },
     "Mod/IndustrySupport.lua": {
-      "sha256": "d16aef5a71aac6f745bd7480cbb60e2a68d979bfc16cf1f847cd4c81a8fd8453",
+      "sha256": "23fe2254770c623c44042e8ba88b3f4df36d8e757bb70832740b036f404953bd",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/IndustryWonderEffects.lua": {
       "sha256": "cc80abb2b8834265c2000b0a89243b27b4449686de5f67f986de6d6066ec7ddc",
@@ -595,14 +595,14 @@
       "provenance": "B566 management capacity cutover or build identity; S1212."
     },
     "Mod/Lv2GPP.lua": {
-      "sha256": "111f322ab3bd484c619ca43dfb6abffb5dfb57fa20ae3935c0f65a72e4a11a5a",
+      "sha256": "b7fe117e64e2ff70c0d2d6a2c926a67d3ea3b4ccdb496f3360e02cfd499bb6f8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/Lv2Housing.lua": {
-      "sha256": "193ee39ea1eebff2027cbc7027b71c6514c63ca158db88ac898d75c9a1381a68",
+      "sha256": "e8ed3b7e8a03b164567edb20d10a711d3e8caf02b79a430cae4b8946c260a479",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/Lv4CopyRead.lua": {
       "sha256": "5a20cac6a0085c459ba564e12d2ed6f579148ec52c437cf3a077cd6b1de27be9",
@@ -660,9 +660,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/ResearchApply.lua": {
-      "sha256": "300630a6cc5de5807daf73341d46b419f372a69b11b5f8207a9dfe5e978e80b9",
+      "sha256": "7519fd4dd552b03b721a41b3356c55aabb293afa104e4b51268279b52883026d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/ResearchApplyModel.lua": {
       "sha256": "8d456b953c09febeec5ac876053fb307f04f3495a05cb43f87032838b8a40191",
@@ -670,9 +670,9 @@
       "provenance": "B605.633 6C–D. Check native worker counts in both paths and restrict Applied Research to its own inputs. S1279."
     },
     "Mod/ResearchChair.lua": {
-      "sha256": "ac9187b045972d9929346acf63bed37acc044f68c863a7aa9555e9d238516fcc",
+      "sha256": "3bd8728bf20637088b8c4ef3368b323b7095f515b8edadc8b493350426cba738",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/ResearchChairModel.lua": {
       "sha256": "749f36977835073e1109e5a7dcc55ad61fd6b61f4d938ee9bf26593a9f245500",
@@ -681,9 +681,9 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Architecture/v2/P0_D3_Research_Chair.md"
     },
     "Mod/ResearchExchange.lua": {
-      "sha256": "e477b39bfaf60540e338935ee8e22d5f6bc6665540014872f5bac9f6a83cc991",
+      "sha256": "036b729bd1eefd8ff4ad9334c037fd7f55f48334921bb3bd2c59923cb3f0cb7a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/ResearchCross.lua": {
       "sha256": "4f1b9492338121a236ef4ff617f0fad0f91e921001e3df345402e427895c7bf5",
@@ -727,9 +727,9 @@
       "provenance": "B607.635 7A. Bound Exchange delivery and use one Manuscript balance for each mutation. S1281."
     },
     "Mod/ResearchSupport.lua": {
-      "sha256": "f9bd21725b5db8c61bcaec806d3f4f52dfc5c905ec2e1447c340522f507ae7aa",
+      "sha256": "e53b97a4b76b76b0ae442d7842a12957de5768ff6e3cf4c35e7013f49a1d303e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Pass the unavailable player separately on ordered district refusals. Keep existing audit scope and outcomes. See Status #b637-audit-closeout."
     },
     "Mod/ResearchTradition.lua": {
       "sha256": "a7645393beab985282a474805375f7249254079d47c0ef6b41ffad3434950e38",
@@ -763,9 +763,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "32beef729d8135c01a85737fabaabf3b23bcecd7f38a73e9e5656da8f41ed613",
+      "sha256": "c67f42e83f6a378577d0accaa9261ebf0e1c14d97d6c943a5f9e8b993110f364",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Forward per-call results and preserve each requested city outcome independently of diagnostic state. See Status #b636-city-results."
+      "provenance": "B637.665 · Return the player slot only with the first global gate refusal in owner and target audits. Preserve city results. See Status #b637-audit-closeout."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "a10ba95cee53f93687ca58af089ab36ccbb0dc16ab1ee83bc72473da3c7c1d8b",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "b0aad97b3a1ecdf1b501408142f5de49e977c9e740e1109bb3176494fff49e7d",
+      "sha256": "4195cd56e7ce23ce63e9e4aa3b19d020b3ee456c0e7f3ee9b81c65beee441e4b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Advance modinfo to 664. File inventory and actions are unchanged. See Status #b636-city-results."
+      "provenance": "B637.665 · Advance the manifest to 665. Preserve the file set and actions. See Status #b637-audit-closeout."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1392,9 +1392,9 @@
       "provenance": "B271 authorized bounded diagnostics or explicit internal-carrier Pillage=0 decision. Local checks only; not deployed."
     },
     "Mod/RuntimeComposition.lua": {
-      "sha256": "b82d8f0e3acfa1841114ce93e30f21b51e027b7755b563ff0f3ca3e108a3dcfe",
+      "sha256": "197c5fb7b73186e1468a33297b932133956213ff87e879f89b5bc7447ed0d0e0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B597.625 Reserve and guard direct destruction duties during startup. S1270."
+      "provenance": "B637.665 · Remove only the retired post-cleanup registration guard. Keep runner and Store guards. See Status #b637-audit-closeout."
     },
     "Mod/SafeCallbacks.lua": {
       "sha256": "1e9fdf2e72bfade3fd566d8c390486f806d54822aabcfaf57c8d7df4fd6843a7",
@@ -1408,14 +1408,14 @@
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
-      "sha256": "da11afaa79903fb882ef33e7368d65cca440bf3df343d9a878d776e241ad0465",
+      "sha256": "ec41850ccbbf7cea06cc5880c64d37fd5e8b31638bc1171825561563b3cf6fe9",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B637.665 · Keep a bounded optional hook without vetoing publication. Record the first cause and slot and pass them to the optional listener. See Status #b637-audit-closeout."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "3d1717b1c9856e983ef885ea38ddc8ce66039d22ec585d40588ca7320719678c",
+      "sha256": "d73427ababd01203523818204e5ae2d0f045d644ea92293c50a982bd79e9afb5",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Use matching current city results on a refused combined Culture audit. Keep existing global, network and older delivery rules. See Status #b636-city-results."
+      "provenance": "B637.665 · Keep the bare reason and forward the global refusal slot independently of requested city results. See Status #b637-audit-closeout."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1500,9 +1500,9 @@
       "provenance": "S1134 B534. Ten remaining exact city-exit responsibilities."
     },
     "Mod/LegacyCleanup.lua": {
-      "sha256": "67c707b0b16f2c3e362d86fe9956db4aae9f4ceb3f66fe5a726e84c6204a7348",
+      "sha256": "fd75757bcfa6bfcb428db574d028ecab222a3d21bfcaf147023c8b412f3791e8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1134 B534. Great Work independently cleans on its existing lifecycle boundaries."
+      "provenance": "B637.665 · Complete Dialogue using the exact physical readback and existing Store proof. Remove obsolete post registration. See Status #b637-audit-closeout."
     },
     "Mod/DevelopmentInvestmentTargets.lua": {
       "sha256": "0af2689c6ae0e01b5f9e50683da32a19f1499f10b1ae7c7d566ee3b5c9b119f8",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "2a74083c0c5c0a3447cacca14a12404d43fb7679628829c68106c16f793b2396",
+      "sha256": "483b2cc0c5d1f32277369a8fa848dc2886121786b8e6761a93fda74af07bc6fe",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B636.664 · Advance the Gameplay version to match the manifest. See Status #b636-city-results."
+      "provenance": "B637.665 · Advance the Gameplay version to match the manifest. See Status #b637-audit-closeout."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1333 D0080 A0234. B636.664 attributes current city results for Aesthetic and Meaning. The wider proposal is deferred. See Status #b636-city-results. B632.660 remains installed.",
-  "source_runtime": "B636.664 / modinfo664 develop, 322 files.",
-  "tested_source_snapshot_sha256": "7d1f473a8da3ff8425fdf54d81d448e36162915020632b18957661932a79768c"
+  "source_review": "S1334 D0081 A0235. B637.665 separates unavailable player slots from refusal codes and retires the obsolete Dialogue test callback. Insight selects randomly among eligible technologies. See Status #b637-audit-closeout. B632.660 remains installed.",
+  "source_runtime": "B637.665 / modinfo665 develop, 322 files.",
+  "tested_source_snapshot_sha256": "b9bf36c78687c3cb1483db39045d68a75c17a462baf1f0db69cd3ad5e54b9a5d"
 }

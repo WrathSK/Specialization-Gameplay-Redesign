@@ -256,7 +256,7 @@ function SPCLegacyCleanup.Start(P,shared)
  local store=assert(shared.CityProgressionStore,'LEGACY_STORE_UNAVAILABLE')
  assert(type(store.IsExitCurrent)=='function'and type(store.ExitCompleted)=='function','LEGACY_EXIT_PROOF_UNAVAILABLE')
  local d={};shared.LegacyCleanup=d
- local keys=SPCLegacyCleanupCatalog.Keys();local runners,posts={},{}
+ local keys=SPCLegacyCleanupCatalog.Keys();local runners={}
  local ledger=setmetatable({},{__mode='k'}) -- values contain no ticket, function or native object
  local requiresRunner={Lv3Support=true,Lv3Effects=true}
  local function text(value)local ok,s=pcall(tostring,value);return ok and type(s)=='string'and s:sub(1,180)or'LEGACY_GROUP_FAILED'end
@@ -272,9 +272,6 @@ function SPCLegacyCleanup.Start(P,shared)
  end
  function d.RegisterRunner(key,fn)
   assert(requiresRunner[key]and type(fn)=='function'and not runners[key],'LEGACY_RUNNER_REGISTRATION_INVALID');runners[key]=fn
- end
- function d.RegisterPostCleanup(key,fn)
-  assert(key=='Dialogue'and type(fn)=='function'and not posts[key],'LEGACY_POST_REGISTRATION_INVALID');posts[key]=fn
  end
  local function read(c,loss,ticket,slot,fn)
   local ok,value=pcall(fn);current(c,loss,ticket,slot)
@@ -324,9 +321,6 @@ function SPCLegacyCleanup.Start(P,shared)
      current(c,loss,ticket,slot);P.RemoveBuilding(buildings,v.id);current(c,loss,ticket,slot)
      assert(read(c,loss,ticket,slot,function()return P.HasBuilding(buildings,v.id)end)==false,'LEGACY_REMOVE_UNCONFIRMED')
     end end
-   end
-   if key=='Dialogue'then
-    local post=assert(posts[key],'LEGACY_POST_UNAVAILABLE');assert(post(c,loss)~=false,'LEGACY_POST_UNCONFIRMED');current(c,loss,ticket,slot)
    end
   end)
   s.running[key]=nil

@@ -3,8 +3,17 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0080
+Latest Accepted Design Revision: D0081
 Document State: ACCEPTED
+
+## Accepted D0081 — 2027-01-01
+
+负责人确认[洞见突破](Research.md#洞见突破)的多候选规则。若多项直接后续科技同时符合条件，游戏等概率随机完成其中一项。此次将 D0068 的暂定选择方式确认为正式规则。候选条件、每次最多突破一项、按准备先后消耗和连续突破均不变。
+
+Accepted Spec SHA256: `808ad45427672100d4d1067bf2b03a0dd4a20f7c090bdde1ea1b20e474ddf165`
+- [Research D0081](Content/Research_D0081.json) SHA256 `9da4fb18daa18ff6b3d418f7ef648c6156efbf27aefdab3905b47c1d756f87f2`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4ac1a40bde09b9394a6dd2ee6452c46b6f401ba6/Specialization/Design/Specialization_v0.1_Design_Spec.md)
 
 ## Accepted D0080 — 2026-12-29
 

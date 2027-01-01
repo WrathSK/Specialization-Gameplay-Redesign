@@ -190,7 +190,7 @@ class Breakthrough(unittest.TestCase):
         self.check('''
 local c=S.city(1);S.setup();S.ready(c);S.tech.boost[2]=true
 S.complete(1)
-assert(S.tech.has[2] and #S.tech.set==1 and S.tech.set[1]==2)
+assert(S.tech.has[2] and #S.tech.set==1 and S.tech.set[1]==2 and #S.rolls==0)
 assert(not S.prepared(c) and S.state(c).last.reason=='RMS_BREAKTHROUGH')
 assert(#S.notices==1 and S.notices[1].hash=='H:NOTIFICATION_SPC_INSIGHT_BREAKTHROUGH' and S.notices[1].summary:find('LOC_TECH_CURRENCY',1,true))
 assert(S.view(c).prepared==false and S.ledger().spent==1)
@@ -215,11 +215,15 @@ assert(S.prepared(c) and #S.tech.set==0)
 ''')
 
     def test_several_candidates_draw_one_in_index_order(self):
-        self.check('''
+        for roll, expected in enumerate((2, 3, 5)):
+            with self.subTest(roll=roll):
+                self.check(f'''
 local c=S.city(1);S.setup();S.ready(c);S.tech.has[4]=true;S.tech.has[6]=true
-S.tech.boost[2]=true;S.tech.boost[3]=true;S.tech.boost[5]=true;S.roll=1
+S.tech.boost[2]=true;S.tech.boost[3]=true;S.tech.boost[5]=true;S.roll={roll}
 S.complete(1)
-assert(S.rolls[1]==3 and S.tech.set[1]==3 and #S.tech.set==1 and not S.tech.has[2] and not S.tech.has[5])
+assert(#S.rolls==1 and S.rolls[1]==3 and #S.tech.set==1 and S.tech.set[1]=={expected})
+for _,id in ipairs({{2,3,5}})do assert((S.tech.has[id]==true)==(id=={expected}))end
+assert(not S.prepared(c) and S.ledger().spent==1 and #S.notices==1)
 ''')
 
     def test_fifo_and_chain_one_per_completion(self):

@@ -10,7 +10,7 @@ function SPCDialogueEffects.Start(P,shared)
  local store=assert(shared.CityProgressionStore);local legacy=assert(shared.Dialogue)
  local d={ready=false,busy=false,records={},errors={},changes=0};shared.DialogueEffects=d
  legacy.retired=true -- Disable old/manual writers even if new initialization fails.
- legacy.off={};legacy.test={};legacy.carrierTest=nil;legacy.meaningOverride=nil;legacy.meaningQualification=nil
+ legacy.off={};legacy.test={}
  local owned,ids,eras,ownedIndex={},{},{},{};local coverage;local max=0
  for row in GameInfo.Eras()do eras[row.EraType]=true;max=max+40 end
  -- At most one receipt per loaded Game Era, each adds 5*X with X<=8.

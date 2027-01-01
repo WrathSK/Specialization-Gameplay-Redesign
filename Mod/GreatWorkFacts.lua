@@ -533,17 +533,6 @@ function F.StartDialogueTransport(P,shared)
  if transfer and transfer.Add then transfer.Add(function()
   d.samples={};d.paired={}
  end)end
- local function exitPost(c,loss)
-   local t=d.carrierTest
-   if t and t.owner==loss.origin.owner then
-    -- Exit has already proved its exact target. Drop only the matching hold.
-    local h=d.meaningOverride
-    if h and h.reference==t.reference and h.city==loss.origin.cityID then
-     d.carrierTest=nil;d.meaningOverride=nil;d.meaningQualification=nil
-    end
-   end
- end
- assert(shared.LegacyCleanup,'LEGACY_CLEANUP_UNAVAILABLE').RegisterPostCleanup('Dialogue',exitPost)
  if shared.CityProgressionStore then
   shared.CityProgressionStore.RegisterReturn('Dialogue',function()
    d.generation=d.generation+1

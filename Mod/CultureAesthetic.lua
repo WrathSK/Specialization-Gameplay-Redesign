@@ -190,7 +190,7 @@ function M.Start(P,shared)
  local function audit(scope,taking)
   local live={}
   local results=taking and scope and scope.requested and {} or nil
-  local done,reason=SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
+  local done,reason,_,unavailablePlayer=SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
    local accepted,first=true
    local ok,why=pcall(function()
     local collection=assert(player:GetCities(),'AE_CITIES_UNKNOWN')
@@ -214,7 +214,7 @@ function M.Start(P,shared)
    if not ok then results=nil end
    return ok and accepted,first or d.error
   end,taking)
-  return done,reason,results
+  return done,reason,results,unavailablePlayer
  end
  d.Audit,d.MarkAudit,d.FlushAudit,d.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,d,'CultureAesthetic',audit,{receipts=true})
  local reasons={PALACE='宫殿',WONDER='奇观',INTERNAL_OR_TECHNICAL='内部载体',UNREVIEWED_BUILDING='未审对象',

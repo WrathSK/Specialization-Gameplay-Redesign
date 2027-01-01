@@ -123,7 +123,7 @@ HD标准四级学院建筑链、专家满员时，与合并前两项之和对照
 - B的尤里卡已经触发；
 - B尚未完成，且当前可以研究。
 
-**自动完成。** 有满足条件的B时，游戏自动完成其中一项，并消耗一份“已准备”，不需要玩家选择。多项同时满足时随机选一项（暂定）。没有满足条件的B时，“已准备”保留，继续等待。
+**自动完成。** 有满足条件的B时，游戏自动完成其中一项，并消耗一份“已准备”，不需要玩家选择。多项同时满足时，游戏等概率随机选择其中一项。没有满足条件的B时，“已准备”保留，继续等待。
 
 **一次完成最多一次突破。** 即使有多座城已准备，一项科技完成也只触发一次突破。其余“已准备”继续等待以后的科技完成，包括刚由突破完成的那项科技：它和其它科技一样会触发下一次检查。因此多座城同时准备时可以接连突破，但每次突破各消耗一份“已准备”，不会一次消耗多份来完成全部候选。
 
@@ -194,7 +194,6 @@ D沿用共同定义，不按环境另行归一。先把全部D相加，再乘K�
 - 用户提出以后考虑跨学科研究改用D，仅是未来审查项，尚未替换基础相邻输入。
 - 学术传统跨Owner归属已明确随城；缺失／损坏历史不能用当前回合猜补，初始化／迁移和接口仍需技术适配。其它科研长期记录不由本条类推；新旧存档支持见Status。
 - 科研网络两项效果的英文正式名称待定。现有学术协作采用上文所述的整数实现，其他承载方式的小数精度仍待验证。
-- 洞见突破：多项满足时随机为暂定。
 - 科研基础设施与学术主持已由D0069合并，见[接受记录](Design_ChangeLog.md#accepted-d0069--2026-12-05)。洞见突破技术可行性见[调查报告](../Reports/Technical/Investigations/Insight_Breakthrough/Feasibility_Report.md)，进度设满即完成的时机等仍待实机检查。
 
 旧人口科技、三级5F5P、旧四级专家城市百分比和所有非学院Actual复制均已被取代，不与当前能力叠加。设计接受、技术验证及实际游戏通过是不同状态。
@@ -203,7 +202,7 @@ D沿用共同定义，不按环境另行归一。先把全部D相加，再乘K�
 
 [返回Design导航](README.md)。本页呈现正式规则及明确标出的临时例外，不是独立Design权威。
 
-- [科研正式内容](Content/Research_D0078.json)：全部机构、能力、九领域、传统与洞见突破合同。
+- [科研正式内容](Content/Research_D0081.json)：全部机构、能力、九领域、传统与洞见突破合同。
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：RES及仍有效的NET-RC-001至005、OPEN-06；[Shared](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Shared_D0042.json)统一解释旧D用语。
 - [A–D生命周期接受](../Historical/Design/Reviews/Long_Term_State_D0040_Review.md)：学术传统跨Owner随城，身份暂停和数值保持。
 - [学以致用修订](../Historical/Design/Reviews/Research_D0030_Review.md)、[传统身份暂停](../Historical/Design/Reviews/Boundary_D0031_Review.md)、[接受记录](Design_ChangeLog.md)。旧Review的无上限V或领域数量算法不覆盖当前内容。

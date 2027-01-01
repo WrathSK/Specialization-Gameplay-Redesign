@@ -1,26 +1,46 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1333
-Implementation Build: develop B636.664 / modinfo664. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0234
-Design Revision Reviewed: D0080
-Latest Accepted Design Revision: D0080
-Design Sync State: D0080_NETWORK_PRESENTATION_ACCEPTED
+Status Revision: S1334
+Implementation Build: develop B637.665 / modinfo665. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0235
+Design Revision Reviewed: D0081
+Latest Accepted Design Revision: D0081
+Design Sync State: D0081_INSIGHT_RANDOM_SELECTION_ACCEPTED
 Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [B636](#b636-city-results) corrects the attribution of city receipts for Aesthetic and Meaning in a combined player audit. The [wider acknowledgement proposal](#b635-confirmation-proposal) is deferred. |
-| Source and installation | Develop is [B636.664 / modinfo664](#b636-city-results). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B637](#b637-audit-closeout) closes H2 and H3 and records the Owner's [Insight decision](../Design/Research.md#洞见突破). [B636](#b636-city-results) remains in effect. The [wider acknowledgement proposal](#b635-confirmation-proposal) is deferred. |
+| Source and installation | Develop is [B637.665 / modinfo665](#b637-audit-closeout). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Stop after B636. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Stop after B637. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b637-audit-closeout"></a>
+### District refusal details and Dialogue exit cleanup (B637.665 · S1334)
+
+**2027-01-01 · Owner-approved H2 and H3.** [D0081](../Design/Design_ChangeLog.md#accepted-d0081--2027-01-01) confirms random selection among eligible technologies. The [existing writer](../../Mod/ResearchManuscriptProjects.lua) draws once for multiple choices and spends the earliest eligible preparation. No change to research mechanics or the [deferred H1 proposal](#b635-confirmation-proposal).
+
+**Runtime Impact Contract.** Carry the first unavailable player separately from the refusal code across the two existing traversals, the district consumers, the [bindings](../../Mod/FactConsumerBindings.lua) and [delivery registry](../../Mod/FactChanges.lua). Preserve the production cause without an observer. The optional district hook name cannot reject a publication. Keep B636's city results, scope, eligibility, receipt ownership and wake conditions unchanged. No extra traversal, shared mutable output, retry, save field or effect write.
+
+Retire the old carrier test's sole post-cleanup callback and its registration. [LegacyCleanup](../../Mod/LegacyCleanup.lua) still removes the exact Dialogue buildings and confirms their absence on the departing city. Keep the independent load cleanup, sample reset on return, Store exit proof, guarded runners and physical failure path. Use L3 checks for shared notification delivery and confirmed exits (T01, T05, T06, T08). Compare first causes, mixed scopes, observer removal, real cleanup failure and recovery, return under a new ID and idle work.
+
+**H2.** [B632](#b635-delivery) lacked the global hook and the refused slot. Keep both. The second audit result is now the stable code `FACT_OWNER_UNAVAILABLE`. The fourth carries the slot separately when a global traversal reports that cause. Only the production error log formats them together. The observer no longer infers a player from text. A district label outside the bounded token format is omitted at publication. Business validation, including the required cause, still fails fast.
+
+- [Tests](../../DevelopmentTests/test_fact_delivery_resolution.py) exercise twelve district consumers. On B636 a simulated unknown slot changed the code. The observer inferred slot 77 from an injected message and missed a separately supplied zero. An injected malformed label prevented publication. Actual hooks supply constant names. These tests do not identify the B632 slot or show a native malformed label.
+- On B637 unavailable, excluded and known owners retain their previous delivery outcomes. In both traversal paths an earlier city failure takes precedence over a later unknown slot. The four-writer fixture holds four global obligations, adds no idle deliveries and clears them on confirmed global coverage. With no observer, a throwing observer or a working one, the work counts and production evidence agree. The outstanding native observations on 307, 436 and 496 remain separate.
+
+**H3.** Both B636 packages contained the first-city-ID comparison. Only old tests populated the override. Current production has no writer for it. [The transport](../../Mod/GreatWorkFacts.lua) no longer registers a post-cleanup callback. Keep its load dependency and return callback. The [production wiring tests](../../DevelopmentTests/test_refactor_s8c5c.py) now supply the normal observer surface and include the two startups added in B580 and B582. The old override tests use the published B636 modules.
+
+Injected early and late transport failures no longer hold a completed physical exit. In the nine-era fixture the exit removed 283 exact buildings, including 12 Dialogue buildings, and reset two plot flags. In a second loss after a return under another ID, an unknown readback kept the exit pending. Confirmation completed it without repeating the removal. Neither injection is a reported game incident.
+
+**Verification · LOCAL_SIMULATION_PASS.** The [Insight tests](../../DevelopmentTests/test_research_manuscript.py) exercised all three draw indexes, one draw and one preparation per choice, a single candidate without a draw and FIFO chains. No native distribution or timing claim. The focused delivery, cleanup, transport and research selection passed 90/90. With the [read-only setup](../../DevelopmentTests/README.md#current-gameplay-regression) and B413 HD input, `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed all 638 prior cases and nine additions on 2,099 Lua 5.1 instances (Python 3.14.8, Lupa 2.8), no skips, stable inputs and no widened static alarms. Local evidence `local/refactor/CurrentGameplay-3a6d0b113113436484feb3f84d022ba2/closure.json`. Tested 947-file SHA-256 `b9bf36c78687c3cb1483db39045d68a75c17a462baf1f0db69cd3ad5e54b9a5d`. B632.660 still matches all 322 installed files.
 
 <a id="b636-city-results"></a>
 ### City results in combined Culture audits (B636.664 · S1333)

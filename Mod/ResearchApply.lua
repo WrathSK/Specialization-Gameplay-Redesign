@@ -79,12 +79,12 @@ function M.Start(P,shared)
    {observedRemoval=true,removeError='AP_REMOVE_FAILED',createError='AP_CREATE_LOCATION_FAILED'},function()data.changes=data.changes+1 end)
  end
  local function audit(scope,taking)
-  local ok,accepted,reason=pcall(function()
+  local ok,accepted,reason,_,unavailablePlayer=pcall(function()
    validate();data.definitionError=nil
    return SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
   end)
   if not ok then data.definitionError=tostring(accepted)end
-  return ok and accepted,data.definitionError or reason
+  return ok and accepted,data.definitionError or reason,nil,unavailablePlayer
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchApply',audit,{receipts=true})
  function data.Describe(pid,c,detail)

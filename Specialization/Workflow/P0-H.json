@@ -3,22 +3,22 @@
   "batch": "P0-H",
   "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
-    "design": "D0080",
-    "research": "D0078",
+    "design": "D0081",
+    "research": "D0081",
     "industry": "D0074",
     "culture": "D0079",
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0234",
-    "status": "S1333",
-    "runtime": "B636.664 / modinfo664",
+    "architecture": "A0235",
+    "status": "S1334",
+    "runtime": "B637.665 / modinfo665",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B636.664 is complete locally. Keep B632.660 installed. The broader confirmation proposal is deferred. Further implementation, a switch or promotion requires separate Owner authorization.",
+  "goal": "B637.665 closes H2 and H3. Keep B632.660 installed. The broader confirmation proposal remains deferred. Further implementation, a switch or promotion requires separate Owner authorization.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,19 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### District refusal details and Dialogue exit cleanup (B637.665 · S1334)",
+      "reason": "Scope of H2 and H3, production evidence, physical exit ownership and D0081 verification"
+    },
+    {
+      "path": "Specialization/Design/Content/Research_D0081.json",
+      "kind": "json",
+      "selector": "/abilities/5",
+      "expected_id": "RES_L4_INSIGHT",
+      "reason": "D0081 confirms one random choice among eligible direct successors. Preparation consumption and chaining are unchanged."
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -448,19 +461,19 @@
       "reason": "Current ACTIVE, allocation and withdrawal"
     },
     {
-      "path": "Specialization/Design/Content/Research_D0078.json",
+      "path": "Specialization/Design/Content/Research_D0081.json",
       "kind": "json",
       "selector": "/abilities/1",
       "reason": "RES_L3_CROSS current eligibility"
     },
     {
-      "path": "Specialization/Design/Content/Research_D0078.json",
+      "path": "Specialization/Design/Content/Research_D0081.json",
       "kind": "json",
       "selector": "/abilities/2",
       "reason": "RES_L3_APPLY current eligibility"
     },
     {
-      "path": "Specialization/Design/Content/Research_D0078.json",
+      "path": "Specialization/Design/Content/Research_D0081.json",
       "kind": "json",
       "selector": "/base_effects/0",
       "reason": "Shared specialist support and level I eligibility"
@@ -514,7 +527,7 @@
       "reason": "CUL_L4_EXPEDITION qualification and unchanged effect inputs"
     },
     {
-      "path": "Specialization/Design/Content/Research_D0078.json",
+      "path": "Specialization/Design/Content/Research_D0081.json",
       "kind": "json",
       "selector": "/abilities/3",
       "reason": "RES_L4_INFRA qualification and unchanged effect inputs"
@@ -712,7 +725,7 @@
       "reason": "Contribution, self effects, reception, costs and D0080 city presentation"
     },
     {
-      "path": "Specialization/Design/Content/Research_D0078.json",
+      "path": "Specialization/Design/Content/Research_D0081.json",
       "kind": "json",
       "selector": "/contracts/network_effect",
       "reason": "Research Guidance recipients and Academic Exchange sources"
@@ -755,6 +768,7 @@
     }
   ],
   "dependencies": [
+    "B637. The existing owner and target traversals report an unavailable slot with the first global refusal. District writers and bindings pass it separately to FactChanges and optional observation. Physical Dialogue exit stays with LegacyCleanup.",
     "B636. FactChanges retains receipt ownership. Aesthetic and Meaning return the requested results of one player traversal through RuntimeWork. Bindings match any Store identity using existing EffectiveFacts values. Only the same batch can use the city results.",
     "B635. DistrictCompleteness reports the latest global hook through FactChanges. RuntimeWork and its audit wrappers pass the refusal from existing reads. Optional diagnostics and offline collection only observe.",
     "B634. The city projection reads the existing four owner summaries and bridge once. Gameplay and NetworkPresentation use the existing production error log for caught exceptions.",
@@ -797,6 +811,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B637. Remove the sole post-cleanup hook for the retired carrier test. Keep exact removal, readback, load cleanup, return reset and failed runner guards. No change to the Insight writer.",
     "B636. Replace blanket refusal attribution for the two independent Culture writers. Keep the aggregate outcome, original first cause, effect writers, network witnesses and coverage rules.",
     "B635. The two existing owner traversals keep the original acceptance outcomes. Combined scopes, ownership, effect writes and receipt authority remain unchanged.",
     "B634. The detached reply no longer contains network exception text. Existing owners retain their own reasons. The original reply guard and UI actions remain.",
@@ -829,6 +844,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B637. No new confirmation, retry, persistence, eligibility or effect rule. No switch or promotion. The B632 global event and unavailable slot remain unobserved.",
     "B636. No departure discard, cross-batch acknowledgement, global or network confirmation change, extra lookup, retry, save change, effect change, installation or promotion.",
     "B635. No new subscription, read, retry, acknowledgement, saved field, replacement or promotion.",
     "B634. No change to effects, eligibility, actions, pending policy, reply limits, allocation or installation.",
@@ -869,6 +885,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1334 B637.665 LOCAL_SIMULATION_PASS. 647/647 CurrentGameplay and 90 focused cases. Global first-cause attribution, observer isolation, new-ID loss and readback, all three candidate indices and the single-candidate path. No new native claim.",
     "S1333 B636.664 LOCAL_SIMULATION_PASS. 638/638 CurrentGameplay, 16 orderings and seven focused cases with optional files removed. Six B635 orderings with false holds reproduced. No new native evidence.",
     "S1332 B635.663 LOCAL_SIMULATION_PASS. The 947 tested inputs match 8b9b96636c85. Five archive tests, 409/409 cases per profile twice, and 19 event orders compared on three builds. Scope proposal only. No installation.",
     "S1331 B635.663 LOCAL_SIMULATION_PASS. 255 focused checks, 630/630 CurrentGameplay, 13 hooks, twelve real consumers in groups and four collector rows. B632 ticket 436 lacks source and slot.",
@@ -998,12 +1015,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b636-city-results",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b637-audit-closeout",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b636-city-results",
-      "accepted_design": "D0080",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b637-audit-closeout",
+      "accepted_design": "D0081",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B632.660 remains installed. No dedicated B636 playtest. Check B633 interfaces, B634 city replies and B635 global diagnostics in ordinary play after a separately authorized switch.",
+      "native_validation": "B632.660 remains installed. No dedicated B637 test. Observe the B633 interfaces, B634 city replies and B635/B637 district diagnostics in ordinary play after an authorized switch.",
       "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }

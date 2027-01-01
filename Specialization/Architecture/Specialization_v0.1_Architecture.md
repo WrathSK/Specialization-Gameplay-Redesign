@@ -1,12 +1,12 @@
-# Specialization v0.1 Architecture — A0234
+# Specialization v0.1 Architecture — A0235
 
 Document Owner: Codex
-Architecture Revision: A0234
-Design Spec Synced Through: D0080
-Design Spec SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
-Latest Accepted Design Revision: D0080
-Latest Accepted Design SHA256: 69fd1ae3687dd040cb02037cdd29bd6cd8fe71d56488262107983cb6125ddeb1
-Sync Status: D0080_SYNCED_NETWORK_PRESENTATION
+Architecture Revision: A0235
+Design Spec Synced Through: D0081
+Design Spec SHA256: 808ad45427672100d4d1067bf2b03a0dd4a20f7c090bdde1ea1b20e474ddf165
+Latest Accepted Design Revision: D0081
+Latest Accepted Design SHA256: 808ad45427672100d4d1067bf2b03a0dd4a20f7c090bdde1ea1b20e474ddf165
+Sync Status: D0081_SYNCED_INSIGHT_RANDOM_SELECTION
 Implementation / live evidence: see Status CURRENT and Workflow/Authority.json; this document defines target contracts, not a parallel deployment ledger.
 
 ## CURRENT AUTHORITATIVE STATE
@@ -23,6 +23,7 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 | D0072, D0075–D0078 | [Route purposes, network contributions and reception](#网络与跨context数据), costs, research roles and published city details. |
 | [D0079](../Design/Design_ChangeLog.md#accepted-d0079--2026-12-27) | [Expedition training orders](#考察团训练期间失城) after permanent destruction. The existing team keeps its national place and may choose a new archive. |
 | [D0080](../Design/Design_ChangeLog.md#accepted-d0080--2026-12-29) | [City network presentation](#网络与跨context数据) and one reception action in two locations. |
+| [D0081](../Design/Design_ChangeLog.md#accepted-d0081--2027-01-01) | [Insight Breakthrough](../Design/Research.md#洞见突破) selects one eligible direct successor at random when several qualify. |
 
 ### Engineering principles
 
@@ -351,7 +352,7 @@ This accepted successor replaces B240 UNKNOWN-as-withdrawal and A0183's cold exc
 
 - [Lv2Housing](../../Mod/Lv2Housing.lua) counts the eligible district and each qualifying ordinary building individually, even within one Tier. Shared depth remains a separate fact.
 - [ResearchInfrastructure](../../Mod/ResearchInfrastructure.lua) implements the merged 科研基础设施 at level IV, providing 4 + D base Science per working Research specialist. The old separate Academic Chair ability is retired. The current internal name `ResearchChair` refers to [network guidance](#网络与跨context数据). Applied Learning uses the D0069 coefficient. See [Research](../Design/Research.md#四级科研深度) and the scoped [precision evidence](v2/README.md#收益应用与精度).
-- [ResearchManuscriptProjects](../../Mod/ResearchManuscriptProjects.lua) owns the player manuscript balance, reservation and one-turn 研究手稿 flow with city preparation records. A Great Scientist activation earns a manuscript. Earn and spend derive from a single ledger observation, compare it again before writing and verify the stored result. Each technology completion can consume the earliest confirmed eligible preparation for at most one direct successor. Never skip an unresolved earlier preparation to spend a later one. A resulting technology completion is a separate trigger. Confirmed loss or downgrade ends eligibility. The [choice among multiple candidates](../Design/Research.md#洞见突破) remains provisional.
+- [ResearchManuscriptProjects](../../Mod/ResearchManuscriptProjects.lua) owns the player manuscript balance, reservation and one-turn 研究手稿 flow with city preparation records. A Great Scientist activation earns a manuscript. Earn and spend derive from a single ledger observation, compare it again before writing and verify the stored result. Each technology completion can consume the earliest confirmed eligible preparation for at most one direct successor. Never skip an unresolved earlier preparation to spend a later one. A resulting technology completion is a separate trigger. Confirmed loss or downgrade ends eligibility. If several candidates qualify, use one uniform [random choice](../Design/Research.md#洞见突破) among them. A single candidate needs no draw.
 - Store owns tradition history. [ResearchTradition](../../Mod/ResearchTradition.lua) models age and [ResearchTraditionEffects](../../Mod/ResearchTraditionEffects.lua) applies its current effect.
 
 Exact SQL and each owner govern native writes and withdrawals; no broad BUILDING-prefix deletion is permitted. StandardizationCatalog / StandardizationEffects now identify, withdraw and read back the exact B051/B054 industrial carriers before applying current effects. LegacyCleanup owns the transferred purchase, old Great Work, Commerce, level-three and Dialogue cleanup groups; current Culture owners retain their assigned exact withdrawals. CopyYields, StandardizationDiscount and NetworkBoost are absent as Lua writers, while required SQL definitions and permanent histories remain. See the [responsibility matrix](v2/D0032_Implementation_Plan.md#明确的旧效果切换责任) and current Status for scoped verification.
@@ -368,7 +369,11 @@ B251 extended the selected-city institution surface: all configured levels of th
 
 **Fact delivery and startup (B628).** An ordered owner returns its acceptance and can name a refusal. [Bindings](../../Mod/FactConsumerBindings.lua) preserve the first specific cause across cities and pass each result to its own receipts. Distinguish a missing target or method, a busy or unready writer, a normal refusal and an invalid takeover receipt. [FactChanges](../../Mod/FactChanges.lua) owns the first scoped error and the outstanding obligations. A protected optional listener can observe scalar ticket numbers, causes, scope and held counts at refusal, replacement and resolution. Observation confers no authority to acknowledge, arm or clear a delivery. Error snapshots have collection times only.
 
+For ordered district audits, [RuntimeWork](../../Mod/RuntimeWork.lua) keeps the refusal code in the second return value. The third carries requested city results. The fourth identifies the first unavailable player only when that is the reported cause of a global refusal. A slot can be zero. It does not identify who fired the event or change the ticket scope. The registry records the slot with the first failure even without a listener. Optional observers receive it directly. An unusable district event label is omitted without rejecting the fact.
+
 Readiness observes the Timed Project reader epoch and Dialogue's own initialization state. Eligibility for [Expedition training](../../Mod/ExpeditionTraining.lua) is a normal decision after a successful fact read. A negative decision cannot reserve a team. A failed read retains the original cause separately. Removing the listener, readiness observer or collector changes none of these decisions.
+
+On confirmed loss, [LegacyCleanup](../../Mod/LegacyCleanup.lua) verifies the departing city's exact legacy Dialogue buildings against its [catalogue](../../Mod/LegacyCleanupCatalog.lua). The retired carrier experiment has no live override or post-cleanup participant. The load cleanup and the transport's sample reset on return remain separate duties.
 
 Production owns startup, eligibility, authoritative facts, update delivery, settlement, save history, readback, exact cleanup and safe failure. It must keep enough bounded information to locate a failure without an observer. Preserve the original reason, operation, stage, affected player and object or reference when available, and the known outcome of any irreversible step. Keep receipts with their business owner. A user-visible warning required by the contract remains a production duty.
 

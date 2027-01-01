@@ -171,7 +171,7 @@ function SPCCultureMeaning.Start(P,shared)
  end
  local function audit(scope,taking)
   local results=taking and scope and scope.requested and {} or nil
-  local ok,why,reason=pcall(function()
+  local ok,why,reason,_,unavailablePlayer=pcall(function()
    return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
     local collection=player:GetCities();local present={};local complete,first=true
     local function visit(c)
@@ -196,7 +196,7 @@ function SPCCultureMeaning.Start(P,shared)
    end,taking)
   end)
   d.error=not ok and tostring(why):sub(1,180) or nil
-  return ok and why,d.error or reason,ok and results or nil
+  return ok and why,d.error or reason,ok and results or nil,unavailablePlayer
  end
  local direct,mark,flush,accept=SPCRuntimeWork.NewAudit(P,shared,d,'CultureMeaning',audit,{receipts=true})
  d.MarkAudit=mark;d.FlushAudit=flush

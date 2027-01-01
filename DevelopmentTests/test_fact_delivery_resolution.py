@@ -197,6 +197,9 @@ P.IsTestPlayer=function(id)
 end
 fire('BuildingAddedToMap',3,4,127,-1);drain()
 assert(checks==4 and fc.retained==4 and fc.retainedScopes==1 and fc.retryReady==0)
+for _,name in ipairs({'ResearchChair','ResearchExchange','CultureAesthetic','CultureNetwork'})do
+ assert(bindings.errors[name]=='FACT_OWNER_UNAVAILABLE',name)
+end
 ownerD();confirm();fixturePublication()
 assert(fc.retained==4 and fc.retryReady==0)
 slot(true);fire('DistrictRemovedFromMap',-1,3,4);drain()
@@ -213,6 +216,64 @@ assert(fc.retained==0 and fc.retainedScopes==0 and fc.retryReady==0)
             self.assertEqual((accepted.phase, accepted.heldCount), ('REGISTERED', '0'))
             self.assertEqual(accepted.districtEvent, 'DistrictRemovedFromMap')
             self.assertIsNone(accepted.unavailablePlayer)
+
+    def test_optional_hook_cannot_veto_a_fact_or_enter_the_evidence(self):
+        # Inject invalid labels at publication. The native callbacks use literals.
+        lua = startup()
+        lua.execute("""
+local seq=fc.sequence
+assert(not pcall(fc.Emit,{kinds={'D'},cause='invalid cause'}))
+assert(fc.sequence==seq)
+for _,label in ipairs({'bad hook',string.rep('X',65),{}})do
+ local stamp=fc.Generation(0,'COMMERCE')
+ local ticket=fc.Emit({kinds={'D'},cause='DISTRICT_FACTS_DIRTY',districtEvent=label})
+ assert(ticket==seq+1 and fc.Generation(0,'COMMERCE')==stamp+1)
+ seq=ticket;drain();assert(fc.retained>0)
+end
+""")
+        held = events(lua, 'CultureNetwork', 'HELD')
+        self.assertEqual(len(held), 3)
+        self.assertTrue(all(r.districtEvent is None and r.deliveryScope == 'GLOBAL' for r in held))
+
+    def test_observer_never_infers_a_slot_from_text(self):
+        lua = startup()
+        lua.execute("""
+local function report(ticket,reason,slot)
+ results.FactDelivery('HELD','Binding_Test',1,ticket,1,nil,nil,'DISTRICT_FACTS_DIRTY',
+  1,reason,nil,'OnPillage',slot)
+end
+report(1,'FACT_OWNER_UNAVAILABLE player=77')
+report(2,'FACT_OWNER_UNAVAILABLE',0)
+""")
+        self.assertEqual([(r.reason, r.unavailablePlayer) for r in events(lua, 'Test')],
+                         [('FACT_OWNER_UNAVAILABLE', None), ('FACT_OWNER_UNAVAILABLE', '0')])
+
+    def test_only_the_first_specific_reason_owns_a_global_slot(self):
+        lua = startup('nil')
+        lua.execute("""
+Players={[0]={},[1]={},[2]={}}
+for _,player in pairs(Players)do player.GetCities=function()return nil end end
+local first=next(Players)
+local function audit(cityFirst)
+ local gate={IsTestPlayer=function(pid)return (pid==first)==cityFirst,nil,'UNKNOWN'end}
+ local scope={}
+ local ok,why,cities,slot=SPCRuntimeWork.AuditOwners(gate,scope,function()
+  return false,'CITY_READ_FAILED'
+ end,true)
+ assert(not ok and cities==nil and next(scope)==nil)
+ if cityFirst then assert(why=='CITY_READ_FAILED' and slot==nil)
+ else assert(why=='FACT_OWNER_UNAVAILABLE' and slot==first)end
+ local targets=SPCRuntimeWork.NewTargets(gate,shared,function()error('NO_CITY')end)
+ local done,cause,_,targetSlot=targets.Run(scope,true)
+ assert(not done and targetSlot==slot and next(scope)==nil)
+ assert(cause==(cityFirst and 'RUNTIME_AUDIT_CITIES_UNAVAILABLE' or 'FACT_OWNER_UNAVAILABLE'))
+ local accepted,reason,_,id=SPCRuntimeWork.AuditOwners(gate,{player=first},function()
+  return false,'CITY_READ_FAILED'
+ end,true)
+ assert(not accepted and reason==why and id==nil)
+end
+audit(true);audit(false)
+""")
 
     def test_latest_native_source_does_not_leak_to_other_scopes_or_later_causes(self):
         lua = startup()
@@ -310,9 +371,12 @@ for i=1,4 do turn(1)end
                     lua.execute("""
 local name=...
 slot(true);assert(shared[name].AcceptFact({}),name)
-slot(false);local ok,reason=shared[name].AcceptFact({})
-assert(ok==false and reason=='FACT_OWNER_UNAVAILABLE player=99',name..' '..tostring(reason))
-slot(true);assert(shared[name].AcceptFact({}),name)
+local scope={}
+slot(false);local ok,reason,cities,id=shared[name].AcceptFact(scope)
+assert(ok==false and reason=='FACT_OWNER_UNAVAILABLE' and cities==nil and id==99,name..' '..tostring(reason))
+assert(next(scope)==nil)
+slot(true);local done,_,_,cleared=shared[name].AcceptFact(scope)
+assert(done and cleared==nil,name)
 """, name)
 
 

@@ -46,6 +46,13 @@ CASES = (
     'test_fact_delivery_resolution.CultureCityResults',
     'test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results',
     'test_fact_delivery_resolution.GlobalDelivery.test_production_keeps_first_cause_and_same_work_without_a_listener',
+    'test_fact_delivery_resolution.GlobalDelivery.test_only_the_first_specific_reason_owns_a_global_slot',
+    'test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup',
+    'test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id',
+    'test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged',
+    'test_research_manuscript.Breakthrough.test_single_candidate_completes_and_spends_prepared',
+    'test_research_manuscript.Breakthrough.test_several_candidates_draw_one_in_index_order',
+    'test_research_manuscript.Breakthrough.test_fifo_and_chain_one_per_completion',
 )
 
 

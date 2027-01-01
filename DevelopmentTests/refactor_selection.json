@@ -171,6 +171,9 @@
       "test_expedition_archive.ArchiveUI.test_city_picker_confirms_without_native_dispatch",
       "test_network_boost_retirement.Retirement.test_work_cleanup_keeps_its_two_lifecycle_signals",
       "test_network_boost_retirement.Retirement.test_confirmed_exit_waits_for_the_remaining_work",
+      "test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup",
+      "test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id",
+      "test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged",
       "test_investment_network_notice.NetworkNotice.test_scoped_city_current_proof_and_transport_limit",
       "test_investment_network_notice.NetworkNotice.test_contract_services_keep_their_guards_and_clear_the_notice",
       "test_investment_network_notice.NetworkNotice.test_both_panels_show_localized_cause_and_keep_confirmation_disabled",
@@ -319,6 +322,9 @@
       "test_research_manuscript.UndecidedHead.test_technology_catalog_is_required",
       "test_research_manuscript.UndecidedHead.test_unknown_later_city_does_not_block_a_known_head",
       "test_research_manuscript.UndecidedHead.test_unreadable_head_spends_draws_and_grants_nothing",
+      "test_research_manuscript.Breakthrough.test_single_candidate_completes_and_spends_prepared",
+      "test_research_manuscript.Breakthrough.test_several_candidates_draw_one_in_index_order",
+      "test_research_manuscript.Breakthrough.test_fifo_and_chain_one_per_completion",
       "test_reception_capital.ReceptionCapital.test_normal_quote_signs_once",
       "test_reception_capital.ReceptionCapital.test_delayed_route_loss_holds_gold_but_blocks_stale_confirmation",
       "test_reception_capital.ReceptionCapital.test_next_route_publication_allows_a_fresh_contract",
@@ -582,6 +588,9 @@
       "test_fact_delivery_resolution.StartupDelivery.test_player_proof_cannot_account_for_global_delivery",
       "test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results",
       "test_fact_delivery_resolution.GlobalDelivery.test_first_unavailable_player_and_event_survive_the_real_binding",
+      "test_fact_delivery_resolution.GlobalDelivery.test_optional_hook_cannot_veto_a_fact_or_enter_the_evidence",
+      "test_fact_delivery_resolution.GlobalDelivery.test_observer_never_infers_a_slot_from_text",
+      "test_fact_delivery_resolution.GlobalDelivery.test_only_the_first_specific_reason_owns_a_global_slot",
       "test_fact_delivery_resolution.GlobalDelivery.test_latest_native_source_does_not_leak_to_other_scopes_or_later_causes",
       "test_fact_delivery_resolution.GlobalDelivery.test_production_keeps_first_cause_and_same_work_without_a_listener",
       "test_fact_delivery_resolution.GlobalDelivery.test_global_visit_refusal_preserves_a_real_city_cause",
@@ -3427,7 +3436,8 @@
       "test_great_work_delivery.CityReceipts",
       "test_fact_delivery_resolution.StartupDelivery",
       "test_fact_delivery_resolution.CultureProof",
-      "test_fact_delivery_resolution.CultureCityResults"
+      "test_fact_delivery_resolution.CultureCityResults",
+      "test_fact_delivery_resolution.GlobalDelivery"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3599,7 +3609,10 @@
       "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
       "test_pu08_cleanup.StoreComposition.test_all_exit_slots_receive_the_last_owned_id_and_their_own_ticket",
       "test_refactor_s3",
-      "test_refactor_s5a"
+      "test_refactor_s5a",
+      "test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup",
+      "test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id",
+      "test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged"
     ],
     "Mod/SafeCallbacks.lua": [
       "test_refactor_s3"
@@ -3767,7 +3780,8 @@
       "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
       "test_fact_delivery_resolution.StartupDelivery",
       "test_fact_delivery_resolution.CultureProof",
-      "test_fact_delivery_resolution.CultureCityResults"
+      "test_fact_delivery_resolution.CultureCityResults",
+      "test_fact_delivery_resolution.GlobalDelivery"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3839,7 +3853,8 @@
       "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
       "test_fact_delivery_resolution.StartupDelivery",
       "test_fact_delivery_resolution.CultureProof",
-      "test_fact_delivery_resolution.CultureCityResults"
+      "test_fact_delivery_resolution.CultureCityResults",
+      "test_fact_delivery_resolution.GlobalDelivery"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3878,7 +3893,10 @@
       "test_great_work_delivery.CityReceipts",
       "test_collection_reports.Inventory",
       "test_collection_reports.Aesthetic",
-      "test_fact_delivery_resolution.CultureCityResults"
+      "test_fact_delivery_resolution.CultureCityResults",
+      "test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup",
+      "test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id",
+      "test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged"
     ],
     "Mod/CultureMeaning.lua": [
       "test_refactor_s5d4c5",
@@ -4239,7 +4257,8 @@
       "test_shared_diagnostics.IndustryIsolation",
       "test_shared_diagnostics.NetworkIsolation",
       "test_shared_diagnostics.ExpeditionIsolation",
-      "test_fact_delivery_resolution.StartupDelivery"
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.GlobalDelivery"
     ],
     "Mod/Standardization.lua": [
       "test_wonder_practice.WonderPractice",
@@ -4326,7 +4345,10 @@
       "test_culture_eligibility.CultureEligibility"
     ],
     "Mod/ResearchManuscriptProjects.lua": [
-      "test_research_scope.ManuscriptLedger"
+      "test_research_scope.ManuscriptLedger",
+      "test_research_manuscript.Breakthrough.test_single_candidate_completes_and_spends_prepared",
+      "test_research_manuscript.Breakthrough.test_several_candidates_draw_one_in_index_order",
+      "test_research_manuscript.Breakthrough.test_fifo_and_chain_one_per_completion"
     ],
     "Mod/ResearchChairModel.lua": [
       "test_network_commerce_contracts.NetworkReads.test_guidance_keeps_the_three_building_errors_at_a_confirmed_level"
@@ -4342,6 +4364,11 @@
     ],
     "Mod/Text/PackageText_Translations.xml": [
       "test_current_localization.Localization"
+    ],
+    "Mod/LegacyCleanup.lua": [
+      "test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup",
+      "test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id",
+      "test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged"
     ]
   },
   "exclusions": {

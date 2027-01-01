@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0080
+Design Revision: D0081
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
-Acceptance Date: 2026-12-29
-Acceptance Evidence: 负责人批准专业网络分行显示方案，城市详情和城市项目共用接收开关。
-Previous Accepted Revision: [D0079原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/fd6051352a623d61176191d872f854bf8bf00926/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0080
+Acceptance Date: 2027-01-01
+Acceptance Evidence: 负责人确认洞见突破在多项科技符合条件时随机选择一项。
+Previous Accepted Revision: [D0080原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4ac1a40bde09b9394a6dd2ee6452c46b6f401ba6/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0081
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0081）** 确认[洞见突破](Research.md#洞见突破)的多候选规则。若多项直接后续科技同时符合条件，游戏从中等概率随机完成一项。候选资格、准备消耗顺序和连续突破规则不变。见 [Research D0081](Content/Research_D0081.json)。
 
 **SCOPE-001（D0080）** 更新 NET-003 的接收入口和[城市详情](Shared.md#机构与能力如何呈现)。每座己方城市常驻“专业网络”，按类别列出代价，按来源分行显示城市和等级。贡献、接收资格、计费和效果均不变。见 [Shared D0080](Content/Shared_D0080.json)。
 
@@ -215,7 +217,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 **D0040 Research增量：DESIGN_FROZEN — implementation / balance validation pending.**
 
-唯一新规则与文案正文：[Research当前Content](Content/Research_D0078.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
+唯一新规则与文案正文：[Research当前Content](Content/Research_D0081.json)。[Schema](Content/README.md)；[当前边界审阅](../Historical/Design/Reviews/Boundary_D0031_Review.md)；[D0030历史审查](../Historical/Design/Reviews/Research_D0030_Review.md)。机构永久随Potential累积，ACTIVE仅控制对应阶段能力；机构为presentation-only，不进入普通建筑体系。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -223,7 +225,7 @@ Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 | RES-002 | RES_L2_TRAIN：RES_INST_2研修院的人才培养，引用SHARED住房/GPP合同 |
 | RES-003 | RES_L3_CROSS / RES_L3_APPLY：RES_INST_3学术联合会的跨学科研究/学以致用；替换旧人口Science与旧支持提升 |
 | RES-004 | RES_L4_INFRA（D0069合并原RES_L4_CHAIR，每专家4＋D）/ RES_L4_TRADITION：RES_INST_4学术总署；替换旧专家百分比和全区域Actual复制 |
-| RES-006 | RES_L4_INSIGHT：RES_INST_4学术总署的洞见突破（D0068）；手稿、一回合准备与自动突破 |
+| RES-006 | RES_L4_INSIGHT：RES_INST_4学术总署的洞见突破（D0068、D0081），包含手稿、一回合准备与多候选时的随机选择 |
 
 SHARED-003的旧Research支持提升不再适用，Research仅按RES_BASE_SUPPORT；其它专业的SHARED与Local规则不变。具体公式、映射及第一版Tooltip只在content维护，旧D0025正文见冻结快照，不将新设计视为B076.103已实现。
 

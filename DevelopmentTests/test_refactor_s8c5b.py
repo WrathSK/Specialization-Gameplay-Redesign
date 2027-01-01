@@ -2,7 +2,7 @@
 import unittest
 from refactor_harness import measure
 from test_refactor_s7f import actual_store
-from retired_crew_sources import boost_history
+from retired_crew_sources import boost_history, dialogue_post_history
 
 SETUP="""
 ca,cb=a,b;originA=ca:GetID();s=shared.CityProgressionStore
@@ -56,11 +56,14 @@ jobsA=SPCRuntimeWork.NewTargets(P,shared,function()error('POSITIVE_A_FORBIDDEN')
 jobsB=SPCRuntimeWork.NewTargets(P,shared,function()error('POSITIVE_B_FORBIDDEN')end,function()end)
 function runnerA(clean,ack)cleanA=clean;ackA=ack;return jobsA.Exit(clean,'LegacyCleanup',ack)end
 function runnerB(clean,ack)cleanB=clean;ackB=ack;return jobsB.Exit(clean,'LegacyCleanup',ack)end
-function post(c,loss)
- postCalls=postCalls+1;for _,name in ipairs(byGroup.Dialogue.names)do assert(not c.present[definitions[name].Index],'POST_BEFORE_PHYSICAL_CLEANUP')end
- if postFault then error('POST_UNKNOWN')end;return true
+core.RegisterRunner('Lv3Support',runnerA);core.RegisterRunner('Lv3Effects',runnerB)
+if historicalBoost or priorPost then
+ function post(c,loss)
+  postCalls=postCalls+1;for _,name in ipairs(byGroup.Dialogue.names)do assert(not c.present[definitions[name].Index],'POST_BEFORE_PHYSICAL_CLEANUP')end
+  if postFault then error('POST_UNKNOWN')end;return true
+ end
+ core.RegisterPostCleanup('Dialogue',post)
 end
-core.RegisterRunner('Lv3Support',runnerA);core.RegisterRunner('Lv3Effects',runnerB);core.RegisterPostCleanup('Dialogue',post)
 s.RegisterExit('LegacyCleanup',function(c,loss,ticket)captured[c]=ticket;losses[c]=M.Copy(loss);return core.Exit(c,loss,ticket)end)
 function lose(c,id)T.loss(c,9,id)end
 function status(c)return s.Status(c or ca).exitStatus end
@@ -68,16 +71,18 @@ function retryA()jobsA.Retry({player=9,city=900})end
 function retryB()jobsB.Retry({player=9,city=900})end
 function countPresent(c,key)local n=0;for _,name in ipairs(byGroup[key].names)do if c.present[definitions[name].Index]then n=n+1 end end;return n end
 """
-def core_fixture(extra='', *, historical_boost=False):
+def core_fixture(extra='', *, historical_boost=False, prior_post=False):
  v=actual_store()
  if historical_boost:
   boost_history(v);v.execute('historicalBoost=true')
+ elif prior_post:
+  dialogue_post_history(v);v.execute('priorPost=true')
  v.execute(SETUP+extra);return v
 
 
 class Composite(unittest.TestCase):
  def test_full_exact_cleanup_flags_and_unrelated_values_preserved_without_creation(self):
-  v=core_fixture();v.execute("local before=T.writes();lose(ca,900);assert(T.writes()==before+1);assert(status()=='WITHDRAWN'and removeCalls==283 and plotWrites==2 and postCalls==1);assert(ca.present[999999]and cb.present[999999]and ca.plotValues.OTHER=='keep');for id in pairs(byID)do assert(not ca.present[id]and cb.present[id])end;local reads,writes=hasReads,T.writes();s.ExitConfirmed();for i=1,1000 do Events.GameCoreEventPublishComplete.Fire()end;assert(hasReads==reads and T.writes()==writes)")
+  v=core_fixture();v.execute("local before=T.writes();lose(ca,900);assert(T.writes()==before+1);assert(status()=='WITHDRAWN'and removeCalls==283 and plotWrites==2 and removeByGroup.Dialogue==12);assert(ca.present[999999]and cb.present[999999]and ca.plotValues.OTHER=='keep');for id in pairs(byID)do assert(not ca.present[id]and cb.present[id])end;local reads,writes=hasReads,T.writes();s.ExitConfirmed();for i=1,1000 do Events.GameCoreEventPublishComplete.Fire()end;assert(hasReads==reads and T.writes()==writes)")
   measure('S8c5b_exact_composite',{'building_removals':283,'plot_writes':2,'ordinary_and_other_city_untouched':True,'creation':0,'idle_extra_reads_writes':0,'production_wiring':'PENDING'})
  def test_boost_directory_unknown_does_not_suppress_fixed_groups_or_flags(self):
   v=core_fixture("SPCBoostConfig.rows['RESEARCH:1:1']=nil", historical_boost=True);v.execute("lose(ca,900);assert(status()=='PARTIAL_HELD'and plotWrites==2 and postCalls==1 and countPresent(ca,'NetworkBoost')==1126 and countPresent(ca,'HalfYieldProbe')==0 and countPresent(ca,'Lv3Support')==0)")
@@ -110,7 +115,7 @@ class Composite(unittest.TestCase):
  def test_group_done_progress_does_not_cross_cities(self):
   v=core_fixture("faultGroup='GreatWorkAdjacency';faultCity=ca");v.execute("lose(ca,900);lose(cb,901);assert(status(ca)=='PARTIAL_HELD'and status(cb)=='WITHDRAWN'and countPresent(ca,'GreatWorkAdjacency')==156 and countPresent(cb,'GreatWorkAdjacency')==0);faultGroup=nil;s.ExitConfirmed();assert(status(ca)=='WITHDRAWN'and removeCalls==566)")
  def test_post_cleanup_failure_holds_only_group_and_runs_after_physical_readback(self):
-  v=core_fixture("postFault=true");v.execute("lose(ca,900);assert(status()=='PARTIAL_HELD'and removeCalls==283 and postCalls==1);postFault=false;s.ExitConfirmed();assert(status()=='WITHDRAWN'and removeCalls==283 and postCalls==2)")
+  v=core_fixture("postFault=true",prior_post=True);v.execute("lose(ca,900);assert(status()=='PARTIAL_HELD'and removeCalls==283 and postCalls==1);postFault=false;s.ExitConfirmed();assert(status()=='WITHDRAWN'and removeCalls==283 and postCalls==2)")
  def test_new_loss_rechecks_all_groups_and_old_ticket_cannot_write(self):
   v=core_fixture();v.execute("""
   lose(ca,900);local first=captured[ca];local proof=M.Copy(losses[ca]);assert(status()=='WITHDRAWN')
@@ -121,7 +126,8 @@ class Composite(unittest.TestCase):
   faultGroup=nil;retryA();assert(status()=='WITHDRAWN'and removeCalls==566 and plotWrites==4)
   """)
  def test_duplicate_unknown_registrations_fail_without_overwriting_existing_owners(self):
-  v=core_fixture();v.execute("assert(not pcall(core.RegisterRunner,'Lv3Support',function()end));assert(not pcall(core.RegisterRunner,'Other',runnerA));assert(not pcall(core.RegisterPostCleanup,'Dialogue',function()end));assert(not pcall(core.RegisterPostCleanup,'Other',post));lose(ca,900);assert(status()=='WITHDRAWN')")
+  v=core_fixture();v.execute("assert(not pcall(core.RegisterRunner,'Lv3Support',function()end));assert(not pcall(core.RegisterRunner,'Other',runnerA));assert(core.RegisterPostCleanup==nil);lose(ca,900);assert(status()=='WITHDRAWN')")
+  core_fixture(prior_post=True).execute("assert(not pcall(core.RegisterPostCleanup,'Dialogue',function()end));assert(not pcall(core.RegisterPostCleanup,'Other',post))")
  def test_direct_native_reentry_cannot_repeat_sweep_or_physical_group(self):
   v=core_fixture();v.execute("""
   local has=P.HasBuilding;local once=true
@@ -136,22 +142,23 @@ class Composite(unittest.TestCase):
    Map.GetPlot=function(...)local plot=get(...);plot.GetProperty=function()error(setmetatable({},{__tostring=function()
     if mode=='table'then return {}elseif mode=='number'then return 17 else return false end
    end}))end;return plot end
-   lose(ca,900);assert(status()=='PARTIAL_HELD'and removeCalls==283 and plotWrites==0 and postCalls==1)
+   lose(ca,900);assert(status()=='PARTIAL_HELD'and removeCalls==283 and plotWrites==0 and removeByGroup.Dialogue==12)
    """,mode)
  def test_missing_required_participants_hold_only_their_groups(self):
   v=core_fixture();v.execute("""
   core=SPCLegacyCleanup.Start(P,shared);lose(ca,900)
   assert(status()=='PARTIAL_HELD'and countPresent(ca,'Lv3Support')==12 and countPresent(ca,'Lv3Effects')==11 and countPresent(ca,'GreatWorkAdjacency')==0 and plotWrites==2)
-  core.RegisterRunner('Lv3Support',runnerA);core.RegisterRunner('Lv3Effects',runnerB);core.RegisterPostCleanup('Dialogue',post)
-  s.ExitConfirmed();assert(status()=='WITHDRAWN'and removeCalls==283 and postCalls==1)
+  assert(removeByGroup.Dialogue==12)
+  core.RegisterRunner('Lv3Support',runnerA);core.RegisterRunner('Lv3Effects',runnerB)
+  s.ExitConfirmed();assert(status()=='WITHDRAWN'and removeCalls==283 and removeByGroup.Dialogue==12)
   """)
  def test_failed_Composition_participant_cannot_be_invoked_as_success(self):
   for kind in ('runner','post'):
-   v=core_fixture();v.execute("""
+   v=core_fixture(prior_post=(kind=='post'));v.execute("""
    core=SPCLegacyCleanup.Start(P,shared);include('RuntimeComposition');local composition=SPCRuntimeComposition.New(shared);kind=...
    if kind=='runner'then
     assert(not composition.Run('FailedRunner',{}, {},function()core.RegisterRunner('Lv3Support',runnerA);error('START_FAILED')end))
-    core.RegisterRunner('Lv3Effects',runnerB);core.RegisterPostCleanup('Dialogue',post)
+    core.RegisterRunner('Lv3Effects',runnerB)
    else
     core.RegisterRunner('Lv3Support',runnerA);core.RegisterRunner('Lv3Effects',runnerB)
     assert(not composition.Run('FailedPost',{}, {},function()core.RegisterPostCleanup('Dialogue',post);error('START_FAILED')end))

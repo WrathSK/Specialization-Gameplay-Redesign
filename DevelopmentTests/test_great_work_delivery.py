@@ -16,7 +16,6 @@ def transport(before=""):
         fx.include("LegacyCleanup")
         bind_actual_request(fx.lua)
         fx.check(slots.PRODUCER + """
-        shared.LegacyCleanup={RegisterPostCleanup=function()end}
         SPCGreatWorkFacts.StartDialogueTransport(P,shared)
         function UI.RequestPlayerOperation(pid,op,p)
          lastPacket=p;requestLog[#requestLog+1]=p

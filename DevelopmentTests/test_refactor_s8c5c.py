@@ -6,6 +6,7 @@ import json,re,subprocess,unittest
 from refactor_harness import ROOT,measure
 from retired_crew_sources import B449, B452, B454, B455, B459, B460, B461, B462, B463, B464, B511, B513, B514, B515, B517, B518, B519, B521, B522, B523, B524, B533, boost_history, RETIRED_ADJACENCY_FILES, RETIRED_CITY_STARTS, RETIRED_GLOBALS, source as retired_source
 from test_refactor_s7f import actual_store
+from retired_crew_sources import B636, dialogue_post_history
 from test_refactor_s8c5b import SETUP
 
 BASE='49eee15'
@@ -50,15 +51,17 @@ def old_gameplay_assertion():
  with patch.object(Path,'read_text',lambda path,*a,**kw:old if path==p else read(path,*a,**kw)):yield
 
 
-def production(extra='',failure=None,late=None,*,modules=None,gameplay=None):
+def production(extra='',failure=None,late=None,*,modules=None,gameplay=None,prior_post=False):
+ if prior_post:gameplay=retired_source('Gameplay.lua',B636)
  gameplay=gameplay or (ROOT/'Mod/Gameplay.lua').read_text()
  has_boost="composition.Run('NetworkBoost'" in gameplay
  v=actual_store()
  if has_boost:
   boost_history(v);v.execute('historicalBoost=true')
+ elif prior_post:dialogue_post_history(v)
  v.execute('priorInfo=P.Info;priorGameInfo=GameInfo');v.execute(SETUP.split('coreBeforeTurns=')[0])
  v.execute("""
- P.Field=function(t,k)return t and t[k]end;P.Count=function()end
+ P.Field=function(t,k)return t and t[k]end;P.Count=function()end;P.Observe=function()end
  P.Info=function(t,k)if t=='Buildings'then return definitions[k]end;return priorInfo(t,k)end
  setmetatable(GameInfo,{__index=priorGameInfo})
  P.Rows=function()return {}end
@@ -84,6 +87,7 @@ def production(extra='',failure=None,late=None,*,modules=None,gameplay=None):
   elif name+'.lua' in RETIRED_ADJACENCY_FILES:out=v.execute(retired_source(name+'.lua',B518))
   elif name=='Lv4Percent':out=v.execute(retired_source(name+'.lua',B521))
   elif name in ('Dialogue','DialogueModel'):out=v.execute(retired_source(name+'.lua',B524))
+  elif has_boost and name=='GreatWorkFacts':out=v.execute(retired_source('GreatWorkFacts.lua',B533))
   else:out=include(name)
   if late==name:
    sym=SYMBOL.get(name,'SPC'+name)
@@ -167,6 +171,9 @@ class Production(unittest.TestCase):
    expected.append('SPCOwnershipDiagnostics')
   if "composition.Run('ManagementCapacity'" in s: # B566 approved capacity owner (D0067 + D0073), right after NativeFacts (a .New owner)
    expected.insert(expected.index('SPCResearchTraditionEffects'),'SPCManagementCapacity')
+  if retired: # B580 and B582, following the last historical comparison above.
+   pos=expected.index('SPCEventTimingDiagnostics')
+   expected[pos:pos]=['SPCNetworkReception','SPCCapitalInvestmentDiagnostics']
   self.assertEqual([n for n in names if n!='SPCLegacyCleanup'],expected)
   self.assertLess(s.index("composition.Run('CityProgressionStore'"),s.index("composition.Run('LegacyCleanup'"))
   next_owner='EffectiveFacts' if retired else 'BindingProbe'
@@ -215,7 +222,7 @@ class Production(unittest.TestCase):
  def test_required_participant_failure_never_fakes_group_success(self):
   for name in ('Lv3Support','Lv3Effects','Dialogue'):
    for is_late in (False,True):
-    v=production(failure=None if is_late else name,late=name if is_late else None)
+    v=production(failure=None if is_late else name,late=name if is_late else None,prior_post=name=='Dialogue')
     v.execute("failed=...;assert(shared.StartStatus[failed].state=='FAILED');lose();assert(status()=='PARTIAL_HELD'and plotWrites==2 and not ca.present[definitions[byGroup.GreatWorkProbe.names[1]].Index]);s.ExitConfirmed();s.ExitConfirmed();assert(status()=='PARTIAL_HELD')",name)
  def test_nonparticipant_start_failure_does_not_lose_its_physical_cleanup(self):
   source=(ROOT/'Mod/Gameplay.lua').read_text()
@@ -259,7 +266,7 @@ class Production(unittest.TestCase):
   """)
  def test_exact_Dialogue_hold_clears_only_after_its_physical_readback(self):
   for field,value in (('MATCH',None),('owner',11),('city',12345),('reference','OTHER')):
-   v=production();v.execute("""
+   v=production(prior_post=True);v.execute("""
    local d=shared.Dialogue;d.carrierTest={owner=0,reference='HOLD'};d.meaningOverride={reference='HOLD',city=originA};d.meaningQualification={value='keep'}
    local field,value=...;if field=='owner'then d.carrierTest.owner=value elseif field~='MATCH'then d.meaningOverride[field]=value end
    faultGroup='Dialogue';lose();assert(status()=='PARTIAL_HELD'and d.carrierTest and d.meaningOverride and d.meaningQualification)
@@ -268,9 +275,38 @@ class Production(unittest.TestCase):
    else assert(d.carrierTest and d.meaningOverride and d.meaningQualification)end
    """,field,value)
  def test_Dialogue_post_fault_retains_only_its_group_until_same_original_retry(self):
-  v=production();v.execute("""
+  v=production(prior_post=True);v.execute("""
   local d=shared.Dialogue;d.carrierTest=setmetatable({},{__index=function()error('POST_UNAVAILABLE')end})
   lose();assert(status()=='PARTIAL_HELD'and removeCalls==283);d.carrierTest=nil;s.ExitConfirmed();assert(status()=='WITHDRAWN'and removeCalls==283)
+  """)
+ def test_Dialogue_exit_is_independent_of_transport_startup(self):
+  for is_late in (False,True):
+   v=production(failure=None if is_late else 'Dialogue',late='Dialogue' if is_late else None)
+   v.execute("""
+   assert(shared.StartStatus.Dialogue.state=='FAILED')
+   lose();assert(status()=='WITHDRAWN' and removeCalls==283 and plotWrites==2)
+   assert(removeByGroup.Dialogue==12 and shared.LegacyCleanup.RegisterPostCleanup==nil)
+   local reads=hasReads;s.ExitConfirmed();assert(hasReads==reads and removeCalls==283)
+   """)
+ def test_Dialogue_readback_still_gates_exit_after_a_new_city_id(self):
+  v=production();v.execute("""
+  local d=shared.Dialogue
+  assert(d and shared.StartStatus.Dialogue.state=='OK')
+  lose();assert(status()=='WITHDRAWN' and removeByGroup.Dialogue==12)
+  ca.s.ref.owner=0;ca.s.ref.cityID=774;Events.CityTransfered.Fire(0,774,9)
+  assert(T.record(ca).stage=='ACTIVE' and ca:GetID()~=originA)
+  local id=definitions[byGroup.Dialogue.names[1]].Index
+  ca.present[id]=true
+  local has=P.HasBuilding
+  P.HasBuilding=function(b,i)
+   if b.city==ca and i==id and not ca.present[i]then return nil end
+   return has(b,i)
+  end
+  T.loss(ca,9,901)
+  assert(status()=='PARTIAL_HELD' and not ca.present[id] and cb.present[id])
+  assert(removeByGroup.Dialogue==13 and removeCalls==284)
+  P.HasBuilding=has;s.ExitConfirmed()
+  assert(status()=='WITHDRAWN' and removeCalls==284 and cb.present[id] and ca.present[999999])
   """)
  def test_Dialogue_return_reset_is_still_registered_and_history_unchanged(self):
   v=production();v.execute("""

@@ -165,9 +165,9 @@ function M.Start(P,shared)
   table.sort(out);return out
  end
  local function audit(scope,taking)
-  local ok,accepted,reason=pcall(function()
+  local ok,accepted,reason,_,unavailablePlayer=pcall(function()
    validate();data.definitionError=nil;batch=nil
-   local accepted,first=SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
+   local accepted,first,_,slot=SPCRuntimeWork.AuditCities(P,scope,data.errors,reconcile,taking)
    if type(scope)=='table' and scope.player~=nil and scope.city~=nil and not scope.switchOnly then
     for _,cid in ipairs(dependents(scope.player,scope.city))do
      local done,why=SPCRuntimeWork.AuditCities(P,{player=scope.player,city=cid},data.errors,reconcile,taking)
@@ -175,12 +175,12 @@ function M.Start(P,shared)
     end
    end
    -- A successful subtraction does not discharge the full delivery.
-   if batch and batch.value.negativeOnly then return false,first or 'CHAIR_NEGATIVE_ONLY'end
-   return accepted,first
+   if batch and batch.value.negativeOnly then return false,first or 'CHAIR_NEGATIVE_ONLY',nil,slot end
+   return accepted,first,nil,slot
   end)
   batch=nil
   if not ok then data.definitionError=tostring(accepted)end
-  return ok and accepted,data.definitionError or reason
+  return ok and accepted,data.definitionError or reason,nil,unavailablePlayer
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'ResearchChair',audit,{receipts=true})
  -- D0075 network row: the last written plan plus this city's pending reason; no audit or carrier read.

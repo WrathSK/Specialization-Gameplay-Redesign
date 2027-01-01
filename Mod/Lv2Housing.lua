@@ -74,8 +74,8 @@ function SPCLv2Housing.Start(P,shared)
   return targets.Run(scope,taking)
  end
  local function audit(scope,taking)
-  local ok,result,reason=pcall(runAudit,scope,taking);batch=nil;if not ok then error(result,0)end
-  return result,reason
+  local ok,result,reason,_,unavailablePlayer=pcall(runAudit,scope,taking);batch=nil;if not ok then error(result,0)end
+  return result,reason,nil,unavailablePlayer
  end
  data.Audit,data.MarkAudit,data.FlushAudit,data.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,data,'Lv2Housing',audit,{targets=true,receipts=true})
  function data.Describe(pid,city)

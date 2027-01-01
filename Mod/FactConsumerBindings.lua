@@ -108,7 +108,7 @@ function SPCFactConsumerBindings.New(shared)
    local current=row.cityResults and e.player~=nil and e.deliveryBatch==registry.flushRevision
    if current and not key then q.byCity=true end
    local reference=e.reference
-   group[#group+1]=function(accepted,reason,result)
+   group[#group+1]=function(accepted,reason,result,unavailablePlayer)
     -- A failed player pass can still have completed this city's own work.
     -- Match any Store reference using the writer's read, without a second lookup.
     if not accepted and current and result then
@@ -117,7 +117,7 @@ function SPCFactConsumerBindings.New(shared)
       accepted,reason=true,nil
      end
     end
-    resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key],reason)
+    resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key],reason,unavailablePlayer)
    end
    receiptCounts[row.target]=(receiptCounts[row.target] or 0)+1
    return true
@@ -178,7 +178,7 @@ function SPCFactConsumerBindings.New(shared)
    subscribeLegacy(row,function(e)collect(row,e)end)
   end
  end
- local function complete(groups,accepted,city,reason,cityResults)
+ local function complete(groups,accepted,city,reason,cityResults,unavailablePlayer)
   for _,q in pairs(groups)do
    local receipts=q.receipts
    if receipts and city~=nil then
@@ -187,7 +187,7 @@ function SPCFactConsumerBindings.New(shared)
    elseif receipts then
     for id,group in pairs(receipts)do
      local result=cityResults and cityResults[id]
-     for _,resolve in ipairs(group)do resolve(accepted,reason,result)end
+     for _,resolve in ipairs(group)do resolve(accepted,reason,result,unavailablePlayer)end
     end
     q.receipts=nil
    end
@@ -233,7 +233,7 @@ function SPCFactConsumerBindings.New(shared)
   if not hasScope then if failure then error(failure,0)end;return end
   local function call(...)
    if registry.closed or shared.FactChanges~=registry then return false end
-   local ok,result,reason,cityResults=pcall(fn,...)
+   local ok,result,reason,cityResults,unavailablePlayer=pcall(fn,...)
    if not ok then
     local safe,text=pcall(tostring,result);reason=safe and text:sub(1,180) or 'FACT_BINDING_FAILED'
    elseif row.ordered and result~=true then
@@ -242,7 +242,7 @@ function SPCFactConsumerBindings.New(shared)
    -- Keep the first specific failure for the binding and this call's own
    -- reason for each receipt. A false return is not a missing registration.
    if not failure or failure=='FACT_BINDING_REFUSED'then failure=reason end
-   return false,reason,cityResults
+   return false,reason,cityResults,unavailablePlayer
   end
   if row.cityOnly and q.all and not ownerAllowed(row,q)then
    for _,id in ipairs(q.order)do
@@ -256,21 +256,21 @@ function SPCFactConsumerBindings.New(shared)
   local switchOnly=not q.all and next(q.causes)=='NETWORK_SWITCH' and not next(q.causes,'NETWORK_SWITCH')
   if row.source and not switchOnly then
    local scope={player=q.player,changed=not q.all and q.cities or nil,holders=q.holders,coverage=q.recovery and q.recovery.cities}
-   local accepted,reason=call(scope)
+   local accepted,reason,_,unavailablePlayer=call(scope)
    -- A source can change several receivers. The source witness alone cannot
    -- discharge their earlier work while any contribution is still retained.
    if accepted and q.recovery and scope.coverageConfirmed then confirmCoverage(q)end
-   complete(covered,accepted,nil,reason)
+   complete(covered,accepted,nil,reason,nil,unavailablePlayer)
    if q.requestProof then
     local bridge=target('NetworkBridge');if bridge and bridge.RequestPendingProof then bridge.RequestPendingProof(q.player)end
    end
   elseif row.method=='Audit'then
    if q.all then
     local requested=q.byCity and #q.order>0 and q.cities or nil
-    local accepted,reason,cityResults=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities,
+    local accepted,reason,cityResults,unavailablePlayer=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities,
      requested=requested})
     if accepted and q.recovery then confirmCoverage(q)end
-    if row.ordered then complete(covered,accepted,nil,reason,requested and cityResults)end
+    if row.ordered then complete(covered,accepted,nil,reason,requested and cityResults,unavailablePlayer)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
     -- A writer can visit every city and still answer only this request.

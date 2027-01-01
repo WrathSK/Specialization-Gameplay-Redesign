@@ -86,7 +86,7 @@ class Retirement(TestCase):
           lose(ca,900)
           assert(status()=='PARTIAL_HELD' and removeCalls==281 and countPresent(ca,'GreatWorkProbe')==2)
           faultGroup=nil;s.ExitConfirmed()
-          assert(status()=='WITHDRAWN' and removeCalls==283 and plotWrites==2 and postCalls==1)
+          assert(status()=='WITHDRAWN' and removeCalls==283 and plotWrites==2 and removeByGroup.Dialogue==12)
           assert(ca.present[999999] and cb.present[999999])
           for id in pairs(byID)do assert(not ca.present[id] and cb.present[id])end
           s.ExitConfirmed();assert(removeCalls==283)

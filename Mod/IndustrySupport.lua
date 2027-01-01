@@ -88,13 +88,13 @@ function SPCIndustrySupport.Start(P,shared,onResult)
   if not startReady()then P.Count('busy_skip');return false end
   local ok,err=pcall(validate);data.errors.definitions=not ok and tostring(err) or nil;if not ok then return false end
   data.busy=true
-  local worked,accepted,reason=pcall(function()
+  local worked,accepted,reason,_,unavailablePlayer=pcall(function()
    batch=SPCRuntimeWork.New(P,shared)
    return targets.Run(scope,taking)
   end)
   data.busy=false;batch=nil
   if not worked then error(accepted,0)end
-  return accepted,reason
+  return accepted,reason,nil,unavailablePlayer
  end
  function data.Audit(scope)audit(scope,false)end
  function data.AcceptFact(scope)return audit(scope,true)end

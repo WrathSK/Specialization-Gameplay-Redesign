@@ -376,7 +376,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
   end
   d.busy=true;d.error=nil;d.failure=nil
   local phase='DEFINITION_VALIDATION';local failureOwner,failureCity
-  local good,why,reason=pcall(function()
+  local good,why,reason,_,unavailablePlayer=pcall(function()
    validate()
    if not initialized then
     -- Preserve current owned installed values until reliable topology/source facts.
@@ -477,7 +477,7 @@ function M.Start(P,shared,trace,onNetwork,onWait)
    d.failure.owner=failureOwner;d.failure.city=failureCity
    health(scope and scope.player,d.failure.errorCode,d.failure)
   end
-  return good and why==true,d.error or reason
+  return good and why==true,d.error or reason,nil,unavailablePlayer
  end
  function d.Audit(scope)audit(scope,false)end
  d.AcceptFact=SPCRuntimeWork.OrderedAudit(shared,audit)

@@ -46,14 +46,14 @@ function SPCRuntimeWork.Cities(collection,scope)
  return collection:Members()
 end
 -- Scope admission is independent of each owner's calculation and writes.
--- A global refusal has no player in its ticket. Name the first unresolved
--- slot from the existing traversal without changing the notification scope.
+-- Ordered audits return accepted, reason, requested city results, unavailable player.
+-- The first specific refusal owns the slot. A named scope already has its player.
 local function unavailable(scope,pid)
  if scope and scope.player~=nil then return 'FACT_OWNER_UNAVAILABLE'end
- return 'FACT_OWNER_UNAVAILABLE player='..pid
+ return 'FACT_OWNER_UNAVAILABLE',pid
 end
 function SPCRuntimeWork.AuditOwners(P,scope,visit,taking)
- local accepted,first=true;local foundOwner=false
+ local accepted,first,unavailablePlayer=true;local foundOwner=false
  for pid,player in pairs(Players)do
   if SPCRuntimeWork.Player(scope,pid)then
    foundOwner=true
@@ -61,11 +61,14 @@ function SPCRuntimeWork.AuditOwners(P,scope,visit,taking)
    if eligible then
     local done,reason=visit(pid,player)
     if done==false then accepted=false;first=first or reason end
-   elseif taking and status~='INELIGIBLE'then accepted=false;first=first or unavailable(scope,pid)end
+   elseif taking and status~='INELIGIBLE'then
+    accepted=false
+    if not first then first,unavailablePlayer=unavailable(scope,pid)end
+   end
   end
  end
  if scope and scope.player~=nil and not foundOwner then return false,'FACT_OWNER_UNAVAILABLE'end
- return accepted,first
+ return accepted,first,nil,unavailablePlayer
 end
 function SPCRuntimeWork.AuditCityOwned(city,pid,taking)
  local owner=city:GetOwner()
@@ -123,12 +126,12 @@ end
 function SPCRuntimeWork.OrderedAudit(shared,run)
  return function(scope)
   if scope and scope.coverage then scope.onReconciled=witnessCities(shared,scope.coverage)end
-  local accepted,reason,cityResults=run(scope,true)
+  local accepted,reason,cityResults,unavailablePlayer=run(scope,true)
   if not accepted and scope and scope.holders then
    if scope.city~=nil then captureHolder(shared,scope,scope.city)
    else for id in pairs(scope.holders)do captureHolder(shared,scope,id)end end
   end
-  return accepted,reason,cityResults
+  return accepted,reason,cityResults,unavailablePlayer
  end
 end
 -- The writer returns the facts used for a completed write, withdrawal or no-op.
@@ -207,10 +210,10 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
    return false,'FACT_OWNER_BUSY'
   end
   data.busy=true;P.Observe('audit',label)
-  local ok,why,reason,cityResults=pcall(run,scope,taking);data.busy=false
+  local ok,why,reason,cityResults,unavailablePlayer=pcall(run,scope,taking);data.busy=false
   local safe,text=pcall(tostring,why)
   data.auditError=not ok and (safe and text:sub(1,180) or 'RUNTIME_AUDIT_FAILED') or nil
-  return ok and (not taking or why==true),data.auditError or reason,cityResults
+  return ok and (not taking or why==true),data.auditError or reason,cityResults,unavailablePlayer
  end
  local function audit(scope)return (runAudit(scope,false))end
  local function flush()
@@ -459,7 +462,7 @@ function SPCRuntimeWork.NewTargets(P,shared,visit,onError)
    scope={transfer=moved} -- detach before any native qualification/recovery work
   end
   local seen=t.Retry(scope)
-  local covered,first=true;local foundOwner=false
+  local covered,first,unavailablePlayer=true;local foundOwner=false
   for pid,p in pairs(Players)do
    if (not moved or pid==moved.owner or pid==moved.oldOwner)and SPCRuntimeWork.Player(scope,pid)then
     foundOwner=true
@@ -486,17 +489,20 @@ function SPCRuntimeWork.NewTargets(P,shared,visit,onError)
      if taking and (not ok or not visited)then
       covered=false;first=first or failure or 'RUNTIME_AUDIT_CITIES_UNAVAILABLE'
      end
-    elseif taking and status~='INELIGIBLE'then covered=false;first=first or unavailable(scope,pid)end
+    elseif taking and status~='INELIGIBLE'then
+     covered=false
+     if not first then first,unavailablePlayer=unavailable(scope,pid)end
+    end
    end
   end
   if taking and type(scope)=='table' and scope.player~=nil and not foundOwner then return false,'FACT_OWNER_UNAVAILABLE'end
-  return covered,first
+  return covered,first,nil,unavailablePlayer
  end
  local runImpl,retryImpl=t.Run,t.Retry
  function t.Run(scope,taking)
-  local ok,err,reason=pcall(runImpl,scope,taking)
+  local ok,err,reason,_,unavailablePlayer=pcall(runImpl,scope,taking)
   if not ok then t.error=errorText(err);report(type(scope)=='table' and scope.player or 'runtime','player',t.error)end
-  if taking then return ok and err,not ok and t.error or reason end
+  if taking then return ok and err,not ok and t.error or reason,nil,unavailablePlayer end
  end
  function t.Retry(scope)
   local ok,out=pcall(function()

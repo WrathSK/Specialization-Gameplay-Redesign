@@ -65,6 +65,7 @@ B526 = '49d028488bb5a08481d67d0ce6267e663489d094'
 B527 = '5cf9b48463cc5f875ebab562cc89c9cedb9d0bcb'
 B533 = 'ef7cbd44ddcd2148799d6a9a7c54d903316e07cf'
 B535 = '421e6f8828c8ed2cefca2b5fad189505f4fce363'
+B636 = '4ac1a40bde09b9394a6dd2ee6452c46b6f401ba6'
 RETIRED_LEVEL3_FILES = ('Lv3Effects.lua', 'Lv3Support.lua')
 RETIRED_ADJACENCY_FILES = ('GreatWorkAdjacency.lua', 'GreatWorkAdjacencyModel.lua')
 RETIRED_CITY_STARTS = ('BindingProbe', 'CityJournalProbe', 'CityFlowProbe')
@@ -96,6 +97,18 @@ def package(revision=B444, *, paths=('Mod',)):
 def gameplay(checkout, *, revision=B444, name='Gameplay', **options):
     vfs = PackageVFS(manifest=checkout/'Mod/SpecializationP0.modinfo', **options)
     return Context(name=name, vfs=vfs, history=(checkout, revision))
+
+def dialogue_post_history(vm):
+    """Keep the old override and registration assertions on their last runtime."""
+    include = vm.globals().include
+
+    def historical(name):
+        if name in ('GreatWorkFacts', 'LegacyCleanup', 'RuntimeComposition'):
+            return vm.execute(source(name + '.lua', B636))
+        return include(name)
+
+    vm.globals().include = historical
+
 
 def boost_history(vm):
     """Use the published B533 directories and cleanup when replaying their old contracts."""

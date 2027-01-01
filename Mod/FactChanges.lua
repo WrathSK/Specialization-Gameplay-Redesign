@@ -233,7 +233,6 @@ function M.New(shared,onDelivery)
  function d.Emit(event)
   assert(not d.closed and type(event)=='table' and getmetatable(event)==nil,'FACT_CHANGE_STRUCTURE')
   assert(token(event.cause),'FACT_CHANGE_INVALID')
-  assert(event.districtEvent==nil or token(event.districtEvent),'FACT_DISTRICT_EVENT_INVALID')
   assert(event.owner==nil or integer(event.owner),'FACT_OWNER_INVALID')
   assert(event.cityID==nil or integer(event.cityID) and event.owner~=nil,'FACT_CITY_INVALID')
   assert(event.reference==nil or type(event.reference)=='string' and #event.reference<=512,'FACT_REFERENCE_INVALID')
@@ -265,8 +264,9 @@ function M.New(shared,onDelivery)
    end
    row.transfers=transfers
   end
-  -- The latest cause owns its event name. It never changes routing or proof.
-  row.cause=event.cause;row.districtEvent=event.districtEvent;row.revision=event.revision;row.sequence=d.sequence+1
+  -- Publish only a bounded label for the latest cause. It cannot veto delivery.
+  row.districtEvent=token(event.districtEvent) and event.districtEvent or nil
+  row.cause=event.cause;row.revision=event.revision;row.sequence=d.sequence+1
   row.causes[event.cause]=true;if event.topic then row.topics[event.topic]=true end
   for kind in pairs(kinds)do row.kinds[kind]=true;row.revisions[kind]=event.revision end
   if evidence~=nil then row.evidence=evidence end
@@ -335,19 +335,19 @@ function M.New(shared,onDelivery)
   end
   return woke
  end
- local function report(consumer,entry,phase,reason,related)
+ local function report(consumer,entry,phase,reason,related,unavailablePlayer)
   local row=entry.row
   pcall(onDelivery,phase,consumer.name,d.epoch,row.sequence,entry.batch,row.player,row.city,row.cause,
-   consumer.failures,reason,related,row.districtEvent)
+   consumer.failures,reason,related,row.districtEvent,unavailablePlayer)
  end
- local function reportResult(consumer,entry,phase,reason)
+ local function reportResult(consumer,entry,phase,reason,unavailablePlayer)
   if entry.previous then
    for _,ticket in ipairs(entry.previous)do report(consumer,entry,'SUPERSEDED',nil,ticket)end
    entry.previous=nil
   end
-  report(consumer,entry,phase,reason)
+  report(consumer,entry,phase,reason,nil,unavailablePlayer)
  end
- local function finish(consumer,entry,ok,result,prior,reason)
+ local function finish(consumer,entry,ok,result,prior,reason,unavailablePlayer)
   -- Reentrant Emit/Close owns the newer entry.
   if d.closed or consumer.deliveries[entry.key]~=entry then return end
   local event={delivery={epoch=d.epoch,consumer=consumer.name,ticket=entry.row.sequence}}
@@ -372,12 +372,13 @@ function M.New(shared,onDelivery)
     local row=entry.row
     local message=ok and ('FACT_DELIVERY_UNACKNOWLEDGED owner='..tostring(row.player or 'ALL')
      ..' city='..tostring(row.city or 'ALL')..' cause='..row.cause
-     ..(row.districtEvent and ' event='..row.districtEvent or '')..(detail and ' reason='..detail or '')) or result
+     ..(row.districtEvent and ' event='..row.districtEvent or '')..(detail and ' reason='..detail or '')
+     ..(unavailablePlayer and ' player='..unavailablePlayer or '')) or result
     SPCSafeCallbacks.Record(shared,'FactDelivery:'..consumer.name,message)
    end
    entry.error=not ok and detail or 'FACT_DELIVERY_UNACKNOWLEDGED'
    entry.state='HELD'
-   if onDelivery then reportResult(consumer,entry,'HELD',detail or entry.error)end
+   if onDelivery then reportResult(consumer,entry,'HELD',detail or entry.error,unavailablePlayer)end
   end
   if consumer.ordered then d.errors[consumer.name]=consumer.failures>0 and 'FACT_DELIVERY_UNACKNOWLEDGED' or nil end
  end
@@ -422,12 +423,12 @@ function M.New(shared,onDelivery)
      if entry.row.causes[cause]then cities,prior=priorCities(consumer,entry,snapshot);break end
     end
    end
-   resolve=function(receipt,holder,reason)
+   resolve=function(receipt,holder,reason,unavailablePlayer)
     if resolved then return end;resolved=true
     local current=consumers[name];local received=current and current.deliveries[key]
     if received and received.row.sequence==ticket then
      if holder and not received.holder then received.holder=holder end
-     finish(current,received,true,receipt,prior,reason)
+     finish(current,received,true,receipt,prior,reason,unavailablePlayer)
     end
    end
   end
