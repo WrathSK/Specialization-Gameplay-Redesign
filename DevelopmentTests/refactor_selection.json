@@ -2,6 +2,7 @@
   "schema": 1,
   "profile": "Lua 5.1; explicit events; no-frame default",
   "current_non_lua": [
+    "test_expedition_archive.ArchiveUI.test_archive_list_has_its_own_scroll_area_above_the_shared_footer",
     "test_expedition_spy_gate.Package.test_sql_exact_new_type_ordinary_spy_operations_globals_and_modifiers_unchanged",
     "test_pu08_cleanup.Required.test_all_actual_declared_names_have_reviewed_production_registration",
     "test_network_reception_b580.Package.test_three_independent_minus_one_carriers",
@@ -169,6 +170,12 @@
       "test_expedition_archive.MissionLoss.test_next_mission_uses_chosen_archive_and_its_own_quota",
       "test_expedition_archive.ArchiveUI.test_archive_replaces_both_actions_for_only_the_selected_team",
       "test_expedition_archive.ArchiveUI.test_city_picker_confirms_without_native_dispatch",
+      "test_expedition_archive.ArchiveUI.test_selection_does_not_open_an_archive_or_a_mission",
+      "test_expedition_archive.ArchiveUI.test_archive_list_has_its_own_scroll_area_above_the_shared_footer",
+      "test_expedition_archive.ArchiveUI.test_wait_without_cities_across_turns_skip_sleep_wake_and_choose_later",
+      "test_expedition_archive.ArchiveUI.test_choose_cancel_reopen_and_confirm_only_the_highlighted_city",
+      "test_expedition_archive.ArchiveUI.test_incomplete_list_and_rejected_confirmation_have_visible_feedback",
+      "test_expedition_archive.ArchiveUI.test_only_confirm_submits_and_the_matching_reply_finishes_the_choice",
       "test_network_boost_retirement.Retirement.test_work_cleanup_keeps_its_two_lifecycle_signals",
       "test_network_boost_retirement.Retirement.test_confirmed_exit_waits_for_the_remaining_work",
       "test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup",
@@ -4145,6 +4152,7 @@
       "test_refactor_s9e3"
     ],
     "Mod/UI/ExpeditionSpyUnitPanel.lua": [
+      "test_expedition_archive.ArchiveUI",
       "test_o6_unit_panel",
       "test_b414_crew_unit_panel",
       "test_pu02_restructuring_ui"
@@ -4296,7 +4304,12 @@
       "test_shared_diagnostics.ExpeditionIsolation",
       "test_runtime_isolation.ProductionSeparation"
     ],
+    "Mod/UI/ExpeditionSpyWindow.xml": [
+      "test_expedition_archive.ArchiveUI",
+      "test_expedition_spy_sidebar_ui.SidebarLayout"
+    ],
     "Mod/UI/ExpeditionSpyWindow.lua": [
+      "test_expedition_archive.ArchiveUI",
       "test_shared_diagnostics.ExpeditionIsolation",
       "test_runtime_isolation.ProductionSeparation"
     ],

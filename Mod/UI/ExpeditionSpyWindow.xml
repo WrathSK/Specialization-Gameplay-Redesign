@@ -51,6 +51,15 @@
      </Stack>
     </ScrollPanel>
 
+    <!-- Archive selection has no current destination or mission preview. Leave the bottom 90px for confirmation. -->
+    <ScrollPanel ID="ArchiveScroll" Anchor="L,T" Offset="18,35" Size="parent-22,parent-127" Vertical="1" AutoScrollBar="0" FullClip="1" ConsumeMouse="1" Hidden="1">
+     <ScrollBar Anchor="L,C" Size="11,parent" AnchorSide="O,I" Offset="4,0" Style="ScrollVerticalBar" />
+     <Stack ID="ArchiveList" Size="parent,auto" StackGrowth="Bottom" StackPadding="6">
+      <Label ID="ArchiveFeedback" Style="FontNormal14" Color="White" WrapWidth="250" Hidden="1" />
+      <Stack ID="ArchiveCities" Size="parent,auto" StackGrowth="Bottom" StackPadding="2" />
+     </Stack>
+    </ScrollPanel>
+
     <!-- Better Espionage Screen's adjacent drawer composition; our own card and callbacks. -->
     <Grid ID="NormalMissionGrid" Size="295,parent-126" Offset="296,126" Texture="Controls_ContainerBlue" SliceStart="0,0" SliceCorner="3,3" SliceSize="9,9" SliceTextureSize="16,16" ConsumeMouse="1">
      <Container ID="NormalMissionPanel" Size="parent,parent">
@@ -67,21 +76,32 @@
         <Label ID="NormalFeedback" Style="FontNormal12" WrapWidth="250" Color="220,223,229,255" />
        </Stack>
       </ScrollPanel>
-      <Grid ID="NormalDestinationChooserButtons" Anchor="C,B" Size="parent,90" Texture="Controls_DrawerUp" SliceCorner="5,4" SliceSize="3,2" SliceTextureSize="14,8" ConsumeMouse="1">
-       <GridButton ID="NormalConfirmButton" Anchor="C,T" Offset="0,4" Size="285,41">
-        <GridData Texture="Controls_Confirm" StateOffsetIncrement="0,41" SliceCorner="40,21" SliceSize="1,1" SliceTextureSize="80,41" />
-        <Image ID="NormalConfirmIcon" Anchor="L,C" Offset="13,0" Size="32,32" IconSize="32" Icon="ICON_UNITOPERATION_SPY_TRAVEL_NEW_CITY" Hidden="1" />
-        <Label ID="NormalConfirmLabel" Anchor="C,C" Style="FontFlair14" FontStyle="Shadows" EffectColor="0,0,0,255" SmallCaps="18" SmallCapsType="EveryWord" WrapWidth="245" Align="C,C" Color="White" />
-       </GridButton>
-       <GridButton ID="NormalCancelButton" Anchor="C,T" Offset="0,49" Size="285,24" String="LOC_ESPIONAGECHOOSER_CANCEL" Style="FontFlair14" FontStyle="Shadows" TextOffset="0,6" EffectColor="0,0,0,255" SmallCaps="18" SmallCapsType="EveryWord">
-        <GridData Style="ButtonLightWeightGrid" />
-       </GridButton>
-      </Grid>
      </Container>
+    </Grid>
+    <!-- One pair of actions, below the active column. -->
+    <Grid ID="NormalDestinationChooserButtons" Anchor="L,B" Size="parent,90" Texture="Controls_DrawerUp" SliceCorner="5,4" SliceSize="3,2" SliceTextureSize="14,8" ConsumeMouse="1">
+     <GridButton ID="NormalConfirmButton" Anchor="C,T" Offset="0,4" Size="285,41">
+      <GridData Texture="Controls_Confirm" StateOffsetIncrement="0,41" SliceCorner="40,21" SliceSize="1,1" SliceTextureSize="80,41" />
+      <Image ID="NormalConfirmIcon" Anchor="L,C" Offset="13,0" Size="32,32" IconSize="32" Icon="ICON_UNITOPERATION_SPY_TRAVEL_NEW_CITY" Hidden="1" />
+      <Label ID="NormalConfirmLabel" Anchor="C,C" Style="FontFlair14" FontStyle="Shadows" EffectColor="0,0,0,255" SmallCaps="18" SmallCapsType="EveryWord" WrapWidth="245" Align="C,C" Color="White" />
+     </GridButton>
+     <GridButton ID="NormalCancelButton" Anchor="C,T" Offset="0,49" Size="285,24" String="LOC_ESPIONAGECHOOSER_CANCEL" Style="FontFlair14" FontStyle="Shadows" TextOffset="0,6" EffectColor="0,0,0,255" SmallCaps="18" SmallCapsType="EveryWord">
+      <GridData Style="ButtonLightWeightGrid" />
+     </GridButton>
     </Grid>
    </SlideAnim>
   </Container>
  </Container>
+ <Instance Name="SPCExpeditionArchiveCity">
+  <GridButton ID="DestinationButton" Size="parent,32" Anchor="C,T">
+   <GridData Style="ButtonLightWeightGrid" />
+   <Container ID="SelectorBrace" Size="parent,parent" Hidden="1" ConsumeMouse="0">
+    <Box Anchor="C,C" Size="parent-4,parent-4" Color="239,198,114,54" ConsumeMouse="0" />
+    <Box Anchor="L,C" Offset="3,0" Size="4,parent-6" Color="239,198,114,255" ConsumeMouse="0" />
+   </Container>
+   <Label ID="CityName" Anchor="L,C" Offset="30,0" Style="FontFlair18" SmallCaps="22" SmallCapsType="EveryWord" Color="White" ConsumeMouse="0" />
+  </GridButton>
+ </Instance>
  <Instance Name="SPCExpeditionDestination">
   <GridButton ID="DestinationButton" Size="parent,72" Anchor="C,T">
    <GridData Texture="DestinationChooser_Button" StateOffsetIncrement="0,76" SliceCorner="14,14" SliceSize="19,44" SliceTextureSize="48,76" />

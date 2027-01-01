@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "d5e15840d0e88a06546bdf3c7f5ffc7ecfdc53df316ec5423081d308b2e2671f",
+      "sha256": "25ab83e36f44d80e2307e12ceba63f39d32f5d4c1b9073173fadef2d7c682924",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B638.666 · Advance the manifest to 666. Preserve all files and actions. See Status #b638-standardization."
+      "provenance": "B639.667 · Advance the package to 667 with the same files and actions. See Status #b639-archive."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -835,9 +835,9 @@
       "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
     },
     "Mod/Text/ExpeditionGate.sql": {
-      "sha256": "aa289ea6e94d6e143add0022ae3e8853e84c1cd9073e1b5c1ca794299ac3fe23",
+      "sha256": "eeef0b6e3c35017368648dce7abb494e3c886b23ff858f52247b76177ee3bb40",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B639.667 · Clarify optional sleep and future Insight assignment in both languages. See Status #b639-archive."
     },
     "Mod/Text/LevelBanners.sql": {
       "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
@@ -1195,14 +1195,14 @@
       "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
     },
     "Mod/UI/ExpeditionSpyWindow.lua": {
-      "sha256": "0e5318b3e7c636650a69df4c2731b30ec2b1e2ec41d589e0dba0f26f85f39a4a",
+      "sha256": "8d78983d7f82bed93a36111d89bc1d2bf67db74b0d69a13b907ad40710fbcc84",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305."
+      "provenance": "B639.667 · Use the existing archive request and confirmation with separate city rows and a shared footer. Keep native idle actions independent. See Status #b639-archive."
     },
     "Mod/UI/ExpeditionSpyWindow.xml": {
-      "sha256": "2b7ea80ba67b614cf519bdcf0132f7bf3c54e2a8a6036e584a784724e6e6d0ca",
+      "sha256": "65d7df39a574a31bbc866c92539cb5f8c8ff04a0da2535241d01b29f0519f456",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B623.651 release cleanup stage 1. Retired the prototype commands and city-center investment. S1303.",
+      "provenance": "B639.667 · Place the archive list in the chooser column, reserve space for confirmation and keep mission previews separate. See Status #b639-archive.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B268_Raw_Icons.md"
     },
     "Mod/UI/ExpeditionTrainingName.lua": {
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "fcb7758849c069d277ec10d18a11a228028bac9397eef302f89615ad49871283",
+      "sha256": "c1452a01acf66d3fa79bc85dff354666457fdc1024ec039c68657db0ff4a1b56",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B638.666 · Advance the Gameplay version to match the manifest. See Status #b638-standardization."
+      "provenance": "B639.667 · Match the Gameplay version to the manifest. See Status #b639-archive."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1335 D0082 A0236. B638.666 clarifies construction for matching districts and ordinary buildings and limits discounts to existing legal Gold or Faith purchases of matching buildings. See Status #b638-standardization. B632.660 remains installed.",
-  "source_runtime": "B638.666 / modinfo666 develop, 322 files.",
-  "tested_source_snapshot_sha256": "cb7eb52381688aaa25f590704bc3a3063bc38271db8ff43e258494217a34b2cc"
+  "source_review": "S1336 D0082 A0236. B639.667 presents eligible archives in one column with explicit confirmation. An unassigned team can wait. See Status #b639-archive. B632.660 remains installed.",
+  "source_runtime": "B639.667 / modinfo667 develop, 322 files.",
+  "tested_source_snapshot_sha256": "ba2b584c52a2b44c77fe9fb9c02a0ba1522ab3d943b127ec83eddab27e8cee8f"
 }

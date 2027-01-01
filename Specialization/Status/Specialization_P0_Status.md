@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1335
-Implementation Build: develop B638.666 / modinfo666. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1336
+Implementation Build: develop B639.667 / modinfo667. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -13,14 +13,29 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B638](#b638-standardization) records [D0082](../Design/Industry.md#合法目标目录) and closes the district purchase question. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. [B637](#b637-audit-closeout) closed H2/H3. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | Develop is [B638.666 / modinfo666](#b638-standardization). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B639](#b639-archive) simplifies archive selection after an Expedition loses its city. [B638](#b638-standardization) closed the district purchase question. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | Develop is [B639.667 / modinfo667](#b639-archive). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Stop after B638. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Stop after B639. Keep B632 installed. Observe [archive loss](Playtest_Backlog.md#city-ownership-follow-up) during ordinary play after an approved switch. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b639-archive"></a>
+### Expedition archive selection (B639.667 · S1336)
+
+**2027-01-01 · Owner direction.** After the [confirmed loss of its archive](../Design/Culture.md#来源易主与重新挂靠), a surviving Expedition may wait indefinitely, even with an eligible city. Selecting the team opens nothing. The existing unit action 选择归档城市 opens a single list. Selecting a row only highlights it. The bottom 确认挂靠 button submits the choice. Cancel, close and Escape before confirmation leave the archive unassigned. Skip, Sleep and Wake remain ordinary native actions. Travel and Tasks require an archive.
+
+**Scope and impact.** The [window](../../Mod/UI/ExpeditionSpyWindow.lua) previously showed a mission drawer with hidden instructions and retained an earlier mission tooltip in the header. The [layout](../../Mod/UI/ExpeditionSpyWindow.xml) now uses the same native chooser style and lightweight rows as the trader origin list, with one shared footer below the active column. The archive view distinguishes no eligible city from an incomplete list and keeps request feedback visible. [Both languages](../../Mod/Text/ExpeditionGate.sql) explain optional sleep and the effect of confirmation.
+
+The [existing action bar](../../Mod/UI/ExpeditionSpyUnitPanel.lua) and [selection routing](../../Mod/ExpeditionSpyUI.lua) already support manual entry and idle commands. The [Gate](../../Mod/ExpeditionSpyGate.lua) enumerates owned Culture cities only on open and rechecks the team, revision and one city on confirmation. No native relocation, automatic choice, new listener, retry, gameplay change or save change. The [archive contract](../Architecture/Specialization_v0.1_Architecture.md#已成团的考察团更换归档城) remains in force.
+
+**Verification · LOCAL_SIMULATION_PASS.** The [archive tests](../../DevelopmentTests/test_expedition_archive.py) cover both newly formed and arrived teams. After three simulated turns without a city the real Gate still published an idle, unassigned team. With native permissions supplied by the unit panel fixture, Skip, Sleep and Wake requested the proper actions without acquiring task sleep. Other checks cover cancellation with candidates, a stale city, a late list response, a single submission and the return to travel and mission layouts. The 137 focused checks cover the current Expedition controls, destruction, release actions, languages and package stamp. A separate control check used both languages, 48 long names and four simulated screen heights. It verifies control state and full tooltip text only.
+
+The same footer confirms dispatch and missions, so the [current regression](../../DevelopmentTests/README.md#current-gameplay-regression) checked unrelated actions and their effects as well. `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 655/655 (649 existing and six added) on 2,110 Lua 5.1 instances, Python 3.14.8, Lupa 2.8 and the configured read-only HD database. No skips, input changes or widened alarms. The focused selection overlaps this run. Local evidence `local/refactor/CurrentGameplay-f6099d13540b4577b5c9f75634002cb0/closure.json`. Tested 947-file SHA-256 `ba2b584c52a2b44c77fe9fb9c02a0ba1522ab3d943b127ec83eddab27e8cee8f`.
+
+**Native boundary.** The installed B632.660 copy still matches all 322 files. No game run or deployment. Rendering, native sleep permission and actual turn completion while unassigned remain [incidental observations](Playtest_Backlog.md#city-ownership-follow-up) after a later switch.
 
 <a id="b638-standardization"></a>
 ### Standardization purchase scope (B638.666 · S1335)

@@ -187,7 +187,8 @@ class SidebarLayout(unittest.TestCase):
         self.assertNotIn('NormalFeedbackScroll',ids)
         self.assertNotIn('NormalTargetPrevious',ids)
         self.assertNotIn('NormalTargetNext',ids)
-        self.assertEqual({e.get('Name') for e in root.findall('./Instance')},{'SPCExpeditionDestination','SPCExpeditionMission','SPCExpeditionDistrict'})
+        self.assertEqual({e.get('Name') for e in root.findall('./Instance')},
+                         {'SPCExpeditionDestination','SPCExpeditionMission','SPCExpeditionDistrict','SPCExpeditionArchiveCity'})
         source=(R/'Mod/UI/ExpeditionSpyWindow.lua').read_text()
         self.assertNotIn("include('EspionageChooser')",source)
         self.assertNotIn("include('AnimSidePanelSupport')",source)

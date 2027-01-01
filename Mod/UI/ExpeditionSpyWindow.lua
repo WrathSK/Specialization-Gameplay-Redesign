@@ -20,6 +20,7 @@ local refreshHeader,populateSidebar;local taskDisplay;local previewRow;local dis
 -- B212: the three Design missions (Culture D0049).
 local MISSIONS={{key='PEOPLE',icon='ICON_UNITOPERATION_SPY_LISTENING_POST'},{key='WORKS',icon='ICON_SPC_RAW_WORKS'},{key='PLACES',icon='ICON_DISTRICT_WONDER'}}
 local cityRows=InstanceManager:new('SPCExpeditionDestination','DestinationButton',Controls.DestinationStack)
+local archiveRows=InstanceManager:new('SPCExpeditionArchiveCity','DestinationButton',Controls.ArchiveCities)
 local taskRows=InstanceManager:new('SPCExpeditionMission','MissionButton',Controls.MissionStack)
 local normalRows={};local rowGeneration=0
 local function noAction()end
@@ -31,7 +32,8 @@ local function clearRows()
   strip.DistrictsScrollRightButton:RegisterCallback(Mouse.eLClick,noAction)
   strip.iconPool:ResetInstances()
  end
- districtStrips={};normalRows={};previewRow=nil;missionRows={};cityRows:ResetInstances();taskRows:ResetInstances()
+ districtStrips={};normalRows={};previewRow=nil;missionRows={}
+ cityRows:ResetInstances();archiveRows:ResetInstances();taskRows:ResetInstances()
 end
 -- The selected outline is an overlay, never an input to row sizing. An auto
 -- height button with a parent-height brace feeds its previous height back into
@@ -46,6 +48,10 @@ local function resizeSidebar()
  if viewMode=='DIAGNOSTIC' or ContextPtr:IsHidden()then return end
  local _,height=UIManager:GetScreenSizeVal()
  Controls.SlideAnim:SetSizeY(height-30)
+ if viewMode=='ARCHIVE' then
+  Controls.ArchiveCities:CalculateSize();Controls.ArchiveList:CalculateSize()
+  Controls.ArchiveScroll:CalculateInternalSize();return
+ end
  for _,m in ipairs(missionRows)do sizeMissionCard(m.row)end
  Controls.NormalStack:CalculateSize();Controls.NormalScroll:CalculateInternalSize()
  Controls.NormalPreviewStack:CalculateSize();Controls.NormalMissionScroll:CalculateInternalSize()
@@ -154,6 +160,10 @@ local function normalCanAct()
   and U.CanOpen(viewMode,UI.GetHeadSelectedUnit())
 end
 local function setReport(s)
+ if viewMode=='ARCHIVE' then
+  Controls.ArchiveFeedback:SetText(s);Controls.ArchiveFeedback:SetHide(s=='')
+  resizeSidebar();return
+ end
  if viewMode~='DIAGNOSTIC'then
   Controls.NormalFeedback:SetText(s);Controls.NormalFeedback:SetToolTipString(s)
   Controls.NormalPreviewStack:CalculateSize();Controls.NormalMissionScroll:CalculateInternalSize();return
@@ -180,10 +190,14 @@ local function renderNormal()
  if viewMode=='ARCHIVE' then
   local can=normalCanAct()
   Controls.NormalConfirmButton:SetDisabled(not can or not targets[selected])
+  Controls.NormalConfirmButton:SetToolTipString(L(targets[selected] and 'ARCHIVE_HINT' or 'ARCHIVE_CHOOSE'))
   for _,row in ipairs(normalRows)do row.button:SetDisabled(not can);row.brace:SetHide(row.index~=selected)end
   if v and v.error then setReport(L('ARCHIVE_CHANGED'))
-  elseif v and not exact then setReport(L('NORMAL_SELECTION_CHANGED'))end
-  resizeSidebar();return
+  elseif v and not exact then setReport(L('NORMAL_SELECTION_CHANGED'))
+  elseif v and not pending then
+   setReport(v.partial and L('ARCHIVE_PARTIAL') or #targets==0 and L('ARCHIVE_EMPTY') or '')
+  end
+  return
  end
  -- Native SLEEP can clear selection before an immediate task failure arrives.
  -- Keep that exact team's correlated error visible; selection still gates actions.
@@ -289,13 +303,11 @@ local function reply()
  -- Do not mutate the shared request reply when applying current activity facts.
  current={};for key,item in pairs(v)do current[key]=item end
  diagnosticPhase=v.phase;diagnosticRevision=v.activityRevision;diagnosticTurn=v.turn
- if viewMode~='DIAGNOSTIC'then Controls.NormalFeedback:SetText('')end
  if viewMode=='ARCHIVE' then
   if action=='REBIND' and v.archiveAccepted and not v.error then close(true);return true end
-  if action=='ARCHIVES' or action=='REBIND' then
-   targets=v.archives or {};selected=nil;populateSidebar();render();return true
-  end
+  targets=v.error and {} or v.archives;selected=nil;populateSidebar();render();return true
  end
+ if viewMode~='DIAGNOSTIC'then Controls.NormalFeedback:SetText('')end
  if action=='DISPATCH' and not v.error and v.nativePermit and v.nativePermit~=lastNativePermit then
   lastNativePermit=v.nativePermit -- Consume before a native request, including exceptions.
   local target={owner=v.targetOwner,id=v.targetID,x=v.targetX,y=v.targetY,entryX=v.entryX,entryY=v.entryY}
@@ -447,17 +459,6 @@ local function paintDistricts(row,items)
  page(0)
 end
 local function paintCity(row,display,showTime)
- if viewMode=='ARCHIVE' then
-  row.BannerBase:SetHide(not display);row.DistrictInfo:SetHide(true);row.LocationNotice:SetHide(true)
-  row.TravelTimeStack:SetHide(true);row.DistrictsScrollLeftButton:SetHide(true);row.DistrictsScrollRightButton:SetHide(true)
-  if row.DestinationButton then row.DestinationButton:SetSizeY(51)end
-  if display then
-   local back,front=UI.GetPlayerColors(display.owner)
-   row.BannerBase:SetColor(back);row.CityName:SetColor(front)
-   TruncateStringWithTooltip(row.CityName,185,Locale.Lookup(display.name));row.BannerBase:SetToolTipString('')
-  end
-  return
- end
  local valid=display and display.owner~=nil
  local incomplete=valid and display.locationStatus~='READABLE'
  row.LocationNotice:SetHide(not incomplete)
@@ -485,15 +486,6 @@ end
 refreshHeader=function()
  if viewMode=='DIAGNOSTIC'then return end
  local display
- if viewMode=='ARCHIVE' then
-  local city=targets[selected]
-  paintCity(header,city,false);Controls.NormalEmptyLabel:SetHide(city~=nil)
-  local message=current and current.error and 'ARCHIVE_CHANGED' or #targets>0 and 'ARCHIVE_CHOOSE' or current and current.partial and 'ARCHIVE_PARTIAL' or 'ARCHIVE_EMPTY'
-  Controls.NormalEmptyLabel:SetText(pending and common('WAIT') or L(message))
-  Controls.NormalMissionGrid:SetHide(false)
-  if current and current.partial then setReport(L('ARCHIVE_PARTIAL'))end
-  return
- end
  if viewMode=='TRAVEL'then display=targets[selected] and targets[selected].display
  elseif current and current.targetID and current.unitID==requestedUnitID then
   if not taskDisplay then
@@ -505,7 +497,9 @@ refreshHeader=function()
  paintCity(header,display,viewMode=='TRAVEL')
  Controls.NormalEmptyLabel:SetHide(display~=nil and display.owner~=nil)
  Controls.NormalEmptyLabel:SetText(viewMode=='TRAVEL' and #targets>0 and L('NORMAL_SELECT_CITY') or common('NO_TARGET'))
- Controls.NormalMissionGrid:SetHide(viewMode=='TRAVEL' and not targets[selected])
+ local hideDrawer=viewMode=='TRAVEL' and not targets[selected]
+ Controls.NormalMissionGrid:SetHide(hideDrawer)
+ Controls.NormalDestinationChooserButtons:SetHide(hideDrawer)
  for _,m in ipairs(missionRows)do
   local row=m.row
   TruncateStringWithTooltip(row.MissionLocation,135,display and display.name and Locale.Lookup(display.name) or L('NORMAL_NAME_UNKNOWN'))
@@ -541,18 +535,30 @@ local function updateTarget()
 end
 populateSidebar=function()
  clearRows()
- local cityMode=viewMode=='TRAVEL' or viewMode=='ARCHIVE'
- Controls.NormalScroll:SetHide(not cityMode)
- Controls.DestinationStack:SetHide(not cityMode);Controls.MissionStack:SetHide(viewMode=='ARCHIVE')
- Controls.NormalMissionGrid:SetOffsetX(cityMode and 296 or 0)
- Controls.NormalDrawerTitle:SetText(L(viewMode=='ARCHIVE' and 'ACTION_ARCHIVE' or viewMode=='TRAVEL' and 'NORMAL_MISSION_PREVIEW' or 'ACTION_TASK'))
+ local archive=viewMode=='ARCHIVE'
+ local dispatch=viewMode=='TRAVEL'
+ Controls.ArchiveScroll:SetHide(not archive)
+ Controls.NormalCurrentSlot:SetHide(archive)
+ Controls.NormalScroll:SetHide(not dispatch)
+ Controls.DestinationStack:SetHide(not dispatch)
+ Controls.NormalDestinationChooserButtons:SetOffsetX(dispatch and 296 or 0)
+ if archive then
+  Controls.NormalCurrentSlot:SetToolTipString('')
+  Controls.NormalMissionGrid:SetHide(true)
+  Controls.NormalDestinationChooserButtons:SetHide(false)
+ else
+  Controls.NormalMissionGrid:SetOffsetX(dispatch and 296 or 0)
+  Controls.NormalDrawerTitle:SetText(L(dispatch and 'NORMAL_MISSION_PREVIEW' or 'ACTION_TASK'))
+ end
  local generation,id=rowGeneration,requestedUnitID
- if cityMode then
+ if dispatch or archive then
   local mode=viewMode
+  local pool=archive and archiveRows or cityRows
   for index,target in ipairs(targets)do
-   local row=cityRows:GetInstance();local owner,cityID=target.owner,target.id
-   if mode=='ARCHIVE' then
-    paintCity(row,target,false);row.DestinationButton:SetToolTipString(Locale.Lookup(target.name))
+   local row=pool:GetInstance();local owner,cityID=target.owner,target.id
+   if archive then
+    local name=Locale.Lookup(target.name)
+    TruncateStringWithTooltip(row.CityName,225,name);row.DestinationButton:SetToolTipString(name)
    else
     target.display=R.Presentation(Game.GetLocalPlayer(),id,target)
     paintCity(row,target.display,true)
@@ -565,13 +571,13 @@ populateSidebar=function()
    row.DestinationButton:RegisterCallback(Mouse.eLClick,function()
     if generation~=rowGeneration or requestedUnitID~=id or viewMode~=mode or not normalCanAct()
      or targets[index]~=target or target.owner~=owner or target.id~=cityID then return end
-    selected=index;travel=nil;gain=nil;setReport('')
-    if mode=='ARCHIVE' then refreshHeader()else updateTarget()end
+    selected=index;travel=nil;gain=nil
+    if dispatch then setReport('');updateTarget()end
     render()
    end)
   end
  end
- if viewMode=='ARCHIVE' then refreshHeader();return end
+ if archive then return end
  missionRows={}
  for _,mission in ipairs(MISSIONS)do
   local row=taskRows:GetInstance();previewRow=previewRow or row
@@ -619,7 +625,8 @@ local function open(mode,id)
  Controls.TitleLabel:SetText(mode and L('ACTION_'..mode) or L('TITLE'))
  if mode then
   Controls.Title:SetText(L('ACTION_'..mode))
-  Controls.NormalIntro:SetText(L(mode=='ARCHIVE' and 'ARCHIVE_HINT' or mode=='TRAVEL' and 'SIDEBAR_TRAVEL_HINT' or 'SIDEBAR_TASK_HINT'))
+  if mode~='ARCHIVE' then Controls.NormalIntro:SetText(L(mode=='TRAVEL' and 'SIDEBAR_TRAVEL_HINT' or 'SIDEBAR_TASK_HINT'))end
+  Controls.NormalConfirmButton:SetToolTipString('')
   Controls.NormalConfirmLabel:SetText(L(mode=='ARCHIVE' and 'ARCHIVE_CONFIRM' or mode=='TASK' and 'NORMAL_START_TASK' or 'NORMAL_TRAVEL_CONFIRM'))
   Controls.NormalConfirmIcon:SetIcon(mode=='ARCHIVE' and 'ICON_DISTRICT_THEATER' or mode=='TRAVEL' and 'ICON_UNITOPERATION_SPY_TRAVEL_NEW_CITY' or 'ICON_SPC_RAW_TASK',32)
   Controls.NormalTargetLabel:SetHide(true);setReport('')
