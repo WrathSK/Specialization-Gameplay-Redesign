@@ -46,6 +46,21 @@ def registry():
         return c
 
 
+OUTSIDE_OWNERS = '''
+          -- These isolated fixtures have no investor. The actual investment
+          -- owners and their missing/failed receipt cases run in the O2 suite.
+          local function outside(e)return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end
+          shared.CapitalInvestment={AcceptFact=outside,Mark=function()end}
+          shared.DevelopmentInvestment={AcceptFact=outside,SourceChanged=function()end}
+          shared.ResearchTraditionEffects={AcceptFact=outside}
+          -- The Commerce fixtures have no local effect projections.
+          for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair','ResearchExchange',
+           'CultureAesthetic','CultureMeaning','CultureInspiration','CultureInsightsTourism','DialogueEffects','ResearchCross','IndustrySupport','StandardizationEffects','CultureNetwork'})do
+           shared[name]={AcceptFact=function()return true end}
+          end
+'''
+
+
 def pipeline():
     with source_profile(),legacy_source_observation():
         l=commerce()
@@ -57,17 +72,7 @@ def pipeline():
            local allowed=supported(pid)
            return allowed,nil,allowed and 'ELIGIBLE'or 'INELIGIBLE'
           end
-          -- The isolated proof fixture has no investor. The actual investment
-          -- owners and their missing/failed receipt cases run in the O2 suite.
-          local function outside(e)return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end
-          shared.CapitalInvestment={AcceptFact=outside,Mark=function()end}
-          shared.DevelopmentInvestment={AcceptFact=outside,SourceChanged=function()end}
-          shared.ResearchTraditionEffects={AcceptFact=outside}
-          -- This proof/Commerce composition has no local effect projections.
-          for _,name in ipairs({'ResearchInfrastructure','ResearchSupport','Lv2Housing','Lv2GPP','ResearchApply','ResearchChair','ResearchExchange',
-           'CultureAesthetic','CultureMeaning','CultureInspiration','CultureInsightsTourism','DialogueEffects','ResearchCross','IndustrySupport','StandardizationEffects','CultureNetwork'})do
-           shared[name]={AcceptFact=function()return true end}
-          end
+        ''' + OUTSIDE_OWNERS + '''
           function drain()fc.Flush();bindings.Flush();Events.GameCoreEventPublishComplete.Fire()end
           function proof()
            shared.RouteSignalRevision=(shared.RouteSignalRevision or 0)+1
@@ -343,6 +348,8 @@ class ReadAndOrder(unittest.TestCase):
               assert(start.state=='OK',start.code)
               local list=hooks.GameCoreEventPublishComplete;drain=list[#list]
               fc=shared.FactChanges;SPCFactConsumerBindings.New(shared)
+            """ + OUTSIDE_OWNERS + """
+              shared.NetworkBridge.RoleFactsChanged=function(pid)assert(pid==0)end
               local resumed=0
               shared.NetworkBridge.ResumeProofRegistration=function(registry)
                assert(registry==fc and readers==1);resumed=resumed+1
@@ -354,7 +361,7 @@ class ReadAndOrder(unittest.TestCase):
               local n=workerReads;drain();assert(readers==0 and fc.pending==1 and workerReads==n)
               composition.Complete();drain();assert(readers==1 and workerReads==n+1,'PHASE_COUNTS:'..readers..':'..workerReads..':'..n..':'..tostring(shared.FactPropagationError))
               assert(not shared.FactPropagationError,shared.FactPropagationError)
-              assert(resumed==1)
+              assert(resumed==1 and fc.retained==0 and not next(fc.errors))
               audit();assert(workerReads==n+2) -- prior phase is released,not a global cache
             """)
 

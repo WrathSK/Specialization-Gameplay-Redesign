@@ -129,7 +129,7 @@ function SPCCultureMeaning.Start(P,shared)
   local k=key(pid,c:GetID());local reference=SPCNetworkInput.Reference(c);local old=d.records[k]
   -- A previously failed retirement is retried only for this affected city.
   if cleanupPending[k]then prepare(c);cleanupPending[k]=nil end
-  local ok,p=pcall(function()
+  local ok,p,facts=pcall(function()
    local f=SPCCurrentSpecializationFacts.Read(P,shared,pid,c)
    SPCCurrentSpecializationFacts.Require(shared,f,'ME_FACT_UNKNOWN',k)
    local w
@@ -143,7 +143,7 @@ function SPCCultureMeaning.Start(P,shared)
     M.Attribute(plan,w,bonuses)
     plan.epoch=shared.GreatWorkFacts.epoch
    end
-   return plan
+   return plan,f
   end)
   if not ok then
    if old and old.reference~=reference then
@@ -167,17 +167,20 @@ function SPCCultureMeaning.Start(P,shared)
   p.reference=reference;p.owner=pid;p.cityID=c:GetID();p.x=c:GetX();p.y=c:GetY()
   d.records[k]=p;d.errors[k]=nil
   publish(k,p)
+  return facts
  end
  local function audit(scope,taking)
+  local results=taking and scope and scope.requested and {} or nil
   local ok,why,reason=pcall(function()
    return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
     local collection=player:GetCities();local present={};local complete,first=true
     local function visit(c)
-     present[key(pid,c:GetID())]=true;P.Count('city_scan')
-     local good,err=pcall(reconcile,pid,c)
+     local id=c:GetID();local k=key(pid,id)
+     present[k]=true;P.Count('city_scan')
+     local good,err=SPCRuntimeWork.ReconcileCity(reconcile,pid,c,id,scope,results)
      if not good then
-      local k=key(pid,c:GetID());publish(k,nil)
-      d.errors[k]=tostring(err):sub(1,180);complete=false;first=first or d.errors[k]
+      publish(k,nil)
+      d.errors[k]=err:sub(1,180);complete=false;first=first or d.errors[k]
      end
     end
     if scope and scope.city~=nil then
@@ -193,7 +196,7 @@ function SPCCultureMeaning.Start(P,shared)
    end,taking)
   end)
   d.error=not ok and tostring(why):sub(1,180) or nil
-  return ok and why,d.error or reason
+  return ok and why,d.error or reason,ok and results or nil
  end
  local direct,mark,flush,accept=SPCRuntimeWork.NewAudit(P,shared,d,'CultureMeaning',audit,{receipts=true})
  d.MarkAudit=mark;d.FlushAudit=flush

@@ -586,6 +586,13 @@
       "test_fact_delivery_resolution.GlobalDelivery.test_production_keeps_first_cause_and_same_work_without_a_listener",
       "test_fact_delivery_resolution.GlobalDelivery.test_global_visit_refusal_preserves_a_real_city_cause",
       "test_fact_delivery_resolution.GlobalDelivery.test_global_refusal_keeps_the_gate_reason_through_each_audit_wrapper",
+      "test_fact_delivery_resolution.CultureCityResults.test_combined_city_and_player_follow_the_actual_collection_results",
+      "test_fact_delivery_resolution.CultureCityResults.test_each_city_keeps_its_own_cause_and_player_keeps_the_first",
+      "test_fact_delivery_resolution.CultureCityResults.test_writers_return_independent_results_without_mutating_scope",
+      "test_fact_delivery_resolution.CultureCityResults.test_verified_store_city_completes_while_another_return_is_pending",
+      "test_fact_delivery_resolution.CultureCityResults.test_only_the_current_store_reference_and_current_ticket_can_succeed",
+      "test_fact_delivery_resolution.CultureCityResults.test_departure_incomplete_traversal_and_global_work_do_not_gain_confirmation",
+      "test_fact_delivery_resolution.CultureCityResults.test_earlier_wake_and_reentrant_replacement_are_not_current_city_results",
       "test_fact_delivery_resolution.CultureProof.test_existing_traversal_witnesses_only_the_requested_holder",
       "test_fact_delivery_resolution.CultureProof.test_verified_loss_updates_dependents_before_covering_source",
       "test_fact_delivery_resolution.CultureProof.test_retained_source_is_not_full_coverage_even_if_the_owner_accepted",
@@ -623,6 +630,7 @@
       "test_pu07_source_attribution.UnattributedBoundary.test_diagnostics_can_fail_without_altering_safety_or_known_state",
       "test_pu07_source_attribution.UnattributedBoundary.test_fault_is_bounded_and_idle_or_duplicate_callbacks_do_not_retry",
       "test_pu07_source_attribution.UnattributedBoundary.test_post_fault_vm_reload_is_not_a_proven_recovery_or_a_new_saved_witness",
+      "test_pu03_delivery.ReadAndOrder.test_actual_gameplay_sealed_drain_uses_and_releases_real_fact_phase",
       "test_pu03_delivery.ActualChain.test_real_same_value_proof_and_second_same_turn_change_reach_owner_once_each",
       "test_network_commerce_contracts.CommerceReads.test_unreadable_qualification_precedes_reputation_leaf_policy",
       "test_network_commerce_contracts.NetworkReads.test_guidance_keeps_the_three_building_errors_at_a_confirmed_level",
@@ -3380,7 +3388,8 @@
       "test_district_reports.ReportReaders",
       "test_refactor_s6a.Cache.test_report_miss_failure_preserves_business_without_fabricating_detail_or_idle_retry",
       "test_shared_d_fact_read.SharedDFactRead.test_same_turn_dirty_new_turn_and_hit",
-      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree"
+      "test_shared_d_fact_read.SharedDFactRead.test_detail_shape_exact_legacy_and_normal_has_no_display_tree",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/EffectiveFacts.lua": [
       "test_trusted_levels.TrustedLevels",
@@ -3417,7 +3426,8 @@
       "test_network_research_receipts.NetworkResearch",
       "test_great_work_delivery.CityReceipts",
       "test_fact_delivery_resolution.StartupDelivery",
-      "test_fact_delivery_resolution.CultureProof"
+      "test_fact_delivery_resolution.CultureProof",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/Lv2Housing.lua": [
       "test_refactor_baseline.RealConsumers",
@@ -3460,7 +3470,8 @@
       "test_culture_insights_report",
       "test_great_work_delivery.Transport",
       "test_great_work_delivery.CityReceipts",
-      "test_collection_reports.Inventory"
+      "test_collection_reports.Inventory",
+      "test_pu03_delivery.ReadAndOrder.test_actual_gameplay_sealed_drain_uses_and_releases_real_fact_phase"
     ],
     "Mod/UI/DialogueRefresh.lua": [
       "test_refactor_defects.Defects",
@@ -3755,7 +3766,8 @@
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
       "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
       "test_fact_delivery_resolution.StartupDelivery",
-      "test_fact_delivery_resolution.CultureProof"
+      "test_fact_delivery_resolution.CultureProof",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/ResearchApply.lua": [
       "test_refactor_s5d1",
@@ -3798,7 +3810,8 @@
       "test_great_work_delivery.CityReceipts",
       "test_district_reports.ReportReaders",
       "test_collection_reports.Aesthetic",
-      "test_fact_delivery_resolution.StartupDelivery"
+      "test_fact_delivery_resolution.StartupDelivery",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/Dialogue.lua": [
       "test_refactor_s5d3"
@@ -3825,7 +3838,8 @@
       "test_network_content.ContentComparison.test_replacement_unvisited_or_stale_proof_cannot_clear_a_switch",
       "test_network_content.ContentComparison.test_content_does_not_expand_research_coverage",
       "test_fact_delivery_resolution.StartupDelivery",
-      "test_fact_delivery_resolution.CultureProof"
+      "test_fact_delivery_resolution.CultureProof",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/NativeFacts.lua": [
       "test_reception_capital.ReceptionCapital.test_worker_loss_coalesced_with_switch_still_withdraws_commerce",
@@ -3863,14 +3877,16 @@
       "test_great_work_delivery.Transport",
       "test_great_work_delivery.CityReceipts",
       "test_collection_reports.Inventory",
-      "test_collection_reports.Aesthetic"
+      "test_collection_reports.Aesthetic",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/CultureMeaning.lua": [
       "test_refactor_s5d4c5",
       "test_fact_read_failures.Culture",
       "test_culture_eligibility.CultureEligibility",
       "test_great_work_delivery.CityReceipts",
-      "test_great_work_delivery.InspirationScope"
+      "test_great_work_delivery.InspirationScope",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/CultureInsightsTourism.lua": [
       "test_refactor_s5d4c6",
@@ -3883,7 +3899,8 @@
     ],
     "Mod/CurrentSpecializationFacts.lua": [
       "test_refactor_s6b",
-      "test_fact_read_failures.Culture"
+      "test_fact_read_failures.Culture",
+      "test_fact_delivery_resolution.CultureCityResults"
     ],
     "Mod/ResearchInfrastructureShadow.lua": [
       "test_refactor_s6b",

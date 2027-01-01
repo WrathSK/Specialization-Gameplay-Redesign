@@ -135,7 +135,7 @@ function M.Start(P,shared)
    withdrawLegacyWorkerPercent(c)
   end)
   if not withdrawn then removeCarrier(c);error('AE_LEGACY_WITHDRAWAL_UNKNOWN')end
-  if p.status=='INACTIVE' and not old and not present then return end
+  if p.status=='INACTIVE' and not old and not present then return f end
   local targetPlots={}
   if p.status=='READY' then
    -- Reuse the current confirmed shared snapshot, not a second district census.
@@ -149,7 +149,7 @@ function M.Start(P,shared)
   local wanted=p.total>0
   local unchanged=old and old.amounts and old.reference==nativeRef and old.token==f.token and same(old.amounts,p.amounts)
   if unchanged and present==wanted and (not present or healthy) then
-   return -- same confirmed input/configuration: no projection write or flag scan
+   return f -- same confirmed input/configuration: no projection write or flag scan
   end
   local record=p.status=='READY' and {reference=nativeRef,token=f.token,amounts=p.amounts,total=p.total,owner=pid,x=c:GetX(),y=c:GetY()} or nil
   if (not old or not old.amounts) and present==wanted and (not present or healthy)then
@@ -160,7 +160,7 @@ function M.Start(P,shared)
    end
    if matches then
     assert(c:GetOwner()==pid and SPCNetworkInput.Reference(c)==nativeRef,'AE_REFERENCE_CHANGED')
-    d.records[key]=record;return
+    d.records[key]=record;return f
    end
   end
   -- Disable the sole owner before mutating projection flags, so a partial write
@@ -185,17 +185,22 @@ function M.Start(P,shared)
    local b=c:GetBuildings();assert(P.HasBuilding(b,carrier)==true and b:IsPillaged(carrier)==false,'AE_CREATE_UNCONFIRMED');d.changes=d.changes+1
   end
   d.records[key]=record
+  return f
  end
  local function audit(scope,taking)
   local live={}
-  return SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
+  local results=taking and scope and scope.requested and {} or nil
+  local done,reason=SPCRuntimeWork.AuditOwners(P,scope,function(pid,player)
    local accepted,first=true
    local ok,why=pcall(function()
     local collection=assert(player:GetCities(),'AE_CITIES_UNKNOWN')
     local function visit(c)
-     if not c then return end;P.Count('city_scan');local key=cityKey(pid,c);live[key]=true
-     local good,err=pcall(reconcile,pid,c);d.errors[key]=not good and tostring(err) or nil
-     if not good then accepted=false;first=first or d.errors[key] end
+     if not c then return end
+     local id=c:GetID();local key=pid..':'..id
+     live[key]=true;P.Count('city_scan')
+     local good,err=SPCRuntimeWork.ReconcileCity(reconcile,pid,c,id,scope,results)
+     d.errors[key]=err
+     if not good then accepted=false;first=first or err end
     end
     if scope and scope.city~=nil then visit(collection:FindID(scope.city)) else
      for _,c in collection:Members()do visit(c)end
@@ -206,8 +211,10 @@ function M.Start(P,shared)
     end
    end)
    d.error=not ok and tostring(why) or nil
+   if not ok then results=nil end
    return ok and accepted,first or d.error
   end,taking)
+  return done,reason,results
  end
  d.Audit,d.MarkAudit,d.FlushAudit,d.AcceptFact=SPCRuntimeWork.NewAudit(P,shared,d,'CultureAesthetic',audit,{receipts=true})
  local reasons={PALACE='宫殿',WONDER='奇观',INTERNAL_OR_TECHNICAL='内部载体',UNREVIEWED_BUILDING='未审对象',

@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1332
-Implementation Build: develop B635.663 / modinfo663. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1333
+Implementation Build: develop B636.664 / modinfo664. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0234
 Design Revision Reviewed: D0080
 Latest Accepted Design Revision: D0080
@@ -13,14 +13,30 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [Both local B635 packages](#b635-packages) passed. The [notification acknowledgement proposal](#b635-confirmation-proposal) awaits Owner review. |
-| Source and installation | Develop is [B635.663 / modinfo663](#b635-packages). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B636](#b636-city-results) corrects the attribution of city receipts for Aesthetic and Meaning in a combined player audit. The [wider acknowledgement proposal](#b635-confirmation-proposal) is deferred. |
+| Source and installation | Develop is [B636.664 / modinfo664](#b636-city-results). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Keep the existing confirmation policy and installed package. Review independent results for combined audits first. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Stop after B636. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b636-city-results"></a>
+### City results in combined Culture audits (B636.664 · S1333)
+
+**2026-12-31 · Owner-approved H1 scope.** Keep the single player traversal. When city A finishes and city B cannot read its collection, A's receipt used to inherit B's error. [Aesthetic](../../Mod/CultureAesthetic.lua) and [Meaning](../../Mod/CultureMeaning.lua) now report the outcome of their own visit to A. The player receipt still requires the full pass. No evidence showed lost income, a blocked transaction or idle recalculation from these residual receipts.
+
+**Runtime Impact Contract.** [Bindings](../../Mod/FactConsumerBindings.lua) request only the city IDs in the combined audit. The two writers return temporary city results through [RuntimeWork](../../Mod/RuntimeWork.lua), including when the player pass returns a refusal. They do not write results into the input scope or read them from error logs. A failed player pass uses the first cause. Each visited city gets its own cause or successful receipt. If a notification names a Store reference, a city success must match its owner, ID, coordinates and token from the [existing fact read](../../Mod/CurrentSpecializationFacts.lua). No additional lookup is needed.
+
+- Only fresh requests in the same player batch use this attribution. Incomplete traversals, unvisited cities, older wakes and global audits gain no new confirmation. [FactChanges](../../Mod/FactChanges.lua) still owns ticket replacement and reentry. Keep the [network rules](../Architecture/Specialization_v0.1_Architecture.md#network-pending-hold-and-confirmation-recovery) for older tickets. `onReconciled` witnesses the actual holder. `coverageConfirmed` establishes completion across Culture receivers, which can still be waiting after an accepted handoff. Neither duty follows from a single current city result.
+- There is no exit discard, new recovery, extra scan, saved state or change to benefits. A new collection sample, a direct recalculation or city success alone cannot settle a player request. Its consumer must accept that player request on a valid wake or accept a same-scope successor. In the [B632 trace](#b635-delivery), both Culture writers replaced player ticket 311 with 329 and registered it on turn 18 (sequences 1607–1610). A replacement alone proves nothing. Turn 31's player ticket 496 and the twelve global obligations on 436 remain outside this fix. Observe global diagnostics in ordinary play after a future authorized switch.
+
+**Trigger evidence.** [GreatWorkFacts](../../Mod/GreatWorkFacts.lua) marks the affected collection UNKNOWN after creation and both endpoints after movement until a sample confirms them. [Local tests](../../DevelopmentTests/test_fact_delivery_resolution.py) called these real handlers and the district hooks with simulated timing, cities, specialization reads and unrelated owners. A separate return case used the real Store and EffectiveFacts. The B632 trace contains `AE_WORKS_UNKNOWN` but does not establish this two-city order. The distinct read error and interrupted enumeration are injected controls.
+
+**L3 checks (T01, T05, T06, T08).** Six of sixteen orderings held four receipts on B635 and two on B636. Both writers waiting on both cities still held four. Stable or resampled inputs held zero. Each combined pass kept one audit per writer, four city visits and four specialization reads. The simulated downgrade removed nine Tourism and five Meaning carriers, with the same 19 fixture writes. Unchanged effects required zero writes. One hundred idle drains added no deliveries, reads or writes. The [Gameplay fragment test](../../DevelopmentTests/test_pu03_delivery.py) now supplies its outer observer table and bridge callbacks, checks startup, and finishes with zero failed or retained deliveries.
+
+**Verification.** LOCAL_SIMULATION_PASS. Run `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` with the [read-only fixture setup](../../DevelopmentTests/README.md#current-gameplay-regression) and B413 HD input. All 638 cases passed on 2,087 Lua 5.1 instances (Python 3.14.8, Lupa 2.8), with stable inputs, no skips and no widened static alarms. The seven `test_fact_delivery_resolution.CultureCityResults` cases also passed in an isolated 295-file tree with the 27 optional files removed. The full B635 comparison used the same new tests against the earlier runtime. Local evidence is in `local/refactor/CurrentGameplay-cb07d3b6bcba4ecc9120e61deaeb615c/closure.json` and `local/refactor/B636CityResults-2cc1c763502e4e0a9e3b95f65a214913/closure.json`. The tested 947-file input SHA-256 is `7d1f473a8da3ff8425fdf54d81d448e36162915020632b18957661932a79768c`. No installation, game launch or promotion.
 
 <a id="b635-packages"></a>
 ### Package checks and notification review (B635.663 · S1332)
@@ -32,19 +48,21 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 **Local evidence.** See `local/release-candidates/B635.663-8b9b96636c85/comparison.json` (SHA-256 `d743d145ac1663ac1bdd777021ab76f798dfc5162ee5543ed863ff6b4dc2b402`). ZIP SHA-256 `aa8381a30fa546949e49c07bcd74629f5075d02ffc8d0386f63a53ba9661e248`. The [S1331](#b635-delivery) evidence directory includes `three-build-verification.json`, `delivery-scope-comparisons.json` and `delivery-package-replay.json`. This local package comparison does not establish native timing or release acceptance.
 
 <a id="b635-confirmation-proposal"></a>
-#### Notification acknowledgement proposal for Owner review
+#### Notification acknowledgement proposal (deferred)
 
-**Proposal only.** Retain the requirement to read current facts and recompute for every independently delivered request. A writer can suppress downstream propagation after an unchanged result. [Bindings](../../Mod/FactConsumerBindings.lua) currently combine some city and player requests into a single audit and apply its result to all of them. [FactChanges](../../Mod/FactChanges.lua) still owns separate obligations. A wider audit can encounter a failure outside the narrower scope. The [B632 observations](#b635-delivery) and controlled comparisons separate three cases.
+**Deferred by the Owner at B636.** Preserve this comparison as evidence. Do not implement the proposed confirmation changes without a new decision. [B636](#b636-city-results) covers only the two independent Culture writers' current results. Dropping a departed source's obligations could leave a receiver's seven-point benefit in place until network recalculation. Separating every delivery raised initial city checks from 12 to 18 in the local comparison.
+
+**B635 baseline.** Retain the requirement to read current facts and recompute for every independently delivered request. A writer can suppress downstream propagation after an unchanged result. B635 combined some city and player requests into a single audit and applied its result to all of them. [FactChanges](../../Mod/FactChanges.lua) still owns separate obligations. A wider audit can encounter a failure outside the narrower scope. The [B632 observations](#b635-delivery) and controlled comparisons separate three cases.
 
 | Scope | Observed and simulated behavior | Proposed boundary |
 |---|---|---|
-| Departed city 307 | City 307 and player 311 shared batch 107. With two Culture owners in a local loss fixture, separate delivery left two player obligations. Combined delivery left four, regardless of arrival order. A fresh Great Work sample restored known facts. A successful player notification then left zero in the separate case and two old-city obligations in the combined case. | Investigate this first. For the two independent Culture writers, examine whether the existing full traversal or a confirmed Store exit already proves the exact city's work complete. Return that specific result for the current batch only where proven. Retain all other obligations. Chair also needs evidence for affected receivers. |
+| Departed city 307 | City 307 and player 311 shared batch 107. With two Culture owners in a local loss fixture, separate delivery left two player obligations. Combined delivery left four, regardless of arrival order. A fresh Great Work sample restored known facts. A successful player notification then left zero in the separate case and two old-city obligations in the combined case. | The original proposal considered both a completed visit and a confirmed Store exit. B636 uses only current results from an actual visit. An exit alone cannot certify the dependent work of a source such as Chair. |
 | Global 436 | Global batch 154 had twelve refusals. In a four-owner fixture a single unavailable slot left four global obligations. A local player update left all four. A new global audit with a confirmed excluded slot cleared them. | A narrower result cannot establish complete global coverage. Observe the native event and slot with B635 before considering any change to how eligibility is established or refreshed. |
 | Returned city and player 496 | Player 496 and city 499 shared batch 190. In a four-owner fixture with both notifications before the Store committed, eight remained in both combined and separate orders. The subsequent city success left four. A player-wide success cleared those four. | Keep independent player responsibility. A returned city can establish its own result. Only proof covering all the player's required work can settle the wider request. |
 
 **Acceptance criteria for a future change.** Require a matching consumer, active delivery epoch, current ticket and exact holder or departure identity. Existing Store cleanup must have completed for that owner and all required dependent work must be accounted for. Missing lookup, bare reused city ID, new-city success, elapsed time or a diagnostic code is insufficient. Keep [existing coverage requirements](../Architecture/Specialization_v0.1_Architecture.md) for earlier held tickets, including full accepted network proof and matching holders. A replacement alone proves no settlement.
 
-First compare combined and separate delivery using the same existing traversal. Check independent failure, actual withdrawal, incomplete exit, identity reuse, reentry and unvisited dependents. Preserve costs, writes, work counts and first causes with diagnostics removed. If existing evidence cannot establish independent completion, keep the hold and return for review. No new recurring scan, retry, timeout, saved field or acknowledgement policy has been implemented.
+**Deferred scope.** Any future proposal would need to compare combined and separate delivery, independent failure, actual withdrawal, incomplete exits, identity reuse, reentry and unvisited dependents. Preserve costs, writes, work counts and first causes with diagnostics removed. Retain duties without sufficient evidence. No new recurring scan, retry, timeout, saved field or cross-ticket confirmation is authorized.
 
 <a id="b635-delivery"></a>
 ### Global district notification diagnostics (B635.663 · S1331)

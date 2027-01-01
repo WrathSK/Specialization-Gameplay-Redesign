@@ -123,13 +123,25 @@ end
 function SPCRuntimeWork.OrderedAudit(shared,run)
  return function(scope)
   if scope and scope.coverage then scope.onReconciled=witnessCities(shared,scope.coverage)end
-  local accepted,reason=run(scope,true)
+  local accepted,reason,cityResults=run(scope,true)
   if not accepted and scope and scope.holders then
    if scope.city~=nil then captureHolder(shared,scope,scope.city)
    else for id in pairs(scope.holders)do captureHolder(shared,scope,id)end end
   end
-  return accepted,reason
+  return accepted,reason,cityResults
  end
+end
+-- The writer returns the facts used for a completed write, withdrawal or no-op.
+-- Only the requested cities contribute results to this synchronous call.
+function SPCRuntimeWork.ReconcileCity(reconcile,pid,c,id,scope,results)
+ local ok,value=pcall(reconcile,pid,c)
+ local reason=not ok and tostring(value) or nil
+ if results and scope.requested[id]then
+  local result={accepted=ok,reason=reason and reason:sub(1,180)}
+  if ok then result.x,result.y,result.token=value.x,value.y,value.token end
+  results[id]=result
+ end
+ return ok,reason
 end
 -- The two Research city writers share traversal and scope accounting.
 function SPCRuntimeWork.AuditCities(P,scope,errors,reconcile,taking)
@@ -195,10 +207,10 @@ function SPCRuntimeWork.NewAudit(P,shared,data,label,run,options)
    return false,'FACT_OWNER_BUSY'
   end
   data.busy=true;P.Observe('audit',label)
-  local ok,why,reason=pcall(run,scope,taking);data.busy=false
+  local ok,why,reason,cityResults=pcall(run,scope,taking);data.busy=false
   local safe,text=pcall(tostring,why)
   data.auditError=not ok and (safe and text:sub(1,180) or 'RUNTIME_AUDIT_FAILED') or nil
-  return ok and (not taking or why==true),data.auditError or reason
+  return ok and (not taking or why==true),data.auditError or reason,cityResults
  end
  local function audit(scope)return (runAudit(scope,false))end
  local function flush()

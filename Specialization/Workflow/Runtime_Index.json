@@ -124,9 +124,9 @@
       "provenance": "B617.645 G1 · Bound Wonder completion, authoritative city practice and read-only Crew prices. See Status #g1-wonder-history."
     },
     "Mod/CultureAesthetic.lua": {
-      "sha256": "c6a9e15fbd3ffb6a8dcd414c4fb26da0ca9b503d6dc9b22ae2a166d6343597ee",
+      "sha256": "fd033c81eeb66a5df8f3b305f1350c4bfbcc048b8e332879a0debf35d1febbef",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B636.664 · Return each requested visit's result, including verified no-op and withdrawal. Discard the partial map on traversal failure. See Status #b636-city-results."
     },
     "Mod/CultureAestheticModel.lua": {
       "sha256": "5f36a2a0ca2e081141e1554749c155c05ecaf2f7a73b0c3fd6a01cfa59ebec6a",
@@ -149,9 +149,9 @@
       "provenance": "B603.631 6B.2a. Share the Culture identity and ACTIVE threshold between reader and model. S1276."
     },
     "Mod/CultureMeaning.lua": {
-      "sha256": "252b9ab15aa666900974396b5cf6d1264e8149e81b4c03638b169f35712bd9b1",
+      "sha256": "421aa305bcf9912538d56106679412b7f9cf7156400ff690629b2389fc43bf5e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B636.664 · Return the completed city's fact identity or refusal without a second read. Preserve the gallery and carrier lifecycle. See Status #b636-city-results."
     },
     "Mod/CultureMeaningModel.lua": {
       "sha256": "7548353ec2f0404410fd04ae7c3e2d2232ec599fb1c9070a13ae25bb3ba78db6",
@@ -164,9 +164,9 @@
       "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
     },
     "Mod/CurrentSpecializationFacts.lua": {
-      "sha256": "5cff5c8506c8d0772d0dfdc4275b5f11369500694129d2de7a204eef5d846c0d",
+      "sha256": "f08ccc031c6c4829369c375ee2af1837849ee5c87c17dba3370fe67a4000f859",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B601.629 6A.1. Preserve the original eligibility read error with its effect code and city. S1274."
+      "provenance": "B636.664 · Expose the coordinates already present in the verified EffectiveFacts value alongside its Store token. See Status #b636-city-results."
     },
     "Mod/Data/ClaimProjects.sql": {
       "sha256": "5d704c476ddb10b853d855dee8c751734bda1976251ca4bc55012e386f4f216d",
@@ -763,9 +763,9 @@
       "provenance": "B130 opt-in bounded memory observation; no gameplay semantic changes"
     },
     "Mod/RuntimeWork.lua": {
-      "sha256": "1afb54f6425beb45a3e64f65da27f4a1d9e034a665208ed969326509bd0dc959",
+      "sha256": "32beef729d8135c01a85737fabaabf3b23bcecd7f38a73e9e5656da8f41ed613",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B636.664 · Forward per-call results and preserve each requested city outcome independently of diagnostic state. See Status #b636-city-results."
     },
     "Mod/SampleLifecycle.lua": {
       "sha256": "a10ba95cee53f93687ca58af089ab36ccbb0dc16ab1ee83bc72473da3c7c1d8b",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "6d0b5593a7b3ea70f4dfc0cc79fdd7658ecf45ebb9fa6aa5a6171e90d18e9bf0",
+      "sha256": "b0aad97b3a1ecdf1b501408142f5de49e977c9e740e1109bb3176494fff49e7d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B636.664 · Advance modinfo to 664. File inventory and actions are unchanged. See Status #b636-city-results."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1413,9 +1413,9 @@
       "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
     },
     "Mod/FactConsumerBindings.lua": {
-      "sha256": "efd66c6ea9d222c14264de635d493227d0ff64ce3f13e2ad0dcf5c0d22bf07ad",
+      "sha256": "3d1717b1c9856e983ef885ea38ddc8ce66039d22ec585d40588ca7320719678c",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B628.656 · Scoped delivery causes, Culture proof accounting, training decisions and isolated observation. See Status #b628-delivery."
+      "provenance": "B636.664 · Use matching current city results on a refused combined Culture audit. Keep existing global, network and older delivery rules. See Status #b636-city-results."
     },
     "Mod/NativeFacts.lua": {
       "sha256": "ec79d084dc264e66a57de426d13f59f246a95ccbbce100c8c45b80ed6b19334f",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "2022bcc0ce35bc309ec40daf95f5b47c7ce755a76d45c4ca6a96acfebdc5ce1c",
+      "sha256": "2a74083c0c5c0a3447cacca14a12404d43fb7679628829c68106c16f793b2396",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B635.663 · Keep district hook and refusal provenance through the existing audit and optional trace. See Status #b635-delivery."
+      "provenance": "B636.664 · Advance the Gameplay version to match the manifest. See Status #b636-city-results."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1332 D0080 A0234. Both B635.663 packages verified locally. The scoped acknowledgement proposal awaits Owner review. See Status #b635-packages. B632.660 remains installed.",
-  "source_runtime": "B635.663 / modinfo663 develop, 322 files.",
-  "tested_source_snapshot_sha256": "d9c578ae8a0a1e191c3f97a5585580e34480ccb4b98a50c62252d9a6e4e2392b"
+  "source_review": "S1333 D0080 A0234. B636.664 attributes current city results for Aesthetic and Meaning. The wider proposal is deferred. See Status #b636-city-results. B632.660 remains installed.",
+  "source_runtime": "B636.664 / modinfo664 develop, 322 files.",
+  "tested_source_snapshot_sha256": "7d1f473a8da3ff8425fdf54d81d448e36162915020632b18957661932a79768c"
 }

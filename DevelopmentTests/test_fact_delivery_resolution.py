@@ -316,6 +316,218 @@ slot(true);assert(shared[name].AcceptFact({}),name)
 """, name)
 
 
+class CultureCityResults(unittest.TestCase):
+    """Two real Culture writers and native hook handlers, with simulated event order."""
+    @classmethod
+    def setUpClass(cls):
+        from test_current_cold_effects import projections
+        from test_refactor_s5d4c5 import CultureProjection
+        cls.case = cls.enterClassContext(projections(CultureProjection))
+
+    def fixture(self):
+        from unittest.mock import patch
+        import test_culture_aesthetic as native
+        hooks = "\nevent(Events,'GreatWorkCreated');event(Events,'GreatWorkMoved')\n"
+        with patch.object(native, 'FIX', native.FIX + hooks):
+            lua = self.case.fixture(real=True)
+        lua.execute("""
+sample(1,1,1)
+assert(total(a)==9 and meaningCount(a)==5 and total(b)==9 and meaningCount(b)==5)
+fc=shared.FactChanges
+-- Only the two Culture writers are under test. No optional delivery observer.
+for _,name in ipairs({'ResearchSupport','Lv2Housing','Lv2GPP','IndustrySupport','ResearchCross',
+ 'ResearchExchange','ResearchChair','ResearchApply','ResearchInfrastructure','CultureNetwork'})do
+ shared[name]={AcceptFact=function()return true end}
+end
+shared.Commerce={AcceptFact=function(e)return fc.Receipt(e,'IRRELEVANT','FIXTURE_OUTSIDE_SCOPE')end}
+local read=shared.EffectiveFacts.Read
+reads=0
+shared.EffectiveFacts.Read=function(pid,c)
+ reads=reads+1
+ return read(pid,c)
+end
+function cityD(c)fire('DistrictBuildProgressChanged',0,c.ds[2].id,c.id)end
+function playerD()gp('OnDistrictConstructed',0,a.ds[2].type,a.ds[2].x,0)end
+function created(c)fire('GreatWorkCreated',0,1001,c:GetX(),c:GetY())end
+function drain()
+ shared.EffectiveFacts.WithPhase('FACT_PROPAGATION',function()fc.Flush();shared.FactBindings.Flush()end)
+end
+function reason(name,city,code)
+ for _,e in ipairs(shared.ErrorLog and shared.ErrorLog.entries or {})do
+  if e.label=='FactDelivery:Binding_'..name and e.text:find(' city='..city..' ',1,true)
+   and e.text:find(code,1,true)then return true end
+ end
+end
+resetAudits()
+""")
+        return lua
+
+    def test_combined_city_and_player_follow_the_actual_collection_results(self):
+        from itertools import product
+        for event, reverse, lower in product(('created', 'moved', 'stable', 'resampled'), (False, True), (False, True)):
+            with self.subTest(event=event, reverse=reverse, lower=lower):
+                lua = self.fixture()
+                lua.execute("""
+local event,reverse,lower=...
+local works=shared.GreatWorkFacts
+if event=='moved'then fire('GreatWorkMoved',0,2,0,1)
+elseif event~='stable'then
+ created(b)
+ assert(works.Summary(0,1).availability=='KNOWN' and works.Summary(0,2).availability=='UNKNOWN')
+ if event=='resampled'then sample(2,1,2)end
+end
+if lower then a.active=1 end
+local heldB=event=='created' or event=='moved'
+local heldA=event=='moved' and not lower
+local n,s,d,w=reads,counts.city_scan,counts.dc_capture,writes
+resetAudits()
+if reverse then playerD();cityD(a)else cityD(a);playerD()end
+drain()
+assert(audits.CultureAesthetic==1 and audits.CultureMeaning==1)
+assert(counts.city_scan==s+4 and reads==n+4)
+assert(counts.dc_capture==d+(heldB and 0 or 1)+((heldA or lower)and 0 or 1))
+assert(writes==w+(lower and 19 or 0))
+assert(total(a)==(lower and 0 or 9) and meaningCount(a)==(lower and 0 or 5))
+assert(total(b)==9 and meaningCount(b)==5)
+local expected=(heldB and 2 or 0)+(heldA and 2 or 0)
+assert(fc.retained==expected,'expected '..expected..' held, got '..fc.retained)
+for name,code in pairs({CultureAesthetic='AE_WORKS_UNKNOWN',CultureMeaning='ME_WORKS_UNKNOWN'})do
+ assert((shared[name].errors['0:1']~=nil)==heldA and (shared[name].errors['0:2']~=nil)==heldB)
+ assert((reason(name,1,code)==true)==heldA and (reason(name,'ALL',code)==true)==heldB)
+end
+local written,delivered=writes,fc.delivered
+for i=1,100 do drain()end
+assert(fc.pending==0 and fc.retryReady==0 and reads==n+4 and writes==written and fc.delivered==delivered)
+if heldB then
+ if event=='moved'then sample(2,2,0)else sample(2,1,2)end
+ data.Audit({player=0});meaning.Audit({player=0});drain()
+ assert(fc.retained==expected)
+ written=writes
+ cityD(a);drain();assert(fc.retained==2)
+ playerD();drain();assert(fc.retained==0 and writes==written)
+end
+""", event, reverse, lower)
+
+    def test_each_city_keeps_its_own_cause_and_player_keeps_the_first(self):
+        self.fixture().execute("""
+a.factsUnknown=true -- injected read failure, distinct from B's pending sample
+created(b);cityD(b);playerD();cityD(a);drain()
+assert(fc.retained==6)
+for name,prefix in pairs({CultureAesthetic='AE',CultureMeaning='ME'})do
+ assert(reason(name,1,prefix..'_FACT_UNKNOWN') and reason(name,2,prefix..'_WORKS_UNKNOWN'))
+ assert(reason(name,'ALL',prefix..'_FACT_UNKNOWN'))
+end
+""")
+
+    def test_writers_return_independent_results_without_mutating_scope(self):
+        self.fixture().execute("""
+local function check(writer,expected,code)
+ local requested={[1]=true,[2]=true}
+ local scope={player=0,requested=requested}
+ local ok,why,results=writer.AcceptFact(scope)
+ assert(scope.player==0 and scope.requested==requested and requested[1]==true and requested[2]==true)
+ for k in pairs(scope)do assert(k=='player' or k=='requested')end
+ assert(ok==expected and results[1].accepted and results[1].reason==nil)
+ assert(results[2].accepted==expected)
+ if expected then assert(why==nil and results[2].reason==nil)
+ else assert(why:find(code,1,true) and results[2].reason==why)end
+end
+created(b);b.active=3
+check(data,false,'AE_WORKS_UNKNOWN')
+check(meaning,true)
+assert(total(b)==9 and meaningCount(b)==0)
+cityD(a);playerD();drain()
+assert(fc.retained==1 and fc.errors.Binding_CultureAesthetic and not fc.errors.Binding_CultureMeaning)
+sample(2,1,2);playerD();drain();assert(fc.retained==0)
+""")
+
+    def test_verified_store_city_completes_while_another_return_is_pending(self):
+        from test_recapture_delivery_window import RECEIVERS, runtime
+        runtime().execute("""
+pool.Set(0,{[source:GetID()]=4,[other:GetID()]=4,[research:GetID()]=0})
+for i=1,4 do turn(1)end
+""" + RECEIVERS + """
+deliver.EffectiveFacts=shared.EffectiveFacts
+mapTransfer(other,3,451);final(other,CityTransferTypes.BY_GIFT,0);publish()
+mapTransfer(other,0,902);assert(saved(peer).stage=='HELD_TRANSFER')
+local f=shared.EffectiveFacts.Read(0,source)
+local ref=table.concat({f.owner,f.cityID,f.x,f.y,f.token},':')
+local function flush()
+ shared.EffectiveFacts.WithPhase('FACT_PROPAGATION',function()fc.Flush();binds.Flush()end)
+end
+local function district(city,reference)
+ fc.Emit({owner=0,cityID=city,reference=reference,kinds={'D'},cause='DISTRICT_FACTS_DIRTY'})
+end
+district(source:GetID(),ref);district();flush()
+assert(fc.errors.Binding_CultureMeaning and binds.errors.CultureMeaning:find('ME_FACT_UNKNOWN'))
+final(other,CityTransferTypes.BY_GIFT,3);assert(saved(peer).stage=='ACTIVE')
+assert(fc.errors.Binding_CultureMeaning)
+district();flush()
+assert(not fc.errors.Binding_CultureMeaning) -- no outstanding city receipt
+district(source:GetID(),ref);flush();assert(fc.retained==0)
+""")
+
+    def test_only_the_current_store_reference_and_current_ticket_can_succeed(self):
+        self.fixture().execute("""
+-- Supply the same coordinates as the real Store for explicitly referenced requests.
+local read=shared.EffectiveFacts.Read
+shared.EffectiveFacts.Read=function(pid,c)
+ local f=read(pid,c)
+ f.x,f.y=c.x,0
+ return f
+end
+created(b)
+local function notify(token)
+ fc.Emit({owner=0,cityID=1,reference=table.concat({0,1,a.x,0,token},':'),kinds={'D'},cause='RELATED_FACT'})
+end
+notify('old');notify(a.token);cityD(a);playerD();drain()
+assert(fc.retained==4) -- old holder and player for each writer
+sample(2,1,2);playerD();drain();assert(fc.retained==2)
+notify(a.token);drain();assert(fc.retained==2)
+""")
+
+    def test_departure_incomplete_traversal_and_global_work_do_not_gain_confirmation(self):
+        for case in ('departed', 'incomplete', 'global'):
+            with self.subTest(case=case):
+                self.fixture().execute("""
+local mode=...
+created(b);cityD(a)
+if mode=='departed'then table.remove(cities,1)
+elseif mode=='incomplete'then
+ local collection=Players[0]:GetCities()
+ collection.Members=function()
+  local first=true
+  return function()if first then first=false;return 1,a end;error('INCOMPLETE_TRAVERSAL')end
+ end
+ Players[0].GetCities=function()return collection end
+else shared.DistrictCompleteness.MarkDirty(nil,nil)end
+playerD();drain()
+assert(fc.retained==(mode=='global' and 6 or 4))
+""", case)
+
+    def test_earlier_wake_and_reentrant_replacement_are_not_current_city_results(self):
+        lua = self.fixture()
+        lua.execute("""
+created(a);cityD(a);drain();assert(fc.retained==2)
+sample(2,2,1);created(b)
+for _,name in ipairs({'CultureAesthetic','CultureMeaning'})do
+ assert(shared.FactBindings.Wake(name,'OWNER_READY',fc.sequence))
+end
+playerD();drain();assert(fc.retained==4 and fc.retryReady==0)
+-- A fresh city request during a traversal owns its own later delivery.
+local read=shared.EffectiveFacts.Read
+local once=true
+shared.EffectiveFacts.Read=function(...)
+ if once then once=false;cityD(a)end
+ return read(...)
+end
+cityD(a);playerD();drain()
+assert(fc.pending==1 and fc.retained>2)
+drain();assert(fc.retained==2)
+sample(3,2,2);playerD();drain();assert(fc.retained==0)
+""")
+
+
 class CultureProof(unittest.TestCase):
     def test_existing_traversal_witnesses_only_the_requested_holder(self):
         lua = cold_effect()

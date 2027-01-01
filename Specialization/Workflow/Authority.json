@@ -10,8 +10,8 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0234",
-    "status": "S1332",
-    "runtime": "B635.663 / modinfo663",
+    "status": "S1333",
+    "runtime": "B636.664 / modinfo664",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "Review the notification acknowledgement proposal in Status #b635-confirmation-proposal. Keep B632.660 installed. B635.663 verified locally. Further implementation and any switch require Owner authorization.",
+  "next_batch": "B636.664 is complete locally. Keep B632.660 installed. The broader confirmation proposal is deferred. Further implementation, a switch or promotion requires separate Owner authorization.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1332 D0080 A0234. Both B635.663 packages verified locally. The scoped acknowledgement proposal awaits Owner review. See Status #b635-packages. B632.660 remains installed.",
+  "context_review_status": "S1333 D0080 A0234. B636.664 attributes current city results for Aesthetic and Meaning. The wider proposal is deferred. See Status #b636-city-results. B632.660 remains installed.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",
@@ -61,6 +61,6 @@
     "current_player_scope": "Dedicated independent America/Roosevelt test pair for new games; existing Scotland test pair retained only for legacy saves. Single-player human only; exact pairs, AI/MP/unknown rejection retained. No original America/Roosevelt powers or access extension to ordinary civilizations."
   },
   "context_revalidation_report": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/f687349d2be5edf555a34098eb895bfc9dfd4854/Specialization/Status/Specialization_P0_Status.md#city-ownership-return-diagnostics",
-  "source_status": "B635.663 / modinfo663 on develop at 8b9b96636c85, 322 files. CurrentGameplay 630/630. Both development and reduced packages passed 409/409 cases on build and verification. See Status #b635-packages.",
+  "source_status": "B636.664 / modinfo664 on develop, 322 files. CurrentGameplay 638/638. Seven focused cases also passed without optional modules. See Status #b636-city-results.",
   "continuation_authorization": "Continue independently verified and published steps within approved develop scope. Stop at the agreed boundary, required external review, Owner decision, unresolved safety issue or native/deployment gate. New permanent fields require separate approval. The 2026-11-18 delegation covers qualified document families under the existing preservation rules with no file-count gate. It grants no runtime, deployment or main action. See Specialization/Workflow/README.md#task-scope-and-delegation."
 }

@@ -39,8 +39,8 @@ function SPCFactConsumerBindings.New(shared)
   {target='ResearchApply',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D','WORKERS'}},
   {target='ResearchChair',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverOn=proofCoverage,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
   {target='ResearchExchange',method='Audit',ordered='AcceptFact',skipPendingProof=true,coverOn=proofCoverage,kinds={'IDENTITY','POTENTIAL','ACTIVE','D','NETWORK'}},
-  {target='CultureAesthetic',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
-  {target='CultureMeaning',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
+  {target='CultureAesthetic',method='Audit',ordered='AcceptFact',cityResults=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
+  {target='CultureMeaning',method='Audit',ordered='AcceptFact',cityResults=true,kinds={'IDENTITY','POTENTIAL','ACTIVE','D'}},
   -- Era diversity comes from GreatWorkFacts. NativeHealth owns carrier damage.
   {target='CultureInspiration',method='Audit',ordered='AcceptFact',kinds=role},
   {target='CultureInsightsTourism',method='Audit',ordered='AcceptFact',kinds={'IDENTITY','POTENTIAL','ACTIVE','HISTORY'},topics={'INSIGHTS'}},
@@ -104,7 +104,19 @@ function SPCFactConsumerBindings.New(shared)
     q.holders=q.holders or {}
     q.holders[key]=e.evidence and e.evidence.cityToken or false
    end
-   group[#group+1]=function(accepted,reason)
+   -- A wake can share this drain with a fresh request from a different batch.
+   local current=row.cityResults and e.player~=nil and e.deliveryBatch==registry.flushRevision
+   if current and not key then q.byCity=true end
+   local reference=e.reference
+   group[#group+1]=function(accepted,reason,result)
+    -- A failed player pass can still have completed this city's own work.
+    -- Match any Store reference using the writer's read, without a second lookup.
+    if not accepted and current and result then
+     if not result.accepted then reason=result.reason
+     elseif not reference or reference==table.concat({q.player,key,result.x,result.y,result.token},':')then
+      accepted,reason=true,nil
+     end
+    end
     resolve(accepted and receipt or nil,not accepted and unbound and q.holders[key],reason)
    end
    receiptCounts[row.target]=(receiptCounts[row.target] or 0)+1
@@ -166,14 +178,17 @@ function SPCFactConsumerBindings.New(shared)
    subscribeLegacy(row,function(e)collect(row,e)end)
   end
  end
- local function complete(groups,accepted,city,reason)
+ local function complete(groups,accepted,city,reason,cityResults)
   for _,q in pairs(groups)do
    local receipts=q.receipts
    if receipts and city~=nil then
     for _,resolve in ipairs(receipts[city] or {})do resolve(accepted,reason)end
     receipts[city]=nil
    elseif receipts then
-    for _,group in pairs(receipts)do for _,resolve in ipairs(group)do resolve(accepted,reason)end end
+    for id,group in pairs(receipts)do
+     local result=cityResults and cityResults[id]
+     for _,resolve in ipairs(group)do resolve(accepted,reason,result)end
+    end
     q.receipts=nil
    end
   end
@@ -218,16 +233,16 @@ function SPCFactConsumerBindings.New(shared)
   if not hasScope then if failure then error(failure,0)end;return end
   local function call(...)
    if registry.closed or shared.FactChanges~=registry then return false end
-   local ok,result,reason=pcall(fn,...)
+   local ok,result,reason,cityResults=pcall(fn,...)
    if not ok then
     local safe,text=pcall(tostring,result);reason=safe and text:sub(1,180) or 'FACT_BINDING_FAILED'
    elseif row.ordered and result~=true then
     reason=reason and tostring(reason):sub(1,180) or 'FACT_BINDING_REFUSED'
-   else return result==true end
+   else return result==true,nil,cityResults end
    -- Keep the first specific failure for the binding and this call's own
    -- reason for each receipt. A false return is not a missing registration.
    if not failure or failure=='FACT_BINDING_REFUSED'then failure=reason end
-   return false,reason
+   return false,reason,cityResults
   end
   if row.cityOnly and q.all and not ownerAllowed(row,q)then
    for _,id in ipairs(q.order)do
@@ -251,9 +266,11 @@ function SPCFactConsumerBindings.New(shared)
    end
   elseif row.method=='Audit'then
    if q.all then
-    local accepted,reason=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities})
+    local requested=q.byCity and #q.order>0 and q.cities or nil
+    local accepted,reason,cityResults=call({player=q.player,holders=q.holders,coverage=q.recovery and q.recovery.cities,
+     requested=requested})
     if accepted and q.recovery then confirmCoverage(q)end
-    if row.ordered then complete(covered,accepted,nil,reason)end
+    if row.ordered then complete(covered,accepted,nil,reason,requested and cityResults)end
    else for _,id in ipairs(q.order)do
     local proof=not q.conflicting and not q.causes.RESTRUCTURING_COMMITTED and q.proofs[id] or nil
     -- A writer can visit every city and still answer only this request.
