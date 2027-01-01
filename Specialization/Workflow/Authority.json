@@ -10,7 +10,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1336",
+    "status": "S1337",
     "runtime": "B639.667 / modinfo667",
     "military": "D0071",
     "harbor": "D0074",
@@ -34,18 +34,18 @@
   "acceptance": "Specialization/Design/Design_ChangeLog.md",
   "content_index": "Specialization/Design/Content/README.md",
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
-  "runtime_commit": "c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce",
+  "runtime_commit": "8883814c5c06af131890df2c76ec47eb4835bbda",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "B639.667 completes manual Expedition archive selection. Keep B632.660 installed. Observe the idle team and footer after an approved switch. Further implementation, deployment or promotion needs separate Owner authorization.",
+  "next_batch": "Await Owner B639.667 playtest observations on capacity, network UI and Expedition archive loss. Review diagnostics before switching to a player package. No further deployment or promotion authorized.",
   "manifest": "Specialization/Workflow/P0-H.json",
-  "live": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified.",
+  "live": "B639.667 / modinfo667 temporary, 322/322 MATCH at 23e6f972523cb0941965dc11e0d65840a00532d9c8740986f2be98da4da2fe14. Receipt B639.667-8883814-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B632.660 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
   "historical_only": [
     "Specialization/Design/Revisions/"
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1336 D0082 A0236. B639.667 presents eligible archives in one column with explicit confirmation. An unassigned team can wait. See Status #b639-archive. B632.660 remains installed.",
+  "context_review_status": "S1337 D0082 A0236. B639.667 installed from 8883814c. Await Owner playtest. See Status #b639-playtest.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

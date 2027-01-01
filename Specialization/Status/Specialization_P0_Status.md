@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1336
-Implementation Build: develop B639.667 / modinfo667. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Status Revision: S1337
+Implementation Build: develop B639.667 / modinfo667. Installed temporary B639.667 / modinfo667. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -13,14 +13,21 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | [B639](#b639-archive) simplifies archive selection after an Expedition loses its city. [B638](#b638-standardization) closed the district purchase question. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | Develop is [B639.667 / modinfo667](#b639-archive). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
-| Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
-| Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
+| Objective | Complete the [combined development playtest](Playtest_Backlog.md#current-playtest) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | [B639.667 / modinfo667](#b639-playtest) installed temporarily from [8883814c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8883814c5c06af131890df2c76ec47eb4835bbda). Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt `B639.667-8883814-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B632.660 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
+| Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Stop after B639. Keep B632 installed. Observe [archive loss](Playtest_Backlog.md#city-ownership-follow-up) during ordinary play after an approved switch. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner feedback on B639.667, including [archive loss](Playtest_Backlog.md#city-ownership-follow-up). No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b639-playtest"></a>
+### Combined playtest installation on B639.667 (S1337)
+
+Owner approved the full development package for [combined checks](Playtest_Backlog.md#current-playtest). Verified game exit before each replacement. Restored stable B528.555 (310/310, 1722ed6e5e93b4d320345248cb29778c1a108e3fc51b515ad2eff3aef0cb3095). Receipt B632.660-c95bec4-playtest.json reached STABLE_RESTORED. The outgoing B632.660 copy matched 322/322 at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a.
+
+Installed from develop 8883814c5c06af131890df2c76ec47eb4835bbda. B639.667 / modinfo667 temporary, 322/322 MATCH at 23e6f972523cb0941965dc11e0d65840a00532d9c8740986f2be98da4da2fe14. Receipt B639.667-8883814-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B632.660 backups verified. No pending transaction or duplicate mod ID. No game launch, save changes or promotion. Native observations pending.
 
 <a id="b639-archive"></a>
 ### Expedition archive selection (B639.667 · S1336)
