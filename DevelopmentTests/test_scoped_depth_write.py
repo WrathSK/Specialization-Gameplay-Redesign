@@ -8,7 +8,7 @@ from test_refactor_s5d1 import research
 
 def install_native_wrappers(lua):
     """Only engine-facing objects are doubles. Run the packaged write boundary."""
-    lua.execute((ROOT / 'Mod/PerformanceCounters.lua').read_text())
+    # The fixture supplies P.Count below. Let RuntimeCore initialize without observers.
     lua.execute("previousInclude=include;include=function()end")
     for module in ('RuntimeCore', 'EffectiveFacts'):
         lua.execute((ROOT / 'Mod' / (module + '.lua')).read_text())

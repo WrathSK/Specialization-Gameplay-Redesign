@@ -47,6 +47,8 @@ CASES = (
     'test_fact_delivery_resolution.StartupDelivery.test_no_listener_and_throwing_listener_do_not_change_results',
     'test_fact_delivery_resolution.GlobalDelivery.test_production_keeps_first_cause_and_same_work_without_a_listener',
     'test_fact_delivery_resolution.GlobalDelivery.test_only_the_first_specific_reason_owns_a_global_slot',
+    'test_fact_delivery_resolution.GlobalDelivery.test_global_refusal_keeps_the_gate_reason_through_each_audit_wrapper',
+    'test_fact_delivery_resolution.GlobalDelivery.test_global_visit_refusal_preserves_a_real_city_cause',
     'test_refactor_s8c5c.Production.test_Dialogue_exit_is_independent_of_transport_startup',
     'test_refactor_s8c5c.Production.test_Dialogue_readback_still_gates_exit_after_a_new_city_id',
     'test_refactor_s8c5c.Production.test_Dialogue_return_reset_is_still_registered_and_history_unchanged',
