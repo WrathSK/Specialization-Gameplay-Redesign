@@ -336,17 +336,25 @@ class ReadAndOrder(unittest.TestCase):
             a=source.index("composition.Run('FactChanges',{}, {'FactChanges'},function()")
             b=source.index("composition.Run('CityProgressionStore'",a)
             executed('Mod/Gameplay.lua:fact_propagation_start',sha256(source.encode()).hexdigest(),'source_fragment',start=a,end=b)
-            l.execute(source[a:b])
+            # Gameplay declares the optional observer table outside this fragment.
+            l.execute("local results={}\n"+source[a:b])
             l.execute("""
+              local start=shared.StartStatus.FactChanges
+              assert(start.state=='OK',start.code)
               local list=hooks.GameCoreEventPublishComplete;drain=list[#list]
               fc=shared.FactChanges;SPCFactConsumerBindings.New(shared)
-              shared.NetworkBridge.RefreshFacts=function()end
+              local resumed=0
+              shared.NetworkBridge.ResumeProofRegistration=function(registry)
+               assert(registry==fc and readers==1);resumed=resumed+1
+              end
               readers=0;fc.RegisterConsumer('PhaseReader',function(e)
                readers=readers+1;f.Read(0,c);audit();audit()
               end,{kinds={'ACTIVE'}})
               fc.Emit({owner=0,cityID=c.id,kinds={'ACTIVE'},cause='READ_PHASE_TEST'})
               local n=workerReads;drain();assert(readers==0 and fc.pending==1 and workerReads==n)
               composition.Complete();drain();assert(readers==1 and workerReads==n+1,'PHASE_COUNTS:'..readers..':'..workerReads..':'..n..':'..tostring(shared.FactPropagationError))
+              assert(not shared.FactPropagationError,shared.FactPropagationError)
+              assert(resumed==1)
               audit();assert(workerReads==n+2) -- prior phase is released,not a global cache
             """)
 

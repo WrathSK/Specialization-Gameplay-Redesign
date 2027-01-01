@@ -333,7 +333,7 @@
     "DevelopmentTests/test_p0_panel_current_layout.py": "b813078059111ab5d454fd41125a5904960d86ca8f332564e2ecff2084be2242",
     "DevelopmentTests/test_pu01_fact_use.py": "4c4bdc53f09ee37942064abc295c27f436938fe86d0cc1d157361073b84f184a",
     "DevelopmentTests/test_pu02_restructuring_ui.py": "52fc07481fcd314e59324d155d7436755f5a201b113e95ca049fb4e5b6928303",
-    "DevelopmentTests/test_pu03_delivery.py": "9b4f93123d4f0900ae00ec213b826eb0c3750d90f9be15b21fc193023c0136df",
+    "DevelopmentTests/test_pu03_delivery.py": "6286e97055b782aac7f6da0c84d54de9e96f6141d08060e26605446044067d9a",
     "DevelopmentTests/test_pu04_negative.py": "d54817dcc1e572aa0bcbb7e12d1c7b9cb7d0a546afe7c7e1b2f73e3409474853",
     "DevelopmentTests/test_pu05a_receipts.py": "cd6a37d5a8dbcb4d99a9ff81390d5bbfcc97658a105eb878c40b524123400948",
     "DevelopmentTests/test_pu06a_reputation_exit.py": "2b8f1cf8d7a01549e7ad444eb06ea0d70b735ceb4fdbcb9d56e72855b82b2d9e",
