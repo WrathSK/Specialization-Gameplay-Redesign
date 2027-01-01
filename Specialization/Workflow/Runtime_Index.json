@@ -267,9 +267,9 @@
       "provenance": "B084 P0-D1 reviewed formal cutover"
     },
     "Mod/Data/EngineeringStudy.sql": {
-      "sha256": "650903d69dd56119c86b3dda43c33d3e285885f038895a59fad31da29e0f261e",
+      "sha256": "98b915a3b827ef38f4a6b1b0af4749848fec2b926648d6ba4219e438153a1a45",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
+      "provenance": "B638.666 · Update the SQL comment for D0082. Executable statements are unchanged. See Status #b638-standardization."
     },
     "Mod/Data/ExpeditionGate.sql": {
       "sha256": "a2444b37cc885e653b15e98c883dc2d794702b6aa505fd3fc3fb8af1e5c2f262",
@@ -493,9 +493,9 @@
       "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165."
     },
     "Mod/EngineeringStudyProjects.lua": {
-      "sha256": "24fb2c60279c28dbf9f1905540c137eba7fff98007582f4982a5ddeaf5e0db7e",
+      "sha256": "a5c3392fb3e9210761a38f01023dc21b3153285774b69d052aee0aac77218537",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B583.611 D2.1. Isolate Industry, engineering, Crew and restructuring from the shared diagnostic listener. S1254.",
+      "provenance": "B638.666 · Report construction-only district benefits and eligible Gold or Faith purchases of matching buildings. See Status #b638-standardization.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B399_Queue_Repair_Removable_Boundaries.md"
     },
     "Mod/ExpeditionGateRead.lua": {
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "4195cd56e7ce23ce63e9e4aa3b19d020b3ee456c0e7f3ee9b81c65beee441e4b",
+      "sha256": "d5e15840d0e88a06546bdf3c7f5ffc7ecfdc53df316ec5423081d308b2e2671f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B637.665 · Advance the manifest to 665. Preserve the file set and actions. See Status #b637-audit-closeout."
+      "provenance": "B638.666 · Advance the manifest to 666. Preserve all files and actions. See Status #b638-standardization."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -805,9 +805,9 @@
       "provenance": "S1072/B510.537 Standardization owns its existing exact B054/B051 cleanup with the current catalog; preserve explicit diagnostic access until reviewed retirement."
     },
     "Mod/StandardizationEffects.lua": {
-      "sha256": "e28576ed9f3457837597fbfb8ca14512e27d410563eee42b3dfebbcc44d93b81",
+      "sha256": "c186a5f77d7d9a34b1334c90d743436a5c974ffa6e7027d26b5071dcb198ce7e",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B616.644 F4 · Network content waits and failed comparisons. Distinguish authoritative content, declared waits and failed reads. Preserve the original cause and keep failed enabled prices unacknowledged. S1291."
+      "provenance": "B638.666 · Show a discount only in the building row. District rows show the construction value. See Status #b638-standardization."
     },
     "Mod/Text/ClaimProjects.sql": {
       "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
@@ -865,9 +865,9 @@
       "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "d3d754d421ca00ea17029639108ee5f0dffc9d7dac4028c4479ef9bb67af8ae7",
+      "sha256": "1d65e6cb7441d05598105973d40aedc035379b741c7f20c8a3b1c8d591b13900",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+      "provenance": "B638.666 · Clarify eligible building purchases in both languages and keep existing value parameters. See Status #b638-standardization."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "483b2cc0c5d1f32277369a8fa848dc2886121786b8e6761a93fda74af07bc6fe",
+      "sha256": "fcb7758849c069d277ec10d18a11a228028bac9397eef302f89615ad49871283",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B637.665 · Advance the Gameplay version to match the manifest. See Status #b637-audit-closeout."
+      "provenance": "B638.666 · Advance the Gameplay version to match the manifest. See Status #b638-standardization."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1334 D0081 A0235. B637.665 separates unavailable player slots from refusal codes and retires the obsolete Dialogue test callback. Insight selects randomly among eligible technologies. See Status #b637-audit-closeout. B632.660 remains installed.",
-  "source_runtime": "B637.665 / modinfo665 develop, 322 files.",
-  "tested_source_snapshot_sha256": "b9bf36c78687c3cb1483db39045d68a75c17a462baf1f0db69cd3ad5e54b9a5d"
+  "source_review": "S1335 D0082 A0236. B638.666 clarifies construction for matching districts and ordinary buildings and limits discounts to existing legal Gold or Faith purchases of matching buildings. See Status #b638-standardization. B632.660 remains installed.",
+  "source_runtime": "B638.666 / modinfo666 develop, 322 files.",
+  "tested_source_snapshot_sha256": "cb7eb52381688aaa25f590704bc3a3063bc38271db8ff43e258494217a34b2cc"
 }

@@ -1,12 +1,12 @@
-# Specialization v0.1 Architecture — A0235
+# Specialization v0.1 Architecture — A0236
 
 Document Owner: Codex
-Architecture Revision: A0235
-Design Spec Synced Through: D0081
-Design Spec SHA256: 808ad45427672100d4d1067bf2b03a0dd4a20f7c090bdde1ea1b20e474ddf165
-Latest Accepted Design Revision: D0081
-Latest Accepted Design SHA256: 808ad45427672100d4d1067bf2b03a0dd4a20f7c090bdde1ea1b20e474ddf165
-Sync Status: D0081_SYNCED_INSIGHT_RANDOM_SELECTION
+Architecture Revision: A0236
+Design Spec Synced Through: D0082
+Design Spec SHA256: 7b63d9b502a242497e60ddbf22c59271cdc692c3332e3912bf37845bd5ba216e
+Latest Accepted Design Revision: D0082
+Latest Accepted Design SHA256: 7b63d9b502a242497e60ddbf22c59271cdc692c3332e3912bf37845bd5ba216e
+Sync Status: D0082_SYNCED_STANDARDIZATION_BUILDING_PURCHASE
 Implementation / live evidence: see Status CURRENT and Workflow/Authority.json; this document defines target contracts, not a parallel deployment ledger.
 
 ## CURRENT AUTHORITATIVE STATE
@@ -24,6 +24,7 @@ A0193 reconciles the [accepted changes](../Design/Design_ChangeLog.md#accepted-d
 | [D0079](../Design/Design_ChangeLog.md#accepted-d0079--2026-12-27) | [Expedition training orders](#考察团训练期间失城) after permanent destruction. The existing team keeps its national place and may choose a new archive. |
 | [D0080](../Design/Design_ChangeLog.md#accepted-d0080--2026-12-29) | [City network presentation](#网络与跨context数据) and one reception action in two locations. |
 | [D0081](../Design/Design_ChangeLog.md#accepted-d0081--2027-01-01) | [Insight Breakthrough](../Design/Research.md#洞见突破) selects one eligible direct successor at random when several qualify. |
+| [D0082](../Design/Design_ChangeLog.md#accepted-d0082--2027-01-01) | [Standardization](../Design/Industry.md#合法目标目录) speeds construction of matching districts and ordinary buildings. Only matching buildings receive a discount on already legal Gold or Faith purchases. |
 
 ### Engineering principles
 
@@ -155,7 +156,7 @@ A0178保留D0032目标架构；D0035 Shared/Lv2澄清及[D0036模板生命周期
 - [E2保存实现与历史检查点](v2/P0_E2_Plan.md#current-slice--recovery-and-action-routing)：当前Game索引＋逐城记录，旧writer隔离；旧City Property模型不是当前production authority。
 - [B232 shared network recovery contract](v2/P0_N_Expedition.md#n3culture-network与精确旧eureka退出): event-driven route proof, coherent availability-before-notification, and recovery notification without a new logical input version. Culture history changes actively notify their projection; no persistent state or Gameplay change.
 - [B234 Industry projection and exact retirement](v2/Industry_Preparation.md#b234-implementation-and-validation): Store knowledge and current effect eligibility remain separate; event-driven support readiness, self/network III baseline, exact old Industry exit and user-approved v0.1 Research-network isolation preserve the common topology.
-- [B235 Engineering city history and effects](v2/Industry_Preparation.md#b235-implementation-and-validation): Store owns L/receipts, study owns the full-turn transaction, existing Standardization owns actual-holder enhancement, and a derived city consumer owns older-Wonder production. Target-specific District purchase remains a technical gap.
+- [B235 Engineering city history and effects](v2/Industry_Preparation.md#b235-implementation-and-validation): Store owns L/receipts, study owns the full-turn transaction, existing Standardization owns actual-holder enhancement, and a derived city consumer owns older-Wonder production. Under [D0082](v2/Industry_Preparation.md#standardization-scope), district purchase prices are outside this effect.
 - [B241 Capital state/transaction contract](v2/Commerce_Preparation.md#b241-implementation-and-validation): Store owns bounded contracts/n and reliable institution/owner continuity; native Treasury owns balances; current network owns source membership, UI owns no business state. Guarded reads, exact receipts and unresolved-call holds preserve no-replay semantics. Native money/settlement evidence pending.
 - [B244 Capital persistence representation](v2/Commerce_Preparation.md#b244-lossless-capital-storage): model-owned DECIMAL17_V1 stores fractional terms/receipts as canonical text; Store exposes numeric copies while retaining strict raw-envelope comparisons. Confirmed-loss termination uses the same codec; no monetary, replay or generic Store guard change.
 - [B246 Development contracts](v2/Commerce_Preparation.md#b246-development-investment): Store owns district-bound contracts/actual debit receipts; native UI reads current theoretical prices on explicit quotation/confirmation only. Direct outgoing network proof, real working specialists, difference-only owned Production carriers and building/Owner exits remain separate from Capital. No new timer or monetary rounding.
@@ -258,7 +259,7 @@ After readback, `HISTORY/WONDER_CREDIT` wakes [Study](../../Mod/EngineeringStudy
 
 **Building acquisition.** For `BuildingAddedToMap`, the official UI script `GenVFX.lua` identifies plot X/Y and building type. HD `Gameplay/RegionalYields.lua` uses the fourth argument as player. Standardization resolves the district or city on that plot and narrows work only on a matching owner. An unresolved or conflicting location keeps the owner-wide candidate set. The existing two-turn window handles delayed availability. One positive building read supplies both acquisition and queue completion. Later removal cannot erase learned history. These signatures are static evidence.
 
-Typed District knowledge is a separate component of the existing per-city template transaction, normalized through native District replacements. Store recovery validates historical structure/provenance independently of the current effect catalog. B234 adds a transient StandardizationEffects consumer: current ACTIVE>=III holders, local self plus verified network sources, per-template union/max and typed construction+10%/purchase0%. The Discount/Copy writers are retired. Use historical fixtures only at their recorded revisions. Current classification only controls effect eligibility, never deletes knowledge. B235 adds an optional city-owned L/receipt extension through the same Store transaction, a narrowly fenced reader, and cancellation/no-replay semantics. It extends the existing projection rather than adding a competing writer; no new save framework. Native limits remain in Status and the scoped contract.
+Typed District knowledge is a separate component of the existing per-city template transaction, normalized through native District replacements. Store recovery validates historical structure/provenance independently of the current effect catalog. B234 adds a transient StandardizationEffects consumer: current ACTIVE>=III holders, local self plus verified network sources, a union of templates and the best value from the holders of each. At III the construction bonus is 10% for districts and ordinary buildings. At IV it is (10 + 2L)%. Only matching ordinary buildings get a purchase discount, 0% at III and 2L% at IV. The same discount applies to each already legal Gold or Faith purchase. The projection grants no purchase rights. The Discount/Copy writers are retired. Use historical fixtures only at their recorded revisions. Current classification only controls effect eligibility, never deletes knowledge. B235 adds an optional city-owned L/receipt extension through the same Store transaction, a narrowly fenced reader, and cancellation/no-replay semantics. It extends the existing projection rather than adding a competing writer; no new save framework. Native limits remain in Status and the scoped contract.
 
 ### Crew formation and source assets (B236)
 
@@ -308,7 +309,7 @@ Only the formal UnitActions Settler transaction can prepare and confirm an inves
 |---|---|
 | What can a hub offer? | `NetworkInput.Relations` builds distinct source, free and offered sets. Every eligible domestic S → H contributes to the owning player's hub H. H receives it free. Each qualified source gets its own effect free without a route. Only a qualified capital also puts its own source into the hub offer without a route. |
 | What does a city receive? | When D enables reception, its own outgoing D → H routes bring back H's direct offers. Exclude D's own contribution and anything H received through a switch. A route H → D alone gives D no such entitlement. Contribution is independent of the switch. |
-| What counts as an addition? | Compare the combined offer with free holdings by type. Compare highest Research ACTIVE, union of completed Culture expedition civilizations, or Industry template and efficiency improvements. Keep dependencies on comparisons even when they add nothing today. A held type with no addition is excluded from switch reception **for every purpose**, including Academic Exchange. Retain any independent free relationship. A new type counts even if the city cannot use its benefit yet. |
+| What counts as an addition? | Compare the combined offer with free holdings by type. Compare highest Research ACTIVE, union of completed Culture expedition civilizations, or new Industry templates, higher construction bonuses and higher building discounts for the corresponding templates. Keep dependencies on comparisons even when they add nothing today. A held type with no addition is excluded from switch reception **for every purpose**, including Academic Exchange. Retain any independent free relationship. A new type counts even if the city cannot use its benefit yet. |
 | Who writes the cost? | [NetworkReception](../../Mod/NetworkReception.lua) alone reconciles one [A carrier](../../Mod/Data/NetworkReceptionCost.sql) per charged type, each worth −1 amenity. Multiple routes or sources cannot multiply the charge. Check native readback and distinguish preview, applied cost and unresolved changes. [NetworkBridge](../../Mod/NetworkBridge.lua) returns an unavailable reception plan while the input or its generation awaits confirmation. An internal view or reference error reaches the city audit and leaves its cost delivery unacknowledged. [NetworkPresentation](../../Mod/NetworkPresentation.lua) and UI only display published results. |
 | What survives? | The [same action](../../Mod/UI/NetworkReceptionUI.lua) in city details and the project list toggles immediately without entering the production queue. Gameplay checks current owner, reference, session, turn and view. Store binds the saved preference to the holder and city token, with the city ID as the enabled value. Absence means off. Clear it on confirmed loss. Recompute topology, benefits and costs on reliable changes or same-build load. |
 

@@ -1,26 +1,41 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1334
-Implementation Build: develop B637.665 / modinfo665. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
-Architecture Revision Reviewed: A0235
-Design Revision Reviewed: D0081
-Latest Accepted Design Revision: D0081
-Design Sync State: D0081_INSIGHT_RANDOM_SELECTION_ACCEPTED
+Status Revision: S1335
+Implementation Build: develop B638.666 / modinfo666. Installed temporary B632.660 / modinfo660. Stable B528.555 / modinfo555.
+Architecture Revision Reviewed: A0236
+Design Revision Reviewed: D0082
+Latest Accepted Design Revision: D0082
+Design Sync State: D0082_STANDARDIZATION_BUILDING_PURCHASE_ACCEPTED
 Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 ## CURRENT AUTHORITATIVE STATE
 
 | Area | Current state |
 |---|---|
-| Objective | [B637](#b637-audit-closeout) closes H2 and H3 and records the Owner's [Insight decision](../Design/Research.md#洞见突破). [B636](#b636-city-results) remains in effect. The [wider acknowledgement proposal](#b635-confirmation-proposal) is deferred. |
-| Source and installation | Develop is [B637.665 / modinfo665](#b637-audit-closeout). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
+| Objective | [B638](#b638-standardization) records [D0082](../Design/Industry.md#合法目标目录) and closes the district purchase question. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. [B637](#b637-audit-closeout) closed H2/H3. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | Develop is [B638.666 / modinfo666](#b638-standardization). The [temporary B632.660 installation](#b632-playtest) remains at [c95bec4d](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/c95bec4d0f9aa5ee2d5897b4217abb3db9ae10ce). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B632.660-c95bec4-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B628 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Owner test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Stop after B637. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Stop after B638. Keep B632 installed. No dedicated test, broader confirmation change, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b638-standardization"></a>
+### Standardization purchase scope (B638.666 · S1335)
+
+**2027-01-01 · Owner decision.** [D0082](../Design/Design_ChangeLog.md#accepted-d0082--2027-01-01) closes the D0053 deferral. Standardization speeds construction of matching districts and ordinary buildings. It discounts only matching ordinary buildings through their existing legal Gold or Faith channels. It does not change district prices, including where an independent rule enables purchase. Construction remains +10% at III and +(10 + 2L)% at IV. Building discounts remain 0% and 2L% respectively.
+
+**Approved scope.** Update the [bilingual institution values](../../Mod/Text/TestText.sql), the [per-template report](../../Mod/StandardizationEffects.lua) and the [study report](../../Mod/EngineeringStudyProjects.lua). A comparison with [B637](https://github.com/WrathSK/Specialization-Gameplay-Redesign/tree/2eb05ae48a8d1c7480d9b1b92209618c8f46292a) found four changed localization rows with the same parameters. The remaining runtime differences are report text and row formatting, comments and the version pair. Executable gameplay SQL, learning, source comparison, event subscriptions, save data and purchase eligibility are unchanged. No new producer, dependency or recovery path.
+
+**Verification · LOCAL_SIMULATION_PASS.** The [two profile replays](../../DevelopmentTests/test_environment_assembly.py) checked typed targets, amounts and all attachments, including level zero. Both profiles have 279 enhanced district construction effects and zero district discounts. Buildings have 576 enhanced discounts in the official replay and 1,296 in the HD slice. In-memory negative controls detected a broad effect, an extra purchase attachment on a district, a missing discount, a wrong amount and a wrong template. These controls represent simulated regressions.
+
+The [report fixture](../../DevelopmentTests/test_shared_diagnostics.py) showed +14% construction on both Campus and Granary, with a 4% discount on the Granary only. After the only Campus holder dropped to III, the Campus fell to +10%. A second holder supplied +12% and 2% for the Granary. The study report worked without its optional observer. [Institution checks](../../DevelopmentTests/test_b251_institutions.py) and a local rendering of both languages covered IV → III → II → IV. The two [language tables](../../DevelopmentTests/test_current_localization.py), reports, package version, UI and assembly selection passed 14/14.
+
+With the [read-only setup](../../DevelopmentTests/README.md#current-gameplay-regression), `python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 649/649 (647 prior, two new) on 2,101 Lua 5.1 instances, Python 3.14.8 and Lupa 2.8. No skips, input changes or widened static alarms. Local evidence `local/refactor/CurrentGameplay-1495c8a13ae94f4ea1b8ed3a994de400/closure.json`. Tested 947-file SHA-256 `cb7eb52381688aaa25f590704bc3a3063bc38271db8ff43e258494217a34b2cc`.
+
+**Native boundary.** The [engine review](../Reports/Technical/Engine_Reference.md#standardization-purchase) separates the static evidence and the earlier Gold quotes from actual purchase debits and Faith observations. No dedicated district test is due. The precise HD study uplift remains open. Installed B632.660 still matches all 322 files. The [ordinary player reporting task](Playtest_Backlog.md#v01-public-release-checklist) requires no FireTuner or collector and authorizes no new reporting code.
 
 <a id="b637-audit-closeout"></a>
 ### District refusal details and Dialogue exit cleanup (B637.665 · S1334)

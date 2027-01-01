@@ -6,6 +6,11 @@
 
 标准化的本城与网络来源共用一组载体时，网络待确认期间保留上一次实际应用的整组载体。已确认接收方退出按[现行待确认与恢复合同](../Specialization_v0.1_Architecture.md#network-pending-hold-and-confirmation-recovery)处理。
 
+<a id="standardization-scope"></a>
+### 标准化的现行范围
+
+[负责人确认的 D0082](../../Design/Design_ChangeLog.md#accepted-d0082--2027-01-01) 取代下方 B235、B236 和 B238 记载的区域折扣暂缓安排。区域模板只加快建造。匹配的普通建筑可获得建造加成，原本合法的金币或信仰购买另享相同折扣。标准化不改变购买资格或区域价格。[原生效果核对](../../Reports/Technical/Engine_Reference.md#standardization-purchase)记录了原因与证据范围。
+
 ## 当前落地矩阵与直接依赖
 
 | 要追查的行为 | 实施与验证入口 |
@@ -15,7 +20,7 @@
 | 工程传统研习与旧时代奇观产出 | [B235 实施与验收](#b235-implementation-and-validation) |
 | 施工队来源、费用、暂停续建与施工 | [B236 发放和绑定](#b236-implementation-and-validation)、[B237 续建](#b237-continuation-and-fixed-injection-boundary)、[B238 原生生产加成](#b238-modifier-acceptance-and-industry-closeout)、[B239 暂停项目占位](#b239-occupancy-implementation) |
 
-早期工业分批实施、测试准备及旧版模块矩阵见[固定发布版本](../../Historical/README.md#delivered-commerce-and-industry-implementation-plans-in-git-history)。区域本体的逐模板购买、原生加成的精确数值及完成归因的覆盖范围分别沿用下方所记证据。
+早期工业分批实施、测试准备及旧版模块矩阵见[固定发布版本](../../Historical/README.md#delivered-commerce-and-industry-implementation-plans-in-git-history)。原生加成的精确数值与完成归因仍以各次验收实际覆盖的范围为准。
 
 ## Current planning review and batch grouping
 
@@ -131,11 +136,11 @@ Local L3：新旧typed数据、可信首次与initialized-empty/缺史、已完�
 
 ### H2/H3来源与目标计划
 
-来源包括合格工业本城self，以及共同topology实际能接收的工业来源；只在consumer过滤ACTIVE>=III。每模板T收集实际holder，再分别construction MAX与合法purchase MAX；不同模板UNION。无模板来源再高L也不能放大T。self不要求伪造路线，center/reception由NET负责，receiver不因此成为永久知识owner或递归source。
+来源包括合格工业本城self，以及共同topology实际能接收的工业来源；只在consumer过滤ACTIVE>=III。每个模板只取实际持有来源的最高建造加成，建筑模板另取这些来源中最高的合法购买折扣。不同模板取并集。无模板来源再高L也不能放大T。self不要求伪造路线，center/reception由NET负责，receiver不因此成为永久知识owner或递归source。
 
-D0045原例：A L7持大学/研究所，B L2持大学/银行，C L5持工厂→大学/研究所24%、银行14%、工厂20%。旧“模板来源与全国最高效率可不同”的算法被正式取代。III来源输出建设10%/购买0%；IV建设10+2L%、购买2L%；ACTIVE不足III仅保留知识/成果、不输出。L>E仍利用全L，E只管以后研习。
+D0045原例：A L7持大学/研究所，B L2持大学/银行，C L5持工厂→大学/研究所24%、银行14%、工厂20%。旧“模板来源与全国最高效率可不同”的算法被正式取代。三级来源提供10%建造加成，建筑购买折扣为0%。四级来源的建造加成为(10+2L)%，建筑购买折扣为2L%。ACTIVE不足III只保留知识和成果。L>E仍利用全L，E只管以后研习。
 
-construction只作用于当前合法的普通建筑/区域目标，Wonder排除；purchase只作用于该目标本来合法的Gold/Faith各渠道。已有CanStartCommand仅Gold，需要Faith对应实际资格；价格字段不证明权限。如果原生同一成本modifier可靠影响两种合法价格且不新增许可，可以复用，但须证明而非假设。归一/group/catalog不改变科技、市政、互斥、特色、宗教资格。
+建造加成适用于当前可合法建造的匹配普通建筑和区域，奇观除外。购买折扣只适用于匹配普通建筑原本合法的金币或信仰购买。价格字段不能证明购买资格。模板归类不改变科技、市政、互斥、特色或宗教条件。验证价格时应区分报价和实际扣款，并记录所用渠道。
 
 与Commerce R共用普通建筑Production primitive和加算证据即可：同目标20%+50%=70%，不乘算、不共享模板authority，不要求R等待全部工业。当前R未实现，H3可以先测自身真实正常Production；R落地时只补组合delta，不要求H3提前伪造正式合同。 首段可靠L0应无购买折扣；2L真实价格增强在Tradition产生可靠L后合并确认。纯fixture的L只用于模型/原语验证，不冒充正式城市成果。
 
@@ -200,7 +205,7 @@ Local L2＋涉及unit保存L3：合法/非法目标、预览到确认变化、�
 
 | 分类 | 内容 | 影响范围 |
 |---|---|---|
-| 已定，非TBD | 每模板holder内MAX、III10/0及IV2L、Gold/Faith合法渠道、N/E/L归属、研习中断、III/IV开放队档、2槽/Owner计槽、可受原生加成的基础施工、非捕获与Floor | 按上述当前规则实施，不重开Design |
+| 已定，非TBD | 每模板holder内MAX、区域仅建造、建筑建造及合法金币／信仰购买、III基础值和IV每层加成、N/E/L归属、研习中断、III/IV开放队档、2槽/Owner计槽、可受原生加成的基础施工、非捕获与Floor | 按上述当前规则实施，不重开Design |
 | TECHNICAL | Wonder完成证据/创建起点/外国时期连续性、N/E/L业务保存与恢复、typed District增量、self resolver、逐渠道资格/成本效果、1T提交/中断、项目grant满槽门禁、动态成本/速度、unit绑定与安全回归、基础施工的原生加成与余量处置 | 各依赖切片；局部失败不阻塞全部工业或其它专业 |
 | DESIGN未覆盖 | 原unit Owner完全消失等非普通source变化处置；城市彻底摧毁等未涵盖历史/绑定处理 | 只相应路径；不得借本计划建立统一永久资产清理规则 |
 | 成熟度/Balance | 机构/队伍/研习项目候选或TBD名称，首测数值与施工受加成后的综合强度待未来实测平衡（非阻塞，不进入UI） | 不擅自冻结名称，不把首测认作最终平衡 |

@@ -432,7 +432,7 @@ D0061已裁定可靠确认的关键城永久毁灭。商业化LIFO只暂停及�
 - [当前Spec](Specialization_v0.1_Design_Spec.md)：共同成长、参与资格、PROG-011显式重组征服例外、COM和NET。
 - [Shared D0080](Content/Shared_D0080.json)、[Shared](Shared.md)、[Network](Network.md)：共同D／普通建筑／领域词汇及连接；不是商业公式来源。
 - [D0032历史冻结](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Design/Content/Commerce_D0032.json)及[历史审阅](../Historical/Design/Reviews/Commerce_D0032_Review.md)：主体接受与旧效果退出；其中本轮已关闭的TBD不再当前。
-- [工业当前内容](Content/Industry_D0074.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
+- [工业当前内容](Content/Industry_D0082.json)：标准化自身模板／资格；商业叠加例子不改其Balance。
 
 实现、部署与验证统一见[Status](../Status/Specialization_P0_Status.md)。本轮仅Design同步，不授予Commercialization／投资／重组实现或新部署授权。
 

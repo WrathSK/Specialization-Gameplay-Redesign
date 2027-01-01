@@ -3,8 +3,17 @@
 Document Owner: Codex
 Design Authority: User
 Latest Draft Design Revision: NONE
-Latest Accepted Design Revision: D0081
+Latest Accepted Design Revision: D0082
 Document State: ACCEPTED
+
+## Accepted D0082 — 2027-01-01
+
+负责人确认[标准化的目标范围](Industry.md#合法目标目录)。区域模板仅提供建造加成。普通建筑模板提供建造加成，并对原本允许的金币或信仰购买给予折扣。D0082 取代 D0045 中涉及区域购买折扣的范围及 D0053 的暂缓处理。区域购买折扣不再是后续实施项。模板目录、学习与传播、逐模板择优、研习数值、购买资格及其他来源的优惠均不变。
+
+Accepted Spec SHA256: `7b63d9b502a242497e60ddbf22c59271cdc692c3332e3912bf37845bd5ba216e`
+- [Industry D0082](Content/Industry_D0082.json) SHA256 `ca98399e9e81774361b51dabfc3169d276e02fe7dc00b5a8b94fbfe5d02ba4f9`
+
+[上一版已接受规范](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/2eb05ae48a8d1c7480d9b1b92209618c8f46292a/Specialization/Design/Specialization_v0.1_Design_Spec.md) · [上一版工业内容](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/2eb05ae48a8d1c7480d9b1b92209618c8f46292a/Specialization/Design/Content/Industry_D0074.json)
 
 ## Accepted D0081 — 2027-01-01
 

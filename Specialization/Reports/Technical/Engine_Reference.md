@@ -149,6 +149,17 @@ The city writer appends a positive entry. The removal path rebuilds the list, om
 
 Two policies use `COLLECTION_PLAYER_CITIES` with the same `EFFECT_ADJUST_CITY_GREATWORK_YIELD`. 博物馆门票 targets cities with a museum and adds 9 Gold to each of the four Art types and Artifacts. 艺术拍卖行 adds 6 Gold to each of the four Art types in cities with a qualifying tier-3 Commercial Hub building. These definitions establish possible overlap. The [equal-value test](../../Status/Playtest_Backlog.md#v01-public-release-checklist) remains open. Both loaded uses of `EFFECT_GRANT_YIELD_PER_GREAT_WORK_IN_CITY` have `RunOnce=1`. Neither establishes a reversible per-turn alternative.
 
+<a id="standardization-purchase"></a>
+### ER06 follow-up — Standardization purchase scope (2027-01-01)
+
+**STATIC_CONFIRMED · macOS Gathering Storm 1.4.6, bundle 376653.178.** Read-only inspection of the same GameCore XP2 binary identified [above](#great-work-flat-selection) found the same scope on arm64 and x86_64. The handler for `EFFECT_ADJUST_ALL_DISTRICTS_PURCHASE_COST` reads only `Amount` and applies or removes it across all district indices. Supplying a `DistrictType` argument cannot narrow that effect. The district production handler reads `DistrictType`, and the building purchase handler reads `BuildingType`. Both read `Amount`.
+
+**Price and eligibility.** The official `Base/Assets/UI/Panels/ProductionPanel.lua` (1778–1822) and HD `UI/Replacement/DL_ProductionPanel.lua` (259–271) check permission and read the price for the selected currency. On arm64 the district quote, affordability check and purchase command share the native price calculation. Changing the displayed price or paying a later refund would leave the original affordability check in place. Other sources of district discounts continue to apply independently.
+
+**Local data check.** The [assembly test](../../../DevelopmentTests/test_environment_assembly.py) follows the modifiers attached to [base templates](../../../Mod/Data/StandardizationEffects.sql) and [each study level](../../../Mod/Data/EngineeringStudy.sql) in the full official replay and the reconstructed B413 HD slice. In each profile, 31 district types have 31 base and 279 enhanced production effects and no purchase modifier. The 64 official and 144 HD building types have 576 and 1,296 enhanced discounts respectively, all bound to the matching building. Base templates grant 10% construction only. No carrier grants purchase permission.
+
+**Native limit.** The [B235 observation](../../Status/Validation/Results/Specialization_B235_Native_Review.md#gold-quote-calculation) includes Gold quotes of 800, 780 and 765 at 0%, 2% and 4%. It does not establish actual debit or a Faith purchase. [D0082](../../Design/Industry.md#合法目标目录) keeps building discounts on already legal channels and closes the former district purchase proposal.
+
 ## ER07 — Loading order and retired external consumers
 
 HD-08 has early tier setup16001, wrapper definitions16010, requirements16014 and main last phase30000; conditional resource/removable-district components reach10000000. Pinned HD District Expansion DB components reach18001 and HD Corporations30001. Selection and all actual content-changing phases must be considered; 30000 is not a global HD maximum. At the acquisition baseline, the SPC affected component orders were Discounts2000001, ResearchCross2000002, EngineeringStudy2000003 and Development10001080. These are the declarations at that checkpoint; no actual SQL execution or independence run occurred here.

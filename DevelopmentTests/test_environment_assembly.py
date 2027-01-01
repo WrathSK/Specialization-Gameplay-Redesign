@@ -238,6 +238,36 @@ class Assembly(unittest.TestCase):
             WHERE b.InternalOnly=1 AND b.BuildingType GLOB 'BUILDING_SPC_*'
             AND (x.Pillage IS NULL OR x.Pillage<>0)
         """), set())
+        self.check_standardization(db, profile)
+
+    def check_standardization(self, db, profile):
+        # D0082 applies to each target independently. Check the actual attachments,
+        # including level zero, so a broad district discount or purchase grant fails.
+        targets = rows(db, 'SELECT Kind,TargetType FROM SPC_StandardizationTargets')
+        self.assertEqual(sum(kind == 'DISTRICT' for kind, _ in targets), 31)
+        self.assertEqual(sum(kind == 'BUILDING' for kind, _ in targets), {'OFFICIAL': 64, 'HD': 144}[profile])
+        eras = db.execute('SELECT COUNT(*) FROM Eras').fetchone()[0]
+        expected = []
+        for kind, target in targets:
+            for level in range(eras + 1):
+                key = (kind, target, level, kind.title() + 'Type', target)
+                expected.append((*key, f'EFFECT_ADJUST_{kind}_PRODUCTION', str(10 + 2 * level)))
+                if kind == 'BUILDING' and level:
+                    expected.append((*key, 'EFFECT_ADJUST_BUILDING_PURCHASE_COST', str(2 * level)))
+        actual = db.execute("""
+            WITH carriers AS (
+                SELECT Kind, TargetType, 0 AS Level, CarrierType FROM SPC_StandardizationTargets
+                UNION ALL
+                SELECT Kind, TargetType, Level, CarrierType FROM SPC_StandardizationLevels
+            )
+            SELECT c.Kind, c.TargetType, c.Level, t.Name, t.Value, d.EffectType, a.Value
+            FROM carriers c LEFT JOIN BuildingModifiers b ON b.BuildingType=c.CarrierType
+            LEFT JOIN Modifiers m USING (ModifierId)
+            LEFT JOIN DynamicModifiers d USING (ModifierType)
+            LEFT JOIN ModifierArguments a ON a.ModifierId=m.ModifierId AND a.Name='Amount'
+            LEFT JOIN ModifierArguments t ON t.ModifierId=m.ModifierId AND t.Name<>'Amount'
+        """)
+        self.assertCountEqual(actual, expected)
 
     def test_official_selected_full_gameplay_sql_without_hd(self):
         with closing(snapshot('SPC_OFFICIAL_DB')) as db:

@@ -209,7 +209,7 @@ function SPCEngineeringStudyProjects.Start(P,shared,onResult)
   return '工程传统研习｜本城 L：'..L..' / 全国 E：'..(e.known and e.E or '未知')
    ..'\n历史层数保留；当前增强：'..(effective and ('建造 +'..(2*L)..' 个百分点，建筑购买折扣 '..(2*L)..'%') or '暂停（需要工业 ACTIVE IV）')
    ..'\n研习：'..(v and v.stage=='ACTIVE' and '完整一回合进行中' or v and v.stage=='AVAILABLE' and '可从生产列表选择“工程传统研习”' or v and v.reason=='EST_KNOWLEDGE_REACHED' and '已达到当前可研习知识' or '暂不可开始；'..tostring(v and v.reason or 'EST_NOT_READY'))
-   ..'\n区域逐模板购买折扣尚无可靠接口，本批未接入；不授予购买权限。'
+   ..'\n区域只享受建造加成。符合模板的普通建筑可享金币或信仰值购买折扣，购买条件不变。'
  end
  local function hook(n,f)local e=P.Field(Events,n);if e and e.Add then e.Add(f)end end
  hook('CityProjectCompleted',completion);hook('CityProductionChanged',production);hook('CityProductionQueueChanged',production)

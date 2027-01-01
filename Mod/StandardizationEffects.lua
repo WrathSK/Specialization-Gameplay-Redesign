@@ -216,7 +216,7 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
   if not ok then result.error=code(why);result.targets={}end
   return result
  end
- -- Construction (10 + 2L) and purchase (2L) share one ordering per target.
+ -- For buildings the same holder maximizes construction (10 + 2L) and discount (2L).
  -- NET-007 receives the original exception at its own comparison boundary.
  function d.NetworkPayload(pid,c)
   validate()
@@ -452,7 +452,7 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
    local sourceCity=Players[pid]:GetCities():FindID(id)
    names[#names+1]=sourceCity and sourceCity:GetName() or tostring(id)
   end;table.sort(names)
-  local out={'工业标准化 | '..Locale.Lookup(c:GetName()),'三级建造 +10% / 购买折扣 0%；四级持有者每层研习各 +2 个百分点',
+  local out={'工业标准化 | '..Locale.Lookup(c:GetName()),'三级建造 +10% / 建筑购买折扣 0%。四级来源每层研习各提高 2 个百分点。',
    (failed and '上次确认来源：' or '来源：')..(#names>0 and table.concat(names,'、') or '无合格模板来源'),
    '匹配目标 '..#ids..' | 页 '..page..'/'..pages}
   for i=(page-1)*5+1,math.min(page*5,#ids)do
@@ -462,12 +462,12 @@ function SPCStandardizationEffects.Start(P,shared,onResult)
    if outcome then
     out[#out+1]=label..' 更新未确认｜载体配置读回：'..(outcome.known and (applied or 0)..'%' or '未知')
    else
-    out[#out+1]=label..' 建造 +'..applied..'% / '..(row.kind=='BUILDING' and ('购买折扣 '..(applied-10)..'%') or '区域购买折扣待接口')
+    out[#out+1]=label..' 建造 +'..applied..'%'..(row.kind=='BUILDING' and (' / 购买折扣 '..(applied-10)..'%') or '')
    end
   end
   out[#out+1]='状态：'..tostring(reason or '正常')
-  out[#out+1]='仅加速本来合法的普通建筑／区域；不含奇观，不授予建造或购买权限。'
-  out[#out+1]='各模板只取实际持有者最大值；区域逐模板购买折扣未接入。配置须与原生进度／价格核对。'
+  out[#out+1]='区域只享受建造加成。符合模板的普通建筑可享金币或信仰值购买折扣，购买条件不变。'
+  out[#out+1]='不含奇观，不授予建造或购买权限。每个模板只取持有城市提供的最高加成。请核对实际进度和价格。'
   observe(pid,c,r,reason,true)
   local ok,q=pcall(readProgress,pid,c,r)
   if ok then

@@ -27,7 +27,7 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 
 <a id="current-accepted-content--d0072--d0071--d0070--d0069--d0068--d0067--d0066--d0065--d0061--d0059"></a>
 
-## Current accepted content — D0081 / D0080 / D0079 / D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
+## Current accepted content — D0082 / D0081 / D0080 / D0079 / D0078 / D0077 / D0076 / D0075 / D0074 / D0073 / D0072 / D0071 / D0070 / D0069 / D0068 / D0067 / D0066 / D0065 / D0061 / D0059
 
 当前四专业及共同合同的唯一结构化入口：
 
@@ -37,7 +37,7 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 | 科研 | [Research D0081](Research_D0081.json) |
 | 文化 | [Culture D0079](Culture_D0079.json) |
 | 商业 | [Commerce D0074](Commerce_D0074.json) |
-| 工业 | [Industry D0074](Industry_D0074.json) |
+| 工业 | [Industry D0082](Industry_D0082.json) |
 
 军事、港口现行内容见 [Military D0071](Military_D0071.json)、[Harbor D0074](Harbor_D0074.json)。下文按修订追溯，历史段落中的“当前”只指该次修订。共同规则按上表现行版本读取。专业文件内的 `shared_contract_ref` 按 [D0074 接受记录](../Design_ChangeLog.md#accepted-d0074--2026-12-17)保留 D0069。
 
@@ -52,6 +52,8 @@ Design记录与决策边界见[W0005](../../Workflow/README.md#w0005--authority-
 | Research D0081 的 `contracts.network_effect` | 学术协作的设计系数仍为 0.5。当前[整数实现](../Research.md#学术协作academic-exchange)按来源汇总后向下取整一次，无小数账本。其他路径能否承载小数仍未确定。 |
 
 ### 近次修订记录
+
+D0082 确认标准化只降低合格普通建筑的合法购买价格。匹配的区域和普通建筑都可获得建造加成。[接受记录](../Design_ChangeLog.md#accepted-d0082--2027-01-01)
 
 D0081 确认洞见突破在多项后续科技符合条件时等概率随机完成一项。[接受记录](../Design_ChangeLog.md#accepted-d0081--2027-01-01)
 

@@ -24,8 +24,7 @@ INSERT INTO Modifiers(ModifierId,ModifierType) SELECT CarrierType||'_PURCHASE','
 INSERT INTO ModifierArguments(ModifierId,Name,Value) SELECT CarrierType||'_PURCHASE','BuildingType',TargetType FROM SPC_StandardizationLevels WHERE Kind='BUILDING';
 INSERT INTO ModifierArguments(ModifierId,Name,Value) SELECT CarrierType||'_PURCHASE','Amount',2*Level FROM SPC_StandardizationLevels WHERE Kind='BUILDING';
 INSERT INTO BuildingModifiers(BuildingType,ModifierId) SELECT CarrierType,CarrierType||'_PURCHASE' FROM SPC_StandardizationLevels WHERE Kind='BUILDING';
--- No all-district purchase substitute: a per-template district purchase primitive
--- has not been established. The construction writer remains exact and available.
+-- D0082: matching districts receive only the construction bonus, even if purchasable.
 CREATE TABLE SPC_IndustryWonderEffects(EraType TEXT NOT NULL,Amount INTEGER NOT NULL,CarrierType TEXT NOT NULL UNIQUE,PRIMARY KEY(EraType,Amount));
 INSERT INTO SPC_IndustryWonderEffects SELECT EraType,Amount,'BUILDING_SPC_WONDER_'||EraType||'_'||Amount FROM Eras CROSS JOIN (SELECT 10 Amount UNION ALL SELECT 20 UNION ALL SELECT 30);
 INSERT INTO Types(Type,Kind) SELECT CarrierType,'KIND_BUILDING' FROM SPC_IndustryWonderEffects;

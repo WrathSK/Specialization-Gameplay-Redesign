@@ -2,16 +2,18 @@
 
 Document Owner: Codex
 Design Authority: User
-Design Revision: D0081
+Design Revision: D0082
 Document State: ACCEPTED
 User Acceptance: ACCEPTED
 Acceptance Date: 2027-01-01
-Acceptance Evidence: 负责人确认洞见突破在多项科技符合条件时随机选择一项。
-Previous Accepted Revision: [D0080原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/4ac1a40bde09b9394a6dd2ee6452c46b6f401ba6/Specialization/Design/Specialization_v0.1_Design_Spec.md)
-Latest Accepted Design Revision: D0081
+Acceptance Evidence: 负责人确认标准化的购买折扣仅适用于合格普通建筑，区域只享受建造加成。
+Previous Accepted Revision: [D0081原文](https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/2eb05ae48a8d1c7480d9b1b92209618c8f46292a/Specialization/Design/Specialization_v0.1_Design_Spec.md)
+Latest Accepted Design Revision: D0082
 Maturity Notice: 其它既有PROVISIONAL/candidate/TBD状态不变
 
 ## 1. 文档范围与确认边界 — SCOPE
+
+**SCOPE-001（D0082）** [标准化](Industry.md#合法目标目录)对匹配的区域和普通建筑提供建造加成。购买折扣仅适用于匹配普通建筑已有的合法金币或信仰购买渠道。即使区域本身可以购买，标准化也不改变其价格。见 [Industry D0082](Content/Industry_D0082.json)。
 
 **SCOPE-001（D0081）** 确认[洞见突破](Research.md#洞见突破)的多候选规则。若多项直接后续科技同时符合条件，游戏从中等概率随机完成一项。候选资格、准备消耗顺序和连续突破规则不变。见 [Research D0081](Content/Research_D0081.json)。
 
@@ -268,9 +270,9 @@ D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Cult
 
 ## 7. Industry / Industrial Zone — IND
 
-**D0053: DESIGN_FROZEN — D0052一级260及成本保留，施工接受适用Production加成并留待未来实测平衡； 在D0044职责／首测值上追加每模板来源绑定、正式Gold/Faith、研习中断、专业单位保护与最终Floor；模板可靠性及历史合同保留，implementation / balance validation pending.**
+**D0082 · DESIGN_FROZEN** 标准化的区域模板只影响建造，建筑模板可影响建造及合法购买。保留 D0044 首测值、D0045 逐模板来源与研习中断规则、专业单位保护与最终向下取整。施工队沿用 D0052 一级 260 及成本和 D0053 的原生生产力加成。模板历史与复审范围不变，实际强度待验证。
 
-唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0074](Content/Industry_D0074.json)。[本轮接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
+唯一Industry新公式、范围、参数和中文Tooltip正文：[Industry D0082](Content/Industry_D0082.json)。[购买范围决定](Design_ChangeLog.md#accepted-d0082--2027-01-01)／[D0045 接受与取代](../Historical/Design/Reviews/Industry_Culture_Future_D0045_Review.md)／[D0044既定职责](../Historical/Design/Reviews/Industry_D0044_Review.md)、[早期冻结审阅](../Historical/Design/Reviews/Industry_D0027_Review.md)。四机构累计永久存在；名称仍STRONG_CANDIDATE，机构不是普通engine Building。
 
 | Rule ID | 当前权威content条目 |
 |---|---|
@@ -278,7 +280,7 @@ D0032批准[Culture时代馆藏Hybrid D方向](../Historical/Design/Records/Cult
 | IND-002 | IND_L2_DIVISION / IND_INST_2百工会馆 |
 | IND-003 | IND_L3_STANDARD、IND_L3_MOBILIZE / IND_INST_3工程局 |
 | IND-004 | IND_L4_MACRO、IND_L4_PRACTICE、IND_L4_TRADITION / IND_INST_4土木工程总局 |
-| IND-NET-001至005 | contracts.template_knowledge / standardization_scope / network，保留目录及已有合法Gold／Faith购买渠道；旧等级折扣数值、旧IV直接生产力输出被替代 |
+| IND-NET-001至005 | contracts.template_knowledge / standardization_scope / network。保留模板目录。区域仅有建造加成，匹配普通建筑另可获得合法金币或信仰购买折扣。 |
 | CREW-001至004 | contracts.teams及parameters；取代旧Lv1全档开放和普通区域/建筑施工目标，其余未推翻合同保留 |
 
 **IND-TEMPLATE-006 — City Experience Reconciliation / ACCEPTED D0036** 模板属于这座城市可可靠确认的建设经验，不是当前玩家个人建造记录。合法首次取得工业身份，或已有工业城市进入／回到任意受支持Owner并恢复工业身份时，局部同步“可靠保存模板历史 ∪ 当前存在的合格建筑”。AI/非支持Owner时期建成但此时仍存在的合格建筑可补入；可靠历史不因当前缺失、拆除、掠夺或临时失效删除。明确区分首次初始化、已有历史恢复、当前事实同步与历史缺失/损坏：曾有历史但缺失/不可读时，不得把当前扫描伪装成首次初始化或完整恢复；保护继续生效。非支持Owner期间建成又消失、系统从未可靠记录的对象不追溯、不猜测，不要求AI监听或新全局建筑历史。目录、折扣、建造数值与其它专业Legacy不变。
@@ -291,7 +293,7 @@ Research及其它未列条款不变；本轮Culture首测值和Commerce专业单
 
 D0031有限库存问题已关闭：每具备工程动员资格的Industry来源城容量2，各档已完成队伍占1，四级不加；来源绑定、消耗/合法移除释放名额，离开Industry后已有队伍保留但不能补充。D0042已关闭来源易主／夺回计槽；单位不可被俘或转交给敌方，原生保护与回归接口仍待核实。完整规则以content为准。
 
-**IND-TRADITION-STUDY-001 — ACCEPTED D0044 / D0045中断增量** 全国E为B文明实际完成奇观自身时代去重历史，从游戏开始计、不要求工业；本城成功研习L为A城市历史。Industry ACTIVE IV且L<E可做完整1 Production Turn，成功提交L+1。IV来源输出建造10%＋2%×L、已有合法Gold／Faith购买折扣2%×L；III保留L／不研习，只输出基础10%／0%；低III或退出身份不输出；恢复IV直接恢复全部L。易主E<L不删除／降级／截断L，E只限制新增，不设五层／人工cap。明确采用与Dialogue相同完整1T事务、以Industry IV资格：ACTIVE不足IV、Identity退出、REALLOCATING、Owner变化或正常生产中断取消本轮，无L、无半进度；重新合格且L<E重做完整1T，已提交历史L不变。不导入Dialogue时代额度／倍率。
+**IND-TRADITION-STUDY-001 — ACCEPTED D0044 / D0045中断增量 / D0082购买范围** 全国E为B文明实际完成奇观自身时代去重历史，从游戏开始计、不要求工业；本城成功研习L为A城市历史。Industry ACTIVE IV且L<E可做完整1 Production Turn，成功提交L+1。IV来源对匹配区域及普通建筑提供10%＋2%×L建造加成，匹配普通建筑另有2%×L的合法金币或信仰购买折扣；III保留L／不研习，只输出基础10%／0%；低III或退出身份不输出；恢复IV直接恢复全部L。易主E<L不删除／降级／截断L，E只限制新增，不设五层／人工cap。明确采用与Dialogue相同完整1T事务、以Industry IV资格：ACTIVE不足IV、Identity退出、REALLOCATING、Owner变化或正常生产中断取消本轮，无L、无半进度；重新合格且L<E重做完整1T，已提交历史L不变。不导入Dialogue时代额度／倍率。
 
 **IND-PRACTICE-COST-001 — ACCEPTED D0044** 工程实践仍为当前ACTIVE IV能力，N为本城真实历史奇观数、不看完成Owner／Identity／ACTIVE／管理容量。III成本统一150%；IV N0／1–2／3–5／6+为150／140／130／120%×锁定基础施工力，累计门槛1／3／6。只改组建投入，不强化标准化或队伍施工力。III开放I–III、IV额外IV–V，不要求E4／5或其它传统门槛。五档施工力260／420／750／1000／1360（一级按D0052修正），标准速度首测成本完整表见content。
 
@@ -301,7 +303,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **IND-TEAM-LIFECYCLE-001 — ACCEPTED D0042** 完成施工队为独立原Owner资产，来源管理容量／ACTIVE／Industry Identity／Owner变化不删除或停止使用；永久训练来源只承担provenance与容量。合法来源当前Owner的存活本城出身队伍占2槽，消费／合法移除释放，存活撤退不释放；易主后旧Owner队伍不占新Owner容量，原Owner夺回重新计入其旧存活队伍。直接单位捕获／Owner转换明确禁止，敌方相关交互用保护撤退／安全回归；原生接口为Technical，非归属TBD。
 
-**IND-STANDARD-SOURCE-001 — ACCEPTED D0045** 不同模板仍取并集；针对模板T，只从当前有效且实际掌握T的工业来源中，分别取最高建造效率与最高合法购买折扣，不跨无模板来源取全局max。A L7持大学／研究所、B L2持大学／银行、C L5持工厂，分别大学24%、研究所24%、银行14%、工厂20%；C不能放大银行。Gold或Faith都只作用于目标本来合法的购买价格，不增加许可、不绕过资格、价格字段不等于合法渠道。
+**IND-STANDARD-SOURCE-001 — ACCEPTED D0045 / D0082** 不同模板取并集。每个模板只在当前有效且实际掌握它的工业来源中取最高建造加成。仅建筑模板另取最高合法购买折扣，同一项加成不叠加。A城L7掌握大学和研究所，B城L2掌握大学和银行，C城L5掌握工厂，大学、研究所、银行、工厂的建造加成依次为24%、24%、14%、20%。C城不能提高银行的加成。购买折扣只用于目标建筑本来就有的合法金币或信仰渠道。模板不增加购买许可，价格字段本身也不证明购买资格。
 
 **IND-PRECISION-001 — ACCEPTED D0045** 需要最终落整数的Industry Production／Gold／Cost使用Floor；不四舍五入／ceiling／补差，避免不必要中间Floor，不外推未授权的Commerce或GPP精度。
 
@@ -347,7 +349,7 @@ D0031有限库存问题已关闭：每具备工程动员资格的Industry来源�
 
 **NET-006 — 商路方向三类用途（D0072原则）** 双边经济关系资格一般任意方向即可，除非具体玩法另有理由；共同专业网络的贡献与接收都沿本城发出的路线方向（城市→中心），接收由本城开关决定（D0076）；改变商路自身产出的效果，方向与受益者由该能力玩法决定。这是今后审查原则，不统一改写现有方向要求。未实施且资格、输入或收益依赖商路方向的能力标 `TRADE_ROUTE_DIRECTION_REVIEW_REQUIRED_BEFORE_IMPLEMENTATION`，分列关系资格、按方向选来源、实际受益路线；进入实施准备时逐项审查，不为与商业一致而补定既有TBD。
 
-**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源（依NET-008已免费享有自身效果）或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板或同一模板更高的建造／合法购买效率。来源自身效果、首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。免代价同类在任何用途上都不算经开关接收，不计入科研学术协作接收城（D0077）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
+**NET-007 — 接收宜居度代价（D0076）** 经NET-003开关接收的每一类网络，本城宜居度−1；按种类去重，不按来源城、商路条数或等级计数；只要经开关接收即计，即使本城因自身条件无实际效果。例外：本城已作为该类来源（依NET-008已免费享有自身效果）或作为中心／首都免费持有该类，且开关带回内容不增加任何东西时，该类不计代价并视为未经开关接收；增加的判断：科研为更高来源ACTIVE，文化为尚未持有的完整考察文明，工业为尚未持有的模板、同一模板更高的建造加成，或同一建筑模板更高的合法购买折扣。来源自身效果、首都自身接入与中心被贡献的接收不付代价。代价不改变任何专业网络强度公式或合并规则。免代价同类在任何用途上都不算经开关接收，不计入科研学术协作接收城（D0077）。完整解释见[Network](Network.md#接收代价宜居度d0076)。
 
 **NET-008 — 来源自身效果 / ACCEPTED（D0078）** 每座当前达到所属专业网络来源资格的城市，自动获得自身网络的效果；不要求商路，不付宜居度代价，与接收开关无关。唯一例外：科研来源城不计入自身学术协作的接收城。自身效果不使其它城市取得接收资格，其它城市仍依NET-001的首都接入、NET-002的贡献与NET-003的开关。失去来源资格即撤销；与其它来源按各专业规则合并，同一来源只计一次。适用于全部专业网络，含未来专业。完整解释见[Network](Network.md#来源城的自身效果d0078)。
 

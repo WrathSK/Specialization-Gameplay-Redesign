@@ -406,6 +406,56 @@ class IndustryIsolation(unittest.TestCase):
             outcomes.append(vm.eval('created,removed,stdValue(1),std.changes'))
         self.assertEqual(*outcomes)
 
+    def test_standardization_report_prices_only_matching_buildings(self):
+        from test_refactor_s4b import standard
+        vm = standard(ready=False)
+        vm.execute("""
+          Locale={Lookup=function(name)return name end}
+          local rows,build=P.Rows,SPCStandardizationCatalog.Build
+          P.Rows=function(name)
+            local result=rows(name)
+            if name=='SPC_StandardizationTargets' then
+              table.insert(result,{Kind='DISTRICT',TargetType='DISTRICT_CAMPUS',CarrierType='CAMPUS_10'})
+            elseif name=='SPC_StandardizationLevels' then
+              for level=1,2 do table.insert(result,{Kind='DISTRICT',TargetType='DISTRICT_CAMPUS',
+                CarrierType='CAMPUS_'..(10+2*level),Level=level})end
+            end
+            return result
+          end
+          for _,n in ipairs({10,12,14})do
+            local name='CAMPUS_'..n
+            info[name]={Index=name,BuildingType=name,InternalOnly=1,PrereqDistrict='DISTRICT_CITY_CENTER',CitizenSlots=0,Housing=0}
+          end
+          SPCStandardizationCatalog.Build=function(p)
+            local cat=build(p)
+            cat.districts.DISTRICT_CAMPUS={base='DISTRICT_CAMPUS',name='Campus'}
+            return cat
+          end
+          -- Both sources know the Granary. Only city 5 knows the Campus.
+          knowledge[5].districts.learned.DISTRICT_CAMPUS={observedType='DISTRICT_CAMPUS'}
+          send('0,5,0,2,10;0,3,0,2,11;0,1,0,2,12',3)
+          fire('LoadScreenClose')
+        """)
+        report = vm.eval('std.Describe(0,cities[1])')
+        self.assertIn('区域：Campus 建造 +14%', report.splitlines())
+        self.assertIn('建筑：Granary 建造 +14% / 购买折扣 4%', report.splitlines())
+        self.assertIn('金币或信仰值购买折扣，购买条件不变', report)
+        self.assertNotIn('区域逐模板购买折扣', report)
+        vm.execute('cities[5].active=3;std.SourceChanged(0,5)')
+        lines = vm.eval('std.Describe(0,cities[1])').splitlines()
+        self.assertIn('区域：Campus 建造 +10%', lines)
+        self.assertIn('建筑：Granary 建造 +12% / 购买折扣 2%', lines)
+
+    def test_study_report_limits_purchase_discounts_without_a_listener(self):
+        vm = service('throw')
+        vm.execute(study.STUDY)
+        vm.execute("c=S.make();S.begin(c);S.endturn();S.begin(c);S.endturn()")
+        report = vm.eval('study.Describe(0,c)')
+        self.assertIn('建造 +4 个百分点，建筑购买折扣 4%', report)
+        self.assertIn('区域只享受建造加成', report)
+        self.assertIn('金币或信仰值购买折扣，购买条件不变', report)
+        self.assertNotIn('未接入', report)
+
     def test_wonder_bonus_has_a_real_pending_cause_then_repairs_the_right_city(self):
         from test_refactor_s5d4c8 import fixture
         for callback in (None,raising_listener):

@@ -3,22 +3,22 @@
   "batch": "P0-H",
   "status": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
   "authority_versions": {
-    "design": "D0081",
+    "design": "D0082",
     "research": "D0081",
-    "industry": "D0074",
+    "industry": "D0082",
     "culture": "D0079",
     "commerce": "D0074",
     "shared": "D0080",
     "presentation": "D0032",
-    "architecture": "A0235",
-    "status": "S1334",
-    "runtime": "B637.665 / modinfo665",
+    "architecture": "A0236",
+    "status": "S1335",
+    "runtime": "B638.666 / modinfo666",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "B637.665 closes H2 and H3. Keep B632.660 installed. The broader confirmation proposal remains deferred. Further implementation, a switch or promotion requires separate Owner authorization.",
+  "goal": "B638.666 completes D0082 Standardization text and tests. Keep B632.660 installed. Player feedback without FireTuner is on the release checklist. Further implementation, a switch or promotion requires separate Owner authorization.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,39 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Standardization purchase scope (B638.666 · S1335)",
+      "reason": "Owner decision, scope of the reports and tooltips, SQL checks and native evidence limits"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0082.json",
+      "kind": "json",
+      "selector": "/abilities/1",
+      "expected_id": "IND_L3_STANDARD",
+      "reason": "D0082 purchase scope and per-template construction for local and network holders"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0082.json",
+      "kind": "json",
+      "selector": "/abilities/5",
+      "expected_id": "IND_L4_TRADITION",
+      "reason": "The existing study increment applies to construction and eligible building purchases"
+    },
+    {
+      "path": "Specialization/Design/Content/Industry_D0082.json",
+      "kind": "json",
+      "selector": "/contracts/standardization_efficiency_by_template",
+      "expected_id": "IND-STANDARD-SOURCE-001",
+      "reason": "Compare only valid sources that actually hold the template"
+    },
+    {
+      "path": "Specialization/Reports/Technical/Engine_Reference.md",
+      "kind": "section",
+      "selector": "### ER06 follow-up — Standardization purchase scope (2027-01-01)",
+      "reason": "Static evidence for the district effect scope, attached building discounts and limits of Gold quote observations"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -311,7 +344,7 @@
       "reason": "G4 plot lookup scope and evidence limits"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/template_knowledge",
       "reason": "City template acquisition, retained history and entry reconciliation"
@@ -335,7 +368,7 @@
       "reason": "G1 contract, verification, exclusions and evidence limits"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/abilities/4",
       "reason": "IND_L4_PRACTICE eligibility, city scope and price thresholds"
@@ -353,10 +386,10 @@
       "reason": "Audit results and evidence for final Owner review"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/standardization_scope",
-      "reason": "Exact purchase target and eligibility"
+      "reason": "D0082 grants construction only for districts. Building discounts require a matching template and existing purchase eligibility."
     },
     {
       "path": "Specialization/Design/Content/Culture_D0079.json",
@@ -491,7 +524,7 @@
       "reason": "Shared specialist support and level I eligibility"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/base_effects/0",
       "reason": "Shared specialist support and level I eligibility"
@@ -545,28 +578,28 @@
       "reason": "Approved scope, price counterexamples, notification cost, local results and native limits"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/historical_credit",
       "reason": "Distinct city practice, completing civilization and city Study history"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/teams",
       "reason": "Industry III and IV qualifications, formation prices and locked order timing"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/team_inventory_capacity",
       "reason": "Source ownership, capacity and retained admission"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/tradition_study",
-      "reason": "Completed levels, earned eras and eligibility for further study"
+      "reason": "Completed levels, era eligibility, construction efficiency and the existing building discount per study"
     },
     {
       "path": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
@@ -737,7 +770,7 @@
       "reason": "Required production information and observer removal check"
     },
     {
-      "path": "Specialization/Design/Content/Industry_D0074.json",
+      "path": "Specialization/Design/Content/Industry_D0082.json",
       "kind": "json",
       "selector": "/contracts/pending_network_rule",
       "reason": "Continuity, confirmed exits and no new transaction on old proof"
@@ -768,6 +801,7 @@
     }
   ],
   "dependencies": [
+    "B638. Institution metrics and the Standardization and Engineering Study reports describe the same typed effects. No change to the effect writers, subscriptions, network or Store.",
     "B637. The existing owner and target traversals report an unavailable slot with the first global refusal. District writers and bindings pass it separately to FactChanges and optional observation. Physical Dialogue exit stays with LegacyCleanup.",
     "B636. FactChanges retains receipt ownership. Aesthetic and Meaning return the requested results of one player traversal through RuntimeWork. Bindings match any Store identity using existing EffectiveFacts values. Only the same batch can use the city results.",
     "B635. DistrictCompleteness reports the latest global hook through FactChanges. RuntimeWork and its audit wrappers pass the refusal from existing reads. Optional diagnostics and offline collection only observe.",
@@ -811,6 +845,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B638. D0082 closes the D0053 deferral. Keep the existing specific construction and building price effects. No district purchase effect or permission is introduced.",
     "B637. Remove the sole post-cleanup hook for the retired carrier test. Keep exact removal, readback, load cleanup, return reset and failed runner guards. No change to the Insight writer.",
     "B636. Replace blanket refusal attribution for the two independent Culture writers. Keep the aggregate outcome, original first cause, effect writers, network witnesses and coverage rules.",
     "B635. The two existing owner traversals keep the original acceptance outcomes. Combined scopes, ownership, effect writes and receipt authority remain unchanged.",
@@ -844,6 +879,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B638. No changes to rates, eligibility, storage, gameplay, installation or promotion. Player reporting is a backlog item only.",
     "B637. No new confirmation, retry, persistence, eligibility or effect rule. No switch or promotion. The B632 global event and unavailable slot remain unobserved.",
     "B636. No departure discard, cross-batch acknowledgement, global or network confirmation change, extra lookup, retry, save change, effect change, installation or promotion.",
     "B635. No new subscription, read, retry, acknowledgement, saved field, replacement or promotion.",
@@ -885,6 +921,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1335 B638.666 LOCAL_SIMULATION_PASS. 649/649 CurrentGameplay and 14 focused cases. Both languages, both reports, official gameplay SQL and the B413 HD slice. No new native claim.",
     "S1334 B637.665 LOCAL_SIMULATION_PASS. 647/647 CurrentGameplay and 90 focused cases. Global first-cause attribution, observer isolation, new-ID loss and readback, all three candidate indices and the single-candidate path. No new native claim.",
     "S1333 B636.664 LOCAL_SIMULATION_PASS. 638/638 CurrentGameplay, 16 orderings and seven focused cases with optional files removed. Six B635 orderings with false holds reproduced. No new native evidence.",
     "S1332 B635.663 LOCAL_SIMULATION_PASS. The 947 tested inputs match 8b9b96636c85. Five archive tests, 409/409 cases per profile twice, and 19 event orders compared on three builds. Scope proposal only. No installation.",
@@ -1015,12 +1052,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b637-audit-closeout",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b638-standardization",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b632-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b637-audit-closeout",
-      "accepted_design": "D0081",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b638-standardization",
+      "accepted_design": "D0082",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B632.660 remains installed. No dedicated B637 test. Observe the B633 interfaces, B634 city replies and B635/B637 district diagnostics in ordinary play after an authorized switch.",
+      "native_validation": "B632.660 remains installed. No dedicated B638 test. B235 captured Gold quotes only. No new debit or Faith evidence. Keep ordinary B633–B637 observations for an authorized switch.",
       "deployment": "B632.660 / modinfo660 temporary, 322/322 MATCH at 2a1020329ac24c43fd64ad2350d8450471fcbf77565bac507dbb971a6d03dc0a. Receipt B632.660-c95bec4-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B628.656 backups verified."
     }
   }
