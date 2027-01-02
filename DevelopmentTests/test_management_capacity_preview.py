@@ -31,8 +31,9 @@ PlayerConfigurations = {[0]={
 activeTurn=true
 Players = {[0]={IsHuman=function() return true end, IsTurnActive=function() return activeTurn end}}
 GameConfiguration = {IsAnyMultiplayer=function() return false end}
-Game = {GetLocalPlayer=function() return 0 end, GetCurrentGameTurn=function() return 60 end}
-ExposedMembers = {SPC_P0={CapacitySummary={owner=0,revision=1,used=6,total=10}}}
+turn = 60
+Game = {GetLocalPlayer=function() return 0 end, GetCurrentGameTurn=function() return turn end}
+ExposedMembers = {SPC_P0={CapacitySummary={owner=0,revision=1,used=6,total=10,completedTurn=turn}}}
 PlayerOperations = {EXECUTE_SCRIPT=7}
 packets = {}
 UI = {RequestPlayerOperation=function(pid,op,packet) assert(pid==0 and op==7); packets[#packets+1]=packet end}
@@ -240,6 +241,10 @@ class CapacityWindow(PanelFixture):
           cities={}
           for _,id in ipairs({65536,327681,196610,262147,393220})do cities[id]=fixtureCity(id)end
           assert(set({[65536]=4,[327681]=4,[196610]=4,[393220]=4}))
+          C.Tick(0)
+          shared.EffectiveFacts.Read=function(pid,c)
+            return {specialization='COMMERCE',potential=4,active=eff(c:GetID())}
+          end
         """)
 
         def publish():
@@ -251,6 +256,7 @@ class CapacityWindow(PanelFixture):
             ui.execute("ExposedMembers.SPC_P0.CapacityReply=...;ContextPtr.update(0.1)",
                        cross(ui, game.eval("shared.CapacityReply")))
 
+        publish()
         ui.execute("Events.LoadGameViewStateDone.fire();Controls.OpenButton.click()")
         deliver()
         ui.execute("""
@@ -266,7 +272,12 @@ class CapacityWindow(PanelFixture):
           assert(Controls.Confirm.disabled and Controls.Undo.disabled)
           for i=1,30 do Events.GameCoreEventPublishComplete.fire()end
           assert(#packets==1 and Controls.Readout.tooltip=='LOC_SPC_CAP_HUD12/22')
-          activeTurn=true;Events.LocalPlayerTurnBegin.fire();Events.LocalPlayerTurnBegin.fire()
+          turn=turn+1;activeTurn=true;Events.LocalPlayerTurnBegin.fire();Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==1 and not ContextPtr.update and #rows==0)
+        """)
+        game.execute("nextTurn()")
+        publish()
+        ui.execute("""
           assert(#packets==2 and packets[2].Action=='CAPACITY_READ' and #rows==0)
         """)
         deliver()
@@ -275,7 +286,10 @@ class CapacityWindow(PanelFixture):
           Controls.ModalScreenClose.click();activeTurn=false;Controls.OpenButton.click()
           assert(#rows==0 and #packets==2)
         """)
-        game.execute("cities[458756]=fixtureCity(458756)")
+        game.execute("cities[458756]=fixtureCity(458756);nextTurn()")
+        ui.execute("turn=turn+1")
+        publish()
+        ui.execute("assert(#packets==2 and not ContextPtr.update)")
         ui.execute("activeTurn=true;Events.LocalPlayerTurnBegin.fire();assert(#packets==3)")
         deliver()
         ui.execute("""
@@ -291,6 +305,53 @@ class CapacityWindow(PanelFixture):
         ui.execute("""
           assert(changed==1 and #packets==4 and Controls.Available.text=='LOC_SPC_CAP_FREE9')
           assert(rows[5].Points.text=='1 / 4' and Controls.Readout.tooltip=='LOC_SPC_CAP_HUD13/22')
+          assert(rows[5].Levels.text=='LOC_SPC_CAP_CITY_LEVELS4/0')
+          Controls.ModalScreenClose.click();activeTurn=false;Controls.OpenButton.click()
+          turn=turn+1;activeTurn=true;Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==4 and #rows==0 and not ContextPtr.update)
+        """)
+        game.execute("turn=turn+1;Events.GovernorPointsChanged.Fire(0)")
+        publish()
+        ui.execute("assert(#packets==4 and #rows==0)")
+        game.execute("C.Tick(0);Events.CityRemovedFromMap.Fire(0,393220)")
+        publish()
+        ui.execute("assert(#packets==5 and packets[5].Action=='CAPACITY_READ')")
+        deliver()
+        ui.execute("""
+          assert(#rows==5 and rows[5].Levels.text=='LOC_SPC_CAP_CITY_LEVELS4/1')
+          assert(rows[5].Status.text=='LOC_SPC_CAP_STATUS_SETTLED')
+          assert(Controls.Available.text=='LOC_SPC_CAP_FREE9' and Controls.Readout.tooltip=='LOC_SPC_CAP_HUD13/22')
+          rows[5].Plus.click()
+          for i=1,12 do Events.GameCoreEventPublishComplete.fire();Events.LocalPlayerTurnBegin.fire()end
+          assert(#packets==5 and changed==1 and rows[5].Points.text=='2 / 4' and not Controls.Confirm.disabled)
+        """)
+
+    def test_open_before_completion_and_no_duplicate_on_synchronous_publication(self):
+        self.lua.execute("""
+          ExposedMembers.SPC_P0.CapacitySummary=nil
+          Events.LoadGameViewStateDone.fire();Controls.OpenButton.click()
+          assert(#packets==0 and not ContextPtr.update and Controls.Confirm.disabled)
+          local summary={owner=1,revision=2,used=0,total=10,completedTurn=turn}
+          ExposedMembers.SPC_P0.CapacitySummary=summary
+          Events.GameCoreEventPublishComplete.fire();assert(#packets==0)
+          summary.owner=0;summary.completedTurn=turn-1;summary.revision=3
+          Events.GameCoreEventPublishComplete.fire();assert(#packets==0)
+          Controls.ModalScreenClose.click()
+          summary.completedTurn=turn;summary.revision=4
+          for i=1,100 do Events.GameCoreEventPublishComplete.fire()end
+          assert(#packets==0)
+          activeTurn=false;Controls.OpenButton.click()
+          local send=UI.RequestPlayerOperation
+          UI.RequestPlayerOperation=function(...)
+            send(...);assert(#packets==1);Events.GameCoreEventPublishComplete.fire()
+          end
+          -- The HUD has already drawn this revision. An unchanged published
+          -- summary is enough once the local player can act.
+          activeTurn=true;Events.GameCoreEventPublishComplete.fire()
+          Events.LocalPlayerTurnBegin.fire()
+          assert(#packets==1 and ContextPtr.update and packets[1].Action=="CAPACITY_READ")
+          reply(true,sampleView())
+          assert(#rows==5 and not ExposedMembers.SPC_CapacityUIFailure)
         """)
 
     def test_close_and_late_read_never_restore_an_old_list(self):
@@ -366,7 +427,7 @@ class CapacityPreview(PanelFixture):
           assert(#top.children==3 and top.children[1]==trade and top.children[2]==Controls.Readout and top.children[3]==envoy)
           assert(#launch.children==2 and launch.children[1]==otherButton and launch.children[2]==Controls.LaunchItem)
           assert(Controls.Window:IsHidden() and not Controls.Readout.click and Controls.HUDCount.text=="[COLOR_GREEN]6[ENDCOLOR]/10")
-          ExposedMembers.SPC_P0.CapacitySummary={owner=0,revision=2,used=7,total=11}
+          ExposedMembers.SPC_P0.CapacitySummary={owner=0,revision=2,used=7,total=11,completedTurn=turn}
           Events.GameCoreEventPublishComplete.fire(); assert(Controls.HUDCount.text=="[COLOR_GREEN]7[ENDCOLOR]/11")
           assert(not ContextPtr.hidden, "visible HUD siblings do not imply a visible panel context")
           ContextPtr.hidden=true

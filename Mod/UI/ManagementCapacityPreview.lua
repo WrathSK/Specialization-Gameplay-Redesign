@@ -348,10 +348,22 @@ local function closePanel()
   clearView()
 end
 
-local function onLocalTurnBegin()
+-- The owner turn and Gameplay's capacity tick can arrive in either order.
+-- Only an opening without a view waits. Publications never refresh a draft.
+local function readWhenReady()
   if not waitingForTurn then return end
+  local pid = Game.GetLocalPlayer()
+  local data = ExposedMembers.SPC_P0
+  local summary = data and data.CapacitySummary
+  if not summary or summary.owner ~= pid or summary.completedTurn ~= Game.GetCurrentGameTurn()
+      or not Players[pid]:IsTurnActive() then return end
   waitingForTurn = false
   send("CAPACITY_READ")
+end
+
+local function onPublish()
+  refreshHud()
+  readWhenReady()
 end
 
 local function openPanel()
@@ -370,10 +382,9 @@ local function openPanel()
   Controls.ScreenAnimIn:SetToBeginning()
   Controls.ScreenAnimIn:Play()
   if pending then return end
-  if Players[Game.GetLocalPlayer()]:IsTurnActive() then
-    send("CAPACITY_READ")
-  else
-    waitingForTurn = true
+  waitingForTurn = true
+  readWhenReady()
+  if waitingForTurn then
     notice = Locale.Lookup("LOC_SPC_CAP_WAIT_TURN")
     render()
   end
@@ -464,14 +475,14 @@ Controls.Confirm:RegisterCallback(Mouse.eLClick, confirm)
 
 Events.LoadGameViewStateDone.Add(attach)
 Events.LoadScreenClose.Add(attach)
-Events.GameCoreEventPublishComplete.Add(refreshHud)
-Events.LocalPlayerTurnBegin.Add(onLocalTurnBegin)
+Events.GameCoreEventPublishComplete.Add(onPublish)
+Events.LocalPlayerTurnBegin.Add(readWhenReady)
 ContextPtr:SetInitHandler(function(isReload) if isReload then attach() end end)
 ContextPtr:SetShutdown(function()
   if lastFailure and ExposedMembers.SPC_CapacityUIFailure == lastFailure then ExposedMembers.SPC_CapacityUIFailure = nil end
   Events.LoadGameViewStateDone.Remove(attach)
   Events.LoadScreenClose.Remove(attach)
-  Events.GameCoreEventPublishComplete.Remove(refreshHud)
-  Events.LocalPlayerTurnBegin.Remove(onLocalTurnBegin)
+  Events.GameCoreEventPublishComplete.Remove(onPublish)
+  Events.LocalPlayerTurnBegin.Remove(readWhenReady)
   detach()
 end)

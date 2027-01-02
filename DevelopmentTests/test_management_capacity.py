@@ -96,6 +96,39 @@ class Rules(unittest.TestCase):
 
 
 class Runtime(unittest.TestCase):
+    def test_summary_only_advances_after_successful_tick_including_empty_and_reload(self):
+        runtime().execute("""
+        Events.GovernorPointsChanged.Fire(0)
+        assert(shared.CapacitySummary.completedTurn==nil and writes==0)
+        C.Tick(0)
+        assert(shared.CapacitySummary.completedTurn==60 and writes==0)
+        assert(set({[1]=2}) and shared.CapacitySummary.completedTurn==60)
+        local initial=shared.CapacitySummary
+        turn=61
+        Events.GovernorPointsChanged.Fire(0);Events.CityRemovedFromMap.Fire(0,3)
+        assert(shared.CapacitySummary.completedTurn==60)
+        local notify=shared.NativeFacts.Capacity
+        shared.NativeFacts.Capacity=function(...)
+          assert(shared.CapacitySummary.completedTurn==60 and eff(1)==1 and invalidations==1)
+          notify(...)
+        end
+        C.Tick(0);shared.NativeFacts.Capacity=notify
+        assert(initial.completedTurn==60 and shared.CapacitySummary.completedTurn==61)
+        assert(set({[1]=0}) and eff(1)==0 and shared.CapacitySummary.completedTurn==61)
+        assert(set({[1]=2}) and eff(1)==1 and shared.CapacitySummary.completedTurn==61)
+        local savedWrites=writes
+        shared.CapacitySummary=nil;C=SPCManagementCapacity.Start(P,shared)
+        C.Tick(0)
+        assert(shared.CapacitySummary.completedTurn==61 and writes==savedWrites)
+        assert(props[SPCManagementCapacity.KEY..'0'].completedTurn==nil)
+        turn=62
+        shared.NativeFacts.Capacity=function()error("FIRST_NOTIFY_FAILURE",0)end
+        local ok,cause=pcall(C.Tick,0)
+        assert(not ok and cause=="FIRST_NOTIFY_FAILURE" and shared.CapacitySummary.completedTurn==61)
+        Events.GovernorPointsChanged.Fire(0)
+        assert(shared.CapacitySummary.completedTurn==61)
+        """)
+
     def test_set_tick_and_active_notifications(self):
         lua = runtime()
         lua.execute("""

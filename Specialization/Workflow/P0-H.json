@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1341",
-    "runtime": "B640.668 / modinfo668",
+    "status": "S1342",
+    "runtime": "B641.669 / modinfo669",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Review the B640.668 first-list capacity plan, separate Commerce panel changes and a native unit highlight trial. The capacity icon is queued for later. The first mission delay remains unconfirmed. No implementation, deployment or promotion authorized.",
+  "goal": "The Owner approved the three S1341 changes in order. Next are the Commerce panels and the native target highlight trial. No deployment or promotion.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### First capacity list after the turn advance (B641.669 · S1342)",
+      "reason": "Initial read follows the local turn and the completed capacity tick."
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -837,6 +843,7 @@
     }
   ],
   "dependencies": [
+    "B641. Capacity tick supplies a session-only completion turn via the existing owner summary. The waiting window also requires an active local turn.",
     "B640. Effective localized rows serve both UI contexts. The existing production adapter resolves one localized message at construction. Only city details supply progress and manuscript values.",
     "B639. Existing Gate archive eligibility and confirmation, selected team activity and native idle actions. Archive selection shares its footer with Travel and Tasks.",
     "B637. The existing owner and target traversals report an unavailable slot with the first global refusal. District writers and bindings pass it separately to FactChanges and optional observation. Physical Dialogue exit stays with LegacyCleanup.",
@@ -882,6 +889,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B641. Only Tick advances completion. Consume one wait per opening before sending the existing read.",
     "B640. Update the effective text per language, preserving parameters and ability headings. Remove both city metric markers from capacity help. Use one localized tooltip for the two existing item failure paths.",
     "B639. The Gate alone writes the archive. No native relocation, extra dispatch or mission writer.",
     "B637. Remove the sole post-cleanup hook for the retired carrier test. Keep exact removal, readback, load cleanup, return reset and failed runner guards. No change to the Insight writer.",
@@ -917,6 +925,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B641. No capacity rules, ledger fields, draft replacement, new events, automatic resubmission or deployment.",
     "B640. No gameplay, save, diagnostic, visual layout, official name or promotion change. Player reporting remains open.",
     "B639. No voluntary switch for a bound team, automatic choice, changes to idle permissions, eligibility, history or saves.",
     "B637. No new confirmation, retry, persistence, eligibility or effect rule. No switch or promotion. The B632 global event and unavailable slot remain unobserved.",
@@ -960,6 +969,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1342 B641.669 LOCAL_SIMULATION_PASS. 43/43 focused checks passed, including the two new current regression cases. CurrentGameplay 661/661. See Status #b641-capacity.",
     "S1341 B640.668 review only. Six UI images, two verified save copies, 19 observed capacity summary deliveries. CurrentGameplay 659/659. Focused UI 90/92, two fixture issues isolated. The wider historical invocation had 88 nonpasses including those two. See Status #b640-ui-review.",
     "S1340 B640.668 USER_GAME_TEST_PARTIAL. 22 original images, 19 save fingerprints, two collector segments and one later mission sample. 133 focused checks passed. The early capacity read reproduced locally. See Status #b640-observations.",
     "S1339 B640.668 full development package verified against committed source. Stable restoration and both backups checked. Native observations pending.",
@@ -1096,12 +1106,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b640-ui-review",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b641-capacity",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b640-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b640-ui-review",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b641-capacity",
       "accepted_design": "D0082",
-      "status": "USER_GAME_TEST_PARTIAL",
-      "native_validation": "B640.668. See #b640-observations for the initial handover, reassignment, settlement and limits. See #b640-ui-review for six more UI images and preserved before/after saves. No native result for the proposed changes.",
+      "status": "LOCAL_SIMULATION_PASS",
+      "native_validation": "B640.668 only. See #b640-observations and #b640-ui-review for the prior observations and limits. The B641 first view still needs native confirmation.",
       "deployment": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified."
     }
   }

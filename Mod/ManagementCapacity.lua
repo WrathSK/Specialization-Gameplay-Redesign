@@ -120,10 +120,14 @@ function M.Start(P,shared,trace)
   local ledger=phaseRead(pid);local e=ledger and ledger.cities[tostring(city:GetID())]
   return e and e.effective or 0
  end
- local function publish(pid,cause)
+ local function publish(pid,cause,completedTurn)
   local ledger=read(pid);local cities=live(pid,ledger)
+  -- A same-owner HUD update can follow Tick before the UI sees it.
+  -- Only Tick certifies arrival. A SET can create a current ledger on its own.
+  local previous=shared.CapacitySummary
+  if not completedTurn and previous and previous.owner==pid then completedTurn=previous.completedTurn end
   d.revision=d.revision+1
-  shared.CapacitySummary={owner=pid,revision=d.revision,total=d.Pool(pid),used=used(cities)}
+  shared.CapacitySummary={owner=pid,revision=d.revision,total=d.Pool(pid),used=used(cities),completedTurn=completedTurn}
   if not trace then return end
   local n=0;for _ in pairs(cities)do n=n+1 end
   note('CAPACITY_PUBLISH',{owner=pid,point=cause,capacityRevision=d.revision,
@@ -171,8 +175,8 @@ function M.Start(P,shared,trace)
  function d.Tick(pid)
   if not P.IsTestPlayer(pid)then return end
   local ledger=read(pid)
+  local turn=turnNow()
   if ledger then
-   local turn=turnNow()
    if ledger.turn<turn then
     local before=live(pid,ledger);local cities=copy(before)
     local steps=math.min(M.MAX,turn-ledger.turn)
@@ -184,7 +188,7 @@ function M.Start(P,shared,trace)
     notify(pid,before,after)
    else note('CAPACITY_TICK',{owner=pid,point='CURRENT',ledgerTurn=ledger.turn})end
   else note('CAPACITY_TICK',{owner=pid,point='NO_LEDGER'})end
-  publish(pid,'TICK')
+  publish(pid,'TICK',turn)
  end
  -- Window rows: every owned city with its allocation and current facts.
  function d.View(pid)

@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "fc244af1f30b13286c48e90da91077796ef9c1cb995fd9dc878bbfd9eb030ef6",
+      "sha256": "d239caee75815ab8de8d3122bfd2c674344b724ab24284a78e7853948fc8c3fa",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Package version only. See Status #b640-copy."
+      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1658,14 +1658,14 @@
       "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "336b243efd483ccf14633d9d4b92167e27608f17e7bcaca9127c4df984a0dc80",
+      "sha256": "affcac0d833dd50f021ca1fc9044041acdac1cf33a182557fa99dddf60bc7825",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Hide both city-specific metric slots in static help. Preserve ability headings. See Status #b640-copy."
+      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
-      "sha256": "5d75d8d2d20aea6a1bf6cf7c5fae08be03773d20b9dcc872a41e16f80d134fae",
+      "sha256": "0d2e4f40062a3a72aad40121f44029477ec90f13c83e66addfe5275c0134f946",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
+      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
     },
     "Mod/Textures/SPC_Institutions_24.dds": {
       "sha256": "8cba53829ee7265d85fd9da83ed65b0df1af5aaba4af77d908235c8a040d4a93",
@@ -1688,9 +1688,9 @@
       "provenance": "B546 isolated error probe; reads shared.ErrorLog only; S1157."
     },
     "Mod/ManagementCapacity.lua": {
-      "sha256": "528cdcc54382b1432361ba91d07756ddb9261aa2292695e9ef7420a44916f8eb",
+      "sha256": "09f983ccece341d43eacc7ca94b3bd97c4834384fd39c2e23cdb172907844e61",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B630.658 · Current city IDs determine capacity accounting after return. See Status #b630-capacity."
+      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
     },
     "Mod/NetworkReception.lua": {
       "sha256": "19c5804e342c4ccdd4564e91c33de363cd0a9dfc2fa9d3ef0595c74cfd327b33",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "9c69f6b8bb6c4d5fd1ba38a6ed93ad40e342376ff588d99cbb6a8c4034cc45fb",
+      "sha256": "83a0c9433e6881a89acf9ff4734fd1477c274db402d1911d84b964910609f641",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Build identity only. See Status #b640-copy."
+      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1341 D0082 A0236. B640.668 installed from 67990362. Capacity plan, Commerce and native marker review, preserved archive pair. See Status #b640-ui-review.",
-  "source_runtime": "B640.668 / modinfo668 develop, 322 files.",
-  "tested_source_snapshot_sha256": "804416733bbe56d7f9715cfe7ac03dccbf466ef8d09e484498d0b656050fc7c1"
+  "source_review": "S1342 D0082 A0236. B641.669 on develop. B640.668 installed from 67990362. Initial read follows the local turn and the completed capacity tick. See Status #b641-capacity.",
+  "source_runtime": "B641.669 / modinfo669 develop, 322 files.",
+  "tested_source_snapshot_sha256": "849dc0e1b355866348317e740069fac252e914f39093b773055c2e0192d92699"
 }

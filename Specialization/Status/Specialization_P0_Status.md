@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1341
-Implementation Build: develop B640.668 / modinfo668. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
+Status Revision: S1342
+Implementation Build: develop B641.669 / modinfo669. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -13,14 +13,27 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Review the [capacity fix and UI proposals](#b640-ui-review) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). The full development build includes the [bilingual text pass](#b640-copy). Stable main remains B528.555 / modinfo555. |
+| Objective | Continue the [approved UI sequence](#b640-ui-review) after the [capacity window](#b641-capacity). The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | [B641.669 / modinfo669](#b641-capacity) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
-| Current boundary | Plan only. Prioritize the first list after capacity arrival. Review the three Commerce panels and a native target highlight trial separately. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. No implementation, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The Owner approved the three S1341 changes in order. Next are the Commerce panels and the native target highlight trial. No deployment or promotion. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b641-capacity"></a>
+### First capacity list after the turn advance (B641.669 · S1342)
+
+**2027-01-01 · Develop.** The Owner approved publication of [S1341](#b640-ui-review) and implementation of its three batches in sequence. This first batch covers the opening read only. The dedicated capacity icon, empty archive layout and cause of the Expedition delay remain separate.
+
+**Runtime Impact Contract · L3, T01/T02/T05/T08.** [Capacity](../../Mod/ManagementCapacity.lua) publishes the completed turn after its existing tick, including the empty and already-current cases. Other publications carry forward the same owner's last completion. The ledger and the [existing handler](../../Mod/Gameplay.lua) are unchanged. A notification failure still propagates before publication. The scalar belongs to the shared session summary and does not enter saves.
+
+The [window](../../Mod/UI/ManagementCapacityPreview.lua) waits for both an active local turn and same-owner completion for the current turn. Opening, turn begin and the existing publication callback share one check, independent of HUD repaint suppression. It consumes the wait before dispatch. Closing cancels an unsent read. Subsequent publications leave pending requests and drafts alone. No extra scans, timers, retries, listeners or diagnostic dependency.
+
+**Replay.** The old code failed three focused checks. With the real handler and window and simulated engine timing, the early opening waited through turn begin. On the first populated list New York had one active point, with five cities, 13/22 used and nine free. The reverse order, unchanged HUD revision, a reentrant publication, same-turn changes, reloading, no ledger, an injected notification error, cancellation, stale or foreign summaries and unfinished edits were checked separately. The injection checks error propagation only.
+
+**Local verification.** 43/43 focused checks passed, including the two new current regression cases. [CurrentGameplay](../../DevelopmentTests/README.md#current-gameplay-regression) passed 661/661. Local artifact `local/refactor/CurrentGameplay-8aeeef7a41194491ba7fd280c427e2b3/closure.json`, tested source `849dc0e1b355866348317e740069fac252e914f39093b773055c2e0192d92699`. The B641 first view still needs native confirmation. The [combined check](Playtest_Backlog.md#current-playtest) needs a later installation. No deployment, promotion or game launch.
 
 <a id="b640-ui-review"></a>
 ### B640.668 UI review and proposed capacity fix (S1341)

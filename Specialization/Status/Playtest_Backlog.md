@@ -8,9 +8,9 @@ Document Owner: Codex
 
 **[B640.668 results](Specialization_P0_Status.md#b640-observations).** The returning city was present on the first opening. One assignment took 12/22 to 13/22. The wait screen cleared old rows and refilled automatically, but New York still showed one turn to wait after the capacity tick. The counter tooltip and Boston network rows fit in the sampled Chinese UI. [Archive credit](#city-ownership-follow-up) and [Oxford settlement](#meaning-work-trial) are recorded. No immediate repeat requested.
 
-**[B640.668 UI review](Specialization_P0_Status.md#b640-ui-review).** The first proposed correction is the waiting capacity window. The empty archive spacing remains open. The original AutoSave 0034 and 0035 matched the earlier measurements. Copies in the local UI evidence archive preserve the time before and after reassignment. The cause of the first mission delay is unconfirmed. No special replay requested.
+**[B640.668 UI review](Specialization_P0_Status.md#b640-ui-review).** The empty archive spacing remains open. The original AutoSave 0034 and 0035 matched the earlier measurements. Copies in the local UI evidence archive preserve the time before and after reassignment. The cause of the first mission delay is unconfirmed. No special replay requested.
 
-**After an approved UI correction.** Preserve the original saves. Use the [current installation record](Specialization_P0_Status.md#current-authoritative-state) to check the version first.
+**After an approved UI correction.** [B641.669](Specialization_P0_Status.md#b641-capacity) is on develop. B640.668 is still installed. Wait for the combined build before the focused checks. Preserve the original saves and verify the [installation record](Specialization_P0_Status.md#current-authoritative-state) first.
 
 1. In `B632.660-4`, open 专业管理容量 and assign one point to New York once. Reopen during handover and leave the waiting window open. Expect five cities, 13/22, nine free and one active point on the first populated view of the new turn. Capture any stale row before reopening. Check the order of the read and the capacity tick. Never resubmit an unconfirmed allocation.
 2. Check the empty archive message for spacing and line breaks if the opportunity arises. See [archive loss](#city-ownership-follow-up). No separate Oxford, counter or Boston retest.
