@@ -1,7 +1,9 @@
 -- B259: one existing quotation snapshot, three UI-only selection columns.
 include('RuntimeCore')
 include('DevelopmentInvestmentUI')
+include('CommercePresentation')
 include('InstanceManager')
+local D=SPCCommercePresentation
 local P=SPCP0;local U=SPCDevelopmentInvestmentUI
 local cities=InstanceManager:new('DevelopmentCity','Root',Controls.Cities)
 local districts=InstanceManager:new('DevelopmentDistrict','Root',Controls.Districts)
@@ -9,15 +11,15 @@ local current,pending,requestError,lastRevision
 local groups,groupByKey={},{}
 local render
 local function L(k,...)return Locale.Lookup('LOC_SPC_DEVELOPMENT_'..k,...)end
--- Display only: transaction values and native receipts remain untouched.
-local function num(v)return type(v)=='number' and string.format('%.0f',v) or '—'end
-local function treasury(v)return type(v)=='number' and string.format('%.0f',math.floor(v)) or '—'end
+local num=D.Amount
+local nl='[NEWLINE]'
 local function label(tab,id)local r=id and GameInfo[tab][id];return r and Locale.Lookup(r.Name) or '—'end
 local function reason(k,notice)
  if notice and k=='DEVELOPMENT_OUTGOING_PENDING' then
   return Locale.Lookup(notice.tag,notice.city and Locale.Lookup(notice.city) or '')
  end
- local keys={DEVELOPMENT_ACTIVE_IV_REQUIRED='ACTIVE_REQUIRED',DEVELOPMENT_CAPACITY_FULL='CAPACITY_FULL',DEVELOPMENT_TARGET_OCCUPIED='OCCUPIED',
+ local keys={DEVELOPMENT_IDENTITY_REQUIRED='IDENTITY_REQUIRED',DEVELOPMENT_QUALIFICATION_PENDING='QUALIFICATION_PENDING',
+ DEVELOPMENT_REQUEST_UNCONFIRMED='REQUEST_UNCONFIRMED',DEVELOPMENT_ACTIVE_IV_REQUIRED='ACTIVE_REQUIRED',DEVELOPMENT_CAPACITY_FULL='CAPACITY_FULL',DEVELOPMENT_TARGET_OCCUPIED='OCCUPIED',
  DEVELOPMENT_NO_BUILDING='NO_BUILDING',DEVELOPMENT_NO_OUTGOING='NO_OUTGOING',DEVELOPMENT_OUTGOING_PENDING='NETWORK_PENDING',
  DEVELOPMENT_PRICE_UNAVAILABLE='PRICE_UNKNOWN',DEVELOPMENT_PRICE_READER_UNAVAILABLE='PRICE_UNKNOWN',DEVELOPMENT_QUOTE_STALE='STALE',
  DEVELOPMENT_GOLD_INSUFFICIENT='NO_GOLD',DEVELOPMENT_WORKERS_UNKNOWN='WORKERS_UNKNOWN',DEVELOPMENT_STANDARD_SPEED_ONLY='SPEED',
@@ -57,7 +59,7 @@ local function send(action)
  render()
 end
 -- Build a detached view; never annotate or mutate Gameplay's shared snapshot.
-local function collect(v)
+local function collect(v,sourceBlocked)
  groups={};groupByKey={}
  local targetCache={}
  local function group(id,name,saved)
@@ -72,7 +74,8 @@ local function collect(v)
   end
   return g
  end
- for _,item in ipairs(v and v.options or {})do
+ -- An automatic refresh can retain the last price list. It is not a new offer after activation drops.
+ for _,item in ipairs(not sourceBlocked and v and v.options or {})do
   local g=group(item.targetCity,item.targetName)
   if item.domain then
    local row={};for k,x in pairs(item)do row[k]=x end
@@ -95,7 +98,7 @@ local function collect(v)
  if not g then current.target=nil;current.domain=nil
  elseif not g.byDomain[current.domain]then current.domain=nil end
 end
-local function layout()
+local function layout(v,sourceBlocked,more,message)
  local width,height=UIManager:GetScreenSizeVal()
  local available=math.max(220,width-16)
  local narrow=available<800
@@ -112,68 +115,87 @@ local function layout()
  Controls.DistrictColumn:SetOffsetX(narrow and 0 or column+1);Controls.DetailColumn:SetOffsetX(narrow and 0 or column*2+2)
  local g,row=selection()
  Controls.CityColumn:SetHide(narrow and g~=nil)
- Controls.DistrictColumn:SetHide(narrow and (not g or row~=nil))
- Controls.DetailColumn:SetHide(narrow and row==nil)
+ Controls.DistrictColumn:SetHide(narrow and (not g or row~=nil) or sourceBlocked and not g)
+ Controls.DetailColumn:SetHide((narrow or sourceBlocked) and row==nil)
  Controls.DistrictBack:SetHide(not narrow);Controls.DetailBack:SetHide(not narrow or row==nil)
  Controls.CompactRefresh:SetHide(narrow and row~=nil)
  Controls.DistrictScroll:SetSizeY(sideHeight-(narrow and 102 or 58))
- Controls.CityName:SetTruncateWidth(column-86)
- Controls.Balance:SetTruncateWidth(column-44);Controls.Capacity:SetTruncateWidth(column-44)
+ local cash=v and v.balance
+ local capacity=v and v.workers and L('CAPACITY',v.used,v.workers) or ''
+ D.Header(column,contentHeight,Controls.CityScroll,{{Controls.Levels,D.Levels(v)},
+  {Controls.Balance,cash and L('TREASURY',num(cash)) or ''},{Controls.Capacity,capacity}})
+ Controls.Balance:SetToolTipString(cash and L('TREASURY',D.Number(cash)) or '')
+ Controls.DistrictTitle:SetTruncateWidth(column-32);Controls.DetailTitle:SetTruncateWidth(column-32)
+ -- Put a source-wide restriction in the first visible column, once.
+ local first=sourceBlocked or #groups==0
+ local notice=first and (message~='' and message or L('NO_OPTIONS')) or ''
  Controls.EmptyCities:SetWrapWidth(column-38);Controls.EmptyDistricts:SetWrapWidth(column-38)
- for _,name in ipairs({'QuoteTitle','TermsTitle','HelpTitle','CurrentTitle'})do Controls[name]:SetTruncateWidth(column-42)end
- for _,name in ipairs({'Quote','Contract','Terms','Help','ContractTitle'})do Controls[name]:SetWrapWidth(column-42)end
- Controls.QuoteBuilding:SetTruncateWidth(column-78)
- Controls.Error:SetWrapWidth(column-44)
+ Controls.EmptyCities:SetText(notice);Controls.EmptyCities:SetHide(notice=='')
+ local detail=first and not (narrow and row) and '' or message
+ Controls.Error:SetText(detail);Controls.Error:SetToolTipString(detail);Controls.Error:SetHide(detail=='')
+ for _,name in ipairs({'Quote','Contract','Terms','Help','ContractTitle','Error'})do Controls[name]:SetWrapWidth(column-44)end
+ Controls.QuoteBuilding:SetTruncateWidth(column-86)
  local footer=90
  Controls.Footer:SetSizeY(footer)
  Controls.Confirm:SetSizeVal(math.min(285,column-10),41)
  Controls.Refresh:SetSizeVal(math.min(285,column-10),24)
- -- Measure wrapped text before assigning content heights. Only the overall column scrolls.
- local y=0
- for _,name in ipairs({'Quote','Terms','Help','Current'})do
-  local body=name=='Current' and 0 or Controls[name]:GetSizeY()
-  if name=='Quote' and not Controls.QuoteBuildingRow:IsHidden() then body=body+46 end
-  if name=='Current' then
-   body=Controls.ContractTitle:IsHidden() and 0 or Controls.ContractTitle:GetSizeY()
-   if not Controls.ContractCard:IsHidden() then body=body+5+Controls.Contract:GetSizeY() else body=0 end
-   if not Controls.Error:IsHidden() then body=body+(body>0 and 8 or 0)+Controls.Error:GetSizeY() end
-   body=math.max(18,body)
-  end
-  local cardHeight=body+62
-  Controls[name..'Body']:SetSizeY(body)
-  Controls[name..'Card']:SetOffsetY(y);Controls[name..'Card']:SetSizeY(cardHeight)
-  y=y+cardHeight+12
- end
- Controls.Details:SetSizeY(y-12)
+ local body=0
+ if not Controls.ContractCard:IsHidden()then body=Controls.ContractTitle:GetSizeY()+5+Controls.Contract:GetSizeY()end
+ if not Controls.Error:IsHidden()then body=body+(body>0 and 8 or 0)+Controls.Error:GetSizeY()end
+ local y=D.Card(0,column,'Current',body>0,body)
+ y=D.Card(y,column,'Terms',true)
+ y=D.Card(y,column,'Quote',row and row.price~=nil,Controls.Quote:GetSizeY()+46)
+ y=D.Card(y,column,'Help',row~=nil)
+ D.More(y,column,L('MORE'),more,current.expanded)
  Controls.DetailScroll:SetSizeY(math.max(40,sideHeight-54-footer-8))
  return column,column
 end
+local function districtLine(v,row)
+ if row.contract and not row.price then return L('STATE_'..row.contract.stage)end
+ if v.quoteStale then return L('STALE')end
+ if not v.canSign then return reason(v.reason,v.networkNotice)end
+ if row.canSign then return L('DISTRICT_READY',num(row.cost))end
+ return reason(row.reason)
+end
 render=function()
  local c=city();if not c then close();return end
- local b,v=backend();collect(v)
+ local _,v=backend()
+ local sourceBlocked=v~=nil and (v.reason=='DEVELOPMENT_ACTIVE_IV_REQUIRED' or v.reason=='DEVELOPMENT_IDENTITY_REQUIRED'
+   or v.reason=='DEVELOPMENT_QUALIFICATION_PENDING')
+ collect(v,sourceBlocked)
  local g,row=selection();local contract=row and row.contract
- Controls.CityName:SetText(Locale.Lookup(c:GetName()))
- Controls.Balance:SetText(L('TREASURY',treasury(v and v.balance)))
- Controls.Capacity:SetText(L('CAPACITY',v and v.used or 0,v and v.workers or 0))
- Controls.EmptyCities:SetText(#groups==0 and (reason(v and v.reason)~='' and reason(v.reason,v.networkNotice) or L('NO_OPTIONS')) or '')
- Controls.EmptyCities:SetHide(#groups>0)
- Controls.EmptyDistricts:SetText(not g and L('SELECT_CITY') or reason(g.reason)~='' and reason(g.reason) or L('NO_DISTRICTS'))
+ local name=Locale.Lookup(c:GetName());Controls.CityName:SetText(name)
+ Controls.DistrictTitle:SetText(g and L('TARGET_DISTRICTS',g.name) or L('DISTRICTS'))
+ local title=row and L('TARGET',g.name,label('Districts',row.domain)) or L('DETAILS')
+ Controls.DetailTitle:SetText(title);Controls.DetailTitle:SetToolTipString(title)
+ Controls.EmptyDistricts:SetText(not g and L('SELECT_CITY') or g.reason and reason(g.reason) or L('NO_DISTRICTS'))
  Controls.EmptyDistricts:SetHide(g and #g.rows>0 or false)
- Controls.Quote:SetText(row and row.price and L('QUOTE_VALUES',num(row.price),num(row.cost),row.candidates) or L(row and 'NO_QUOTE' or g and 'SELECT_DISTRICT' or 'SELECT_CITY'))
- Controls.QuoteBuildingRow:SetHide(not (row and row.price and row.building))
- Controls.QuoteIcon:SetHide(not (row and row.price and row.building))
- Controls.QuoteBuilding:SetText(row and row.building and label('Buildings',row.building) or '')
- if row and row.building then Controls.QuoteIcon:SetIcon('ICON_'..row.building,32);Controls.QuoteIcon:SetSizeVal(32,32)end
- Controls.Terms:SetText(L('TERMS'))
- Controls.Contract:SetText(contract and L('CONTRACT',L('STATE_'..contract.stage),num(contract.cost),num(contract.debited)) or L('NO_CONTRACT'))
- Controls.ContractCard:SetHide(false)
- Controls.ContractTitle:SetHide(not contract)
+ local priced=row and row.price~=nil
+ Controls.Quote:SetText(priced and L('QUOTE_VALUES',num(row.price),num(row.cost)) or '')
+ Controls.QuoteBuildingRow:SetHide(not priced);Controls.QuoteIcon:SetHide(not priced)
+ local building=priced and label('Buildings',row.building) or ''
+ Controls.QuoteBuilding:SetText(building);Controls.QuoteBuilding:SetToolTipString(building)
+ if priced then Controls.QuoteIcon:SetIcon('ICON_'..row.building,32);Controls.QuoteIcon:SetSizeVal(32,32)end
+ local terms=L(g and 'SELECT_DISTRICT' or 'SELECT_CITY')
+ if row then
+  terms=(priced and L('COST',num(row.cost))..nl or '')..L('TERMS',label('Districts',row.domain))
+ end
+ Controls.Terms:SetText(terms)
+ Controls.Help:SetText(row and L('DURATION')..nl..nl..L('RISK',name,g.name) or '')
+ local more=row and L('HELP') or ''
+ if priced then more=more..nl..nl..L('EXACT',row.candidates,D.Number(row.price),D.Number(row.cost))end
+ local ct=''
+ if contract then
+  ct=L('CONTRACT',L('STATE_'..contract.stage),num(contract.cost),num(contract.debited))
+  more=more..nl..nl..L('RECEIPT',D.Number(contract.cost),D.Number(contract.debited))
+ end
+ Controls.Contract:SetText(ct);Controls.ContractCard:SetHide(not contract);Controls.ContractTitle:SetHide(not contract)
  Controls.Confirm:SetDisabled(not canConfirm(v,row));Controls.Refresh:SetDisabled(pending~=nil);Controls.CompactRefresh:SetDisabled(pending~=nil)
- local message=pending and L('WAITING') or requestError and reason(requestError) or v and v.stage=='HELD' and reason(v.reason,v.networkNotice)
-  or v and v.quoteStale and L('STALE') or row and not row.canSign and not contract and reason(row.reason)
-  or v and not v.canSign and reason(v.reason,v.networkNotice) or #groups==0 and reason(v and v.reason) or ''
- Controls.Error:SetText(message);Controls.Error:SetToolTipString(message);Controls.Error:SetHide(message=='')
- local cityWidth,districtWidth=layout()
+ local message=v and v.stage=='HELD' and reason(v.reason,v.networkNotice) or requestError and reason(requestError)
+  or pending and L('WAITING') or sourceBlocked and reason(v.reason)
+  or v and v.quoteStale and L('STALE') or row and not row.canSign and row.reason and reason(row.reason)
+  or v and (not v.canSign or v.reason=='DEVELOPMENT_NO_OUTGOING') and reason(v.reason,v.networkNotice) or ''
+ local cityWidth,districtWidth=layout(v,sourceBlocked,more,message)
  cities:ResetInstances();districts:ResetInstances()
  for _,target in ipairs(groups)do
   local key=target.key;local instance=cities:GetInstance();local count=0
@@ -191,7 +213,7 @@ render=function()
    icon:SetHide(not option)
    if option then
     icon:SetIcon('ICON_'..option.domain)
-    icon:SetToolTipString(label('Districts',option.domain)..'[NEWLINE]'..(option.canSign and L('DISTRICT_READY',num(option.cost)) or option.contract and L('STATE_'..option.contract.stage) or reason(option.reason)))
+    icon:SetToolTipString(label('Districts',option.domain)..'[NEWLINE]'..districtLine(v,option))
    end
   end
   instance.PreviousIcons:SetHide(pages==1);instance.NextIcons:SetHide(pages==1)
@@ -200,20 +222,25 @@ render=function()
   instance.NextIcons:RegisterCallback(Mouse.eLClick,function()if current and not pending and page<pages then current.iconPages[key]=page+1;render()end end)
   instance.Root:SetToolTipString(target.name..'[NEWLINE]'..text)
   instance.Root:RegisterCallback(Mouse.eLClick,function()
-   if current and not pending then current.target=key;current.domain=nil;requestError=nil;render()end
+   if current and not pending then current.target=key;current.domain=nil;current.expanded=false;requestError=nil;render()end
   end)
  end
  for _,option in ipairs(g and g.rows or {})do
   local domain=option.domain;local instance=districts:GetInstance()
-  instance.Icon:SetIcon('ICON_'..domain);instance.Caption:SetText(label('Districts',domain))
-  instance.Caption:SetTruncateWidth(districtWidth-112)
-  local text=option.canSign and L('DISTRICT_READY',num(option.cost)) or option.contract and L('STATE_'..option.contract.stage) or reason(option.reason)
-  instance.State:SetText(text);instance.State:SetWrapWidth(districtWidth-112)
-  instance.Root:SetSizeY(math.max(76,instance.State:GetSizeY()+45))
+  instance.Icon:SetIcon('ICON_'..domain)
+  instance.Caption:SetWrapWidth(districtWidth-108);instance.Caption:SetText(label('Districts',domain))
+  local text=districtLine(v,option)
+  instance.State:SetWrapWidth(districtWidth-108);instance.State:SetText(text)
+  local titleHeight=instance.Caption:GetSizeY()
+  local block=titleHeight+5+instance.State:GetSizeY()
+  local height=math.max(76,block+20)
+  local top=math.floor((height-block)/2)
+  instance.Root:SetSizeY(height);instance.IconFrame:SetOffsetY(math.floor((height-55)/2))
+  instance.Caption:SetOffsetY(top);instance.State:SetOffsetY(top+titleHeight+5)
   instance.Caption:SetColorByName(current.domain==domain and 'Gold' or 'White')
   instance.Root:SetToolTipString(label('Districts',domain)..'[NEWLINE]'..text)
   instance.Root:RegisterCallback(Mouse.eLClick,function()
-   if current and not pending then current.domain=domain;requestError=nil;render()end
+   if current and not pending then current.domain=domain;current.expanded=false;requestError=nil;render()end
   end)
  end
  for _,name in ipairs({'Cities','CityStack','Districts','DistrictStack','ContractCard','QuoteContent','TermsContent','HelpContent','CurrentContent'})do Controls[name]:CalculateSize();Controls[name]:ReprocessAnchoring()end
@@ -239,8 +266,9 @@ local function resizeEvent(kind)
 end
 local function initialize()
  for _,pair in ipairs({{'Title','TITLE'},{'DistrictTitle','DISTRICTS'},{'DetailTitle','DETAILS'},{'QuoteTitle','QUOTE_TITLE'},{'TermsTitle','EFFECT_TITLE'},
- {'CurrentTitle','CURRENT_TITLE'},{'ContractTitle','CONTRACT_TITLE'},{'HelpTitle','RULES_TITLE'},{'ConfirmCaption','CONFIRM'},{'RefreshCaption','REFRESH'},{'Help','HELP'},
+ {'CurrentTitle','CURRENT_TITLE'},{'ContractTitle','CONTRACT_TITLE'},{'HelpTitle','RULES_TITLE'},{'ConfirmCaption','CONFIRM'},{'RefreshCaption','REFRESH'},
  {'DistrictBackCaption','BACK'},{'DetailBackCaption','BACK'},{'CompactCloseCaption','CLOSE'},{'CompactRefreshCaption','REFRESH'}})do Controls[pair[1]]:SetText(L(pair[2]))end
+ Controls.More:RegisterCallback(Mouse.eLClick,function()if current then current.expanded=not current.expanded;render()end end)
  Controls.Close:SetToolTipString(L('CLOSE'));Controls.Close:RegisterCallback(Mouse.eLClick,close)
  Controls.Confirm:RegisterCallback(Mouse.eLClick,function()send('DEVELOPMENT_CONFIRM')end)
  Controls.Refresh:RegisterCallback(Mouse.eLClick,function()send('DEVELOPMENT_REFRESH')end)

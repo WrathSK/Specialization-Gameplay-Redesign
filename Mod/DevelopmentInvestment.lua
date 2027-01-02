@@ -245,21 +245,28 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
   assert(not startupPending[key(pid,c:GetID())],'DEVELOPMENT_CITY_STARTUP_PENDING')
   local function project(f,workers)
   local r=ref(c);local old=state(pid,c)
-  local v={reference=r,token=r.token,identity=f.specialization,potential=f.potential,stage='READY',workers=0,
+  local v={reference=r,token=r.token,identity=f.specialization,potential=f.potential,stage='READY',
    available=(f.specialization=='COMMERCE' and f.potential>=4) or old~=nil,contracts=cp(old and old.contracts or {}),used=count(old),canSign=false}
+  if f.specialization~='COMMERCE' then v.reason='DEVELOPMENT_IDENTITY_REQUIRED'
+  else
+   v.active=f.active
+   if f.investmentPending then v.reason='DEVELOPMENT_QUALIFICATION_PENDING'
+   elseif f.active~=4 then v.reason='DEVELOPMENT_ACTIVE_IV_REQUIRED'end
+  end
   if not v.available then return v,old end
   assert(SPCCommerceModel.IsStandardSpeed(),'DEVELOPMENT_STANDARD_SPEED_ONLY')
   v.balance=money(pid)
   if indexError then v.stage='HELD';v.reason=indexError;return v,old end
   for _,contract in pairs(v.contracts)do if M.Open(contract) and contract.stage~='ACTIVE'then v.stage='HELD';v.reason='DEVELOPMENT_NATIVE_OUTCOME_UNKNOWN';return v,old end end
-  if f.specialization~='COMMERCE' or f.active~=4 or f.investmentPending then v.reason='DEVELOPMENT_ACTIVE_IV_REQUIRED';return v,old end
+  if v.reason then return v,old end
   -- Current worker count, independent of Commercialization's yield/network readiness.
   local dc=shared.DistrictCompleteness.ReadFacts(pid,c,r.token)
   assert(dc.validity=='VERIFIED' and dc.availability=='READY' and dc.value,'DEVELOPMENT_WORKERS_UNKNOWN')
   local anchor
   for _,row in ipairs(dc.value.districts)do if f.first and row.id==f.first.districtID and row.type==f.first.type then anchor=row;break end end
   assert(anchor and anchor.complete,'DEVELOPMENT_WORKERS_UNKNOWN')
-  if not anchor.pillaged then
+  if anchor.pillaged then v.workers=0
+  else
    v.workers=workers(anchor,function()
     return assert(Map.GetPlotByIndex(anchor.plot),'DEVELOPMENT_WORKERS_UNKNOWN'):GetWorkerCount()
    end)
@@ -405,7 +412,7 @@ function SPCDevelopmentInvestment.Start(P,shared,trace)
  end
  function d.Describe(pid,c)
   local v=d.views[key(pid,c:GetID())]
-  return '发展投资｜'..title(c)..'\n入口：城市生产列表 → 发展投资。\n'..(v and v.used and ('已占用 '..v.used..' / 当前名额 '..v.workers) or '等待城市状态。')
+  return '发展投资｜'..title(c)..'\n入口：城市生产列表 → 发展投资。\n'..(v and v.workers and ('已占用 '..v.used..' / 当前名额 '..v.workers) or '未读取专家名额。')
  end
  local function flush()
   if busy or not initialize()then return end

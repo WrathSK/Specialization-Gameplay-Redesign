@@ -186,6 +186,15 @@
       "test_investment_network_notice.NetworkNotice.test_scoped_city_current_proof_and_transport_limit",
       "test_investment_network_notice.NetworkNotice.test_contract_services_keep_their_guards_and_clear_the_notice",
       "test_investment_network_notice.NetworkNotice.test_both_panels_show_localized_cause_and_keep_confirmation_disabled",
+      "test_commerce_panels.CommercePanels.test_first_column_no_invented_workers_fields_or_reputation",
+      "test_commerce_panels.CommercePanels.test_capital_read_only_after_downgrade_survives_maturity",
+      "test_commerce_panels.CommercePanels.test_signed_domain_opens_locked_terms_without_requesting_another_quote",
+      "test_commerce_panels.CommercePanels.test_development_level_and_contract_without_unread_slots",
+      "test_commerce_panels.CommercePanels.test_unknown_and_departed_are_not_low_activation",
+      "test_commerce_panels.CommercePanels.test_capital_quote_precision_equal_cards_and_sources",
+      "test_commerce_panels.CommercePanels.test_subunit_loss_and_unavailable_venture_are_distinct",
+      "test_commerce_panels.CommercePanels.test_development_centres_wrapped_rows_separates_effect_and_price",
+      "test_commerce_panels.CommercePanels.test_commercialization_real_text_detail_and_pending_write",
       "test_current_cold_effects.ColdEffects.test_late_collection_sample_reconciles_three_city_effects",
       "test_current_cold_effects.ColdEffects.test_confirmed_city_change_precedes_a_delayed_work_packet",
       "test_current_cold_effects.ColdEffects.test_dialogue_history_delivery_restores_earned_percent",
@@ -3969,6 +3978,7 @@
       "test_capital_isolation.CapitalIsolation"
     ],
     "Mod/UI/CapitalInvestmentPanel.lua": [
+      "test_commerce_panels.CommercePanels",
       "test_refactor_s6e.UIQuotes",
       "test_refactor_s6e.RetainedSidebar",
       "test_reception_capital.ReceptionCapital",
@@ -4343,10 +4353,15 @@
       "test_culture_insights_report",
       "test_runtime_isolation.ProductionSeparation"
     ],
+    "Mod/UI/CommercePresentation.lua": [
+      "test_commerce_panels.CommercePanels"
+    ],
     "Mod/UI/CommercePanel.lua": [
+      "test_commerce_panels.CommercePanels",
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/DevelopmentInvestmentPanel.lua": [
+      "test_commerce_panels.CommercePanels",
       "test_runtime_isolation.ProductionSeparation"
     ],
     "Mod/UI/UnitSites.lua": [

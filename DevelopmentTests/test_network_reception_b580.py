@@ -7,6 +7,8 @@ from test_network_effect_fact_receipts import composition
 from test_research_guidance_unknown_source import CHAIR
 from pathlib import Path
 
+CURRENT_MODINFO = '670'
+
 def install_exchange(lua):
     """Install the actual source writer with the fixture's Campus and GPP rows."""
     lua.execute("""
@@ -95,8 +97,8 @@ class Package(unittest.TestCase):
         info = (M / 'SpecializationP0.modinfo').read_text()
         for name in ['NetworkReception.lua', 'UI/NetworkReceptionUI.lua', 'Data/NetworkReceptionCost.sql']:
             self.assertEqual(info.count('<File>' + name + '</File>'), 2)
-        self.assertIn('version="669"', info)
-        self.assertIn('P.VERSION = "P0-B-641.669"', (M / 'RuntimeCore.lua').read_text())
+        self.assertIn(f'version="{CURRENT_MODINFO}"', info)
+        self.assertIn('P.VERSION = "P0-B-642.670"', (M / 'RuntimeCore.lua').read_text())
         for f in M.rglob('*'):
             if f.suffix in ('.lua', '.xml', '.modinfo', '.sql'):
                 text = f.read_text()

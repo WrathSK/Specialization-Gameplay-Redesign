@@ -207,15 +207,17 @@ function SPCCapitalInvestment.Start(P,shared)
  local function prepare(pid,c,withQuotes,onlyDomain,onlyMode)
   local r=reference(c);local saved=store.CapitalState(pid,c);local value=saved.value or M.New();M.Validate(value)
   local f=shared.EffectiveFacts.Read(pid,c)
-  local v={reference=r,token=r.token,identity=f.specialization,potential=f.potential,canSign=false,stage='READY',contracts={},domains={}}
+  local v={reference=r,token=r.token,identity=f.specialization,potential=f.potential,
+   canSign=false,stage='READY',contracts={},domains={}}
   for domain,contract in pairs(value.contracts)do v.contracts[domain]=M.PublicContract(contract)end
   local hasContract=next(value.contracts)~=nil
   local enabled=f.specialization=='COMMERCE' and f.potential>=3
   v.available=enabled or hasContract
-  if not v.available then return v,{} end
-  local qualified=f.specialization=='COMMERCE' and f.active>=3 and not f.investmentPending
-  v.canSign=qualified
-  if not qualified then v.reason='CAPITAL_ACTIVE_III_REQUIRED';return v,{} end
+  if f.specialization~='COMMERCE' then v.reason='CAPITAL_IDENTITY_REQUIRED';return v,{} end
+  v.active=f.active
+  if f.investmentPending then v.reason='CAPITAL_QUALIFICATION_PENDING';return v,{} end
+  if not v.available or f.active<3 then v.reason='CAPITAL_ACTIVE_III_REQUIRED';return v,{} end
+  v.canSign=true
   for _,contract in pairs(value.contracts)do
    if contract.stage=='DEBIT_INTENT' or contract.stage=='DEBIT_CALLING' or contract.stage=='HELD'then
     v.canSign=false;v.stage='HELD';v.reason='CAPITAL_NATIVE_OUTCOME_UNKNOWN';return v,{}

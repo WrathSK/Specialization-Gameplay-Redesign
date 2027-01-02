@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1342",
-    "runtime": "B641.669 / modinfo669",
+    "status": "S1343",
+    "runtime": "B642.670 / modinfo670",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "The Owner approved the three S1341 changes in order. Next are the Commerce panels and the native target highlight trial. No deployment or promotion.",
+  "goal": "The approved native target highlight trial remains. No deployment or promotion.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Commerce eligibility, signed terms and readable quotes (B642.670 · S1343)",
+      "reason": "Three Commerce sidebars separate qualification, current offers and signed terms."
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -843,6 +849,7 @@
     }
   ],
   "dependencies": [
+    "B642. The three UI contexts share a formatting and layout helper. Both investments project activation from existing inputs. Commercialization reuses the current view.",
     "B641. Capacity tick supplies a session-only completion turn via the existing owner summary. The waiting window also requires an active local turn.",
     "B640. Effective localized rows serve both UI contexts. The existing production adapter resolves one localized message at construction. Only city details supply progress and manuscript values.",
     "B639. Existing Gate archive eligibility and confirmation, selected team activity and native idle actions. Archive selection shares its footer with Travel and Tasks.",
@@ -889,6 +896,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B642. Render only from the current view and locked contract. Keep the transaction owner and single submission. No monetary writes in presentation.",
     "B641. Only Tick advances completion. Consume one wait per opening before sending the existing read.",
     "B640. Update the effective text per language, preserving parameters and ability headings. Remove both city metric markers from capacity help. Use one localized tooltip for the two existing item failure paths.",
     "B639. The Gate alone writes the archive. No native relocation, extra dispatch or mission writer.",
@@ -925,6 +933,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B642. No rule, cost, source selection, RNG, Store, recovery, routing, deployment or archive changes.",
     "B641. No capacity rules, ledger fields, draft replacement, new events, automatic resubmission or deployment.",
     "B640. No gameplay, save, diagnostic, visual layout, official name or promotion change. Player reporting remains open.",
     "B639. No voluntary switch for a bound team, automatic choice, changes to idle permissions, eligibility, history or saves.",
@@ -969,6 +978,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1343 B642.670 LOCAL_SIMULATION_PASS. 123/123 targeted checks passed, including nine new panel scenarios. CurrentGameplay 670/670. See Status #b642-commerce.",
     "S1342 B641.669 LOCAL_SIMULATION_PASS. 43/43 focused checks passed, including the two new current regression cases. CurrentGameplay 661/661. See Status #b641-capacity.",
     "S1341 B640.668 review only. Six UI images, two verified save copies, 19 observed capacity summary deliveries. CurrentGameplay 659/659. Focused UI 90/92, two fixture issues isolated. The wider historical invocation had 88 nonpasses including those two. See Status #b640-ui-review.",
     "S1340 B640.668 USER_GAME_TEST_PARTIAL. 22 original images, 19 save fingerprints, two collector segments and one later mission sample. 133 focused checks passed. The early capacity read reproduced locally. See Status #b640-observations.",
@@ -1106,12 +1116,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b641-capacity",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b642-commerce",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b640-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b641-capacity",
       "accepted_design": "D0082",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B640.668 only. See #b640-observations and #b640-ui-review for the prior observations and limits. The B641 first view still needs native confirmation.",
+      "native_validation": "B640.668 only. See #b640-observations and #b640-ui-review for the prior observations and limits. Check wrapping, the II/III/IV transitions, read-only terms and visual alignment in game.",
       "deployment": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified."
     }
   }

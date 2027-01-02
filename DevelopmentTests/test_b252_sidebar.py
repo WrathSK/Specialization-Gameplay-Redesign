@@ -6,6 +6,7 @@ from test_b239_commerce_ui import SETUP
 ROOT=Path(__file__).resolve().parents[1];MOD=ROOT/'Mod'
 def ui():
  l=LuaRuntime(unpack_returned_tuples=True);l.execute(SETUP)
+ l.execute((ROOT/'Mod/UI/CommercePresentation.lua').read_text())
  l.execute((MOD/'UI/DevelopmentInvestmentUI.lua').read_text())
  l.execute(r'''
 local old=getmetatable(Controls).__index
@@ -29,11 +30,11 @@ Players[0].GetCities=function()return {FindID=function(_,id)return nativeCities[
 managers={};InstanceManager={new=function(_,name)
  local m={items={},resets=0};managers[name]=m
  function m:ResetInstances()self.items={};self.resets=self.resets+1 end
- function m:GetInstance()local i=#self.items+1;local o={};for _,key in ipairs({'Root','Caption','Investing','State','Icon','DistrictInfo','PreviousIcons','NextIcons','DistrictIcon1','DistrictIcon2','DistrictIcon3','DistrictIcon4','DistrictIcon5','DistrictIcon6','DistrictIcon7'})do o[key]=Controls[name..key..i]end;self.items[i]=o;return o end
+ function m:GetInstance()local i=#self.items+1;local o={};for _,key in ipairs({'Root','Caption','Investing','State','Icon','IconFrame','DistrictInfo','PreviousIcons','NextIcons','DistrictIcon1','DistrictIcon2','DistrictIcon3','DistrictIcon4','DistrictIcon5','DistrictIcon6','DistrictIcon7'})do o[key]=Controls[name..key..i]end;self.items[i]=o;return o end
  return m
 end}
 local r={owner=0,cityID=9,x=10,y=11,token='city',changes=0}
-developmentView={available=true,stage='READY',canSign=true,token='city',reference=r,revision=1,balance=1000,used=0,workers=2,contracts={},options={
+developmentView={identity='COMMERCE',potential=4,active=4,available=true,stage='READY',canSign=true,token='city',reference=r,revision=1,balance=1000,used=0,workers=2,contracts={},options={
  {targetCity=2,targetName='目标城',domain='DISTRICT_CAMPUS',building='BUILDING_LIB',price=400,cost=60,candidates=2,canSign=true,reason='DEVELOPMENT_READY'},
  {targetCity=3,targetName='第二城',domain='DISTRICT_CAMPUS',canSign=false,reason='DEVELOPMENT_PRICE_UNAVAILABLE'}}}
 backend={views={['0:9']=developmentView},revision=1};ExposedMembers.SPC_P0.DevelopmentInvestment=backend
@@ -80,8 +81,11 @@ class Sidebar(unittest.TestCase):
    width=960;height=600;Events.SystemUpdateUI.Fire(7)
    assert(not Controls.CityColumn.hidden and not Controls.DetailColumn.hidden and Controls.Window.width<=width)
    assert(Controls.DetailScroll.height>0 and #sent==1)
-   assert(Controls.QuoteCard.y+Controls.QuoteCard.height<Controls.TermsCard.y)
-   assert(Controls.TermsCard.y+Controls.TermsCard.height<Controls.HelpCard.y)
+   assert(Controls.QuoteCard.hidden and Controls.HelpCard.hidden and Controls.CurrentCard.hidden)
+   pick(1)
+   assert(not Controls.QuoteCard.hidden and not Controls.HelpCard.hidden)
+   assert(Controls.TermsCard.y+Controls.TermsCard.height<Controls.QuoteCard.y)
+   assert(Controls.QuoteCard.y+Controls.QuoteCard.height<Controls.HelpCard.y)
    pick(2)
    assert(not Controls.Error.hidden and Controls.Confirm.disabled and #sent==1)
    assert(Controls.CurrentBody.height>=Controls.Error:GetSizeY())

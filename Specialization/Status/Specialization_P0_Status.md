@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1342
-Implementation Build: develop B641.669 / modinfo669. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
+Status Revision: S1343
+Implementation Build: develop B642.670 / modinfo670. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -13,14 +13,32 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Continue the [approved UI sequence](#b640-ui-review) after the [capacity window](#b641-capacity). The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B641.669 / modinfo669](#b641-capacity) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
+| Objective | Continue the [approved UI sequence](#b640-ui-review) after the [capacity window](#b641-capacity) and [Commerce panels](#b642-commerce). The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | [B642.670 / modinfo670](#b642-commerce) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
-| Current boundary | The Owner approved the three S1341 changes in order. Next are the Commerce panels and the native target highlight trial. No deployment or promotion. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The approved native target highlight trial remains. No deployment or promotion. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b642-commerce"></a>
+### Commerce eligibility, signed terms and readable quotes (B642.670 · S1343)
+
+**2027-01-01 · Develop.** Second of the [three approved changes](#b641-capacity). Follow [Commerce D0074](../Design/Commerce.md) and the [B640 comparison](#b640-ui-review). Keep the existing city entry, order of selection, admission, charge and settlement.
+
+**Runtime Impact Contract · L2, T08.** [Capital](../../Mod/CapitalInvestment.lua) and [Development](../../Mod/DevelopmentInvestment.lua) project the active level from the same effective facts used to quote. Both distinguish lost specialization, pending qualification and a confirmed level below the minimum. Development reports a worker count only once measured, including a pillaged anchor's actual zero. [Commercialization](../../Mod/Commerce.lua) already separates those states. The [shared presentation helper](../../Mod/UI/CommercePresentation.lua) is imported for these three UI contexts only. It formats the projected values and sizes controls after wrapping. No subscriptions, new native reads, automatic requests, persistent fields or diagnostic dependencies.
+
+- [Commercialization](../../Mod/UI/CommercePanel.lua) shows the III requirement in the first column. It lists actual field rows only. Order, pause and resume, source, per-turn base Gold, reputation, flooring and exit rules remain accessible. No simulated income before activation.
+- [Capital Investment](../../Mod/UI/CapitalInvestmentPanel.lua) measures both modes at the final width and applies the larger height. Principal, gross return, signed net, chance, downside and ownership risk are separate. The named source and its highest active level belong to the quote or the signed record respectively. The level-I calculation without a source assigns no city. A signed field opens directly for inspection without requesting a new quote. A venture result is visible only after settlement.
+- [Development Investment](../../Mod/UI/DevelopmentInvestmentPanel.lua) puts the selected city, district, cost and effect before the price example and completion rules. The icon frame and wrapped title/status block share a vertical centre. An ineligible source drops old offers from the display while retaining contract access.
+- Whole-number estimates are marked and sub-unit profits and losses stay distinct. Expand the details for the calculation and monetary amounts at the previous precision. Model, Store, randomness, native receipts and confirmation checks are unchanged. Empty fields, stale quotes, unresolved network input and uncertain payments keep distinct treatment.
+
+**Comparison.** The old Development entry fixture lacked the production view observer. It now exercises that observer with the original entry assertions. Updated the historical package pin to the same exact current version as the runtime identity test. The [new checks](../../DevelopmentTests/test_commerce_panels.py) combine actual owner snapshots with panel callbacks, both locales and simulated controls. Losing the source specialization without any contract initially supplied no reason in either service. Both now explain the loss even when the entry disappears. Pending and identity inputs were injected to exercise the contract only.
+
+A signed 250.03125 principal remained independently inspectable alongside a new 187.5234375 quote and after activation fell to II. The fixture observed one debit and one credit. Reconstructing the B640 Research example gave about 1,240 principal, +574 safe net and +597 expected venture net. The 540 Gold example used a 3,600 price. These are controlled local comparisons.
+
+**Local verification.** 123/123 targeted checks passed, including nine new panel scenarios. [CurrentGameplay](../../DevelopmentTests/README.md#current-gameplay-regression) passed 670/670. Local artifact `local/refactor/CurrentGameplay-98689b1732f24e38aee0aaad70f15211/closure.json`, tested source `5e8ed0cd9d6fa8c4735901c0b50b6b1c4827ba08408d141eb5ee0fa212edc053`. Check wrapping, the II/III/IV transitions, read-only terms and visual alignment in game. The [combined check](Playtest_Backlog.md#current-playtest) needs a later installation. No deployment, promotion or game launch.
 
 <a id="b641-capacity"></a>
 ### First capacity list after the turn advance (B641.669 · S1342)

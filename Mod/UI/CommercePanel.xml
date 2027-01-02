@@ -7,7 +7,7 @@
      <Label ID="Title" Anchor="C,C" Style="BannerHeaderText" />
     </Container>
    </Grid>
-   <Grid Anchor="C,T" Offset="0,28" Size="parent+7,122" Texture="DestinationChooser_CurrentSlot" SliceStart="0,0" SliceCorner="23,23" SliceSize="250,70" SliceTextureSize="308,173">
+   <Grid ID="CityHeader" Anchor="C,T" Offset="0,28" Size="parent+7,122" Texture="DestinationChooser_CurrentSlot" SliceStart="0,0" SliceCorner="23,23" SliceSize="250,70" SliceTextureSize="308,173">
     <Grid Anchor="C,T" Offset="0,14" Size="parent-26,33" Texture="CityPanel_BannerBase" SliceCorner="20,10" SliceSize="160,1" SliceTextureSize="199,33" Color="200,211,222,255">
      <Grid Anchor="L,T" Offset="4,2" Size="parent-8,parent-10" Texture="CityPanel_BannerDarker" SliceCorner="95,10" SliceSize="1,1" SliceTextureSize="191,23" Color="0,0,0,50" />
      <Grid Anchor="L,T" Offset="4,2" Size="parent-8,parent-10" Texture="CityPanel_BannerLighter" SliceCorner="95,10" SliceSize="1,1" SliceTextureSize="191,23" Color="255,255,255,150" />
@@ -15,13 +15,17 @@
      <Image Anchor="L,C" Offset="10,-3" Size="22,22" IconSize="22" Icon="ICON_DISTRICT_CITY_CENTER" />
      <Label ID="CityName" Anchor="L,C" Offset="34,-3" Style="FontFlair16" FontStyle="Stroke" EffectColor="0,0,0,25" Color="0,43,84,255" TruncateWidth="210" />
     </Grid>
-    <Label ID="Summary" Offset="26,52" Style="FontNormal14" Color="Dark_Gray" TruncateWidth="250" />
-    <Label ID="Reputation" Offset="26,74" Style="FontNormal14" Color="Dark_Gray" TruncateWidth="250" />
+    <Label ID="Levels" Offset="26,50" Style="FontNormal14" Color="Dark_Gray" WrapWidth="250" />
+    <Label ID="Summary" Offset="26,52" Style="FontNormal14" Color="Dark_Gray" WrapWidth="250" />
+    <Label ID="Reputation" Offset="26,74" Style="FontNormal14" Color="Dark_Gray" WrapWidth="250" />
    </Grid>
    <Button ID="CloseButton" Anchor="R,T" Offset="4,2" Style="CloseButtonSmall" />
    <ScrollPanel ID="DomainScroll" Offset="16,154" Size="parent-22,parent-158" Vertical="1" AutoScrollBar="0" FullClip="1" ConsumeMouse="1">
     <ScrollBar Anchor="L,C" AnchorSide="O,I" Offset="4,0" Size="11,parent" Style="ScrollVerticalBar" />
-    <Stack ID="Domains" Size="parent,auto" StackGrowth="Bottom" StackPadding="3" />
+    <Stack ID="DomainStack" Size="parent,auto" StackGrowth="Bottom" StackPadding="8">
+     <Label ID="Notice" Style="FontNormal14" Color="Gold" WrapWidth="250" Hidden="1" />
+     <Stack ID="Domains" Size="parent,auto" StackGrowth="Bottom" StackPadding="3" />
+    </Stack>
    </ScrollPanel>
   </Grid>
   <Grid ID="DetailColumn" Offset="296,148" Size="295,parent" Texture="Controls_ContainerBlue" SliceCorner="3,3" SliceSize="9,9" SliceTextureSize="16,16" ConsumeMouse="1">
@@ -75,6 +79,11 @@
        <Label ID="Status" Style="FontNormal14" WrapWidth="245" />
       </Container>
      </Grid>
+     <GridButton ID="More" Size="parent,34">
+      <GridData Style="ButtonLightWeightGrid" />
+      <Label ID="MoreCaption" Anchor="C,C" Style="FontFlair14" WrapWidth="245" />
+     </GridButton>
+     <Label ID="MoreText" Offset="12,0" Style="FontNormal14" WrapWidth="245" Hidden="1" />
     </Container>
    </ScrollPanel>
    <Grid ID="Footer" Anchor="C,B" Size="parent,66" Texture="Controls_DrawerUp" SliceCorner="5,4" SliceSize="3,2" SliceTextureSize="14,8" ConsumeMouse="1">

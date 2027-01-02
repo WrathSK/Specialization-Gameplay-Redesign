@@ -8,10 +8,10 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CITY_ID','城市 #{1}'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_SELECT','请选择目标城市与区域'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUOTE','报价依据：{1}[NEWLINE]最低理论购买价：{2} [ICON_Gold][NEWLINE]投资费用（15%）：{3} [ICON_Gold][NEWLINE]同等级候选建筑：{4}'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TERMS','在所选区域建造符合条件的建筑时，+50% [ICON_Production] 生产力。此加成与“标准化”相加。[NEWLINE][NEWLINE]该区域下一座符合条件的建筑完工时，合同结束。购买或以其他方式直接完成也计入。实际完工的建筑可以与报价时不同。[NEWLINE]切换生产目标不影响合同。'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CONTRACT','生效合同：{1}[NEWLINE]约定费用：{2} [ICON_Gold][NEWLINE]实际扣款：{3} [ICON_Gold]'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_HELP','本城商业激活等级须达到4级，并有空余的在岗商业专家名额。本城与目标城市之间须有直达贸易路线，方向不限。[NEWLINE][NEWLINE]签约后，贸易路线中断、专家减少或激活等级下降均不影响合同。任一签约城市易主时，合同立即终止，金币不予退还。'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_ACTIVE_REQUIRED','签约时本城商业激活等级须达到4级'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TERMS','在{1}建造符合条件的建筑时，+50% [ICON_Production] 生产力。此加成与“标准化”相加。'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CONTRACT','{1}[NEWLINE]约定费用　{2} [ICON_Gold] 金币[NEWLINE]实际扣款　{3} [ICON_Gold] 金币'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_HELP','签约需激活商业 IV 级，有空余的在岗商业专家名额，两城之间有直达国内贸易路线，方向不限。每座目标城市同时限一份合同。[NEWLINE][NEWLINE]切换生产目标、贸易路线中断、专家减少或激活等级下降均不会取消已签合同。'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_ACTIVE_REQUIRED','签订新的发展投资合同需要激活商业 IV 级。[NEWLINE]请在“专业管理容量”中查看本城的容量分配和到位进度。'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CAPACITY_FULL','暂无空余的商业专家名额，现有合同仍然有效。'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_OCCUPIED','目标城市已有发展投资合同'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_NO_BUILDING','该区域目前没有符合条件的下一等级建筑可供建造'),
@@ -42,9 +42,9 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_SELECT_DISTRICT','请选择投资区域'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CITY_OPTIONS','可投资{1}个区域'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_DISTRICT_READY','可签约 · {1} [ICON_Gold]'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUOTE_TITLE','报价与投入'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_EFFECT_TITLE','合同效果与完成条件'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_RULES_TITLE','签约与延续'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUOTE_TITLE','报价依据'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_EFFECT_TITLE','投资费用与效果'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_RULES_TITLE','合同期限'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CONTRACT_TITLE','最近一份合同'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_SOURCE','发起城市：{1}'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_BACK','返回上一级'),
@@ -54,14 +54,14 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 
 -- B253 display-only source summary. Monetary authority is unchanged.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TREASURY','国库：{1} [ICON_Gold]'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CAPACITY','已占用名额：{1} / {2}'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TREASURY','国库　{1} [ICON_Gold] 金币'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_CAPACITY','在岗商业专家名额　已用 {1} / {2}'),
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_NO_QUOTE','暂无报价。请查看合同状态或刷新报价。');
 
 -- B258 presentation-only labels.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_INVESTING','正在投资'),
-('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUOTE_VALUES','报价依据[NEWLINE]最低理论购买价：{1} [ICON_Gold][NEWLINE][NEWLINE]投资费用（15%）：{2} [ICON_Gold][NEWLINE]同等级候选建筑：{3}');
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUOTE_VALUES','同级候选建筑中的最低理论购买价[NEWLINE]{1} [ICON_Gold] × 15% = {2} [ICON_Gold]');
 
 -- B259 separate current-contract/error card.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
@@ -69,24 +69,24 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_DEVELOPMENT_NO_CONTRACT','当前所选区域暂无合同。');
 
 INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
-('en_US','LOC_SPC_DEVELOPMENT_ACTIVE_REQUIRED','Signing requires Commerce active at Level 4 in this city.'),
+('en_US','LOC_SPC_DEVELOPMENT_ACTIVE_REQUIRED','New Development Investments require Active Commerce Level IV.[NEWLINE]Open Specialization Capacity to check this city’s allocation and when it will take effect.'),
 ('en_US','LOC_SPC_DEVELOPMENT_BACK','Back'),
 ('en_US','LOC_SPC_DEVELOPMENT_BALANCE','Treasury: {1} [ICON_Gold]  Slots used: {2} / {3}'),
-('en_US','LOC_SPC_DEVELOPMENT_CAPACITY','Slots used: {1} / {2}'),
+('en_US','LOC_SPC_DEVELOPMENT_CAPACITY','Commerce specialist slots in use   {1} / {2}'),
 ('en_US','LOC_SPC_DEVELOPMENT_CAPACITY_FULL','All Commerce specialist slots are in use. Existing contracts remain in effect.'),
 ('en_US','LOC_SPC_DEVELOPMENT_CITIES','Target Cities'),
 ('en_US','LOC_SPC_DEVELOPMENT_CITY_ID','City #{1}'),
 ('en_US','LOC_SPC_DEVELOPMENT_CITY_OPTIONS','Districts available for investment: {1}'),
 ('en_US','LOC_SPC_DEVELOPMENT_CLOSE','Close'),
 ('en_US','LOC_SPC_DEVELOPMENT_CONFIRM','Confirm Development Investment'),
-('en_US','LOC_SPC_DEVELOPMENT_CONTRACT','Contract status: {1}[NEWLINE]Agreed investment: {2} [ICON_Gold][NEWLINE]Gold paid: {3} [ICON_Gold]'),
+('en_US','LOC_SPC_DEVELOPMENT_CONTRACT','{1}[NEWLINE]Agreed cost   {2} [ICON_Gold] Gold[NEWLINE]Gold charged   {3} [ICON_Gold]'),
 ('en_US','LOC_SPC_DEVELOPMENT_CONTRACT_TITLE','Most Recent Contract'),
 ('en_US','LOC_SPC_DEVELOPMENT_CURRENT_TITLE','Current Contract'),
 ('en_US','LOC_SPC_DEVELOPMENT_DETAILS','Investment Details'),
 ('en_US','LOC_SPC_DEVELOPMENT_DISTRICTS','Target Districts'),
 ('en_US','LOC_SPC_DEVELOPMENT_DISTRICT_READY','Available · {1} [ICON_Gold]'),
-('en_US','LOC_SPC_DEVELOPMENT_EFFECT_TITLE','Effect and Completion'),
-('en_US','LOC_SPC_DEVELOPMENT_HELP','To sign, this city needs Commerce active at Level 4 and a free slot from a working Commerce specialist. The cities must be linked by a direct Trade Route in either direction.[NEWLINE][NEWLINE]Once signed, the contract continues even if the Trade Route ends, specialists leave, or the Active Level drops. If either city changes hands, the contract ends immediately with no refund.'),
+('en_US','LOC_SPC_DEVELOPMENT_EFFECT_TITLE','Cost and Effect'),
+('en_US','LOC_SPC_DEVELOPMENT_HELP','Signing requires Active Commerce Level IV, a free working Commerce specialist slot and a direct domestic Trade Route in either direction. Each target city may have one contract at a time.[NEWLINE][NEWLINE]Changing production, losing the Trade Route or a specialist, or dropping an active level does not cancel a signed contract.'),
 ('en_US','LOC_SPC_DEVELOPMENT_INVESTING','Investing'),
 ('en_US','LOC_SPC_DEVELOPMENT_MONEY_HELD','Payment or contract unconfirmed. Do not confirm again. Take a screenshot of this message.'),
 ('en_US','LOC_SPC_DEVELOPMENT_NETWORK_PENDING','Checking direct Trade Routes…'),
@@ -101,10 +101,10 @@ INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_DEVELOPMENT_OPEN_HELP','Invest in another of your cities linked by a direct Trade Route in either direction.[NEWLINE]The chosen district gains +50% [ICON_Production] Production toward eligible buildings.'),
 ('en_US','LOC_SPC_DEVELOPMENT_PRICE_UNKNOWN','The theoretical [ICON_Gold] Gold purchase price is unconfirmed. You cannot sign a contract for this district yet.'),
 ('en_US','LOC_SPC_DEVELOPMENT_QUOTE','Reference building: {1}[NEWLINE]Lowest theoretical purchase price: {2} [ICON_Gold][NEWLINE]Investment cost (15%): {3} [ICON_Gold][NEWLINE]Candidates of the same tier: {4}'),
-('en_US','LOC_SPC_DEVELOPMENT_QUOTE_TITLE','Quote and Investment'),
-('en_US','LOC_SPC_DEVELOPMENT_QUOTE_VALUES','Lowest theoretical purchase price: {1} [ICON_Gold][NEWLINE][NEWLINE]Investment cost (15%): {2} [ICON_Gold][NEWLINE]Candidates of the same tier: {3}'),
+('en_US','LOC_SPC_DEVELOPMENT_QUOTE_TITLE','Price Basis'),
+('en_US','LOC_SPC_DEVELOPMENT_QUOTE_VALUES','Lowest theoretical purchase price among eligible buildings of this tier[NEWLINE]{1} [ICON_Gold] × 15% = {2} [ICON_Gold]'),
 ('en_US','LOC_SPC_DEVELOPMENT_REFRESH','Refresh Quote'),
-('en_US','LOC_SPC_DEVELOPMENT_RULES_TITLE','Signing and Continuation'),
+('en_US','LOC_SPC_DEVELOPMENT_RULES_TITLE','Contract Duration'),
 ('en_US','LOC_SPC_DEVELOPMENT_SELECT','Select a target city and district'),
 ('en_US','LOC_SPC_DEVELOPMENT_SELECT_CITY','Select a target city'),
 ('en_US','LOC_SPC_DEVELOPMENT_SELECT_DISTRICT','Select a target district'),
@@ -119,8 +119,33 @@ INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_DEVELOPMENT_STATE_TERMINATED','Terminated'),
 ('en_US','LOC_SPC_DEVELOPMENT_STATE_UNKNOWN','Status cannot currently be confirmed: {1}'),
 ('en_US','LOC_SPC_DEVELOPMENT_STATUS_TITLE','Current Status'),
-('en_US','LOC_SPC_DEVELOPMENT_TERMS','+50% [ICON_Production] Production toward eligible buildings in the chosen district. Add this bonus to any Standardization bonus.[NEWLINE][NEWLINE]The contract ends when the next eligible building in that district is completed, whether by construction, purchase with [ICON_Gold] Gold, or any other means. It can be a different building from the one quoted.[NEWLINE]Switching production does not end the contract.'),
+('en_US','LOC_SPC_DEVELOPMENT_TERMS','+50% [ICON_Production] Production toward eligible buildings in the {1}. This bonus adds to Standardization.'),
 ('en_US','LOC_SPC_DEVELOPMENT_TITLE','Development Investment'),
-('en_US','LOC_SPC_DEVELOPMENT_TREASURY','Treasury: {1} [ICON_Gold]'),
+('en_US','LOC_SPC_DEVELOPMENT_TREASURY','Treasury   {1} [ICON_Gold] Gold'),
 ('en_US','LOC_SPC_DEVELOPMENT_WAITING','Checking contract…'),
 ('en_US','LOC_SPC_DEVELOPMENT_WORKERS_UNKNOWN','Commerce specialist slots pending.');
+
+-- B642 development sidebar.
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_IDENTITY_REQUIRED','本城已不再是商业城市，无法签订新的发展投资合同。'),
+('en_US','LOC_SPC_DEVELOPMENT_IDENTITY_REQUIRED','This city no longer specializes in Commerce and cannot sign new Development Investments.'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_QUALIFICATION_PENDING','正在确认本城的商业激活等级，暂时无法签约。'),
+('en_US','LOC_SPC_DEVELOPMENT_QUALIFICATION_PENDING','New contracts await confirmation of this city’s active Commerce level.'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_REQUEST_UNCONFIRMED','未收到确认。请核对现有合同，切勿重复签约。'),
+('en_US','LOC_SPC_DEVELOPMENT_REQUEST_UNCONFIRMED','No confirmation received. Check existing contracts before taking any further action.'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TARGET_DISTRICTS','{1} · 投资区域'),
+('en_US','LOC_SPC_DEVELOPMENT_TARGET_DISTRICTS','{1} · Districts'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_TARGET','{1} · {2}'),
+('en_US','LOC_SPC_DEVELOPMENT_TARGET','{1} · {2}'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_COST','投资费用　{1} [ICON_Gold] 金币'),
+('en_US','LOC_SPC_DEVELOPMENT_COST','Investment cost   {1} [ICON_Gold] Gold'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_DURATION','所选区域内下一座合格建筑完工时，合同结束。购买或直接获得建筑也算完成。实际建筑可以与报价建筑不同。'),
+('en_US','LOC_SPC_DEVELOPMENT_DURATION','The contract ends when the next eligible building in the selected district is completed, purchased or granted. It can differ from the building used for the quote.'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_RISK','{1}或{2}易主时，合同终止，费用不退。'),
+('en_US','LOC_SPC_DEVELOPMENT_RISK','If {1} or {2} changes hands, the contract ends without a refund.'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_MORE','签约条件与金额明细'),
+('en_US','LOC_SPC_DEVELOPMENT_MORE','Requirements and Amounts'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_EXACT','同级候选建筑　{1} 座[NEWLINE]最低理论购买价　{2} [ICON_Gold] 金币[NEWLINE]本次报价　{3} [ICON_Gold] 金币'),
+('en_US','LOC_SPC_DEVELOPMENT_EXACT','Eligible buildings of this tier   {1}[NEWLINE]Lowest theoretical price   {2} [ICON_Gold] Gold[NEWLINE]Quoted cost   {3} [ICON_Gold] Gold'),
+('zh_Hans_CN','LOC_SPC_DEVELOPMENT_RECEIPT','已签合同费用　{1} [ICON_Gold] 金币[NEWLINE]实际扣款　{2} [ICON_Gold] 金币'),
+('en_US','LOC_SPC_DEVELOPMENT_RECEIPT','Contract cost   {1} [ICON_Gold] Gold[NEWLINE]Gold charged   {2} [ICON_Gold]');

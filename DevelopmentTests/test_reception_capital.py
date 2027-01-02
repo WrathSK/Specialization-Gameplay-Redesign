@@ -251,7 +251,7 @@ def scenario(initial_cities=''):
 
         def panel_include(name):
             if name != 'InstanceManager':
-                include('UI/CapitalInvestmentUI' if name == 'CapitalInvestmentUI' else name)
+                include('UI/' + name if name in ('CapitalInvestmentUI', 'CommercePresentation') else name)
 
         vm.globals().include = panel_include
         vm.execute((ROOT / 'Mod/UI/NetworkReceptionUI.lua').read_text())

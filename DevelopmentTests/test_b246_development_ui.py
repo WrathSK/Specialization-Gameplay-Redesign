@@ -22,7 +22,10 @@ class UI(unittest.TestCase):
  def test_foreign_selection_and_shutdown_close(self):
   ui().execute("LuaEvents.SPC_DevelopmentOpen(1,9);assert(#sent==0);LuaEvents.SPC_DevelopmentOpen(0,9);ack();owner=1;Events.GameCoreEventPublishComplete.Fire();assert(Controls.Window.hidden);owner=0;ContextPtr.shutdown();LuaEvents.SPC_DevelopmentOpen(0,9);assert(#sent==1)")
  def test_action_intercept_never_enqueues_and_only_own_project(self):
-  l=ui();l.execute("SPCDevelopmentInvestmentRead={New=function()end};api=SPCDevelopmentInvestmentUI.New(SPCP0,function()end);local item={Type=SPCDevelopmentInvestmentUI.PROJECT};local data={City=c,ProjectItems={item,{Type='OTHER'}}};api.Items(data);assert(item.Cost==0 and item.TurnsLeft==0 and not item.Disabled);assert(not api.Before(c,item,true));assert(#sent==1 and sent[1].Action=='DEVELOPMENT_OPEN');assert(api.Before(c,{Type='OTHER'},false));developmentView.available=false;api.Items(data);assert(#data.ProjectItems==1)")
+  l=ui()
+  l.execute((MOD/'IdentityEqual.lua').read_text())
+  l.execute((MOD/'UI/SafeAdapters.lua').read_text())
+  l.execute("SPCDevelopmentInvestmentRead={New=function()end};api=SPCDevelopmentInvestmentUI.New(SPCP0,function()end,SPCSafeAdapters.NewViewObserver());local item={Type=SPCDevelopmentInvestmentUI.PROJECT};local data={City=c,ProjectItems={item,{Type='OTHER'}}};api.Items(data);assert(item.Cost==0 and item.TurnsLeft==0 and not item.Disabled);assert(not api.Before(c,item,true));assert(#sent==1 and sent[1].Action=='DEVELOPMENT_OPEN');assert(api.Before(c,{Type='OTHER'},false));developmentView.available=false;api.Items(data);assert(#data.ProjectItems==1)")
 
 class Definitions(unittest.TestCase):
  @classmethod
@@ -68,10 +71,20 @@ class Package(unittest.TestCase):
    self.assertIsNotNone(db.execute('SELECT Text FROM LocalizedText WHERE Tag=?',('LOC_SPC_DEVELOPMENT_'+k,)).fetchone(),k)
   db.close()
  def test_manifest_lists_files_and_context_exactly_once(self):
+  from test_network_reception_b580 import CURRENT_MODINFO
   root=ET.parse(MOD/'SpecializationP0.modinfo').getroot();files=[e.text for e in root.findall('./Files/File')];imports={e.text for e in root.findall('./InGameActions/ImportFiles/File')}
   for p in ['DevelopmentInvestmentModel.lua','DevelopmentInvestmentCatalog.lua','DevelopmentInvestment.lua','UI/DevelopmentInvestmentRead.lua','UI/DevelopmentInvestmentUI.lua','UI/DevelopmentInvestmentPanel.lua','UI/DevelopmentInvestmentPanel.xml']:
    self.assertEqual(files.count(p),1,p);self.assertIn(p,imports);self.assertTrue((MOD/p).is_file())
-  self.assertEqual(root.get('version'),'273');self.assertEqual(root.find("./InGameActions/AddUserInterfaces[@id='SPC_B246_DevelopmentPanel']").findtext('File'),'UI/DevelopmentInvestmentPanel.xml')
+  self.assertEqual(root.get('version'),CURRENT_MODINFO)
+  self.assertEqual([x.text for x in root.findall("./InGameActions/AddUserInterfaces[@id='SPC_B246_DevelopmentPanel']/File")],['UI/DevelopmentInvestmentPanel.xml'])
+  self.assertEqual(files.count('UI/CommercePresentation.lua'),1)
+  self.assertEqual([e.text for e in root.findall('./InGameActions/ImportFiles/File')].count('UI/CommercePresentation.lua'),1)
+  for name in ('Commerce','CapitalInvestment','DevelopmentInvestment'):
+   text=(MOD/'UI'/(name+'Panel.lua')).read_text()
+   self.assertEqual(text.count("include('CommercePresentation')"),1)
+   xml=ET.parse(MOD/'UI'/(name+'Panel.xml'))
+   for control in ('CityHeader','Levels','Details','More','MoreCaption','MoreText'):
+    self.assertEqual(len(xml.findall(".//*[@ID='"+control+"']")),1,(name,control))
  def test_no_timer_or_purchase_permission_gate(self):
   runtime=(MOD/'DevelopmentInvestment.lua').read_text();reader=(MOD/'UI/DevelopmentInvestmentRead.lua').read_text()
   for f in [runtime,reader,(MOD/'UI/DevelopmentInvestmentPanel.lua').read_text()]:

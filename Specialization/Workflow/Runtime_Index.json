@@ -40,9 +40,9 @@
       "provenance": "S1134 B534. Signed-input coefficients only."
     },
     "Mod/CapitalInvestment.lua": {
-      "sha256": "762cc4f8a7864e22efd824ccecbaef12eea991b0ff0d24aadca205ff347ba322",
+      "sha256": "ae1c055295846907442df52a15007f737b3a75ddea57d85d9223d011c885adc7",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B604.632 6B.3b–d. Trust confirmed levels. Preserve network and Commerce read failures across recovery. S1278."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/CapitalInvestmentDiagnostics.lua": {
       "sha256": "e7897a2e2e5c905430ba11be7d0133f5021dfa2f9432e0c7d42e61c19f4fe702",
@@ -442,9 +442,9 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/DevelopmentInvestment.lua": {
-      "sha256": "53c8772205c11c104d06db1489160b37379f14f37940157a80ad3dbd73c0f01d",
+      "sha256": "b90360232b4b062852cde9cb7ccc2205d85542d3b41bfa9464d6429a9d8d8586",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B615.643 F1 · Exit cleanup after a changed city ID. Release network, standardization, Industry support and Development startup records using the last local city ID. S1290."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/DevelopmentInvestmentCatalog.lua": {
       "sha256": "fa05facb8b55e559d47ab10580e9aa3c465ef247efb09579ffe15ba03f865f5a",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "d239caee75815ab8de8d3122bfd2c674344b724ab24284a78e7853948fc8c3fa",
+      "sha256": "c33d560381d8a0c809238726a702b676f200cc3255b8baabb73ec70aebfcca0d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -815,14 +815,14 @@
       "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/Commerce.sql": {
-      "sha256": "5fe7ca99560773995922a2247633d43cba9b2e7595440442cc84885c2fa14443",
+      "sha256": "3ce8e414124063b28b48a4cfb68666061bbd6ace0fb959f6db1a3a20553e3faa",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/Text/DevelopmentInvestment.sql": {
-      "sha256": "034379f6eb30cc99141bd34f0697b3bd501cfb211cbb53a25a60757de1a7d52d",
+      "sha256": "c39ffe9510329f55d49a2db3628f9cc434d7e64bc49fb72daada6301b709cd8d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/Text/DialogueProjects.sql": {
       "sha256": "ac3c498412180d48b1af3d5144a148077a1ae6a8b33acc5a0992f454147b8e9a",
@@ -1039,14 +1039,14 @@
       "provenance": "B076 unchanged inherited inventory"
     },
     "Mod/UI/CapitalInvestmentPanel.lua": {
-      "sha256": "ddaa0f78d0a5e374156292ce3e2cdfe0b2da199daf3af05f9dec66cf1dc767df",
+      "sha256": "32fa2b685bcb631a53a6247d55de7b3aee1495ec3e3ce27ca382be758476b810",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/UI/CapitalInvestmentPanel.xml": {
-      "sha256": "ff0bcf91a2c7725fa69f717f55b1305d97bac389c9617442d311d8e59b1d4dfc",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B262 approved presentation refinement;20 scoped checks PASS; native pending.",
+      "sha256": "8e99d0130b389205bb4b1254457a1f6548b39028e535f852ce8a8d0421d8f8ee",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B262_Capital_Sidebar.md"
     },
     "Mod/UI/CapitalInvestmentUI.lua": {
@@ -1090,14 +1090,14 @@
       "provenance": "S1055/B494.521 localized timed-project preview and timer text, exact scoped display traces."
     },
     "Mod/UI/CommercePanel.lua": {
-      "sha256": "2e621d58a5b3a8c7041b033db9d49631d1b93e2496c4d091cc4acdb4bfbec6b1",
+      "sha256": "505802da1a96d15486596ca592188a9e5b10ded6f7f8682130123a2e684df3e2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/UI/CommercePanel.xml": {
-      "sha256": "0ed8ca0ccec0289637c39110edec10cf75413c559549ee8e1789a61ec1f28396",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B262 approved presentation refinement;20 scoped checks PASS; native pending.",
+      "sha256": "2dc3446d3018ef9b0f5866d9ff5f53750567b2f96fc87d1cf69196a1880aa727",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B262_Capital_Sidebar.md"
     },
     "Mod/UI/CommerceUI.lua": {
@@ -1117,14 +1117,14 @@
       "provenance": "S0943 B441 samples an exact current Wonder in the native UI and retains Gameplay confirmation. Native use pending."
     },
     "Mod/UI/DevelopmentInvestmentPanel.lua": {
-      "sha256": "81bbdfa81ad5e08afca59d38a53522c95dfb7230bfe084fdd9101d7b0d439632",
+      "sha256": "dd741a9b8e22fe9b1a08824349e57cf450bab6c48b8285c3c6558ef2b973371b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B588.616 D3.3. Load RuntimeCore for production services in this UI context. S1260."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/UI/DevelopmentInvestmentPanel.xml": {
-      "sha256": "48035d87eabd91a3df41c4c0c09274c4314f37e7a40aa6b5b1b73008ff433ec6",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B260 authorized presentation refinement;22 scoped checks PASS; native pending.",
+      "sha256": "2fad033dcd4507bf50a00c21ca5bea3783d2b83dea2ceb31d483c6c653ed09f8",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B260_UI_Alignment.md"
     },
     "Mod/UI/DevelopmentInvestmentRead.lua": {
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "83a0c9433e6881a89acf9ff4734fd1477c274db402d1911d84b964910609f641",
+      "sha256": "ea6cdb0ca32a26a306cdc99dcae3035e086f2e91f48eb5862c685282b55dc4ac",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B641.669 · Wait for the current owner tick before the initial capacity read. See Status #b641-capacity."
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1721,9 +1721,14 @@
       "sha256": "eb84a3d1987c34264e6aacefadc48cc39b86560624e665141b602ebb424a1a09",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
+    },
+    "Mod/UI/CommercePresentation.lua": {
+      "sha256": "90ea5d13e74bcef1ace6c47c06bb6cb3c265de8fb67265939ff2f82febe426a8",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     }
   },
-  "source_review": "S1342 D0082 A0236. B641.669 on develop. B640.668 installed from 67990362. Initial read follows the local turn and the completed capacity tick. See Status #b641-capacity.",
-  "source_runtime": "B641.669 / modinfo669 develop, 322 files.",
-  "tested_source_snapshot_sha256": "849dc0e1b355866348317e740069fac252e914f39093b773055c2e0192d92699"
+  "source_review": "S1343 D0082 A0236. B642.670 on develop. B640.668 installed from 67990362. Three Commerce sidebars separate qualification, current offers and signed terms. See Status #b642-commerce.",
+  "source_runtime": "B642.670 / modinfo670 develop, 323 files.",
+  "tested_source_snapshot_sha256": "5e8ed0cd9d6fa8c4735901c0b50b6b1c4827ba08408d141eb5ee0fa212edc053"
 }

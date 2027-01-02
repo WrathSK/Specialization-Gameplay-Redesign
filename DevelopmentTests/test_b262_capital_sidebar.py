@@ -30,7 +30,7 @@ def ui(*,language='zh_Hans_CN',all_capital_text=False):
   function m:GetInstance()local o={};local i=#self.items+1;for _,k in ipairs({'Root','Caption','Marker','State','Icon'})do o[k]=Controls[name..i..k]end;self.items[i]=o;return o end
   return m
  end}
- capitalView={available=true,canSign=true,stage='READY',token='city',reference='0:9:10:11',revision=1,balance=1000,contracts={},domains={}}
+ capitalView={identity='COMMERCE',potential=4,active=3,available=true,canSign=true,stage='READY',token='city',reference='0:9:10:11',revision=1,balance=1000,contracts={},domains={}}
  for _,id in ipairs({'DISTRICT_CAMPUS','DISTRICT_THEATER','DISTRICT_INDUSTRIAL_ZONE'})do
   capitalView.domains[#capitalView.domains+1]={id=id,canSign=true,reason='CAPITAL_READY',modes={STABLE={canSign=true},VENTURE={canSign=true}},quote={principal=250,D=1,S=1,C=1,r=.01,due=10,safe=252.5,success=257.5,failure=125,probability=.41,expected=179.325,net=-70.675}}
  end
@@ -48,14 +48,18 @@ class LocalizedCopy(unittest.TestCase):
    assert(Controls.Quote.text:find('Matures on turn 10',1,true))
    assert(Controls.Returns.text:find('Chance of success: 41%',1,true))
    capitalView.contracts.DISTRICT_CAMPUS={mode='STABLE',stage='ACTIVE',
-    principal=200,debited=199.999,due=8,D=2,S=3,C=4,sSourceName='LOCKED_CITY'}
+    principal=200,debited=199.999,due=8,D=2,S=3,C=1.25,safe=277.5,sSourceName='LOCKED_CITY'}
    capitalView.stage='HELD'
    capitalView.failure={phase='NATIVE_DEBIT'}
    capitalView.canSign=false
    notify()
    local text=Controls.Current.text
-   assert(text:find('Contract status: Active',1,true)and text:find('Gold paid: 199.999',1,true)
-    and text:find('Maturity: Turn 8',1,true)and text:find('Strength source at signing: LOCKED_CITY',1,true))
+   assert(text:find('Contract status: Active',1,true) and not text:find('199.999',1,true)
+    and text:find('Maturity: Turn 8',1,true) and text:find('Source at signing',1,true)
+    and text:find('Highest active Research level in the network',1,true) and text:find('LOCKED_CITY · III',1,true))
+   assert(Controls.MoreText.hidden)
+   Controls.More.click()
+   assert(not Controls.MoreText.hidden and Controls.MoreText.text:find('Gold paid: 199.999',1,true))
    assert(text:find('The Gold payment is unconfirmed. Do not confirm again',1,true)and Controls.Confirm.disabled)
    Controls.Confirm.click();assert(#sent==2)
    capitalView.failure={phase='DEBIT_CALLING_WRITE'}
@@ -135,14 +139,14 @@ class Sidebar(unittest.TestCase):
  def test_pending_domain_switch_and_synchronous_ack(self):
   ui().execute("pick(1,1);onSend=function(p)capitalView.canSign=false;capBackend.lastRequest={owner=0,city=9,token=p.Token,accepted=true};Events.GameCoreEventPublishComplete.Fire()end;Controls.Confirm.click();Controls.Confirm.click();assert(#sent==3 and Controls.Confirm.disabled)")
  def test_locked_contract_distinct_from_quote_and_errors(self):
-  ui().execute("pick(1,2);capitalView.contracts.DISTRICT_CAMPUS={mode='STABLE',stage='ACTIVE',principal=200,debited=199.999,due=8,D=2,S=3,C=4,sSourceName='LOCKED_CITY'};capitalView.domains[1].canSign=false;capitalView.domains[1].reason='CAPITAL_DOMAIN_OCCUPIED';notify();assert(Controls.Current.text:find('199.999') and Controls.Current.text:find('LOCKED_CITY') and Controls.Quote.text:find('250') and Controls.Confirm.disabled and managers.CapitalDomain.items[1].Marker.text:find('INVESTING'));local n=#sent;Controls.Confirm.click();assert(#sent==n);capitalView.stage='HELD';capitalView.reason='CAPITAL_STATE_UNKNOWN';capitalView.failure={phase='NATIVE_DEBIT'};notify();assert(Controls.Current.text:find('PAUSE_DEBIT'))")
+  ui().execute("pick(1,2);capitalView.contracts.DISTRICT_CAMPUS={mode='STABLE',stage='ACTIVE',principal=200,debited=199.999,due=8,D=2,S=3,C=1.25,safe=277.5,sSourceName='LOCKED_CITY'};capitalView.domains[1].canSign=false;capitalView.domains[1].reason='CAPITAL_DOMAIN_OCCUPIED';notify();Controls.More.click();assert(not Controls.Current.text:find('199.999') and Controls.MoreText.text:find('199.999') and Controls.Current.text:find('LOCKED_CITY') and Controls.Quote.text:find('250') and Controls.Confirm.disabled and managers.CapitalDomain.items[1].Marker.text:find('INVESTING'));local n=#sent;Controls.Confirm.click();assert(#sent==n);capitalView.stage='HELD';capitalView.reason='CAPITAL_STATE_UNKNOWN';capitalView.failure={phase='NATIVE_DEBIT'};notify();assert(Controls.Current.text:find('PAUSE_DEBIT'))")
  def test_settled_venture_and_actual_credit(self):
-  ui().execute("pick(1,1);capitalView.contracts.DISTRICT_CAMPUS={mode='VENTURE',stage='SETTLED',won=false,principal=200,debited=199.999,paid=100.001,due=8,D=2,S=3,C=4};notify();assert(Controls.Current.text:find('RESULT_FAILURE') and Controls.Current.text:find('100.001') and managers.CapitalDomain.items[1].Marker.hidden)")
+  ui().execute("pick(1,1);capitalView.contracts.DISTRICT_CAMPUS={mode='VENTURE',stage='SETTLED',won=false,principal=200,debited=199.999,paid=100.001,due=8,D=2,S=3,C=4};notify();assert(Controls.Current.text:find('RESULT_FAILURE') and not Controls.Current.text:find('100.001') and Controls.MoreText.text:find('100.001') and managers.CapitalDomain.items[1].Marker.hidden)")
  def test_refresh_keeps_selection_and_domain_change_clears_mode(self):
   ui().execute("pick(2,2);Controls.Refresh.click();ack();assert(not Controls.DetailColumn.hidden and Controls.ConfirmCaption.text:find('VENTURE'));pick(1);assert(Controls.DetailColumn.hidden and Controls.Confirm.disabled);capitalView.domains={};notify();assert(Controls.ModeColumn.hidden)")
  def test_geometry_and_escape(self):
   for w,h in [(1400,900),(960,600),(820,720),(700,600),(360,600)]:
-   ui().execute(f"width={w};height={h};Events.SystemUpdateUI.Fire(7);pick(1,1);assert(Controls.Window.height+27==height);assert(Controls.DomainColumn.width==Controls.ModeColumn.width and Controls.ModeColumn.width==Controls.DetailColumn.width);assert(Controls.DetailColumn.y+Controls.DetailColumn.height+(width-16<800 and 40 or 0)==Controls.Window.height);assert(Controls.CurrentCard.y==Controls.BasisCard.y+Controls.BasisCard.height+12 and Controls.DetailScroll.height>0);assert(ContextPtr.input(inputEvent(1,27)) and not ContextPtr.hidden);assert(ContextPtr.input(inputEvent(2,27)) and ContextPtr.hidden);assert(not ContextPtr.input(inputEvent(1,27)))")
+   ui().execute(f"width={w};height={h};Events.SystemUpdateUI.Fire(7);pick(1,1);assert(Controls.Window.height+27==height);assert(Controls.DomainColumn.width==Controls.ModeColumn.width and Controls.ModeColumn.width==Controls.DetailColumn.width);assert(Controls.DetailColumn.y+Controls.DetailColumn.height+(width-16<800 and 40 or 0)==Controls.Window.height);assert(Controls.CurrentCard.hidden and Controls.QuoteCard.y==0 and Controls.ReturnsCard.y==Controls.QuoteCard.height+12 and Controls.BasisCard.y==Controls.ReturnsCard.y+Controls.ReturnsCard.height+12 and Controls.More.y==Controls.BasisCard.y+Controls.BasisCard.height+12 and Controls.DetailScroll.height>0);assert(ContextPtr.input(inputEvent(1,27)) and not ContextPtr.hidden);assert(ContextPtr.input(inputEvent(2,27)) and ContextPtr.hidden);assert(not ContextPtr.input(inputEvent(1,27)))")
  def test_narrow_navigation_and_shutdown(self):
   ui().execute("width=360;Events.SystemUpdateUI.Fire(7);pick(1,1);Controls.Back.click();assert(not Controls.ModeColumn.hidden and Controls.DetailColumn.hidden);Controls.Back.click();assert(not Controls.DomainColumn.hidden and Controls.ModeColumn.hidden);ContextPtr.shutdown();assert(ContextPtr.hidden)")
  def test_commerce_single_action_and_narrow_double_action_padding(self):
