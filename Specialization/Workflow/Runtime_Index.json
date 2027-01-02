@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1339 D0082 A0236. B640.668 installed from 67990362. Await combined Owner playtest including the revised text. See Status #b640-playtest.",
+  "source_review": "S1340 D0082 A0236. B640.668 installed from 67990362. Scoped native results and two UI findings. See Status #b640-observations.",
   "source_runtime": "B640.668 / modinfo668 develop, 322 files.",
   "tested_source_snapshot_sha256": "804416733bbe56d7f9715cfe7ac03dccbf466ef8d09e484498d0b656050fc7c1"
 }

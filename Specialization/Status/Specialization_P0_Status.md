@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1339
+Status Revision: S1340
 Implementation Build: develop B640.668 / modinfo668. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
@@ -13,14 +13,53 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Complete the [combined development playtest](Playtest_Backlog.md#current-playtest) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Objective | Review the two [B640.668 UI findings](#b640-observations) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
 | Source and installation | [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). The full development build includes the [bilingual text pass](#b640-copy). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
-| Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Await Owner feedback on the [combined B640.668 checks](Playtest_Backlog.md#current-playtest), including [archive loss](Playtest_Backlog.md#city-ownership-follow-up) if encountered. No further deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
+| Current boundary | Review only. Proposed scope covers the early waiting-window read and spacing in the empty archive chooser. No implementation, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b640-observations"></a>
+### B640.668 capacity, archive and Meaning observations (S1340)
+
+**2027-01-01 · USER_GAME_TEST_PARTIAL.** The Owner tested the [full development package](#b640-playtest) in existing campaigns. Two UI issues remain. The wait screen clears correctly, but New York's row can show the previous turn's activation. The empty archive message crowds the header. No change to gameplay, source package, installation or release status.
+
+**Evidence.** Read all 22 original images in filename order, including the two extra handover images. Verified their hashes before and after moving them to `local/legacy-workspace/Specialization/Status/Validation/Evidence/B640_Combined_20270101/`. Manifest SHA-256 `63cca9d32d60beb91a98d538e5ba342376d3de3ab81c2e1e90747e944d45265b`. `save-evidence.json` contains read-only measurements and fingerprints for three manual saves and 16 autosaves. `trace-excerpts.json` cites selected records. The three scenarios below have independent starting states.
+
+- Local B205 sessions `session-20270102T011753Z-d6e5cd` and `session-20270102T014226Z-037428` share a trace epoch. Together they retain sequences 1–261 and 1609–2260. The gap covers the archive choice and first attempted mission. The native log directory dates from a later launch at 18:53:08 MST. The later process provides a specific comparison only.
+- Each original segment contains 19 retained error entries from fact delivery and binding. Collection time cannot date their origin. The trace print budget and bounded treasury samples preclude an all-clear for unobserved callbacks. All seven captured capacity replies succeeded, and all 25 city detail applications reported READY. No repeat of the [presentation size error](#b634-presentation) in these segments.
+
+**Capacity and Boston · images 1–5.** New York returned as Commerce IV with zero assigned and active. The first view showed five cities, 12/22 allocated and 10 free. One confirmed assignment changed that to 13/22 and nine free. Image 2 shows the empty wait screen. Image 3 shows the automatic refill, but New York still has one turn to wait. Image 4 shows the two-line counter tooltip and governor source. Boston's three network rows fit, with two paid sources and local Industry IV at zero cost.
+
+The [window](../../Mod/UI/ManagementCapacityPreview.lua) sent its one read at local turn begin (209–210). Gameplay returned New York at 1 assigned, 0 effective and 0 active (216), and the window received it (219). The [capacity tick](../../Mod/ManagementCapacity.lua) then advanced 0 → 1 (224), notified consumers (228) and published the summary (230). The HUD received revision 3 (251). There was no second list request through 261. This is an early successful read, distinct from [B632's timeouts](#b632-observations). Local replay of this order with the real window and Gameplay capacity handler kept the row at 0 through 12 publications. Reopening or placing the read after the tick showed 1 with the same 13/22 total. For review, use a current-turn completion signal for the waiting read. Preserve drafts, close cancellation and the single submission.
+
+**Expedition · images 6–7.** The [empty chooser](../../Mod/UI/ExpeditionSpyWindow.xml) starts its feedback at the top of the list, close to the title and left track. Chinese 休眠 breaks across the line. Give the empty state its own inset and separate the two sentences. Keep the list, footer and optional assignment unchanged. Image 7 shows an available People mission and the Wake icon, without a start result.
+
+The same team stayed at (19,11). AutoSave 0034 records archive loss at revision 14. By AutoSave 0035 the saved ledger is still on turn 34, the source is Cincinnati, and the team is idle at revision 17 with no start, deadline or added completion. The next save records start 35, due 37 and owned Sleep (revision 20). Cincinnati gained Egypt / PEOPLE on 37 and Persia / PEOPLE on 42. New Orleans retained its prior Egypt entry from 13. This supports [archive reassignment](../Design/Culture.md#来源易主与重新挂靠) and correct credit. The duration of unassigned sleep and the exact order of the first clicks remain unknown.
+
+- [Gate](../../Mod/ExpeditionSpyGate.lua) has no rebind cooldown. In a local replay, binding, preparing and declining an unissued Sleep request took three revisions and left the same idle state. The next successful owned start took three more. A previously sleeping unit started immediately without taking ownership. Awake and Hold both started when permitted and both returned idle when denied. The saved unit matches Awake at the two surrounding boundaries. Neither boundary records the activity at the click. A denial is plausible, supported by [earlier native examples](../Reports/Technical/Native_Engine_Observations.md#7-units-spies-and-production), but unconfirmed here.
+- In later session `session-20270102T015833Z-006402`, the same team after travel had a different unit ID. Turn 47 sequences 763, 766 and 770 show preparation, existing Sleep (38434027) and a running task due on 49 with no new sleep request or ownership. This rules out a general prohibition on starting while asleep. No forced wake or automatic retry proposed.
+
+**Meaning · images 8–22.** New Orleans had two themed Writings in Oxford. Turn 9 allocation rose from 3 to 4 with 3 effective (2193, 2197). Early turn 10 still read 3 (2211–2213). [Owner activation](../../Mod/CityProgressionStore.lua) advanced capacity to 4 (2216, 2219), and the later city view read 4 (2240). Oxford showed Science 8 → 20, Culture 8 → 12, Faith 16 → 28 and Food 0 → 12. Tourism stayed at 14. The Food tooltip credited Meaning. The saved [city effect parts](../../Mod/CultureMeaningModel.lua) agree with those four additions.
+
+| Owner turn shown | Future Tech progress | Future Civic progress | Faith balance | New Orleans stored Food |
+|---|---:|---:|---:|---:|
+| 8 | 1225.895 | 108.398 | 632.906 | 27.512 |
+| 9 | 1451.043 | 142.313 | 693.703 | 33.512 |
+| 10, first effective IV | 1676.191 | 176.227 | 754.500 | 39.512 |
+| 11 | 1910.047 | 213.793 | 828.500 | 51.512 |
+
+The saved ledger and progress identify the owner turn. AutoSave 0009–0011 contain the turn 8–10 ledgers. B640.668-3 contains turn 11. The two progress identifiers match the database types. The 1/256 increments agree with the progress, balances and growth remaining to the precision shown in the screenshots. Entering turns 9 and 10 gave identical increments of 225.1484375 Science, 33.9140625 Culture, 60.796875 Faith and 6 stored Food. The turn 10 snapshot already contains the seven active effect parts. Their first higher credit is visible on turn 11, with increments of 233.85546875, 37.56640625, 74 and 12. The evidence establishes which settlement included the change. It does not identify an internal engine instruction or require catch-up credit.
+
+The saved city yields account for the difference between the empire counter and credited progress. New Orleans gained 14.40234375 Science and 4 Culture after local modifiers. Baltimore lost 5.6953125 and 0.34765625. The net changes match progress exactly. Washington's additional 5.25 Science decrease accounts for the difference between the last credit and the later 228.6 display. Food needed for growth fell from 129.4 to 117.4, consistent with (54 − 30) × 0.5. No repeat of this Oxford comparison requested.
+
+**Other delivery evidence.** On the first load, city 196610 had an actual `ME_WORKS_UNKNOWN` at sequence 123, ticket 15, before load close. Meaning's last observed held count was one through 261. There is no evidence of the injected [H1](#b636-city-results) mixed-scope failure or lost income. Other observed writers ended at zero. In the separate Culture test all three network holds ended (1818 → 1851, 1956 → 1989, 2034 → 2055) and the observed delivery counts returned to zero. No global district ticket occurred in either retained segment. [B635](#b635-delivery) still needs an applicable natural sample.
+
+**Local verification.** At `a6fba126` with CPython 3.14.8 and Lupa, the focused run used the repository root and DevelopmentTests on the import path. The command was `python3 -B -m unittest test_expedition_archive test_expedition_spy_activity_integration test_expedition_task_rejection test_expedition_spy_activity_ui test_management_capacity_preview test_management_capacity test_meaning_by_work`. Initial invocation lacked the two DB variables. With both [pinned read-only inputs](../../DevelopmentTests/test_environment_assembly.py) configured, 133 tests passed. The two timing replays and five activity cases above are separate diagnostic comparisons. No runtime edits.
+
 
 <a id="b640-playtest"></a>
 ### Combined playtest installation on B640.668 (S1339)
