@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1340",
+    "status": "S1341",
     "runtime": "B640.668 / modinfo668",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Review B640.668's early capacity read and crowded empty archive message. The cause of the first mission delay after reassignment remains unconfirmed. Keep the player feedback review open. No implementation, deployment or promotion authorized.",
+  "goal": "Review the B640.668 first-list capacity plan, separate Commerce panel changes and a native unit highlight trial. The capacity icon is queued for later. The first mission delay remains unconfirmed. No implementation, deployment or promotion authorized.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### B640.668 UI review and proposed capacity fix (S1341)",
+      "reason": "Proposed first capacity read, Commerce activation and contract evidence, native highlight comparison, preserved save limits"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -155,7 +161,7 @@
       "path": "Specialization/Status/Playtest_Backlog.md",
       "kind": "section",
       "selector": "## Current playtest",
-      "reason": "B640 scoped results and remaining follow-up after UI review"
+      "reason": "B640 observations and acceptance scope after any separately approved UI work"
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -954,6 +960,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1341 B640.668 review only. Six UI images, two verified save copies, 19 observed capacity summary deliveries. CurrentGameplay 659/659. Focused UI 90/92, two fixture issues isolated. The wider historical invocation had 88 nonpasses including those two. See Status #b640-ui-review.",
     "S1340 B640.668 USER_GAME_TEST_PARTIAL. 22 original images, 19 save fingerprints, two collector segments and one later mission sample. 133 focused checks passed. The early capacity read reproduced locally. See Status #b640-observations.",
     "S1339 B640.668 full development package verified against committed source. Stable restoration and both backups checked. Native observations pending.",
     "S1338 B640.668 LOCAL_SIMULATION_PASS. CurrentGameplay 659/659, 283 focused cases and six production-panel checks with overlap. Both languages retain all prior keys and 30 headings. Extra historical comparison has 61 identical nonpassing cases by name and category. No native playtest claim.",
@@ -1089,12 +1096,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b640-observations",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b640-ui-review",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b640-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b640-observations",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b640-ui-review",
       "accepted_design": "D0082",
       "status": "USER_GAME_TEST_PARTIAL",
-      "native_validation": "B640.668. First roster and new capacity total correct. Waiting read preceded the tick. Empty archive copy crowded. Reassignment, new archive credit and Oxford settlement observed. Initial mission delay cause unknown. See #b640-observations.",
+      "native_validation": "B640.668. See #b640-observations for the initial handover, reassignment, settlement and limits. See #b640-ui-review for six more UI images and preserved before/after saves. No native result for the proposed changes.",
       "deployment": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified."
     }
   }

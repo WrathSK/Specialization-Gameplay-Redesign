@@ -10,7 +10,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1340",
+    "status": "S1341",
     "runtime": "B640.668 / modinfo668",
     "military": "D0071",
     "harbor": "D0074",
@@ -36,7 +36,7 @@
   "implementation_plan": "Specialization/Architecture/Specialization_v0.1_Architecture.md",
   "runtime_commit": "67990362daa082e8e431703c1df9c429168d5d9a",
   "current_batch": "IMPLEMENTATION_COMPLETE_AWAITING_USER",
-  "next_batch": "Review B640.668's early capacity read and crowded empty archive message. The cause of the first mission delay after reassignment remains unconfirmed. Keep the player feedback review open. No implementation, deployment or promotion authorized.",
+  "next_batch": "Review the B640.668 first-list capacity plan, separate Commerce panel changes and a native unit highlight trial. The capacity icon is queued for later. The first mission delay remains unconfirmed. No implementation, deployment or promotion authorized.",
   "manifest": "Specialization/Workflow/P0-H.json",
   "live": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified.",
   "stable": "main B528.555 / modinfo555 from PR #9 merge 0beca3138b58595bfa02749e4f5ba3662736b9e9. Previous stable B489.516 rollback verified.",
@@ -45,7 +45,7 @@
   ],
   "stale_navigation": "Historical version/build prose is not current authority; current Spec/Status and task-specific Architecture govern. B069 investigation maps and B076 inventory/validation are retrieved through the fixed Historical index; current module review provenance remains in Runtime_Index.files.",
   "deployment_authorization": "Under the Owner decision of 2026-11-08, publish on develop without deployment when local verification suffices. The 2026-11-07 grant permits autonomous development deployment within approved scope, including focused reproduction and verification, until the Owner ends it. Require locally verified, committed and pushed clean source, confirmed game exit, reviewed source and runtime hashes and receipt-bound recovery. See Specialization/Architecture/Playtest_Workflow.md. Game launch and main promotion remain separate.",
-  "context_review_status": "S1340 D0082 A0236. B640.668 installed from 67990362. Scoped native results and two UI findings. See Status #b640-observations.",
+  "context_review_status": "S1341 D0082 A0236. B640.668 installed from 67990362. Capacity plan, Commerce and native marker review, preserved archive pair. See Status #b640-ui-review.",
   "implementation_scope": {
     "v0_1": [
       "RESEARCH",

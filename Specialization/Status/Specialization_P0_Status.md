@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1340
+Status Revision: S1341
 Implementation Build: develop B640.668 / modinfo668. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
@@ -13,14 +13,64 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Review the two [B640.668 UI findings](#b640-observations) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Objective | Review the [capacity fix and UI proposals](#b640-ui-review) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
 | Source and installation | [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). The full development build includes the [bilingual text pass](#b640-copy). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
-| Current boundary | Review only. Proposed scope covers the early waiting-window read and spacing in the empty archive chooser. No implementation, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Plan only. Prioritize the first list after capacity arrival. Review the three Commerce panels and a native target highlight trial separately. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. No implementation, deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b640-ui-review"></a>
+### B640.668 UI review and proposed capacity fix (S1341)
+
+**2027-01-01 · Owner review.** The Owner requested a plan for the [early capacity read](#b640-observations), a later capacity icon and a review of the three Commerce panels and the unit highlight. The installed development package remains [B640.668](#b640-playtest). No implementation, gameplay decision, new installation, promotion or additional playtest in this checkpoint.
+
+**Evidence.** Read the six new originals in order, confirmed turns 44, 45, 45, 46, 50 and 50 on the HUD and matched all six SHA-256 digests across the move. Local archive `local/legacy-workspace/Specialization/Status/Validation/Evidence/B640_UI_20270101/`, manifest SHA-256 `ef252dca15ff00d369a4b724dc8a10d587e69401bf628207474b8b0f9300cb94`. The later session `session-20270102T015833Z-006402` covers retained B205 sequences 208–1145. It cannot fill the earlier session's missing sequences.
+
+**Expedition.** The live AutoSave 0034 and 0035 files still matched the [previous measurements](#b640-observations). Verified separate copies under `Save_Pair/`. The same team at (19,11) had lost its original archive at revision 14. The next snapshot records Cincinnati and no running mission at revision 17, with the capacity ledger still on turn 34. The following save recorded a start on turn 35. Neither preserved boundary identifies the native activity or response at the first click. Leave the cause open. No forced reproduction, cooldown, automatic wake or retry.
+
+#### Proposed first batch · capacity window
+
+**Observed order.** The first populated view after handover came from read 210, reply 219. New York was assigned 1 and effective 0. Gameplay advanced it to 1 at 224 and published at 230. The HUD consumed that summary at 251. All 19 retained tick publications across the three segments had a later HUD observation matching owner, turn, revision and both totals (2 + 8 + 9). This supports the existing publication path. Revision and 13/22 alone do not identify a completed turn.
+
+**Runtime Impact Contract · L3, T01/T02/T05/T08.**
+
+1. [Capacity](../../Mod/ManagementCapacity.lua) owns readiness. After its existing [turn or load tick](../../Mod/CityProgressionStore.lua) completes the advance, any write, invalidation and notification, include the completed game turn in the existing owner summary. Cover an already-current ledger and the normal no-ledger case. Carry the last same-owner completion through ordinary SET, governor and city-removal publications. These do not advance it. Keep this evidence session-local and independent of diagnostics. Preserve the existing tick error cause. Never advertise a failed tick as ready.
+2. [Window](../../Mod/UI/ManagementCapacityPreview.lua) owns one initial read per opening. Check an active local turn and same-owner completion for the current turn on open, local turn begin and the existing publication callback while waiting. Check independently of HUD repaint suppression. Either order must work. Until then show the wait state without old rows or controls. Consume the wait before sending one [authoritative read](../../Mod/Gameplay.lua). A normal opening after completion reads immediately.
+3. Close or shutdown cancels an unsent read. Keep the existing response token, dispatch failure and uncertain submission rules. Never replace an editable draft, resend a SET, advance capacity from UI, use a delay or poll. One scalar on the summary and one existing wait per opening. No extra city traversal, saved fields, turn listeners or idle requests. Keep the single human scope. No changes to assignments, arrival rates or effects.
+4. Prove the reported order and its inverse across the real window and handler, including load, no ledger, intervening publications, a cancelled opening, a foreign or previous summary, two same-turn changes, a pending submission and an unsaved draft. A missing completion cannot authorize a stale read. Retain explicit failure reporting. Check idle and closed publication counts. The [focused native check](Playtest_Backlog.md#current-playtest) expects New York active I on the first list with 13/22 and nine free.
+
+#### Commerce panels · separate proposed batch
+
+**Images 1–2.** Washington had potential IV and active II (441). The capital request at 442 independently reports the III requirement. The Commercialization view was reconstructed separately. One of the four assigned points arrived at 483, raising active II to III. The transient pending input at 491, ready Commercialization at 506 and active III at 520 are distinct states. The subsequent Campus selection returned 60 base Gold (527–529). [Commercialization](../../Mod/Commerce.lua) already produces a confirmed level reason and skips irrelevant inputs. The [panel](../../Mod/UI/CommercePanel.lua) displays the unused worker and reputation placeholders and five waiting rows. Its explanation lives in a detail column which cannot open without a domain row.
+
+**Level and contract access.** Keep the [existing rules](../Design/Commerce.md). Show confirmed active and required levels in the first visible column, with a short pointer to the capacity window. Commercialization and new capital contracts require III, development contracts IV. Never infer inadequate allocation from a lower active level. Reuse each producer's existing facts. The [capital](../../Mod/CapitalInvestment.lua) and [development](../../Mod/DevelopmentInvestment.lua) views should project the known active level and distinguish lost identity, pending qualification and confirmed low level. Keep unknown network, quote, payment and effect outcomes visible. Hide unread counts. Avoid extra lookups and automatic requests.
+
+**Local comparison.** The real capital service retained an active contract after the fixture reduced activation to II. It returned zero quote rows. The [sidebar](../../Mod/UI/CapitalInvestmentPanel.lua) showed the investment marker, then cleared the selected domain and hid details on click. The contract still settled. Provide a read-only path using the locked contract and its source, independent of quote availability. The [development sidebar](../../Mod/UI/DevelopmentInvestmentPanel.lua) already projects contract-only rows. At low activation it repeated the requirement and showed 0/0 for unmeasured slots. Display the requirement once. These two low-level panel comparisons are local simulations.
+
+**Presentation.** Lead with current status and the available action. Show source and actual per-turn Gold only when applicable. Group slot limits, pause order and sources separately. Keep the full formula, per-domain floor, reputation and exit rules available on demand. Preserve the original game's terminology, existing interaction order and bilingual coverage.
+
+- **Image 3.** Research quote 534 uses local depth 6, Baltimore's network-high active Research II, factor 1.25, 46.25% net over ten turns and a 52% venture success chance. Name the active level and source in quotes and contracts. Explain the existing level-I calculation when no source qualifies without naming a fictitious city. Match the two card heights after wrapping. Separate principal, gross return, net and downside. Keep negative expectation and ownership risks visible. Format approximate Gold as marked whole numbers, preserve the sign of values below one and offer the current detailed precision. Keep meaningful rates. Never round inputs, affordability checks, contract values, probabilities or receipts.
+- **Image 4.** The 540 Gold Campus quote at 654 belongs to Baltimore. It uses 15% of the lower 3,600 price among two same-tier options. The later debit and signed contract agree (678–681). Show the selected city, district, cost and +50% building Production first. Identify the pricing example separately from completion conditions. In the [district row](../../Mod/UI/DevelopmentInvestmentPanel.xml), centre the icon and measured title/status group vertically after wrapping. Try moving a short label group down about 5–7 logical pixels as a starting comparison. Verify both languages and narrow mode.
+
+**Proposed gates · L2/T08.** Exercise known II, III, IV, genuine pending, loss, open contracts without quotes, reads after a second same-turn change, precise amounts, signed losses and narrow layouts. Preserve confirmation-time validation, raw receipts and single submission. No changes to settlement, route scope, save data or random outcomes.
+
+#### Unit highlight · separate visual trial
+
+**Images 5–6 · static comparison.** Cao Bu Xing's loaded row enables action-tile highlighting with no area radius. Base `WorldView/SelectedUnit.lua` uses `SetLayerHexesArea` with named `Great_People` activation plots. Base `ArtDefs/Overlay.artdef` supplies a white `GreatPeopleBorder` with alpha 255 and width 4. [Our layer](../../Mod/UI/UnitTargetMarkers.lua) uses the same lens hash with `SetLayerHexesColoredArea` and a [custom colour](../../Mod/Data/Colors.sql). The Settler also has its water lens. These captures lack a per-plot paint receipt and do not isolate the contribution of either difference.
+
+Try the native activation-plot presentation on the same visible confirmed targets, with no area expansion or water-lens suppression. Preserve the selection, request and stale-reply boundaries. Check Settlers, crews and opt-in Builder preview, transitions to native Great People, Archaeologists and Naturalists, movement and shutdown. Compare an eligible tile under the same lens and zoom before accepting contrast. No automatic repaint loop or extra target scan. The [dedicated capacity icon](Playtest_Backlog.md#capacity-icon) stays in later polish.
+
+
+#### Checks before implementation
+
+**Local only.** On unchanged [a9d3c52f](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/a9d3c52f46f0fad1d3b3886f099e589c2faa1552), [CurrentGameplay](../../DevelopmentTests/README.md#current-gameplay-regression) passed 659/659. Local artifact `CurrentGameplay-8856f9f56eb840eba747772789af7d15/closure.json`. Replaying the real capacity handler and window again showed 0 through twelve publications after an early read, versus 1 when read after the tick. Native controls, money, world and event order were simulated. The proposed fixes have not run.
+
+The separate 92-case UI selection passed 90 with two fixture errors. [Development's old entry test](../../DevelopmentTests/test_b246_development_ui.py) omits the observer supplied by [production](../../Mod/UI/CrewProjectOrder.lua). A separate replay using the actual observer passed the entry assertions. The [marker counter](../../DevelopmentTests/test_refactor_s9c5b.py) includes one district collection read in [unit setup](../../DevelopmentTests/test_store_write_boundaries.py) and one in target collection. A scoped trace recorded one request, one paint of 32 plots and no additional target requests, scans, paints or Store writes across 1,000 idle publications. Correct the affected tests with their respective batches, keeping the assertions on production work.
+
+Invoking the entire marker test module also loaded historical refactor suites via `load_tests`. That broader invocation ran 1,030 cases with 10 failures and 78 errors, including the two above. The remaining 86 are unclassified here. Keep this result separate from the current regression and from native observations. Commands, raw results and comparison scripts are in `Local_Review/` under the archive above. The [playtest backlog](Playtest_Backlog.md#current-playtest) retains the other open checks.
 
 <a id="b640-observations"></a>
 ### B640.668 capacity, archive and Meaning observations (S1340)

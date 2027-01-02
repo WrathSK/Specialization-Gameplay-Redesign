@@ -8,14 +8,17 @@ Document Owner: Codex
 
 **[B640.668 results](Specialization_P0_Status.md#b640-observations).** The returning city was present on the first opening. One assignment took 12/22 to 13/22. The wait screen cleared old rows and refilled automatically, but New York still showed one turn to wait after the capacity tick. The counter tooltip and Boston network rows fit in the sampled Chinese UI. [Archive credit](#city-ownership-follow-up) and [Oxford settlement](#meaning-work-trial) are recorded. No immediate repeat requested.
 
+**[B640.668 UI review](Specialization_P0_Status.md#b640-ui-review).** The first proposed correction is the waiting capacity window. The empty archive spacing remains open. The original AutoSave 0034 and 0035 matched the earlier measurements. Copies in the local UI evidence archive preserve the time before and after reassignment. The cause of the first mission delay is unconfirmed. No special replay requested.
+
 **After an approved UI correction.** Preserve the original saves. Use the [current installation record](Specialization_P0_Status.md#current-authoritative-state) to check the version first.
 
 1. In `B632.660-4`, open 专业管理容量 and assign one point to New York once. Reopen during handover and leave the waiting window open. Expect five cities, 13/22, nine free and one active point on the first populated view of the new turn. Capture any stale row before reopening. Check the order of the read and the capacity tick. Never resubmit an unconfirmed allocation.
 2. Check the empty archive message for spacing and line breaks if the opportunity arises. See [archive loss](#city-ownership-follow-up). No separate Oxford, counter or Boston retest.
 3. If the mission delay recurs naturally, keep the message immediately after 开始任务 and the trace around that click. Record the turn and whether the unit had skipped, slept or just awakened. Do not force a repeat.
-
 4. During an ordinary route update on [B634 or later](Specialization_P0_Status.md#b634-presentation), check that selecting a city keeps its other details and its last confirmed charge. Note the city and turn if details disappear. Compare the network switch with the production action forecast. For an exact cost record, select the same city and left-click 专业化诊断 → 网络概况 before and after a change. Right-click 网络概况 for sources. A pending read is provisional. Reselect the city to distinguish a stale panel from a persistent mismatch.
 5. While looking at a Research city, compare the 学术总署 tooltip in the capacity window with the city details. The window should show general rules without raw markers. City details should show both Academic Tradition and the manuscript status when known. Note clipped text or missing icons in longer prompts. A screenshot is useful for visual issues, especially the first stale list or an unexpected line break. No deliberate error or repeat of the accepted Culture checks is needed.
+
+**If the corresponding UI work is approved.** With an eligible commercial city, compare active II, III and IV. Verify one clear requirement in the first column, no fake zero counts and access to locked contracts after a level drop. Check the two capital cards, Gold precision and source, plus district-row alignment in development. Compare an eligible Settler target before and after under the same water lens, zoom and map view. Switch to a Great Person and back to check cleanup.
 
 Use one [collector](../../tools/README.md#fixed-expedition-diagnostic-read-b205) before loading. On the Owner's Mac, `pj run tuner -300` allows a longer gap during reload. Keep it running until the last sample arrives. Record the turn, city and any Cheat Panel action. A prior save is sufficient for focused checks. Formal acceptance still requires a same-build new game and reload.
 
@@ -114,6 +117,9 @@ After v0.1: support for other civilizations (its own work line), seven deferred 
 4. **Local candidate.** The physical ZIP omits 18 observer files, seven panel files, two legacy Expedition files and four UI registrations. The [paired comparison](../../DevelopmentTests/README.md#local-candidate-comparison) passed without either diagnostic panel. Rerun it on the eventual delivery input. The official and HD cold starts and the complete playthrough remain open.
 
 ## Pre-release polish
+
+<a id="capacity-icon"></a>
+**Dedicated professional management capacity icon · Owner request, 2027-01-01.** Replace the borrowed Government Plaza symbol wherever it represents 专业管理容量. Cover the [22-pixel HUD and 32-pixel launch button](../../Mod/UI/ManagementCapacityPreview.xml), [Chinese and English inline text and tooltips](../../Mod/Text/ManagementCapacityPreview.sql) and any other capacity uses found in the final asset inventory. Check scale, alignment and contrast in each location. Keep actual Government Plaza references and district art intact. Separate from the [first-list correction](Specialization_P0_Status.md#b640-ui-review).
 
 **Management capacity window (专业管理容量) — appearance frozen at B545, polish before release.** On 2026-11-25 the Owner accepted the active colour and window width and closed this UI round after the B545 fixes. Further appearance work waits for a pre-release polish pass unless the Owner reports a major problem. Since B566 the window shows real capacity and commits confirmed drafts. In the polish pass, also re-check title centring across UI scales, how readable the dark-state notes are, and review the B544 `SPC_Institutions_24.dds` atlas, which B545 replaced in the window with `SPC_Level_Icons_24.dds`. Check [the 24-pixel registration](../../Mod/Data/Icons.sql) and both [manifest references](../../Mod/SpecializationP0.modinfo) before retiring it. Keep the other sizes.
 
