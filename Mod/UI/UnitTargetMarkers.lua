@@ -25,13 +25,27 @@ local function ready()
  if not sameChannel(m)then return true end
  local ok,value=pcall(m.has,m.owner,m.token);return not ok or value==true
 end
+local function markerUnit(row)
+ return row.UnitType=='UNIT_SETTLER' or row.UnitType=='UNIT_BUILDER' or P.CrewBase(row.UnitType)~=nil
+end
+-- SelectedUnit.RealizeGreatPersonLens also owns this layer. Leave a native
+-- selection's new overlay alone regardless of which selection callback ran first.
+local function nativeOverlay(u)
+ if not u then return false end
+ local row=GameInfo.Units[u:GetType()]
+ if not row or markerUnit(row)then return false end
+ local person=u:GetGreatPerson()
+ return (person and person:IsGreatPerson())
+  or (row.ExtractsArtifacts==true and u:GetArchaeology()~=nil)
+  or row.ParkCharges>0
+end
 local function clear()
  discardPending()
  local owned=ownsLayer;ownsLayer=false
  if owned then
   local cause,selectedKey=causeVersion,selection
-  local u=UI.GetHeadSelectedUnit();local row=u and GameInfo.Units[u:GetType()]
-  if causeVersion==cause and selection==selectedKey and(not row or (not row.GreatPersonClass and row.UnitType~='UNIT_NATURALIST'))then
+  local native=nativeOverlay(UI.GetHeadSelectedUnit())
+  if causeVersion==cause and selection==selectedKey and not native then
    UILens.ClearLayerHexes(layer)
    if causeVersion==cause and selection==selectedKey then UILens.ToggleLayerOff(layer)end
   end
@@ -44,7 +58,7 @@ local function eligible()
  local u=UI.GetHeadSelectedUnit()
  if not u or u:GetOwner()~=pid then return nil end
  local row=GameInfo.Units[u:GetType()]
- if row and (row.UnitType=='UNIT_SETTLER'or P.CrewBase(row.UnitType)~=nil or (builderPreview and row.UnitType=='UNIT_BUILDER'))then return u end
+ if row and markerUnit(row) and (row.UnitType~='UNIT_BUILDER' or builderPreview)then return u end
 end
 local function request(u)
  if stopped then return end
@@ -109,16 +123,16 @@ local function consume(u)
   if #plots>0 then
    UILens.ClearLayerHexes(layer)
    if not current()then return end
-   local color=UI.GetColorValue('COLOR_SPC_LEGAL_TARGET')
-   if not current()then return end
-   ownsLayer=true;UILens.SetLayerHexesColoredArea(layer,s.owner,plots,color)
+   local activation={}
+   for i,plot in ipairs(plots)do activation[i]={'Great_People',plot}end
+   ownsLayer=true;UILens.SetLayerHexesArea(layer,s.owner,{},activation)
    if not current()then return end
    UILens.ToggleLayerOn(layer)
    if not current()then return end
   end
   renderedKey=nextKey
  end
- local message=s.error or (s.mode..' purple targets='..#plots..' | unknown cities='..#(s.unknown or {}))
+ local message=s.error or (s.mode..' targets='..#plots..' | unknown cities='..#(s.unknown or {}))
  ExposedMembers.SPC_TargetMarkerStatus=message
  if message~=lastLog then
   if s.error then pcall(print,'[SPC][TARGETS] '..message)end

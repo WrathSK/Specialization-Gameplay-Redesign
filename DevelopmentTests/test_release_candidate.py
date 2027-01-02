@@ -43,8 +43,11 @@ class Manifest(unittest.TestCase):
             if '<File>' in line and not any('>' + n + '<' in line for n in candidate.OMIT):
                 self.assertIn(line, lines)
         remaining = [n.text for n in reduced.findall('./Files/File')]
-        self.assertEqual(len(remaining), 294)
+        self.assertEqual(len(remaining), 295)
         self.assertEqual(set(remaining), self.files.keys() - candidate.OMIT - {candidate.MANIFEST})
+        imports = reduced.findall("./InGameActions/ImportFiles[@id='SPCP0_Common']/File")
+        self.assertIn('UI/CommercePresentation.lua', remaining)
+        self.assertEqual([item.text for item in imports].count('UI/CommercePresentation.lua'), 1)
         self.assertIn('UI/ExpeditionSpyWindow.xml', remaining)
         self.assertIn('SelectedCityReports.lua', remaining)
         self.assertIn('Data/CultureMeaningYields.sql', remaining)

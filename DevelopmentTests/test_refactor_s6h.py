@@ -12,11 +12,21 @@ P={VERSION='S6H',IsTestPlayer=function(pid)return pid==0 end,Field=function(t,k)
 function event()local e={listeners={}};function e.Add(f)e.listeners[f]=true end;function e.Remove(f)e.listeners[f]=nil end;function e.Fire(...)for f in pairs(e.listeners)do f(...)end end;return e end
 Events=setmetatable({},{__index=function(t,k)local e=event();rawset(t,k,e);return e end})
 LuaEvents={SPC_ToggleBuilderTargets=event()}
-GameInfo={Units={[1]={UnitType='UNIT_SPC_CREW_250'},[2]={UnitType='UNIT_SETTLER'},[3]={UnitType='UNIT_GREAT_SCIENTIST',GreatPersonClass='SCIENCE'},[4]={UnitType='UNIT_BUILDER'}}}
-counts={getters=0,selected=0,layout=0,lens=0,clears=0,requests=0};requests={};queued={};plan=nil;confirmed=0;autoReply=true;turn=1;localPlayer=0;mode=1
+GameInfo={Units={[1]={UnitType='UNIT_SPC_CREW_250'},[2]={UnitType='UNIT_SETTLER'},[3]={UnitType='UNIT_GREAT_SCIENTIST'},[4]={UnitType='UNIT_BUILDER'},
+ [5]={UnitType='UNIT_NATURALIST',ParkCharges=1},[6]={UnitType='UNIT_ARCHAEOLOGIST',ExtractsArtifacts=true,ParkCharges=0},
+ [7]={UnitType='UNIT_CANADA_MOUNTIE',ParkCharges=2},[8]={UnitType='UNIT_WARRIOR',ParkCharges=0}}}
+counts={getters=0,components=0,selected=0,layout=0,lens=0,clears=0,requests=0};requests={};queued={};plan=nil;confirmed=0;autoReply=true;turn=1;localPlayer=0;mode=1
 function makeUnit(id,kind,owner)
  local u={id=id,kind=kind or 1,owner=owner or 0,x=2,y=3}
  for name,field in pairs({GetID='id',GetType='kind',GetOwner='owner',GetX='x',GetY='y'})do u[name]=function(self)counts.getters=counts.getters+1;return self[field]end end
+ function u:GetGreatPerson()
+  counts.components=counts.components+1
+  if self.kind==3 then return {IsGreatPerson=function()return true end}end
+ end
+ function u:GetArchaeology()
+  counts.components=counts.components+1
+  if self.kind==6 then return {}end
+ end
  return u
 end
 units={[7]=makeUnit(7),[8]=makeUnit(8,2),[9]=makeUnit(9,3),[10]=makeUnit(10,4),[11]=makeUnit(11,1,1)};selected=units[7]
@@ -29,7 +39,21 @@ Controls=setmetatable({},{__index=function(t,k)local c={
  SetIcon=function(self,v,n)self.icon=v;self.cell=n;if iconFailure then error('ICON_FAILURE')end end,SetToolTipString=function(self,v)self.tip=v end,
  ChangeParent=function(self,p)self.parent=p end,RegisterCallback=function(self,_,f)self.click=f end};t[k]=c;return c end})
 ContextPtr={SetInitHandler=function(_,f)init=f end,SetShutdown=function(_,f)shutdown=f end,SetUpdate=function(_,f)tick=f end,ClearUpdate=function()tick=nil end,SetHide=function()end,LookUpControl=function()if not missingParent then return parent end end}
-UILens={CreateLensLayerHash=function()return 1 end,ClearLayerHexes=function()counts.clears=counts.clears+1;if lensFailure then error('LENS_FAILURE')end end,ToggleLayerOff=function()end,SetLayerHexesColoredArea=function(_,owner,plots)counts.lens=counts.lens+1;painted=plots;if lensFailure then error('LENS_FAILURE')end end,ToggleLayerOn=function()end}
+UILens={
+ CreateLensLayerHash=function(name)assert(name=='Hex_Coloring_Great_People');return 1 end,
+ ClearLayerHexes=function(layer)assert(layer==1);counts.clears=counts.clears+1;if lensFailure then error('LENS_FAILURE')end end,
+ ToggleLayerOff=function(layer)assert(layer==1);counts.off=(counts.off or 0)+1 end,
+ ToggleLayerOn=function(layer)assert(layer==1);counts.on=(counts.on or 0)+1 end,
+ SetLayerHexesArea=function(layer,owner,area,targets)
+  assert(layer==1 and owner==0 and next(area)==nil and #targets>0)
+  local plots={}
+  for i,t in ipairs(targets)do
+   assert(#t==2 and t[1]=='Great_People' and type(t[2])=='number')
+   plots[i]=t[2]
+  end
+  counts.lens=counts.lens+1;painted=plots;activation=targets
+  if lensFailure then error('LENS_FAILURE')end
+ end}
 PlayersVisibility={[0]={IsVisible=function(_,id)return id~=999 end}}
 function clone(v)if type(v)~='table'then return v end;local n={};for k,x in pairs(v)do n[k]=clone(x)end;return n end
 function reply(p)
@@ -54,7 +78,7 @@ function reply(p)
   if p.ReplyChannel then s.PlayerActionReplies.Publish(u.owner,p,'DONE',{status='COMMITTED',kind='UNIT_ACTION',phase='CONFIRM'})else s.LastToken=p.Token;s.Snapshot='DONE'end
  end
 end
-UI={GetHeadSelectedUnit=function()counts.selected=counts.selected+1;return selected end,GetInterfaceMode=function()return mode end,GetColorValue=function()return 1 end,
+UI={GetHeadSelectedUnit=function()counts.selected=counts.selected+1;return selected end,GetInterfaceMode=function()return mode end,
  RequestPlayerOperation=function(pid,op,p)
   assert(pid==localPlayer and op==1 and p.OnStart=='SPC_P0_Request');counts.requests=counts.requests+1;requests[#requests+1]=clone(p)
   if dispatchFailure then error('DISPATCH_FAILURE')end
@@ -132,6 +156,67 @@ class Panel(unittest.TestCase):
 
 
 class Markers(unittest.TestCase):
+    def test_native_action_tiles_only_for_visible_settler_crew_and_enabled_builder(self):
+        c=ui(True)
+        c.execute('''
+          assert(counts.on==1 and counts.lens==1 and #activation==1)
+          assert(activation[1][1]=='Great_People' and activation[1][2]==10)
+          mutateReply=function(v)v.plots={{plot=12},{plot=999},{plot=4}}end
+          selected=units[8];selectedChanged()
+          assert(#activation==2 and activation[1][2]==4 and activation[2][2]==12)
+          assert(ExposedMembers.SPC_TargetMarkerStatus=='INVEST targets=2 | unknown cities=0')
+          resetCounts();selected=units[10];selectedChanged()
+          assert(counts.requests==0 and counts.lens==0 and counts.off==1)
+          LuaEvents.SPC_ToggleBuilderTargets.Fire()
+          assert(counts.requests==1 and counts.lens==1 and requests[#requests].BuilderPreview)
+          assert(activation[1][2]==4 and activation[2][2]==12)
+          resetCounts();selected.x=9;Events.UnitMoveComplete.Fire(0,10)
+          assert(counts.requests==1 and counts.lens==1 and counts.off==1)
+          resetCounts();mutateReply=function(v)v.plots={{plot=999}}end
+          selectedChanged();assert(counts.off==1 and counts.lens==0 and counts.requests==1)
+          resetCounts();idle(1000);assert(counts.components==0 and counts.lens==0 and counts.selected==0)
+        ''')
+
+    def test_deselect_clears_only_the_previously_owned_overlay(self):
+        c=ui(True)
+        c.execute('''
+          resetCounts();selected=nil;selectedChanged()
+          assert(counts.clears==1 and counts.off==1 and counts.lens==0)
+          selectedChanged();shutdown()
+          assert(counts.clears==1 and counts.off==1 and counts.requests==0)
+        ''')
+
+    def test_native_owners_keep_the_layer_and_ordinary_units_clear_it(self):
+        for kind in (3,5,6,7,8):
+            with self.subTest(kind=kind):
+                c=ui(True)
+                c.execute('''
+                  local kind='''+str(kind)+'''
+                  local native=makeUnit(20,kind)
+                  resetCounts();selected=native;selectedChanged()
+                  local expected=kind==8 and 1 or 0
+                  assert(counts.clears==expected and (counts.off or 0)==expected)
+                  assert(counts.requests==0 and counts.lens==0)
+                  assert(counts.components==(kind==6 and 2 or 1))
+                  resetCounts();idle(1000)
+                  assert(counts.components==0 and counts.selected==0 and counts.clears==0)
+                  selected=units[8];selectedChanged();assert(counts.lens==1 and counts.requests==1)
+                  -- The native callback can run before the mod receives the selection change.
+                  selected=native;resetCounts();shutdown()
+                  assert(counts.clears==expected and (counts.off or 0)==expected and tick==nil)
+                ''')
+
+    def test_reentrant_native_owner_read_cannot_clear_a_new_selection(self):
+        c=ui(True)
+        c.execute('''
+          local unit=makeUnit(20,8)
+          unit.GetGreatPerson=function()
+            selected=units[9];selectedChanged();return nil
+          end
+          resetCounts();selected=unit;selectedChanged();publish()
+          assert(counts.clears==0 and not counts.off and counts.requests==0)
+        ''')
+
     def test_sync_reply_visibility_filter_and_idle_zero_native_work(self):
         c=ui(True);c.execute("assert(counts.lens==1 and #painted==1 and painted[1]==10);resetCounts();idle(1000);assert(counts.getters==0 and counts.selected==0 and counts.requests==0 and counts.lens==0 and counts.clears==0)")
         measure('S6h_markers_idle',{'idle_publishes':1000,'scalar_ticks':1000,'unit_getters':0,'requests':0,'lens_operations':0})
@@ -158,7 +243,7 @@ class Markers(unittest.TestCase):
         c=ui(True);c.execute("lensFailure=true;selectedChanged();resetCounts();idle(1000);assert(counts.getters==0 and counts.requests==0);lensFailure=false;selectedChanged();assert(counts.lens==1);shutdown();assert(tick==nil and not next(LuaEvents.SPC_ToggleBuilderTargets.listeners));for _,e in pairs(Events)do assert(not next(e.listeners))end;resetCounts();publish();assert(counts.getters==0 and counts.requests==0)")
 
     def test_new_cause_during_lens_error_is_not_dropped_or_idle_retried(self):
-        c=ui(True);c.execute("local set=UILens.SetLayerHexesColoredArea;local once=true;UILens.SetLayerHexesColoredArea=function(...)if once then once=false;Events.CityProductionChanged.Fire(0,1);error('LENS_FAIL_WITH_NEW_CAUSE')end;return set(...)end;selectedChanged();resetCounts();publish();assert(counts.requests==1 and counts.lens==1);resetCounts();idle(1000);assert(counts.getters==0 and counts.requests==0)")
+        c=ui(True);c.execute("local set=UILens.SetLayerHexesArea;local once=true;UILens.SetLayerHexesArea=function(...)if once then once=false;Events.CityProductionChanged.Fire(0,1);error('LENS_FAIL_WITH_NEW_CAUSE')end;return set(...)end;selectedChanged();resetCounts();publish();assert(counts.requests==1 and counts.lens==1);resetCounts();idle(1000);assert(counts.getters==0 and counts.requests==0)")
 
 
 class ActualProfile:

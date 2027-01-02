@@ -174,9 +174,9 @@
       "provenance": "B124 exact four-project Claim and record-local persistence reviewed; STATIC/LOCAL pass, PT013 native pending"
     },
     "Mod/Data/Colors.sql": {
-      "sha256": "adac5b8d0599024c96d440b56b03af0d32b3e98dcfc36a753fe4a0cfe600ef0c",
-      "review_source": "Specialization/Architecture/v2/D0032_Runtime_Archaeology.md",
-      "provenance": "B076 unchanged inherited inventory"
+      "sha256": "f68513481314fea0d7a75d71c3972e0c94a03fdb82b25477da0d7b890c949308",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B643.671 · Use the native Great People action tiles for existing targets and share the overlay with native units. See Status #b643-targets."
     },
     "Mod/Data/Commerce.sql": {
       "sha256": "5c1097c1b2ba54f62afb8a5d7749a7f9c79e5f1fa279c71508f942f8628b54cf",
@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "c33d560381d8a0c809238726a702b676f200cc3255b8baabb73ec70aebfcca0d",
+      "sha256": "7f286d8f83a6291d28c945de106aae424ea888cac7186155152509f94fdfb31f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
+      "provenance": "B643.671 · Use the native Great People action tiles for existing targets and share the overlay with native units. See Status #b643-targets."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -1359,9 +1359,9 @@
       "provenance": "S0957 B447 exact site diagnostic retirement and retained City Sequence routing."
     },
     "Mod/UI/UnitTargetMarkers.lua": {
-      "sha256": "ac3132cd6e2abe2b238d3be565716515b539dc51cc1d5127bd558f9a3ce8554b",
+      "sha256": "312f22818101ba4322abe73fc26b388ef25aa30454ac539ba2f2fb8f8281826f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B625.653 release cleanup stage 3. Isolated Expedition placement and activity samples and retained native proof. S1305.",
+      "provenance": "B643.671 · Use the native Great People action tiles for existing targets and share the overlay with native units. See Status #b643-targets.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/UI/UnitTargetMarkers.xml": {
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "ea6cdb0ca32a26a306cdc99dcae3035e086f2e91f48eb5862c685282b55dc4ac",
+      "sha256": "8cee04a4c63d5334c2f5e7369369356644add28020607e90b109d1a523962478",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
+      "provenance": "B643.671 · Use the native Great People action tiles for existing targets and share the overlay with native units. See Status #b643-targets."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1728,7 +1728,7 @@
       "provenance": "B642.670 · Show qualification and signed commitments separately from new offers in the Commerce sidebars. See Status #b642-commerce."
     }
   },
-  "source_review": "S1343 D0082 A0236. B642.670 on develop. B640.668 installed from 67990362. Three Commerce sidebars separate qualification, current offers and signed terms. See Status #b642-commerce.",
-  "source_runtime": "B642.670 / modinfo670 develop, 323 files.",
-  "tested_source_snapshot_sha256": "5e8ed0cd9d6fa8c4735901c0b50b6b1c4827ba08408d141eb5ee0fa212edc053"
+  "source_review": "S1344 D0082 A0236. B643.671 on develop. B640.668 installed from 67990362. Visible targets use the native action overlay. The three approved UI changes are ready for a combined playtest. See Status #b643-targets.",
+  "source_runtime": "B643.671 / modinfo671 develop, 323 files.",
+  "tested_source_snapshot_sha256": "031679bb820c1cfdd63cbe7ca189e0406a9f7abfd66cf9a72974e5ed082879b0"
 }

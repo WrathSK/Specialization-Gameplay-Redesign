@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1343
-Implementation Build: develop B642.670 / modinfo670. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
+Status Revision: S1344
+Implementation Build: develop B643.671 / modinfo671. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -13,14 +13,29 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 
 | Area | Current state |
 |---|---|
-| Objective | Continue the [approved UI sequence](#b640-ui-review) after the [capacity window](#b641-capacity) and [Commerce panels](#b642-commerce). The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B642.670 / modinfo670](#b642-commerce) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
+| Objective | Check the [first capacity view](#b641-capacity), [Commerce panels](#b642-commerce) and [unit highlights](#b643-targets) together after a separately approved installation. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
+| Source and installation | [B643.671 / modinfo671](#b643-targets) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
-| Current boundary | The approved native target highlight trial remains. No deployment or promotion. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | The three approved UI changes are complete on develop. Await the Owner’s decision on a combined playtest. No deployment, promotion or further implementation authorized. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b643-targets"></a>
+### Native action highlights for visible unit targets (B643.671 · S1344)
+
+**2027-01-01 · Develop.** Last of the [three approved changes](#b641-capacity). Follow the [comparison of captures 5 and 6](#b640-ui-review). The visibility filter and target rules stay with their existing owners.
+
+**Runtime Impact Contract · L2, T08.** [UnitTargetMarkers](../../Mod/UI/UnitTargetMarkers.lua) now gives the native Great People layer an empty area and one named action tile per sorted visible target. The same path serves Settlers, Construction Crews and the opt-in Builder preview. The [retired custom colour](../../Mod/Data/Colors.sql) has no remaining reader. The Settler water layer, selection and request guards, target production and stale-reply handling are unchanged. No new events, scans, retries, idle reads, persisted fields or optional observers.
+
+**Sharing the layer.** Base game UI in `WorldView/SelectedUnit.lua` uses `RealizeGreatPersonLens` for Great People, artifact extraction and park placement. Neither the official nor the HD reference database has a GreatPersonClass column in Units. During cleanup of our own overlay, the UI now checks the newly selected unit's Great Person component and the native archaeology and park conditions. Both databases identify the Archaeologist, Naturalist and Canadian Mountie in the latter groups. Switching to an ordinary unit or deselecting still clears our overlay. No component check is needed for our three target modes.
+
+**Checks.** [Selection tests](../../DevelopmentTests/test_refactor_s6h.py) cover movement, clearing, hidden tiles, Builder opt-in, native transitions, reentry and shutdown. [Comparison with B361](../../DevelopmentTests/test_refactor_s9c5b.py) preserved visible targets, order, requests and lens counts across six cases. Only the historical side receives the old colour API. The 32-city fixture now counts from immediately after unit creation, which itself read the district collection once. The production path made one request, scanned once and drew 32 action tiles in one call. A further 1,000 idle cycles did no more target work. Callback reentry and faults are simulated boundary tests.
+
+**Packaging.** [B642](#b642-commerce) added one shared UI file. The [builder](../../tools/build_release_candidate.py) now expects exactly 323 development files. The [manifest check](../../DevelopmentTests/test_release_candidate.py) requires 295 retained entries plus the manifest and checks the helper's common import. All 27 exclusions are unchanged. The Development localization fixture now closes its temporary database.
+
+**Local verification.** 210/210 pre-commit checks passed, including the 56 unit and separation checks. The packaging test that requires committed input runs separately. [CurrentGameplay](../../DevelopmentTests/README.md#current-gameplay-regression) passed 697/697. Local artifact `local/refactor/CurrentGameplay-21dbcf4e5fc04ad4baa2b93406f16a24/closure.json`, tested source `031679bb820c1cfdd63cbe7ca189e0406a9f7abfd66cf9a72974e5ed082879b0`. Compare contrast on a visible legal tile at the same zoom in game. Confirm that switching units leaves the native markers intact. The [combined check](Playtest_Backlog.md#current-playtest) needs a later installation. No deployment, promotion or game launch.
 
 <a id="b642-commerce"></a>
 ### Commerce eligibility, signed terms and readable quotes (B642.670 · S1343)

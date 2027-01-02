@@ -97,7 +97,8 @@ class Package(unittest.TestCase):
  def test_controls_and_chinese_keys(self):
   s=(MOD/'UI/DevelopmentInvestmentPanel.lua').read_text();ids={x.get('ID')for x in ET.parse(MOD/'UI/DevelopmentInvestmentPanel.xml').iter()if x.get('ID')}
   self.assertTrue(set(re.findall(r'Controls\.([A-Za-z0-9_]+)',s))<=ids)
-  db=sqlite3.connect(':memory:');db.execute('create table LocalizedText(Language text,Tag text,Text text,primary key(Language,Tag))');db.executescript((MOD/'Text/DevelopmentInvestment.sql').read_text())
+  db=sqlite3.connect(':memory:');self.addCleanup(db.close)
+  db.execute('create table LocalizedText(Language text,Tag text,Text text,primary key(Language,Tag))');db.executescript((MOD/'Text/DevelopmentInvestment.sql').read_text())
   keys=set(re.findall(r"L\('([A-Z_]+)'",s))|set(re.findall(r"\{'\w+','([A-Z_]+)'\}",s))|{'SELECT_CITY','SELECT_DISTRICT'}
   for key in keys:
    if not key.endswith('_'):self.assertIsNotNone(db.execute('select Text from LocalizedText where Tag=?',('LOC_SPC_DEVELOPMENT_'+key,)).fetchone(),key)
