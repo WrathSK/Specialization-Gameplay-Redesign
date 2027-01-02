@@ -1,7 +1,7 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1344
+Status Revision: S1345
 Implementation Build: develop B643.671 / modinfo671. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
@@ -14,13 +14,22 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | Check the [first capacity view](#b641-capacity), [Commerce panels](#b642-commerce) and [unit highlights](#b643-targets) together after a separately approved installation. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B643.671 / modinfo671](#b643-targets) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
+| Source and installation | [B643.671 / modinfo671](#b643-packages) on develop. [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | B640 results | [Owner evidence](#b640-observations) confirms the Oxford settlement sequence, new archive credit, Boston layout and capacity totals. The waiting window read preceded capacity arrival. The first mission delay has no confirmed cause. [Remaining checks](Playtest_Backlog.md#current-playtest) · [Saved network states](#network-save-evidence) |
 | Current boundary | The three approved UI changes are complete on develop. Await the Owner’s decision on a combined playtest. No deployment, promotion or further implementation authorized. [Capacity icon](Playtest_Backlog.md#capacity-icon) queued for later. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b643-packages"></a>
+### Combined UI checks on both B643.671 packages (S1345)
+
+**2027-01-01 · Local verification.** Matched the tested source, tools and fixtures for the [capacity window](#b641-capacity), [Commerce panels](#b642-commerce) and [unit highlights](#b643-targets) to their respective commits. The final [B643.671 input](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/9757224b400d9c7c14381f3c3d5867052828d73a) matched all 949 files. The combined selection passed 211/211, including the packaging check requiring committed source. These checks overlap the 697 current gameplay cases.
+
+**Diagnostic isolation.** The [paired comparison](../../DevelopmentTests/README.md#local-candidate-comparison) passed 435/435 checks on each tree. The two production results matched. The temporary ZIP contained 296 of the 323 files. All 295 retained files besides the filtered manifest were byte-identical. Omissions were the existing 18 observer files, seven panel files and two legacy Expedition files. A further 41 checks on the extracted package passed for capacity, the three Commerce sidebars and target markers.
+
+**Evidence and limits.** Local record `local/refactor/B643.671-9757224b400d/verification.json` (SHA-256 `4fd2610c63daef027d925908b755cd035de72630ff50ecc8b8edc86dfdfb3219`) includes the selections, pinned database hashes, temporary test procedure and ZIP digest. No ZIP was retained or installed. The installed B640.668 still matched all 322 files. The [combined playtest](Playtest_Backlog.md#current-playtest) remains open for the first list after handover, wrapping and alignment, and contrast on the map.
 
 <a id="b643-targets"></a>
 ### Native action highlights for visible unit targets (B643.671 · S1344)

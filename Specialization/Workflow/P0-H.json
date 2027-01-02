@@ -11,7 +11,7 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1344",
+    "status": "S1345",
     "runtime": "B643.671 / modinfo671",
     "military": "D0071",
     "harbor": "D0074",
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Combined UI checks on both B643.671 packages (S1345)",
+      "reason": "The full and reduced packages produced matching results. The combined UI playtest still requires a later installation."
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -987,6 +993,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1345 B643.671 LOCAL_SIMULATION_PASS. 949 inputs matched 9757224b. Targeted 211/211. Both temporary profiles passed 435/435, plus 41/41 UI checks in the reduced tree. See Status #b643-packages.",
     "S1344 B643.671 LOCAL_SIMULATION_PASS. 210/210 pre-commit checks passed, including the 56 unit and separation checks. The packaging test that requires committed input runs separately. CurrentGameplay 697/697. See Status #b643-targets.",
     "S1343 B642.670 LOCAL_SIMULATION_PASS. 123/123 targeted checks passed, including nine new panel scenarios. CurrentGameplay 670/670. See Status #b642-commerce.",
     "S1342 B641.669 LOCAL_SIMULATION_PASS. 43/43 focused checks passed, including the two new current regression cases. CurrentGameplay 661/661. See Status #b641-capacity.",
@@ -1126,12 +1133,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b643-targets",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b643-packages",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b640-playtest",
       "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b641-capacity",
       "accepted_design": "D0082",
       "status": "LOCAL_SIMULATION_PASS",
-      "native_validation": "B640.668 only. See #b640-observations and #b640-ui-review for the prior observations and limits. Compare contrast on a visible legal tile at the same zoom in game. Confirm that switching units leaves the native markers intact.",
+      "native_validation": "B640.668 only. Check the first capacity list, Commerce layout and map contrast after an approved switch. See Playtest_Backlog.md#current-playtest.",
       "deployment": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified."
     }
   }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "review_basis": "S1344 D0082 A0236. B643.671 on develop. B640.668 installed from 67990362. Visible targets use the native action overlay. The three approved UI changes are ready for a combined playtest. See Status #b643-targets.",
+  "review_basis": "S1345 D0082 A0236. B643.671 source verified at 9757224b. B640.668 remains installed from 67990362. See Status #b643-packages.",
   "files": {
     "AGENTS.md": "da9128a2230df8c148120a9ce44b659a9417cec2fb4ce7b3e1d268f2bb2b18d2",
     "Art/Institutions/README.md": "aa2fe6b86d88bdc585349bd678c75d6f0bbec61a67267b9478721f5e94787c63",
@@ -887,7 +887,7 @@
     "Specialization/Reports/Technical/Specialization_Project_Action_Interception_and_Full_Turn.md": "44077c968acc0718eae2525124b40678786e373a1e31310c4397966b40bbdd94",
     "Specialization/Stable_Playtest.md": "d2d4270b3d4542c9e850649463e80a16a2840d3905af80209f344a8625b31b6d",
     "Specialization/Status/Playtest_Backlog.md": "e270813e04719ba8ae70fecde5487e6dc1b1e42507470430a66a6b60d15517b3",
-    "Specialization/Status/Specialization_P0_Status.md": "fd97302a9a4b2c5ecc092be531dee8a8611e39ebdc8944c6d302804f46bfe430",
+    "Specialization/Status/Specialization_P0_Status.md": "a2c10286f88aaa683f0ec4b27bef9dd0ecd12c6ab5f987d094203b55234504be",
     "Specialization/Status/Validation/README.md": "c545b4a07b4a0c3a76a7ee0be7d5c3ffb8c0483e6e98e0eeee1208c71d0e99f4",
     "Specialization/Status/Validation/Results/Refactor_Closure_History.md": "688b081f4a63fe0dada310ae176681167e6ff42ff99b94a6802ac53898b7f8b1",
     "Specialization/Status/Validation/Results/Refactor_Closure_Storage_2026-10-24.md": "47b0103d1f21c5a315ec7c8b4fe95f40bec12cbddfca0d69b65ec431ca3fa0c8",
@@ -1004,8 +1004,8 @@
     "Specialization/Status/Validation/Results/Specialization_B399_Fifth_Playtest_20261101.md": "ccdce56264f2bfa3e8b03cbaadbe5b3ad13032ac4d23263134563ad82bc035a8",
     "Specialization/Status/Validation/Results/Specialization_V01_Alpha1_Promotion.md": "c92060c06e56757f3fa0d42ae6607ba17db016f1b5c7e8722bb22b96f6053864",
     "Specialization/Status/Validation/Results/Specialization_V01_Playtest_Readiness_B266.md": "672667e6696684d62f4bd3e7c03ef18474e11fc59cbb5c2e4b5af831ddd8924f",
-    "Specialization/Workflow/Authority.json": "4800b2546e5963ceface768d2c6eef0521d92d12d9a8d879b76b3fdc70783edd",
-    "Specialization/Workflow/P0-H.json": "30faedf8e740fb9a03189e886f6ab3566e8a1b5352cbea2969a9d12ea7bd589b",
+    "Specialization/Workflow/Authority.json": "9ac26b4443b00d96365275e9436fbff655df4cbfd519f63f959a00dcb6a7ef29",
+    "Specialization/Workflow/P0-H.json": "959c14745a73441714dbf61bd31e0ed2ef0801e561c5f8ffda44f07aa7edcc85",
     "Specialization/Workflow/README.md": "ded3e81410bba33905159419c1c37fc757d507cfd091e2feb1de6da566423166",
     "Specialization/Workflow/Runtime_Index.json": "0a639b6eab1a2af6f6467d6872b15264f182594fd404d228e100a88310c41549",
     "Specialization/Workflow/context.py": "0ffff9d641a35bb6012a9882dcc7f0482bb0f27e47590151d491e20a81770a08",
