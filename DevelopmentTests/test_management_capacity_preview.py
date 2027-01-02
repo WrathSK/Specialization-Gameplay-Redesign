@@ -187,6 +187,48 @@ class PanelFixture(unittest.TestCase):
 class CapacityWindow(PanelFixture):
     """B633. Ship the same list, handover and counter behavior without diagnostics."""
 
+    def test_both_locales_keep_all_ability_headings_and_hide_city_metrics(self):
+        from test_current_localization import localized_rows
+
+        # The window extracts the card titles from the actual translated tooltips.
+        # It has no city metrics. Both Research IV slots belong to city details.
+        expected = {
+            "zh_Hans_CN": [
+                ["基础专家支持|科研指导（科研网络）", "人才培养", "跨学科研究|学以致用", "科研基础设施|学术协作（科研网络）|学术传统|洞见突破"],
+                ["基础专家支持", "文艺赞助", "时代对话|风雅熏陶", "意义延展|巨作启迪|人文考察团"],
+                ["基础专家支持", "同业制度", "商业化|资本投资", "发展投资|资产重组|商业信誉"],
+                ["基础专家支持", "专业分工", "标准化|施工队", "工程传统|工程实践|巨构工程学"],
+            ],
+            "en_US": [
+                ["Basic Specialist Support|Research Guidance (Research network)", "Scholarly Training",
+                 "Interdisciplinary Research|Applied Learning",
+                 "Research Infrastructure|Academic Exchange (Research network)|Academic Tradition|Insight Breakthrough"],
+                ["Basic Specialist Support", "Arts Patronage", "Dialogue of Eras|Cultivated Taste",
+                 "Meaning Extension|Great Works Inspiration|Humanities Expedition"],
+                ["Basic Specialist Support", "Trade Associations", "Commercialization|Capital Investment",
+                 "Development Investment|Asset Restructuring|Commercial Reputation"],
+                ["Basic Specialist Support", "Division of Labor", "Standardization|Construction Crews",
+                 "Engineering Tradition|Engineering Practice|Macro-Engineering"],
+            ],
+        }
+        manifest = ET.parse(MOD / "SpecializationP0.modinfo")
+        self.lua.execute("Events.LoadGameViewStateDone.fire()")
+        for language, strings in localized_rows(manifest, "InGameActions").items():
+            self.lua.globals().texts = self.lua.table_from(strings)
+            self.lua.execute("Controls.OpenButton.click(); reply(true, sampleView())")
+            for i, kind in enumerate(("RESEARCH", "CULTURE", "COMMERCE", "INDUSTRY"), 1):
+                slots = self.lua.globals().rows[i].slots
+                self.assertEqual(len(slots), 4)
+                for level, names in enumerate(expected[language][i - 1], 1):
+                    with self.subTest(language=language, kind=kind, level=level):
+                        slot = slots[level]
+                        actual = [slot.abilities[j].AbilityName.text for j in range(1, len(slot.abilities) + 1)]
+                        self.assertEqual(actual, names.split("|"))
+                        key = f"LOC_SPC_{kind}_INSTITUTION_{level}"
+                        body = strings[key + "_HELP"].replace("@SPC_METRIC@", "").replace("@SPC_METRIC_INSIGHT@", "")
+                        self.assertEqual(slot.Slot.tooltip, strings[key] + "[NEWLINE][NEWLINE]" + body)
+            self.lua.execute("Controls.OpenButton.click()")
+
     def test_loss_handover_and_return_use_current_roster(self):
         from test_management_capacity import capacity_request, runtime
         from test_network_details import cross
@@ -505,7 +547,7 @@ class CapacityPreview(PanelFixture):
                 self.assertIn("[ICON_DISTRICT_GOVERNMENT]", used)
                 self.assertIn("[ICON_DISTRICT_GOVERNMENT]", total)
                 self.assertEqual(space, "")
-                self.assertIn("总督点" if language == "zh_Hans_CN" else "Governor Title", source)
+                self.assertIn("总督头衔" if language == "zh_Hans_CN" else "Governor Title", source)
                 self.assertEqual(tags, {row[0] for row in db.execute(
                     "select Tag from LocalizedText where Language=? and length(Text)>0", (language,))})
 

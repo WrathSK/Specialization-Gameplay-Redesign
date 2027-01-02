@@ -10,9 +10,9 @@ from test_refactor_s9c3 import real_panel
 class Feedback(unittest.TestCase):
     def test_native_notification_contains_its_own_evidence_in_both_languages(self):
         for language, detail, route in (
-                ('zh_Hans_CN', 'C4（自第1回合，城市事实暂不可读，沿用上次）', '整个专业网络（自第1回合，商路尚未确认）'),
-                ('en_US', 'C4 (since turn 1) — City status unavailable, last result retained',
-                 'Entire specialization network (since turn 1) — Trade routes unconfirmed')):
+                ('zh_Hans_CN', 'C4（自第1回合起，城市信息待确认，暂用上次结果）', '整个专业网络（自第1回合起，贸易路线待确认）'),
+                ('en_US', 'C4 (since turn 1) — City status unavailable, showing the last result',
+                 'Entire specialization network (since turn 1) — Trade Routes unconfirmed')):
             with self.subTest(language=language):
                 l = runtime(observer=None, language=language)
                 stuck_city(l)
@@ -63,7 +63,7 @@ class Feedback(unittest.TestCase):
         """)
 
     def test_timeout_warns_once_without_polling_or_replaying(self):
-        for lang, no_repeat in [('en_US','Do not submit again'),('zh_Hans_CN','请勿重复提交')]:
+        for lang, no_repeat in [('en_US','Do not repeat the action'),('zh_Hans_CN','切勿重复操作')]:
             c = ui(translations=texts()[lang])
             c.execute("""
               autoReply=false;Controls.PrepareButton.click()

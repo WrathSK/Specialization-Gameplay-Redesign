@@ -17,7 +17,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_OCCUPIED','城中心已有平民单位，请先移开。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_CAP','已有验证团，不能再创建。点击刷新查看；完成后可结束验证。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_HELD','原型已暂停，不能继续派遣或重复创建。请回传报告；不会补造、撤退或猜测单位位置。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TEAM_CHANGED','验证团不可用或已变化。请先刷新；不要用其它单位替代。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TEAM_CHANGED','考察团已变更或暂时不可用。请重新选择该考察团。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_END_FAILED','移除未得到确认。请停止并回传报告。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_DB','验证单位数据库未加载或不符合保护配置，请停止并回传报告。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_ERROR','当前操作未完成：{1_Reason}。请停止并回传报告。'),
@@ -31,9 +31,9 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TIMING_SCOPE','第 {1_Turn} 回合读数；实际派遣由本 Mod 计时，不提交原生间谍操作。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TIMING_UNKNOWN','耗时接口未确认：{1_Reason}。停止此路径并回传；不会改走原生间谍操作或自行编造回合数。'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_STOP_HINT','创建/到达后检查双方单位是否仍在原位；接敌仍需观察。若位移、消失、捕获或暂停，请停止。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_WAIT','正在等待本次请求结果，请勿重复点击。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TIMEOUT','等待结果超时。请核对考察团状态，勿重复提交。'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_SEND_ERROR','请求结果尚未确认（{1_Error}）。请核对考察团状态，勿重复提交。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_WAIT','正在等待操作结果，请勿重复操作。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_TIMEOUT','等待结果超时。请先核对考察团状态，勿重复操作。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_SEND_ERROR','操作结果待确认（{1_Error}）。请先核对考察团状态，勿重复操作。'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_UNIT','Your Expedition #{1_ID} is at ({2_X}, {3_Y}).'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_OPEN','Expedition Report'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_TITLE','Expedition (Spy=0) — Dispatch and Coexistence'),
@@ -52,7 +52,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_EXPEDITION_GATE_OCCUPIED','Move the civilian unit out of the City Center first.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_CAP','A test Expedition already exists. Refresh the report to see it. End the test before creating another.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_HELD','Test paused. Send the report. Dispatch and creation are disabled. The test will not replace the unit, make it retreat or guess its location.'),
-('en_US','LOC_SPC_EXPEDITION_GATE_TEAM_CHANGED','The test Expedition is unavailable or has changed. Refresh first. Do not substitute another unit.'),
+('en_US','LOC_SPC_EXPEDITION_GATE_TEAM_CHANGED','The Expedition has changed or is unavailable. Select it again.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_END_FAILED','Removal could not be confirmed. Stop and send the report.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_DB','The test unit is missing or its protection settings do not match. Stop and send the report.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_ERROR','Action incomplete ({1_Reason}). Stop and send the report.'),
@@ -66,9 +66,9 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_EXPEDITION_GATE_TIMING_SCOPE','Engine estimate on turn {1_Turn}. The mod handles timing and sends no Spy travel order.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_TIMING_UNKNOWN','Could not confirm travel time ({1_Reason}). Stop and send the report. No Spy order will be sent and no travel time will be assumed.'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_STOP_HINT','After creation and arrival, check that units on both sides are still in place. Watch for enemy contact. Stop if a unit moves, disappears or is captured, or if the test pauses.'),
-('en_US','LOC_SPC_EXPEDITION_GATE_WAIT','Waiting for a reply. Do not click again.'),
-('en_US','LOC_SPC_EXPEDITION_GATE_TIMEOUT','No reply in time. Check the Expedition. Do not submit again.'),
-('en_US','LOC_SPC_EXPEDITION_GATE_SEND_ERROR','Request unconfirmed ({1_Error}). Check the Expedition. Do not submit again.'),
+('en_US','LOC_SPC_EXPEDITION_GATE_WAIT','Waiting for the result. Do not repeat the action.'),
+('en_US','LOC_SPC_EXPEDITION_GATE_TIMEOUT','The action timed out. Check the Expedition. Do not repeat the action.'),
+('en_US','LOC_SPC_EXPEDITION_GATE_SEND_ERROR','Action unconfirmed ({1_Error}). Check the Expedition. Do not repeat the action.'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_UNIT_NAME','人文考察团（验证）'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_GATE_DESCRIPTION','N1技术验证单位：非间谍，采用原生被捕撤退标志。免费测试创建；不提供正式任务或收益。'),
 ('en_US','LOC_SPC_EXPEDITION_GATE_UNIT_NAME','Humanities Expedition (Test)'),
@@ -164,8 +164,8 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 INSERT INTO LocalizedText(Language,Tag,Text) VALUES
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME','人文考察团'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NAME','Humanities Expedition'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','派遣人文考察团前往已遇见的外国主要文明。每个来源城市在同一文明首次成功完成每类任务时，各获得 1 份文化见闻。[NEWLINE][NEWLINE]考察团占用 1 个间谍名额，只执行考察任务。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','Send this unit to a foreign major civilization you have met. The first success of each mission type in that civilization earns 1 Cultural Insight for its source city.[NEWLINE][NEWLINE]Uses 1 Spy slot. The unit carries out expedition missions only.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','派往已遇见的其他主要文明，开展人文考察。每类考察首次成功时，归档城市获得1份文化见闻。各归档城市对每个文明分别计算。[NEWLINE][NEWLINE]占用1个间谍名额，只能执行考察任务。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_DESCRIPTION','Send a Humanities Expedition to other major civilizations you have met. The first success in each mission type earns the archive city 1 Cultural Insight. Each archive city counts each civilization separately.[NEWLINE][NEWLINE]Uses 1 Spy slot. Can undertake expedition missions only.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_TITLE','人文考察团报告'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_TITLE','Expedition Report'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INTRO','可查看考察团状态和前往各城市的派遣条件。派遣和开展任务请使用考察团的单位操作。'),
@@ -436,23 +436,23 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTION_ARCHIVE','选择归档城市'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTION_ARCHIVE','Choose an Archive City'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_HINT','考察团留在原地，今后的见闻归入所选城市。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_HINT','The Expedition stays in place. Future Insights go to the selected city.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_HINT','确认后，考察团留在原地。以后的文化见闻归入所选城市，已有见闻仍留在原城。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_HINT','The Expedition stays in place. Future Cultural Insights go to the selected city. Previous Insights stay in their original city.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CONFIRM','确认挂靠'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CONFIRM','Assign Expedition'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CHOOSE','请选择归档城市'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CHOOSE','Select an archive city.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_EMPTY','当前没有可挂靠的文化城市。可让考察团休眠，待有文化城市后再选择。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_EMPTY','No Culture city is available. You can put the Expedition to sleep and choose a city later.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_PARTIAL','部分城市的身份暂时无法确认。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_PARTIAL','Some cities could not be checked.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CHANGED','城市或考察团状态已变。请重新打开城市列表。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_EMPTY','暂无可挂靠的文化城市。考察团可先休眠，日后再选择归档城市。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_EMPTY','No eligible Culture city. The Expedition can sleep until you choose a new archive city.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_PARTIAL','部分城市的专业尚未确认，列表可能不完整。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_PARTIAL','Some cities’ specializations are unconfirmed. The list may be incomplete.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CHANGED','城市或考察团的状态已变，请重新打开城市列表。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ARCHIVE_CHANGED','The city or Expedition has changed. Reopen the list.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTION_TRAVEL','派遣到新城市'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTION_TRAVEL','Travel to a New City'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTION_TASK','任务'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTION_TASK','Tasks'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTION_UNAVAILABLE','当前无法执行此操作，请确认考察团状态与所选目标。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTION_UNAVAILABLE','当前无法执行此操作，请核对考察团状态和所选目标。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTION_UNAVAILABLE','This action is unavailable for the selected Expedition or destination.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_INTRO','本批只列出已遇见外国主要文明的已揭示首都；确认时检查原生派遣条件。考察团容量与来源城绑定保持不变。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_INTRO','This batch lists only revealed capitals of met foreign major civilizations. Confirmation checks native travel eligibility; expedition capacity and source-city binding stay unchanged.'),
@@ -462,33 +462,33 @@ INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_CONFIRM','Confirm Travel'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TASK_CONFIRM','开始无奖励任务（2回合）'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TASK_CONFIRM','Start no-reward task (2 turns)'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECTION_CHANGED','所选考察团正在核对。若已切换单位，请关闭窗口，从该团的按钮重新打开。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECTION_CHANGED','正在核对所选考察团。若已切换单位，请关闭此窗口，再从相应考察团的操作栏打开。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECTION_CHANGED','Checking the selected Expedition. If you changed units, reopen this window from the new selection.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TEAM','考察团：{1}'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TEAM','Expedition: {1}'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SOURCE','来源城市：{1}'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SOURCE','Source city: {1}'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_DESTINATION','所在／目标城市：{1}'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SOURCE','归档城市：{1}'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SOURCE','Archive city: {1}'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_DESTINATION','所在城市或目的地：{1}'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_DESTINATION','Current city or destination: {1}'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_REMAINING','剩余：{1}回合'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_REMAINING','Turns remaining: {1}'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_NAME_UNKNOWN','尚未确认'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_NAME_UNKNOWN','Unconfirmed'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_ONE_SHOT','任务已结束。考察团恢复待命后，可在此城执行其他未完成的考察，或派遣至新城市。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_ONE_SHOT','The mission has ended. Once the Expedition is ready, choose another available mission here or travel to a new city.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_ONE_SHOT','考察团恢复待命后，可在本城执行其他未完成的考察任务，或派往新城市。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_ONE_SHOT','Once the Expedition is ready, choose another available mission here or travel to a new city.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_CREATED','状态：待派遣'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_CREATED','Status: Ready to travel'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_ARRIVED','状态：已抵达，可以开始任务'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_ARRIVED','Status: Arrived'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_ARRIVED','Status: Arrived, ready for a mission'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TRAVELLING','状态：派遣中'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TRAVELLING','Status: Traveling'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_PREPARING','状态：任务准备中（尚未开始计时）'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_PREPARING','Status: Preparing mission'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_PREPARING','Status: Preparing mission, timer not started'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_RUNNING','状态：任务进行中'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_RUNNING','Status: Mission in progress'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_COMPLETE','状态：考察任务已结束'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_TASK_COMPLETE','Status: Mission ended'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_HELD','状态：已暂停（状态待核对）'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_HELD','状态：已暂停，等待确认'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_HELD','Status: Paused, awaiting confirmation'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_ENDING','状态：结束中'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PHASE_ENDING','Status: Ending'),
@@ -497,9 +497,9 @@ INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
 
 -- B197: native-style sidebar presentation, no new task or reward.
 INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TRAVEL_HINT','请先选择目的地，再点击确认派遣。确认派遣前请核对行程耗时与目标城市的考察条件。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TRAVEL_HINT','Select a destination. Check travel time and available missions before confirming.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_HINT','选择任务，使用下方按钮确认开始。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TRAVEL_HINT','选择目的地，核对行程所需的回合数和当地的考察条件，再点击“确认派遣”。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TRAVEL_HINT','Select a destination. Check the travel time and local mission requirements, then select Confirm Travel.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_HINT','选择任务后，点击下方的“开始任务”。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_HINT','Choose a mission, then select Start Mission.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_NAME','考察任务'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_NAME','Expedition mission'),
@@ -507,7 +507,7 @@ INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_DETAILS','Remain in the current city for 2 turns without rewards.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_LOCATION','[ICON_LocationPip] 当前城市'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_TASK_LOCATION','[ICON_LocationPip] Current city'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_CIV_UNKNOWN','文明信息未知'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_SIDEBAR_CIV_UNKNOWN','文明待确认'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_SIDEBAR_CIV_UNKNOWN','Civilization unavailable');
 
 -- B198: native-layout labels and readable scoped failure reasons.
@@ -520,18 +520,18 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_CARD','Travel to selected city'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_DETAILS','这里显示派遣与建立联络的预计总回合数。确认派遣时将重新核对。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TRAVEL_DETAILS','The estimate includes travel and establishing contact. It is checked again when you confirm.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TIMING_UNKNOWN','预计时间暂时无法读取；确认时重新核对。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_TIMING_UNKNOWN','暂时无法预计所需回合数，确认派遣时将重新核对。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_TIMING_UNKNOWN','Travel time unavailable. It will be checked when you confirm.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PREFLIGHT_UNKNOWN','无法核对考察团或目的地。本次派遣请求未发送，请重新打开目的地列表。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PREFLIGHT_UNKNOWN','The Expedition or destination could not be verified. No travel request was sent. Reopen the destination list.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_CREATION','无法核对间谍状态，考察团已暂停。请勿重复操作，并保留游戏日志。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_CREATION','The Expedition is paused because Spy status could not be verified. Do not repeat the action. Keep the game logs.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_TARGET','目标城市已变化或无法确认，未能派遣。请重新打开目的地列表。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_TARGET','The destination changed or could not be confirmed. Open the destination list again.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_NATIVE','派遣被拒绝或结果尚未确认。请勿重复提交。请核对考察团状态并保留游戏日志。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_NATIVE','Travel was rejected or remains unconfirmed. Do not submit again. Check the Expedition and keep the game logs.'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_UNKNOWN','考察团已暂停或操作失败。请勿重复提交。请保留游戏日志以便排查。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_UNKNOWN','The Expedition is paused or the action failed. Do not submit again. Keep the game logs.');
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_PREFLIGHT_UNKNOWN','暂时无法确认考察团或目的地，尚未派遣。请重新打开目的地列表。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_PREFLIGHT_UNKNOWN','The Expedition or destination is unconfirmed. Travel has not started. Reopen the destination list.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_CREATION','无法确认间谍状态，考察团已暂停行动。请勿重复操作，建议截屏保留此提示。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_CREATION','Expedition paused. Spy status could not be verified. Do not repeat the action. Take a screenshot of this message.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_TARGET','目标城市已变或暂时无法确认，派遣未开始。请重新打开目的地列表。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_TARGET','The destination changed or is unconfirmed. Travel has not started. Reopen the destination list.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_NATIVE','派遣未获准或结果待确认。请先核对考察团状态，勿重复派遣。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_NATIVE','Travel was denied or is unconfirmed. Check the Expedition. Do not repeat the order.'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_UNKNOWN','考察团已暂停行动或操作失败。请勿重复操作，建议截屏保留此提示。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_FAILURE_UNKNOWN','The Expedition is paused or the action failed. Do not repeat the action. Take a screenshot of this message.');
 
 
 -- B199: explicit choices and mission-only relocation preview.
@@ -539,7 +539,7 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECT_CITY','请选择目的地'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECT_CITY','Select a destination.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECT_TASK','请选择任务，再确认开始。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECT_TASK','Select a mission to start.'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_SELECT_TASK','Select a mission, then confirm.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_MISSION_PREVIEW','任务预览'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_MISSION_PREVIEW','Mission Preview'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_MISSION_PREVIEW_DETAILS','抵达后可开始一次2回合的无奖励任务。'),
@@ -548,17 +548,17 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 
 -- B199: partial foreign location data is not a complete empty result.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE','地点信息未完整确认'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE','Locations awaiting confirmation'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE_TT','仅显示已确认的地点；其余地点暂时无法完整读取，不代表不存在。'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE_TT','Confirmed locations are shown here. Other locations are still being checked.');
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE','部分地点待确认'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE','Some locations unconfirmed'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE_TT','仅显示已确认的地点，列表可能不完整。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_NORMAL_LOCATIONS_INCOMPLETE_TT','Only confirmed locations are shown. The list may be incomplete.');
 
 -- B201: persistence and fresh activity recovery; no gameplay naming changes.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_ARMED','任务开始请求已保存，等待单位进入休眠'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_ARMED','Task request saved; waiting for native sleep'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_RECOVER','正在核对读档后的单位活动，不重发原生指令'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_RECOVER','Checking the Expedition after loading…'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_RECOVER','正在核对读档后的考察团状态，不会重复执行指令。'),
+ ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_RECOVER','Checking the Expedition after loading. Orders will not be repeated.'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_PERSISTENCE','考察团记录：{1}；记录代次：{2}'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_PERSISTENCE','Expedition record: {1}; generation: {2}'),
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_PERSISTENCE_ABSENT','无本批保存记录'),
@@ -571,14 +571,14 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
  ('en_US','LOC_SPC_EXPEDITION_SPY_PERSISTENCE_UNAVAILABLE','Record unavailable; capacity reserved, creation blocked');
 
 -- B202 normal training presentation.
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_TRAINING_HELP','本城文化启用等级达到四级时可训练。全国同时最多 1 支，已排队的考察团也占名额。[NEWLINE][NEWLINE]训练成本沿用间谍公式，训练次数独立累计。来源城市确认后，可选择「派遣到新城市」或「任务」。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_TRAINING_HELP','本城文化激活等级达到4级时可训练。全国同时限1支，加入生产队列即占用名额。[NEWLINE][NEWLINE]训练成本按间谍的方式计算，训练次数单独累计。归档城市确定后，可选择“派遣到新城市”或“任务”。[NEWLINE]失去归档城市后，可选择新的文化城市，也可暂时休眠。挂靠前无法派遣或执行考察任务。');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_PHASE_TRAINING','训练中（名额已保留）');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_TRAINING_HELP','Train a Humanities Expedition in a city with Culture active at Level 4. Your civilization can have 1 at a time, including queued Expeditions.[NEWLINE][NEWLINE]Training uses the Spy cost formula with a separate Expedition count. After the source city is confirmed, use Travel to a New City or Tasks.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_TRAINING_HELP','Requires Culture active at Level 4. Your civilization can have 1 Humanities Expedition at a time. Adding it to the Production queue reserves the slot.[NEWLINE][NEWLINE]Training costs are calculated as for Spies, but Expeditions are counted separately. Once the archive city is confirmed, choose Travel to a New City or Tasks.[NEWLINE]If you lose the archive city, assign another Culture city or let the Expedition sleep. It cannot travel or start a mission until assigned.');
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_SPY_PHASE_TRAINING','In training (slot reserved)');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_TRAINING_ERROR','训练或自动登记未确认：{1_Reason}。请保留此信息和游戏日志。名额仍保留，请勿重复训练。');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_SPY_TRAINING_ERROR','Training is awaiting confirmation ({1_Reason}). Do not train another Expedition. Keep the game logs. The slot remains reserved.');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_TRAINING_NATIVE_DENIED','原生生产条件未满足（例如间谍名额不足）；训练未开始，已释放本次预留。');
-INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_TRAINING_NATIVE_DENIED','Training could not start. Check the Production requirements, including available Spy slots.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_TRAINING_ERROR','训练或归档城市尚待确认（{1_Reason}）。名额已保留，请勿重复训练。建议截屏保留此提示。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_SPY_TRAINING_ERROR','Training or archive city unconfirmed ({1_Reason}). The slot is reserved. Do not train another Expedition. Take a screenshot of this message.');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('zh_Hans_CN','LOC_SPC_EXPEDITION_TRAINING_NATIVE_DENIED','尚未满足训练条件，请核对间谍名额等要求。训练未开始，预留的名额已释放。');
+INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES ('en_US','LOC_SPC_EXPEDITION_TRAINING_NATIVE_DENIED','Training could not start. Check the requirements, including available Spy slots. The reserved slot has been released.');
 
 -- B203: normal-training readiness, separate from free diagnostic creation.
 INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
@@ -586,36 +586,36 @@ INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
 ('en_US','LOC_SPC_EXPEDITION_SPY_TRAINED_COUNT','Trained Expeditions: {1_Count}/1'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_WAITING','原生姓名暂未就绪。重新选择本团或下个玩家回合会有限重试；名额与来源保留。'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_WAITING','Native name is not ready. Reselect the team or wait for the next player turn for a bounded retry. Capacity and source are retained.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_STOPPED','考察团身份尚未确认（{1_Reason}）。名额仍保留，请勿重复训练。请保留此信息。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_STOPPED','Expedition identity unconfirmed ({1_Reason}). The slot remains occupied. Do not train another Expedition. Keep this message.');
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_STOPPED','考察团身份尚未确认（{1_Reason}）。名额仍然保留，请勿重复训练。建议截屏保留此提示。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_STOPPED','Expedition identity unconfirmed ({1_Reason}). The slot is reserved. Do not train another Expedition. Take a screenshot of this message.');
 
 -- B204: one readable stage/reason, including absence of an initialized observer.
 INSERT OR REPLACE INTO LocalizedText (Language, Tag, Text) VALUES
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_NOT_STARTED','无法开始核对考察团身份。请保留此信息和游戏日志。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_NOT_STARTED','The Expedition’s identity check could not start. Keep this message and the game logs.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_NOT_OBSERVED','身份确认服务已启动，但尚未读取本团。请截图保留此状态。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_NOT_OBSERVED','The Expedition’s identity is awaiting confirmation.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_READING','正在读取本团的原生身份信息。'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_NOT_STARTED','未能开始核对考察团身份，建议截屏保留此提示。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_NOT_STARTED','The Expedition’s identity check could not start. Take a screenshot of this message.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_NOT_OBSERVED','尚未找到该考察团，建议截屏保留此提示。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_NOT_OBSERVED','The Expedition has not appeared yet. Take a screenshot of this message.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_READING','正在核对考察团身份。'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_READING','Checking the Expedition’s name…'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_PENDING','原生身份信息暂未就绪：{1_Reason}。名额与来源已保留。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_PENDING','Identity awaiting confirmation: {1_Reason}. The source and slot are reserved.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_CONFIRMING','已核对考察团姓名，正在确认来源城市。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_CONFIRMING','Confirming the Expedition’s name and source city…'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_RETRY_WAIT','本次等待已结束：{1_Reason}。重新选择本团或下个玩家回合会有限重试；名额与来源保留。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_RETRY_WAIT','Identity awaiting confirmation: {1_Reason}. Reselect the Expedition or wait until next turn. The source and slot are reserved.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNASSIGNED','游戏尚未分配原生姓名'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_PENDING','考察团身份待确认（{1_Reason}）。名额和归档城市仍然保留。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_PENDING','Expedition identity unconfirmed ({1_Reason}). The slot and archive city are reserved.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_CONFIRMING','考察团名称已确认，正在核对归档城市。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_CONFIRMING','Name confirmed. Checking the archive city…'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_RETRY_WAIT','考察团身份待确认（{1_Reason}）。重新选择考察团时或在您的下个回合将再次核对。名额和归档城市仍然保留。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_RETRY_WAIT','Expedition identity unconfirmed ({1_Reason}). The next check is on your next turn or when you reselect the Expedition. The slot and archive city remain reserved.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNASSIGNED','尚未为考察团分配名称'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNASSIGNED','name not yet assigned'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNIT','新单位尚未出现在界面读取中'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNIT','新训练的考察团尚未出现在界面中'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_UNIT','new Expedition not yet visible'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OFFMAP','暂时无法核对在途间谍的重名情况'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OFFMAP','cannot check the names of Spies in transit'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_ACK','尚未收到可靠的绑定确认；不会重复提交'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_ACK','source binding awaiting confirmation'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_RETRIES','本次会话的有限重试已用完'),
-('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_RETRIES','identity check has stopped'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_READ','原生身份读取发生异常'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OFFMAP','暂时无法核对途中间谍是否重名'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OFFMAP','cannot check Spies in transit for duplicate names'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_ACK','尚未确认归档城市，不会重复操作'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_ACK','archive city unconfirmed, no repeat order sent'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_RETRIES','本次核对已达重试次数上限'),
+('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_RETRIES','maximum number of attempts reached'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_READ','无法读取考察团的身份信息'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_READ','could not read the Expedition’s name'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OBSERVER','身份确认服务发生异常'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OBSERVER','核对考察团身份时出错'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_NAME_REASON_OBSERVER','identity check failed');
 
 -- B205 bounded diagnostic trace; never gameplay state.
@@ -633,27 +633,27 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_WORKS_NAME','Study Great Works'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_NAME','奇观巡礼'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_NAME','Wonder Pilgrimage'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_PEOPLE_TOOLTIP','考察该文明的社会生活与风俗。首次成功为来源城市取得 1 份文化见闻。[NEWLINE]目标须为该文明实际控制的现任首都。每个来源城市对该文明仅可成功一次。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_PEOPLE_TOOLTIP','Study the civilization’s customs in its current capital under its control.[NEWLINE][NEWLINE]The first successful survey earns 1 Cultural Insight for the source city. Each source city can complete it once per civilization.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_WORKS_TOOLTIP','品鉴该文明城市中的合格巨作，作品留在原处。[NEWLINE][NEWLINE]每个来源城市在同一文明首次成功采撷时，获得 1 份文化见闻。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_WORKS_TOOLTIP','Visit a city of this civilization with an eligible Great Work. Its Great Works stay in place.[NEWLINE][NEWLINE]The first successful study earns 1 Cultural Insight for the source city. Each source city can complete it once per civilization.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_TOOLTIP','巡礼该文明城市中的一座已建成奇观。[NEWLINE][NEWLINE]每个来源城市在同一文明首次成功巡礼时，获得 1 份文化见闻。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_TOOLTIP','Survey a completed Wonder in a city of this civilization.[NEWLINE][NEWLINE]Each source city earns 1 Cultural Insight for its first successful pilgrimage in this civilization.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_PEOPLE_TOOLTIP','考察该文明的社会生活与风俗。目标城市须为该文明当前控制的首都。[NEWLINE][NEWLINE]首次成功时，归档城市获得1份文化见闻。每座归档城市对每个文明仅限1次。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_PEOPLE_TOOLTIP','Study the traditions and daily life of this civilization. The target must be its current Capital and under its control.[NEWLINE][NEWLINE]The first successful survey earns the archive city 1 Cultural Insight. Each archive city can earn this Insight once per civilization.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_WORKS_TOOLTIP','品鉴目标城市的巨作，作品留在原处。城中须有至少1件符合条件的巨作。[NEWLINE][NEWLINE]首次成功时，归档城市获得1份文化见闻。每座归档城市对每个文明仅限1次。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_WORKS_TOOLTIP','Study a Great Work in the target city. The work stays in place. The city must have at least 1 eligible Great Work.[NEWLINE][NEWLINE]The first successful visit earns the archive city 1 Cultural Insight. Each archive city can earn this Insight once per civilization.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_TOOLTIP','探访目标城市中1座已建成的奇观。[NEWLINE][NEWLINE]首次成功时，归档城市获得1份文化见闻。每座归档城市对每个文明仅限1次。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_PLACES_TOOLTIP','Visit a completed Wonder in the target city.[NEWLINE][NEWLINE]The first successful pilgrimage earns the archive city 1 Cultural Insight. Each archive city can earn this Insight once per civilization.'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_AVAILABLE','可执行 · 2回合'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_AVAILABLE','Available · 2 turns'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_DONE','已完成（当前来源城对该文明已归档）'),
-('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_DONE','Already completed for this source city and civilization'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_DONE','已完成（归档城市已有该文明的此类见闻）'),
+('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_DONE','Recorded for this civilization in the archive city'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_NO_TARGET','此城没有符合条件的目标'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_NO_TARGET','No eligible target in this city'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_UNAVAILABLE','所选任务在此城不可执行或已完成。'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_UNAVAILABLE','This mission is unavailable here or has already been completed.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INSIGHTS','文化见闻：历史累计 {1_History} ｜ 当前有效 {2_Effective}'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_INSIGHTS','文化见闻：累计{1_History}份 · 有效{2_Effective}份'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_INSIGHTS','Cultural Insights: {1_History} recorded, {2_Effective} effective');
 
 -- Explicit uncertainty is not cancellation or successful completion.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_UNKNOWN','目标条件等待确认。本次检查保留当前任务资格，尚未发放文化见闻。'),
-('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_UNKNOWN','The mission target is awaiting confirmation. This check keeps its current status.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_UNKNOWN','目标条件待确认。本次任务资格仍然保留，尚未获得文化见闻。'),
+('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_UNKNOWN','Target conditions are unconfirmed. This mission is still eligible, but no Cultural Insight has been awarded yet.'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_DETAIL','诊断原因：{1_Reason}'),
 ('en_US','LOC_SPC_EXPEDITION_SPY_MISSION_FACTS_DETAIL','Diagnostic reason: {1_Reason}'),
 ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_MISSION_TARGET_UNKNOWN','目标信息待确认'),
@@ -719,19 +719,19 @@ INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
 -- B222: a clean pre-request denial leaves the team idle, not an accepted task.
 INSERT OR REPLACE INTO LocalizedText(Language,Tag,Text) VALUES
  ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED', '任务未能确认启动，已撤销此次准备；未消耗名额或发放文化见闻。可以重新选择任务。'),
- ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_DECLINED','任务未开始：游戏当前不允许进入任务状态，未开始计时或发放见闻。请保留日志，不必反复尝试。'),
+ ('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_DECLINED','考察团目前无法开始任务。尚未计时，也未获得文化见闻。请勿重复操作。'),
  ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED', 'Task startup was not confirmed; preparation was cancelled without consuming a mission allowance or awarding Cultural Insight. Select a mission again.'),
- ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_DECLINED','The Expedition could not enter its mission state. The mission did not start and no Cultural Insight was awarded.');
+ ('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_DECLINED','The Expedition cannot begin this mission now. The timer has not started and no Cultural Insight was earned. Do not repeat the action.');
 
 -- B224: idle controls remain visible when a fresh native query cannot enable them.
 INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
-('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_DENIED','原生状态暂不允许此操作；状态更新后自动刷新。'),
-('en_US','LOC_SPC_EXPEDITION_IDLE_DENIED','This action is currently unavailable.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_UNAVAILABLE','单位操作状态尚未就绪；状态更新后自动刷新。'),
-('en_US','LOC_SPC_EXPEDITION_IDLE_UNAVAILABLE','Waiting to confirm available actions.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_READ_ERROR','暂时无法读取单位操作状态；状态更新后自动刷新。'),
-('en_US','LOC_SPC_EXPEDITION_IDLE_READ_ERROR','Could not read available actions. Wait for the unit’s status to update.');
+('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_DENIED','考察团当前无法执行此操作。状态变化后将自动更新。'),
+('en_US','LOC_SPC_EXPEDITION_IDLE_DENIED','This action is unavailable. The list will refresh when the Expedition’s status changes.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_UNAVAILABLE','考察团暂未就绪。状态变化后将自动更新。'),
+('en_US','LOC_SPC_EXPEDITION_IDLE_UNAVAILABLE','The Expedition is not ready. The list will refresh when its status changes.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_IDLE_READ_ERROR','暂时无法确认可执行的操作。状态变化后将自动更新。'),
+('en_US','LOC_SPC_EXPEDITION_IDLE_READ_ERROR','Could not check available actions. The list will refresh when the Expedition’s status changes.');
 
 INSERT OR REPLACE INTO LocalizedText (Language,Tag,Text) VALUES
-('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED','Mission start was not confirmed. No opportunity was used and no Cultural Insight was awarded. Select a mission again.'),
-('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED','任务启动未获确认，本次准备已取消。未消耗任务次数或发放文化见闻。可重新选择任务。');
+('en_US','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED','The mission did not start in time. No opportunity was used and no Cultural Insight was earned. Select a mission again.'),
+('zh_Hans_CN','LOC_SPC_EXPEDITION_SPY_ACTIVITY_START_EXPIRED','未能及时确认任务开始，本次准备已取消。任务次数未消耗，未获得文化见闻。可重新选择任务。');

@@ -181,10 +181,10 @@ class Display(unittest.TestCase):
         self.assertEqual(l.eval("networkRows.items[1].lines.items[1].Level.text"), '等级 III')
         self.assertEqual(l.eval("networkRows.items[2].lines.items[1].City.text"), '本城')
         self.assertEqual(l.eval("networkNotes.items[1].Heading.text"), '贸易中心')
-        self.assertEqual(l.eval("networkNotes.items[1].Body.text"), '可供接收 2 类网络')
+        self.assertEqual(l.eval("networkNotes.items[1].Body.text"), '可供接收的网络：2类')
         tip = l.eval("networkRows.items[1].Top.tip")
-        self.assertIn('合计 +6 [ICON_Science] 科技值', tip)
-        self.assertIn('取最高 III 级', tip)
+        self.assertIn('合计+6 [ICON_Science] 科技值', tip)
+        self.assertIn('取最高等级（III级）', tip)
         self.assertIn('文化网络、科研网络', l.eval("networkNotes.items[1].Top.tip"))
 
     def test_pending_and_none(self):
@@ -193,7 +193,7 @@ class Display(unittest.TestCase):
         self.assertIn('上次确认', l.eval("networkRows.items[1].Top.tip"))
         l.execute("v.network={rows={},enabled=false,cost=0,hasRoute=false};LuaEvents.SPC_PresentationChanged()")
         self.assertFalse(l.eval("Controls.NetworkSection.hidden"))
-        self.assertEqual(l.eval("networkNotes.items[1].Empty.text"), '暂无通往己方贸易中心的商路')
+        self.assertEqual(l.eval("networkNotes.items[1].Empty.text"), '暂无通往己方贸易中心的贸易路线')
         self.assertEqual(l.eval("#networkRows.items"), 0)
 
     def test_network_change_rebuilds_and_no_change_does_not(self):

@@ -16,7 +16,7 @@ class Presentation(unittest.TestCase):
   l=display();l.execute("""
    v.potential=1;v.active=1;LuaEvents.SPC_PresentationChanged()
    assert(#rows.items==4 and rows.items[1].State.text=='当前')
-   assert(rows.items[4].State.text=='尚未建立' and rows.items[4].Top.tip:find('潜力达到 4 级后建立',1,true))
+   assert(rows.items[4].State.text=='尚未建立' and rows.items[4].Top.tip:find('专业潜力达到4级时建立',1,true))
    assert(rows.items[1].Name.color=='Gold' and rows.items[1].State.color=='Gold')
    assert(rows.items[2].Name.color=='White' and rows.items[2].Name.alpha<rows.items[1].Name.alpha)
    v.potential=4;v.active=1;LuaEvents.SPC_PresentationChanged()
@@ -28,36 +28,36 @@ class Presentation(unittest.TestCase):
   display().execute("""
    v.institutionSummary={known=true,dialogue=35,insights=6};LuaEvents.SPC_PresentationChanged()
    local tip=rows.items[3].Top.tip
-   assert(tip:find('已累计巨作旅游业绩倍率：+35%',1,true)<tip:find('风雅熏陶',1,true))
-   assert(rows.items[4].Top.tip:find('文化见闻：6 份',1,true))
+   assert(tip:find('巨作 [ICON_Tourism] 旅游业绩累计加成：+35%',1,true)<tip:find('风雅熏陶',1,true))
+   assert(rows.items[4].Top.tip:find('文化见闻：6份',1,true))
    v.institutionSummary.dialogue=0;v.institutionSummary.insights=0;LuaEvents.SPC_PresentationChanged()
-   assert(rows.items[3].Top.tip:find('倍率：+0%',1,true) and rows.items[4].Top.tip:find('文化见闻：0 份',1,true))
+   assert(rows.items[3].Top.tip:find('旅游业绩累计加成：+0%',1,true) and rows.items[4].Top.tip:find('文化见闻：0份',1,true))
   """)
  def test_unknown_is_not_zero_or_not_started_and_stale_mirror_clears_numbers(self):
   display().execute("""
    v.institutionSummary={known=true,dialogue=35,insights=6};LuaEvents.SPC_PresentationChanged()
    ExposedMembers.SPC_P0.CityPresentationView={owner=0,cityID=4,error='unknown'};LuaEvents.SPC_PresentationChanged()
    assert(rows.items[3].Top.tip:find('当前数值待确认',1,true))
-   assert(not rows.items[3].Top.tip:find('倍率：+35%',1,true) and not rows.items[3].Top.tip:find('倍率：+0%',1,true))
+   assert(not rows.items[3].Top.tip:find('旅游业绩累计加成：+35%',1,true) and not rows.items[3].Top.tip:find('旅游业绩累计加成：+0%',1,true))
    ExposedMembers.SPC_P0.CityPresentationView=v;v.specialization='RESEARCH';v.institutionSummary={known=false};LuaEvents.SPC_PresentationChanged()
    assert(rows.items[4].Top.tip:find('当前数值待确认',1,true) and not rows.items[4].Top.tip:find('尚未开始积累',1,true))
   """)
  def test_research_reputation_engineering_and_standardization(self):
   display().execute("""
    v.specialization='RESEARCH';v.institutionSummary={known=true,tradition={age=10,percent=10,nextAge=20,state='COUNTING'}};LuaEvents.SPC_PresentationChanged()
-   assert(rows.items[4].Top.tip:find('已累计 10 回合',1,true) and rows.items[4].Top.tip:find('距下一档还需 10 回合',1,true))
+   assert(rows.items[4].Top.tip:find('已累计10回合',1,true) and rows.items[4].Top.tip:find('再累计10回合可提高加成',1,true))
    v.specialization='COMMERCE';v.institutionSummary={known=true,reputation={age=21,state='COUNTING'}};LuaEvents.SPC_PresentationChanged()
-   assert(rows.items[4].Top.tip:find('信誉 21/40',1,true) and rows.items[4].Top.tip:find('四级启用时：商业化基础 [ICON_Gold] 金币在取整前提高 10.5%',1,true))
+   assert(rows.items[4].Top.tip:find('商业信誉：21/40',1,true) and rows.items[4].Top.tip:find('商业激活等级达到4级时，商业化的基础 [ICON_Gold] 金币收益在取整前提高10.5%',1,true))
    v.specialization='INDUSTRY';v.institutionSummary={known=true,engineering=2,templatesKnown=true,buildingTemplates=7,districtTemplates=3};LuaEvents.SPC_PresentationChanged()
-   assert(rows.items[3].Top.tip:find('建筑 7 项，区域 3 项',1,true))
+   assert(rows.items[3].Top.tip:find('建筑：7　区域：3',1,true))
    assert(rows.items[3].Top.tip:find('建造符合模板的区域和建筑时，+14% [ICON_Production] 生产力',1,true))
-   assert(rows.items[3].Top.tip:find('[ICON_Gold] 金币或 [ICON_Faith] 信仰值购买符合模板的建筑时，费用降低 4%。购买条件不变',1,true))
-   assert(rows.items[4].Top.tip:find('已完成研习：2 层',1,true)<rows.items[4].Top.tip:find('工程实践',1,true))
+   assert(rows.items[3].Top.tip:find('[ICON_Gold] 金币或 [ICON_Faith] 信仰值购买符合模板的建筑时，费用降低4%。购买条件不变',1,true))
+   assert(rows.items[4].Top.tip:find('已完成2次研习',1,true)<rows.items[4].Top.tip:find('工程实践',1,true))
    v.active=3;LuaEvents.SPC_PresentationChanged()
    assert(rows.items[3].Top.tip:find('建造符合模板的区域和建筑时，+10% [ICON_Production] 生产力',1,true))
-   assert(rows.items[3].Top.tip:find('[ICON_Gold] 金币或 [ICON_Faith] 信仰值购买符合模板的建筑时，费用降低 0%。购买条件不变',1,true))
-   v.active=2;LuaEvents.SPC_PresentationChanged();assert(rows.items[3].Top.tip:find('当前不提供标准化',1,true))
-   assert(rows.items[3].Top.tip:find('建筑 7 项',1,true))
+   assert(rows.items[3].Top.tip:find('[ICON_Gold] 金币或 [ICON_Faith] 信仰值购买符合模板的建筑时，费用降低0%。购买条件不变',1,true))
+   v.active=2;LuaEvents.SPC_PresentationChanged();assert(rows.items[3].Top.tip:find('暂不提供标准化加成',1,true))
+   assert(rows.items[3].Top.tip:find('本城已掌握的模板[NEWLINE]建筑：7',1,true))
   """)
  def test_metric_no_change_and_unrelated_revision_do_not_rebuild(self):
   display().execute("""
@@ -75,6 +75,27 @@ class Presentation(unittest.TestCase):
   """)
 
 class MetricPlacement(unittest.TestCase):
+ def test_research_details_keep_both_progress_values_in_each_language(self):
+  for language in ('zh_Hans_CN','en_US'):
+   with self.subTest(language=language):
+    display(language).execute('''
+    v.specialization='RESEARCH'
+    v.institutionSummary={known=true,tradition={age=10,percent=10,state='COUNTING'},
+      manuscriptKnown=true,prepared=true,manuscripts=3,reserved=1}
+    local tip=SPCInstitutionPresentation.Tooltip(4,v)
+    local function once(key,...)
+     local value=Locale.Lookup('LOC_SPC_INST_'..key,...)
+     local at=assert(tip:find(value,1,true),value)
+     assert(not tip:find(value,at+#value,true),value)
+     return at
+    end
+    local progress=once('TRADITION_VALUE',10,10)
+    local prepared=once('INSIGHT_PREPARED')
+    local manuscripts=once('INSIGHT_MANUSCRIPTS',3,1)
+    assert(progress<prepared and prepared<manuscripts)
+    assert(not tip:find('@SPC_METRIC',1,true) and not tip:find('{',1,true))
+    ''')
+
  def test_each_shipped_language_places_one_metric_at_its_slot(self):
   for language in ('zh_Hans_CN','en_US'):
    with self.subTest(language=language):
@@ -91,7 +112,7 @@ class MetricPlacement(unittest.TestCase):
      for level,row in ipairs(m.GetRows(v))do
       local help=loc[row.text]
       local tip=m.Tooltip(level,v)
-      assert(not tip:find(slot,1,true),row.text)
+      assert(not tip:find('@SPC_METRIC',1,true),row.text)
       if levels[level]then
        local at=assert(help:find(slot,1,true),row.text)
        assert(not help:find(slot,at+#slot,true),row.text)
@@ -136,13 +157,13 @@ class MetricPlacement(unittest.TestCase):
   LuaEvents.SPC_PresentationChanged()
   local history=rows.items[4]
   assert(history.Name.text=='Academic Directorate' and history.State.text=='Historical Institution')
-  assert(history.Top.tip:find('Academic Tradition at Active Level 4: +10%',1,true))
-  assert(history.Top.tip:find('Its abilities are not active.',1,true))
+  assert(history.Top.tip:find('With Research active at Level 4, this city gains +10% [ICON_Science] Science.',1,true))
+  assert(history.Top.tip:find('Its abilities are now inactive.',1,true))
   assert(rows.items[7].State.text=='Inactive')
   assert(rows.items[8].State.text=='Not yet established')
   v.active=nil;v.activeStatus='UNKNOWN';LuaEvents.SPC_PresentationChanged()
   assert(rows.items[7].State.text=='Pending')
-  assert(rows.items[7].Top.tip:find('Active Level awaiting confirmation',1,true))
+  assert(rows.items[7].Top.tip:find('Active Level pending.',1,true))
   ''')
 
  def test_reworded_help_and_missing_or_duplicate_slots_keep_the_metric_visible_once(self):

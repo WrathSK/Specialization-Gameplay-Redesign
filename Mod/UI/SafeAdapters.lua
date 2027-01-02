@@ -4,6 +4,8 @@ local sameIdentity=SPCIdentityEqual.Same
 SPCSafeAdapters={}
 function SPCSafeAdapters.New()
  local d={entries={},hooks={},closed=false}
+ -- Resolve this once, before a failed item render can take down a second lookup.
+ local unavailable=Locale.Lookup('LOC_SPC_PRODUCTION_UNAVAILABLE')
  -- Fixed UI phases only; ranks preserve different render/selection/hook orders.
  -- Declarations are copied scalar metadata, never event discovery or native facts.
  local phases={Render={},Before={},Publish={},Pulse={},Warm={},Queue={},Connect={}}
@@ -78,7 +80,7 @@ function SPCSafeAdapters.New()
   if not e then return end
   if not e.api or e.unavailable or type(e.api.Items)~='function'then
    for _,key in ipairs({'ProjectItems','UnitItems'})do for _,item in ipairs(data[key] or {})do
-    if (not e.api or e.unavailable) and e.owns(item)then item.Disabled=true;item.ToolTip='专业化界面暂不可用，请保留日志。'end
+    if (not e.api or e.unavailable) and e.owns(item)then item.Disabled=true;item.ToolTip=unavailable end
    end end
    return
   end
@@ -89,7 +91,7 @@ function SPCSafeAdapters.New()
   if not ok then
    data.ProjectItems=projects;data.UnitItems=units
    for _,key in ipairs({'ProjectItems','UnitItems'})do for _,item in ipairs(data[key] or {})do
-    if e.owns(item)then item.Disabled=true;item.ToolTip='专业化界面暂不可用，请保留日志。'end
+    if e.owns(item)then item.Disabled=true;item.ToolTip=unavailable end
    end end
   end
  end

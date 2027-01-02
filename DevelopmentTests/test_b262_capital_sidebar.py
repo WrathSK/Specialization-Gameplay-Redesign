@@ -46,7 +46,7 @@ class LocalizedCopy(unittest.TestCase):
    pick(1,2)
    assert(Controls.Quote.text:find('Principal: 250 [ICON_Gold]',1,true))
    assert(Controls.Quote.text:find('Matures on turn 10',1,true))
-   assert(Controls.Returns.text:find('Success chance: 41%',1,true))
+   assert(Controls.Returns.text:find('Chance of success: 41%',1,true))
    capitalView.contracts.DISTRICT_CAMPUS={mode='STABLE',stage='ACTIVE',
     principal=200,debited=199.999,due=8,D=2,S=3,C=4,sSourceName='LOCKED_CITY'}
    capitalView.stage='HELD'
@@ -56,11 +56,11 @@ class LocalizedCopy(unittest.TestCase):
    local text=Controls.Current.text
    assert(text:find('Contract status: Active',1,true)and text:find('Gold paid: 199.999',1,true)
     and text:find('Maturity: Turn 8',1,true)and text:find('Strength source at signing: LOCKED_CITY',1,true))
-   assert(text:find('The Gold payment is awaiting confirmation.',1,true)and Controls.Confirm.disabled)
+   assert(text:find('The Gold payment is unconfirmed. Do not confirm again',1,true)and Controls.Confirm.disabled)
    Controls.Confirm.click();assert(#sent==2)
    capitalView.failure={phase='DEBIT_CALLING_WRITE'}
    notify()
-   assert(Controls.Current.text:find('This attempt stopped before charging Gold.',1,true))
+   assert(Controls.Current.text:find('The payment record could not be confirmed. No Gold was charged.',1,true))
   """)
 
  def test_b497_reasons_stages_and_reputation_match_on_both_locales(self):

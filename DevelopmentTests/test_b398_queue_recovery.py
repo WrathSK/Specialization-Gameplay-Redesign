@@ -175,7 +175,7 @@ class QueueLocalization(unittest.TestCase):
                     and 'SPC_EngineeringStudyQueueStatus'or 'SPC_DialogueQueueStatus']
                 assert(selectList()and localeReads==0)
                 local label,help=status(0,c:GetID())
-                assert(label=='Awaiting queue'and help=='Waiting for the queue. The timer has not started.')
+                assert(label=='Awaiting queue'and help=='Waiting for the project to appear in the Production queue. The timer has not started.')
                 local reads,packets=entryReads,#uiPackets
                 projectTranslations.LOC_SPC_TIMED_QUEUE_LABEL_WAITING_TO_QUEUE='Queue request pending'
                 projectTranslations.LOC_SPC_TIMED_QUEUE_HELP_QUEUE_INSERT_PENDING='Waiting for the queue.'

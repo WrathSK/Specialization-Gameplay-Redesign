@@ -217,7 +217,7 @@ assert(#rendered.BuildingsAndDistricts[1].Buildings==2)
         select(2)
         ui.execute("""
 assert(not Controls.InstitutionHeaderGrid.hidden and #networkRows.items==3)
-assert(networkNotes.items[1].Body.text=='可供接收 3 类网络')
+assert(networkNotes.items[1].Body.text=='可供接收的网络：3类')
 for _,r in ipairs(networkRows.items)do assert(r.Cost.text=='0 [ICON_Amenities]')end
 """)
         game.execute("send('',0);drain()")
@@ -225,7 +225,7 @@ for _,r in ipairs(networkRows.items)do assert(r.Cost.text=='0 [ICON_Amenities]')
         ui.execute("""
 local action=expectAction()
 assert(action.ToolTip:find('当前没有可新增的网络') and action.ToolTip:find('0 [ICON_Amenities]',1,true))
-assert(networkNotes.items[1].Empty.text=='暂无通往己方贸易中心的商路')
+assert(networkNotes.items[1].Empty.text=='暂无通往己方贸易中心的贸易路线')
 """)
         game.execute("switch(3,1)")
         select(3)
@@ -240,7 +240,7 @@ assert(networkRows.items[1].lines.items[1].City.text=='本城')
 """)
         select(2)
         ui.execute("""
-assert(networkNotes.items[2].Body.text=='可供接收 0 类网络')
+assert(networkNotes.items[2].Body.text=='可供接收的网络：0类')
 assert(networkNotes.items[2].Top.tip:find('暂时没有'))
 """)
 
@@ -255,7 +255,7 @@ assert(Controls.NetworkSwitch:GetTextButton().text=='已暂停接收')
 """)
         select(3)
         ui.execute("""
-assert(networkNotes.items[1].Empty.text=='暂无通往己方贸易中心的商路')
+assert(networkNotes.items[1].Empty.text=='暂无通往己方贸易中心的贸易路线')
 assert(#networkRows.items==0 and #sent==0)
 """)
 
@@ -269,7 +269,7 @@ local n=resets
 b.rows[1].members[1].active=2;LuaEvents.SPC_PresentationChanged()
 assert(resets==n+1 and networkRows.items[1].lines.items[1].Level.text=='等级 II')
 b.preview={'CULTURE'};b.revision=b.revision+1;LuaEvents.SPC_PresentationChanged()
-assert(resets==n+2 and Controls.NetworkSwitch.tip:find('将开始接收 文化网络',1,true))
+assert(resets==n+2 and Controls.NetworkSwitch.tip:find('将接收文化网络',1,true))
 for i=1,30 do LuaEvents.SPC_PresentationChanged()end
 assert(resets==n+2 and #sent==0)
 """)
@@ -327,9 +327,9 @@ assert(r.lines.items[1].City.text=='本城')
         ui.execute("""
 assert(Controls.NetworkTotal.text=='-3 [ICON_Amenities] 宜居度' and #networkRows.items==3)
 local tip=expectAction().ToolTip
-assert(tip:find('暂无法预估') and not tip:find('+3',1,true))
-assert(networkNotes.items[1].Heading.text=='商路更新中')
-assert(networkNotes.items[1].Body.text=='显示上次确认的效果和代价')
+assert(tip:find('暂时无法预估效果和宜居度变化') and not tip:find('+3',1,true))
+assert(networkNotes.items[1].Heading.text=='贸易路线更新中')
+assert(networkNotes.items[1].Body.text=='显示上次确认的效果和宜居度消耗')
 """)
         game.execute("send('0,3,0,1,14;0,4,0,1,16',2);drain()")
         select(3)
@@ -370,7 +370,7 @@ local b=v.network
 assert(b.pending and b.cost==2 and b.enabled and b.rows[1].error=='CHAIR_NETWORK_PENDING')
 assert(Controls.NetworkTotal.text=='-2 [ICON_Amenities] 宜居度' and #sent==0)
 local note=networkNotes.items[#networkNotes.items]
-assert(note.Heading.text=='商路更新中' and note.Body.text=='显示上次确认的效果和代价')
+assert(note.Heading.text=='贸易路线更新中' and note.Body.text=='显示上次确认的效果和宜居度消耗')
 """)
         game.execute("""
 for id,reason in pairs(original)do
@@ -453,7 +453,7 @@ v.network={rows={},error='NOT_AVAILABLE'};s.CityPresentationView=v
 LuaEvents.SPC_PresentationChanged()
 assert(Controls.NetworkSwitch.disabled and Controls.NetworkSwitch:GetTextButton().text=='待确认')
 assert(Controls.NetworkTotal.text=='— [ICON_Amenities] 宜居度')
-assert(networkNotes.items[1].Body.text=='效果和代价尚待确认')
+assert(networkNotes.items[1].Body.text=='效果和宜居度消耗待确认')
 assert(not Controls.NetworkSection.hidden)
 """)
 

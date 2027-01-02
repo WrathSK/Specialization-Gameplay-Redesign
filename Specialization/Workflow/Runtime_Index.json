@@ -789,9 +789,9 @@
       "provenance": "S0909/B415.442 scoped O5a definition/asset review. Pinned database replay and package checks recorded; native validation pending."
     },
     "Mod/SpecializationP0.modinfo": {
-      "sha256": "25ab83e36f44d80e2307e12ceba63f39d32f5d4c1b9073173fadef2d7c682924",
+      "sha256": "fc244af1f30b13286c48e90da91077796ef9c1cb995fd9dc878bbfd9eb030ef6",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B639.667 · Advance the package to 667 with the same files and actions. See Status #b639-archive."
+      "provenance": "B640.668 · Package version only. See Status #b640-copy."
     },
     "Mod/Standardization.lua": {
       "sha256": "1977f5ecdaec6f42ea6c1ba0e6c277781de681bb8d8e7d50317c41208e3a9b15",
@@ -810,64 +810,64 @@
       "provenance": "B638.666 · Show a discount only in the building row. District rows show the construction value. See Status #b638-standardization."
     },
     "Mod/Text/ClaimProjects.sql": {
-      "sha256": "9c09ed2006193bf3154e40bc632ce214201566e8523937fce7c4546f4bec1859",
+      "sha256": "08a98ca627bd25695d5e8e817808db767c6be992487b2743179c437bb0059b5d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/Commerce.sql": {
-      "sha256": "2b4d12ee363bd274f7cd51981702de0eb882a909cd935e615e65e5fe85e56b23",
+      "sha256": "5fe7ca99560773995922a2247633d43cba9b2e7595440442cc84885c2fa14443",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/DevelopmentInvestment.sql": {
-      "sha256": "fb7382bd7a7c23664425d7bb2cc225e4a67f17e3aeb11686e09a47f23e558cb6",
+      "sha256": "034379f6eb30cc99141bd34f0697b3bd501cfb211cbb53a25a60757de1a7d52d",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B556 D0069/D0070/D0072 balance, housing and route direction or build identity; S1187."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/DialogueProjects.sql": {
-      "sha256": "f857cdf9115e5cf92a3f50339488a072ab2e2a56e68d45c2477b61131b4553fb",
+      "sha256": "ac3c498412180d48b1af3d5144a148077a1ae6a8b33acc5a0992f454147b8e9a",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1070/B509.536 Final Terra draft entries used by the Expedition window, Era Dialogue report and effect names."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/EngineeringStudy.sql": {
-      "sha256": "a0416a7b407e01c9343c49e08c58e7065679ac5bbe027cfc2db2ac459d1cd7e4",
+      "sha256": "eff0dc1cef55b97b5cef09c054a51e34fd067aa1931b6f4563d071d7e1ffa6d2",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1060/B499.526 approved Terra style applied to scoped one-turn project names and descriptions."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/ExpeditionGate.sql": {
-      "sha256": "eeef0b6e3c35017368648dce7abb494e3c886b23ff858f52247b76177ee3bb40",
+      "sha256": "26fde865b1125a29a786b1a17dd962960bdb31907d152270d396c033c8574276",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B639.667 · Clarify optional sleep and future Insight assignment in both languages. See Status #b639-archive."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/LevelBanners.sql": {
-      "sha256": "33260475fbc5f197eb0042a9692840932e4a8a9eb7cf3ed9054932089071fa9a",
+      "sha256": "51b8d972a431e0b4df74e23bdd402c757950a8467926e85c559ca89be077cb9b",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1067/B506.533 Terra tooltip wording with explicit active, potential and pre-rounding context."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/NetworkHold.sql": {
-      "sha256": "476cbc7e37a9224460d9e1f2d4d4667f6b2fe78be2db3e9230946f587810d956",
+      "sha256": "dd59c21c528be3f6faa525a32774db970e82981f0cef0c480a25ce7dfef5b8de",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B624.652 release cleanup stage 2. Made native holds and player action feedback independent of P0. S1304."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/ResearchManuscript.sql": {
-      "sha256": "d311c675bb082d8aed7b07e2e7760034c2cb1a8b0a23897e13288bf553ec9b29",
+      "sha256": "5e44f3de5f98af0c907944718e4b72281d2135d575739d85af1a0002dbb3517f",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B555 Insight Breakthrough batch 2 (automatic breakthrough and notification) or build identity; S1181."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/Restructuring.sql": {
-      "sha256": "25612b42aa92d510ba26fdc5e604da9126b000bf35204a31b265ac9c12ecdd94",
+      "sha256": "31337c01ab49210d61c70e2dbde46fecf38e1b55d69e7a418aecb760374da251",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B557 D0069/D0072 Research Network or build identity; S1188."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/TestAmerica.sql": {
-      "sha256": "6330038d5d0f04879a89bca428a142fca3c13ab5b263f00f8522c5829a6dc1cf",
+      "sha256": "3c0e62b725930b20046aae59d1213139c45caa2a304f0c05a125c2dab76248d0",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/TestText.sql": {
-      "sha256": "1d65e6cb7441d05598105973d40aedc035379b741c7f20c8a3b1c8d591b13900",
+      "sha256": "cd70674fc2b1d81e17e3271807fd6eb133d50c8c2dcb020202576a410261b7e8",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B638.666 · Clarify eligible building purchases in both languages and keep existing value parameters. See Status #b638-standardization."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Textures/SPC_Institution_Backdrops_32.dds": {
       "sha256": "d6ced03eb0a7a91717eb008269c859a5da4efe99471b80902e223aa2c0458eec",
@@ -1402,9 +1402,9 @@
       "provenance": "B546 contract audit batch 1 (visible errors, reply format checks removed) or build identity; S1157."
     },
     "Mod/UI/SafeAdapters.lua": {
-      "sha256": "98b5678badedd02a9fc7cab794035f755509ca9b3f2b7fb53396e57aba623d85",
-      "review_source": "Specialization/Historical/README.md",
-      "provenance": "B550 contract audit batch 5 (own payloads not re-validated) or build identity; S1165.",
+      "sha256": "9f292f3bd1175e267aebb22bd5773da9e0bf69c0f69edc7107656e3f2e36cd74",
+      "review_source": "Specialization/Status/Specialization_P0_Status.md",
+      "provenance": "B640.668 · Resolve the localized disabled-item message once in the production UI context. See Status #b640-copy.",
       "historical_review_source": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/36eceb2bf6d5d619783c02546a053a8c25896f33/Specialization/Status/Validation/Results/Specialization_B392_Restricted_Lua_Identity.md"
     },
     "Mod/FactChanges.lua": {
@@ -1643,14 +1643,14 @@
       "provenance": "B547 contract audit batch 2 (legacy compatibility retired) or build identity; S1159."
     },
     "Mod/Text/PackageText.xml": {
-      "sha256": "e3a7382e108cebb352c4d6daea57ec825eae516c0a05ccc4a0864d3b622708e1",
+      "sha256": "caa00e4664116afe8f85d068cf2b62ddd60ca7f4f124bbd8b2e13db0f0c54f68",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Text/PackageText_Translations.xml": {
-      "sha256": "f2a7f959ce2881019739686e3434285a379154e4c2765cd3db73fff404263ecc",
+      "sha256": "a5a3b6fa9656d3e09192d654a4e09dbc55f658628692ed49243e3e6a81b95a26",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "S1069/B508.535 Terra test scenario and mod listing bilingual names and descriptions. Top-level package text follows the installed official metadata layout."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/UI/ManagementCapacityPreview.xml": {
       "sha256": "12705c9097d9fef7531fc91331e39c4a5e9a61fb0f1b855c45c98ce4cc682c6e",
@@ -1658,14 +1658,14 @@
       "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
     },
     "Mod/UI/ManagementCapacityPreview.lua": {
-      "sha256": "a8b84941f16be304f2c8db5270eaa72a5ae6c465da20642327b077cafd01927a",
+      "sha256": "336b243efd483ccf14633d9d4b92167e27608f17e7bcaca9127c4df984a0dc80",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
+      "provenance": "B640.668 · Hide both city-specific metric slots in static help. Preserve ability headings. See Status #b640-copy."
     },
     "Mod/Text/ManagementCapacityPreview.sql": {
-      "sha256": "6d1c702b371060d95af3ff49807bf366cd24a46f58dada6ae6d8b560897aa64b",
+      "sha256": "5d75d8d2d20aea6a1bf6cf7c5fae08be03773d20b9dcc872a41e16f80d134fae",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B633.661 · Read the current capacity list on opening or local turn start, style the counter and center the network lines. See Status #b633-ui."
+      "provenance": "B640.668 · Align Chinese and English player text with the original game and existing rules. See Status #b640-copy."
     },
     "Mod/Textures/SPC_Institutions_24.dds": {
       "sha256": "8cba53829ee7265d85fd9da83ed65b0df1af5aaba4af77d908235c8a040d4a93",
@@ -1703,9 +1703,9 @@
       "provenance": "B622.650 · D0080 professional networks, selected-city projection and shared reception action. See Status #network-city-details."
     },
     "Mod/RuntimeCore.lua": {
-      "sha256": "c1452a01acf66d3fa79bc85dff354666457fdc1024ec039c68657db0ff4a1b56",
+      "sha256": "9c69f6b8bb6c4d5fd1ba38a6ed93ad40e342376ff588d99cbb6a8c4034cc45fb",
       "review_source": "Specialization/Status/Specialization_P0_Status.md",
-      "provenance": "B639.667 · Match the Gameplay version to the manifest. See Status #b639-archive."
+      "provenance": "B640.668 · Build identity only. See Status #b640-copy."
     },
     "Mod/SelectedCityReports.lua": {
       "sha256": "de8bdae555467fccf9d05f9af022dca2ff21f17c2f1299367fb21d70438d3bc4",
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1337 D0082 A0236. B639.667 installed from 8883814c. Await Owner playtest. See Status #b639-playtest.",
-  "source_runtime": "B639.667 / modinfo667 develop, 322 files.",
-  "tested_source_snapshot_sha256": "ba2b584c52a2b44c77fe9fb9c02a0ba1522ab3d943b127ec83eddab27e8cee8f"
+  "source_review": "S1338 D0082 A0236. B640.668 revises Chinese and English text using original game terminology. See Status #b640-copy. B639.667 remains installed.",
+  "source_runtime": "B640.668 / modinfo668 develop, 322 files.",
+  "tested_source_snapshot_sha256": "804416733bbe56d7f9715cfe7ac03dccbf466ef8d09e484498d0b656050fc7c1"
 }

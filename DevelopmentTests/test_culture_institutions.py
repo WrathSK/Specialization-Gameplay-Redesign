@@ -134,7 +134,7 @@ class CultureInstitutionDisplay(unittest.TestCase):
           assert(#rows.items==4 and not Controls.InstitutionContainer.hidden)
           for i,row in ipairs(rows.items)do
            assert(row.Name.text==expected[i] and row.Icon.icon==icons..i and row.Stage.text==nil)
-           assert(row.State.text==(i==4 and '当前' or '启用'))
+           assert(row.State.text==(i==4 and '当前' or '已激活'))
           end
           assert(rows.items[3].Top.tip:find('时代对话',1,true))
           assert(rows.items[4].Top.tip:find('巨作启迪',1,true))

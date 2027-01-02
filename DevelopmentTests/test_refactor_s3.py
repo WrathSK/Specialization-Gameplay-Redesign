@@ -150,13 +150,44 @@ class Readiness(unittest.TestCase):
         c.execute('for i=1,5 do publish()end');self.assertEqual(c.eval('frames'),0)
 
 class Adapters(unittest.TestCase):
+    def test_disabled_items_keep_localized_help_even_when_rendering_fails(self):
+        from test_current_localization import ET, localized_rows
+
+        manifest = ET.parse(ROOT / 'Mod/SpecializationP0.modinfo')
+        for language, strings in localized_rows(manifest, 'InGameActions').items():
+            with self.subTest(language=language):
+                message = strings['LOC_SPC_PRODUCTION_UNAVAILABLE']
+                self.assertIn('截屏' if language == 'zh_Hans_CN' else 'screenshot', message)
+                c = Context('UI')
+                c.load('UI/SafeAdapters')
+                c.execute("""
+                local text=...
+                Locale={Lookup=function(key)assert(key=='LOC_SPC_PRODUCTION_UNAVAILABLE');return text end}
+                local d=SPCSafeAdapters.New()
+                local function owns(item)return item.Type=='SPC'end
+                local broken=d.Add('constructor',owns,{},function()error('CONSTRUCTION_FAILED')end)
+                local renderer=d.Add('render',owns,{},function()
+                 return {Items=function(data)data.ProjectItems[2].ToolTip=Locale.Lookup('LOC_ITEM')end}
+                end)
+                Locale.Lookup=function()error('RENDER_LOOKUP_FAILED')end
+                for _,entry in ipairs({broken,renderer})do
+                 local data={ProjectItems={{Type='SPC'},{Type='NATIVE',ToolTip='base'}},UnitItems={{Type='SPC'}}}
+                 d.Items(entry,data)
+                 assert(data.ProjectItems[1].Disabled and data.ProjectItems[1].ToolTip==text)
+                 assert(data.UnitItems[1].Disabled and data.UnitItems[1].ToolTip==text)
+                 assert(not data.ProjectItems[2].Disabled and data.ProjectItems[2].ToolTip=='base')
+                end
+                assert(broken.errors.New:find('CONSTRUCTION_FAILED',1,true))
+                assert(renderer.errors.Items:find('RENDER_LOOKUP_FAILED',1,true))
+                """, message)
+
     def test_actual_panel_constructor_and_before_failures_preserve_native_selection(self):
         c=panel("SPCCapitalInvestmentUI.New=function()error('NEW_FAILED')end")
         c.execute("AdvanceProject({}, {Type='PROJECT_NATIVE'});assert(nativeAdvances==1);AdvanceProject({}, {Type='PROJECT_SPC_CAPITAL_INVESTMENT'});assert(nativeAdvances==1);assert(GetDataHelper().ProjectItems[1].Name=='native')")
         c=panel("SPCCapitalInvestmentUI.New=function()return {Before=function()error('BEFORE_FAILED')end}end")
         c.execute("AdvanceProject({}, {Type='PROJECT_NATIVE'});assert(nativeAdvances==1);AdvanceProject({}, {Type='PROJECT_SPC_CAPITAL_INVESTMENT'});assert(nativeAdvances==1)")
     def test_mutating_failure_restores_both_native_lists_and_blocks_exact_item(self):
-        c=Context('UI');c.load('UI/SafeAdapters');c.execute("""
+        c=Context('UI');c.execute('Locale={Lookup=function(tag)return tag end}');c.load('UI/SafeAdapters');c.execute("""
         d=SPCSafeAdapters.New();entry=d.Add('test',function(item)return item.Type=='PROJECT_SPC_TEST'end,{},function()return {Items=function(data)
          data.ProjectItems[1].Name='bad';data.UnitItems[1].Name='bad';data.ProjectItems[2]={Type='PROJECT_PARTIAL'};error('MUTATION')
         end,Before=function()error('BEFORE')end}end)
@@ -194,9 +225,9 @@ class ReviewBoundaries(unittest.TestCase):
             if newer:c.execute('newer={};ExposedMembers.SPC_TimedProjectSelection=newer')
             c.execute('api.Close()');self.assertTrue(c.eval('ExposedMembers.SPC_TimedProjectSelection==newer'if newer else'ExposedMembers.SPC_TimedProjectSelection==nil'))
     def test_failed_constructor_restores_partial_export_and_newer_close_safe(self):
-        c=Context('UI');c.load('UI/SafeAdapters');c.execute("d=SPCSafeAdapters.New();old={};ExposedMembers.Reader=old;e=d.Add('Broken',function()return false end,{'Reader'},function()ExposedMembers.Reader={};error('CONSTRUCTOR')end);assert(ExposedMembers.Reader==old);d.Close();assert(ExposedMembers.Reader==old)")
+        c=Context('UI');c.execute('Locale={Lookup=function(tag)return tag end}');c.load('UI/SafeAdapters');c.execute("d=SPCSafeAdapters.New();old={};ExposedMembers.Reader=old;e=d.Add('Broken',function()return false end,{'Reader'},function()ExposedMembers.Reader={};error('CONSTRUCTOR')end);assert(ExposedMembers.Reader==old);d.Close();assert(ExposedMembers.Reader==old)")
     def test_add_then_throw_only_disables_affected_adapter(self):
-        c=Context('UI');c.load('UI/SafeAdapters');c.execute("""
+        c=Context('UI');c.execute('Locale={Lookup=function(tag)return tag end}');c.load('UI/SafeAdapters');c.execute("""
         d=SPCSafeAdapters.New();n=0;e=d.Add('Broken',function(i)return i.Type=='SPC'end,{},function()return {Publish=function()n=n+1 end,Before=function()return true end}end)
         local ev=Events.Fault;local add=ev.Add;ev.Add=function(f)add(f);error('LATE_ADD')end
         d.Hook(Events,'Fault',e,'Publish');ev.Fire();assert(n==0 and e.unavailable and not d.Before(e,{}, {Type='SPC'}) and d.Before(e,{}, {Type='NATIVE'}));d.Close()

@@ -50,7 +50,7 @@ class Roles(unittest.TestCase):
    local raw='认领必须为唯一当前目标；队列数量=2'
    ExposedMembers.SPC_ClaimSelection[k]=raw
    local label,note=SPCTimedProjectDisplay.Text(0,id)
-   assert(label=='Confirming'and note=='Keep the claim project alone in the Production queue. Items queued: 2')
+   assert(label=='Confirming'and note=='Items in the Production queue: 2. Keep only the claim project.')
    assert(ExposedMembers.SPC_ClaimSelection[k]==raw)
    raw='启动请求失败：NATIVE_OUTCOME_UNKNOWN'
    ExposedMembers.SPC_ClaimSelection[k]=raw
@@ -103,13 +103,13 @@ class Roles(unittest.TestCase):
   assert(T.writes()==writes and uiBegins==0)
   """)
  def test_current_without_timer_is_explicitly_not_yet_timed(self):
-  v=display();v.execute("q.target=project;shared.DialogueProjects.views['0:'..c:GetID()]=nil;local text,note=SPCDialogueProjectUI.Text(0,c:GetID());assert(text=='待计时'and note:find('独占生产队列',1,true)and note:find('确认前不会完成',1,true));assert(not pending()and uiBegins==0)")
+  v=display();v.execute("q.target=project;shared.DialogueProjects.views['0:'..c:GetID()]=nil;local text,note=SPCDialogueProjectUI.Text(0,c:GetID());assert(text=='待计时'and note:find('生产队列中的唯一项目持续1个完整回合',1,true)and note:find('确认计时前，项目无法完成',1,true));assert(not pending()and uiBegins==0)")
  def test_current_active_calling_held_labels_and_reasons_remain_exact(self):
   v=display();v.execute("q.target=project;for stage,label in pairs({ACTIVE='1',CALLING='待确认',HELD='已暂停'})do shared.DialogueProjects.views['0:'..c:GetID()]={stage=stage,reason='Authoritative'};local text,note=SPCDialogueProjectUI.Text(0,c:GetID());assert(text==label and note=='Authoritative')end")
  def test_real_queued_selection_cannot_start_or_rearm_from_display(self):
   v=display();v.execute("q.target='NORMAL';uiQueueSize=2;assert(not ui.Before(c,{Type=project},true));local w=T.writes();for i=1,100 do SPCTimedProjectDisplay.Items({Owner=0,City=c,ProjectItems={{Type=project,IsCurrentProduction=false}}});pumpUI()end;assert(uiBegins==0 and uiReads==0 and T.writes()==w)")
  def test_current_multiple_queue_wait_is_text_only_not_automatic_start(self):
-  v=display();v.execute("q.target=project;uiQueueSize=2;assert(selectUI());pumpUI();assert(uiBegins==0);local text,note=SPCDialogueProjectUI.Text(0,c:GetID());assert(text=='待计时'and note:find('独占生产队列',1,true));uiQueueSize=1;idleUI(1000);assert(uiBegins==0)")
+  v=display();v.execute("q.target=project;uiQueueSize=2;assert(selectUI());pumpUI();assert(uiBegins==0);local text,note=SPCDialogueProjectUI.Text(0,c:GetID());assert(text=='待计时'and note:find('生产队列中的唯一项目持续1个完整回合',1,true));uiQueueSize=1;idleUI(1000);assert(uiBegins==0)")
  def test_unrelated_item_and_current_flag_unknown_keep_existing_roles(self):
   v=display();v.execute("shared.DialogueProjects.views['0:'..c:GetID()]={stage='HELD',reason='HeldCurrent'};local item={Type=project,ToolTip='Original'};local other={Type='NORMAL',TurnsLeft=7,Progress=8,ToolTip='Other'};SPCTimedProjectDisplay.Items({Owner=0,City=c,ProjectItems={item,other}});assert(item.TurnsLeft=='已暂停'and item.ToolTip:find('HeldCurrent',1,true));assert(other.TurnsLeft==7 and other.Progress==8 and other.ToolTip=='Other')")
  def test_original_queue_cell_wrapper_preserves_native_args_returns_and_icon_only(self):

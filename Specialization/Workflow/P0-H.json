@@ -11,14 +11,14 @@
     "shared": "D0080",
     "presentation": "D0032",
     "architecture": "A0236",
-    "status": "S1337",
-    "runtime": "B639.667 / modinfo667",
+    "status": "S1338",
+    "runtime": "B640.668 / modinfo668",
     "military": "D0071",
     "harbor": "D0074",
     "government": "D0047"
   },
   "goal_reference": "Specialization/Status/Specialization_P0_Status.md",
-  "goal": "Await Owner B639.667 playtest observations on capacity, network UI and Expedition archive loss. Review diagnostics before switching to a player package. No further deployment or promotion authorized.",
+  "goal": "Await Owner B639.667 playtest observations on capacity, network UI and Expedition archive loss. Review player feedback needs before release. Check B640 text in game only after a future approved switch. No deployment or promotion authorized.",
   "implementation_authorized": false,
   "context": [
     {
@@ -26,6 +26,12 @@
       "kind": "section",
       "selector": "## CURRENT AUTHORITATIVE STATE",
       "reason": "Current source, installed package and verified scope"
+    },
+    {
+      "path": "Specialization/Status/Specialization_P0_Status.md",
+      "kind": "section",
+      "selector": "### Player-facing text in Chinese and English (B640.668 · S1338)",
+      "reason": "Bilingual wording, projection of city metrics, production failure text and native limits."
     },
     {
       "path": "Specialization/Status/Specialization_P0_Status.md",
@@ -813,6 +819,7 @@
     }
   ],
   "dependencies": [
+    "B640. Effective localized rows serve both UI contexts. The existing production adapter resolves one localized message at construction. Only city details supply progress and manuscript values.",
     "B639. Existing Gate archive eligibility and confirmation, selected team activity and native idle actions. Archive selection shares its footer with Travel and Tasks.",
     "B637. The existing owner and target traversals report an unavailable slot with the first global refusal. District writers and bindings pass it separately to FactChanges and optional observation. Physical Dialogue exit stays with LegacyCleanup.",
     "B636. FactChanges retains receipt ownership. Aesthetic and Meaning return the requested results of one player traversal through RuntimeWork. Bindings match any Store identity using existing EffectiveFacts values. Only the same batch can use the city results.",
@@ -857,6 +864,7 @@
     "NetworkInput and NetworkBridge own contribution, offers, free/paid comparisons and confirmed views. CityProgressionStore owns the holder preference. NetworkReception owns all three A costs. ResearchChair, ResearchExchange, CultureNetwork and StandardizationEffects consume ordered facts. Production and city UI read published state."
   ],
   "old_writers": [
+    "B640. Update the effective text per language, preserving parameters and ability headings. Remove both city metric markers from capacity help. Use one localized tooltip for the two existing item failure paths.",
     "B639. The Gate alone writes the archive. No native relocation, extra dispatch or mission writer.",
     "B637. Remove the sole post-cleanup hook for the retired carrier test. Keep exact removal, readback, load cleanup, return reset and failed runner guards. No change to the Insight writer.",
     "B636. Replace blanket refusal attribution for the two independent Culture writers. Keep the aggregate outcome, original first cause, effect writers, network witnesses and coverage rules.",
@@ -891,6 +899,7 @@
     "Read current profession rules only for their own ACTIVE, identity and permanent-history requirements. Prior investment and ownership evidence is scoped in Status."
   ],
   "non_scope": [
+    "B640. No gameplay, save, diagnostic, visual layout, official name, deployment or promotion change. Player reporting remains open.",
     "B639. No voluntary switch for a bound team, automatic choice, changes to idle permissions, eligibility, history or saves.",
     "B637. No new confirmation, retry, persistence, eligibility or effect rule. No switch or promotion. The B632 global event and unavailable slot remain unobserved.",
     "B636. No departure discard, cross-batch acknowledgement, global or network confirmation change, extra lookup, retry, save change, effect change, installation or promotion.",
@@ -933,6 +942,7 @@
     "Main promotion, game launch, forced native UI refresh and unrelated refactoring."
   ],
   "validation": [
+    "S1338 B640.668 LOCAL_SIMULATION_PASS. CurrentGameplay 659/659, 283 focused cases and six production-panel checks with overlap. Both languages retain all prior keys and 30 headings. Extra historical comparison has 61 identical nonpassing cases by name and category. No native playtest claim.",
     "S1337 B639.667 temporary installation verified against committed source. Stable restoration and both backups checked. Native results pending.",
     "S1336 B639.667 LOCAL_SIMULATION_PASS. 655/655 CurrentGameplay and 137 focused checks with overlap. Cancellation, reattachment, empty list, native idle command requests and shared controls. No native game claim.",
     "S1334 B637.665 LOCAL_SIMULATION_PASS. 647/647 CurrentGameplay and 90 focused cases. Global first-cause attribution, observer isolation, new-ID loss and readback, all three candidate indices and the single-candidate path. No new native claim.",
@@ -1065,12 +1075,12 @@
       "native_validation": "NOT_RUN"
     },
     "current_checkpoint": {
-      "report": "Specialization/Status/Specialization_P0_Status.md#b639-playtest",
+      "report": "Specialization/Status/Specialization_P0_Status.md#b640-copy",
       "installed_report": "Specialization/Status/Specialization_P0_Status.md#b639-playtest",
-      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b639-playtest",
+      "owner_decision": "Specialization/Status/Specialization_P0_Status.md#b640-copy",
       "accepted_design": "D0082",
-      "status": "STATIC_CONFIRMED_TEMPORARY_DEPLOYMENT",
-      "native_validation": "USER_GAME_TEST_REQUIRED. See Playtest_Backlog.md#current-playtest and #city-ownership-follow-up.",
+      "status": "LOCAL_SIMULATION_PASS",
+      "native_validation": "B639.667 remains installed for the combined playtest. Check revised wording, line wrapping and icons after a later approved switch. See Playtest_Backlog.md#current-playtest and #v01-public-release-checklist.",
       "deployment": "B639.667 / modinfo667 temporary, 322/322 MATCH at 23e6f972523cb0941965dc11e0d65840a00532d9c8740986f2be98da4da2fe14. Receipt B639.667-8883814-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B632.660 backups verified."
     }
   }

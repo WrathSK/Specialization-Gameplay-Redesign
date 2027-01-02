@@ -88,7 +88,7 @@ class Differential(unittest.TestCase):
 
 class Registry(unittest.TestCase):
  def make(self):
-  c=Context('UI');c.load('UI/SafeAdapters');c.execute("d=SPCSafeAdapters.New();seen={};function note(x)seen[#seen+1]=x end;function create(n)return function()note('new:'..n);return {Items=function()note('items:'..n)end,Sync=function(c)assert(c=='CITY');note('sync:'..n)end,Before=function(c,item,q)note('before:'..n..':'..tostring(q));return true end}end end");return c
+  c=Context('UI');c.execute('Locale={Lookup=function(tag)return tag end}');c.load('UI/SafeAdapters');c.execute("d=SPCSafeAdapters.New();seen={};function note(x)seen[#seen+1]=x end;function create(n)return function()note('new:'..n);return {Items=function()note('items:'..n)end,Sync=function(c)assert(c=='CITY');note('sync:'..n)end,Before=function(c,item,q)note('before:'..n..':'..tostring(q));return true end}end end");return c
  def test_ranks_are_independent_of_construction_and_caller_metadata_is_detached(self):
   c=self.make();c.execute("plan={Render={80,'Sync'},Before={10,'Before',true}};local a=d.Add('A',function()return false end,{},create('a'),plan);plan.Render[1]=1;d.Add('B',function()return false end,{},create('b'),{Render={10,'Items'},Before={20,'Before'}});d.Barrier('Render',20,function()note('barrier')end);d.Render({City='CITY',ProjectItems={},UnitItems={}});assert(d.BeforeAll({}, {},function()return false end));assert(table.concat(seen,',')=='new:a,new:b,items:b,barrier,sync:a,before:a:false,before:b:nil')")
  def test_invalid_phases_ranks_methods_and_collisions_reject_before_constructor(self):

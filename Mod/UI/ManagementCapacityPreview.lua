@@ -197,7 +197,9 @@ local function buildRow(sample)
       local help = Locale.Lookup(key .. "_HELP")
       slot.InstitutionIcon:SetIcon("ICON_SPC_LEVEL_" .. sample.profession .. "_" .. level, 24)
       slot.name = Locale.Lookup(key)
-      slot.Slot:SetToolTipString(Locale.Lookup(key) .. "[NEWLINE][NEWLINE]" .. help:gsub("@SPC_METRIC@", ""))
+      -- Only city details can fill the progress and manuscript slots.
+      local description = help:gsub("@SPC_METRIC@", ""):gsub("@SPC_METRIC_INSIGHT@", "")
+      slot.Slot:SetToolTipString(slot.name .. "[NEWLINE][NEWLINE]" .. description)
       for _, name in ipairs(abilityNames(help)) do
         local ability = {}
         ContextPtr:BuildInstanceForControl("CapacityAbility", ability, slot.Abilities)

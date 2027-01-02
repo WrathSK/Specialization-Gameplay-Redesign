@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1337
-Implementation Build: develop B639.667 / modinfo667. Installed temporary B639.667 / modinfo667. Stable B528.555 / modinfo555.
+Status Revision: S1338
+Implementation Build: develop B640.668 / modinfo668. Installed temporary B639.667 / modinfo667. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -14,13 +14,33 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | Complete the [combined development playtest](Playtest_Backlog.md#current-playtest) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B639.667 / modinfo667](#b639-playtest) installed temporarily from [8883814c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8883814c5c06af131890df2c76ec47eb4835bbda). Stable main remains B528.555 / modinfo555. |
+| Source and installation | [B640.668 / modinfo668](#b640-copy) on develop. [B639.667 / modinfo667](#b639-playtest) installed temporarily from [8883814c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8883814c5c06af131890df2c76ec47eb4835bbda). Stable main remains B528.555 / modinfo555. |
 | Recovery | Active receipt `B639.667-8883814-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B632.660 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Await Owner feedback on B639.667, including [archive loss](Playtest_Backlog.md#city-ownership-follow-up). No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner feedback on B639.667, including [archive loss](Playtest_Backlog.md#city-ownership-follow-up). Review the new text in game only after a future approved switch. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b640-copy"></a>
+### Player-facing text in Chinese and English (B640.668 · S1338)
+
+**2027-01-01 · Owner direction.** Follow the original Civilization VI wording when HD differs. Use the game's terms for Settler (开拓者), Trade Route (贸易路线) and Governor Title (总督头衔). Write the Chinese text first, then match the rules and voice in English. Keep established names. Separate short introductory text from conditions, effects and current values. Preserve specific failure causes and actions that avoid duplicate orders or charges.
+
+**What changed.** Compared with B639.667, 371 existing text keys changed in at least one language. One new bilingual message covers unavailable production actions. The 372 affected keys include 364 Chinese and 253 English edits, counting the addition in each language. They cover the four specializations, all 16 institutions, capacity and networks, city projects, unit actions, investment, notices and introductory text. The test title, author and diagnostic panels are unchanged.
+
+- [Network reception](../../Mod/Text/TestText.sql) follows routes sent by the receiving city. [Development Investment](../../Mod/Text/DevelopmentInvestment.sql) accepts a direct route in either direction. The text distinguishes available effects from prospective Amenity costs.
+- [Commercial Reputation](../Design/Commerce.md#四级商业信誉) survives transfer and pauses under an owner outside the system. Leaving Commerce clears it. See [New York](#b632-observations). [Standardization](#b638-standardization) boosts matching construction and discounts eligible building purchases. Research keeps the random choice among eligible technologies. Culture keeps effects on Great Works and distinguishes new Insights from those left in a former archive.
+
+**Runtime Impact Contract.** The existing [production panel](../../Mod/UI/CrewProjectOrder.lua) creates [SafeAdapters](../../Mod/UI/SafeAdapters.lua) once per context. It resolves one shared localized message at creation. Both existing failure paths disable only owned items and reuse that text even if the renderer cannot look up another string. The original cause and restoration of item lists are unchanged. No diagnostic dependency, new fallback or retry. [Capacity cards](../../Mod/UI/ManagementCapacityPreview.lua) remove both city-specific metric slots from static help. Previously the Research IV manuscript marker could reach players in either language. [City details](../../Mod/InstitutionPresentation.lua) still fill both slots from the current city summary. No additional gameplay reads, event hooks, native objects, stored state or changes to action eligibility, calculation, ordering, settlement or saves.
+
+**Verification · LOCAL_SIMULATION_PASS.** [Localization tests](../../DevelopmentTests/test_current_localization.py) use the effective text after executing the registered files in each context. Both languages have 936 in-game keys, 342 shared with the front end, and two package keys. All prior keys and substitution signatures survived. A local comparison checked 74 examples per language with illustrative values, including actual institution and network presentation functions. The [capacity checks](../../DevelopmentTests/test_management_capacity_preview.py) preserve all 30 ability headings in each language. [Adapter tests](../../DevelopmentTests/test_refactor_s3.py) cover unavailable and failed renderers. The focused run passed 283/283, plus six production-panel checks against the supplied UI fragments. These overlap the [current regression](../../DevelopmentTests/README.md#current-gameplay-regression).
+
+`python3 -B DevelopmentTests/run_refactor.py --stage CurrentGameplay` passed 659/659, including four new cases, using Python 3.14.8, Lupa 2.8, Lua 5.1 and the pinned read-only HD database. Stable input SHA256 `804416733bbe56d7f9715cfe7ac03dccbf466ef8d09e484498d0b656050fc7c1` covers Mod, DevelopmentTests and tools based on `2a73a843`. The local evidence is `local/refactor/CurrentGameplay-61c2a9c408d7471a8b1186fcb6a657d8/closure.json` (SHA256 `579781a2b48d8235b86dbd1f4278157c049676cff2c1a840f6ed2dcd2e8a7066`).
+
+**Historical comparison.** An extra selection including the historical suite pulled in by `test_refactor_s9a1` and the legacy no-observer constructor produced 10 failures and 51 errors on both B639.667 and B640.668. The 61 case names and outcome categories match. The baseline selection ran 772 cases and the new one ran 774. These older expectations remain outside the current regression. No historical failure was waived in the current suite.
+
+**Native boundary.** The [temporary B639.667 installation](#b639-playtest) still matches its original 322 files. Continue the [combined playtest](Playtest_Backlog.md#current-playtest) there. Check line wrapping, icons and long tooltips in both languages after a future approved switch. The [player reporting review](Playtest_Backlog.md#v01-public-release-checklist) is still open. No game run, deployment, promotion or native result for this text pass.
 
 <a id="b639-playtest"></a>
 ### Combined playtest installation on B639.667 (S1337)

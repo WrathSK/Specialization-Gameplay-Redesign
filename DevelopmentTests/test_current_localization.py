@@ -70,6 +70,46 @@ class Localization(unittest.TestCase):
         self.assertIn("LOC_SPC_INDUSTRY_HISTORY_BUTTON", rows["en_US"])
         self.check_pair(rows)
 
+    def test_player_terms_and_distinct_trade_route_requirements(self):
+        # Read the last writer in each context. A first declaration can be superseded.
+        game = localized_rows(self.manifest, "InGameActions")
+        front = localized_rows(self.manifest, "FrontEndActions")
+        for lang, settler, title, outgoing, either, archive in (
+                ("zh_Hans_CN", "开拓者", "总督头衔", "本城发往", "方向不限", "归档城市"),
+                ("en_US", "Settler", "Governor Title", "from this city", "in either direction", "archive city")):
+            with self.subTest(lang=lang):
+                loc = game[lang]
+                for suffix in ("UNIT_INVEST_READY", "UNIT_INVEST_SITE", "UNIT_INVEST_PREVIEW",
+                               "UNIT_INVEST_CONFIRM", "UNIT_ACTION_MOVE_SETTLER_TO_IDENTITY_DISTRICT",
+                               "UNIT_ACTION_MOVE_TO_LEGAL_TARGET", "REST_POTENTIAL_GATE"):
+                    self.assertIn(settler, loc["LOC_SPC_" + suffix])
+                for suffix in ("CAP_HUD", "CAP_PREVIEW_HINT"):
+                    self.assertIn(title, loc["LOC_SPC_" + suffix])
+                self.assertIn(outgoing, loc["LOC_SPC_NETWORK_ACTION"])
+                self.assertNotIn(either, loc["LOC_SPC_NETWORK_ACTION"])
+                for suffix in ("DEVELOPMENT_OPEN_HELP", "DEVELOPMENT_HELP", "COMMERCE_INSTITUTION_4_HELP"):
+                    self.assertIn(either, loc["LOC_SPC_" + suffix])
+                for suffix in ("DEVELOPMENT_OPEN_HELP", "DEVELOPMENT_TERMS", "COMMERCE_INSTITUTION_4_HELP"):
+                    self.assertIn("+50% [ICON_Production]", loc["LOC_SPC_" + suffix])
+                for suffix in ("DESCRIPTION", "NORMAL_SOURCE", "MISSION_PEOPLE_TOOLTIP",
+                               "MISSION_WORKS_TOOLTIP", "MISSION_PLACES_TOOLTIP"):
+                    self.assertIn(archive, loc["LOC_SPC_EXPEDITION_SPY_" + suffix].lower())
+                for key in ("LOC_SPC_SYSTEM_DESCRIPTION", "LOC_SPC_ABILITY_DESCRIPTION"):
+                    self.assertEqual(front[lang][key], loc[key])
+                    self.assertEqual(loc[key], loc["LOC_SPC_SYSTEM_DESCRIPTION"])
+
+    def test_reputation_distinguishes_a_transfer_from_leaving_commerce(self):
+        game = localized_rows(self.manifest, "InGameActions")
+        for lang, phrases in (
+                ("zh_Hans_CN", ("激活等级降低不影响积累", "易主时保留信誉", "信誉暂停积累",
+                                "退出商业专业时，信誉清零")),
+                ("en_US", ("lower Active Level does not interrupt", "keeps its Reputation when it changes hands",
+                           "Growth pauses", "Leaving Commerce resets Reputation to 0"))):
+            with self.subTest(lang=lang):
+                help_text = game[lang]["LOC_SPC_COMMERCE_INSTITUTION_4_HELP"]
+                for phrase in phrases:
+                    self.assertIn(phrase, help_text)
+
     def test_package_text(self):
         rows = {language: {} for language in LANGUAGES}
         for entry in self.manifest.findall("./LocalizedText/File"):

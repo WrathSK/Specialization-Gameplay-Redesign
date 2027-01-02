@@ -114,6 +114,7 @@ PlayerOperations={EXECUTE_SCRIPT=1};UI={RequestPlayerOperation=function(pid,op,p
 def panel(extra=""):
     c=Context('UI');c.execute(r"""
 SPCP0={};SPCRestructuringUI={ObserveTraining=function()end};PlayerOperations={};UI={RequestPlayerOperation=function()end,GetHeadSelectedCity=function()end}
+Locale={Lookup=function(tag)return tag end}
 nativeAdvances=0;siblings=0
 function noop()end
 PopulateGenericItemData=function()end;CreateQueueInstance=function()end;RefreshCurrentProduction=function()end

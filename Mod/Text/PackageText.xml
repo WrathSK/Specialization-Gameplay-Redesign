@@ -5,7 +5,7 @@
       <Text>City Specialization (Bull Moose Test)</Text>
     </Row>
     <Row Tag="LOC_SPC_MOD_DESCRIPTION">
-      <Text>Test city specialization through institutions, investments, and domestic Trade Routes.</Text>
+      <Text>Specialize your cities in Research, Culture, Commerce, and Industry. Establish unique institutions, share benefits through domestic Trade Routes, and invest in construction in other cities.</Text>
     </Row>
   </EnglishText>
 </GameData>
