@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "runtime_commit": "8883814c5c06af131890df2c76ec47eb4835bbda",
-  "runtime": "B639.667 / modinfo667 temporary, 322/322 MATCH at 23e6f972523cb0941965dc11e0d65840a00532d9c8740986f2be98da4da2fe14. Receipt B639.667-8883814-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B632.660 backups verified.",
+  "runtime_commit": "67990362daa082e8e431703c1df9c429168d5d9a",
+  "runtime": "B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified.",
   "historical_inventory": "https://github.com/WrathSK/Specialization-Gameplay-Redesign/blob/28e257c4598ff1169444a13d1482acef40c6991c/Specialization/Architecture/v2/D0032_Runtime_Inventory.json",
   "role": "Canonical Mod source review hashes; runtime/runtime_commit identify last verified deployed package, separately confirmed by receipt. No new full audit.",
   "files": {
@@ -1723,7 +1723,7 @@
       "provenance": "B627.655 · Per-work Meaning for nine domains and six yields, including both Culture sources. See Status #b627-meaning."
     }
   },
-  "source_review": "S1338 D0082 A0236. B640.668 revises Chinese and English text using original game terminology. See Status #b640-copy. B639.667 remains installed.",
+  "source_review": "S1339 D0082 A0236. B640.668 installed from 67990362. Await combined Owner playtest including the revised text. See Status #b640-playtest.",
   "source_runtime": "B640.668 / modinfo668 develop, 322 files.",
   "tested_source_snapshot_sha256": "804416733bbe56d7f9715cfe7ac03dccbf466ef8d09e484498d0b656050fc7c1"
 }

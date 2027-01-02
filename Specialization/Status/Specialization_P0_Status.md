@@ -1,8 +1,8 @@
 # Specialization P0 Status
 
 Document Owner: Codex
-Status Revision: S1338
-Implementation Build: develop B640.668 / modinfo668. Installed temporary B639.667 / modinfo667. Stable B528.555 / modinfo555.
+Status Revision: S1339
+Implementation Build: develop B640.668 / modinfo668. Installed temporary B640.668 / modinfo668. Stable B528.555 / modinfo555.
 Architecture Revision Reviewed: A0236
 Design Revision Reviewed: D0082
 Latest Accepted Design Revision: D0082
@@ -14,13 +14,22 @@ Work State: IMPLEMENTATION_COMPLETE_AWAITING_USER
 | Area | Current state |
 |---|---|
 | Objective | Complete the [combined development playtest](Playtest_Backlog.md#current-playtest) before preparing a player package. The [player feedback review](Playtest_Backlog.md#v01-public-release-checklist) is open. The [wider confirmation proposal](#b635-confirmation-proposal) remains deferred. |
-| Source and installation | [B640.668 / modinfo668](#b640-copy) on develop. [B639.667 / modinfo667](#b639-playtest) installed temporarily from [8883814c](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/8883814c5c06af131890df2c76ec47eb4835bbda). Stable main remains B528.555 / modinfo555. |
-| Recovery | Active receipt `B639.667-8883814-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B632.660 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
+| Source and installation | [B640.668 / modinfo668](#b640-playtest) installed temporarily from [67990362](https://github.com/WrathSK/Specialization-Gameplay-Redesign/commit/67990362daa082e8e431703c1df9c429168d5d9a). The full development build includes the [bilingual text pass](#b640-copy). Stable main remains B528.555 / modinfo555. |
+| Recovery | Active receipt `B640.668-6799036-playtest.json` (`DEVELOP_ACTIVE`). Verified the stable recovery copy and the outgoing B639.667 package. Recheck live bytes and the stable backup before any authorized [restore](../Architecture/Playtest_Workflow.md#temporary-development-deployment-and-restoration). |
 | Prior B632 test | Culture and Oxford display accepted. Three Chancery grants yielded ordinary Spies. The trained Expedition reached its target. Boston network text returned. See [evidence and limits](#b632-observations). |
 | Other observations | [Global diagnostics](#b635-delivery) and [city replies](#b634-presentation) are local results. [Saved network states](#network-save-evidence) cover the sampled withdrawal and reload. See [remaining checks](Playtest_Backlog.md#current-playtest). |
-| Current boundary | Await Owner feedback on B639.667, including [archive loss](Playtest_Backlog.md#city-ownership-follow-up). Review the new text in game only after a future approved switch. No deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
+| Current boundary | Await Owner feedback on the [combined B640.668 checks](Playtest_Backlog.md#current-playtest), including [archive loss](Playtest_Backlog.md#city-ownership-follow-up) if encountered. No further deployment, promotion or game launch. [Authority](../Workflow/Authority.json) · [Manifest](../Workflow/P0-H.json) |
 
 ## Recent checkpoints
+
+<a id="b640-playtest"></a>
+### Combined playtest installation on B640.668 (S1339)
+
+**2027-01-01 · Temporary installation verified.** The Owner requested one playtest for [the revised text](#b640-copy) and [the outstanding UI checks](Playtest_Backlog.md#current-playtest). The full development package retains the diagnostic interfaces. The separate local reduced copy stayed outside Mods. Both passed 434/434 checks on creation and again on verification with matching production results and localized text.
+
+Confirmed game exit before each replacement. Restored B528.555 with the original receipt `B639.667-8883814-playtest.json` (`STABLE_RESTORED`). The intermediate installation matched all 310 main files at `1722ed6e5e93b4d320345248cb29778c1a108e3fc51b515ad2eff3aef0cb3095`. The retained B639.667 copy matched all 322 outgoing files at `23e6f972523cb0941965dc11e0d65840a00532d9c8740986f2be98da4da2fe14`.
+
+Installed develop `67990362daa082e8e431703c1df9c429168d5d9a`. B640.668 / modinfo668 temporary, 322/322 MATCH at 2e8f704570480aa47e21c1a9e33d1633830d5c0d7adf829298b712e8bfda0369. Receipt B640.668-6799036-playtest.json DEVELOP_ACTIVE. Stable B528.555 and outgoing B639.667 backups verified. The 15 stable-only entries matched the previous activation list. All four development UI registrations are present. No duplicate mod ID, pending transaction, game launch, save change or promotion. Native results remain pending.
 
 <a id="b640-copy"></a>
 ### Player-facing text in Chinese and English (B640.668 · S1338)
